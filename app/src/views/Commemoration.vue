@@ -32,25 +32,40 @@
           </span>
         </p>
 
-        <figure v-if="portrait" class="saint-portrait">
-          <img
-            :src="portrait.url"
-            :alt="portrait.alt"
-            loading="lazy"
-            @error="portraitFailed = true"
-          />
-          <figcaption>
-            <a :href="portrait.source" target="_blank" rel="noopener">{{
-              portrait.credit
-            }}</a
-            ><template v-if="portrait.licenseUrl">
-              ·
-              <a :href="portrait.licenseUrl" target="_blank" rel="noopener"
-                >License</a
-              ></template
-            >
-          </figcaption>
-        </figure>
+        <div
+          v-if="portraits.length"
+          class="saint-portraits"
+          :class="{ 'saint-portraits--group': portraits.length > 1 }"
+        >
+          <figure
+            v-for="portrait in portraits"
+            :key="portrait.url"
+            class="saint-portrait"
+          >
+            <img
+              :src="portrait.url"
+              :alt="portrait.alt"
+              loading="lazy"
+              @error="failedPortraits.push(portrait.url)"
+            />
+            <figcaption>
+              <span
+                v-if="portraits.length > 1 && portrait.subject"
+                class="saint-portrait__subject"
+                >{{ portrait.subject }}</span
+              >
+              <a :href="portrait.source" target="_blank" rel="noopener">{{
+                portrait.credit
+              }}</a
+              ><template v-if="portrait.licenseUrl">
+                ·
+                <a :href="portrait.licenseUrl" target="_blank" rel="noopener"
+                  >License</a
+                ></template
+              >
+            </figcaption>
+          </figure>
+        </div>
 
         <p v-if="commemoration.ai_one_sentence" class="saint-header__summary">
           {{ commemoration.ai_one_sentence }}
@@ -233,7 +248,7 @@
 <script>
 import Loading from '@/components/Loading.vue';
 import DOMPurify from 'dompurify';
-import { saintPortrait } from '@/helpers/saintPortrait';
+import { saintPortraits } from '@/helpers/saintPortrait';
 
 const LITURGICAL_COLORS = [
   'red',
@@ -387,7 +402,7 @@ export default {
       commemoration: null,
       loading: true,
       error: null,
-      portraitFailed: false,
+      failedPortraits: [],
     };
   },
   computed: {
@@ -420,10 +435,12 @@ export default {
       const saintName = this.commemoration?.saint_name || '';
       return /\p{L}/u.test(saintName) ? saintName : this.title.name;
     },
-    // A public-domain picture kept on the site, shown once approved.
-    portrait() {
-      if (this.portraitFailed) return null;
-      return saintPortrait(this.commemoration, this.title.name);
+    // Pictures kept on the site, shown once approved: one for a saint or
+    // feast, one each for a pair or group. Any that fail to load are hidden.
+    portraits() {
+      return saintPortraits(this.commemoration, this.title.name).filter(
+        (portrait) => !this.failedPortraits.includes(portrait.url)
+      );
     },
     verse() {
       const verse = this.commemoration?.ai_verse;
@@ -516,7 +533,7 @@ export default {
           `${import.meta.env.VITE_API_URL}api/v1/commemorations/${this.$route.params.uuid}`
         );
         this.commemoration = commemoration.data;
-        this.portraitFailed = false;
+        this.failedPortraits = [];
         document.title = `${String(this.commemoration?.name || 'Commemoration').replace(/<[^>]*>/g, '')} | The Daily Office`;
       } catch {
         this.error =
@@ -622,9 +639,36 @@ export default {
   vertical-align: 0.05em;
 }
 
-.saint-portrait {
+.saint-portraits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-4);
   margin: 1.4em auto 0;
+}
+
+.saint-portrait {
+  margin: 0;
   max-width: min(17rem, 100%);
+}
+
+/* A pair or group: smaller pictures side by side, wrapping on a phone. */
+.saint-portraits--group .saint-portrait {
+  flex: 1 1 9rem;
+  max-width: 12rem;
+}
+
+.saint-portraits--group .saint-portrait img {
+  max-height: min(16rem, 40vh);
+}
+
+.saint-portrait__subject {
+  display: block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
 }
 
 .saint-portrait img {

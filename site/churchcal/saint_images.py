@@ -1,8 +1,11 @@
 """
 Freely licensed pictures of the saints, kept on this site
 ==========================================================
-Each commemoration can name its Wikidata item (``wikidata_id``). The item's
-image (property P18) is a file on Wikimedia Commons. This module:
+Each commemoration can name its Wikidata item (``wikidata_ids``), or one item
+for each saint of a pair or group ("Q212647, Q320136" for Timothy and Titus);
+each item gets its own ``CommemorationImage``, shown side by side in that
+order. An item's image (property P18) is a file on Wikimedia Commons. This
+module:
 
 1. reads the file's licence from the Commons API (``extmetadata``) and keeps it
    only if it is in the public domain (or CC0), or under CC BY or CC BY-SA
@@ -55,11 +58,21 @@ EXTENSIONS = {"image/jpeg": "jpg", "image/png": "png", "image/gif": "gif", "imag
 class NoImage(Exception):
     """The item has no usable freely licensed image; the message says why."""
 
+    def __init__(self, message, subject=""):
+        super().__init__(message)
+        self.subject = subject
+
 
 def plain(html):
     """Text from a Commons metadata value, which may hold HTML."""
     text = re.sub(r"<[^>]+>", " ", str(html or ""))
     return re.sub(r"\s+", " ", unescape(text)).strip()
+
+
+def item_label(entity, qid):
+    """The item's English name, e.g. "Titus"."""
+    labels = (entity.get("entities", {}).get(qid) or {}).get("labels", {})
+    return (labels.get("en") or {}).get("value", "")
 
 
 def image_file_name(entity, qid):
@@ -118,9 +131,11 @@ def find_image(qid, http):
     """Everything about the item's image, or NoImage."""
     response = http.get(WIKIDATA_ENTITY.format(qid=qid), timeout=30)
     response.raise_for_status()
-    file_name = image_file_name(response.json(), qid)
+    entity = response.json()
+    subject = item_label(entity, qid)
+    file_name = image_file_name(entity, qid)
     if not file_name:
-        raise NoImage("The Wikidata item has no image (P18).")
+        raise NoImage("The Wikidata item has no image (P18).", subject)
     time.sleep(PAUSE)
     response = http.get(
         COMMONS_API,
@@ -138,15 +153,16 @@ def find_image(qid, http):
     pages = response.json().get("query", {}).get("pages", {})
     info = next(iter(pages.values()), {}).get("imageinfo", [None])[0]
     if not info:
-        raise NoImage(f"Commons has no file named {file_name}.")
+        raise NoImage(f"Commons has no file named {file_name}.", subject)
     metadata = info.get("extmetadata", {})
     allowed, name, url = licence(metadata)
     if not allowed:
-        raise NoImage(f"{file_name} is not public domain, CC BY or CC BY-SA ({name or 'no licence given'}).")
+        raise NoImage(f"{file_name} is not public domain, CC BY or CC BY-SA ({name or 'no licence given'}).", subject)
     title, artist = describe(metadata, file_name)
     if needs_credit(name) and not artist:
-        raise NoImage(f"{file_name} is under {name}, which needs credit, but its author isn't given.")
+        raise NoImage(f"{file_name} is under {name}, which needs credit, but its author isn't given.", subject)
     return {
+        "subject": subject,
         "file_name": file_name,
         "download_url": info.get("thumburl") or info.get("url"),
         "source_url": info.get("descriptionurl", ""),
@@ -172,44 +188,81 @@ def download(url, http):
     return data, EXTENSIONS[mime]
 
 
-def fetch_image(commemoration, http):
-    """Fetch, check and store the image for one commemoration. Returns True if it changed."""
-    commemoration.image_fetched_at = timezone.now()
+def fetch_image(picture, http):
+    """Fetch, check and store one ``CommemorationImage``. Returns True if its picture changed."""
+    picture.fetched_at = timezone.now()
     try:
-        found = find_image(commemoration.wikidata_id, http)
-        if commemoration.image and found["source_url"] == commemoration.image_source_url:
-            commemoration.image_note = ""
-            commemoration.save()
+        found = find_image(picture.wikidata_id, http)
+        picture.subject = found["subject"] or picture.subject
+        if picture.image and found["source_url"] == picture.source_url:
+            picture.note = ""
+            picture.save()
             return False
         time.sleep(PAUSE)
         data, extension = download(found["download_url"], http)
     except NoImage as reason:
-        commemoration.image_note = str(reason)
-        commemoration.save()
+        picture.subject = reason.subject or picture.subject
+        picture.note = str(reason)
+        picture.save()
         return False
-    if commemoration.image:
-        commemoration.image.delete(save=False)
-    commemoration.image.save(f"{commemoration.uuid}.{extension}", ContentFile(data), save=False)
-    commemoration.image_title = found["title"]
-    commemoration.image_artist = found["artist"]
-    commemoration.image_license = found["license"]
-    commemoration.image_license_url = found["license_url"]
-    commemoration.image_source_url = found["source_url"]
-    commemoration.image_note = ""
+    if picture.image:
+        picture.image.delete(save=False)
+    picture.image.save(f"{picture.commemoration_id}-{picture.wikidata_id}.{extension}", ContentFile(data), save=False)
+    picture.title = found["title"]
+    picture.artist = found["artist"]
+    picture.license = found["license"]
+    picture.license_url = found["license_url"]
+    picture.source_url = found["source_url"]
+    picture.note = ""
     # A new picture waits for someone to check it.
-    commemoration.image_approved = False
-    commemoration.save()
+    picture.approved = False
+    picture.save()
     return True
+
+
+def sync_pictures(commemoration, pictures):
+    """Make the commemoration's pictures match its Wikidata items, in order.
+
+    ``pictures`` is its existing ``CommemorationImage`` list; returns the new list,
+    creating and reordering rows (``create`` is the model's manager method) and
+    deleting the pictures of items no longer listed."""
+    from churchcal.models import CommemorationImage
+
+    wanted = commemoration.wikidata_id_list
+    by_id = {picture.wikidata_id: picture for picture in pictures}
+    for picture in pictures:
+        if picture.wikidata_id not in wanted:
+            if picture.image:
+                picture.image.delete(save=False)
+            picture.delete()
+    result = []
+    for position, qid in enumerate(wanted):
+        picture = by_id.get(qid)
+        if picture is None:
+            picture = CommemorationImage.objects.create(
+                commemoration=commemoration, wikidata_id=qid, position=position
+            )
+        elif picture.position != position:
+            picture.position = position
+            picture.save(update_fields=["position"])
+        result.append(picture)
+    return result
+
+
+def entry_ids(entry):
+    """The Wikidata items of one entry of the list: ``wikidata_ids`` or ``wikidata_id``."""
+    ids = entry.get("wikidata_ids") or ([entry["wikidata_id"]] if entry.get("wikidata_id") else [])
+    return ", ".join(ids)
 
 
 def load_mapping(path=MAPPING):
     """The list of commemorations and their Wikidata items."""
     with open(path, encoding="utf-8") as file:
-        return [entry for entry in json.load(file)["commemorations"] if entry.get("wikidata_id")]
+        return [entry for entry in json.load(file)["commemorations"] if entry_ids(entry)]
 
 
 def apply_mapping(entries, commemorations, overwrite=False):
-    """Set ``wikidata_id`` from the list, matching by uuid, then by exact name. Returns the number set."""
+    """Set ``wikidata_ids`` from the list, matching by uuid, then by exact name. Returns the number set."""
     by_uuid = {str(c.uuid): c for c in commemorations}
     by_name = {}
     for c in commemorations:
@@ -218,11 +271,12 @@ def apply_mapping(entries, commemorations, overwrite=False):
     for entry in entries:
         found = by_uuid.get(entry.get("uuid", ""))
         matches = [found] if found else by_name.get(entry.get("name", ""), [])
+        ids = entry_ids(entry)
         for commemoration in matches:
-            if commemoration.wikidata_id and not overwrite:
+            if commemoration.wikidata_ids and not overwrite:
                 continue
-            if commemoration.wikidata_id != entry["wikidata_id"]:
-                commemoration.wikidata_id = entry["wikidata_id"]
-                commemoration.save(update_fields=["wikidata_id"])
+            if commemoration.wikidata_ids != ids:
+                commemoration.wikidata_ids = ids
+                commemoration.save(update_fields=["wikidata_ids"])
                 changed += 1
     return changed

@@ -5,7 +5,12 @@ from django.shortcuts import redirect
 from django.urls import path, reverse
 from django.utils.html import format_html
 
-from churchcal.models import Commemoration, SanctoraleCommemoration, SanctoraleBasedCommemoration
+from churchcal.models import (
+    Commemoration,
+    CommemorationImage,
+    SanctoraleCommemoration,
+    SanctoraleBasedCommemoration,
+)
 from standrew.bios import go_perplexity
 
 
@@ -133,67 +138,96 @@ AI_CONTENT_FIELDSET = (
 
 
 IMAGE_FIELDSET = (
-    "Picture (public domain, CC BY or CC BY-SA, from Wikimedia Commons)",
+    "Pictures (public domain, CC BY or CC BY-SA, from Wikimedia Commons)",
     {
-        "description": "Set the Wikidata item and run <code>manage.py fetch_saint_images</code> to fetch its "
-        "picture. Check that it shows this saint or feast, then tick Approved. Only approved pictures are shown.",
-        "fields": (
-            "wikidata_id",
-            "image_preview",
-            "image_approved",
-            "image",
-            "image_title",
-            "image_artist",
-            "image_license",
-            "image_license_url",
-            "image_source_url",
-            "image_fetched_at",
-            "image_note",
-        ),
+        "description": "List the Wikidata item of the saint or feast (or of each saint in a pair or group, in order) "
+        "and run <code>manage.py fetch_saint_images</code> to fetch the pictures. Check that each shows the right "
+        "person, then tick Approved below or under Commemoration images. Only approved pictures are shown.",
+        "fields": ("wikidata_ids",),
     },
 )
 
 
+def picture_preview(image):
+    if not image.image:
+        return image.note or "No picture yet."
+    return format_html(
+        '<a href="{}" target="_blank"><img src="{}" style="max-height:200px;max-width:200px"></a><br>{}',
+        image.source_url or image.image.url,
+        image.image.url,
+        image.credit,
+    )
+
+
+class CommemorationImageInline(admin.StackedInline):
+    model = CommemorationImage
+    extra = 0
+    fields = ("preview", "approved", "subject", "wikidata_id", "position", "license", "fetched_at", "note")
+    readonly_fields = ("preview", "subject", "license", "fetched_at", "note")
+
+    @admin.display(description="Picture")
+    def preview(self, obj):
+        return picture_preview(obj)
+
+
 class SaintImageAdminMixin:
-    """The picture's preview, a filter, and actions to approve or hide pictures in bulk."""
+    """The pictures inline, and actions to approve or hide a commemoration's pictures in bulk."""
 
-    @admin.display(description="Preview")
-    def image_preview(self, obj):
-        if not obj.image:
-            return obj.image_note or "No picture yet."
-        return format_html(
-            '<a href="{}" target="_blank"><img src="{}" style="max-height:240px;max-width:240px"></a><br>{}',
-            obj.image_source_url or obj.image.url,
-            obj.image.url,
-            obj.image_credit,
-        )
+    inlines = (CommemorationImageInline,)
 
-    @admin.display(description="Picture", boolean=True)
-    def has_approved_image(self, obj):
-        return bool(obj.image) and obj.image_approved
+    @admin.display(description="Pictures")
+    def approved_images(self, obj):
+        approved = [image for image in obj.images.all() if image.approved and image.image]
+        return len(approved) or ""
+
+    @admin.action(description="Approve the selected commemorations' pictures")
+    def approve_images(self, request, queryset):
+        count = CommemorationImage.objects.filter(commemoration__in=queryset).exclude(image="").update(approved=True)
+        self.message_user(request, f"Approved {count} pictures.", messages.SUCCESS)
+
+    @admin.action(description="Hide the selected commemorations' pictures")
+    def unapprove_images(self, request, queryset):
+        count = CommemorationImage.objects.filter(commemoration__in=queryset).update(approved=False)
+        self.message_user(request, f"Hid {count} pictures.", messages.SUCCESS)
+
+
+@admin.register(CommemorationImage)
+class CommemorationImageAdmin(admin.ModelAdmin):
+    """Every picture in one place, to review them together."""
+
+    list_display = ("preview", "commemoration", "subject", "license", "approved", "note")
+    list_editable = ("approved",)
+    list_filter = ("approved", "license")
+    search_fields = ("commemoration__name", "subject", "wikidata_id")
+    readonly_fields = ("preview", "fetched_at")
+    actions = ("approve", "hide")
+    list_select_related = ("commemoration",)
+
+    @admin.display(description="Picture")
+    def preview(self, obj):
+        return picture_preview(obj)
 
     @admin.action(description="Approve the selected pictures")
-    def approve_images(self, request, queryset):
-        count = queryset.exclude(image="").update(image_approved=True)
+    def approve(self, request, queryset):
+        count = queryset.exclude(image="").update(approved=True)
         self.message_user(request, f"Approved {count} pictures.", messages.SUCCESS)
 
     @admin.action(description="Hide the selected pictures")
-    def unapprove_images(self, request, queryset):
-        count = queryset.update(image_approved=False)
+    def hide(self, request, queryset):
+        count = queryset.update(approved=False)
         self.message_user(request, f"Hid {count} pictures.", messages.SUCCESS)
 
 
 class CommemorationAdmin(SaintImageAdminMixin, AIRegenerateAdminMixin, admin.ModelAdmin):
-    list_display = ("name", "date", "rank", "color", "calendar", "biography", "has_approved_image")
+    list_display = ("name", "date", "rank", "color", "calendar", "biography", "approved_images")
     actions = ("regenerate_ai_content", "approve_images", "unapprove_images")
     search_fields = ("name",)
     list_filter = (
         "calendar",
         "rank",
         "color",
-        "image_approved",
     )
-    readonly_fields = ("regenerate_ai_button", "image_preview")
+    readonly_fields = ("regenerate_ai_button",)
     fieldsets = (
         (
             None,
@@ -226,7 +260,7 @@ class CommemorationAdmin(SaintImageAdminMixin, AIRegenerateAdminMixin, admin.Mod
 
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
-        queryset = queryset.select_related("rank", "calendar__denomination")
+        queryset = queryset.select_related("rank", "calendar__denomination").prefetch_related("images")
         return queryset
 
     def date(self, obj):
@@ -235,7 +269,7 @@ class CommemorationAdmin(SaintImageAdminMixin, AIRegenerateAdminMixin, admin.Mod
 
 
 class SanctoraleCommemorationAdmin(SaintImageAdminMixin, AIRegenerateAdminMixin, admin.ModelAdmin):
-    list_display = ("name", "month", "day", "saint_type", "rank", "color", "calendar", "has_approved_image")
+    list_display = ("name", "month", "day", "saint_type", "rank", "color", "calendar", "approved_images")
     actions = ("regenerate_ai_content", "approve_images", "unapprove_images")
 
     search_fields = ("name", "saint_name")
@@ -244,9 +278,8 @@ class SanctoraleCommemorationAdmin(SaintImageAdminMixin, AIRegenerateAdminMixin,
         "saint_type",
         "rank",
         "color",
-        "image_approved",
     )
-    readonly_fields = ("regenerate_ai_button", "image_preview")
+    readonly_fields = ("regenerate_ai_button",)
     fieldsets = (
         (
             None,
@@ -286,7 +319,7 @@ class SanctoraleCommemorationAdmin(SaintImageAdminMixin, AIRegenerateAdminMixin,
 
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
-        queryset = queryset.select_related("rank", "calendar__denomination")
+        queryset = queryset.select_related("rank", "calendar__denomination").prefetch_related("images")
         return queryset
 
     def date(self, obj):
@@ -296,7 +329,6 @@ class SanctoraleCommemorationAdmin(SaintImageAdminMixin, AIRegenerateAdminMixin,
 
 class SanctoraleBasedCommemorationAdmin(SaintImageAdminMixin, admin.ModelAdmin):
     actions = ("approve_images", "unapprove_images")
-    readonly_fields = ("image_preview",)
     list_display = (
         "name",
         "weekday",
@@ -318,7 +350,7 @@ class SanctoraleBasedCommemorationAdmin(SaintImageAdminMixin, admin.ModelAdmin):
 
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
-        queryset = queryset.select_related("rank", "calendar__denomination")
+        queryset = queryset.select_related("rank", "calendar__denomination").prefetch_related("images")
         return queryset
 
     def date(self, obj):

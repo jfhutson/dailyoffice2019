@@ -47,8 +47,9 @@ class CommemorationSerializer(serializers.Serializer):
     ai_verse_citation = serializers.CharField()
     ai_image_1 = serializers.URLField()
     ai_image_2 = serializers.URLField()
-    # A freely licensed picture kept on this site, once approved (see churchcal/saint_images.py).
-    image = serializers.SerializerMethodField()
+    # Freely licensed pictures kept on this site, once approved (see churchcal/saint_images.py):
+    # one for a saint or feast, one each for a pair or group, in order.
+    images = serializers.SerializerMethodField()
 
     date_string = serializers.SerializerMethodField()
 
@@ -66,18 +67,24 @@ class CommemorationSerializer(serializers.Serializer):
     #
     #     return re.sub(r'\[(\d+)\]', replace_match, text)
 
-    def get_image(self, obj):
-        if not getattr(obj, "image_approved", False) or not getattr(obj, "image", None):
-            return None
-        return {
-            "url": obj.image.url,
-            "title": obj.image_title,
-            "artist": obj.image_artist,
-            "license": obj.image_license,
-            "license_url": obj.image_license_url,
-            "source_url": obj.image_source_url,
-            "credit": obj.image_credit,
-        }
+    def get_images(self, obj):
+        manager = getattr(obj, "images", None)
+        if manager is None or not getattr(obj, "pk", None):
+            return []
+        return [
+            {
+                "url": picture.image.url,
+                "subject": picture.subject,
+                "title": picture.title,
+                "artist": picture.artist,
+                "license": picture.license,
+                "license_url": picture.license_url,
+                "source_url": picture.source_url,
+                "credit": picture.credit,
+            }
+            for picture in manager.all()
+            if picture.approved and picture.image
+        ]
 
     def remove_citations(self, text: str | None) -> str:
         if not text:

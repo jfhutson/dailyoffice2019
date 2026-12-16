@@ -2,26 +2,30 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { saintPortrait } from '@/helpers/saintPortrait';
+import { saintPortraits } from '@/helpers/saintPortrait';
 
+const BASE = 'https://api.dailyoffice2019.com/';
 const image = {
-  url: '/uploads/saints/abc.jpg',
+  url: '/uploads/saints/abc-Q44344.jpg',
+  subject: 'Hilary of Poitiers',
   title: 'Saint Hilary',
   artist: '',
   license: 'Public domain',
+  license_url: '',
   source_url: 'https://commons.wikimedia.org/wiki/File:Hilary.jpg',
   credit: 'Saint Hilary. Public domain, via Wikimedia Commons',
 };
 
-describe('saintPortrait', () => {
+describe('saintPortraits', () => {
   it('gives the full address on the API server, the credit and the source', () => {
-    const portrait = saintPortrait(
-      { name: 'Hilary of Poitiers', image },
+    const [portrait] = saintPortraits(
+      { name: 'Hilary of Poitiers', images: [image] },
       'Hilary of Poitiers',
-      'https://api.dailyoffice2019.com/'
+      BASE
     );
     expect(portrait).toEqual({
-      url: 'https://api.dailyoffice2019.com/uploads/saints/abc.jpg',
+      url: 'https://api.dailyoffice2019.com/uploads/saints/abc-Q44344.jpg',
+      subject: 'Hilary of Poitiers',
       alt: 'Hilary of Poitiers: Saint Hilary',
       credit: 'Saint Hilary. Public domain, via Wikimedia Commons',
       source: 'https://commons.wikimedia.org/wiki/File:Hilary.jpg',
@@ -30,36 +34,46 @@ describe('saintPortrait', () => {
     });
   });
 
-  it('links to a Creative Commons licence', () => {
-    const portrait = saintPortrait(
+  it('shows one picture for each of a pair, in order, named for whom it shows', () => {
+    const portraits = saintPortraits(
       {
-        name: 'Felix',
-        image: {
-          ...image,
-          license: 'CC BY-SA 3.0',
-          license_url: 'https://creativecommons.org/licenses/by-sa/3.0',
-        },
+        name: 'Timothy and Titus',
+        images: [
+          { ...image, url: '/uploads/saints/t1.jpg', subject: 'Timothy', title: 'Saint Timothy' },
+          {
+            ...image,
+            url: '/uploads/saints/t2.jpg',
+            subject: 'Titus',
+            title: 'Saint Titus',
+            license: 'CC BY-SA 3.0',
+            license_url: 'https://creativecommons.org/licenses/by-sa/3.0',
+          },
+        ],
       },
-      'Felix',
-      'https://api.dailyoffice2019.com/'
+      'Timothy and Titus',
+      BASE
     );
-    expect(portrait.license).toBe('CC BY-SA 3.0');
-    expect(portrait.licenseUrl).toBe(
+    expect(portraits.map((p) => p.subject)).toEqual(['Timothy', 'Titus']);
+    expect(portraits.map((p) => p.alt)).toEqual([
+      'Timothy: Saint Timothy',
+      'Titus: Saint Titus',
+    ]);
+    expect(portraits[1].licenseUrl).toBe(
       'https://creativecommons.org/licenses/by-sa/3.0'
     );
   });
 
   it('shows nothing without an approved picture', () => {
-    expect(saintPortrait({ name: 'X', image: null })).toBeNull();
-    expect(saintPortrait({ name: 'X' })).toBeNull();
-    expect(saintPortrait(null)).toBeNull();
+    expect(saintPortraits({ name: 'X', images: [] })).toEqual([]);
+    expect(saintPortraits({ name: 'X' })).toEqual([]);
+    expect(saintPortraits(null)).toEqual([]);
   });
 
   it('takes the name without its markup for the alt text', () => {
-    const portrait = saintPortrait(
-      { name: 'x', image: { ...image, title: '' } },
+    const [portrait] = saintPortraits(
+      { name: 'x', images: [{ ...image, title: '' }] },
       'Thursday <em>(O Adonai)</em>',
-      'https://api.dailyoffice2019.com/'
+      BASE
     );
     expect(portrait.alt).toBe('Thursday (O Adonai)');
   });
