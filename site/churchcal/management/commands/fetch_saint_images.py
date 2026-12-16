@@ -6,7 +6,8 @@ from churchcal.saint_images import MAPPING, apply_mapping, fetch_image, load_map
 
 class Command(BaseCommand):
     help = (
-        "Fetch public-domain pictures of the saints from Wikimedia Commons and keep a copy on this site. "
+        "Fetch public-domain, CC BY and CC BY-SA pictures of the saints from Wikimedia Commons and keep a copy "
+        "on this site. "
         "Reads which Wikidata item each commemoration is from churchcal/data/saint_wikidata.json. "
         "New pictures are not shown until approved in the admin."
     )

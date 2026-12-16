@@ -100,7 +100,7 @@ class Commemoration(BaseModel):
         "(e.g. do not confuse with another saint).",
     )
 
-    # A public-domain picture from Wikimedia Commons, kept on this site (see
+    # A public-domain (or CC BY / CC BY-SA) picture from Wikimedia Commons, kept on this site (see
     # churchcal/saint_images.py and the fetch_saint_images command). It is shown
     # only once someone has approved it in the admin.
     wikidata_id = models.CharField(
@@ -126,7 +126,7 @@ class Commemoration(BaseModel):
 
     @property
     def image_credit(self):
-        """A credit line, e.g. "Hilary of Poitiers, by Unknown author. Public domain, via Wikimedia Commons"."""
+        """A credit line, e.g. "Saint Felix, by Jane Doe. CC BY-SA 3.0, via Wikimedia Commons"."""
         if not self.image:
             return ""
         parts = [part for part in (self.image_title, self.image_artist and f"by {self.image_artist}") if part]

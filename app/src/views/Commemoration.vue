@@ -42,7 +42,13 @@
           <figcaption>
             <a :href="portrait.source" target="_blank" rel="noopener">{{
               portrait.credit
-            }}</a>
+            }}</a
+            ><template v-if="portrait.licenseUrl">
+              ·
+              <a :href="portrait.licenseUrl" target="_blank" rel="noopener"
+                >License</a
+              ></template
+            >
           </figcaption>
         </figure>
 

@@ -133,7 +133,7 @@ AI_CONTENT_FIELDSET = (
 
 
 IMAGE_FIELDSET = (
-    "Picture (public domain, from Wikimedia Commons)",
+    "Picture (public domain, CC BY or CC BY-SA, from Wikimedia Commons)",
     {
         "description": "Set the Wikidata item and run <code>manage.py fetch_saint_images</code> to fetch its "
         "picture. Check that it shows this saint or feast, then tick Approved. Only approved pictures are shown.",

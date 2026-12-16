@@ -1,11 +1,14 @@
 """
-Public-domain pictures of the saints, kept on this site
-========================================================
+Freely licensed pictures of the saints, kept on this site
+==========================================================
 Each commemoration can name its Wikidata item (``wikidata_id``). The item's
 image (property P18) is a file on Wikimedia Commons. This module:
 
 1. reads the file's licence from the Commons API (``extmetadata``) and keeps it
-   only if it is in the public domain (or CC0);
+   only if it is in the public domain (or CC0), or under CC BY or CC BY-SA
+   with a named author to credit (those licences require credit, which the
+   page gives; CC BY-SA's share-alike term only applies to changed copies, and
+   the picture is shown unchanged apart from its size);
 2. downloads a copy (800px wide) to this site's storage, so the page never
    depends on another site staying up; and
 3. records the title, artist, licence and Commons page for a credit line.
@@ -39,15 +42,18 @@ MAX_BYTES = 8 * 1024 * 1024
 PAUSE = 1.0
 MAPPING = Path(__file__).parent / "data" / "saint_wikidata.json"
 
-# Commons' short licence names for files with no copyright. Anything else
-# (CC BY, CC BY-SA, "Copyrighted free use", fair use…) is left out.
+# Commons' short licence names for files with no copyright.
 PUBLIC_DOMAIN_LICENSES = {"public domain", "cc0", "pdm", "no restrictions"}
+# Creative Commons Attribution and Attribution-ShareAlike, any version or port
+# ("CC BY 2.0", "CC BY-SA 4.0", "CC BY-SA 2.0 fr"). NonCommercial and
+# NoDerivatives licences, "Copyrighted free use" and fair use are left out.
+ATTRIBUTION_LICENSE = re.compile(r"^CC BY(-SA)? \d(\.\d)?( [a-z]{2})?$")
 
 EXTENSIONS = {"image/jpeg": "jpg", "image/png": "png", "image/gif": "gif", "image/webp": "webp"}
 
 
 class NoImage(Exception):
-    """The item has no usable public-domain image; the message says why."""
+    """The item has no usable freely licensed image; the message says why."""
 
 
 def plain(html):
@@ -69,12 +75,15 @@ def image_file_name(entity, qid):
 
 
 def licence(metadata):
-    """(is public domain, short name, url) from Commons ``extmetadata``."""
+    """(may be used, short name, url) from Commons ``extmetadata``. CC BY and CC BY-SA
+    also need an author to credit; ``find_image`` checks that."""
     name = plain(metadata.get("LicenseShortName", {}).get("value"))
     url = plain(metadata.get("LicenseUrl", {}).get("value"))
     copyrighted = plain(metadata.get("Copyrighted", {}).get("value")).lower()
     if name.lower() == "cc0":
         # A waiver of all rights; Commons still flags these files as copyrighted.
+        return True, name, url
+    if ATTRIBUTION_LICENSE.match(name):
         return True, name, url
     public = name.lower() in PUBLIC_DOMAIN_LICENSES or name.upper().startswith("PD")
     # Commons warns these values are unreliable for files under several licences,
@@ -82,6 +91,10 @@ def licence(metadata):
     if copyrighted != "false":
         public = False
     return public, name, url
+
+
+def needs_credit(license_name):
+    return bool(ATTRIBUTION_LICENSE.match(license_name or ""))
 
 
 def describe(metadata, file_name):
@@ -127,10 +140,12 @@ def find_image(qid, http):
     if not info:
         raise NoImage(f"Commons has no file named {file_name}.")
     metadata = info.get("extmetadata", {})
-    public, name, url = licence(metadata)
-    if not public:
-        raise NoImage(f"{file_name} is not in the public domain ({name or 'no licence given'}).")
+    allowed, name, url = licence(metadata)
+    if not allowed:
+        raise NoImage(f"{file_name} is not public domain, CC BY or CC BY-SA ({name or 'no licence given'}).")
     title, artist = describe(metadata, file_name)
+    if needs_credit(name) and not artist:
+        raise NoImage(f"{file_name} is under {name}, which needs credit, but its author isn't given.")
     return {
         "file_name": file_name,
         "download_url": info.get("thumburl") or info.get("url"),

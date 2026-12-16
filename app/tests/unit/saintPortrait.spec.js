@@ -25,7 +25,28 @@ describe('saintPortrait', () => {
       alt: 'Hilary of Poitiers: Saint Hilary',
       credit: 'Saint Hilary. Public domain, via Wikimedia Commons',
       source: 'https://commons.wikimedia.org/wiki/File:Hilary.jpg',
+      license: 'Public domain',
+      licenseUrl: '',
     });
+  });
+
+  it('links to a Creative Commons licence', () => {
+    const portrait = saintPortrait(
+      {
+        name: 'Felix',
+        image: {
+          ...image,
+          license: 'CC BY-SA 3.0',
+          license_url: 'https://creativecommons.org/licenses/by-sa/3.0',
+        },
+      },
+      'Felix',
+      'https://api.dailyoffice2019.com/'
+    );
+    expect(portrait.license).toBe('CC BY-SA 3.0');
+    expect(portrait.licenseUrl).toBe(
+      'https://creativecommons.org/licenses/by-sa/3.0'
+    );
   });
 
   it('shows nothing without an approved picture', () => {

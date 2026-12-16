@@ -136,14 +136,35 @@ class FetchTests(SimpleTestCase):
         # The 800px copy, not the original.
         self.assertIn("800px", http.urls[-1])
 
-    def test_leaves_out_copyrighted_pictures(self):
+    def with_licence(self, **values):
         commons = json.loads(json.dumps(COMMONS))
-        info = commons["query"]["pages"]["1"]["imageinfo"][0]
-        info["extmetadata"] = meta(LicenseShortName="CC BY-SA 4.0", Copyrighted="True")
+        commons["query"]["pages"]["1"]["imageinfo"][0]["extmetadata"] = meta(ObjectName="Saint Felix", **values)
+        return commons
+
+    def test_leaves_out_other_licences(self):
         item = commemoration()
+        commons = self.with_licence(LicenseShortName="CC BY-NC-SA 4.0", Copyrighted="True", Artist="Jane Doe")
         self.assertFalse(fetch_image(item, FakeHttp(commons=commons)))
         self.assertFalse(item.image)
-        self.assertIn("not in the public domain (CC BY-SA 4.0)", item.image_note)
+        self.assertIn("not public domain, CC BY or CC BY-SA (CC BY-NC-SA 4.0)", item.image_note)
+
+    def test_keeps_cc_by_sa_with_its_author(self):
+        item = commemoration()
+        commons = self.with_licence(
+            LicenseShortName="CC BY-SA 3.0",
+            LicenseUrl="https://creativecommons.org/licenses/by-sa/3.0",
+            Copyrighted="True",
+            Artist='<a href="//commons.wikimedia.org/wiki/User:Jane">Jane Doe</a>',
+        )
+        self.assertTrue(fetch_image(item, FakeHttp(commons=commons)))
+        self.assertEqual((item.image_license, item.image_artist), ("CC BY-SA 3.0", "Jane Doe"))
+        self.assertEqual(item.image_license_url, "https://creativecommons.org/licenses/by-sa/3.0")
+
+    def test_cc_by_needs_an_author_to_credit(self):
+        item = commemoration()
+        commons = self.with_licence(LicenseShortName="CC BY 2.0", Copyrighted="True", Artist="Unknown author")
+        self.assertFalse(fetch_image(item, FakeHttp(commons=commons)))
+        self.assertIn("needs credit, but its author isn't given", item.image_note)
 
     def test_items_without_an_image(self):
         item = commemoration()
@@ -177,8 +198,21 @@ class LicenceTests(SimpleTestCase):
         self.assertTrue(licence(meta(LicenseShortName="CC0", Copyrighted="True"))[0])
         self.assertTrue(licence(meta(LicenseShortName="No restrictions", Copyrighted="False"))[0])
 
+    def test_attribution_licences(self):
+        for name in ("CC BY-SA 3.0", "CC BY 2.0", "CC BY 4.0", "CC BY-SA 2.0 fr", "CC BY-SA 2.5"):
+            with self.subTest(name=name):
+                self.assertTrue(licence(meta(LicenseShortName=name, Copyrighted="True"))[0])
+
     def test_everything_else(self):
-        for name in ("CC BY-SA 3.0", "CC BY 2.0", "Copyrighted free use", "Fair use", ""):
+        for name in (
+            "CC BY-NC 4.0",
+            "CC BY-ND 2.0",
+            "CC BY-NC-SA 3.0",
+            "Copyrighted free use",
+            "Fair use",
+            "GFDL",
+            "",
+        ):
             with self.subTest(name=name):
                 self.assertFalse(licence(meta(LicenseShortName=name, Copyrighted="True"))[0])
         # Both must agree: "Public domain" with Copyrighted True, or with no flag, is left out.

@@ -47,7 +47,7 @@ class CommemorationSerializer(serializers.Serializer):
     ai_verse_citation = serializers.CharField()
     ai_image_1 = serializers.URLField()
     ai_image_2 = serializers.URLField()
-    # A public-domain picture kept on this site, once approved (see churchcal/saint_images.py).
+    # A freely licensed picture kept on this site, once approved (see churchcal/saint_images.py).
     image = serializers.SerializerMethodField()
 
     date_string = serializers.SerializerMethodField()
