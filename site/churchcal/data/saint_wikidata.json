@@ -1,0 +1,1629 @@
+{
+ "about": "Which Wikidata item each commemoration is, for its public-domain picture (see churchcal/saint_images.py). Matched by uuid (from the live calendar API, December 2026), then by exact name. 'checked' says how: 'death year matches Wikidata' (the year in the name agrees with the item's date of death), 'matched by hand' (chosen by reading the item), or why there is none. Edit freely; the admin's Wikidata ID wins unless --overwrite-ids.",
+ "commemorations": [
+  {
+   "uuid": "ee981324-bc75-4258-89f8-fb0261f61906",
+   "name": "The Circumcision and Holy Name of our Lord Jesus Christ",
+   "wikidata_id": "Q13510036",
+   "wikipedia": "Circumcision of Jesus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "d9555a8f-b053-4bb5-834b-6a5f857a95f4",
+   "name": "Vedanayagam Samuel Azariah, Bishop in South India, Evangelist, 1945",
+   "wikidata_id": "Q1287164",
+   "wikipedia": "Vedanayagam Samuel Azariah",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "68786fb2-a592-434c-952e-13cf6900b2e9",
+   "name": "The Epiphany: The Manifestation of Christ to the Gentiles",
+   "wikidata_id": "Q132001",
+   "wikipedia": "Epiphany (holiday)",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "247ee656-c1da-4a77-8e3c-bb63e55494c1",
+   "name": "William Laud, Archbishop of Canterbury, Martyr, 1645",
+   "wikidata_id": "Q325408",
+   "wikipedia": "William Laud",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "c43b5755-bc4f-4fa7-9853-abc4ab10dc04",
+   "name": "Hilary of Poitiers, Bishop and Teacher of the Faith, 367",
+   "wikidata_id": "Q44344",
+   "wikipedia": "Hilary of Poitiers",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "cec1daa0-3459-4051-a5f6-0ade49632d30",
+   "name": "Kentigern, Missionary to Strathclyde and Cumbria, 603",
+   "wikidata_id": "Q545175",
+   "wikipedia": "Saint Mungo",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "fbc769ae-122b-44d4-a400-e7c2317d031d",
+   "name": "Anthony, Hermit in Egypt, 356",
+   "wikidata_id": "Q170547",
+   "wikipedia": "Anthony the Great",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "f42ed849-a356-46cb-8666-49454dfd83fc",
+   "name": "Confession of Peter the Apostle",
+   "wikidata_id": "Q33923",
+   "wikipedia": "Saint Peter",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "e46461ce-fa9c-4b02-a5c5-5cb112b87e99",
+   "name": "Wulfstan, Bishop of Worcester, 1095",
+   "wikidata_id": "Q1272586",
+   "wikipedia": "Wulfstan (died 1095)",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "4a2896ac-b4e9-4b24-9a4a-c4ad48a1f025",
+   "name": "Fabian, Bishop of Rome and Martyr, 250",
+   "wikidata_id": "Q131159",
+   "wikipedia": "Pope Fabian",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "b814bf94-2786-48a8-b03b-6bf9b5da0fd0",
+   "name": "Agnes, Martyr at Rome, 304",
+   "wikidata_id": "Q210096",
+   "wikipedia": "Agnes of Rome",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "69357775-d1ca-45e6-bded-be8ec7494bbc",
+   "name": "Vincent, Deacon of Saragossa, Martyr, 304",
+   "wikidata_id": "Q318974",
+   "wikipedia": "Vincent of Saragossa",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "5bc9b9ad-5713-4359-a8ba-cae490a3549e",
+   "name": "Conversion of Paul the Apostle",
+   "wikidata_id": "Q901397",
+   "wikipedia": "Conversion of Paul the Apostle",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "5a09a4a1-3ff3-4de6-b84e-1915c7b27b20",
+   "name": "Timothy and Titus, Companions of Paul the Apostle",
+   "wikidata_id": "Q212647",
+   "wikipedia": "Saint Timothy",
+   "checked": "matched by hand; a picture of the first of two saints"
+  },
+  {
+   "uuid": "5a4a712d-86be-49c6-a758-f403472d1c13",
+   "name": "Lydia, Dorcas and Phoebe, Helpers of the Apostles",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "several saints: choose a picture by hand"
+  },
+  {
+   "uuid": "dc5a83e4-0f82-456a-9c28-fd80bc03f990",
+   "name": "Thomas Aquinas, Dominican Friar and Teacher of the Faith, 1274",
+   "wikidata_id": "Q9438",
+   "wikipedia": "Thomas Aquinas",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "a3db7d30-8d81-4e50-ae78-782956912ad4",
+   "name": "Charles, King and Martyr, 1649",
+   "wikidata_id": "Q81506",
+   "wikipedia": "Charles I of England",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "77d4c6bd-91a5-4140-9e03-3fb5210be20d",
+   "name": "Samuel Shoemaker, Priest and Renewer of Society, 1963",
+   "wikidata_id": "Q7408148",
+   "wikipedia": "Sam Shoemaker",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "4211d5b6-6171-434c-811c-f379f6b037d5",
+   "name": "Brigid, Abbess of Kildare, 523",
+   "wikidata_id": "Q80979",
+   "wikipedia": "Brigid of Kildare",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "9a05d063-261c-4b72-9f00-6cb44880c1e0",
+   "name": "The Presentation of Our Lord Jesus Christ in the Temple (Candlemas)",
+   "wikidata_id": "Q152771",
+   "wikipedia": "Presentation of Jesus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "80354745-5210-436e-9c6f-2997a2ec7d53",
+   "name": "Anskar, Bishop of Hamburg and Missionary to Denmark and Sweden, 865",
+   "wikidata_id": "Q110299",
+   "wikipedia": "Ansgar",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "901df4ff-704b-480d-8f73-092100d2b097",
+   "name": "Cornelius the Centurion",
+   "wikidata_id": "Q435987",
+   "wikipedia": "Cornelius the Centurion",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "894e33d3-09bd-4ba5-be6c-5bc7b99189be",
+   "name": "Martyrs of Japan, 1597",
+   "wikidata_id": "Q578963",
+   "wikipedia": "26 Martyrs of Japan",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "e8de5501-3ded-4c6d-b6e5-45fbad6c5f17",
+   "name": "Ash Wednesday",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "286ad963-d325-498c-9e35-7c578a1077d8",
+   "name": "Scholastica, Abbess, 543",
+   "wikidata_id": "Q231300",
+   "wikipedia": "Scholastica",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "a2a1cf55-be96-4d9a-ae32-faa7ab1a7950",
+   "name": "Absalom Jones, First African American Priest, 1818",
+   "wikidata_id": "Q4669651",
+   "wikipedia": "Absalom Jones",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "2f46f06f-1783-463d-b803-793cd3815b5f",
+   "name": "Cyril and Methodius, Apostles to the Slavs, 869, 885",
+   "wikidata_id": "Q239925",
+   "wikipedia": "Cyril and Methodius",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "4c9b49d7-3ad5-4ae6-825e-ee901ac068a0",
+   "name": "Thomas Bray, Priest and Missionary, founder of SPG and SPCK, 1730",
+   "wikidata_id": "Q7787847",
+   "wikipedia": "Thomas Bray",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "3bdb3c4b-7530-432b-96fe-a99f3b37dae2",
+   "name": "Janani Luwum, Archbishop of Uganda and Martyr, 1977",
+   "wikidata_id": "Q1395043",
+   "wikipedia": "Janani Luwum",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "66401f3d-9df6-431a-8db9-3bb22d07bb34",
+   "name": "Martin Luther, Reformer of the Church, 1546",
+   "wikidata_id": "Q9554",
+   "wikipedia": "Martin Luther",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "a9c8bb5e-8c79-4497-923a-b27ddf520bd7",
+   "name": "Polycarp, Bishop of Smyrna, Martyr, 156",
+   "wikidata_id": "Q192371",
+   "wikipedia": "Polycarp",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "630d293d-aec1-411b-91ab-ad1a13aeaddd",
+   "name": "Matthias the Apostle",
+   "wikidata_id": "Q44020",
+   "wikipedia": "Matthias the Apostle",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "b3159083-0471-4ed6-bb58-be57a6f4d129",
+   "name": "George Herbert, Priest and Poet, 1633",
+   "wikidata_id": "Q317887",
+   "wikipedia": "George Herbert",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "b57e546e-d38c-46b3-b90e-e15212d3bc86",
+   "name": "John Cassian, Monk and Teacher of the Faith, 453",
+   "wikidata_id": "Q313795",
+   "wikipedia": "John Cassian",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "298530bb-e11a-4543-b579-d5ded6852f49",
+   "name": "David, Bishop of Menevia, Apostle of Wales, 601",
+   "wikidata_id": "Q331697",
+   "wikipedia": "Saint David",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "da2acb54-a858-4c81-b931-e4ff429973b2",
+   "name": "Chad, Bishop of Lichfield and Missionary, 672",
+   "wikidata_id": "Q742311",
+   "wikipedia": "Chad of Mercia",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "136822aa-2686-40c0-b8b5-32336c3396c2",
+   "name": "John and Charles Wesley, Priests and Reformers of the Church, 1791, 1788",
+   "wikidata_id": "Q213393",
+   "wikipedia": "John Wesley",
+   "checked": "death year matches Wikidata; a picture of the first of two saints"
+  },
+  {
+   "uuid": "a9242b9f-32e7-4081-9a5b-0e6042161f31",
+   "name": "Perpetua and Her Companions, Martyrs at Carthage, 203",
+   "wikidata_id": "Q771956",
+   "wikipedia": "Perpetua and Felicity",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "235788ce-292f-4aa6-8e72-d2df3931bd00",
+   "name": "Felix, Bishop and Missionary to the Angles, 647",
+   "wikidata_id": "Q1357293",
+   "wikipedia": "Felix of Burgundy",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "48e876c9-09cf-4a6b-b1cd-3af64e6ef71e",
+   "name": "Robert Machray, First Primate of Canada, 1904",
+   "wikidata_id": "Q7347251",
+   "wikipedia": "Robert Machray (bishop)",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "0f05c345-555c-40cb-a7fb-ff970eef577c",
+   "name": "Gregory the Great, Bishop of Rome and Teacher of the Faith, 604",
+   "wikidata_id": "Q42827",
+   "wikipedia": "Pope Gregory I",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "bff193cb-f736-4408-b4f5-c3c334c08188",
+   "name": "Patrick, Bishop and Apostle to the Irish, 461",
+   "wikidata_id": "Q165479",
+   "wikipedia": "Saint Patrick",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "a737aac9-e647-42c1-9eac-5dbfd3e57ed8",
+   "name": "Cyril, Bishop of Jerusalem and Teacher of the Faith, 386",
+   "wikidata_id": "Q298654",
+   "wikipedia": "Cyril of Jerusalem",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "f4f7e23d-756d-499d-a946-b7df8f527490",
+   "name": "Joseph, Husband of the Virgin Mary and Guardian of Jesus",
+   "wikidata_id": "Q128267",
+   "wikipedia": "Saint Joseph",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "5b7f6f19-24bb-455a-a2de-6bd14c1f08b9",
+   "name": "Cuthbert, Bishop-Abbot of Lindisfarne and Missionary, 687",
+   "wikidata_id": "Q504518",
+   "wikipedia": "Cuthbert",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "56331757-e54f-48cd-8b81-1e3040ff3388",
+   "name": "Thomas Cranmer, Archbishop of Canterbury and Martyr, 1556",
+   "wikidata_id": "Q199894",
+   "wikipedia": "Thomas Cranmer",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "ded319d4-3f92-40c8-8c40-1554905df33f",
+   "name": "Monday of Holy Week",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "1d5f5c81-1ba2-4f71-a4a7-f6b4a3e9017a",
+   "name": "James DeKoven, Priest, 1879",
+   "wikidata_id": "Q6132458",
+   "wikipedia": "James DeKoven",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "5d4fb9d3-7a7f-4546-bad2-dae390c29ebf",
+   "name": "Tuesday of Holy Week",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "730a48a2-cd85-4f43-af84-e669b6c8450f",
+   "name": "Gregory the Illuminator, Missionary to Armenia, 333",
+   "wikidata_id": "Q309953",
+   "wikipedia": "Gregory the Illuminator",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "c5107a0b-c465-45c3-ade5-76f2ad3e0e7f",
+   "name": "Wednesday of Holy Week",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "f61965e0-957d-4012-9400-325fddf09c6e",
+   "name": "Maundy Thursday",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "78cf5396-e482-4c83-97a0-846cd9708354",
+   "name": "Good Friday",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "35b16cf9-1440-46cb-a16c-59f96d20e41e",
+   "name": "Holy Saturday",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "e5157d95-729c-4bb2-ab3a-33df91e8dd5b",
+   "name": "Charles Henry Brent, Bishop and Missionary to the Philippines, 1929",
+   "wikidata_id": "Q5075765",
+   "wikipedia": "Charles Brent",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "4ee5ac20-e69a-40a6-801b-3bab301391e6",
+   "name": "Easter Day",
+   "wikidata_id": "Q51624",
+   "wikipedia": "Resurrection of Jesus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "ad445f50-390b-4355-9e76-9b5487e97274",
+   "name": "Monday of Easter Week",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "6e4ee662-0e49-4860-87dc-6921b5e6c776",
+   "name": "John Keble, Priest, Reformer of the Church, 1866",
+   "wikidata_id": "Q955187",
+   "wikipedia": "John Keble",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "4f283da7-dce6-4e0e-9358-c6c9b54989b0",
+   "name": "Tuesday of Easter Week",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "ce357965-2d36-46d6-822e-4990028563e6",
+   "name": "Wednesday of Easter Week",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "e6f39e9b-c65a-416e-90ba-4cd2db9c60b0",
+   "name": "John Donne, Priest and Poet, 1631",
+   "wikidata_id": "Q140412",
+   "wikipedia": "John Donne",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "e5ea058b-7219-45f9-8265-4a81e75a1d9d",
+   "name": "Thursday of Easter Week",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "77f9c243-0f80-472b-948f-687ca2eb5dd5",
+   "name": "Frederick Denison Maurice, Priest and Renewer of Society, 1872",
+   "wikidata_id": "Q961022",
+   "wikipedia": "F. D. Maurice",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "f56eac74-09c1-44b6-a6f5-0e5762fb1d23",
+   "name": "Friday of Easter Week",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "b4287c03-e2fd-48cc-950a-9a0cc286f228",
+   "name": "Henry Budd, First Native Priest in Canada, 1850",
+   "wikidata_id": "Q16065306",
+   "wikipedia": "Henry Budd",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "4266c9a5-a483-4689-8fdd-d70cfb152a6b",
+   "name": "Saturday of Easter Week",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "f6e5c1df-3f32-42e9-9808-6dfb56f7ac33",
+   "name": "James Lloyd Breck, Priest and Missionary, 1879",
+   "wikidata_id": "Q15457290",
+   "wikipedia": "James Lloyd Breck",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "2ffb2f22-c45f-46f4-9f3e-457bfc700ca3",
+   "name": "Martin Luther King, Jr., Renewer of Society, 1968",
+   "wikidata_id": "Q8027",
+   "wikipedia": "Martin Luther King Jr.",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "4c193117-0c24-4958-b773-1119adcd37d3",
+   "name": "The Annunciation of our Lord Jesus Christ to the Virgin Mary",
+   "wikidata_id": "Q154326",
+   "wikipedia": "Annunciation",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "8f3f398b-f5cf-49ea-bf68-ef8d030ea194",
+   "name": "Tikhon, Bishop and Ecumenist, 1925",
+   "wikidata_id": "Q469801",
+   "wikipedia": "Patriarch Tikhon of Moscow",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "12f0c00a-9b2f-460e-9f3a-c2796bbd1ca1",
+   "name": "William Augustus Muhlenberg, Priest, Reformer of the Church and Society, 1877",
+   "wikidata_id": "Q3568401",
+   "wikipedia": "William Augustus Muhlenberg",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "484b24b3-a0e5-443e-b6a4-8af78770d081",
+   "name": "William Law, Priest and Teacher of the Faith, 1761",
+   "wikidata_id": "Q3177480",
+   "wikipedia": "William Law",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "afec4331-26d5-4966-8f0c-ff070ce1aff8",
+   "name": "George Augustus Selwyn, Bishop and Missionary to New Zealand, 1878",
+   "wikidata_id": "Q3655327",
+   "wikipedia": "George Selwyn (bishop of New Zealand)",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "09138c11-c6c4-437a-844f-d49eccd51744",
+   "name": "Adoniram Judson, Missionary to Burma, 1850",
+   "wikidata_id": "Q366131",
+   "wikipedia": "Adoniram Judson",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "87622282-3d51-40ea-9b36-082efd6a5d6d",
+   "name": "Alphege, Archbishop of Canterbury and Martyr, 1012",
+   "wikidata_id": "Q1262465",
+   "wikipedia": "Ælfheah of Canterbury",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "b9aac5e7-b519-4ed6-b510-44bc7b1f516a",
+   "name": "Anselm, Archbishop of Canterbury and Teacher of the Faith, 1109",
+   "wikidata_id": "Q43939",
+   "wikipedia": "Anselm of Canterbury",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "116a412f-9f88-4cb1-844c-d23c03589a2e",
+   "name": "George, Martyr, c. 304",
+   "wikidata_id": "Q48438",
+   "wikipedia": "Saint George",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "c16f1e31-1d6f-4d58-b94c-0987223fc9c4",
+   "name": "Arthur Michael Ramsey, Archbishop of Canterbury, Ecumenist and Teacher of the Faith, 1988",
+   "wikidata_id": "Q336569",
+   "wikipedia": "Michael Ramsey",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "058168c0-e381-4920-984e-946fbe42d8a7",
+   "name": "Mark the Evangelist",
+   "wikidata_id": "Q31966",
+   "wikipedia": "Mark the Evangelist",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "ebb0bd67-ea71-4ef0-932a-d8cae83864ac",
+   "name": "Catherine of Siena, Reformer of the Church, 1380",
+   "wikidata_id": "Q229190",
+   "wikipedia": "Catherine of Siena",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "0eb91c0c-a038-4e17-ad2b-2d05009250c5",
+   "name": "Philip and James, Apostles",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "two saints: choose a picture by hand"
+  },
+  {
+   "uuid": "2842fb36-b3fb-422e-9750-1931c91abecd",
+   "name": "Athanasius, Bishop of Alexandria and Teacher of the Faith, 373",
+   "wikidata_id": "Q44024",
+   "wikipedia": "Athanasius of Alexandria",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "2efe0f14-fb77-4792-973d-a0062e218e1d",
+   "name": "Ascension Day",
+   "wikidata_id": "Q5686605",
+   "wikipedia": "Ascension of Jesus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "1d99aa70-842e-4607-bb18-b7480a6f3896",
+   "name": "Julian of Norwich, Anchoress, c. 1417",
+   "wikidata_id": "Q236699",
+   "wikipedia": "Julian of Norwich",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "e66403bb-794f-40bb-ac5b-49801e242e26",
+   "name": "Gregory of Nazianzus, Bishop of Constantinople and Teacher of the Faith, 389",
+   "wikidata_id": "Q44011",
+   "wikipedia": "Gregory of Nazianzus",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "8be67e6b-269b-4b7a-b277-94f0996eea00",
+   "name": "Pachomius, Abbot of Tabennisi, 346",
+   "wikidata_id": "Q298698",
+   "wikipedia": "Pachomius the Great",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "7b109e58-e5d5-41fc-b9fb-a028d96ffa0f",
+   "name": "The Day of Pentecost: Whitsunday",
+   "wikidata_id": "Q39864",
+   "wikipedia": "Pentecost",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "e4ea6df2-26d5-46e9-b2e1-e7fbd2901fc7",
+   "name": "The Martyrs of the Sudan, 2011",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "several saints: choose a picture by hand"
+  },
+  {
+   "uuid": "c1a001e9-bdb5-4920-a1f3-03a066639ff2",
+   "name": "Dunstan, Archbishop of Canterbury and Reformer of the Church, 988",
+   "wikidata_id": "Q332130",
+   "wikipedia": "Dunstan",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "b774af75-da34-4826-b516-82a99eedca33",
+   "name": "Alcuin, Deacon and Abbot of Tours, 804",
+   "wikidata_id": "Q154332",
+   "wikipedia": "Alcuin",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "d43c5f38-9228-48e1-bcf8-7c1009f04148",
+   "name": "Helena, Mother of Constantine, Protector of the Holy Places, 330",
+   "wikidata_id": "Q170164",
+   "wikipedia": "Helena, mother of Constantine I",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "29ef5f2d-99cd-4f87-9c7b-050b57829135",
+   "name": "Trinity Sunday",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "two saints: choose a picture by hand"
+  },
+  {
+   "uuid": "46686c86-7a73-4951-b753-5ae77fa579b8",
+   "name": "Jackson Kemper, First Missionary Bishop in the United States, 1870",
+   "wikidata_id": "Q6117197",
+   "wikipedia": "Jackson Kemper",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "b5648d6e-d1bb-46ff-ae44-af91d598b19a",
+   "name": "Bede the Venerable, Priest and Monk of Jarrow, 735",
+   "wikidata_id": "Q154938",
+   "wikipedia": "Bede",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "24fcfcc0-40a3-47b0-840c-1dea2bec70ed",
+   "name": "Augustine, First Archbishop of Canterbury and Missionary, 605",
+   "wikidata_id": "Q32520",
+   "wikipedia": "Augustine of Canterbury",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "7a9f0bbb-4c90-4aa6-889f-6114a5254fd1",
+   "name": "John Calvin, Reformer of the Church, 1564",
+   "wikidata_id": "Q37577",
+   "wikipedia": "John Calvin",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "d891b624-4700-4126-9c56-bffac3eea4ae",
+   "name": "Josephine Butler, Renewer of Society, 1906",
+   "wikidata_id": "Q225863",
+   "wikipedia": "Josephine Butler",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "35854037-dc34-4890-9b43-8a4aae9a1e49",
+   "name": "The Visitation of the Virgin Mary to Elizabeth and Zechariah",
+   "wikidata_id": "Q691810",
+   "wikipedia": "Visitation (Christianity)",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "1646d0d0-7718-445c-b06c-44d09599b57c",
+   "name": "Memorial Day (United States)",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "7cd979be-a449-4b6f-8cc8-61df4b8c1fd8",
+   "name": "Justin, Teacher of the Faith and Martyr at Rome, c. 165",
+   "wikidata_id": "Q185117",
+   "wikipedia": "Justin Martyr",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "5eccdcb2-9443-404c-a36d-41d9d595f90f",
+   "name": "Blandina and Her Companions, Martyrs at Lyons, 177",
+   "wikidata_id": "Q455195",
+   "wikipedia": "Blandina",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "5bb2a686-8d69-4a14-a2fc-ca40e450506f",
+   "name": "The Martyrs of Uganda, 1886, 1977",
+   "wikidata_id": "Q1094107",
+   "wikipedia": "Uganda Martyrs",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "24892a1a-9b23-4790-9415-26f5bb1f04e9",
+   "name": "John XXIII, Bishop of Rome, Ecumenist, and Reformer of the Church, 1963",
+   "wikidata_id": "Q23873",
+   "wikipedia": "Pope John XXIII",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "f2d48123-49d7-4287-b511-a717b490359e",
+   "name": "Boniface, Archbishop of Mainz, Missionary to the Germans, Martyr, 754",
+   "wikidata_id": "Q160445",
+   "wikipedia": "Saint Boniface",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "53394d26-0019-400d-8713-524b5687586b",
+   "name": "William Grant Broughton, Bishop and Missionary to Australia, 1853",
+   "wikidata_id": "Q8005995",
+   "wikipedia": "William Grant Broughton",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "82c19b54-348e-44ab-a6fa-f43f2d691b89",
+   "name": "Thomas Ken, Bishop of Bath and Wells, Non-juror, 1711",
+   "wikidata_id": "Q2361032",
+   "wikipedia": "Thomas Ken",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "6039eb8e-152b-46ff-a402-5713946e762f",
+   "name": "Columba, Abbot of Iona and Missionary to the Scots, 597",
+   "wikidata_id": "Q236326",
+   "wikipedia": "Columba",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "ce3d55ea-3a27-42fd-8774-c855561ba80b",
+   "name": "Ephrem of Edessa, Deacon and Teacher of the Faith, 373",
+   "wikidata_id": "Q200608",
+   "wikipedia": "Ephrem the Syrian",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "8fe3e6d2-b78b-4b6d-bddd-0480a941a1e1",
+   "name": "Barnabas the Apostle",
+   "wikidata_id": "Q185856",
+   "wikipedia": "Barnabas",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "7769c9a4-0bad-42fb-bd7a-8854ed258887",
+   "name": "Basil the Great, Bishop of Caesarea and Teacher of the Faith, 379",
+   "wikidata_id": "Q44258",
+   "wikipedia": "Basil of Caesarea",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "860bc4f1-1ed8-41fd-bcac-9bc4b20b5352",
+   "name": "Evelyn Underhill, Teacher of the Faith, 1941",
+   "wikidata_id": "Q454734",
+   "wikipedia": "Evelyn Underhill",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "e6ed7a02-8fc3-4e3d-aff5-dff914c045f6",
+   "name": "Bernard Mizeki, Catechist and Martyr in Rhodesia, 1896",
+   "wikidata_id": "Q4893444",
+   "wikipedia": "Bernard Mizeki",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "33b9f1a6-b9d0-4523-aff7-102709629dde",
+   "name": "Sundar Singh, Evangelist in India and Teacher of the Faith, 1929",
+   "wikidata_id": "Q962620",
+   "wikipedia": "Sundar Singh",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "bc0c81aa-71f4-4c1d-9d8b-fb71979d09cd",
+   "name": "Alban, First Martyr of Britain, c. 250",
+   "wikidata_id": "Q312982",
+   "wikipedia": "Saint Alban",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "9cc85cd8-3521-48d1-a8b0-25db472cca1d",
+   "name": "The Nativity of John the Baptist",
+   "wikidata_id": "Q3870479",
+   "wikipedia": "Nativity of John the Baptist",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "04a270ca-0c7c-4138-9a2a-d608c9dd5c6a",
+   "name": "Cyril of Alexandria, Bishop and Teacher of the Faith, 444",
+   "wikidata_id": "Q44079",
+   "wikipedia": "Cyril of Alexandria",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "1ca0f212-c9c1-4320-b2a8-b6a8350e8659",
+   "name": "Irenaeus, Bishop of Lyons and Teacher of the Faith, 200",
+   "wikidata_id": "Q182123",
+   "wikipedia": "Irenaeus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "694d5d07-1607-43dd-b69b-58a077925f7a",
+   "name": "Peter and Paul, Apostles",
+   "wikidata_id": "Q153043",
+   "wikipedia": "Feast of Saints Peter and Paul",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "345b2a7d-8f89-4f53-9177-d7cb01863341",
+   "name": "Canada Day (Canada)",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "9a73d1b0-c092-4f70-8073-5bb0ac1908d2",
+   "name": "Independence Day (United States)",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "a25adb5c-f968-4f8f-ae06-ed2702ffb560",
+   "name": "Benedict of Nursia, Abbot of Monte Cassino, c. 550",
+   "wikidata_id": "Q44265",
+   "wikipedia": "Benedict of Nursia",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "c3c15f6d-03a7-494a-b02a-6d0709a8abc8",
+   "name": "Nathan Söderblom, Archbishop of Uppsala and Ecumenist, 1931",
+   "wikidata_id": "Q159723",
+   "wikipedia": "Nathan Söderblom",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "5822cc6e-5387-49b1-95c2-2edcc157b50f",
+   "name": "Olga and Vladimir, Patrons of the Church in Russia, 969, 1016",
+   "wikidata_id": "Q193198",
+   "wikipedia": "Olga of Kiev",
+   "checked": "death year matches Wikidata; a picture of the first of two saints"
+  },
+  {
+   "uuid": "458e3059-f4c5-4f33-a1ee-7ec89fceb4b9",
+   "name": "William White, Bishop of Pennsylvania and First Primate of the Church in the USA, 1836",
+   "wikidata_id": "Q1805660",
+   "wikipedia": "William White",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "b881bf27-c035-48ed-9d9d-4b903dc57e47",
+   "name": "Macrina, Nun and Teacher of the Faith, 379",
+   "wikidata_id": "Q239081",
+   "wikipedia": "Macrina the Younger",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "9be6eba6-c7b1-4d04-9b3e-839eb8d4135a",
+   "name": "Gregory, Bishop of Nyssa and Teacher of the Faith, 396",
+   "wikidata_id": "Q191734",
+   "wikipedia": "Gregory of Nyssa",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "27e46403-74fa-46fb-9747-af6c6be0bbf1",
+   "name": "Margaret of Antioch, Martyr, 4th c.",
+   "wikidata_id": "Q297742",
+   "wikipedia": "Margaret the Virgin",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "089a8eb2-c51b-41ad-89c6-e6e050fe6305",
+   "name": "Mary Magdalene",
+   "wikidata_id": "Q63070",
+   "wikipedia": "Mary Magdalene",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "06af94b9-25bb-4521-a385-951f1f63d799",
+   "name": "Thomas à Kempis, Priest and Teacher of the Faith, 1471",
+   "wikidata_id": "Q220976",
+   "wikipedia": "Thomas à Kempis",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "e830035b-f583-4cdb-9bf9-7ce93e023ffe",
+   "name": "James the Elder, Apostle",
+   "wikidata_id": "Q43999",
+   "wikipedia": "James the Great",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "4bae884b-5eb0-402c-a4fa-e13fd03b1e45",
+   "name": "The Parents of the Virgin Mary",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "several saints: choose a picture by hand"
+  },
+  {
+   "uuid": "ed3f6292-43bf-4886-be19-29baf6d668e1",
+   "name": "William Reed Huntington, Priest and Ecumenist, 1909",
+   "wikidata_id": "Q8017439",
+   "wikipedia": "William Reed Huntington",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "ccfd6088-cb41-402c-a503-c252aaa9676a",
+   "name": "Lazarus, Mary and Martha of Bethany, Companions of our Lord",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "several saints: choose a picture by hand"
+  },
+  {
+   "uuid": "89b055ee-2205-43b3-b07c-1ce99dc5ff5f",
+   "name": "William Wilberforce, Renewer of Society, 1833",
+   "wikidata_id": "Q207672",
+   "wikipedia": "William Wilberforce",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "23dc6907-51aa-4b12-b8b9-92699c5eb59e",
+   "name": "Joseph of Arimathea",
+   "wikidata_id": "Q271474",
+   "wikipedia": "Joseph of Arimathea",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "5f12abfe-6e87-4009-9398-2b9a8f4f816e",
+   "name": "Oswald, King of Northumbria and Martyr, 642",
+   "wikidata_id": "Q336016",
+   "wikipedia": "Oswald of Northumbria",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "7243efdb-73eb-4f91-9b3c-5cbe20bd04e9",
+   "name": "The Transfiguration of Our Lord Jesus Christ",
+   "wikidata_id": "Q201201",
+   "wikipedia": "Transfiguration of Jesus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "6b65f2d2-0059-488c-a0c7-b61ff15fbb0a",
+   "name": "John Mason Neale, Priest and Reformer of the Church, 1866",
+   "wikidata_id": "Q246018",
+   "wikipedia": "John Mason Neale",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "afb5c622-36e0-4534-baab-b06efc377cb7",
+   "name": "Dominic, Priest and Friar, 1221",
+   "wikidata_id": "Q44091",
+   "wikipedia": "Dominic de Guzmán",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "0695e3e4-90b1-4500-8b12-354e448bb15d",
+   "name": "Herman, Monk and Missionary to the Native Alaskans, 1837",
+   "wikidata_id": "Q2469151",
+   "wikipedia": "Herman of Alaska",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "2aa3195f-eb1d-4628-b8f7-8a7b5da46c71",
+   "name": "Laurence, Deacon and Martyr at Rome, 258",
+   "wikidata_id": "Q17590",
+   "wikipedia": "Saint Lawrence",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "359c5c77-efc0-42dc-b35e-e0133088daf8",
+   "name": "Clare, Abbess of Assisi, 1253",
+   "wikidata_id": "Q191107",
+   "wikipedia": "Clare of Assisi",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "d74e83ca-60bd-446b-90ce-5a69bb1ce35c",
+   "name": "Charles Inglis, First Bishop of Canada, 1787",
+   "wikidata_id": "Q5079283",
+   "wikipedia": "Charles Inglis (bishop)",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "6ba853e9-4df9-4377-b702-f13ba8783633",
+   "name": "Jeremy Taylor, Bishop of Down and Connor and Teacher of the Faith, 1667",
+   "wikidata_id": "Q669076",
+   "wikipedia": "Jeremy Taylor",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "8813ee98-c53d-4b13-a533-4d622bd794e0",
+   "name": "Roger Schutz, Monk of Taizé and Ecumenist, 2005",
+   "wikidata_id": "Q123134",
+   "wikipedia": "Brother Roger",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "19973eea-02b0-434c-9077-1119274326b2",
+   "name": "The Virgin Mary, Mother of our Lord Jesus Christ",
+   "wikidata_id": "Q345",
+   "wikipedia": "Mary, mother of Jesus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "2db697e4-aef8-4eb6-8821-8475b5872dfc",
+   "name": "Bernard, Abbot of Clairvaux and Teacher of the Faith, 1153",
+   "wikidata_id": "Q188411",
+   "wikipedia": "Bernard of Clairvaux",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "16238bb7-906e-4b35-93b9-76dcdf034925",
+   "name": "Jonathan Myrick Daniels, Martyr, 1965",
+   "wikidata_id": "Q15521711",
+   "wikipedia": "Jonathan Daniels",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "7db45cac-c7af-41c6-8acc-cac989909033",
+   "name": "Bartholomew the Apostle",
+   "wikidata_id": "Q43982",
+   "wikipedia": "Bartholomew the Apostle",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "2afe30ca-5d98-494f-9a8f-3709f13f7c56",
+   "name": "Louis, King of France, 1270",
+   "wikidata_id": "Q346",
+   "wikipedia": "Louis IX of France",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "678fe273-9213-40d5-839f-75d46f824354",
+   "name": "Monica, Mother of Augustine of Hippo, 387",
+   "wikidata_id": "Q234689",
+   "wikipedia": "Saint Monica",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "880c2cd6-726d-43b7-99ac-e375e4d0d64b",
+   "name": "Augustine, Bishop of Hippo and Teacher of the Faith, 430",
+   "wikidata_id": "Q8018",
+   "wikipedia": "Augustine of Hippo",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "11e81961-d16d-40bd-8f62-21613f5b22a3",
+   "name": "The Beheading of John the Baptist",
+   "wikidata_id": "Q2511873",
+   "wikipedia": "Beheading of John the Baptist",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "6052bebe-8b9b-47cd-bc16-dc1a980bebe7",
+   "name": "Charles Chapman Grafton, Bishop of Fond du Lac and Ecumenist, 1912",
+   "wikidata_id": "Q5076201",
+   "wikipedia": "Charles Chapman Grafton",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "eed48e62-daef-4ec4-bf28-39bc7c2fedf0",
+   "name": "Aidan, Abbot-Bishop of Lindisfarne, Missionary to Northumbria, 651",
+   "wikidata_id": "Q132148",
+   "wikipedia": "Aidan of Lindisfarne",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "312019ee-129d-4cdb-9605-b1c4326e58d8",
+   "name": "The Martyrs of Papua New Guinea, 1901 and 1942",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "several saints: choose a picture by hand"
+  },
+  {
+   "uuid": "589fdfe7-49f7-4a79-8e8f-9363d73eb9d5",
+   "name": "Birinus, Bishop of Dorchester and Evangelist to Wessex, 650",
+   "wikidata_id": "Q741447",
+   "wikipedia": "Birinus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "32360de9-1082-4959-96f4-b6f979090d1b",
+   "name": "Mother Teresa of Calcutta, Renewer of Society, 1997",
+   "wikidata_id": "Q30547",
+   "wikipedia": "Mother Teresa",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "d6e4c517-3fcc-4b6a-b1e1-d892b5e77282",
+   "name": "Allen Gardiner, Missionary and Founder of SAMS, 1851",
+   "wikidata_id": "Q330853",
+   "wikipedia": "Allen Francis Gardiner",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "a362274e-86ee-4d15-b211-24e99b727a24",
+   "name": "Hannah More, Renewer of Society, 1833",
+   "wikidata_id": "Q25880",
+   "wikipedia": "Hannah More",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "b450e6cf-0b8c-49ab-85f8-c3b27514dfa8",
+   "name": "Constance and Her Companions, Martyrs of Memphis, 1878",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "several saints: choose a picture by hand"
+  },
+  {
+   "uuid": "bb93ab86-af60-417a-b543-fd0c048eb1da",
+   "name": "Alexander Crummell, Priest and Missionary to Liberia, 1898",
+   "wikidata_id": "Q1766103",
+   "wikipedia": "Alexander Crummell",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "285a8aa7-88d2-48e0-ac61-572b10c7dca7",
+   "name": "John Henry Hobart, Bishop of New York and Reformer of the Church, 1830",
+   "wikidata_id": "Q15525010",
+   "wikipedia": "John Henry Hobart",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "fd36bd22-e25f-4a24-bbc4-c5159a4901aa",
+   "name": "John Chrysostom, Bishop of Constantinople and Teacher of the Faith, 407",
+   "wikidata_id": "Q43706",
+   "wikipedia": "John Chrysostom",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "5d872dd1-4589-478a-881c-4888aec979aa",
+   "name": "Holy Cross Day",
+   "wikidata_id": "Q815520",
+   "wikipedia": "Feast of the Cross",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "0d096c97-a977-45f0-b4aa-423331c334fd",
+   "name": "Cyprian, Bishop of Carthage and Martyr, 258",
+   "wikidata_id": "Q190240",
+   "wikipedia": "Cyprian",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "63a30610-764b-4304-acfb-b103192c5c2d",
+   "name": "Ninian, Bishop of Galloway and Missionary to the Picts, 432",
+   "wikidata_id": "Q1269112",
+   "wikipedia": "Ninian",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "b9bb8984-fda5-4aa4-8fae-2a19560a53bc",
+   "name": "Edward Bouverie Pusey, Priest and Teacher of the Faith, 1882",
+   "wikidata_id": "Q725186",
+   "wikipedia": "Edward Bouverie Pusey",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "6e56fa0b-36e0-4a0d-ac70-0a1c95ef5d54",
+   "name": "Theodore of Tarsus, Archbishop of Canterbury, 690",
+   "wikidata_id": "Q504529",
+   "wikipedia": "Theodore of Tarsus",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "9b934fb2-0d2d-479d-9673-93990a3a5140",
+   "name": "John Coleridge Patteson, Bishop of Melanesia and His Companions, Martyrs, 1871",
+   "wikidata_id": "Q6037310",
+   "wikipedia": "John Patteson (bishop)",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "4f48035b-fe94-43ad-a4b4-c83d2721a525",
+   "name": "Matthew, Apostle and Evangelist",
+   "wikidata_id": "Q43600",
+   "wikipedia": "Matthew the Apostle",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "98b380e3-9349-426f-861d-022c694265bb",
+   "name": "Sergius, Monk and Reformer of the Church in Russia, 1392",
+   "wikidata_id": "Q312899",
+   "wikipedia": "Sergius of Radonezh",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "393c1ea8-efb1-4a2d-8b55-dbc2393dbcc0",
+   "name": "Lancelot Andrewes, Bishop of Winchester and Teacher of the Faith, 1626",
+   "wikidata_id": "Q1801816",
+   "wikipedia": "Lancelot Andrewes",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "55b172a1-94dd-4f9d-ae9f-27daec7d9f7e",
+   "name": "Wilson Carlile, Founder of the Church Army, 1942",
+   "wikidata_id": "Q8023004",
+   "wikipedia": "Wilson Carlile",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "d4f1a799-d0fa-4b92-b67b-bc9a7e3eca62",
+   "name": "Holy Michael and All Angels",
+   "wikidata_id": "Q45581",
+   "wikipedia": "Michael (archangel)",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "2a4fc880-64d3-45e0-8e64-3a18cea95d8d",
+   "name": "Jerome, Monk of Bethlehem and Translator of the Bible, 420",
+   "wikidata_id": "Q44248",
+   "wikipedia": "Jerome",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "530d65f5-0c6d-45f3-8dfa-3526f84fb561",
+   "name": "Remigius, Bishop of Reims and Missionary to the Franks, 533",
+   "wikidata_id": "Q2780687",
+   "wikipedia": "Remigius",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "e450766b-29e9-4d91-9eea-003c18db174e",
+   "name": "Francis of Assisi, Friar and Deacon, Reformer of the Church, 1226",
+   "wikidata_id": "Q676555",
+   "wikipedia": "Francis of Assisi",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "54a1c6b6-e2a8-4452-a2f6-5977b3b913e6",
+   "name": "William Tyndale, Priest, Translator of the Bible and Martyr, 1536",
+   "wikidata_id": "Q219639",
+   "wikipedia": "William Tyndale",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "ac0c6c50-ce13-4b6c-8018-6335c9ba9970",
+   "name": "Robert Grosseteste, Bishop of Lincoln, 1253",
+   "wikidata_id": "Q256541",
+   "wikipedia": "Robert Grosseteste",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "272842d3-ab3f-441b-97c4-fcf68783c3a5",
+   "name": "Paulinus, Bishop of York and Missionary, 644",
+   "wikidata_id": "Q506645",
+   "wikipedia": "Paulinus of York",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "526f8368-71d7-4dd6-922e-8dab05bb8e1a",
+   "name": "Thanksgiving Day (Canada)",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "19acffb2-6a68-401b-adef-f71dc6953f86",
+   "name": "Philip, Deacon and Evangelist",
+   "wikidata_id": "Q508571",
+   "wikipedia": "Philip the Evangelist",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "26c5340c-27f0-47f9-957c-c29d142f4c94",
+   "name": "Elizabeth Fry, Renewer of Society, 1845",
+   "wikidata_id": "Q271477",
+   "wikipedia": "Elizabeth Fry",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "c57d389f-a21d-4097-8b4d-0b30946b7f23",
+   "name": "Edward the Confessor, King of England, 1066",
+   "wikidata_id": "Q130005",
+   "wikipedia": "Edward the Confessor",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "3493171d-cd02-414b-816a-c8bc84b0b840",
+   "name": "Samuel Isaac Joseph Schereschewsky, Bishop of Shanghai, 1906",
+   "wikidata_id": "Q504044",
+   "wikipedia": "Samuel Isaac Joseph Schereschewsky",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "31073696-d737-4dff-82b6-cc5117f07621",
+   "name": "Teresa of Ávila, Nun and Reformer of the Church, 1582",
+   "wikidata_id": "Q174880",
+   "wikipedia": "Teresa of Ávila",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "638f455f-f10c-49db-bb7c-ccfbfdb275a2",
+   "name": "Hugh Latimer and Nicholas Ridley, Bishops and Martyrs, 1555",
+   "wikidata_id": "Q710046",
+   "wikipedia": "Hugh Latimer",
+   "checked": "death year matches Wikidata; a picture of the first of two saints"
+  },
+  {
+   "uuid": "c540dff9-3492-44c0-82dc-11f736fdec8e",
+   "name": "Ignatius, Bishop of Antioch and Martyr, ca. 115",
+   "wikidata_id": "Q44170",
+   "wikipedia": "Ignatius of Antioch",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "135c2559-fc46-463b-9885-67a3a2c821d6",
+   "name": "Luke the Evangelist and Companion of Paul",
+   "wikidata_id": "Q128538",
+   "wikipedia": "Luke the Evangelist",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "d49943b0-1649-402f-93a7-4a3ccba4efaf",
+   "name": "Henry Martyn, Priest and Missionary to India and Persia, 1812",
+   "wikidata_id": "Q5725537",
+   "wikipedia": "Henry Martyn",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "6795b674-3ab9-4e9c-be64-dbdf3fa7c283",
+   "name": "James of Jerusalem, Bishop and Martyr, Brother of our Lord",
+   "wikidata_id": "Q26925",
+   "wikipedia": "James, brother of Jesus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "47828a51-d8c0-4d6d-90fa-586c36ce9d05",
+   "name": "Alfred the Great, King of the West Saxons and Reformer of the Church, 899",
+   "wikidata_id": "Q83476",
+   "wikipedia": "Alfred the Great",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "ffe22f69-3bfe-4388-8f01-532acedd93ac",
+   "name": "Simon and Jude, Apostles",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "two saints: choose a picture by hand"
+  },
+  {
+   "uuid": "208fa5c5-9b08-4935-9636-88d2d46078c9",
+   "name": "James Hannington, Bishop of Eastern Equatorial Africa and His Companions, Martyrs, 1885",
+   "wikidata_id": "Q706635",
+   "wikipedia": "James Hannington",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "49e3563f-9dde-463e-9d70-3ab7f3956afa",
+   "name": "All Saints' Day",
+   "wikidata_id": "Q587",
+   "wikipedia": "All Saints' Day",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "4606f256-23b5-46d7-8c15-0a1f7bd2e18c",
+   "name": "Commemoration of the Faithful Departed",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "df09fbdd-10ee-4115-91c6-f1759b71d4b5",
+   "name": "Richard Hooker, Priest and Teacher of the Faith, 1600",
+   "wikidata_id": "Q443783",
+   "wikipedia": "Richard Hooker",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "fdbe0057-b9d3-4ef3-9e36-3231dc37351f",
+   "name": "Elizabeth and Zechariah, Parents of John the Baptist",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "several saints: choose a picture by hand"
+  },
+  {
+   "uuid": "73bbc0fb-ba76-4e6e-b140-d32a103be617",
+   "name": "William Temple, Archbishop of Canterbury and Teacher of the Faith, 1944",
+   "wikidata_id": "Q336315",
+   "wikipedia": "William Temple (bishop)",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "78719cdb-eb4d-43ef-b905-4c659e7d1af5",
+   "name": "Willibrord, Archbishop of Utrecht and Missionary to Frisia, 739",
+   "wikidata_id": "Q160714",
+   "wikipedia": "Willibrord",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "7b7d93b9-06ed-4206-88d2-9bede3bf119e",
+   "name": "Leo the Great, Bishop of Rome and Teacher of the Faith, 461",
+   "wikidata_id": "Q43954",
+   "wikipedia": "Pope Leo I",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "847fba95-6f23-401c-8823-dcd6bcc3625d",
+   "name": "Remembrance Day (Canada)",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "6647ba8b-155a-46a9-b361-789f7f08b2cf",
+   "name": "Martin, Bishop of Tours, 397",
+   "wikidata_id": "Q133704",
+   "wikipedia": "Martin of Tours",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "d73d2524-4246-404a-922f-5def4c94cb8b",
+   "name": "Charles Simeon, Priest and Evangelist, 1836",
+   "wikidata_id": "Q5082512",
+   "wikipedia": "Charles Simeon",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "8f62a572-a986-408b-8b5a-df2af1fa65f1",
+   "name": "Consecration of Samuel Seabury, First Bishop in North America, 1784",
+   "wikidata_id": "Q327006",
+   "wikipedia": "Samuel Seabury",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "dbdba223-96ec-4b58-9648-cdfa61a46474",
+   "name": "Margaret, Queen of Scotland, Reformer of the Church and Renewer of Society, 1093",
+   "wikidata_id": "Q230507",
+   "wikipedia": "Saint Margaret of Scotland",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "b9627643-285b-4bf6-8b90-b6fb2bef8528",
+   "name": "Hugh, Bishop of Lincoln and Renewer of Society, 1200",
+   "wikidata_id": "Q924107",
+   "wikipedia": "Hugh of Lincoln",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "61fa02d0-3948-4fe2-9b05-9453071e5d87",
+   "name": "Elizabeth of Hungary, Renewer of Society, 1231",
+   "wikidata_id": "Q159862",
+   "wikipedia": "Elizabeth of Hungary",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "05a1c3f9-d129-405d-8984-d2e3c28ac839",
+   "name": "Hilda, Abbess of Whitby, 680",
+   "wikidata_id": "Q257500",
+   "wikipedia": "Hilda of Whitby",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "10af71e1-a701-4b6f-b67f-4ee3d72f6b15",
+   "name": "Edmund, King of East Anglia and Martyr, 870",
+   "wikidata_id": "Q381815",
+   "wikipedia": "Edmund the Martyr",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "a6f5df25-4d28-4148-a091-e2284f0a41e6",
+   "name": "Cecilia, Martyr at Rome, c. 230",
+   "wikidata_id": "Q80513",
+   "wikipedia": "Cecilia of Rome",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "07811bec-bc65-4ce0-ba90-4515191edaf4",
+   "name": "Clement, Bishop of Rome and Martyr, c. 100",
+   "wikidata_id": "Q42887",
+   "wikipedia": "Clement of Rome",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "fbfd9853-51e2-4682-95c3-7a117b5a857c",
+   "name": "Thanksgiving Day (United States)",
+   "wikidata_id": null,
+   "wikipedia": null,
+   "checked": "no picture"
+  },
+  {
+   "uuid": "88978a7d-7ce2-4f9a-81e4-7db32e2a3165",
+   "name": "Catherine of Alexandria, Martyr, c. 305",
+   "wikidata_id": "Q179718",
+   "wikipedia": "Catherine of Alexandria",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "f12ea590-27f5-416c-a442-21a73903752a",
+   "name": "Clive Staples Lewis, Teacher of the Faith, 1963",
+   "wikidata_id": "Q9204",
+   "wikipedia": "C. S. Lewis",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "7d2fb7ff-e14c-4942-84ab-7b11072da00c",
+   "name": "Andrew the Apostle",
+   "wikidata_id": "Q43399",
+   "wikipedia": "Andrew the Apostle",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "2e71cd72-05c1-41bb-853e-15f838dd6060",
+   "name": "Nicholas Ferrar, Deacon and Founder of the Little Gidding Community, 1637",
+   "wikidata_id": "Q3875969",
+   "wikipedia": "Nicholas Ferrar",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "395e75a6-1edd-48d1-bbf5-87894a1fbd3d",
+   "name": "Channing Moore Williams, Missionary Bishop in China and Japan, 1910",
+   "wikidata_id": "Q5072555",
+   "wikipedia": "Channing Moore Williams",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "756672d3-4ef0-4f30-806c-55da6db01547",
+   "name": "John of Damascus, Priest and Teacher of the Faith, 760",
+   "wikidata_id": "Q51884",
+   "wikipedia": "John of Damascus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "b4a0e1f5-737e-4328-822f-670028bc5c90",
+   "name": "Clement of Alexandria, Priest and Teacher of the Faith, 210",
+   "wikidata_id": "Q188883",
+   "wikipedia": "Clement of Alexandria",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "9b4c29fe-a21a-49a4-be09-2e8a5675e2b5",
+   "name": "Nicholas, Bishop of Myra, c.326",
+   "wikidata_id": "Q44269",
+   "wikipedia": "Saint Nicholas",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "3ec30912-d010-43cf-876a-d788da5837cb",
+   "name": "Ambrose, Bishop of Milan and Teacher of the Faith, 397",
+   "wikidata_id": "Q43689",
+   "wikipedia": "Ambrose",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "05298c03-0bcc-403a-88ab-92d42d83d82e",
+   "name": "Richard Baxter, Pastor and Teacher of the Faith, 1691",
+   "wikidata_id": "Q680070",
+   "wikipedia": "Richard Baxter",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "934403a3-d5ac-49a2-a86c-bfb2fba23f81",
+   "name": "Lucy, Martyr at Syracuse, 304",
+   "wikidata_id": "Q183240",
+   "wikipedia": "Saint Lucy",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "72b47491-1a46-45c3-8ef0-19624312ba54",
+   "name": "Thomas the Apostle",
+   "wikidata_id": "Q43669",
+   "wikipedia": "Thomas the Apostle",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "26d1cb83-f80e-455e-be5a-64eeb29d71ad",
+   "name": "The Nativity of our Lord Jesus Christ: Christmas Day",
+   "wikidata_id": "Q51628",
+   "wikipedia": "Nativity of Jesus",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "432c8ffb-21a0-4b9e-9595-fc458380dfdb",
+   "name": "Stephen, Deacon and Martyr",
+   "wikidata_id": "Q161775",
+   "wikipedia": "Saint Stephen",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "2c987e56-4b9e-40d1-8108-6e142da83e41",
+   "name": "John, Apostle and Evangelist",
+   "wikidata_id": "Q44015",
+   "wikipedia": "John the Apostle",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "96796ace-8c1a-4fae-800f-a8e7c44a5695",
+   "name": "The Holy Innocents",
+   "wikidata_id": "Q643474",
+   "wikipedia": "Massacre of the Innocents",
+   "checked": "matched by hand"
+  },
+  {
+   "uuid": "3435f34d-1a8b-42e6-bb5b-e271445363ee",
+   "name": "Thomas Becket, Archbishop of Canterbury, Martyr, 1170",
+   "wikidata_id": "Q192236",
+   "wikipedia": "Thomas Becket",
+   "checked": "death year matches Wikidata"
+  },
+  {
+   "uuid": "efa5dda2-bed1-4725-a56c-f8cd5cba7e95",
+   "name": "John Wyclif, Priest and Translator of the Bible into English, 1384",
+   "wikidata_id": "Q173893",
+   "wikipedia": "John Wycliffe",
+   "checked": "death year matches Wikidata"
+  }
+ ]
+}

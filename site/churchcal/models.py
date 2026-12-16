@@ -100,6 +100,40 @@ class Commemoration(BaseModel):
         "(e.g. do not confuse with another saint).",
     )
 
+    # A public-domain picture from Wikimedia Commons, kept on this site (see
+    # churchcal/saint_images.py and the fetch_saint_images command). It is shown
+    # only once someone has approved it in the admin.
+    wikidata_id = models.CharField(
+        "Wikidata ID",
+        max_length=32,
+        blank=True,
+        default="",
+        help_text="The saint's (or feast's) Wikidata item, e.g. Q131964. Its image (P18) is fetched.",
+    )
+    image = models.FileField(upload_to="saints/", blank=True, default="")
+    image_title = models.TextField(blank=True, default="")
+    image_artist = models.TextField(blank=True, default="")
+    image_license = models.CharField(max_length=128, blank=True, default="")
+    image_license_url = models.URLField(max_length=1024, blank=True, default="")
+    image_source_url = models.URLField(
+        max_length=1024, blank=True, default="", help_text="The file's page on Wikimedia Commons."
+    )
+    image_approved = models.BooleanField(
+        default=False, help_text="Show the image on the site. Check that it shows this saint or feast first."
+    )
+    image_fetched_at = models.DateTimeField(null=True, blank=True)
+    image_note = models.TextField(blank=True, default="", help_text="Why the last fetch found no usable image.")
+
+    @property
+    def image_credit(self):
+        """A credit line, e.g. "Hilary of Poitiers, by Unknown author. Public domain, via Wikimedia Commons"."""
+        if not self.image:
+            return ""
+        parts = [part for part in (self.image_title, self.image_artist and f"by {self.image_artist}") if part]
+        credit = ", ".join(parts)
+        source = f"{self.image_license}, via Wikimedia Commons" if self.image_license else "Wikimedia Commons"
+        return f"{credit}. {source}" if credit else source
+
     @property
     def name_no_tags(self):
         from office.management.commands.import_collects import do_strip_tags

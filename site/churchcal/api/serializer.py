@@ -47,6 +47,8 @@ class CommemorationSerializer(serializers.Serializer):
     ai_verse_citation = serializers.CharField()
     ai_image_1 = serializers.URLField()
     ai_image_2 = serializers.URLField()
+    # A public-domain picture kept on this site, once approved (see churchcal/saint_images.py).
+    image = serializers.SerializerMethodField()
 
     date_string = serializers.SerializerMethodField()
 
@@ -63,6 +65,19 @@ class CommemorationSerializer(serializers.Serializer):
     #             0)  # Replace if valid, else keep original
     #
     #     return re.sub(r'\[(\d+)\]', replace_match, text)
+
+    def get_image(self, obj):
+        if not getattr(obj, "image_approved", False) or not getattr(obj, "image", None):
+            return None
+        return {
+            "url": obj.image.url,
+            "title": obj.image_title,
+            "artist": obj.image_artist,
+            "license": obj.image_license,
+            "license_url": obj.image_license_url,
+            "source_url": obj.image_source_url,
+            "credit": obj.image_credit,
+        }
 
     def remove_citations(self, text: str | None) -> str:
         if not text:

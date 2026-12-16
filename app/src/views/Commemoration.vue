@@ -32,6 +32,20 @@
           </span>
         </p>
 
+        <figure v-if="portrait" class="saint-portrait">
+          <img
+            :src="portrait.url"
+            :alt="portrait.alt"
+            loading="lazy"
+            @error="portraitFailed = true"
+          />
+          <figcaption>
+            <a :href="portrait.source" target="_blank" rel="noopener">{{
+              portrait.credit
+            }}</a>
+          </figcaption>
+        </figure>
+
         <p v-if="commemoration.ai_one_sentence" class="saint-header__summary">
           {{ commemoration.ai_one_sentence }}
         </p>
@@ -213,6 +227,7 @@
 <script>
 import Loading from '@/components/Loading.vue';
 import DOMPurify from 'dompurify';
+import { saintPortrait } from '@/helpers/saintPortrait';
 
 const LITURGICAL_COLORS = [
   'red',
@@ -366,6 +381,7 @@ export default {
       commemoration: null,
       loading: true,
       error: null,
+      portraitFailed: false,
     };
   },
   computed: {
@@ -397,6 +413,11 @@ export default {
       // Only a real name; some records have just a stray comma.
       const saintName = this.commemoration?.saint_name || '';
       return /\p{L}/u.test(saintName) ? saintName : this.title.name;
+    },
+    // A public-domain picture kept on the site, shown once approved.
+    portrait() {
+      if (this.portraitFailed) return null;
+      return saintPortrait(this.commemoration, this.title.name);
     },
     verse() {
       const verse = this.commemoration?.ai_verse;
@@ -489,6 +510,7 @@ export default {
           `${import.meta.env.VITE_API_URL}api/v1/commemorations/${this.$route.params.uuid}`
         );
         this.commemoration = commemoration.data;
+        this.portraitFailed = false;
         document.title = `${String(this.commemoration?.name || 'Commemoration').replace(/<[^>]*>/g, '')} | The Daily Office`;
       } catch {
         this.error =
@@ -592,6 +614,34 @@ export default {
 .saint-swatch {
   margin-right: 0.45em;
   vertical-align: 0.05em;
+}
+
+.saint-portrait {
+  margin: 1.4em auto 0;
+  max-width: min(17rem, 100%);
+}
+
+.saint-portrait img {
+  display: block;
+  margin: 0 auto;
+  max-height: min(24rem, 55vh);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.saint-portrait figcaption {
+  margin-top: 0.5em;
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.saint-portrait figcaption a {
+  color: inherit;
 }
 
 .saint-header__summary {

@@ -132,15 +132,68 @@ AI_CONTENT_FIELDSET = (
 )
 
 
-class CommemorationAdmin(AIRegenerateAdminMixin, admin.ModelAdmin):
-    list_display = ("name", "date", "rank", "color", "calendar", "biography")
+IMAGE_FIELDSET = (
+    "Picture (public domain, from Wikimedia Commons)",
+    {
+        "description": "Set the Wikidata item and run <code>manage.py fetch_saint_images</code> to fetch its "
+        "picture. Check that it shows this saint or feast, then tick Approved. Only approved pictures are shown.",
+        "fields": (
+            "wikidata_id",
+            "image_preview",
+            "image_approved",
+            "image",
+            "image_title",
+            "image_artist",
+            "image_license",
+            "image_license_url",
+            "image_source_url",
+            "image_fetched_at",
+            "image_note",
+        ),
+    },
+)
+
+
+class SaintImageAdminMixin:
+    """The picture's preview, a filter, and actions to approve or hide pictures in bulk."""
+
+    @admin.display(description="Preview")
+    def image_preview(self, obj):
+        if not obj.image:
+            return obj.image_note or "No picture yet."
+        return format_html(
+            '<a href="{}" target="_blank"><img src="{}" style="max-height:240px;max-width:240px"></a><br>{}',
+            obj.image_source_url or obj.image.url,
+            obj.image.url,
+            obj.image_credit,
+        )
+
+    @admin.display(description="Picture", boolean=True)
+    def has_approved_image(self, obj):
+        return bool(obj.image) and obj.image_approved
+
+    @admin.action(description="Approve the selected pictures")
+    def approve_images(self, request, queryset):
+        count = queryset.exclude(image="").update(image_approved=True)
+        self.message_user(request, f"Approved {count} pictures.", messages.SUCCESS)
+
+    @admin.action(description="Hide the selected pictures")
+    def unapprove_images(self, request, queryset):
+        count = queryset.update(image_approved=False)
+        self.message_user(request, f"Hid {count} pictures.", messages.SUCCESS)
+
+
+class CommemorationAdmin(SaintImageAdminMixin, AIRegenerateAdminMixin, admin.ModelAdmin):
+    list_display = ("name", "date", "rank", "color", "calendar", "biography", "has_approved_image")
+    actions = ("regenerate_ai_content", "approve_images", "unapprove_images")
     search_fields = ("name",)
     list_filter = (
         "calendar",
         "rank",
         "color",
+        "image_approved",
     )
-    readonly_fields = ("regenerate_ai_button",)
+    readonly_fields = ("regenerate_ai_button", "image_preview")
     fieldsets = (
         (
             None,
@@ -168,6 +221,7 @@ class CommemorationAdmin(AIRegenerateAdminMixin, admin.ModelAdmin):
         ),
         AI_GENERATION_FIELDSET,
         AI_CONTENT_FIELDSET,
+        IMAGE_FIELDSET,
     )
 
     def get_queryset(self, request):
@@ -180,8 +234,9 @@ class CommemorationAdmin(AIRegenerateAdminMixin, admin.ModelAdmin):
             return "{}-{} {} {}".format(obj.month, obj.day, calendar.month_name[obj.month], obj.day)
 
 
-class SanctoraleCommemorationAdmin(AIRegenerateAdminMixin, admin.ModelAdmin):
-    list_display = ("name", "month", "day", "saint_type", "rank", "color", "calendar")
+class SanctoraleCommemorationAdmin(SaintImageAdminMixin, AIRegenerateAdminMixin, admin.ModelAdmin):
+    list_display = ("name", "month", "day", "saint_type", "rank", "color", "calendar", "has_approved_image")
+    actions = ("regenerate_ai_content", "approve_images", "unapprove_images")
 
     search_fields = ("name", "saint_name")
     list_filter = (
@@ -189,8 +244,9 @@ class SanctoraleCommemorationAdmin(AIRegenerateAdminMixin, admin.ModelAdmin):
         "saint_type",
         "rank",
         "color",
+        "image_approved",
     )
-    readonly_fields = ("regenerate_ai_button",)
+    readonly_fields = ("regenerate_ai_button", "image_preview")
     fieldsets = (
         (
             None,
@@ -225,6 +281,7 @@ class SanctoraleCommemorationAdmin(AIRegenerateAdminMixin, admin.ModelAdmin):
         ),
         AI_GENERATION_FIELDSET,
         AI_CONTENT_FIELDSET,
+        IMAGE_FIELDSET,
     )
 
     def get_queryset(self, request):
@@ -237,7 +294,9 @@ class SanctoraleCommemorationAdmin(AIRegenerateAdminMixin, admin.ModelAdmin):
             return "{}-{} {} {}".format(obj.month, obj.day, calendar.month_name[obj.month], obj.day)
 
 
-class SanctoraleBasedCommemorationAdmin(admin.ModelAdmin):
+class SanctoraleBasedCommemorationAdmin(SaintImageAdminMixin, admin.ModelAdmin):
+    actions = ("approve_images", "unapprove_images")
+    readonly_fields = ("image_preview",)
     list_display = (
         "name",
         "weekday",
