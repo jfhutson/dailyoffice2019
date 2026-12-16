@@ -264,6 +264,14 @@ class CommemorationImage(models.Model):
     commemoration = models.ForeignKey(Commemoration, on_delete=models.CASCADE, related_name="images")
     position = models.PositiveSmallIntegerField(default=0)
     wikidata_id = models.CharField("Wikidata ID", max_length=32)
+    commons_file = models.CharField(
+        "Commons file",
+        max_length=255,
+        blank=True,
+        default="",
+        help_text="A file on Wikimedia Commons to use instead of the Wikidata item's image, "
+        "e.g. Guido Reni - Saint James the Greater - Google Art Project.jpg. Its licence is checked the same way.",
+    )
     subject = models.CharField(max_length=256, blank=True, default="", help_text="Whom it shows (from Wikidata).")
     image = models.FileField(upload_to="saints/", blank=True, default="")
     title = models.TextField(blank=True, default="")

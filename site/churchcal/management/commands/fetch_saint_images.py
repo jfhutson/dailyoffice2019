@@ -37,7 +37,7 @@ class Command(BaseCommand):
         fetched = 0
         for commemoration in todo:
             for picture in sync_pictures(commemoration, list(commemoration.images.all())):
-                if picture.image and not options["refresh"]:
+                if picture.image and not options["refresh"] and not getattr(picture, "needs_fetch", False):
                     continue
                 label = f"{commemoration.name} ({picture.wikidata_id})"
                 try:

@@ -162,7 +162,17 @@ def picture_preview(image):
 class CommemorationImageInline(admin.StackedInline):
     model = CommemorationImage
     extra = 0
-    fields = ("preview", "approved", "subject", "wikidata_id", "position", "license", "fetched_at", "note")
+    fields = (
+        "preview",
+        "approved",
+        "subject",
+        "wikidata_id",
+        "commons_file",
+        "position",
+        "license",
+        "fetched_at",
+        "note",
+    )
     readonly_fields = ("preview", "subject", "license", "fetched_at", "note")
 
     @admin.display(description="Picture")
@@ -198,7 +208,7 @@ class CommemorationImageAdmin(admin.ModelAdmin):
     list_display = ("preview", "commemoration", "subject", "license", "approved", "note")
     list_editable = ("approved",)
     list_filter = ("approved", "license")
-    search_fields = ("commemoration__name", "subject", "wikidata_id")
+    search_fields = ("commemoration__name", "subject", "wikidata_id", "commons_file")
     readonly_fields = ("preview", "fetched_at")
     actions = ("approve", "hide")
     list_select_related = ("commemoration",)

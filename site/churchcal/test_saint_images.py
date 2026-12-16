@@ -81,6 +81,7 @@ class FakeHttp:
 
     def get(self, url, **kwargs):
         self.urls.append(url)
+        self.params = getattr(self, "params", []) + [kwargs.get("params") or {}]
         if "wikidata.org" in url:
             return self.responses["wikidata"]
         if "commons.wikimedia.org/w/api.php" in url:
@@ -106,6 +107,7 @@ def picture(**fields):
     item = SimpleNamespace(
         commemoration_id="abc",
         wikidata_id="Q44344",
+        commons_file="",
         subject="",
         image=FakeImage(),
         title="",
@@ -194,6 +196,14 @@ class FetchTests(SimpleTestCase):
         self.assertTrue(item.approved)
         self.assertEqual(len(http.urls), 2)
 
+    def test_a_chosen_commons_file_instead_of_the_items_image(self):
+        item = picture(commons_file="File:Guido Reni - Saint James the Greater.jpg")
+        http = FakeHttp()
+        self.assertTrue(fetch_image(item, http))
+        titles = [params.get("titles") for params in http.params if params.get("titles")]
+        self.assertEqual(titles, ["File:Guido Reni - Saint James the Greater.jpg"])
+        self.assertEqual(item.subject, "Hilary of Poitiers")  # still named from the item
+
     def test_sends_a_user_agent(self):
         self.assertIn("dailyoffice2019.com", saint_images.session().headers["User-Agent"])
 
@@ -262,9 +272,10 @@ class MappingTests(SimpleTestCase):
         entries = [
             {"uuid": "u1", "name": "renamed", "wikidata_ids": ["Q210096"]},
             {"uuid": "elsewhere", "name": b.name, "wikidata_ids": ["Q212647", "Q320136"]},
-            {"uuid": "u3", "name": "Fabian, Bishop and Martyr, 250", "wikidata_id": "Q2"},
+            {"uuid": "u3", "name": "Fabian, Bishop and Martyr, 250", "wikidata_id": "Q2", "files": {"Q2": "F.jpg"}},
         ]
         self.assertEqual(apply_mapping(entries, [a, b, c]), 2)
+        self.assertEqual(c.chosen_files, {"Q2": "F.jpg"})
         self.assertEqual((a.wikidata_ids, b.wikidata_ids), ("Q210096", "Q212647, Q320136"))
         # IDs set by hand are kept unless asked.
         self.assertEqual(c.wikidata_ids, "Q1")
@@ -287,6 +298,9 @@ class MappingTests(SimpleTestCase):
         pairs = {e["name"]: e["wikidata_ids"] for e in entries if len(e["wikidata_ids"]) > 1}
         self.assertEqual(pairs["Timothy and Titus, Companions of Paul the Apostle"], ["Q212647", "Q320136"])
         self.assertEqual(len(pairs["Lazarus, Mary and Martha of Bethany, Companions of our Lord"]), 3)
+        for entry in entries:
+            for qid in entry.get("files", {}):
+                self.assertIn(qid, entry["wikidata_ids"])
 
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
@@ -315,6 +329,18 @@ class PicturesTests(TestCase):
         self.assertEqual([(p.wikidata_id, p.position) for p in pictures], [("Q320136", 0), ("Q212647", 1)])
         self.assertFalse(CommemorationImage.objects.filter(pk=old.pk).exists())
         self.assertEqual(self.commemoration.images.count(), 2)
+
+    def test_files_chosen_by_the_list(self):
+        self.commemoration.wikidata_ids = "Q43999"
+        self.commemoration.chosen_files = {"Q43999": "Guido Reni - Saint James the Greater.jpg"}
+        (first,) = sync_pictures(self.commemoration, [])
+        self.assertEqual(first.commons_file, "Guido Reni - Saint James the Greater.jpg")
+        self.assertTrue(first.needs_fetch)
+        # One set in the admin is kept.
+        first.commons_file = "Chosen by hand.jpg"
+        first.save()
+        (again,) = sync_pictures(self.commemoration, list(self.commemoration.images.all()))
+        self.assertEqual(again.commons_file, "Chosen by hand.jpg")
 
     def test_ids_ignore_anything_else(self):
         self.commemoration.wikidata_ids = "Q1, q2; Q3  nonsense,Q4"

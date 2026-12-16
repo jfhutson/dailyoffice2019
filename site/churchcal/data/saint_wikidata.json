@@ -1,5 +1,5 @@
 {
- "about": "Which Wikidata item each commemoration is, for its pictures (see churchcal/saint_images.py); a pair or group lists one item per saint, in the order shown. Matched by uuid (from the live calendar API, December 2026), then by exact name. 'checked' says how: 'death year matches Wikidata' (the year in the name agrees with the item's date of death), 'matched by hand' (chosen by reading the item), or why there is none. Edit freely; IDs set in the admin win unless --overwrite-ids.",
+ "about": "Which Wikidata item each commemoration is, for its pictures (see churchcal/saint_images.py); a pair or group lists one item per saint, in the order shown. Matched by uuid (from the live calendar API, December 2026), then by exact name. 'checked' says how: 'death year matches Wikidata' (the year in the name agrees with the item's date of death), 'matched by hand' (chosen by reading the item), or why there is none. Edit freely; IDs set in the admin win unless --overwrite-ids. 'files' names a Commons file to use instead of an item's own image, where that one is missing or can't be used; its licence is checked the same way.",
  "commemorations": [
   {
    "uuid": "ee981324-bc75-4258-89f8-fb0261f61906",
@@ -164,7 +164,7 @@
     "Q7408148"
    ],
    "wikipedia": "Sam Shoemaker",
-   "checked": "matched by hand"
+   "checked": "matched by hand; no usable picture found on Commons (searched December 2026)"
   },
   {
    "uuid": "4211d5b6-6171-434c-811c-f379f6b037d5",
@@ -209,7 +209,10 @@
     "Q578963"
    ],
    "wikipedia": "26 Martyrs of Japan",
-   "checked": "matched by hand"
+   "checked": "matched by hand; the item's own image can't be used, so a Commons file was chosen",
+   "files": {
+    "Q578963": "Les Martyrs du Japon (The Martyrs of Japan) Met DP890514.jpg"
+   }
   },
   {
    "uuid": "e8de5501-3ded-4c6d-b6e5-45fbad6c5f17",
@@ -768,7 +771,7 @@
    "name": "The Martyrs of the Sudan, 2011",
    "wikidata_ids": [],
    "wikipedia": null,
-   "checked": "several saints: choose a picture by hand"
+   "checked": "several saints: choose a picture by hand; no usable picture found on Commons (searched December 2026)"
   },
   {
    "uuid": "c1a001e9-bdb5-4920-a1f3-03a066639ff2",
@@ -890,7 +893,10 @@
     "Q1094107"
    ],
    "wikipedia": "Uganda Martyrs",
-   "checked": "matched by hand"
+   "checked": "matched by hand; the item's own image can't be used, so a Commons file was chosen",
+   "files": {
+    "Q1094107": "SAINT CHARLES LWANGA AND COMPANIONS.jpg"
+   }
   },
   {
    "uuid": "24892a1a-9b23-4790-9415-26f5bb1f04e9",
@@ -980,7 +986,7 @@
     "Q4893444"
    ],
    "wikipedia": "Bernard Mizeki",
-   "checked": "death year matches Wikidata"
+   "checked": "death year matches Wikidata; no usable picture found on Commons (searched December 2026)"
   },
   {
    "uuid": "33b9f1a6-b9d0-4523-aff7-102709629dde",
@@ -1083,10 +1089,10 @@
    "uuid": "458e3059-f4c5-4f33-a1ee-7ec89fceb4b9",
    "name": "William White, Bishop of Pennsylvania and First Primate of the Church in the USA, 1836",
    "wikidata_ids": [
-    "Q1805660"
+    "Q3569025"
    ],
-   "wikipedia": "William White",
-   "checked": "matched by hand"
+   "wikipedia": "William White (bishop of Pennsylvania)",
+   "checked": "matched by hand (the first match was a disambiguation page)"
   },
   {
    "uuid": "b881bf27-c035-48ed-9d9d-4b903dc57e47",
@@ -1140,7 +1146,10 @@
     "Q43999"
    ],
    "wikipedia": "James the Great",
-   "checked": "matched by hand"
+   "checked": "matched by hand; the item's own image can't be used, so a Commons file was chosen",
+   "files": {
+    "Q43999": "Guido Reni - Saint James the Greater - Google Art Project.jpg"
+   }
   },
   {
    "uuid": "4bae884b-5eb0-402c-a4fa-e13fd03b1e45",
@@ -1305,7 +1314,10 @@
     "Q15521711"
    ],
    "wikipedia": "Jonathan Daniels",
-   "checked": "death year matches Wikidata"
+   "checked": "death year matches Wikidata; the item's own image can't be used, so a Commons file was chosen",
+   "files": {
+    "Q15521711": "Jonathan Myrick Daniels with children.jpg"
+   }
   },
   {
    "uuid": "7db45cac-c7af-41c6-8acc-cac989909033",
@@ -1375,7 +1387,7 @@
    "name": "The Martyrs of Papua New Guinea, 1901 and 1942",
    "wikidata_ids": [],
    "wikipedia": null,
-   "checked": "several saints: choose a picture by hand"
+   "checked": "several saints: choose a picture by hand; no usable picture found on Commons (searched December 2026)"
   },
   {
    "uuid": "589fdfe7-49f7-4a79-8e8f-9363d73eb9d5",
@@ -1418,7 +1430,7 @@
    "name": "Constance and Her Companions, Martyrs of Memphis, 1878",
    "wikidata_ids": [],
    "wikipedia": null,
-   "checked": "several saints: choose a picture by hand"
+   "checked": "several saints: choose a picture by hand; no usable picture found on Commons (searched December 2026)"
   },
   {
    "uuid": "bb93ab86-af60-417a-b543-fd0c048eb1da",
@@ -1559,10 +1571,10 @@
    "uuid": "530d65f5-0c6d-45f3-8dfa-3526f84fb561",
    "name": "Remigius, Bishop of Reims and Missionary to the Franks, 533",
    "wikidata_ids": [
-    "Q2780687"
+    "Q367208"
    ],
-   "wikipedia": "Remigius",
-   "checked": "matched by hand"
+   "wikipedia": "Saint Remigius",
+   "checked": "matched by hand (the first match was a disambiguation page)"
   },
   {
    "uuid": "e450766b-29e9-4d91-9eea-003c18db174e",
@@ -1598,7 +1610,10 @@
     "Q506645"
    ],
    "wikipedia": "Paulinus of York",
-   "checked": "death year matches Wikidata"
+   "checked": "death year matches Wikidata; the item's own image can't be used, so a Commons file was chosen",
+   "files": {
+    "Q506645": "SAINT PAULINUS OF YORK Stained Glass Rochester Cathedral.jpg"
+   }
   },
   {
    "uuid": "526f8368-71d7-4dd6-922e-8dab05bb8e1a",

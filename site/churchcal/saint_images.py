@@ -127,13 +127,14 @@ def session():
     return s
 
 
-def find_image(qid, http):
-    """Everything about the item's image, or NoImage."""
+def find_image(qid, http, file_name=None):
+    """Everything about the item's image (or about ``file_name``, a Commons file chosen
+    instead), or NoImage."""
     response = http.get(WIKIDATA_ENTITY.format(qid=qid), timeout=30)
     response.raise_for_status()
     entity = response.json()
     subject = item_label(entity, qid)
-    file_name = image_file_name(entity, qid)
+    file_name = re.sub(r"^File:", "", (file_name or "").strip()) or image_file_name(entity, qid)
     if not file_name:
         raise NoImage("The Wikidata item has no image (P18).", subject)
     time.sleep(PAUSE)
@@ -192,7 +193,7 @@ def fetch_image(picture, http):
     """Fetch, check and store one ``CommemorationImage``. Returns True if its picture changed."""
     picture.fetched_at = timezone.now()
     try:
-        found = find_image(picture.wikidata_id, http)
+        found = find_image(picture.wikidata_id, http, picture.commons_file)
         picture.subject = found["subject"] or picture.subject
         if picture.image and found["source_url"] == picture.source_url:
             picture.note = ""
@@ -229,6 +230,8 @@ def sync_pictures(commemoration, pictures):
     from churchcal.models import CommemorationImage
 
     wanted = commemoration.wikidata_id_list
+    # Commons files the list chose for some items (``files`` in saint_wikidata.json).
+    chosen = getattr(commemoration, "chosen_files", None) or {}
     by_id = {picture.wikidata_id: picture for picture in pictures}
     for picture in pictures:
         if picture.wikidata_id not in wanted:
@@ -245,6 +248,11 @@ def sync_pictures(commemoration, pictures):
         elif picture.position != position:
             picture.position = position
             picture.save(update_fields=["position"])
+        # A file chosen by the list is used unless one has been set in the admin.
+        if chosen.get(qid) and not picture.commons_file:
+            picture.commons_file = chosen[qid]
+            picture.save(update_fields=["commons_file"])
+            picture.needs_fetch = True
         result.append(picture)
     return result
 
@@ -273,6 +281,7 @@ def apply_mapping(entries, commemorations, overwrite=False):
         matches = [found] if found else by_name.get(entry.get("name", ""), [])
         ids = entry_ids(entry)
         for commemoration in matches:
+            commemoration.chosen_files = entry.get("files") or {}
             if commemoration.wikidata_ids and not overwrite:
                 continue
             if commemoration.wikidata_ids != ids:
