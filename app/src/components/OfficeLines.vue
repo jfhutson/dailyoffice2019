@@ -1,5 +1,5 @@
 <template>
-  <div v-for="module in modules" :key="module.name">
+  <div v-for="(module, moduleIndex) in modules" :key="module.name">
     <div
       v-for="(line, index) in module.lines.filter(
         (l) => l.line_type !== 'speaker'
@@ -32,26 +32,63 @@
       <OfficeRubric v-if="line.line_type === 'rubric'" :line="line" />
       <OfficeSpacer v-if="line.line_type === 'spacer'" />
     </div>
+    <OfficeHymn
+      v-if="hymn && moduleIndex === hymnAt"
+      :hymn="hymn"
+      :rubric="hymnPlaceFor.rubric"
+    />
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import OfficeCitation from '@/components/OfficeCitation.vue';
 import OfficeCongregation from '@/components/OfficeCongregation.vue';
 import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
 import OfficeHTML from '@/components/OfficeHTML.vue';
 import OfficeHeading from '@/components/OfficeHeading.vue';
+import OfficeHymn from '@/components/OfficeHymn.vue';
 import OfficeLeader from '@/components/OfficeLeader.vue';
 import OfficeLeaderDialogue from '@/components/OfficeLeaderDialogue.vue';
 import OfficeRubric from '@/components/OfficeRubric.vue';
 import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
+import { hymnPlace, officeHymnFor, officeHymns } from '@/helpers/officeHymns';
 
 /*
   The lines of an office, drawn with the book styles. Used by the office
   page and by the book reader.
 */
-defineProps({
+const props = defineProps({
   modules: { type: Array, default: () => [] },
+  // The office and its day ({ office, date }), for the office hymn when the
+  // reader has turned hymns on. Left out where there is no office hymn.
+  hymnFor: { type: Object, default: null },
 });
+
+const hymnPlaceFor = computed(
+  () => (props.hymnFor && hymnPlace(props.hymnFor.office)) || {}
+);
+
+const hymn = computed(() =>
+  officeHymns.show && props.hymnFor
+    ? officeHymnFor(props.hymnFor.office, props.hymnFor.date)
+    : null
+);
+
+function headingOf(module) {
+  const heading = (module?.lines || []).find(
+    (line) => line.line_type === 'heading'
+  );
+  return heading ? String(heading.content).trim() : '';
+}
+
+// The office hymn follows the section where the Prayer Book allows a hymn.
+const hymnAt = computed(() =>
+  hymnPlaceFor.value.after
+    ? props.modules.findIndex(
+        (module) => headingOf(module) === hymnPlaceFor.value.after
+      )
+    : -1
+);
 </script>

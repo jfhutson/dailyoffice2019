@@ -75,7 +75,7 @@
         </aside>
         <!-- The office text, set like the printed book -->
         <div id="main" class="book">
-          <OfficeLines :modules="modules || []" />
+          <OfficeLines :modules="modules || []" :hymn-for="hymnFor" />
         </div>
         <div class="office-body__margin" aria-hidden="true" />
       </div>
@@ -101,7 +101,7 @@
     :subtitle="longDate"
     :feast="feastHtml"
   >
-    <OfficeLines :modules="modules" />
+    <OfficeLines :modules="modules" :hymn-for="hymnFor" />
   </BookReader>
 
   <AudioPlayer
@@ -240,6 +240,12 @@ export default {
     };
   },
   computed: {
+    // The office hymn (Display → Office hymns), for the Daily Office in
+    // English; see helpers/officeHymns.js.
+    hymnFor() {
+      if (this.serviceType !== 'office' || !this.isEnglish) return null;
+      return { office: this.office, date: this.calendarDate };
+    },
     audioEnabled() {
       return displayState.audioEnabled;
     },

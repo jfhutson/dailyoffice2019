@@ -118,11 +118,27 @@
         @update:model-value="setAudioEnabled"
       />
     </section>
+
+    <section class="display-row display-row--inline">
+      <div class="display-row__copy">
+        <h3 class="display-row__label">Office hymns</h3>
+        <p class="display-row__hint">
+          Print the words of the day's office hymn from The English Hymnal
+          (1906) where the Prayer Book allows a hymn, in English.
+        </p>
+      </div>
+      <UiSwitch
+        :model-value="officeHymns.show"
+        label="Show office hymns"
+        @update:model-value="setShowOfficeHymns"
+      />
+    </section>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
+import { officeHymns, setShowOfficeHymns } from '@/helpers/officeHymns';
 import TextSizeControl from '@/components/TextSizeControl.vue';
 import {
   DEFAULT_FONT_SIZE,
