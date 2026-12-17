@@ -12,6 +12,7 @@
         >&nbsp;*</template
       ></template
     >
+    <SignedText v-else-if="signed" :text="spoken" />
     <template v-else>{{
       line.content.replace(' *', '*').replace('*', '&nbsp;*')
     }}</template>
@@ -24,24 +25,35 @@
     <sup v-if="line.preface" :class="{ 'drop-cap-number': dropCap }">{{
       line.preface
     }}</sup>
-    {{ line.content.replace(' *', '*').replace('*', '&nbsp;*') }}
+    <SignedText v-if="signed" :text="spoken" />
+    <template v-else>{{
+      line.content.replace(' *', '*').replace('*', '&nbsp;*')
+    }}</template>
   </p>
 </template>
 
 <script>
 // @ is an alias to /src
 import ChantText from '@/components/ChantText.vue';
+import SignedText from '@/components/SignedText.vue';
 import { displayState } from '@/helpers/displayPreferences';
 
 export default {
   name: 'Office Leader',
-  components: { ChantText },
+  components: { ChantText, SignedText },
   // dropCap: this line opens a psalm, canticle, prayer… (see OfficeLines.vue).
   props: ['line', 'dropCap'],
   computed: {
     // Psalm lines carry plainsong pointing when the verse has been pointed.
     chant() {
       return displayState.chantMode && this.line.chant ? this.line.chant : null;
+    },
+    // Lines marked with the sign of the cross (✠).
+    signed() {
+      return this.line.content.includes('✠');
+    },
+    spoken() {
+      return this.line.content.replace(' *', '*').replace('*', '\u00a0*');
     },
     asterisk() {
       return this.line.content.includes('*');

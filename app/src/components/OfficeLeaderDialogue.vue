@@ -8,7 +8,7 @@
     <div class="column right">
       <span :data-line-id="line.id"></span>
       <p :class="{ 'drop-cap': dropCap, 'drop-cap--dialogue': dropCap }">
-        {{ line.content }}
+        <SignedText :text="line.content" />
       </p>
     </div>
   </div>
@@ -16,10 +16,11 @@
 
 <script>
 // @ is an alias to /src
+import SignedText from '@/components/SignedText.vue';
 
 export default {
   name: 'Office Leader Dialogue',
-  components: {},
+  components: { SignedText },
   // dropCap: this versicle opens the preces, suffrages… (see OfficeLines.vue).
   props: ['line', 'dropCap'],
 };
