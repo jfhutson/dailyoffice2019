@@ -33,14 +33,14 @@ settings_dict = [
                 "hide": ["psalter-thirty"],
                 "show": ["psalter-sixty"],
                 "heading": "60 Day",
-                "text": "Pray through the psalms once every 60 days",
+                "text": "Pray through the psalms once every 60 days, as appointed in the 2019 Book of Common Prayer",
             },
             {
                 "value": "30",
                 "hide": ["psalter-sixty"],
                 "show": ["psalter-thirty"],
                 "heading": "30 Day",
-                "text": "Pray through the psalms once every 30 days",
+                "text": "Pray through the psalms once every 30 days, as appointed in the 2019 Book of Common Prayer",
             },
             {
                 "value": "1979",

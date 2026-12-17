@@ -5,6 +5,7 @@ from django.db.models import F, Max
 
 NAMESPACE = uuid.UUID("5b0f5a43-7c1e-4b55-9d0e-1979d0c1a179")
 SETTING_DESCRIPTION = "The readings for Morning and Evening Prayer: the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, which follows the weeks of the church year."
+BCP_2019 = ", as appointed in the 2019 Book of Common Prayer"
 PSALTER_OPTION = (
     "1979 Lectionary",
     "1979",
@@ -58,6 +59,15 @@ def forward(apps, schema_editor):
                 value=value,
                 abbreviation=abbreviation,
             )
+
+    # Say which book the 60- and 30-day cycles come from, beside the 1979 choice.
+    for value, days in (("60", 60), ("30", 30)):
+        options.filter(
+            setting__name="psalter",
+            setting__site=1,
+            value=value,
+            description=f"Pray through the psalms once every {days} days",
+        ).update(description=f"Pray through the psalms once every {days} days{BCP_2019}")
 
     # An empty database (tests, a fresh install) has no psalter setting yet;
     # import_settings creates the option with the rest.
