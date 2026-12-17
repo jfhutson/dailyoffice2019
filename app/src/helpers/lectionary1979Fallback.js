@@ -479,7 +479,10 @@ export function psalmList(citations) {
 // The app -----------------------------------------------------------------
 
 export function serverHasLectionary(available) {
-  return (available || []).some((s) => s.name === 'daily_office_lectionary');
+  return (available || []).some(
+    (s) =>
+      s.name === 'daily_office_lectionary' && !s.uuid?.startsWith('test-site-')
+  );
 }
 
 export function withLectionarySettings(available) {
