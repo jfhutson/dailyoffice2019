@@ -227,7 +227,9 @@ class SettingTests(TestCase):
 
     def test_migration_adds_setting_and_psalter_option_once(self):
         Setting.objects.filter(name="daily_office_lectionary").delete()
-        psalter = Setting.objects.create(name="psalter", title="Psalter", site=1, setting_type=1, order=0)
+        psalter = Setting.objects.create(name="psalter", title="Psalter", site=1, setting_type=1, order=4)
+        cycle = Setting.objects.create(name="reading_cycle", title="Reading Cycle", site=1, setting_type=1, order=5)
+        family = Setting.objects.create(name="family", title="Family", site=2, setting_type=1, order=5)
         for order, value in enumerate(("60", "30")):
             SettingOption.objects.create(
                 setting=psalter, order=order, name=value, value=value, abbreviation="AB"[order]
@@ -236,6 +238,9 @@ class SettingTests(TestCase):
         for _ in range(2):
             migration.forward(apps, editor)
         setting = Setting.objects.get(name="daily_office_lectionary")
+        cycle.refresh_from_db()
+        family.refresh_from_db()
+        self.assertEqual((setting.order, cycle.order, family.order), (5, 6, 5))
         self.assertEqual(
             list(setting.settingoption_set.order_by("order").values_list("value", "abbreviation")),
             [("2019", "A"), ("1979", "B")],
