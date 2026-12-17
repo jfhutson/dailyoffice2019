@@ -1,0 +1,240 @@
+import datetime
+import importlib
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.apps import apps
+from django.test import SimpleTestCase, TestCase
+
+from office import lectionary_1979 as lectionary
+from office.api.views.index import (
+    SETTING_UI_METADATA,
+    EPPsalms,
+    GenericDailyOfficeSerializer,
+    MPInvitatory,
+    MPPsalms,
+    Office,
+    ReadingModule,
+)
+from office.models import Scripture, Setting, SettingOption
+
+migration = importlib.import_module("office.migrations.0040_lectionary_1979")
+D = datetime.date
+
+
+def lessons(date, office, **kwargs):
+    return [lesson.passage() for lesson in lectionary.appointed(date, office, **kwargs).lessons]
+
+
+class CitationTests(SimpleTestCase):
+    def test_books_ranges_and_chapters(self):
+        self.assertEqual(lectionary.passage("1 Kgs 3:1–15"), "I Kings 3:1-15")
+        self.assertEqual(lectionary.passage("Isa 62:6–7, 10–12"), "Isaiah 62:6-7, 10-12")
+        self.assertEqual(lectionary.passage("Gal 3:23–29; 4:4–7"), "Galatians 3:23-29, 4:4-7")
+        self.assertEqual(lectionary.passage("Isa 8:16–9:1"), "Isaiah 8:16-9:1")
+        self.assertEqual(lectionary.passage("Amos 1:1–5, 13–2:8"), "Amos 1:1-5, 13-2:8")
+        self.assertEqual(lectionary.passage("Phlm 1–24"), "Philemon 1-24")
+        self.assertEqual(lectionary.passage("2 John 1–13"), "II John 1-13")
+        self.assertEqual(lectionary.passage("Sir 3:3–9, 14–17"), "Sirach 3:3-9, 14-17")
+
+    def test_half_verses_are_read_whole(self):
+        self.assertEqual(lectionary.passage("Gen 17:1–12a, 15–16"), "Genesis 17:1-12, 15-16")
+        self.assertEqual(lectionary.passage("Luke 1:39–48a(48b–56)"), "Luke 1:39-56")
+
+    def test_optional_verses_are_left_out_only_when_abbreviated(self):
+        cases = {
+            "Isa 42:(1–9)10–17": ("Isaiah 42:1-17", "Isaiah 42:10-17"),
+            "Lam 1:1–5(6–9)10–12": ("Lamentations 1:1-12", "Lamentations 1:1-5, 10-12"),
+            "Col (3:18–4:1)2–18": ("Colossians 3:18-4:18", "Colossians 4:2-18"),
+            "Luke (1:1–4); 3:1–14": ("Luke 1:1-4, 3:1-14", "Luke 3:1-14"),
+            "Hab 1:1–4(5–11)12–2:1": ("Habakkuk 1:1-2:1", "Habakkuk 1:1-4, 12-2:1"),
+            "Sir 43:1–12(27–33)": ("Sirach 43:1-12, 27-33", "Sirach 43:1-12"),
+        }
+        for citation, (full, short) in cases.items():
+            self.assertEqual(lectionary.passage(citation), full, citation)
+            self.assertEqual(lectionary.passage(citation, abbreviated=True), short, citation)
+
+    def test_testaments(self):
+        self.assertEqual(lectionary.testament("Isaiah 1:1-9"), "OT")
+        self.assertEqual(lectionary.testament("II Peter 3:1-10"), "NT")
+        self.assertEqual(lectionary.testament("I Maccabees 2:1-28"), "DC")
+        self.assertEqual(lectionary.testament("Song of Songs 2:1-7"), "OT")
+
+    def test_psalms(self):
+        self.assertEqual(lectionary.psalms(["20", "21:1–7(8–14)"]), "20,21:1-14")
+        self.assertEqual(lectionary.psalms(["68:1–20(21–23)24–36"]), "68:1-36")
+        self.assertEqual(lectionary.psalms(["[70]", "71"]), "71")
+        self.assertEqual(lectionary.psalms(["[100]"]), "100")
+
+    def test_every_citation_reads(self):
+        passages = list(lectionary.all_passages())
+        self.assertGreater(len(passages), 1500)
+        for passage in passages:
+            self.assertIn(lectionary.testament(passage), ("OT", "NT", "DC"))
+
+
+class ChurchYearTests(SimpleTestCase):
+    def test_year_one_begins_at_advent_before_odd_years(self):
+        self.assertEqual(lectionary.year_number(D(2026, 11, 28)), 2)
+        self.assertEqual(lectionary.year_number(D(2026, 11, 29)), 1)
+        self.assertEqual(lectionary.year_number(D(2027, 6, 1)), 1)
+        self.assertEqual(lectionary.year_number(D(2027, 11, 28)), 2)
+
+    def test_weeks(self):
+        cases = {
+            D(2026, 12, 17): ("Week of 3 Advent", "Thursday"),
+            D(2026, 12, 24): ("Week of 4 Advent", "Dec 24"),
+            D(2026, 12, 29): ("Christmas Day and Following", "Dec 29"),
+            D(2027, 1, 3): ("Christmas Day and Following", "Sunday", "The Second Sunday after Christmas"),
+            D(2027, 1, 8): ("The Epiphany and Following", "Jan 8"),
+            D(2027, 1, 10): ("Week of 1 Epiphany", "Sunday"),
+            D(2027, 2, 7): ("Week of Last Epiphany", "Sunday"),
+            D(2027, 2, 10): ("Ash Wednesday and Following", "Wednesday"),
+            D(2027, 2, 14): ("Week of 1 Lent", "Sunday"),
+            D(2027, 3, 20): ("Week of 5 Lent", "Saturday"),
+            D(2027, 3, 21): ("Holy Week", "Sunday"),
+            D(2027, 3, 29): ("Easter Week", "Monday"),
+            D(2027, 5, 9): ("Week of 7 Easter", "Sunday"),
+            D(2027, 5, 16): ("Pentecost", "Sunday"),
+            D(2027, 5, 17): ("Proper 2", "Monday"),
+            D(2027, 5, 23): (None, "Sunday"),
+            D(2027, 5, 24): ("Proper 3", "Monday"),
+            D(2027, 11, 21): ("Proper 29", "Sunday"),
+            D(2027, 11, 27): ("Proper 29", "Saturday"),
+        }
+        for date, key in cases.items():
+            self.assertEqual(lectionary.temporal_keys(date)[0], key, date)
+
+    def test_evening_only_eves(self):
+        self.assertEqual(lectionary.temporal_keys(D(2027, 1, 9))[1], ("The Epiphany and Following", "Saturday"))
+        self.assertEqual(lectionary.temporal_keys(D(2027, 5, 22)), (("Proper 2", "Saturday"), (None, "Saturday")))
+
+    def test_every_day_has_psalms_and_two_lessons_at_each_office(self):
+        date = D(2025, 1, 1)
+        while date < D(2033, 1, 1):
+            for office in ("mp", "ep"):
+                appointed = lectionary.appointed(date, office)
+                self.assertTrue(appointed.psalms, (date, office))
+                self.assertEqual(len(appointed.lessons), 2, (date, office))
+            date += datetime.timedelta(days=1)
+
+
+class AppointedTests(SimpleTestCase):
+    def test_year_one_gospel_in_the_evening_with_year_two_old_testament(self):
+        date = D(2026, 12, 17)  # Thursday, 3 Advent, Year One
+        self.assertEqual(lessons(date, "mp"), ["Isaiah 9:18-10:4", "II Peter 2:10-16"])
+        self.assertEqual(lessons(date, "ep"), ["Zechariah 4:1-14", "Matthew 3:1-12"])
+
+    def test_year_two_gospel_in_the_morning_with_year_one_old_testament(self):
+        date = D(2025, 12, 18)  # Thursday, 3 Advent, Year Two
+        self.assertEqual(lessons(date, "mp"), ["Zechariah 4:1-14", "Matthew 25:1-13"])
+        self.assertEqual(lessons(date, "ep"), ["Isaiah 9:18-10:4", "Revelation 4:9-5:5"])
+
+    def test_days_with_their_own_evening_readings(self):
+        self.assertEqual(lessons(D(2026, 12, 24), "ep"), ["Isaiah 59:15-21", "Philippians 2:5-11"])
+        self.assertEqual(lessons(D(2027, 3, 28), "mp"), ["Exodus 12:1-14", "John 1:1-18"])
+        self.assertEqual(lessons(D(2027, 3, 27), "ep"), ["Lamentations 3:37-58", "Romans 8:1-11"])
+        self.assertEqual(lessons(D(2027, 5, 22), "ep"), ["Sirach 42:15-25", "Ephesians 3:14-21"])
+
+    def test_holy_days_and_eves_follow_the_calendar(self):
+        andrew = (11, 30)
+        self.assertEqual(lessons(D(2027, 12, 1), "mp", feast=andrew), ["Isaiah 49:1-6", "I Corinthians 4:1-16"])
+        self.assertEqual(lessons(D(2027, 12, 1), "ep", feast=andrew), ["Isaiah 55:1-5", "John 1:35-42"])
+        eve = lectionary.appointed(D(2027, 3, 24), "ep", evening_feast=(3, 25))
+        self.assertEqual(eve.title, "Eve of the Annunciation")
+        thanksgiving = lectionary.appointed(D(2026, 11, 26), "mp", feast="thanksgiving")
+        self.assertEqual(thanksgiving.psalms, ["147"])
+
+    def test_saints_days_of_christmas_week_without_calendar(self):
+        self.assertEqual(lectionary.appointed(D(2026, 12, 26), "mp").title, "Saint Stephen, Deacon and Martyr")
+
+
+def fake_office(date, **settings):
+    office = Office.__new__(Office)
+    office.settings = dict(
+        daily_office_lectionary="1979",
+        lectionary="daily-office-readings",
+        reading_cycle="1",
+        reading_length="full",
+        reading_headings="on",
+        reading_audio="off",
+        bible_translation="esv",
+        display_language="english",
+        psalter="1979",
+        psalm_translation="contemporary",
+        psalm_style="whole_verse",
+        morning_prayer_invitatory="invitatory_traditional",
+    )
+    office.settings.update(settings)
+    commemoration = SimpleNamespace(name="Thursday", rank=SimpleNamespace(precedence_rank=10, name="FERIA"))
+    office.date = SimpleNamespace(date=date, primary=commemoration, primary_evening=commemoration)
+    return office
+
+
+@patch.object(GenericDailyOfficeSerializer, "reading_voice", return_value=None)
+@patch.object(GenericDailyOfficeSerializer, "handle_html", side_effect=lambda text, **kwargs: text)
+class OfficeTests(TestCase):
+    def test_reading_text_comes_from_scripture(self, *mocks):
+        Scripture.objects.create(passage="Isaiah 9:18-10:4", esv="<p>Wickedness burns like a fire</p>")
+        lines = ReadingModule(fake_office(D(2026, 12, 17))).get_lines_for_reading("mp", 1)
+        contents = [line["content"] for line in lines]
+        self.assertEqual(contents[0], "Isaiah 9:18-10:4")
+        self.assertTrue(any("Wickedness burns" in str(content) for content in contents))
+        self.assertIn("The Word of the Lord.", contents)
+
+    def test_missing_text_shows_the_citation(self, *mocks):
+        lines = ReadingModule(fake_office(D(2026, 12, 17))).get_lines_for_reading("ep", 2)
+        self.assertEqual(lines[0]["content"], "Matthew 3:1-12")
+        self.assertEqual(lines[-1]["line_type"], "rubric")
+
+    def test_abbreviated_leaves_out_optional_verses(self, *mocks):
+        office = fake_office(D(2027, 1, 15), reading_length="abbreviated")  # Friday, 1 Epiphany, Year One
+        lines = ReadingModule(office).get_lines_for_reading("mp", 1)
+        self.assertEqual(lines[0]["content"], "Isaiah 42:10-17")
+
+    def test_other_lectionary_is_untouched(self, *mocks):
+        office = fake_office(D(2026, 12, 17), daily_office_lectionary="2019")
+        office.office_readings = SimpleNamespace()
+        module = ReadingModule(office)
+        with patch.object(ReadingModule, "get_reading", return_value=["2019"]) as get_reading:
+            with patch("office.api.views.index.alternate_first_lesson", return_value=None):
+                self.assertEqual(module.get_lines_for_reading("mp", 1), ["2019"])
+        get_reading.assert_called_once()
+
+    def test_psalms_and_psalm_95_as_invitatory(self, *mocks):
+        office = fake_office(D(2027, 2, 12))  # Friday after Ash Wednesday: 95* and 31
+        with patch("office.api.views.index.get_psalms", return_value=[]) as get_psalms:
+            lines = MPPsalms(office).get_psalm_lines()
+            self.assertEqual(get_psalms.call_args[0][0], "31")
+            self.assertEqual(lines[1]["content"], "1979 Daily Office Lectionary")
+            EPPsalms(office).get_psalm_lines()
+            self.assertEqual(get_psalms.call_args[0][0], "35")
+        office.office_readings = SimpleNamespace(mp_psalms="1,2")
+        office.thirty_day_psalter_day = SimpleNamespace(mp_psalms="1,2")
+        office.date.season = SimpleNamespace(name="Lent")
+        self.assertEqual(MPInvitatory(office).get_canticle_filename(), "venite_lent")
+
+
+class SettingTests(TestCase):
+    def test_metadata(self):
+        self.assertEqual(SETTING_UI_METADATA["daily_office_lectionary"]["ui_category"], "Readings")
+
+    def test_migration_adds_setting_and_psalter_option_once(self):
+        Setting.objects.filter(name="daily_office_lectionary").delete()
+        psalter = Setting.objects.create(name="psalter", title="Psalter", site=1, setting_type=1, order=0)
+        for order, value in enumerate(("60", "30")):
+            SettingOption.objects.create(
+                setting=psalter, order=order, name=value, value=value, abbreviation="AB"[order]
+            )
+        editor = SimpleNamespace(connection=SimpleNamespace(alias="default"))
+        for _ in range(2):
+            migration.forward(apps, editor)
+        setting = Setting.objects.get(name="daily_office_lectionary")
+        self.assertEqual(
+            list(setting.settingoption_set.order_by("order").values_list("value", "abbreviation")),
+            [("2019", "A"), ("1979", "B")],
+        )
+        self.assertEqual(
+            list(psalter.settingoption_set.order_by("order").values_list("value", "abbreviation")),
+            [("60", "A"), ("30", "B"), ("1979", "C")],
+        )

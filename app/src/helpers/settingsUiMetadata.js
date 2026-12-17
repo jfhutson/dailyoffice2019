@@ -66,6 +66,11 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 10,
     keywords: ['psalms', 'cycle', 'morning prayer', 'evening prayer'],
   },
+  daily_office_lectionary: {
+    category: 'Readings',
+    priority: 15,
+    keywords: ['lectionary', '1979', 'episcopal', 'two year', 'church year'],
+  },
   reading_cycle: {
     category: 'Readings',
     priority: 20,

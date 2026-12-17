@@ -42,6 +42,34 @@ settings_dict = [
                 "heading": "30 Day",
                 "text": "Pray through the psalms once every 30 days",
             },
+            {
+                "value": "1979",
+                "hide": ["psalter-sixty", "psalter-thirty"],
+                "show": [],
+                "heading": "1979 Lectionary",
+                "text": "Pray the psalms appointed for the day in the 1979 Daily Office Lectionary",
+            },
+        ],
+    },
+    {
+        "title": "Daily Office Lectionary",
+        "name": "daily_office_lectionary",
+        "help_text": "Use the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001), which follows the weeks of the church year. With the 1979 lectionary, Morning Prayer has the Old Testament and either the Epistle (Year One) or the Gospel (Year Two); Evening Prayer has the other year's Old Testament reading and the remaining New Testament reading, as its rubric suggests. Abbreviated readings leave out the verses it marks as optional; the Reading Cycle setting does not apply to it.",
+        "options": [
+            {
+                "value": "2019",
+                "hide": [],
+                "show": [],
+                "heading": "BCP 2019",
+                "text": "The Daily Office Lectionary of the 2019 Book of Common Prayer",
+            },
+            {
+                "value": "1979",
+                "hide": [],
+                "show": [],
+                "heading": "BCP 1979",
+                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer",
+            },
         ],
     },
     {
