@@ -27,6 +27,10 @@ const KYRIE = /^(Lord|Christ), have mercy|^Kyrie|^Christe/i;
 
 const hanging = (line) => /^hanging/i.test(String(line?.indented || ''));
 
+function nextSpoken(lines, index) {
+  return lines.slice(index + 1).find((line) => SPOKEN.includes(line.line_type));
+}
+
 /** True when no line of the office carries the server's drop_cap flag. */
 export function serverMarksNoDropCaps(modules) {
   return !(modules || []).some((module) =>
@@ -41,23 +45,35 @@ export function guessedDropCapLines(lines, moduleName) {
   const opening = new Set();
   if (SKIPPED_MODULES.includes(moduleName)) return opening;
   let afterBreak = true;
+  let lastSpoken = null;
   (lines || []).forEach((line, index) => {
     if (BREAKS.includes(line.line_type)) {
-      afterBreak = true;
+      // A rubric inside a canticle ("The following verses may be omitted")
+      // does not start a new text: the verses run straight on.
+      const runsOn =
+        line.line_type === 'rubric' &&
+        lastSpoken?.indented &&
+        hanging(nextSpoken(lines, index));
+      afterBreak = afterBreak || !runsOn;
       return;
     }
+    if (line.line_type === 'spacer') return;
     if (!SPOKEN.includes(line.line_type)) {
       afterBreak = false;
       return;
     }
+    lastSpoken = line;
     if (!afterBreak) return;
     afterBreak = false;
     if (KYRIE.test(String(line.content || '').trim())) return;
     // An antiphon: an unindented line just before the canticle's first verse.
     if (!line.indented) {
-      for (let next = index + 1; next <= index + 2; next += 1) {
+      let seen = 0;
+      for (let next = index + 1; next < lines.length && seen < 2; next += 1) {
         const following = lines[next];
-        if (!following || !SPOKEN.includes(following.line_type)) break;
+        if (following.line_type === 'spacer') continue;
+        if (!SPOKEN.includes(following.line_type)) break;
+        seen += 1;
         if (hanging(following)) {
           opening.add(next);
           return;
