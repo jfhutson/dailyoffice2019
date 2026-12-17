@@ -529,7 +529,7 @@ describe('verse numbers in the e-book', () => {
         lines: [
           {
             content:
-              '<p><span class="chapternum">59 </span>Behold <sup class="versenum">2 </sup>But your</p>',
+              '<p><span class="chapternum">59 </span>Behold <sup class="versenum">2 </sup>But your <sup>3 </sup>Which</p>',
             line_type: 'html',
           },
         ],
@@ -550,5 +550,6 @@ describe('verse numbers in the e-book', () => {
     expect(hidden).not.toMatch(/>\s*59\s*</);
     expect(hidden).toContain('The Lord is my shepherd');
     expect(hidden).toContain('But your');
+    expect(hidden).not.toMatch(/<sup>\s*3/);
   });
 });

@@ -446,15 +446,16 @@ function appendHtml(
   });
   if (!verseNumbers) {
     wrapper
-      .querySelectorAll(VERSE_MARKERS)
+      .querySelectorAll(`${VERSE_MARKERS}, sup:not([class])`)
       .forEach((marker) => marker.remove());
   }
   wrapper.querySelectorAll('.drop-cap').forEach((p) => setInitial(doc, p));
   parent.append(wrapper);
 }
 
-// Verse and chapter numbers in reading markup (Bible Gateway, ESV, Oremus),
-// left out when the reader has turned verse numbers off (Display).
+// Verse and chapter numbers in reading markup (Bible Gateway, ESV, Oremus,
+// and the bare <sup> of some KJV readings), left out when the reader has
+// turned verse numbers off (Display).
 const VERSE_MARKERS = '.versenum, .chapternum, .verse-num, .vnumVis';
 
 /*
