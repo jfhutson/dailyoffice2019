@@ -27,10 +27,6 @@
 </template>
 
 <script>
-import {
-  applyVerseNumbers,
-  withVerseNumbersSetting,
-} from '@/helpers/verseNumbersStandIn';
 import { defineAsyncComponent } from 'vue';
 import { useActiveMeta, useMeta } from 'vue-meta';
 import { useRoute } from 'vue-router';
@@ -116,14 +112,6 @@ export default {
     },
   },
   watch: {
-    // TEST SITE ONLY (helpers/verseNumbersStandIn.js).
-    '$store.state.settings': {
-      handler(settings) {
-        applyVerseNumbers(settings);
-      },
-      deep: true,
-      immediate: true,
-    },
     async '$route.fullPath'() {
       await this.$nextTick();
       applyAll();
@@ -146,10 +134,7 @@ export default {
       const settingsData = await this.$http.get(
         `${import.meta.env.VITE_API_URL}api/v1/available_settings/`
       );
-      await this.$store.commit(
-        'saveAvailableSettings',
-        withVerseNumbersSetting(settingsData.data)
-      );
+      await this.$store.commit('saveAvailableSettings', settingsData.data);
       await this.$store.dispatch('initializeSettings');
     } catch {
       this.error = network.online

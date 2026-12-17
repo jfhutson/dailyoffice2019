@@ -285,9 +285,3 @@
   float: left;
   margin-right: 0.25em;
 }
-
-/* TEST SITE ONLY (helpers/verseNumbersStandIn.js): the Verse Numbers
-   setting, done in the app because the live server doesn't have it. */
-.hide-verse-numbers :is(.versenum, .chapternum, .verse-num, .verse-number, .vnumVis) {
-  display: none;
-}
