@@ -124,6 +124,20 @@ import { coverImage } from '@/helpers/ebookCover';
 import { monthUrl } from '@/offline/urls';
 import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
+import { displayState } from '@/helpers/displayPreferences';
+
+// With drop caps on, the book embeds the Lombardic capitals the app uses.
+async function loadInitialsFont() {
+  try {
+    const response = await window.fetch(
+      `${import.meta.env.BASE_URL}assets/fonts/JunicodeLombardic.woff`
+    );
+    if (!response.ok) return null;
+    return new Uint8Array(await response.arrayBuffer());
+  } catch {
+    return null;
+  }
+}
 
 const store = useStore();
 
@@ -231,7 +245,8 @@ async function build() {
       http: axios,
       settings,
       extraCollects: await extraCollects(),
-      render: (item, data) => officePage(item, data),
+      render: (item, data) =>
+        officePage(item, data, undefined, { dropCaps: displayState.dropCaps }),
       onProgress: (done) => {
         progress.done = done;
       },
@@ -252,6 +267,9 @@ async function build() {
       title: 'Daily Office',
       season: chosenSeason.title,
     }).catch(() => null);
+    const initialsFont = displayState.dropCaps
+      ? await loadInitialsFont()
+      : null;
     const bytes = buildEpub({
       title: `The Daily Office: ${chosenSeason.title}`,
       subtitle: `${seasonDates(chosenSeason)}. From the Book of Common Prayer (2019)`,
@@ -260,6 +278,7 @@ async function build() {
       pages,
       language,
       cover,
+      initialsFont,
     });
     book.value = {
       bytes,

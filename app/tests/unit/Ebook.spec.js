@@ -447,3 +447,104 @@ describe('small capitals in the e-book', () => {
     expect(doc.body.textContent).toContain('O LORD, hear my prayer');
   });
 });
+
+describe('drop caps in the e-book', () => {
+  const MODULES = {
+    modules: [
+      {
+        name: 'Preces',
+        lines: [
+          { content: 'The Preces', line_type: 'heading' },
+          {
+            content: 'O Lord, open our lips;',
+            line_type: 'leader_dialogue',
+            drop_cap: true,
+          },
+          {
+            content: 'And our mouth shall proclaim your praise.',
+            line_type: 'congregation_dialogue',
+          },
+        ],
+      },
+      {
+        name: 'Psalms',
+        lines: [
+          { content: 'Psalm 23', line_type: 'heading' },
+          {
+            content: 'The Lord is my shepherd; *',
+            line_type: 'leader',
+            preface: '1',
+            indented: 'hangingIndent',
+          },
+          {
+            content: 'therefore can I lack nothing.',
+            line_type: 'leader',
+            indented: 'indent',
+          },
+        ],
+      },
+      {
+        name: 'First Reading',
+        lines: [
+          { content: 'The First Lesson', line_type: 'heading' },
+          {
+            content:
+              '<p><span class="chapternum">59 </span>Behold, the LORD\'s hand</p>',
+            line_type: 'html',
+          },
+        ],
+      },
+    ],
+  };
+
+  it('sets each opening letter as a red initial, with drop caps on', () => {
+    const page = officePage(
+      { ...MP, date: new Date(2026, 11, 21) },
+      MODULES,
+      'en',
+      { dropCaps: true }
+    );
+    const doc = new DOMParser().parseFromString(
+      page.xhtml,
+      'application/xhtml+xml'
+    );
+    const initials = [...doc.querySelectorAll('span.initial')].map(
+      (span) => span.textContent
+    );
+    expect(initials).toEqual(['O', 'T', 'B']);
+    const verse = doc.querySelector('p.drop-cap.leader');
+    expect(verse.textContent).toContain('he Lord is my shepherd');
+    expect(verse.querySelector('sup')).toBeNull();
+    expect(doc.body.textContent).not.toContain('59');
+    expect(doc.querySelector('parsererror')).toBeNull();
+  });
+
+  it('leaves the pages plain with drop caps off', () => {
+    const page = officePage({ ...MP, date: new Date(2026, 11, 21) }, MODULES);
+    expect(page.xhtml).not.toContain('initial');
+    expect(page.xhtml).not.toContain('drop-cap');
+  });
+
+  it('embeds the Lombardic capitals only when given them', () => {
+    const page = officePage({ ...MP, date: new Date(2026, 11, 21) }, MODULES);
+    const font = new Uint8Array([1, 2, 3]);
+    const files = unzipSync(
+      buildEpub({
+        title: 'T',
+        offices: ['Morning Prayer'],
+        pages: [page],
+        initialsFont: font,
+      })
+    );
+    expect(files['OEBPS/fonts/JunicodeLombardic.woff']).toEqual(font);
+    expect(strFromU8(files['OEBPS/content.opf'])).toContain(
+      'href="fonts/JunicodeLombardic.woff" media-type="font/woff"'
+    );
+    expect(strFromU8(files['OEBPS/style.css'])).toContain('@font-face');
+    const plain = unzipSync(
+      buildEpub({ title: 'T', offices: ['Morning Prayer'], pages: [page] })
+    );
+    expect(plain['OEBPS/fonts/JunicodeLombardic.woff']).toBeUndefined();
+    expect(strFromU8(plain['OEBPS/style.css'])).not.toContain('@font-face');
+  });
+});
