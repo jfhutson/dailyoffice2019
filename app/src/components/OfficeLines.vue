@@ -42,6 +42,11 @@
         "
         :date="intercessionsDate"
       />
+      <OfficeHymn
+        v-if="hymn && moduleIndex === hymnAt && index === hymnLine"
+        :hymn="hymn"
+        :rubric="hymnPlaceFor.rubric"
+      />
     </div>
     <MyIntercessions
       v-if="
@@ -52,7 +57,7 @@
       :date="intercessionsDate"
     />
     <OfficeHymn
-      v-if="hymn && moduleIndex === hymnAt"
+      v-if="hymn && moduleIndex === hymnAt && hymnLine === -1"
       :hymn="hymn"
       :rubric="hymnPlaceFor.rubric"
     />
@@ -158,7 +163,9 @@ const shownModules = computed(() =>
   })
 );
 
-// The office hymn follows the section where the Prayer Book allows a hymn.
+// The office hymn goes in the section where the Prayer Book allows a hymn:
+// right after its rubric where the office text has one ("A hymn or anthem
+// may be sung"), otherwise at the end of the section.
 const hymnAt = computed(() =>
   hymnPlaceFor.value.after
     ? props.modules.findIndex(
@@ -166,6 +173,19 @@ const hymnAt = computed(() =>
       )
     : -1
 );
+
+const hymnLine = computed(() => {
+  const module = props.modules[hymnAt.value];
+  const rubric = hymnPlaceFor.value.afterRubric;
+  if (!module || !rubric) return -1;
+  return (module.lines || [])
+    .filter((line) => line.line_type !== 'speaker')
+    .findIndex(
+      (line) =>
+        line.line_type === 'rubric' &&
+        String(line.content).trim().startsWith(rubric)
+    );
+});
 
 // The line it follows within that section (counted as drawn, without the
 // audio's speaker lines), or -1 for the end of the section.

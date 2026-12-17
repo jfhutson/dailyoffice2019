@@ -162,6 +162,10 @@ const MODULES = {
           line_type: 'heading',
         },
         { content: 'A hymn or anthem may be sung.', line_type: 'rubric' },
+        {
+          content: 'Let us pause to offer our own intercessions.',
+          line_type: 'leader',
+        },
       ],
     },
     {
@@ -219,8 +223,9 @@ describe('in the office', () => {
     expect(text.indexOf('A hymn or anthem may be sung.')).toBeLessThan(
       text.indexOf('High Word of God')
     );
+    // Right after the rubric, before the rest of the section.
     expect(text.indexOf('High Word of God')).toBeLessThan(
-      text.indexOf('The General Thanksgiving')
+      text.indexOf('Let us pause')
     );
     expect(text).toContain('Verbum supernum prodiens');
     expect(text).toContain('The English Hymnal (1906), no. 2');
