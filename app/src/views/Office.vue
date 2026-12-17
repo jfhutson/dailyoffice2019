@@ -78,6 +78,7 @@
           <OfficeLines
             :modules="modules || []"
             :intercessions-date="calendarDate"
+            :hymn-for="hymnFor"
           />
         </div>
         <div class="office-body__margin" aria-hidden="true" />
@@ -104,7 +105,11 @@
     :subtitle="longDate"
     :feast="feastHtml"
   >
-    <OfficeLines :modules="modules" :intercessions-date="calendarDate" />
+    <OfficeLines
+      :modules="modules"
+      :intercessions-date="calendarDate"
+      :hymn-for="hymnFor"
+    />
   </BookReader>
 
   <AudioPlayer
@@ -243,6 +248,12 @@ export default {
     };
   },
   computed: {
+    // The office hymn (Display → Office hymns), for the Daily Office in
+    // English; see helpers/officeHymns.js.
+    hymnFor() {
+      if (this.serviceType !== 'office' || !this.isEnglish) return null;
+      return { office: this.office, date: this.calendarDate };
+    },
     audioEnabled() {
       return displayState.audioEnabled;
     },

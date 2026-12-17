@@ -1,0 +1,70 @@
+/*
+  TEST SITE ONLY: not part of the drop caps pull request.
+
+  With the drop caps change, the server marks the first line of each text
+  (drop_cap: true). The test site talks to the live server, which doesn't
+  have that change yet, so this finds the same openings in the app: the
+  first spoken line after a heading, subheading or rubric. That covers the
+  opening sentence, the confession, the versicles (the preces, the suffrages,
+  "The Lord be with you"), the invitatory and canticles, the creed, the
+  Lord's Prayer, the collects, the General Thanksgiving and the dismissal.
+
+  Left to the app's own rules: psalms (an initial at each psalm, not each
+  section of Psalm 119) and readings. Left plain: the Kyrie. An antiphon
+  before a canticle (the Venite's "Our King and Savior draws near", the O
+  Antiphons) gives way to the canticle's first verse.
+*/
+
+const BREAKS = ['heading', 'subheading', 'rubric'];
+const SPOKEN = [
+  'leader',
+  'congregation',
+  'leader_dialogue',
+  'congregation_dialogue',
+];
+const SKIPPED_MODULES = ['Psalms'];
+const KYRIE = /^(Lord|Christ), have mercy|^Kyrie|^Christe/i;
+
+const hanging = (line) => /^hanging/i.test(String(line?.indented || ''));
+
+/** True when no line of the office carries the server's drop_cap flag. */
+export function serverMarksNoDropCaps(modules) {
+  return !(modules || []).some((module) =>
+    (module.lines || []).some((line) =>
+      Object.prototype.hasOwnProperty.call(line, 'drop_cap')
+    )
+  );
+}
+
+/** Indexes of the lines that open a text, found from the lines alone. */
+export function guessedDropCapLines(lines, moduleName) {
+  const opening = new Set();
+  if (SKIPPED_MODULES.includes(moduleName)) return opening;
+  let afterBreak = true;
+  (lines || []).forEach((line, index) => {
+    if (BREAKS.includes(line.line_type)) {
+      afterBreak = true;
+      return;
+    }
+    if (!SPOKEN.includes(line.line_type)) {
+      afterBreak = false;
+      return;
+    }
+    if (!afterBreak) return;
+    afterBreak = false;
+    if (KYRIE.test(String(line.content || '').trim())) return;
+    // An antiphon: an unindented line just before the canticle's first verse.
+    if (!line.indented) {
+      for (let next = index + 1; next <= index + 2; next += 1) {
+        const following = lines[next];
+        if (!following || !SPOKEN.includes(following.line_type)) break;
+        if (hanging(following)) {
+          opening.add(next);
+          return;
+        }
+      }
+    }
+    opening.add(index);
+  });
+  return opening;
+}
