@@ -20,6 +20,10 @@
   e-reader, and the contents list goes month, then day, then office.
 */
 import { markDropCap, officeDropCapLines } from '@/helpers/dropCap';
+import {
+  guessedDropCapLines,
+  serverMarksNoDropCaps,
+} from '@/helpers/dropCapFallback';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
@@ -579,7 +583,10 @@ export function appendLines(doc, body, modules, { dropCaps = false } = {}) {
 
 // The lines of a module that open a text, as in the app (helpers/dropCap.js).
 function openingLines(lines, module, modules) {
-  return officeDropCapLines(lines, module, modules);
+  const opening = officeDropCapLines(lines, module, modules);
+  // TEST SITE ONLY (helpers/dropCapFallback.js).
+  if (!serverMarksNoDropCaps(modules)) return opening;
+  return new Set([...opening, ...guessedDropCapLines(lines, module?.name)]);
 }
 
 function markOpening(doc, body, start) {
