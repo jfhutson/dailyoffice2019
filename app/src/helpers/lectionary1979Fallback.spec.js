@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   announcement,
   appointed,
+  middayPassages,
   passage,
+  withLectionary1979,
   serverHasLectionary,
   withLectionarySettings,
 } from '@/helpers/lectionary1979Fallback';
@@ -57,5 +59,60 @@ describe('1979 lectionary stand-in', () => {
     ];
     expect(serverHasLectionary(server)).toBe(true);
     expect(withLectionarySettings(server)).toBe(server);
+  });
+
+  it('appoints the supplementary Midday readings', () => {
+    expect(middayPassages(date(2026, 12, 17))).toEqual(['II Esdras 2:48-3:36']);
+    expect(middayPassages(date(2026, 12, 31))).toEqual([
+      'Luke 2:1-21',
+      'II Esdras 7:1-18',
+    ]);
+    expect(middayPassages(date(2026, 12, 20))).toEqual([]); // Sunday
+    expect(middayPassages(date(2028, 2, 14))).toEqual([]); // 6 Epiphany
+  });
+
+  it('announces the Apocrypha read at Midday', () => {
+    expect(announcement('Tobit 1')).toBe(
+      'A reading from the Book of Tobit, beginning with the first chapter, the first verse'
+    );
+    expect(announcement('Prayer of Manasseh 1-15')).toBe(
+      'A reading from Prayer of Manasseh, beginning with the first verse'
+    );
+  });
+
+  it('swaps the Midday reading only with the 1979 lectionary', async () => {
+    const modules = [
+      { name: 'Psalms', lines: [] },
+      { name: 'Scripture', lines: [{ content: 'JOHN 12:31-32' }] },
+    ];
+    const settings = { daily_office_lectionary: '1979' };
+    const swapped = await withLectionary1979(modules, {
+      office: 'midday_prayer',
+      date: new Date(2026, 11, 17),
+      settings,
+      available: [],
+    });
+    const lines = swapped[1].lines.map((l) => l.content);
+    expect(lines[0]).toBe('The Reading');
+    expect(lines[1]).toBe('II Esdras 2:48-3:36');
+    expect(lines).toContain(
+      'The text of this reading is not yet available here.'
+    );
+    expect(
+      await withLectionary1979(modules, {
+        office: 'midday_prayer',
+        date: new Date(2026, 11, 20),
+        settings,
+        available: [],
+      })
+    ).toBeNull();
+    expect(
+      await withLectionary1979(modules, {
+        office: 'midday_prayer',
+        date: new Date(2026, 11, 17),
+        settings: { daily_office_lectionary: '2019' },
+        available: [],
+      })
+    ).toBeNull();
   });
 });

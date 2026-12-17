@@ -4,11 +4,14 @@
   which doesn't have it yet. Until it does, this adds the settings in the app
   and swaps the psalms and lessons of Morning and Evening Prayer after the
   office loads, with Bible text from bible-api.com (World English Bible, or
-  the King James Version when that is chosen). Holy days are kept on their
+  the King James Version when that is chosen), and the supplementary readings
+  of Midday Prayer. bible-api.com has no Apocrypha, so those readings show
+  their citation only. Holy days are kept on their
   dates here, without the calendar's transfers. Once the server sends the
   setting itself, none of this runs.
 */
 import data from '../../../site/office/data/lectionary_1979.json';
+import middayData from '../../../site/office/data/midday_1979.json';
 
 const DAY_NAMES = [
   'Sunday',
@@ -120,13 +123,21 @@ const ONE_CHAPTER = new Set([
   'Jude',
 ]);
 const APOCRYPHA = new Set([
+  'Tobit',
   'Judith',
+  'Additions to Esther',
   'Wisdom',
   'Sirach',
   'Baruch',
+  'Letter of Jeremiah',
+  'Prayer of Azariah',
+  'Susanna',
+  'Bel and the Dragon',
   'I Maccabees',
   'II Maccabees',
+  'I Esdras',
   'II Esdras',
+  'Prayer of Manasseh',
 ]);
 
 const day = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
@@ -566,6 +577,7 @@ const escapeHtml = (s) =>
 async function bibleText(passageText, kjv) {
   const query = passageText
     .replace(/^(Obadiah|Philemon|II John|III John|Jude) (\d)/, '$1 1:$2')
+    .replace(/^Song of Songs /, 'Song of Solomon ')
     .replace(/^III /, '3 ')
     .replace(/^II /, '2 ')
     .replace(/^I /, '1 ');
@@ -593,6 +605,16 @@ async function bibleText(passageText, kjv) {
 // How the server announces each book (office/utils.py books).
 const ANNOUNCED = {
   Acts: ['the Acts of the Apostles', false],
+  'Additions to Esther': ['the Book of Esther', false],
+  'Bel and the Dragon': ['Bel and the Dragon', false],
+  'I Chronicles': ['the First Book of Chronicles', false],
+  'I Esdras': ['the First Book of Esdras', false],
+  'II Maccabees': ['the Second Book of the Maccabees', false],
+  'Letter of Jeremiah': ['the Letter of Jeremiah', true],
+  'Prayer of Azariah': ['Prayer of Azariah', true],
+  'Prayer of Manasseh': ['Prayer of Manasseh', true],
+  'Song of Songs': ['the Song of Songs', false],
+  Tobit: ['the Book of Tobit', false],
   Amos: ['the Prophet Amos', false],
   Baruch: ['the Book of Baruch the Prophet', false],
   Colossians: ['the Epistle of St. Paul to the Colossians', false],
@@ -743,6 +765,9 @@ export function announcement(passageText) {
   const [, book, chapter, verse] = passageText.match(
     /^((?:I{1,3} )?[A-Za-z ]+?)\s+(\d+)(?::(\d+))?/
   );
+  if (book === 'Susanna') {
+    return 'The Book of Daniel, beginning with thirteenth chapter, the first verse, the Story of Susanna';
+  }
   const [name, oneChapter] = ANNOUNCED[book] || [book, false];
   if (oneChapter) {
     return `A reading from ${name}, beginning with the ${ordinal(Number(chapter))} verse`;
@@ -750,11 +775,18 @@ export function announcement(passageText) {
   return `A reading from ${name}, beginning with the ${ordinal(Number(chapter))} chapter, the ${ordinal(Number(verse || 1))} verse`;
 }
 
-async function readingLines(citation, settings) {
-  const text = passage(citation, settings.reading_length === 'abbreviated');
+async function passageLines(text, settings) {
   const book = text.replace(/\s+\d.*$/, '');
   const apocrypha = APOCRYPHA.has(book);
   const kjv = settings.bible_translation === 'kjv';
+  if (apocrypha) {
+    // bible-api.com has no Apocrypha: the server shows its text.
+    return [
+      line(text, 'subheading'),
+      line(announcement(text), 'reader'),
+      line('The text of this reading is not yet available here.', 'rubric'),
+    ];
+  }
   let body;
   try {
     body = line(await bibleText(text, kjv), 'html');
@@ -773,6 +805,46 @@ async function readingLines(citation, settings) {
     ),
     ...(apocrypha ? [] : [line('Thanks be to God.', 'congregation')]),
   ];
+}
+
+async function readingLines(citation, settings) {
+  return passageLines(
+    passage(citation, settings.reading_length === 'abbreviated'),
+    settings
+  );
+}
+
+const MIDDAY = new Map(
+  [
+    [1, 'year_one'],
+    [2, 'year_two'],
+  ].flatMap(([number, key]) =>
+    middayData[key].map((entry) => [
+      `${number}|${entry.week}|${entry.day}`,
+      entry.passages,
+    ])
+  )
+);
+
+/*
+  The supplementary Midday passages for the day (office/lectionary_1979.py
+  midday), or none: Sundays and the weeks some years skip have none.
+*/
+export function middayPassages(date) {
+  const [key] = temporalKeys(date);
+  return MIDDAY.get(`${yearNumber(date)}|${key[0]}|${key[1]}`) || [];
+}
+
+async function withMidday1979(modules, date, settings) {
+  if (settings.daily_office_lectionary !== '1979') return null;
+  const passages = middayPassages(isoDate(date));
+  const module = modules.find((m) => m.name === 'Scripture');
+  if (!passages.length || !module) return null;
+  const lines = [line('The Reading', 'heading')];
+  for (const text of passages)
+    lines.push(...(await passageLines(text, settings)));
+  lines.push(line('A meditation, silent or spoken, may follow.', 'rubric'));
+  return modules.map((m) => (m === module ? { ...m, lines } : m));
 }
 
 const psalmCache = new Map();
@@ -830,6 +902,9 @@ export async function withLectionary1979(
   { office, date, settings, apiUrl, available }
 ) {
   if (serverHasLectionary(available)) return null;
+  if (office === 'midday_prayer' && Array.isArray(modules)) {
+    return withMidday1979(modules, date, settings);
+  }
   const which = { morning_prayer: 'mp', evening_prayer: 'ep' }[office];
   if (!which || !Array.isArray(modules)) return null;
   const readings = settings.daily_office_lectionary === '1979';
