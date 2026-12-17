@@ -13,6 +13,7 @@ from office.api.views.index import (
     GenericDailyOfficeSerializer,
     MPInvitatory,
     MPPsalms,
+    MiddayScripture,
     MPThirdReading,
     Office,
     ReadingModule,
@@ -273,3 +274,97 @@ class OnceADayTests(SimpleTestCase):
         self.assertEqual(len(lectionary.appointed(D(2026, 12, 24), "mp", once=True).lessons), 3)
         holy_saturday = lessons(D(2027, 3, 27), "ep", once=True)
         self.assertEqual(holy_saturday, ["Job 19:21-27", "Hebrews 4:1-16", "Romans 8:1-11"])
+
+
+class MiddaySupplementTests(SimpleTestCase):
+    def test_weekdays_of_the_weeks_every_year_reaches(self):
+        self.assertEqual(lectionary.midday(D(2026, 12, 17)), ["II Esdras 2:48-3:36"])  # 3 Advent, Year One
+        self.assertEqual(lectionary.midday(D(2027, 10, 6)), ["I Esdras 8:81-9:28"])  # Proper 22
+
+    def test_feasts_keep_their_gospels(self):
+        self.assertEqual(lectionary.midday(D(2026, 12, 31))[0], "Luke 2:1-21")
+        self.assertEqual(lectionary.midday(D(2027, 3, 26))[0], "John 19:1-22")  # Good Friday
+
+    def test_sundays_and_weeks_some_years_skip_have_none(self):
+        self.assertEqual(lectionary.midday(D(2026, 12, 20)), [])  # Sunday
+        self.assertEqual(lectionary.midday(D(2027, 3, 28)), [])  # Easter Day
+        self.assertEqual(lectionary.midday(D(2028, 2, 14)), [])  # 6 Epiphany
+
+    def test_keyed_to_days_of_the_table(self):
+        table = {
+            (number, entry.get("week"), entry["day"])
+            for number, key in ((1, "year_one"), (2, "year_two"))
+            for entry in lectionary.data()[key]
+        }
+        keys = set(lectionary._midday_table())
+        self.assertEqual(len(keys), 539)
+        self.assertEqual(keys - table, set())
+
+    def test_every_passage_reads(self):
+        import scriptures
+
+        passages = list(lectionary.all_midday_passages())
+        self.assertGreater(len(passages), 700)
+        for passage in passages:
+            self.assertTrue(scriptures.extract(passage), passage)
+            self.assertIn(lectionary.testament(passage), ("OT", "NT", "DC"), passage)
+        for book in ("I Chronicles", "Tobit", "Additions to Esther", "Susanna", "Prayer of Manasseh", "I Esdras"):
+            self.assertTrue(any(passage.startswith(book + " ") for passage in passages), book)
+
+
+class MisreadReferenceTests(SimpleTestCase):
+    def test_ranges_past_a_chapter_python_scriptures_numbers_shorter(self):
+        import scriptures
+
+        from office.utils import misread_reference
+
+        for passage in ("Sirach 24:13-34", "II Esdras 7:127-140", "Additions to Esther 13-14", "III John 1-15"):
+            self.assertTrue(misread_reference(passage, scriptures.extract(passage)[0]), passage)
+        for passage in ("Sirach 1", "Isaiah 3:16-4:1", "Susanna 1-32", "Obadiah 1-14", "Song of Songs 1-3"):
+            self.assertFalse(misread_reference(passage, scriptures.extract(passage)[0]), passage)
+
+    def test_announced_as_written(self):
+        from office.utils import passage_to_citation
+
+        self.assertEqual(
+            passage_to_citation("II Esdras 7:127-140"),
+            "A reading from the Second Book of Esdras, beginning with the seventh chapter, "
+            "the one hundred and twenty-seventh verse",
+        )
+        self.assertEqual(
+            passage_to_citation("Isaiah 3:16-4:1"),
+            "A reading from the Prophet Isaiah, beginning with the third chapter, the sixteenth verse",
+        )
+
+    def test_import_fetches_them_as_written(self):
+        from office.management.commands.import_scripture import Command
+
+        self.assertEqual(Command().parse_passage("Judith 8:18-36"), "Judith 8:18-36")
+        self.assertEqual(Command().parse_passage("Isaiah 3:16-4:1"), "Isaiah 3:16-4:1")
+
+
+@patch.object(GenericDailyOfficeSerializer, "reading_voice", return_value=None)
+@patch.object(GenericDailyOfficeSerializer, "handle_html", side_effect=lambda text, **kwargs: text)
+class MiddayOfficeTests(TestCase):
+    def midday(self, date, **settings):
+        office = fake_office(date, language_style="contemporary", **settings)
+        return [line["content"] for line in MiddayScripture(office).get_lines()]
+
+    def test_supplementary_readings_with_the_1979_lectionary(self, *mocks):
+        Scripture.objects.create(passage="Luke 2:1-21", esv="<p>In those days a decree went out</p>")
+        contents = self.midday(D(2026, 12, 31))
+        self.assertEqual(contents[0], "The Reading")
+        self.assertEqual(contents[1], "Luke 2:1-21")
+        self.assertTrue(any("a decree went out" in str(content) for content in contents))
+        self.assertIn("The Word of the Lord.", contents)
+        self.assertIn("II Esdras 7:1-18", contents)  # the second passage, its text not yet imported
+        self.assertIn("The text of this reading is not yet available here.", contents)
+        self.assertEqual(contents[-1], "A meditation, silent or spoken, may follow.")
+
+    def test_usual_reading_without_a_supplementary_one(self, *mocks):
+        contents = self.midday(D(2026, 12, 20))  # Sunday
+        self.assertEqual(contents[2], "JOHN 12:31-32")
+
+    def test_usual_reading_with_the_2019_lectionary(self, *mocks):
+        contents = self.midday(D(2026, 12, 31), daily_office_lectionary="2019")  # Thursday
+        self.assertEqual(contents[2], "JOHN 12:31-32")

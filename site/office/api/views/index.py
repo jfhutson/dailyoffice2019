@@ -2609,8 +2609,34 @@ class MiddayPsalms(Module):
         return [Line("The Psalms", "heading")] + psalms + lines
 
 
-class MiddayScripture(Module):
+class MiddayScripture(ReadingModule):
     name = "Scripture"
+
+    def supplementary_1979(self):
+        """The 1979 lectionary's supplementary Midday passages for the day, if it is chosen."""
+        if self.office.settings.get("daily_office_lectionary") != "1979":
+            return []
+        return lectionary_1979.midday(self.office.date.date)
+
+    def supplementary_1979_lines(self, passages):
+        texts = {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
+        lines = [Line("The Reading", "heading")]
+        for passage in passages:
+            testament = lectionary_1979.testament(passage)
+            scripture = texts.get(passage)
+            text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
+            if text:
+                selection = ReadingSelection(scripture, testament, text, translation)
+                lines += self.get_reading(None, translation=self.bible_translation, selection=selection)
+            else:
+                # The text has not been imported yet (see the import_scripture command).
+                lines += [
+                    Line(passage, "subheading"),
+                    Line(passage_to_citation(passage, language=self.language), "reader"),
+                    Line("The text of this reading is not yet available here.", "rubric"),
+                ]
+        lines.append(Line("A meditation, silent or spoken, may follow.", "rubric"))
+        return lines
 
     def get_scripture(self):
         if self.office.date.date.weekday() in [0, 3, 6]:
@@ -2635,6 +2661,9 @@ class MiddayScripture(Module):
             }
 
     def get_lines(self):
+        passages = self.supplementary_1979()
+        if passages:
+            return self.supplementary_1979_lines(passages)
         scripture = self.get_scripture()
         language_style = self.office.settings["language_style"]
         field = "traditional" if language_style == "traditional" else "sentence"

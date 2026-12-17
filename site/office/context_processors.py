@@ -54,7 +54,7 @@ settings_dict = [
     {
         "title": "Daily Office Lectionary",
         "name": "daily_office_lectionary",
-        "help_text": "The readings for Morning and Evening Prayer: the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, which follows the weeks of the church year.",
+        "help_text": "The readings for Morning and Evening Prayer: the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, which follows the weeks of the church year. With the 1979 lectionary, Midday Prayer reads what its table leaves out, so that the whole Bible and the Apocrypha are read in two years.",
         "options": [
             {
                 "value": "2019",
