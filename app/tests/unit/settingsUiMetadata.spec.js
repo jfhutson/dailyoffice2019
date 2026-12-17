@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildSettingSearchText,
   createNormalizedApiSetting,
+  describedForLectionary,
   matchesSettingSearch,
   resolveSettingUiMetadata,
 } from '../../src/helpers/settingsUiMetadata';
@@ -96,4 +97,34 @@ it('places alternate Apocrypha readings in Readings and supports discovery', () 
   expect(setting.priority).toBe(35);
   expect(matchesSettingSearch(setting, 'deuterocanon')).toBe(true);
   expect(matchesSettingSearch(setting, 'alternate')).toBe(true);
+});
+
+describe('describedForLectionary', () => {
+  const cycle = {
+    name: 'reading_cycle',
+    description: 'Read through most of the Bible…',
+    options: [
+      { value: '1', name: 'One Year', description: 'Each year.' },
+      { value: '2', name: 'Two Year', description: 'In two years.' },
+    ],
+  };
+
+  it('keeps the Reading Cycle as it is with the 2019 lectionary', () => {
+    expect(describedForLectionary(cycle, '2019')).toBe(cycle);
+  });
+
+  it('describes the Reading Cycle for the 1979 lectionary', () => {
+    const described = describedForLectionary(cycle, '1979');
+    expect(described.description).toContain('1979 lectionary');
+    expect(described.options.map((o) => [o.value, o.name])).toEqual([
+      ['1', 'Both Offices'],
+      ['2', 'One Office'],
+    ]);
+    expect(cycle.options[0].name).toBe('One Year');
+  });
+
+  it('leaves other settings alone', () => {
+    const other = { name: 'psalter', options: [] };
+    expect(describedForLectionary(other, '1979')).toBe(other);
+  });
 });

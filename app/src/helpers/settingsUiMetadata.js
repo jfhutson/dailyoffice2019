@@ -315,3 +315,39 @@ export function slugifyLabel(value) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+/*
+  The Reading Cycle means something different with the 1979 Daily Office
+  Lectionary, which is already a two-year cycle: whether the day's three
+  readings are divided between the two Offices or all read at one.
+*/
+const READING_CYCLE_1979 = {
+  description:
+    'With the 1979 lectionary, divide the day’s three readings between Morning and Evening Prayer if you pray <strong>both</strong>, or read all three at the <strong>one</strong> Office you pray.',
+  options: {
+    1: {
+      name: 'Both Offices',
+      description:
+        'Two readings at Morning Prayer and two at Evening Prayer, as the 1979 rubric suggests. (Use if you pray <strong>both</strong> Morning and Evening Prayer)',
+    },
+    2: {
+      name: 'One Office',
+      description:
+        'All three of the day’s readings at each Office. (Use if you pray <strong>either</strong> Morning <strong>or</strong> Evening Prayer)',
+    },
+  },
+};
+
+export function describedForLectionary(setting, lectionary) {
+  if (setting.name !== 'reading_cycle' || lectionary !== '1979') {
+    return setting;
+  }
+  return {
+    ...setting,
+    description: READING_CYCLE_1979.description,
+    options: (setting.options || []).map((option) => ({
+      ...option,
+      ...(READING_CYCLE_1979.options[option.value] || {}),
+    })),
+  };
+}
