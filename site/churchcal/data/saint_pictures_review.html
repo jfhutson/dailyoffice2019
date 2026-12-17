@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saint pictures for review</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#161412);--card:light-dark(#fff,#211e1b);--ink:light-dark(#1d1a17,#ece7df);--soft:light-dark(#6b645b,#a89f93);--rule:light-dark(#e4ded4,#3a352f);--red:#a3221b;--ok:#2d6a3e;--warn:#9a5b00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif}
+header{padding:24px 20px 12px;max-width:1240px;margin:auto}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;color:var(--red);font-weight:600}
+header p{margin:4px 0;color:var(--soft);max-width:70ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar div{max-width:1240px;margin:auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input{font:inherit;font-size:15px;min-height:40px;border-radius:6px;border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:6px 12px}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+input{flex:1 1 200px}
+#status{color:var(--soft);font-size:14px;margin-left:auto}
+main{max-width:1240px;margin:auto;padding:16px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+article{background:var(--card);border:1px solid var(--rule);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+article.flagged{outline:3px solid var(--warn)}
+.pics{display:flex;gap:2px;background:light-dark(#efe9df,#2a2622);height:240px}
+.pic{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.pic img{max-width:100%;max-height:220px;object-fit:contain;display:block}
+.pic small{font-size:12px;color:var(--soft);padding:2px 4px;text-align:center}
+.none{color:var(--soft);font-style:italic;padding:12px;text-align:center}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-weight:600;font-size:15px}
+.meta{font-size:13px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;margin-right:4px;color:#fff}
+.t-pd{background:var(--ok)}.t-cc{background:#2f5e8c}.t-no{background:#7b7168}.t-bad{background:var(--warn)}
+.body a{color:inherit}
+.flag{margin-top:auto;align-self:flex-start;font-size:13px;min-height:34px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Saint pictures for review</h1>
+<p>Every picture the <code>saint-images</code> branch would fetch, loaded live from Wikidata and Wikimedia Commons with the same licence rules as the code. Mark any that show the wrong person or look unsuitable, then copy the list.</p>
+</header>
+<div class="bar"><div>
+<button data-f="all" aria-pressed="true">All</button>
+<button data-f="pd" aria-pressed="false">Public domain</button>
+<button data-f="cc" aria-pressed="false">CC BY / BY-SA</button>
+<button data-f="bad" aria-pressed="false">Can't be used</button>
+<button data-f="none" aria-pressed="false">No picture</button>
+<button data-f="flag" aria-pressed="false">Marked</button>
+<input id="q" type="search" placeholder="Search names" aria-label="Search names">
+<button id="copy">Copy marked list</button>
+<span id="status">Loading…</span>
+</div></div>
+<main id="grid"></main>
+<script>
+{
+const LIST = 'https://raw.githubusercontent.com/jfhutson/dailyoffice2019/saint-images/site/churchcal/data/saint_wikidata.json';
+const W = 'https://www.wikidata.org/w/api.php?', C = 'https://commons.wikimedia.org/w/api.php?';
+const qs = o => new URLSearchParams({format:'json',origin:'*',...o});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const get = async u => { for (let a = 0; a < 5; a++) { const t = await (await fetch(u)).text(); try { return JSON.parse(t); } catch { await sleep(3000 * (a + 1)); } } throw new Error('Wikimedia is busy; reload in a minute.'); };
+// The same rules as site/churchcal/saint_images.py
+const judge = m => {
+  const name = plain(m.LicenseShortName?.value), cr = plain(m.Copyrighted?.value).toLowerCase();
+  let artist = plain(m.Artist?.value); if (/^(unknown|unknown author|anonymous)$/i.test(artist)) artist = '';
+  if (name.toLowerCase() === 'cc0') return {kind:'pd', name, artist};
+  if (/^CC BY(-SA)? \d(\.\d)?( [a-z]{2})?$/.test(name)) return artist ? {kind:'cc', name, artist} : {kind:'bad', name, why:'needs credit but no author'};
+  const pd = ['public domain','pdm','no restrictions'].includes(name.toLowerCase()) || name.toUpperCase().startsWith('PD');
+  return pd && cr === 'false' ? {kind:'pd', name, artist} : {kind:'bad', name, why:'licence not allowed'};
+};
+let rows = [], filter = 'all', flagged;
+try { flagged = new Set(JSON.parse(localStorage.getItem('saintFlags') || '[]')); } catch { flagged = new Set(); }
+const save = () => { try { localStorage.setItem('saintFlags', JSON.stringify([...flagged])); } catch {} };
+const status = t => document.getElementById('status').textContent = t;
+
+async function load() {
+  const data = await get(LIST);
+  const entries = data.commemorations;
+  const ids = [...new Set(entries.flatMap(e => e.wikidata_ids))];
+  const items = {};
+  for (let k = 0; k < ids.length; k += 50) {
+    status(`Reading Wikidata… ${k}/${ids.length}`);
+    const d = await get(W + qs({action:'wbgetentities', ids: ids.slice(k, k + 50).join('|'), props:'claims|labels', languages:'en'}));
+    for (const [id, e] of Object.entries(d.entities)) items[id] = {label: e.labels?.en?.value || id, file: (e.claims?.P18 || []).find(c => c.rank !== 'deprecated')?.mainsnak?.datavalue?.value};
+    await sleep(300);
+  }
+  const fileOf = (e, id) => (e.files && e.files[id]) || items[id]?.file;
+  const files = [...new Set(entries.flatMap(e => e.wikidata_ids.map(id => fileOf(e, id))).filter(Boolean))];
+  const info = {};
+  for (let k = 0; k < files.length; k += 40) {
+    status(`Reading Commons… ${k}/${files.length}`);
+    const d = await get(C + qs({action:'query', titles: files.slice(k, k + 40).map(f => 'File:' + f).join('|'), prop:'imageinfo', iiprop:'extmetadata|url', iiurlwidth:330}));
+    const norm = {}; for (const n of d.query.normalized || []) norm[n.to] = n.from;
+    for (const p of Object.values(d.query.pages)) { const ii = p.imageinfo?.[0]; const key = (norm[p.title] || p.title).replace(/^File:/, ''); info[key] = ii ? {thumb: ii.thumburl, page: ii.descriptionurl, ...judge(ii.extmetadata || {})} : {kind:'bad', why:'file not found'}; }
+    await sleep(300);
+  }
+  rows = entries.map(e => {
+    const pics = e.wikidata_ids.map(id => { const f = fileOf(e, id); return {id, who: items[id]?.label, file: f, chosen: !!(e.files && e.files[id]), ...(f ? info[f] || {kind:'bad', why:'file not found'} : {kind:'bad', why:'no image on Wikidata'})}; });
+    const kinds = pics.map(p => p.kind);
+    const kind = !pics.length ? 'none' : kinds.includes('bad') ? 'bad' : kinds.includes('cc') ? 'cc' : 'pd';
+    return {uuid: e.uuid, name: e.name, checked: e.checked, pics, kind};
+  });
+  status(`${rows.filter(r => r.kind === 'pd' || r.kind === 'cc').length} of ${rows.length} days have usable pictures`);
+  render();
+}
+
+function card(r) {
+  const tag = {pd:['t-pd','Public domain'], cc:['t-cc','CC BY / BY-SA'], bad:['t-bad',"Can't be used"], none:['t-no','No picture']}[r.kind];
+  const pics = r.pics.length ? r.pics.map(p => `<div class="pic">${p.thumb && p.kind !== 'bad' ? `<a href="${esc(p.page)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.thumb)}" alt="${esc(p.who)}"></a>` : `<div class="none">${esc(p.why || 'No picture')}</div>`}${r.pics.length > 1 ? `<small>${esc(p.who)}</small>` : ''}</div>`).join('') : `<div class="pic"><div class="none">${esc(r.checked)}</div></div>`;
+  const lines = r.pics.map(p => `<div class="meta">${r.pics.length > 1 ? esc(p.who) + ': ' : ''}${esc(p.name || '')}${p.artist ? ', ' + esc(p.artist.slice(0, 60)) : ''}${p.why && p.kind === 'bad' ? ' (' + esc(p.why) + ')' : ''}${p.chosen ? ' · chosen on Commons' : ''}${p.page ? ` · <a href="${esc(p.page)}" target="_blank" rel="noopener">Commons</a>` : ''}</div>`).join('');
+  return `<article id="c-${esc(r.uuid)}" class="${flagged.has(r.uuid) ? 'flagged' : ''}"><div class="pics">${pics}</div><div class="body"><div class="name">${esc(r.name)}</div><div><span class="tag ${tag[0]}">${tag[1]}</span></div>${lines}<button class="flag" data-u="${esc(r.uuid)}">${flagged.has(r.uuid) ? 'Marked — undo' : 'Mark: wrong or unsuitable'}</button></div></article>`;
+}
+
+function render() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const shown = rows.filter(r => (filter === 'all' || (filter === 'flag' ? flagged.has(r.uuid) : r.kind === filter)) && (!q || r.name.toLowerCase().includes(q) || r.pics.some(p => (p.who || '').toLowerCase().includes(q))));
+  document.getElementById('grid').innerHTML = shown.map(card).join('') || '<p class="none">Nothing here.</p>';
+}
+
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  filter = b.dataset.f; document.querySelectorAll('button[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+});
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('grid').addEventListener('click', e => {
+  const b = e.target.closest('button.flag'); if (!b) return;
+  const u = b.dataset.u; flagged.has(u) ? flagged.delete(u) : flagged.add(u); save();
+  const r = rows.find(x => x.uuid === u); document.getElementById('c-' + u).outerHTML = card(r);
+});
+document.getElementById('copy').addEventListener('click', async () => {
+  const text = rows.filter(r => flagged.has(r.uuid)).map(r => `${r.name} — ${r.pics.map(p => p.file || p.id).join('; ')}`).join('\n') || 'Nothing marked.';
+  try { await navigator.clipboard.writeText(text); status(`Copied ${flagged.size} marked`); } catch { status('Copy failed — select the names by hand'); }
+});
+load().catch(e => status(String(e.message || e)));
+}
+</script>
+</body>
+</html>
