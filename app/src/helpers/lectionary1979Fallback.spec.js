@@ -21,6 +21,15 @@ describe('1979 lectionary stand-in', () => {
     expect(ep).toEqual(['Zechariah 4:1-14', 'Matthew 3:1-12']);
   });
 
+  it('reads all three lessons with the Two Year cycle', () => {
+    const lessons = appointed(date(2026, 12, 17), 'ep', true).lessons;
+    expect(lessons.map((c) => passage(c))).toEqual([
+      'Isaiah 9:18-10:4',
+      'II Peter 2:10-16',
+      'Matthew 3:1-12',
+    ]);
+  });
+
   it('adds the settings only until the server has them', () => {
     const psalter = { name: 'psalter', uuid: 'p', options: [{ value: '60' }] };
     const added = withLectionarySettings([psalter]);

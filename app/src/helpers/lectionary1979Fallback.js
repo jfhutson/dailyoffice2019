@@ -284,8 +284,9 @@ function split(lessons) {
   return [null, null];
 }
 
-function threeReadings(number, lessons, other, office) {
+function threeReadings(number, lessons, other, office, once) {
   const gospel = lessons.gospel || lessons.third;
+  if (once) return [lessons.first, lessons.second, gospel].filter(Boolean);
   if (office === 'mp') {
     const second = number === 1 || !gospel ? lessons.second : gospel;
     return [lessons.first, second].filter(Boolean);
@@ -299,22 +300,22 @@ function threeReadings(number, lessons, other, office) {
   return [otherFirst, last].filter(Boolean);
 }
 
-function fromEntry(number, entry, other, office) {
+function fromEntry(number, entry, other, office, once) {
   const when = office === 'mp' ? 'morning' : 'evening';
   const [morning, evening] = split(entry.lessons);
   let explicit = office === 'mp' ? morning : evening;
   if (!morning && !evening && !entry.psalms.morning) explicit = entry.lessons;
   let lessons;
   if (explicit && office === 'mp' && explicit.second && explicit.gospel) {
-    lessons = threeReadings(number, explicit, other, office);
+    lessons = threeReadings(number, explicit, other, office, once);
   } else if (explicit) {
     lessons = ['first', 'second', 'gospel']
       .map((k) => explicit[k])
       .filter(Boolean);
   } else if (morning || evening) {
-    lessons = threeReadings(number, morning || evening, other, office);
+    lessons = threeReadings(number, morning || evening, other, office, once);
   } else {
-    lessons = threeReadings(number, entry.lessons, other, office);
+    lessons = threeReadings(number, entry.lessons, other, office, once);
   }
   return {
     title: entry.title || '',
@@ -323,23 +324,24 @@ function fromEntry(number, entry, other, office) {
   };
 }
 
-export function appointed(date, office) {
+export function appointed(date, office, once = false) {
   const number = yearNumber(date);
   const otherNumber = number === 1 ? 2 : 1;
   if (office === 'ep' && !keepsHolyDay(date)) {
     const eve = eveFor(date);
-    if (eve) return fromEntry(number, eve, null, office);
+    if (eve) return fromEntry(number, eve, null, office, once);
   }
-  if (keepsHolyDay(date)) return fromEntry(number, holyDay(date), null, office);
+  if (keepsHolyDay(date))
+    return fromEntry(number, holyDay(date), null, office, once);
   const [morningKey, eveningKey] = temporalKeys(date);
   if (office === 'ep' && eveningKey) {
     const entry = find(number, eveningKey);
     if (entry && (entry.lessons.evening || !entry.lessons.morning)) {
-      return fromEntry(number, entry, null, office);
+      return fromEntry(number, entry, null, office, once);
     }
   }
   const entry = find(number, morningKey) || holyDay(date);
-  return fromEntry(number, entry, find(otherNumber, morningKey), office);
+  return fromEntry(number, entry, find(otherNumber, morningKey), office, once);
 }
 
 // Citations ---------------------------------------------------------------
@@ -510,7 +512,7 @@ export function withLectionarySettings(available) {
     name: 'daily_office_lectionary',
     title: 'Daily Office Lectionary',
     description:
-      "Use the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001), which follows the weeks of the church year. With the 1979 lectionary, Morning Prayer has the Old Testament and either the Epistle (Year One) or the Gospel (Year Two); Evening Prayer has the other year's Old Testament reading and the remaining New Testament reading, as its rubric suggests. Abbreviated readings leave out the verses it marks as optional; the Reading Cycle setting does not apply to it.",
+      "Use the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001), which follows the weeks of the church year. With the 1979 lectionary, Morning Prayer has the Old Testament and either the Epistle (Year One) or the Gospel (Year Two); Evening Prayer has the other year's Old Testament reading and the remaining New Testament reading, as its rubric suggests. Abbreviated readings leave out the verses it marks as optional. With the Two Year reading cycle (for praying only one Office a day), each Office has all three of the day's readings, as the 1979 rubric allows.",
     order: 99,
     setting_string_order:
       Math.max(...settings.map((s) => s.setting_string_order || 0)) + 1,
@@ -665,7 +667,8 @@ export async function withLectionary1979(
   const readings = settings.daily_office_lectionary === '1979';
   const psalms = settings.psalter === '1979';
   if (!readings && !psalms) return null;
-  const appointedDay = appointed(isoDate(date), which);
+  const once = settings.reading_cycle === '2';
+  const appointedDay = appointed(isoDate(date), which, once);
   const replaced = modules.map((m) => ({ ...m }));
   if (readings) {
     // Sundays and holy days keep the Mass readings when those are chosen
@@ -685,6 +688,21 @@ export async function withLectionary1979(
         module.lines[0],
         ...(await readingLines(citation, settings)),
       ];
+    }
+    // With the Two Year cycle the Office said once has all three readings.
+    const third = appointedDay.lessons[2];
+    if (third && !massDay) {
+      const lines = [
+        line('The Third Lesson', 'heading'),
+        ...(await readingLines(third, settings)),
+      ];
+      const existing = replaced.find((m) => m.name === 'Third Reading');
+      if (existing) {
+        existing.lines = lines;
+      } else {
+        const after = replaced.findIndex((m) => m.name === 'Second Canticle');
+        replaced.splice(after + 1, 0, { name: 'Third Reading', lines });
+      }
     }
   }
   if (psalms) {
