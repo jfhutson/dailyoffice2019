@@ -7,6 +7,7 @@ from django.core.management.base import BaseCommand
 from bible.passage import Passage
 from bible.sources import PassageNotFoundException
 from churchcal.models import MassReading
+from office import lectionary_1979
 from office.models import OfficeDay, Scripture
 
 SCOPES = "https://www.googleapis.com/auth/spreadsheets.readonly"
@@ -178,6 +179,10 @@ class Command(BaseCommand):
                 passage = getattr(day, text)
                 if passage:
                     Scripture.objects.get_or_create(passage=passage)
+
+        # The 1979 Daily Office Lectionary (an optional lectionary setting)
+        for passage in lectionary_1979.all_passages():
+            Scripture.objects.get_or_create(passage=passage)
 
         mass_readings = MassReading.objects.all()
         mass_texts = ["long_citation", "short_citation"]

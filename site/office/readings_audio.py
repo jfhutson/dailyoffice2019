@@ -281,6 +281,7 @@ class ReadingsAudioOffice(Office):
             psalm_style=style,
             psalter=psalter if psalter in ("30", "60") else "60",
             lectionary="daily-office-readings",
+            daily_office_lectionary="2019",
             reading_cycle="1",
             reading_length="full",
             reading_headings="off",

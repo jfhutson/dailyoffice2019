@@ -1,0 +1,527 @@
+"""The Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001).
+
+An optional alternative to the BCP 2019 lectionary, chosen with the
+``daily_office_lectionary`` setting; ``psalter=1979`` uses its psalms.
+
+The table follows the church year (weeks of the seasons and the Propers after
+Pentecost) rather than the calendar date, in two years: Year One begins on the
+First Sunday of Advent before an odd-numbered year. It gives three readings a
+day. Following its rubric (p. 934), when both Offices are said the Gospel is
+read in the evening in Year One and in the morning in Year Two, and the Old
+Testament reading of the other year is the first reading at Evening Prayer.
+
+The table in office/data/lectionary_1979.json is the 1979 Prayer Book's own,
+which is in the public domain. Its JSON transcription is Reuben L. Lillie's
+(github.com/reubenlillie/daily-office, MIT License, (c) 2018 Reuben L. Lillie)
+as corrected in github.com/Vittv/bcp (MIT License, (c) 2026 Vittv). It was
+checked again against the printed table as transcribed at bcponline.org and
+Forward Movement's table, and these were corrected where both agree against it:
+Year One, 4 Advent Thursday (Luke 1:39-48a(48b-56)), 7 Epiphany Wednesday
+(Ruth 2:1-13), 8 Epiphany Saturday (Deut 5:22-33), Proper 20 Tuesday (Matt
+5:27-37), Proper 25 Saturday (Matt 13:31-35); Year Two, 4 Epiphany Monday (Gen
+19:1-17(18-23)24-29, Heb 11:1-12), 7 Epiphany Sunday (2 Cor 5:11-21), Proper 14
+Saturday (John 5:1-18); Psalm 68:1-20(21-23)24-36 and 119:145-176 in both years.
+Thanksgiving Day comes from Lillie's table.
+"""
+
+import datetime
+import json
+import re
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+from churchcal.utils import advent, easter
+
+DATA_FILE = Path(__file__).parent / "data" / "lectionary_1979.json"
+
+DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+CHRISTMAS = "Christmas Day and Following"
+EPIPHANY = "The Epiphany and Following"
+
+BOOKS = {
+    "Gen": "Genesis",
+    "Exod": "Exodus",
+    "Lev": "Leviticus",
+    "Num": "Numbers",
+    "Deut": "Deuteronomy",
+    "Josh": "Joshua",
+    "Judg": "Judges",
+    "Ruth": "Ruth",
+    "1 Sam": "I Samuel",
+    "2 Sam": "II Samuel",
+    "1 Kgs": "I Kings",
+    "1 Kings": "I Kings",
+    "2 Kgs": "II Kings",
+    "1 Chr": "I Chronicles",
+    "2 Chr": "II Chronicles",
+    "Ezra": "Ezra",
+    "Neh": "Nehemiah",
+    "Esth": "Esther",
+    "Job": "Job",
+    "Prov": "Proverbs",
+    "Eccles": "Ecclesiastes",
+    "Song": "Song of Songs",
+    "Isa": "Isaiah",
+    "Jer": "Jeremiah",
+    "Lam": "Lamentations",
+    "Ezek": "Ezekiel",
+    "Dan": "Daniel",
+    "Hos": "Hosea",
+    "Joel": "Joel",
+    "Amos": "Amos",
+    "Obad": "Obadiah",
+    "Jonah": "Jonah",
+    "Mic": "Micah",
+    "Nah": "Nahum",
+    "Hab": "Habakkuk",
+    "Zeph": "Zephaniah",
+    "Hag": "Haggai",
+    "Zech": "Zechariah",
+    "Mal": "Malachi",
+    "Jdt": "Judith",
+    "Wis": "Wisdom",
+    "Sir": "Sirach",
+    "Bar": "Baruch",
+    "Baruch": "Baruch",
+    "1 Macc": "I Maccabees",
+    "2 Macc": "II Maccabees",
+    "2 Esd": "II Esdras",
+    "Matt": "Matthew",
+    "Mark": "Mark",
+    "Luke": "Luke",
+    "John": "John",
+    "Acts": "Acts",
+    "Rom": "Romans",
+    "1 Cor": "I Corinthians",
+    "2 Cor": "II Corinthians",
+    "Gal": "Galatians",
+    "Eph": "Ephesians",
+    "Phil": "Philippians",
+    "Col": "Colossians",
+    "1 Thess": "I Thessalonians",
+    "2 Thess": "II Thessalonians",
+    "1 Tim": "I Timothy",
+    "2 Tim": "II Timothy",
+    "Titus": "Titus",
+    "Phlm": "Philemon",
+    "Heb": "Hebrews",
+    "Jas": "James",
+    "James": "James",
+    "1 Pet": "I Peter",
+    "2 Pet": "II Peter",
+    "1 John": "I John",
+    "2 John": "II John",
+    "3 John": "III John",
+    "Jude": "Jude",
+    "Rev": "Revelation",
+}
+ONE_CHAPTER_BOOKS = {"Obadiah", "Philemon", "II John", "III John", "Jude"}
+APOCRYPHA = {"Judith", "Wisdom", "Sirach", "Baruch", "I Maccabees", "II Maccabees", "II Esdras"}
+NEW_TESTAMENT = {
+    "Matthew",
+    "Mark",
+    "Luke",
+    "John",
+    "Acts",
+    "Romans",
+    "I Corinthians",
+    "II Corinthians",
+    "Galatians",
+    "Ephesians",
+    "Philippians",
+    "Colossians",
+    "I Thessalonians",
+    "II Thessalonians",
+    "I Timothy",
+    "II Timothy",
+    "Titus",
+    "Philemon",
+    "Hebrews",
+    "James",
+    "I Peter",
+    "II Peter",
+    "I John",
+    "II John",
+    "III John",
+    "Jude",
+    "Revelation",
+}
+
+
+@lru_cache(maxsize=1)
+def data():
+    return json.loads(DATA_FILE.read_text())
+
+
+# Citations ---------------------------------------------------------------
+
+
+def _pieces(body, one_chapter):
+    """Split the part of a citation after the book into ranges.
+
+    Each range is ((chapter, verse), (chapter, verse), optional). Verses in
+    parentheses are optional (BCP 1979, p. 934). A verse of None means the
+    whole chapter.
+    """
+    body = re.sub(r"(\d)[ab]\b", r"\1", body.replace("\u2013", "-").replace("\u2014", "-").replace("--", "-"))
+    tokens = re.findall(r"\d+|[:\-,;()]", body)
+    pieces, pos, depth, chapter = [], 0, 0, 1 if one_chapter else None
+
+    def peek(offset=0):
+        return tokens[pos + offset] if pos + offset < len(tokens) else None
+
+    while pos < len(tokens):
+        token = tokens[pos]
+        if token == "(":
+            depth += 1
+        elif token == ")":
+            depth -= 1
+        if not token.isdigit():
+            pos += 1
+            continue
+        number = int(token)
+        pos += 1
+        if peek() == ":":
+            if peek(1) == "(":
+                chapter = number
+                pos += 1
+                continue
+            chapter, verse = number, int(peek(1))
+            pos += 2
+        elif chapter is None:
+            chapter, verse = number, None
+        else:
+            verse = number
+        start = (chapter, verse)
+        end = start
+        if peek() == "-" and peek(1) and peek(1).isdigit():
+            second = int(peek(1))
+            pos += 2
+            if peek() == ":":
+                end = (second, int(peek(1)))
+                chapter = second
+                pos += 2
+            elif verse is None:
+                end = (second, None)
+                chapter = second
+            else:
+                end = (chapter, second)
+        pieces.append((start, end, depth > 0))
+    if depth != 0 or not pieces:
+        raise ValueError(f"Cannot read citation {body!r}")
+    return pieces
+
+
+def _merge(pieces):
+    merged = []
+    for start, end in pieces:
+        if merged:
+            last_start, last_end = merged[-1]
+            if (
+                last_end[1] is not None
+                and start[1] is not None
+                and start[0] == last_end[0]
+                and start[1] <= last_end[1] + 1
+            ):
+                merged[-1] = (last_start, max(last_end, end))
+                continue
+        merged.append((start, end))
+    return merged
+
+
+def _format(book, ranges):
+    one_chapter = book in ONE_CHAPTER_BOOKS
+    parts, chapter = [], None
+    for start, end in ranges:
+        if start[1] is None:
+            text = str(start[0]) if end == start else f"{start[0]}-{end[0]}"
+        elif one_chapter:
+            text = str(start[1]) if end == start else f"{start[1]}-{end[1]}"
+        else:
+            text = f"{start[1]}" if start[0] == chapter and parts else f"{start[0]}:{start[1]}"
+            if end != start:
+                text += f"-{end[1]}" if end[0] == start[0] else f"-{end[0]}:{end[1]}"
+        chapter = end[0]
+        parts.append(text)
+    return f"{book} {', '.join(parts)}"
+
+
+def split_book(citation):
+    match = re.match(r"\s*(\d\s)?([A-Za-z]+)\s*(.*)$", citation.strip())
+    if not match:
+        raise ValueError(f"Cannot read citation {citation!r}")
+    abbreviation = (match[1] or "") + match[2]
+    if abbreviation not in BOOKS:
+        raise ValueError(f"Unknown book in {citation!r}")
+    return BOOKS[abbreviation], match[3]
+
+
+def passage(citation, abbreviated=False):
+    """The 1979 citation as a passage in this app's style ("I Kings 3:1-15").
+
+    Optional verses are read unless ``abbreviated``. Half verses (12a, 15b)
+    are read whole.
+    """
+    book, body = split_book(citation)
+    pieces = _pieces(body, book in ONE_CHAPTER_BOOKS)
+    kept = [(start, end) for start, end, optional in pieces if not (abbreviated and optional)]
+    return _format(book, _merge(kept or [(start, end) for start, end, _ in pieces]))
+
+
+def testament(passage_text):
+    book = re.match(r"((?:I{1,3} )?[A-Za-z ]+?)\s+\d", passage_text)[1]
+    if book in APOCRYPHA:
+        return "DC"
+    return "NT" if book in NEW_TESTAMENT else "OT"
+
+
+def psalms(citations):
+    """The day's psalms in the style of the psalter tables ("21:1-14,110").
+
+    Bracketed psalms are optional and left out unless nothing else is
+    appointed; optional verses in parentheses are kept.
+    """
+    required = [c for c in citations if not c.strip().startswith("[")] or citations
+    result = []
+    for citation in required:
+        citation = citation.strip().strip("[]").replace("\u2013", "-")
+        if ":" not in citation:
+            result.append(citation)
+            continue
+        number, verses = citation.split(":", 1)
+        numbers = [int(n) for n in re.findall(r"\d+", verses)]
+        result.append(f"{number}:{min(numbers)}-{max(numbers)}")
+    return ",".join(result)
+
+
+# The church year ---------------------------------------------------------
+
+
+def year_number(date):
+    """1 or 2: Year One begins at Advent before an odd-numbered year."""
+    church_year = date.year + 1 if date >= advent(date.year) else date.year
+    return 1 if church_year % 2 else 2
+
+
+def _proper(sunday):
+    """Proper N is the week of the Sunday closest to May 11 + 7(N-1)."""
+    anchor = datetime.date(sunday.year, 5, 11)
+    return max(1, min(29, round((sunday - anchor).days / 7) + 1))
+
+
+def temporal_keys(date):
+    """(morning key, evening key): each (week, day) in the year tables.
+
+    The evening key differs on the eves the table gives their own evening
+    readings (Eve of 1 Epiphany, Eve of Trinity Sunday); otherwise None.
+    """
+    day = DAY_NAMES[date.weekday()]
+    first_advent = advent(date.year)
+    if date >= first_advent and (date.month, date.day) < (12, 24):
+        week = (date - first_advent).days // 7 + 1
+        return (f"Week of {week} Advent", day), None
+    if (date.month, date.day) == (12, 24):
+        return ("Week of 4 Advent", "Dec 24"), None
+    if date.month == 12 and date.day >= 25 or (date.month, date.day) <= (1, 5):
+        dated = (CHRISTMAS, date.strftime("%b ") + str(date.day))
+        if date.weekday() == 6 and (date.month, date.day) not in ((12, 25), (1, 1)):
+            title = "The First Sunday after Christmas" if date.month == 12 else "The Second Sunday after Christmas"
+            evening = dated if (date.month, date.day) in ((12, 31), (1, 5)) else None
+            return (CHRISTMAS, "Sunday", title), evening
+        return dated, None
+
+    year_easter = easter(date.year)
+    ash_wednesday = year_easter - datetime.timedelta(days=46)
+    pentecost = year_easter + datetime.timedelta(days=49)
+    trinity = pentecost + datetime.timedelta(days=7)
+    sunday = date - datetime.timedelta(days=(date.weekday() + 1) % 7)
+    first_epiphany = datetime.date(date.year, 1, 7) + datetime.timedelta(
+        days=(6 - datetime.date(date.year, 1, 7).weekday()) % 7
+    )
+
+    if date < first_epiphany:
+        dated = (EPIPHANY, date.strftime("%b ") + str(date.day))
+        if date == first_epiphany - datetime.timedelta(days=1) and date.day != 6:
+            return dated, (EPIPHANY, "Saturday")
+        return dated, None
+    if date < ash_wednesday:
+        if sunday == ash_wednesday - datetime.timedelta(days=3):
+            return ("Week of Last Epiphany", day), None
+        return (f"Week of {(sunday - first_epiphany).days // 7 + 1} Epiphany", day), None
+    if date < ash_wednesday + datetime.timedelta(days=4):
+        return ("Ash Wednesday and Following", day), None
+    if date < year_easter - datetime.timedelta(days=7):
+        return (f"Week of {((sunday - ash_wednesday).days + 3) // 7} Lent", day), None
+    if date < year_easter:
+        return ("Holy Week", day), None
+    if date < year_easter + datetime.timedelta(days=7):
+        return ("Easter Week", day), None
+    if date < pentecost:
+        return (f"Week of {(sunday - year_easter).days // 7 + 1} Easter", day), None
+    if date == pentecost:
+        return ("Pentecost", "Sunday"), None
+    if date == trinity:
+        return (None, "Sunday"), None
+    proper = (f"Proper {_proper(sunday)}", day)
+    if date == trinity - datetime.timedelta(days=1):
+        return proper, (None, "Saturday")
+    return proper, None
+
+
+def _table(number):
+    return data()["year_one" if number == 1 else "year_two"]
+
+
+def find(number, key):
+    week, day = key[0], key[1]
+    title = key[2] if len(key) > 2 else None
+    for entry in _table(number):
+        if entry.get("week") == week and entry.get("day") == day and (not title or entry.get("title") == title):
+            return entry
+    raise KeyError(f"No 1979 lectionary entry for {key} in Year {number}")
+
+
+def holy_day(month=None, day=None, title=None):
+    """The holy-day entry for a feast's date (not its eve), or by title."""
+    for entry in data()["holy_days"]:
+        if title and entry["title"] == title:
+            return entry
+        if month and entry.get("day") == datetime.date(2000, month, day).strftime("%b ") + str(day):
+            if not entry["title"].startswith("Eve of"):
+                return entry
+    return None
+
+
+def eve_of(month, day):
+    """The evening-only entry for the eve of the feast on month/day, if any."""
+    eve = datetime.date(2000, month, day) - datetime.timedelta(days=1)
+    key = eve.strftime("%b ") + str(eve.day)
+    for entry in data()["holy_days"]:
+        if entry.get("day") == key and entry["title"].startswith("Eve of"):
+            return entry
+    return None
+
+
+# An office's appointed psalms and lessons ---------------------------------
+
+
+@dataclass
+class Lesson:
+    citation: str
+
+    def passage(self, abbreviated=False):
+        return passage(self.citation, abbreviated)
+
+
+@dataclass
+class Appointed:
+    title: str = ""
+    psalms: list = field(default_factory=list)
+    lessons: list = field(default_factory=list)
+
+
+def _split(lessons):
+    """(morning, evening) lesson dicts, or (None, None) for a three-reading day."""
+    if "morning" in lessons or "evening" in lessons:
+        return lessons.get("morning"), lessons.get("evening")
+    return None, None
+
+
+def _three_readings(number, entry, other, office):
+    lessons = entry["lessons"]
+    gospel = lessons.get("gospel") or lessons.get("third")
+    if office == "mp":
+        second = lessons.get("second") if number == 1 or not gospel else gospel
+        return [c for c in (lessons.get("first"), second) if c]
+    other_first = None
+    if other:
+        morning, _ = _split(other["lessons"])
+        other_first = (morning or other["lessons"]).get("first")
+    last = gospel if number == 1 or not lessons.get("second") else lessons.get("second")
+    return [c for c in (other_first, last) if c]
+
+
+def _from_entry(number, entry, other, office):
+    when = "morning" if office == "mp" else "evening"
+    morning, evening = _split(entry["lessons"])
+    explicit = morning if office == "mp" else evening
+    if not morning and not evening and "morning" not in entry["psalms"]:
+        # An evening-only eve (Eve of 1 Epiphany) gives just its two lessons.
+        explicit = entry["lessons"]
+    if explicit and office == "mp" and explicit.get("second") and explicit.get("gospel"):
+        # An eve's morning keeps the day's three readings.
+        citations = _three_readings(number, dict(entry, lessons=explicit), other, office)
+    elif explicit:
+        citations = [explicit[k] for k in ("first", "second", "gospel") if explicit.get(k)]
+    elif morning or evening:
+        # Only the other Office has its own readings here (an eve's morning
+        # carries the day's three readings in "morning").
+        source = dict(entry, lessons=morning or evening)
+        citations = _three_readings(number, source, other, office)
+    else:
+        citations = _three_readings(number, entry, other, office)
+    return Appointed(entry.get("title") or "", entry["psalms"].get(when, []), [Lesson(c) for c in citations])
+
+
+def appointed(date, office, feast=None, evening_feast=None):
+    """The psalms and lessons for Morning ("mp") or Evening ("ep") Prayer.
+
+    ``feast`` is (month, day) of the holy day kept today, or "thanksgiving";
+    ``evening_feast`` is the feast whose eve is kept this evening. Both come
+    from the app's calendar, which decides precedence and transfers.
+    """
+    number = year_number(date)
+    other_number = 2 if number == 1 else 1
+
+    if office == "ep" and evening_feast and evening_feast != feast and evening_feast != "thanksgiving":
+        eve = eve_of(*evening_feast)
+        if eve:
+            return _from_entry(number, eve, None, office)
+
+    if feast:
+        entry = holy_day(title="Thanksgiving Day") if feast == "thanksgiving" else holy_day(*feast)
+        if entry:
+            return _from_entry(number, entry, None, office)
+
+    morning_key, evening_key = temporal_keys(date)
+    if office == "ep" and evening_key:
+        entry = find(number, evening_key)
+        if entry["lessons"].get("evening") or "morning" not in entry["lessons"]:
+            return _from_entry(number, entry, None, office)
+    try:
+        entry = find(number, morning_key)
+    except KeyError:
+        # Dec 26-28 have no seasonal readings: the saints' days are kept.
+        entry = holy_day(date.month, date.day)
+        if not entry:
+            raise
+        return _from_entry(number, entry, None, office)
+    try:
+        other = find(other_number, morning_key)
+    except KeyError:
+        other = None
+    return _from_entry(number, entry, other, office)
+
+
+def all_citations():
+    """Every lesson citation in the table, for importing Scripture text."""
+    tables = data()
+    for entry in tables["year_one"] + tables["year_two"] + tables["holy_days"]:
+        lessons = entry["lessons"]
+        for part in (lessons.get("morning"), lessons.get("evening"), lessons):
+            if not part:
+                continue
+            for key, value in part.items():
+                if isinstance(value, str):
+                    yield value
+
+
+def all_passages():
+    seen = set()
+    for citation in all_citations():
+        for abbreviated in (False, True):
+            text = passage(citation, abbreviated)
+            if text not in seen:
+                seen.add(text)
+                yield text

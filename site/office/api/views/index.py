@@ -37,8 +37,8 @@ from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
 from churchcal.calculations import get_calendar_date, get_church_year
 from churchcal.models import Commemoration
-from office import audio_builds, response_cache
-from office.alternate_readings import alternate_first_lesson, scripture_translation
+from office import audio_builds, lectionary_1979, response_cache
+from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
 from office.audio_ceremony import INTERCESSION_INVITATION, INTERCESSION_MODULE, frame_tracks
@@ -430,6 +430,41 @@ class Office(object):
 
         self.thirty_day_psalter_day = ThirtyDayPsalterDay.objects.get(day=self.date.date.day)
 
+    @staticmethod
+    def _feast_1979(commemoration):
+        if commemoration is None:
+            return None
+        if "Thanksgiving Day" in commemoration.name:
+            return "thanksgiving"
+        month, day = getattr(commemoration, "month", None), getattr(commemoration, "day", None)
+        if month and day and lectionary_1979.holy_day(month, day):
+            return (month, day)
+        return None
+
+    def appointed_1979(self, office):
+        """The 1979 Daily Office Lectionary's psalms and lessons for "mp" or "ep"."""
+        if not hasattr(self, "_appointed_1979"):
+            self._appointed_1979 = {}
+        if office not in self._appointed_1979:
+            evening_feast = self._feast_1979(self.date.primary_evening) if office == "ep" else None
+            self._appointed_1979[office] = lectionary_1979.appointed(
+                self.date.date, office, feast=self._feast_1979(self.date.primary), evening_feast=evening_feast
+            )
+        return self._appointed_1979[office]
+
+    def appointed_1979_psalms(self, office):
+        return lectionary_1979.psalms(self.appointed_1979(office).psalms).split(",")
+
+    @cached_property
+    def readings_1979(self):
+        passages = [
+            lesson.passage(abbreviated)
+            for office in ("mp", "ep")
+            for lesson in self.appointed_1979(office).lessons
+            for abbreviated in (False, True)
+        ]
+        return {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
+
     @cached_property
     def readings(self):
         passages = Scripture.objects.filter(
@@ -683,7 +718,7 @@ class MPInvitatory(Module):
         if self.office.date.date.timetuple().tm_yday % 2 == 0:
             thirty_day = "jubilate"
             sixty_day = "jubilate"
-            if "100" in self.office.office_readings.mp_psalms.split(","):
+            if "100" in self.sixty_day_psalms():
                 sixty_day = "venite"
 
             if "100" in self.office.thirty_day_psalter_day.mp_psalms.split(","):
@@ -691,7 +726,7 @@ class MPInvitatory(Module):
         else:
             thirty_day = "venite"
             sixty_day = "venite"
-            if "95" in self.office.office_readings.mp_psalms.split(","):
+            if "95" in self.sixty_day_psalms():
                 sixty_day = "jubilate"
 
             if "95" in self.office.thirty_day_psalter_day.mp_psalms.split(","):
@@ -706,7 +741,7 @@ class MPInvitatory(Module):
         thirty_day = "venite"
         sixty_day = "venite"
 
-        if "95" in self.office.office_readings.mp_psalms.split(","):
+        if "95" in self.sixty_day_psalms():
             sixty_day = "jubilate"
 
         if "95" in self.office.thirty_day_psalter_day.mp_psalms.split(","):
@@ -729,7 +764,7 @@ class MPInvitatory(Module):
             thirty_day = "jubilate"
             sixty_day = "jubilate"
 
-            if "100" in self.office.office_readings.mp_psalms.split(","):
+            if "100" in self.sixty_day_psalms():
                 sixty_day = "venite"
             if "100" in self.office.thirty_day_psalter_day.mp_psalms.split(","):
                 thirty_day = "venite"
@@ -738,7 +773,7 @@ class MPInvitatory(Module):
         thirty_day = "venite"
         sixty_day = "venite"
 
-        if "95" in self.office.office_readings.mp_psalms.split(","):
+        if "95" in self.sixty_day_psalms():
             sixty_day = "jubilate"
 
         if "95" in self.office.thirty_day_psalter_day.mp_psalms.split(","):
@@ -753,11 +788,17 @@ class MPInvitatory(Module):
         thirty_day = "jubilate"
         sixty_day = "jubilate"
 
-        if "100" in self.office.office_readings.mp_psalms.split(","):
+        if "100" in self.sixty_day_psalms():
             sixty_day = "venite"
         if "100" in self.office.thirty_day_psalter_day.mp_psalms.split(","):
             thirty_day = "venite"
         return (thirty_day, sixty_day)
+
+    def sixty_day_psalms(self):
+        # With the 1979 lectionary's psalms, those take the 60-day cycle's place here.
+        if self.office.settings["psalter"] == "1979":
+            return self.office.appointed_1979_psalms("mp")
+        return self.office.office_readings.mp_psalms.split(",")
 
     def get_canticle_filename(self):
         setting = self.office.settings["morning_prayer_invitatory"]
@@ -772,6 +813,9 @@ class MPInvitatory(Module):
         canticle = canticles[1]
         if self.office.settings["psalter"] == "30":
             canticle = canticles[0]
+        if self.office.settings["psalter"] == "1979" and self.office.appointed_1979("mp").psalms[:1] == ["95"]:
+            # Psalm 95 is appointed "for the Invitatory" (BCP 1979, e.g. p. 952).
+            canticle = "venite"
 
         lent = self.office.date.season.name == "Lent" or self.office.date.season.name == "Holy Week"
         if canticle == "venite" and lent:
@@ -958,6 +1002,9 @@ class ReadingModule(Module):
         if number > 2:
             return None
 
+        if self.office.settings.get("daily_office_lectionary") == "1979":
+            return self.get_1979_reading(office, number)
+
         abbreviated = reading_length == "abbreviated"
         selection = None
         if number == 1:
@@ -974,6 +1021,24 @@ class ReadingModule(Module):
 
         reading_field = "{}_reading_{}".format(office, number)
         return self.get_reading(reading_field, abbreviated, translation, selection=selection)
+
+    def get_1979_reading(self, office, number):
+        lessons = self.office.appointed_1979(office).lessons
+        if number > len(lessons):
+            return []
+        passage = lessons[number - 1].passage(self.office.settings["reading_length"] == "abbreviated")
+        testament = lectionary_1979.testament(passage)
+        scripture = self.office.readings_1979.get(passage)
+        text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
+        if text:
+            selection = ReadingSelection(scripture, testament, text, translation)
+            return self.get_reading(None, translation=self.bible_translation, selection=selection)
+        # The text has not been imported yet (see the import_scripture command).
+        return [
+            Line(passage, "subheading"),
+            Line(passage_to_citation(passage, language=self.language), "reader"),
+            Line("The text of this reading is not yet available here.", "rubric"),
+        ]
 
 
 class MPFirstReading(ReadingModule):
@@ -1212,7 +1277,24 @@ class MPPsalms(CanticleModule, ReadingModule):
 
         if setting == "60":
             return self.sixty_days()
+        if setting == "1979":
+            return self.lectionary_1979_psalms()
         return self.thirty_days()
+
+    def lectionary_1979_psalms(self):
+        office = self.attribute[:2]
+        citations = self.office.appointed_1979(office).psalms
+        if office == "mp" and citations[:1] == ["95"]:
+            # Said as the Invitatory instead (see MPInvitatory).
+            citations = citations[1:]
+        psalms = lectionary_1979.psalms(citations)
+        heading = self.heading(psalms.split(","))
+        language_style = self.office.settings["psalm_translation"]
+        psalm_style = self.office.settings["psalm_style"]
+        psalms = get_psalms(
+            psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
+        )
+        return [Line(heading, "heading"), Line("1979 Daily Office Lectionary", "subheading")] + psalms
 
     def gloria_patri(self):
         language_style = self.office.settings["language_style"]
@@ -4826,6 +4908,11 @@ SETTING_UI_METADATA = {
         "ui_category": "Readings",
         "ui_priority": 10,
         "ui_keywords": ["psalms", "cycle", "morning prayer", "evening prayer"],
+    },
+    "daily_office_lectionary": {
+        "ui_category": "Readings",
+        "ui_priority": 15,
+        "ui_keywords": ["lectionary", "1979", "episcopal", "two year", "church year"],
     },
     "reading_cycle": {
         "ui_category": "Readings",
