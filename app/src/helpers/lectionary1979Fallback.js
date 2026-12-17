@@ -505,6 +505,8 @@ export function withLectionarySettings(available) {
   const settings = available.map((s) => ({ ...s }));
   const psalter = settings.find((s) => s.name === 'psalter');
   if (!psalter) return available;
+  psalter.description =
+    'During Morning and Evening Prayer, pray through all the Psalms either every <strong>60 days</strong> (fewer psalms per day) or once every <strong>30 days</strong> (more psalms per day), or pray the psalms appointed for each day in the <strong>Daily Office Lectionary of the 1979 Book of Common Prayer</strong>.';
   psalter.options = [
     ...psalter.options.map((option) =>
       ['60', '30'].includes(option.value)
@@ -518,7 +520,7 @@ export function withLectionarySettings(available) {
       uuid: 'test-site-psalter-1979',
       name: '1979 Lectionary',
       description:
-        'Pray the psalms appointed for the day in the 1979 Daily Office Lectionary',
+        'Pray the psalms appointed for the day in the Daily Office Lectionary of the 1979 Book of Common Prayer',
       value: '1979',
       order: psalter.options.length,
       abbreviation: 'C',
@@ -529,8 +531,7 @@ export function withLectionarySettings(available) {
     uuid: 'test-site-daily-office-lectionary',
     name: 'daily_office_lectionary',
     title: 'Daily Office Lectionary',
-    description:
-      'The readings for Morning and Evening Prayer: the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, which follows the weeks of the church year.',
+    description: 'The readings for Morning and Evening Prayer.',
     // Directly below the Psalter Cycle.
     order: (psalter.order ?? 0) + 0.5,
     setting_string_order:
@@ -542,18 +543,16 @@ export function withLectionarySettings(available) {
     options: [
       {
         uuid: 'test-site-lectionary-2019',
-        name: 'BCP 2019',
-        description:
-          'The Daily Office Lectionary of the 2019 Book of Common Prayer',
+        name: 'The Daily Office Lectionary of the 2019 Book of Common Prayer',
+        description: 'Covers the vast majority of the Bible in two years',
         value: '2019',
         order: 0,
         abbreviation: 'A',
       },
       {
         uuid: 'test-site-lectionary-1979',
-        name: 'BCP 1979',
-        description:
-          'The two-year Daily Office Lectionary of the 1979 Book of Common Prayer',
+        name: 'The two-year Daily Office Lectionary of the 1979 Book of Common Prayer',
+        description: 'Follows the weeks of the church year',
         value: '1979',
         order: 1,
         abbreviation: 'B',
