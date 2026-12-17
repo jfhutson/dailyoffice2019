@@ -160,6 +160,7 @@
 </template>
 
 <script>
+import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 // @ is an alias to /src
 import { defineAsyncComponent } from 'vue';
 import Loading from '@/components/Loading.vue';
@@ -439,6 +440,16 @@ export default {
       this.networkError = false;
       this.setDocumentTitle();
       this.modules = data.data.modules;
+      // TEST SITE ONLY (helpers/lectionary1979Fallback.js).
+      withLectionary1979(this.modules, {
+        office: this.serviceType === 'office' ? this.office : null,
+        date: this.calendarDate,
+        settings,
+        apiUrl: import.meta.env.VITE_API_URL,
+        available: this.$store.state.availableSettings,
+      }).then((modules) => {
+        if (modules && current()) this.modules = modules;
+      });
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);
       this.error = false;

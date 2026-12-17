@@ -1,0 +1,710 @@
+/*
+  TEST SITE ONLY. The 1979 Daily Office Lectionary is a server feature
+  (site/office/lectionary_1979.py), but the test site talks to the live server,
+  which doesn't have it yet. Until it does, this adds the settings in the app
+  and swaps the psalms and lessons of Morning and Evening Prayer after the
+  office loads, with Bible text from bible-api.com (World English Bible, or
+  the King James Version when that is chosen). Holy days are kept on their
+  dates here, without the calendar's transfers. Once the server sends the
+  setting itself, none of this runs.
+*/
+import data from '../../../site/office/data/lectionary_1979.json';
+
+const DAY_NAMES = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+const CHRISTMAS = 'Christmas Day and Following';
+const EPIPHANY = 'The Epiphany and Following';
+const BOOKS = {
+  Gen: 'Genesis',
+  Exod: 'Exodus',
+  Lev: 'Leviticus',
+  Num: 'Numbers',
+  Deut: 'Deuteronomy',
+  Josh: 'Joshua',
+  Judg: 'Judges',
+  Ruth: 'Ruth',
+  '1 Sam': 'I Samuel',
+  '2 Sam': 'II Samuel',
+  '1 Kgs': 'I Kings',
+  '1 Kings': 'I Kings',
+  '2 Kgs': 'II Kings',
+  '1 Chr': 'I Chronicles',
+  '2 Chr': 'II Chronicles',
+  Ezra: 'Ezra',
+  Neh: 'Nehemiah',
+  Esth: 'Esther',
+  Job: 'Job',
+  Prov: 'Proverbs',
+  Eccles: 'Ecclesiastes',
+  Song: 'Song of Songs',
+  Isa: 'Isaiah',
+  Jer: 'Jeremiah',
+  Lam: 'Lamentations',
+  Ezek: 'Ezekiel',
+  Dan: 'Daniel',
+  Hos: 'Hosea',
+  Joel: 'Joel',
+  Amos: 'Amos',
+  Obad: 'Obadiah',
+  Jonah: 'Jonah',
+  Mic: 'Micah',
+  Nah: 'Nahum',
+  Hab: 'Habakkuk',
+  Zeph: 'Zephaniah',
+  Hag: 'Haggai',
+  Zech: 'Zechariah',
+  Mal: 'Malachi',
+  Jdt: 'Judith',
+  Wis: 'Wisdom',
+  Sir: 'Sirach',
+  Bar: 'Baruch',
+  Baruch: 'Baruch',
+  '1 Macc': 'I Maccabees',
+  '2 Macc': 'II Maccabees',
+  '2 Esd': 'II Esdras',
+  Matt: 'Matthew',
+  Mark: 'Mark',
+  Luke: 'Luke',
+  John: 'John',
+  Acts: 'Acts',
+  Rom: 'Romans',
+  '1 Cor': 'I Corinthians',
+  '2 Cor': 'II Corinthians',
+  Gal: 'Galatians',
+  Eph: 'Ephesians',
+  Phil: 'Philippians',
+  Col: 'Colossians',
+  '1 Thess': 'I Thessalonians',
+  '2 Thess': 'II Thessalonians',
+  '1 Tim': 'I Timothy',
+  '2 Tim': 'II Timothy',
+  Titus: 'Titus',
+  Phlm: 'Philemon',
+  Heb: 'Hebrews',
+  Jas: 'James',
+  James: 'James',
+  '1 Pet': 'I Peter',
+  '2 Pet': 'II Peter',
+  '1 John': 'I John',
+  '2 John': 'II John',
+  '3 John': 'III John',
+  Jude: 'Jude',
+  Rev: 'Revelation',
+};
+const ONE_CHAPTER = new Set([
+  'Obadiah',
+  'Philemon',
+  'II John',
+  'III John',
+  'Jude',
+]);
+const APOCRYPHA = new Set([
+  'Judith',
+  'Wisdom',
+  'Sirach',
+  'Baruch',
+  'I Maccabees',
+  'II Maccabees',
+  'II Esdras',
+]);
+
+const day = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
+const addDays = (date, n) => new Date(date.getTime() + n * 86400000);
+const diffDays = (a, b) => Math.round((a - b) / 86400000);
+const label = (date) => `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}`;
+const same = (a, b) => a.getTime() === b.getTime();
+
+function easter(year) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d =
+    (19 * a +
+      b -
+      Math.floor(b / 4) -
+      Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) +
+      15) %
+    30;
+  const e = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - d - (c % 4)) % 7;
+  const f = d + e - 7 * Math.floor((a + 11 * d + 22 * e) / 451) + 114;
+  return day(year, Math.floor(f / 31), (f % 31) + 1);
+}
+
+function advent(year) {
+  const christmas = day(year, 12, 25);
+  const back = christmas.getUTCDay() || 7;
+  return addDays(christmas, -back - 21);
+}
+
+export function yearNumber(date) {
+  const y = date.getUTCFullYear();
+  const churchYear = date >= advent(y) ? y + 1 : y;
+  return churchYear % 2 ? 1 : 2;
+}
+
+function proper(sunday) {
+  const anchor = day(sunday.getUTCFullYear(), 5, 11);
+  return Math.max(
+    1,
+    Math.min(29, Math.round(diffDays(sunday, anchor) / 7) + 1)
+  );
+}
+
+export function temporalKeys(date) {
+  const y = date.getUTCFullYear();
+  const m = date.getUTCMonth() + 1;
+  const d = date.getUTCDate();
+  const name = DAY_NAMES[date.getUTCDay()];
+  const md = m * 100 + d;
+  const first = advent(y);
+  if (date >= first && md < 1224) {
+    return [
+      [`Week of ${Math.floor(diffDays(date, first) / 7) + 1} Advent`, name],
+      null,
+    ];
+  }
+  if (md === 1224) return [['Week of 4 Advent', 'Dec 24'], null];
+  if (md >= 1225 || md <= 105) {
+    const dated = [CHRISTMAS, label(date)];
+    if (date.getUTCDay() === 0 && md !== 1225 && md !== 101) {
+      const title =
+        m === 12
+          ? 'The First Sunday after Christmas'
+          : 'The Second Sunday after Christmas';
+      const evening = md === 1231 || md === 105 ? dated : null;
+      return [[CHRISTMAS, 'Sunday', title], evening];
+    }
+    return [dated, null];
+  }
+  const e = easter(y);
+  const ash = addDays(e, -46);
+  const pentecost = addDays(e, 49);
+  const trinity = addDays(pentecost, 7);
+  const sunday = addDays(date, -date.getUTCDay());
+  const jan7 = day(y, 1, 7);
+  const firstEpiphany = addDays(jan7, (7 - jan7.getUTCDay()) % 7);
+  if (date < firstEpiphany) {
+    const dated = [EPIPHANY, label(date)];
+    if (same(date, addDays(firstEpiphany, -1)) && d !== 6) {
+      return [dated, [EPIPHANY, 'Saturday']];
+    }
+    return [dated, null];
+  }
+  if (date < ash) {
+    if (same(sunday, addDays(ash, -3))) {
+      return [['Week of Last Epiphany', name], null];
+    }
+    const n = Math.floor(diffDays(sunday, firstEpiphany) / 7) + 1;
+    return [[`Week of ${n} Epiphany`, name], null];
+  }
+  if (date < addDays(ash, 4))
+    return [['Ash Wednesday and Following', name], null];
+  if (date < addDays(e, -7)) {
+    const n = Math.floor((diffDays(sunday, ash) + 3) / 7);
+    return [[`Week of ${n} Lent`, name], null];
+  }
+  if (date < e) return [['Holy Week', name], null];
+  if (date < addDays(e, 7)) return [['Easter Week', name], null];
+  if (date < pentecost) {
+    const n = Math.floor(diffDays(sunday, e) / 7) + 1;
+    return [[`Week of ${n} Easter`, name], null];
+  }
+  if (same(date, pentecost)) return [['Pentecost', 'Sunday'], null];
+  if (same(date, trinity)) return [[null, 'Sunday'], null];
+  const key = [`Proper ${proper(sunday)}`, name];
+  if (same(date, addDays(trinity, -1))) return [key, [null, 'Saturday']];
+  return [key, null];
+}
+
+function find(number, key) {
+  const table = number === 1 ? data.year_one : data.year_two;
+  const [week, dayName, title] = key;
+  return (
+    table.find(
+      (e) =>
+        (e.week ?? null) === week &&
+        e.day === dayName &&
+        (!title || e.title === title)
+    ) || null
+  );
+}
+
+function holyDay(date) {
+  return (
+    data.holy_days.find(
+      (e) => e.day === label(date) && !e.title.startsWith('Eve of')
+    ) || null
+  );
+}
+
+function eveFor(date) {
+  const feast = addDays(date, 1);
+  if (!keepsHolyDay(feast)) return null;
+  return (
+    data.holy_days.find(
+      (e) => e.day === label(date) && e.title.startsWith('Eve of')
+    ) || null
+  );
+}
+
+// Without the calendar: no saints' days on Sundays or in Holy Week and
+// Easter Week.
+function keepsHolyDay(date) {
+  if (!holyDay(date)) return false;
+  const e = easter(date.getUTCFullYear());
+  if (date >= addDays(e, -7) && date < addDays(e, 7)) return false;
+  return date.getUTCDay() !== 0 || label(date) === 'Aug 6';
+}
+
+function split(lessons) {
+  if (lessons.morning || lessons.evening) {
+    return [lessons.morning || null, lessons.evening || null];
+  }
+  return [null, null];
+}
+
+function threeReadings(number, lessons, other, office) {
+  const gospel = lessons.gospel || lessons.third;
+  if (office === 'mp') {
+    const second = number === 1 || !gospel ? lessons.second : gospel;
+    return [lessons.first, second].filter(Boolean);
+  }
+  let otherFirst = null;
+  if (other) {
+    const [morning] = split(other.lessons);
+    otherFirst = (morning || other.lessons).first;
+  }
+  const last = number === 1 || !lessons.second ? gospel : lessons.second;
+  return [otherFirst, last].filter(Boolean);
+}
+
+function fromEntry(number, entry, other, office) {
+  const when = office === 'mp' ? 'morning' : 'evening';
+  const [morning, evening] = split(entry.lessons);
+  let explicit = office === 'mp' ? morning : evening;
+  if (!morning && !evening && !entry.psalms.morning) explicit = entry.lessons;
+  let lessons;
+  if (explicit && office === 'mp' && explicit.second && explicit.gospel) {
+    lessons = threeReadings(number, explicit, other, office);
+  } else if (explicit) {
+    lessons = ['first', 'second', 'gospel']
+      .map((k) => explicit[k])
+      .filter(Boolean);
+  } else if (morning || evening) {
+    lessons = threeReadings(number, morning || evening, other, office);
+  } else {
+    lessons = threeReadings(number, entry.lessons, other, office);
+  }
+  return {
+    title: entry.title || '',
+    psalms: entry.psalms[when] || [],
+    lessons,
+  };
+}
+
+export function appointed(date, office) {
+  const number = yearNumber(date);
+  const otherNumber = number === 1 ? 2 : 1;
+  if (office === 'ep' && !keepsHolyDay(date)) {
+    const eve = eveFor(date);
+    if (eve) return fromEntry(number, eve, null, office);
+  }
+  if (keepsHolyDay(date)) return fromEntry(number, holyDay(date), null, office);
+  const [morningKey, eveningKey] = temporalKeys(date);
+  if (office === 'ep' && eveningKey) {
+    const entry = find(number, eveningKey);
+    if (entry && (entry.lessons.evening || !entry.lessons.morning)) {
+      return fromEntry(number, entry, null, office);
+    }
+  }
+  const entry = find(number, morningKey) || holyDay(date);
+  return fromEntry(number, entry, find(otherNumber, morningKey), office);
+}
+
+// Citations ---------------------------------------------------------------
+
+function pieces(body, oneChapter) {
+  const text = body
+    .replace(/[\u2013\u2014]/g, '-')
+    .replace(/--/g, '-')
+    .replace(/(\d)[ab]\b/g, '$1');
+  const tokens = text.match(/\d+|[:\-,;()]/g) || [];
+  const out = [];
+  let pos = 0;
+  let depth = 0;
+  let chapter = oneChapter ? 1 : null;
+  const peek = (o = 0) => tokens[pos + o];
+  const isNum = (t) => t !== undefined && /^\d+$/.test(t);
+  while (pos < tokens.length) {
+    const token = tokens[pos];
+    if (token === '(') depth += 1;
+    if (token === ')') depth -= 1;
+    if (!isNum(token)) {
+      pos += 1;
+      continue;
+    }
+    const number = Number(token);
+    pos += 1;
+    let verse;
+    if (peek() === ':') {
+      if (peek(1) === '(') {
+        chapter = number;
+        pos += 1;
+        continue;
+      }
+      chapter = number;
+      verse = Number(peek(1));
+      pos += 2;
+    } else if (chapter === null) {
+      chapter = number;
+      verse = null;
+    } else {
+      verse = number;
+    }
+    const start = [chapter, verse];
+    let end = start;
+    if (peek() === '-' && isNum(peek(1))) {
+      const second = Number(peek(1));
+      pos += 2;
+      if (peek() === ':') {
+        end = [second, Number(peek(1))];
+        chapter = second;
+        pos += 2;
+      } else if (verse === null) {
+        end = [second, null];
+        chapter = second;
+      } else {
+        end = [chapter, second];
+      }
+    }
+    out.push({ start, end, optional: depth > 0 });
+  }
+  return out;
+}
+
+const later = (a, b) =>
+  a[0] > b[0] || (a[0] === b[0] && a[1] >= b[1]) ? a : b;
+
+function merge(ranges) {
+  const merged = [];
+  for (const r of ranges) {
+    const last = merged[merged.length - 1];
+    if (
+      last &&
+      last.end[1] !== null &&
+      r.start[1] !== null &&
+      r.start[0] === last.end[0] &&
+      r.start[1] <= last.end[1] + 1
+    ) {
+      last.end = later(last.end, r.end);
+    } else {
+      merged.push({ start: r.start, end: r.end });
+    }
+  }
+  return merged;
+}
+
+export function passage(citation, abbreviated = false) {
+  const match = citation.trim().match(/^(\d\s)?([A-Za-z]+)\s*(.*)$/);
+  const book = BOOKS[(match[1] || '') + match[2]];
+  const one = ONE_CHAPTER.has(book);
+  const all = pieces(match[3], one);
+  const kept = all.filter((p) => !(abbreviated && p.optional));
+  const ranges = merge(kept.length ? kept : all);
+  let chapter = null;
+  const parts = ranges.map(({ start, end }, i) => {
+    let text;
+    if (start[1] === null) {
+      text = same2(start, end) ? `${start[0]}` : `${start[0]}-${end[0]}`;
+    } else if (one) {
+      text = same2(start, end) ? `${start[1]}` : `${start[1]}-${end[1]}`;
+    } else {
+      text =
+        start[0] === chapter && i > 0
+          ? `${start[1]}`
+          : `${start[0]}:${start[1]}`;
+      if (!same2(start, end)) {
+        text += end[0] === start[0] ? `-${end[1]}` : `-${end[0]}:${end[1]}`;
+      }
+    }
+    chapter = end[0];
+    return text;
+  });
+  return `${book} ${parts.join(', ')}`;
+}
+
+function same2(a, b) {
+  return a[0] === b[0] && a[1] === b[1];
+}
+
+export function psalmList(citations) {
+  const required = citations.filter((c) => !c.trim().startsWith('['));
+  return (required.length ? required : citations).map((c) => {
+    const text = c
+      .trim()
+      .replace(/[[\]]/g, '')
+      .replace(/\u2013/g, '-');
+    if (!text.includes(':')) return { number: Number(text) };
+    const [number, verses] = text.split(':');
+    const nums = verses.match(/\d+/g).map(Number);
+    return {
+      number: Number(number),
+      from: Math.min(...nums),
+      to: Math.max(...nums),
+    };
+  });
+}
+
+// The app -----------------------------------------------------------------
+
+export function serverHasLectionary(available) {
+  return (available || []).some((s) => s.name === 'daily_office_lectionary');
+}
+
+export function withLectionarySettings(available) {
+  if (!Array.isArray(available) || serverHasLectionary(available)) {
+    return available;
+  }
+  const settings = available.map((s) => ({ ...s }));
+  const psalter = settings.find((s) => s.name === 'psalter');
+  if (!psalter) return available;
+  psalter.options = [
+    ...psalter.options,
+    {
+      uuid: 'test-site-psalter-1979',
+      name: '1979 Lectionary',
+      description:
+        'Pray the psalms appointed for the day in the 1979 Daily Office Lectionary',
+      value: '1979',
+      order: psalter.options.length,
+      abbreviation: 'C',
+    },
+  ];
+  settings.push({
+    ...psalter,
+    uuid: 'test-site-daily-office-lectionary',
+    name: 'daily_office_lectionary',
+    title: 'Daily Office Lectionary',
+    description:
+      "Use the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001), which follows the weeks of the church year. With the 1979 lectionary, Morning Prayer has the Old Testament and either the Epistle (Year One) or the Gospel (Year Two); Evening Prayer has the other year's Old Testament reading and the remaining New Testament reading, as its rubric suggests. Abbreviated readings leave out the verses it marks as optional; the Reading Cycle setting does not apply to it.",
+    order: 99,
+    setting_string_order:
+      Math.max(...settings.map((s) => s.setting_string_order || 0)) + 1,
+    ui_category: 'Readings',
+    ui_priority: 15,
+    ui_keywords: ['lectionary', '1979', 'episcopal', 'two year', 'church year'],
+    ui_help_short: null,
+    options: [
+      {
+        uuid: 'test-site-lectionary-2019',
+        name: 'BCP 2019',
+        description:
+          'The Daily Office Lectionary of the 2019 Book of Common Prayer',
+        value: '2019',
+        order: 0,
+        abbreviation: 'A',
+      },
+      {
+        uuid: 'test-site-lectionary-1979',
+        name: 'BCP 1979',
+        description:
+          'The two-year Daily Office Lectionary of the 1979 Book of Common Prayer',
+        value: '1979',
+        order: 1,
+        abbreviation: 'B',
+      },
+    ],
+  });
+  return settings;
+}
+
+const line = (content, line_type, extra = {}) => ({
+  content,
+  line_type,
+  indented: false,
+  preface: null,
+  ...extra,
+});
+
+const escapeHtml = (s) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+async function bibleText(passageText, kjv) {
+  const query = passageText
+    .replace(/^(Obadiah|Philemon|II John|III John|Jude) (\d)/, '$1 1:$2')
+    .replace(/^III /, '3 ')
+    .replace(/^II /, '2 ')
+    .replace(/^I /, '1 ');
+  const url = `https://bible-api.com/${encodeURIComponent(query)}${
+    kjv ? '?translation=kjv' : ''
+  }`;
+  const response = await window.fetch(url);
+  if (!response.ok) throw new Error(`bible-api.com ${response.status}`);
+  const json = await response.json();
+  let html = '<p>';
+  let chapter = null;
+  for (const v of json.verses) {
+    const number =
+      v.chapter !== chapter && chapter !== null
+        ? `${v.chapter}:${v.verse}`
+        : `${v.verse}`;
+    chapter = v.chapter;
+    html += `<sup class="verse-number">${number}</sup>${escapeHtml(
+      v.text.trim()
+    )} `;
+  }
+  return `${html.trim()}</p>`;
+}
+
+async function readingLines(citation, settings) {
+  const text = passage(citation, settings.reading_length === 'abbreviated');
+  const book = text.replace(/\s+\d.*$/, '');
+  const apocrypha = APOCRYPHA.has(book);
+  const kjv = settings.bible_translation === 'kjv';
+  let body;
+  try {
+    body = line(await bibleText(text, kjv), 'html');
+  } catch {
+    body = line('The text of this reading could not be loaded.', 'rubric');
+  }
+  return [
+    line(text, 'subheading'),
+    line(`A Reading from ${book}.`, 'reader'),
+    line('', 'spacer'),
+    body,
+    line('', 'spacer'),
+    line(
+      apocrypha ? 'Here ends the Reading.' : 'The Word of the Lord.',
+      'reader'
+    ),
+    ...(apocrypha ? [] : [line('Thanks be to God.', 'congregation')]),
+  ];
+}
+
+const psalmCache = new Map();
+async function psalm(number, apiUrl) {
+  if (!psalmCache.has(number)) {
+    psalmCache.set(
+      number,
+      window.fetch(`${apiUrl}api/v1/psalms/${number}/`).then((r) => r.json())
+    );
+  }
+  return psalmCache.get(number);
+}
+
+async function psalmLines(citations, settings, apiUrl) {
+  const traditional = settings.psalm_translation === 'traditional';
+  const lines = [];
+  for (const { number, from, to } of citations) {
+    const data = await psalm(number, apiUrl);
+    const verses = data.verses.filter(
+      (v) => !from || (v.number >= from && v.number <= to)
+    );
+    lines.push(
+      line(`Psalm ${number}${from ? `:${from}-${to}` : ''}`, 'heading'),
+      line(data.latin_title, 'subheading')
+    );
+    for (const v of verses) {
+      if (v.section_heading) {
+        lines.push(
+          line(v.section_heading, 'subheading', { psalm_section: true })
+        );
+      }
+      const first = traditional ? v.first_half_tle : v.first_half;
+      const second = traditional ? v.second_half_tle : v.second_half;
+      lines.push(
+        line(`${first} *`, 'leader', {
+          indented: 'hangingIndent',
+          preface: v.number,
+        }),
+        line(second, 'leader', { indented: 'indent' })
+      );
+    }
+  }
+  return lines;
+}
+
+function isoDate(date) {
+  return day(date.getFullYear(), date.getMonth() + 1, date.getDate());
+}
+
+/*
+  The modules with the 1979 psalms and lessons, or null when nothing changes.
+*/
+export async function withLectionary1979(
+  modules,
+  { office, date, settings, apiUrl, available }
+) {
+  if (serverHasLectionary(available)) return null;
+  const which = { morning_prayer: 'mp', evening_prayer: 'ep' }[office];
+  if (!which || !Array.isArray(modules)) return null;
+  const readings = settings.daily_office_lectionary === '1979';
+  const psalms = settings.psalter === '1979';
+  if (!readings && !psalms) return null;
+  const appointedDay = appointed(isoDate(date), which);
+  const replaced = modules.map((m) => ({ ...m }));
+  if (readings) {
+    // Sundays and holy days keep the Mass readings when those are chosen
+    // (the server sends a Third Lesson only then).
+    const massDay =
+      settings.lectionary === 'mass-readings' &&
+      replaced.some((m) => m.name === 'Third Reading' && m.lines?.length);
+    for (const [index, name] of [
+      [0, 'First Reading'],
+      [1, 'Second Reading'],
+    ]) {
+      const module = replaced.find((m) => m.name === name);
+      if (!module || massDay) continue;
+      const citation = appointedDay.lessons[index];
+      if (!citation) continue;
+      module.lines = [
+        module.lines[0],
+        ...(await readingLines(citation, settings)),
+      ];
+    }
+  }
+  if (psalms) {
+    const module = replaced.find((m) => m.name === 'Psalms');
+    if (module) {
+      let citations = appointedDay.psalms;
+      if (which === 'mp' && citations[0] === '95')
+        citations = citations.slice(1);
+      const list = psalmList(citations);
+      const gloria = module.lines.findIndex((l) =>
+        /^Glory be to the Father/.test(l.content || '')
+      );
+      const tail = gloria > 0 ? module.lines.slice(gloria - 1) : [];
+      module.lines = [
+        line(
+          list.length > 1 ? 'The Psalms Appointed' : 'The Psalm Appointed',
+          'heading'
+        ),
+        line('1979 Daily Office Lectionary', 'subheading'),
+        ...(await psalmLines(list, settings, apiUrl)),
+        ...tail,
+      ];
+    }
+  }
+  return replaced;
+}

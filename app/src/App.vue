@@ -27,6 +27,7 @@
 </template>
 
 <script>
+import { withLectionarySettings } from '@/helpers/lectionary1979Fallback';
 import { defineAsyncComponent } from 'vue';
 import { useActiveMeta, useMeta } from 'vue-meta';
 import { useRoute } from 'vue-router';
@@ -134,7 +135,11 @@ export default {
       const settingsData = await this.$http.get(
         `${import.meta.env.VITE_API_URL}api/v1/available_settings/`
       );
-      await this.$store.commit('saveAvailableSettings', settingsData.data);
+      // TEST SITE ONLY (helpers/lectionary1979Fallback.js).
+      await this.$store.commit(
+        'saveAvailableSettings',
+        withLectionarySettings(settingsData.data)
+      );
       await this.$store.dispatch('initializeSettings');
     } catch {
       this.error = network.online
