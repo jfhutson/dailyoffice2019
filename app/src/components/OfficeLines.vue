@@ -62,6 +62,10 @@ import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
 import { displayState } from '@/helpers/displayPreferences';
 import { officeDropCapLines } from '@/helpers/dropCap';
+import {
+  guessedDropCapLines,
+  serverMarksNoDropCaps,
+} from '@/helpers/dropCapFallback';
 import { hymnPlace, officeHymnFor, officeHymns } from '@/helpers/officeHymns';
 
 /*
@@ -113,6 +117,14 @@ const intercessionsAt = computed(() => {
 
 const NO_DROP_CAPS = new Set();
 
+// TEST SITE ONLY (see helpers/dropCapFallback.js): where the server sends no
+// drop-cap marks, find the openings in the app.
+const guessDropCaps = computed(() => serverMarksNoDropCaps(props.modules));
+function withGuesses(opening, lines, name) {
+  if (!guessDropCaps.value) return opening;
+  return new Set([...opening, ...guessedDropCapLines(lines, name)]);
+}
+
 // Speaker lines are for the audio only. With drop caps on, each psalm,
 // canticle, prayer and set of versicles opens with one (see
 // helpers/dropCap.js).
@@ -123,7 +135,7 @@ const shownModules = computed(() =>
       name: module.name,
       lines,
       dropCaps: displayState.dropCaps
-        ? officeDropCapLines(lines)
+        ? withGuesses(officeDropCapLines(lines), lines, module.name)
         : NO_DROP_CAPS,
     };
   })
