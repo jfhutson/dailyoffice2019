@@ -228,7 +228,14 @@ class SettingTests(TestCase):
 
     def test_migration_adds_setting_and_psalter_option_once(self):
         Setting.objects.filter(name="daily_office_lectionary").delete()
-        psalter = Setting.objects.create(name="psalter", title="Psalter", site=1, setting_type=1, order=4)
+        psalter = Setting.objects.create(
+            name="psalter",
+            title="Psalter",
+            site=1,
+            setting_type=1,
+            order=4,
+            description=migration.PSALTER_DESCRIPTION[0],
+        )
         cycle = Setting.objects.create(name="reading_cycle", title="Reading Cycle", site=1, setting_type=1, order=5)
         family = Setting.objects.create(name="family", title="Family", site=2, setting_type=1, order=5)
         for order, value in enumerate(("60", "30")):
@@ -254,6 +261,12 @@ class SettingTests(TestCase):
         self.assertEqual(
             list(psalter.settingoption_set.order_by("order").values_list("value", "abbreviation")),
             [("60", "A"), ("30", "B"), ("1979", "C")],
+        )
+        psalter.refresh_from_db()
+        self.assertIn("Daily Office Lectionary of the 1979 Book of Common Prayer", psalter.description)
+        self.assertEqual(
+            list(setting.settingoption_set.order_by("order").values_list("description", flat=True)),
+            ["Covers the vast majority of the Bible in two years", "Follows the weeks of the church year"],
         )
         self.assertEqual(
             psalter.settingoption_set.get(value="30").description,

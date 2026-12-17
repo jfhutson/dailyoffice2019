@@ -25,7 +25,7 @@ settings_dict = [
         "title": "Psalter Cycle",
         "name": "psalter",
         "help_text": mark_safe(
-            "During Morning and Evening Prayer, pray through all the Psalms either every <strong>60 days</strong> (fewer psalms per day) or once every <strong>30 days</strong> (more psalms per day)."
+            "During Morning and Evening Prayer, pray through all the Psalms either every <strong>60 days</strong> (fewer psalms per day) or once every <strong>30 days</strong> (more psalms per day), or pray the psalms appointed for each day in the <strong>Daily Office Lectionary of the 1979 Book of Common Prayer</strong>."
         ),
         "options": [
             {
@@ -47,28 +47,28 @@ settings_dict = [
                 "hide": ["psalter-sixty", "psalter-thirty"],
                 "show": [],
                 "heading": "1979 Lectionary",
-                "text": "Pray the psalms appointed for the day in the 1979 Daily Office Lectionary",
+                "text": "Pray the psalms appointed for the day in the Daily Office Lectionary of the 1979 Book of Common Prayer",
             },
         ],
     },
     {
         "title": "Daily Office Lectionary",
         "name": "daily_office_lectionary",
-        "help_text": "The readings for Morning and Evening Prayer: the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, which follows the weeks of the church year. With the 1979 lectionary, Midday Prayer reads what its table leaves out, so that the whole Bible and the Apocrypha are read in two years.",
+        "help_text": "The readings for Morning and Evening Prayer.",
         "options": [
             {
                 "value": "2019",
                 "hide": [],
                 "show": [],
-                "heading": "BCP 2019",
-                "text": "The Daily Office Lectionary of the 2019 Book of Common Prayer",
+                "heading": "The Daily Office Lectionary of the 2019 Book of Common Prayer",
+                "text": "Covers the vast majority of the Bible in two years",
             },
             {
                 "value": "1979",
                 "hide": [],
                 "show": [],
-                "heading": "BCP 1979",
-                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer",
+                "heading": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer",
+                "text": "Follows the weeks of the church year",
             },
         ],
     },
