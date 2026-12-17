@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="icon" href="/dailyoffice2019/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/dailyoffice2019/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/dailyoffice2019/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/dailyoffice2019/favicon-16x16.png">
+    <link rel="manifest" href="/dailyoffice2019/site.webmanifest">
+    <!-- Installed from Safari's Share menu (Add to Home Screen) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Daily Office">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>The Daily Office</title>
+    <meta name="theme-color" content="#fdfcf9">
+    <link rel="preload" href="/dailyoffice2019/assets/fonts/ACaslonPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <style>html{background:#fdfcf9}html.sepia{background:#f4ecd9}html.dark{background:#161513}</style>
+    <script>
+      // Apply the saved theme, text size, and typeface before the app loads so
+      // dark and sepia readers never see a flash of white. On the web, Capacitor
+      // Preferences keeps these in localStorage; native apps settle on load.
+      (function () {
+        try {
+          var get = function (key) {
+            return window.localStorage.getItem('CapacitorStorage.' + key);
+          };
+          var theme = get('user-theme');
+          if (theme !== 'light' && theme !== 'sepia' && theme !== 'dark') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          }
+          var root = document.documentElement;
+          root.className = theme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute(
+              'content',
+              { light: '#fdfcf9', sepia: '#f4ecd9', dark: '#161513' }[theme]
+            );
+          var size = parseInt(get('fontSize'), 10);
+          if (size) root.style.setProperty('--main-font-size', size + 'px');
+          var font = get('readingFont');
+          if (font && font !== 'caslon') root.dataset.readingFont = font;
+          if (get('rubricStyle') === 'red') root.dataset.rubrics = 'red';
+        } catch (e) {
+          // Storage can be unavailable (private mode); defaults apply.
+        }
+      })();
+    </script>
+    <!-- Every page's first request goes to the API: open that connection now. -->
+    <link rel="preconnect" href="https://api.dailyoffice2019.com/" crossorigin>
+    <!-- Chinese faces, loaded without holding up the first paint: their
+         unicode-range means the font files download only for Chinese text.
+         crossorigin: a readable answer, which the service worker can keep for offline use
+         without the size penalty browsers put on opaque ones. -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" crossorigin>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet" crossorigin></noscript>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dailyoffice2019.com/">
+    <meta property="og:title" content="The Daily Office">
+    <meta property="og:description" content="Pray the Daily Office with readings, collects, and psalms for today">
+    <meta property="og:image" content="https://dailyoffice2019.com/android-chrome-512x512.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://dailyoffice2019.com/">
+    <meta property="twitter:title" content="The Daily Office">
+    <meta property="twitter:description" content="Pray the Daily Office with readings, collects, and psalms for today">
+    <meta property="twitter:image" content="https://dailyoffice2019.com/android-chrome-512x512.png">
+
+  <script type="module" crossorigin src="/dailyoffice2019/assets/index-CJG_mEHs.js"></script>
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/rolldown-runtime-XKyaHtl9.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/reactivity.esm-bundler-FipSXShd.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/_plugin-vue_export-helper-BA5E1N5N.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/runtime-dom.esm-bundler-CROtzRHj.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/feedback-BQ49Osvs.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/dist-62TeNfsI.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/preload-helper-DVarMJwi.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/storage-CplAgMde.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/useApi-CUWMwLLw-Ct28f6GT.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/setCalendarDate-BqEX20dE.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/panels-DqKIwypA.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/fold-DeN-of2s.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/axios-DV_45L_K.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/audio-C7Mxi7iy.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/UiIcon-vyFlldBE.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/seasonAccent-C4qv0P85.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/displayPreferences-G1JvUsD_.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/officeHymns-BJMVd3jb.js">
+  <link rel="modulepreload" crossorigin href="/dailyoffice2019/assets/urls-L6583JIb.js">
+  <link rel="stylesheet" crossorigin href="/dailyoffice2019/assets/setCalendarDate-CRqClMof.css">
+  <link rel="stylesheet" crossorigin href="/dailyoffice2019/assets/UiIcon-BTcfmhpU.css">
+  <link rel="stylesheet" crossorigin href="/dailyoffice2019/assets/index-Dd2mNKmg.css">
+</head>
+<body>
+<noscript>
+    <strong>We're sorry but this site doesn't work properly without JavaScript enabled.
+        Please enable it to continue.</strong>
+</noscript>
+<div id="app"></div>
+<!-- built files will be auto injected -->
+</body>
+</html>
