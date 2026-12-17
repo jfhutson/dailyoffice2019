@@ -1,9 +1,7 @@
 <template>
-  <div v-for="module in modules" :key="module.name">
+  <div v-for="module in shownModules" :key="module.name">
     <div
-      v-for="(line, index) in module.lines.filter(
-        (l) => l.line_type !== 'speaker'
-      )"
+      v-for="(line, index) in module.lines"
       :key="`${index}-${line.content}`"
     >
       <OfficeHeading v-if="line.line_type === 'heading'" :line="line" />
@@ -16,18 +14,22 @@
       <OfficeLeader
         v-if="line.line_type === 'leader' || line.line_type === 'reader'"
         :line="line"
+        :drop-cap="module.dropCaps.has(index)"
       />
       <OfficeLeaderDialogue
         v-if="line.line_type === 'leader_dialogue'"
         :line="line"
+        :drop-cap="module.dropCaps.has(index)"
       />
       <OfficeCongregation
         v-if="line.line_type === 'congregation'"
         :line="line"
+        :drop-cap="module.dropCaps.has(index)"
       />
       <OfficeCongregationDialogue
         v-if="line.line_type === 'congregation_dialogue'"
         :line="line"
+        :drop-cap="module.dropCaps.has(index)"
       />
       <OfficeRubric v-if="line.line_type === 'rubric'" :line="line" />
       <OfficeSpacer v-if="line.line_type === 'spacer'" />
@@ -36,6 +38,7 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import OfficeCitation from '@/components/OfficeCitation.vue';
 import OfficeCongregation from '@/components/OfficeCongregation.vue';
 import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
@@ -46,12 +49,32 @@ import OfficeLeaderDialogue from '@/components/OfficeLeaderDialogue.vue';
 import OfficeRubric from '@/components/OfficeRubric.vue';
 import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
+import { displayState } from '@/helpers/displayPreferences';
+import { officeDropCapLines } from '@/helpers/dropCap';
 
 /*
   The lines of an office, drawn with the book styles. Used by the office
   page and by the book reader.
 */
-defineProps({
+const props = defineProps({
   modules: { type: Array, default: () => [] },
 });
+
+const NO_DROP_CAPS = new Set();
+
+// Speaker lines are for the audio only. With drop caps on, each psalm,
+// canticle, prayer and set of versicles opens with one (see
+// helpers/dropCap.js).
+const shownModules = computed(() =>
+  props.modules.map((module) => {
+    const lines = module.lines.filter((l) => l.line_type !== 'speaker');
+    return {
+      name: module.name,
+      lines,
+      dropCaps: displayState.dropCaps
+        ? officeDropCapLines(lines)
+        : NO_DROP_CAPS,
+    };
+  })
+);
 </script>
