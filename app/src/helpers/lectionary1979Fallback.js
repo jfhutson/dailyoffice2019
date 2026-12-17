@@ -495,7 +495,14 @@ export function withLectionarySettings(available) {
   const psalter = settings.find((s) => s.name === 'psalter');
   if (!psalter) return available;
   psalter.options = [
-    ...psalter.options,
+    ...psalter.options.map((option) =>
+      ['60', '30'].includes(option.value)
+        ? {
+            ...option,
+            description: `Pray through the psalms once every ${option.value} days, as appointed in the 2019 Book of Common Prayer`,
+          }
+        : option
+    ),
     {
       uuid: 'test-site-psalter-1979',
       name: '1979 Lectionary',
