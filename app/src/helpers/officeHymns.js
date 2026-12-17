@@ -188,15 +188,19 @@ export function officeHymnFor(office, date) {
   return hymn ? { number, ...hymn } : null;
 }
 
-// The heading of the section the hymn follows, and whether the office text
-// lacks the Prayer Book's rubric there (so it is printed with the hymn).
+// Where the hymn goes: the heading of its section; the rubric it follows
+// there, where the office text has the Prayer Book's rubric (afterRubric);
+// or, where the text lacks it, the rubric to print with the hymn at the end
+// of the section (rubric).
 const PLACES = {
   morning_prayer: {
     after: 'Intercessions, Thanksgivings, and Praise',
+    afterRubric: 'A hymn or anthem may be sung',
     rubric: null,
   },
   evening_prayer: {
     after: 'Intercessions, Thanksgivings, and Praise',
+    afterRubric: 'A hymn or anthem may be sung',
     rubric: null,
   },
   midday_prayer: {
