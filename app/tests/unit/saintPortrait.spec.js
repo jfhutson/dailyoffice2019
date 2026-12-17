@@ -78,3 +78,29 @@ describe('saintPortraits', () => {
     expect(portrait.alt).toBe('Thursday (O Adonai)');
   });
 });
+
+// TEST SITE ONLY: the live server sends no `images`, so the bundled list is used.
+describe('saintPortraits on the test site', () => {
+  it('uses the bundled list when the server sends no images', () => {
+    const [portrait] = saintPortraits(
+      {
+        uuid: 'd9555a8f-b053-4bb5-834b-6a5f857a95f4',
+        name: 'Vedanayagam Samuel Azariah, Bishop in South India, Evangelist, 1945',
+      },
+      '',
+      BASE
+    );
+    expect(portrait.url).toMatch(/^https:\/\/[a-z]+\.wikimedia\.org\//);
+    expect(portrait.credit).toMatch(/Wikimedia Commons$/);
+  });
+
+  it('keeps to what the server sends once it sends images', () => {
+    expect(
+      saintPortraits(
+        { uuid: 'd9555a8f-b053-4bb5-834b-6a5f857a95f4', images: [] },
+        '',
+        BASE
+      )
+    ).toEqual([]);
+  });
+});
