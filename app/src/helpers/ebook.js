@@ -711,7 +711,7 @@ span.sc { font-size: 0.78em; }
 nav ol { list-style-type: none; padding-left: 1em; }
 p.drop-cap { text-indent: 0; margin-left: 0; }
 p.drop-cap::first-line { font-variant: small-caps; }
-span.initial { float: left; font-size: 3.3em; line-height: 0.82; margin: 0.06em 0.08em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
+span.initial { float: left; font-size: 3.3em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
 p.versicle span.initial { float: none; font-size: 1.6em; line-height: 1; margin: 0 0.04em 0 0; }
 .drop-cap-number { display: none; }
 `;
