@@ -552,7 +552,8 @@ export function withLectionarySettings(available) {
       {
         uuid: 'test-site-lectionary-1979',
         name: 'The two-year Daily Office Lectionary of the 1979 Book of Common Prayer',
-        description: 'Follows the weeks of the church year',
+        description:
+          'Follows the weeks of the church year, with Midday readings that complete the Bible',
         value: '1979',
         order: 1,
         abbreviation: 'B',
