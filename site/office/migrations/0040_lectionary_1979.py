@@ -1,7 +1,7 @@
 import uuid
 
 from django.db import migrations
-from django.db.models import Max
+from django.db.models import F, Max
 
 NAMESPACE = uuid.UUID("5b0f5a43-7c1e-4b55-9d0e-1979d0c1a179")
 SETTING_DESCRIPTION = "Use the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001), which follows the weeks of the church year. With the 1979 lectionary, Morning Prayer has the Old Testament and either the Epistle (Year One) or the Gospel (Year Two); Evening Prayer has the other year's Old Testament reading and the remaining New Testament reading, as its rubric suggests. Abbreviated readings leave out the verses it marks as optional. With the Two Year reading cycle (for praying only one Office a day), each Office has all three of the day's readings, as the 1979 rubric allows."
@@ -25,7 +25,14 @@ def forward(apps, schema_editor):
 
     if not settings.filter(name="daily_office_lectionary").exists():
         last = settings.aggregate(value=Max("setting_string_order"))["value"]
-        display = settings.filter(site=1, setting_type=1).aggregate(value=Max("order"))["value"]
+        # Shown directly below the Psalter Cycle: the settings after it move down one.
+        psalter = settings.filter(name="psalter", site=1, setting_type=1).first()
+        if psalter and psalter.order is not None:
+            order = psalter.order + 1
+            settings.filter(site=1, setting_type=1, order__gte=order).update(order=F("order") + 1)
+        else:
+            display = settings.filter(site=1, setting_type=1).aggregate(value=Max("order"))["value"]
+            order = (display or 0) + 1
         setting = settings.create(
             uuid=owned_id("setting"),
             name="daily_office_lectionary",
@@ -33,7 +40,7 @@ def forward(apps, schema_editor):
             description=SETTING_DESCRIPTION,
             site=1,
             setting_type=1,
-            order=(display or 0) + 1,
+            order=order,
             setting_string_order=0 if last is None else last + 1,
         )
         for order, (name, value, description, abbreviation) in enumerate(
