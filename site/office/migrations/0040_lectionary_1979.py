@@ -4,12 +4,16 @@ from django.db import migrations
 from django.db.models import F, Max
 
 NAMESPACE = uuid.UUID("5b0f5a43-7c1e-4b55-9d0e-1979d0c1a179")
-SETTING_DESCRIPTION = "The readings for Morning and Evening Prayer: the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, which follows the weeks of the church year. With the 1979 lectionary, Midday Prayer reads what its table leaves out, so that the whole Bible and the Apocrypha are read in two years."
+SETTING_DESCRIPTION = "The readings for Morning and Evening Prayer."
+PSALTER_DESCRIPTION = (
+    "During Morning and Evening Prayer, pray through all the Psalms either every <strong>60 days</strong> (fewer psalms per day) or once every <strong>30 days</strong> (more psalms per day).",
+    "During Morning and Evening Prayer, pray through all the Psalms either every <strong>60 days</strong> (fewer psalms per day) or once every <strong>30 days</strong> (more psalms per day), or pray the psalms appointed for each day in the <strong>Daily Office Lectionary of the 1979 Book of Common Prayer</strong>.",
+)
 BCP_2019 = ", as appointed in the 2019 Book of Common Prayer"
 PSALTER_OPTION = (
     "1979 Lectionary",
     "1979",
-    "Pray the psalms appointed for the day in the 1979 Daily Office Lectionary",
+    "Pray the psalms appointed for the day in the Daily Office Lectionary of the 1979 Book of Common Prayer",
 )
 
 
@@ -46,8 +50,18 @@ def forward(apps, schema_editor):
         )
         for order, (name, value, description, abbreviation) in enumerate(
             [
-                ("BCP 2019", "2019", "The Daily Office Lectionary of the 2019 Book of Common Prayer", "A"),
-                ("BCP 1979", "1979", "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer", "B"),
+                (
+                    "The Daily Office Lectionary of the 2019 Book of Common Prayer",
+                    "2019",
+                    "Covers the vast majority of the Bible in two years",
+                    "A",
+                ),
+                (
+                    "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer",
+                    "1979",
+                    "Follows the weeks of the church year",
+                    "B",
+                ),
             ]
         ):
             options.create(
@@ -59,6 +73,11 @@ def forward(apps, schema_editor):
                 value=value,
                 abbreviation=abbreviation,
             )
+
+    # The Psalter Cycle's description covers the 1979 choice too.
+    settings.filter(name="psalter", site=1, description=PSALTER_DESCRIPTION[0]).update(
+        description=PSALTER_DESCRIPTION[1]
+    )
 
     # Say which book the 60- and 30-day cycles come from, beside the 1979 choice.
     for value, days in (("60", 60), ("30", 30)):
