@@ -14,6 +14,11 @@
       />
       <span v-html="feast" />
     </p>
+    <SaintPortraits
+      v-if="feastCommemoration"
+      :commemoration="feastCommemoration"
+      centered
+    />
     <p
       v-if="card && card.fast && card.fast.fast_day"
       class="office-title__fast"
@@ -31,6 +36,7 @@
 
 <script>
 import Commemoration from '@/components/Commemoration.vue';
+import SaintPortraits from '@/components/SaintPortraits.vue';
 
 const DAILY_OFFICES = {
   morning_prayer: 'Daily Morning Prayer',
@@ -56,7 +62,7 @@ function plainText(html) {
 
 export default {
   name: 'CalendarCard',
-  components: { Commemoration },
+  components: { Commemoration, SaintPortraits },
   props: ['card', 'calendarDate', 'office', 'serviceType'],
   computed: {
     isEvening() {
@@ -80,6 +86,19 @@ export default {
         ? this.card.primary_evening_color
         : this.card.primary_color;
       return (value || 'green').toLowerCase();
+    },
+    // The observance named as the day's feast, for its picture.
+    feastCommemoration() {
+      if (!this.card || !this.feast) return null;
+      const list = this.isEvening
+        ? this.card.evening_commemorations
+        : this.card.commemorations;
+      const feast = plainText(this.feast);
+      return (
+        (Array.isArray(list) ? list : []).find(
+          (c) => plainText(c.name) === feast
+        ) || null
+      );
     },
     // Other observances of the day, skipping the one already named as the
     // day's feast.
