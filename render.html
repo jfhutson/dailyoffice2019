@@ -1,0 +1,443 @@
+<style>@font-face{font-family:'Junicode Lombardic';src:url(data:font/woff2;base64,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) format('woff2')} body{background:#f6efe2;color:#222;margin:30px} .book{--season-red:#a3201d;--font-reading:Georgia,serif;font:19px Georgia,serif;max-width:560px}</style><style>/*
+  Book text
+  =========
+  The liturgy itself: offices, readings, psalms, collects, the litany. It
+  follows the conventions of the 2019 Book of Common Prayer:
+
+    - titles in letter-spaced small capitals, centered
+    - Scripture citations in small capitals, set right
+    - congregational text in semibold (not bold)
+    - rubrics in italic, noticeably smaller
+    - black ink only, unless the reader chooses red rubrics (black-letter
+      mode always uses them, as in the 1549–1662 books) or drop caps
+
+  Size and face come from the reader's display settings.
+  `#main` is kept as an alias for older templates; prefer `.book`.
+*/
+
+#main,
+.book {
+  max-width: var(--measure);
+  margin: 0 auto var(--space-8);
+  padding: 0 var(--main-content-gutter);
+  font-family: var(--font-reading);
+  font-size: calc(var(--main-font-size) * var(--reading-scale));
+  line-height: var(--leading-prose);
+  font-variant-numeric: oldstyle-nums;
+  color: var(--ink);
+  text-align: left;
+  /* Long unbroken words ("President/Sovereign/Prime Minister") wrap
+     rather than push the page sideways at large text sizes. */
+  overflow-wrap: break-word;
+}
+
+:is(#main, .book) :is(p, h2, h3, li) {
+  font-size: 1em;
+  line-height: var(--leading-prose);
+}
+
+:is(#main, .book) h1,
+:is(#main, .book) h2,
+:is(#main, .book) h3 {
+  font-weight: 400;
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  text-align: center;
+  margin: 0.2em 0;
+  padding-top: 1.6em;
+}
+
+:is(#main, .book) h1 {
+  font-size: 1.3em;
+  line-height: 1.4;
+}
+
+:is(#main, .book) h2 {
+  font-size: 1.08em;
+}
+
+:is(#main, .book) h3 {
+  padding-top: 1.25em;
+  margin-bottom: 0.25em;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+/* Subheadings ("Tuesday", "or this") */
+:is(#main, .book) h4 {
+  margin: 0 0 0.6em;
+  padding-top: 0;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 0.92em;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+/* Office subheadings keep the spacing they have always had. */
+:is(#main, .book) h4.subheading {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0;
+}
+
+/* The letters heading the sections of Psalm 119 (Aleph, Beth, ...) */
+:is(#main, .book) h4.psalm-section {
+  margin: 1.4em 0 0;
+  padding: 0;
+  font-style: normal;
+  font-size: 1em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+}
+
+/* Citations */
+:is(#main, .book) h5 {
+  margin: 0.3em 0 0.6em;
+  font-weight: 400;
+  font-size: 0.95em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+:is(#main, .book) p {
+  font-weight: 400;
+  font-style: normal;
+}
+
+:is(#main, .book) p + p {
+  margin-top: 0.15em;
+}
+
+/* Congregational text: semibold, as in the printed book. */
+:is(#main, .book) :is(strong, b) {
+  font-weight: 600;
+}
+
+:is(#main, .book) sup {
+  font-size: 0.6em;
+  line-height: 0;
+  vertical-align: 0.6em;
+  color: var(--ink-faint);
+}
+
+:is(#main, .book) p.indent {
+  margin: 0 0 0 1em;
+}
+
+:is(#main, .book) p.hangingIndent,
+:is(#main, .book) p.hanging-indent {
+  text-indent: -1em;
+  margin-left: 1em;
+}
+
+:is(#main, .book) a {
+  color: var(--accent);
+}
+
+/* Psalm verses from the readings API sit close together. */
+/* Vertical spacing only, so hanging indents and verse numbers keep their
+   left margin. */
+:is(#main, .book) .psalm p {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+/* Rubrics */
+:is(#main, .book) .rubric,
+:is(#main, .book) p.rubric {
+  font-size: 0.8em;
+  font-style: italic;
+  line-height: 1.35;
+  margin: 0.6em 0;
+  color: var(--ink);
+}
+
+:is(#main, .book) .rubric em {
+  font-style: italic;
+}
+
+/* Red rubrics, set upright, as in the older Prayer Books (a display
+   setting; black-letter mode always uses them). */
+:root[data-rubrics='red'] :is(#main, .book) .rubric,
+:root[data-rubrics='red'] :is(#main, .book) .rubric em,
+:root[data-reading-font='blackletter'] :is(#main, .book) .rubric,
+:root[data-reading-font='blackletter'] :is(#main, .book) .rubric em {
+  font-style: normal;
+  color: var(--season-red);
+}
+
+/* Drop caps (a display setting): a reading opens with a red Lombardic
+   initial and its first line in small capitals, as in the St. Bernard
+   Breviary. Marked by src/helpers/dropCap.js. The verse number before the
+   first word is hidden; the citation above names it. Letters the Lombardic
+   font lacks (accented or non-Latin) fall back to the reading face. */
+:is(#main, .book) p.drop-cap::first-letter {
+  float: left;
+  font-family: 'Junicode Lombardic', var(--font-reading);
+  margin: 0.14em 0.08em 0 0;
+  font-size: 4.6em;
+  font-weight: 400;
+  line-height: 0.8;
+  color: var(--season-red);
+}
+
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  :is(#main, .book) p.drop-cap::first-letter {
+    float: none;
+    margin: 0 0.12em 0 0;
+    font-size: inherit;
+    line-height: inherit;
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+  }
+}
+
+:is(#main, .book) p.drop-cap::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+:is(#main, .book) .drop-cap-number {
+  display: none;
+}
+
+/* Versicles sit one to a row beside "Officiant" and "People", so the
+   initial that opens a set of them is two lines tall, as in the Breviary. */
+:is(#main, .book) p.drop-cap--dialogue::first-letter {
+  font-size: 3.1em;
+}
+
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  :is(#main, .book) p.drop-cap--dialogue::first-letter {
+    font-size: inherit;
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+  }
+}
+
+/* A psalm's opening verse: the initial takes the verse number's place at
+   the margin rather than hanging into it. */
+:is(#main, .book) p.drop-cap:is(.hangingIndent, .hanging-indent) {
+  margin-left: 0;
+  text-indent: 0;
+}
+
+/* Officiant / People call and response */
+:is(#main, .book) .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.9em;
+}
+
+:is(#main, .book) .row .column.left {
+  flex: 0 0 3.6em;
+}
+
+/* When the line would be too narrow beside the speaker (a small phone or
+   very large text), the speaker moves above it. */
+:is(#main, .book) .row .column.right {
+  flex: 1 1 9em;
+  min-width: 0;
+}
+
+:is(#main, .book) .row .column.left .rubric {
+  margin: 0;
+  font-size: 0.72em;
+}
+
+:is(#main, .book) .row .column.left small {
+  font-size: 1em;
+}
+
+/* Free HTML blocks from the API (readings, notes) */
+:is(#main, .book) .officeHTML p,
+:is(#main, .book) .officeHTML iframe {
+  margin-bottom: 0.8em;
+}
+
+:is(#main, .book) .officeHTML h3 {
+  font-size: 0.8em !important;
+}
+
+/* Fleuron that opens the text */
+.book-opening {
+  display: block;
+  text-align: center;
+  font-size: 1.6rem;
+  margin: var(--space-2) auto var(--space-1);
+}
+
+/* The sign of the cross (✠), where the "Sign of the Cross" setting marks it:
+   in red, as in the breviaries. */
+:is(#main, .book) .sign-of-the-cross {
+  color: var(--season-red);
+  font-weight: normal;
+}
+
+/* A cross that opens a line set with a drop cap stands just before the
+   initial, so the initial is the first word's letter, not the cross. */
+:is(#main, .book) .drop-cap .sign-of-the-cross--leading {
+  float: left;
+  margin-right: 0.25em;
+}
+</style><div class='book'><div>
+  <div>
+    <h2>The Preces</h2>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <div class="row">
+      <div class="column left">
+        <p class="rubric"><em><small>Officiant</small></em></p>
+      </div>
+      <div class="column right"><span></span>
+        <p class="drop-cap drop-cap--dialogue"><span class="sign-of-the-cross sign-of-the-cross--leading" role="img" aria-label="sign of the cross">✠</span> O Lord, open our lips;</p>
+      </div>
+    </div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--><span></span>
+    <div class="row">
+      <div class="column left">
+        <p class="rubric"><em><small>People</small></em></p>
+      </div>
+      <div class="column right">
+        <p class=""><strong>And our mouth shall proclaim your praise.</strong></p>
+      </div>
+    </div>
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <div class="row">
+      <div class="column left">
+        <p class="rubric"><em><small>Officiant</small></em></p>
+      </div>
+      <div class="column right"><span></span>
+        <p class=""><span class="sign-of-the-cross sign-of-the-cross--leading" role="img" aria-label="sign of the cross">✠</span> O God, make speed to save us;</p>
+      </div>
+    </div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+</div>
+<div>
+  <div>
+    <h2>The Absolution</h2>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--><span></span>
+    <p class="drop-cap">
+      <!--v-if-->Almighty God, the Father of our Lord Jesus Christ, desires not the death of sinners, but that they may turn from their wickedness and live. He has empowered and commanded his ministers to pronounce to his people, being penitent, the absolution and remission of their sins. He <span class="sign-of-the-cross" role="img" aria-label="sign of the cross">✠</span> pardons and absolves all who truly repent and genuinely believe his holy Gospel.
+    </p>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+</div>
+<div>
+  <div>
+    <h2>Benedictus</h2>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--><span></span>
+    <p class="hangingIndent drop-cap">
+      <!--v-if--><strong><span class="sign-of-the-cross sign-of-the-cross--leading" role="img" aria-label="sign of the cross">✠</span> Blessed be the Lord, the God of Israel,&nbsp;*</strong>
+    </p>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--><span></span>
+    <p class="indent">
+      <!--v-if--><strong>for he has come to his people and set them free.</strong>
+    </p>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if--><span></span>
+    <p class="hangingIndent">
+      <!--v-if--><strong>He has raised up for us a mighty savior,&nbsp;*</strong>
+    </p>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+</div></div>
