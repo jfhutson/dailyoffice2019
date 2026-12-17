@@ -54,7 +54,7 @@ settings_dict = [
     {
         "title": "Daily Office Lectionary",
         "name": "daily_office_lectionary",
-        "help_text": "Use the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001), which follows the weeks of the church year. With the 1979 lectionary, Morning Prayer has the Old Testament and either the Epistle (Year One) or the Gospel (Year Two); Evening Prayer has the other year's Old Testament reading and the remaining New Testament reading, as its rubric suggests. Abbreviated readings leave out the verses it marks as optional; the Reading Cycle setting does not apply to it.",
+        "help_text": "Use the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001), which follows the weeks of the church year. With the 1979 lectionary, Morning Prayer has the Old Testament and either the Epistle (Year One) or the Gospel (Year Two); Evening Prayer has the other year's Old Testament reading and the remaining New Testament reading, as its rubric suggests. Abbreviated readings leave out the verses it marks as optional. With the Two Year reading cycle (for praying only one Office a day), each Office has all three of the day's readings, as the 1979 rubric allows.",
         "options": [
             {
                 "value": "2019",

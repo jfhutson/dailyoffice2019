@@ -428,9 +428,12 @@ def _split(lessons):
     return None, None
 
 
-def _three_readings(number, entry, other, office):
+def _three_readings(number, entry, other, office, once=False):
     lessons = entry["lessons"]
     gospel = lessons.get("gospel") or lessons.get("third")
+    if once:
+        # The Office said once a day may have all three readings (p. 934).
+        return [c for c in (lessons.get("first"), lessons.get("second"), gospel) if c]
     if office == "mp":
         second = lessons.get("second") if number == 1 or not gospel else gospel
         return [c for c in (lessons.get("first"), second) if c]
@@ -442,7 +445,7 @@ def _three_readings(number, entry, other, office):
     return [c for c in (other_first, last) if c]
 
 
-def _from_entry(number, entry, other, office):
+def _from_entry(number, entry, other, office, once=False):
     when = "morning" if office == "mp" else "evening"
     morning, evening = _split(entry["lessons"])
     explicit = morning if office == "mp" else evening
@@ -451,25 +454,27 @@ def _from_entry(number, entry, other, office):
         explicit = entry["lessons"]
     if explicit and office == "mp" and explicit.get("second") and explicit.get("gospel"):
         # An eve's morning keeps the day's three readings.
-        citations = _three_readings(number, dict(entry, lessons=explicit), other, office)
+        citations = _three_readings(number, dict(entry, lessons=explicit), other, office, once)
     elif explicit:
         citations = [explicit[k] for k in ("first", "second", "gospel") if explicit.get(k)]
     elif morning or evening:
         # Only the other Office has its own readings here (an eve's morning
         # carries the day's three readings in "morning").
         source = dict(entry, lessons=morning or evening)
-        citations = _three_readings(number, source, other, office)
+        citations = _three_readings(number, source, other, office, once)
     else:
-        citations = _three_readings(number, entry, other, office)
+        citations = _three_readings(number, entry, other, office, once)
     return Appointed(entry.get("title") or "", entry["psalms"].get(when, []), [Lesson(c) for c in citations])
 
 
-def appointed(date, office, feast=None, evening_feast=None):
+def appointed(date, office, feast=None, evening_feast=None, once=False):
     """The psalms and lessons for Morning ("mp") or Evening ("ep") Prayer.
 
     ``feast`` is (month, day) of the holy day kept today, or "thanksgiving";
     ``evening_feast`` is the feast whose eve is kept this evening. Both come
     from the app's calendar, which decides precedence and transfers.
+    With ``once`` (the Office said once a day), each Office has all three of
+    the day's readings, except where the table appoints each Office its own.
     """
     number = year_number(date)
     other_number = 2 if number == 1 else 1
@@ -477,18 +482,18 @@ def appointed(date, office, feast=None, evening_feast=None):
     if office == "ep" and evening_feast and evening_feast != feast and evening_feast != "thanksgiving":
         eve = eve_of(*evening_feast)
         if eve:
-            return _from_entry(number, eve, None, office)
+            return _from_entry(number, eve, None, office, once)
 
     if feast:
         entry = holy_day(title="Thanksgiving Day") if feast == "thanksgiving" else holy_day(*feast)
         if entry:
-            return _from_entry(number, entry, None, office)
+            return _from_entry(number, entry, None, office, once)
 
     morning_key, evening_key = temporal_keys(date)
     if office == "ep" and evening_key:
         entry = find(number, evening_key)
         if entry["lessons"].get("evening") or "morning" not in entry["lessons"]:
-            return _from_entry(number, entry, None, office)
+            return _from_entry(number, entry, None, office, once)
     try:
         entry = find(number, morning_key)
     except KeyError:
@@ -496,12 +501,12 @@ def appointed(date, office, feast=None, evening_feast=None):
         entry = holy_day(date.month, date.day)
         if not entry:
             raise
-        return _from_entry(number, entry, None, office)
+        return _from_entry(number, entry, None, office, once)
     try:
         other = find(other_number, morning_key)
     except KeyError:
         other = None
-    return _from_entry(number, entry, other, office)
+    return _from_entry(number, entry, other, office, once)
 
 
 def all_citations():

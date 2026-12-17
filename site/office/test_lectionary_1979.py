@@ -13,6 +13,7 @@ from office.api.views.index import (
     GenericDailyOfficeSerializer,
     MPInvitatory,
     MPPsalms,
+    MPThirdReading,
     Office,
     ReadingModule,
 )
@@ -201,6 +202,11 @@ class OfficeTests(TestCase):
                 self.assertEqual(module.get_lines_for_reading("mp", 1), ["2019"])
         get_reading.assert_called_once()
 
+    def test_third_lesson_only_with_the_two_year_cycle(self, *mocks):
+        self.assertIsNone(MPThirdReading(fake_office(D(2026, 12, 17))).get_lines())
+        lines = MPThirdReading(fake_office(D(2026, 12, 17), reading_cycle="2")).get_lines()
+        self.assertEqual([line["content"] for line in lines[:2]], ["The Third Lesson", "Matthew 3:1-12"])
+
     def test_psalms_and_psalm_95_as_invitatory(self, *mocks):
         office = fake_office(D(2027, 2, 12))  # Friday after Ash Wednesday: 95* and 31
         with patch("office.api.views.index.get_psalms", return_value=[]) as get_psalms:
@@ -238,3 +244,18 @@ class SettingTests(TestCase):
             list(psalter.settingoption_set.order_by("order").values_list("value", "abbreviation")),
             [("60", "A"), ("30", "B"), ("1979", "C")],
         )
+
+
+class OnceADayTests(SimpleTestCase):
+    def test_two_year_cycle_reads_all_three_at_each_office(self):
+        date = D(2026, 12, 17)
+        full = ["Isaiah 9:18-10:4", "II Peter 2:10-16", "Matthew 3:1-12"]
+        self.assertEqual(lessons(date, "mp", once=True), full)
+        self.assertEqual(lessons(date, "ep", once=True), full)
+
+    def test_days_with_each_office_appointed_keep_them(self):
+        self.assertEqual(len(lectionary.appointed(D(2027, 3, 28), "mp", once=True).lessons), 2)
+        self.assertEqual(len(lectionary.appointed(D(2026, 12, 24), "ep", once=True).lessons), 2)
+        self.assertEqual(len(lectionary.appointed(D(2026, 12, 24), "mp", once=True).lessons), 3)
+        holy_saturday = lessons(D(2027, 3, 27), "ep", once=True)
+        self.assertEqual(holy_saturday, ["Job 19:21-27", "Hebrews 4:1-16", "Romans 8:1-11"])

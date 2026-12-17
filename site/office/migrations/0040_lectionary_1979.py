@@ -4,7 +4,7 @@ from django.db import migrations
 from django.db.models import Max
 
 NAMESPACE = uuid.UUID("5b0f5a43-7c1e-4b55-9d0e-1979d0c1a179")
-SETTING_DESCRIPTION = "Use the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001), which follows the weeks of the church year. With the 1979 lectionary, Morning Prayer has the Old Testament and either the Epistle (Year One) or the Gospel (Year Two); Evening Prayer has the other year's Old Testament reading and the remaining New Testament reading, as its rubric suggests. Abbreviated readings leave out the verses it marks as optional; the Reading Cycle setting does not apply to it."
+SETTING_DESCRIPTION = "Use the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001), which follows the weeks of the church year. With the 1979 lectionary, Morning Prayer has the Old Testament and either the Epistle (Year One) or the Gospel (Year Two); Evening Prayer has the other year's Old Testament reading and the remaining New Testament reading, as its rubric suggests. Abbreviated readings leave out the verses it marks as optional. With the Two Year reading cycle (for praying only one Office a day), each Office has all three of the day's readings, as the 1979 rubric allows."
 PSALTER_OPTION = (
     "1979 Lectionary",
     "1979",

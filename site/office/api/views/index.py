@@ -448,7 +448,11 @@ class Office(object):
         if office not in self._appointed_1979:
             evening_feast = self._feast_1979(self.date.primary_evening) if office == "ep" else None
             self._appointed_1979[office] = lectionary_1979.appointed(
-                self.date.date, office, feast=self._feast_1979(self.date.primary), evening_feast=evening_feast
+                self.date.date,
+                office,
+                feast=self._feast_1979(self.date.primary),
+                evening_feast=evening_feast,
+                once=str(self.settings.get("reading_cycle")) == "2",
             )
         return self._appointed_1979[office]
 
@@ -999,11 +1003,11 @@ class ReadingModule(Module):
                 else self.get_mass_reading(number)
             )
 
-        if number > 2:
-            return None
-
         if self.office.settings.get("daily_office_lectionary") == "1979":
             return self.get_1979_reading(office, number)
+
+        if number > 2:
+            return None
 
         abbreviated = reading_length == "abbreviated"
         selection = None
@@ -1025,7 +1029,7 @@ class ReadingModule(Module):
     def get_1979_reading(self, office, number):
         lessons = self.office.appointed_1979(office).lessons
         if number > len(lessons):
-            return []
+            return [] if number < 3 else None
         passage = lessons[number - 1].passage(self.office.settings["reading_length"] == "abbreviated")
         testament = lectionary_1979.testament(passage)
         scripture = self.office.readings_1979.get(passage)
@@ -1386,7 +1390,7 @@ class MPThirdReading(ReadingModule):
     name = "Third Reading"
 
     def get_lines(self):
-        if not self.has_mass_reading:
+        if not self.has_mass_reading and not self.office.settings.get("daily_office_lectionary") == "1979":
             return None
 
         reading_heading = [Line("The Third Lesson", line_type="heading")]
@@ -1400,7 +1404,7 @@ class EPThirdReading(ReadingModule):
     name = "Third Reading"
 
     def get_lines(self):
-        if not self.has_mass_reading:
+        if not self.has_mass_reading and not self.office.settings.get("daily_office_lectionary") == "1979":
             return None
 
         reading_heading = [Line("The Third Lesson", line_type="heading")]
