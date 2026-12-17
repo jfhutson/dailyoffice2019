@@ -34,6 +34,8 @@ from pathlib import Path
 from churchcal.utils import advent, easter
 
 DATA_FILE = Path(__file__).parent / "data" / "lectionary_1979.json"
+# The supplementary Midday readings: what the table above leaves unread.
+MIDDAY_FILE = Path(__file__).parent / "data" / "midday_1979.json"
 
 DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 CHRISTMAS = "Christmas Day and Following"
@@ -117,7 +119,23 @@ BOOKS = {
     "Rev": "Revelation",
 }
 ONE_CHAPTER_BOOKS = {"Obadiah", "Philemon", "II John", "III John", "Jude"}
-APOCRYPHA = {"Judith", "Wisdom", "Sirach", "Baruch", "I Maccabees", "II Maccabees", "II Esdras"}
+APOCRYPHA = {
+    "Tobit",
+    "Judith",
+    "Additions to Esther",
+    "Wisdom",
+    "Sirach",
+    "Baruch",
+    "Letter of Jeremiah",
+    "Prayer of Azariah",
+    "Susanna",
+    "Bel and the Dragon",
+    "I Maccabees",
+    "II Maccabees",
+    "I Esdras",
+    "II Esdras",
+    "Prayer of Manasseh",
+}
 NEW_TESTAMENT = {
     "Matthew",
     "Mark",
@@ -527,6 +545,43 @@ def all_passages():
     for citation in all_citations():
         for abbreviated in (False, True):
             text = passage(citation, abbreviated)
+            if text not in seen:
+                seen.add(text)
+                yield text
+
+
+# The supplementary Midday readings -----------------------------------------
+#
+# Read at Midday Prayer with the 1979 lectionary, these complete the Bible and
+# the Apocrypha of Article VI over the two years: every verse that the table
+# never appoints, or appoints only in weeks that some years skip (Epiphany 5-8,
+# Propers 1-6). They are appointed Monday to Saturday in the weeks that every
+# year reaches, keyed like the table, so they move with Easter as it does. A
+# few verses that the table skips beside an appointed lesson are read in one
+# continuous passage with that lesson's verses. Other days have none, and the
+# usual Midday reading is read.
+
+
+@lru_cache(maxsize=1)
+def _midday_table():
+    data = json.loads(MIDDAY_FILE.read_text())
+    return {
+        (number, entry["week"], entry["day"]): tuple(entry["passages"])
+        for number, key in ((1, "year_one"), (2, "year_two"))
+        for entry in data[key]
+    }
+
+
+def midday(date):
+    """The supplementary Midday passages for ``date`` ("I Chronicles 1:1-27"), or []."""
+    key, _ = temporal_keys(date)
+    return list(_midday_table().get((year_number(date), key[0], key[1]), ()))
+
+
+def all_midday_passages():
+    seen = set()
+    for passages in _midday_table().values():
+        for text in passages:
             if text not in seen:
                 seen.add(text)
                 yield text

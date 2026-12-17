@@ -4,7 +4,7 @@ from django.db import migrations
 from django.db.models import F, Max
 
 NAMESPACE = uuid.UUID("5b0f5a43-7c1e-4b55-9d0e-1979d0c1a179")
-SETTING_DESCRIPTION = "The readings for Morning and Evening Prayer: the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, which follows the weeks of the church year."
+SETTING_DESCRIPTION = "The readings for Morning and Evening Prayer: the lectionary of the 2019 Book of Common Prayer, or the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, which follows the weeks of the church year. With the 1979 lectionary, Midday Prayer reads what its table leaves out, so that the whole Bible and the Apocrypha are read in two years."
 BCP_2019 = ", as appointed in the 2019 Book of Common Prayer"
 PSALTER_OPTION = (
     "1979 Lectionary",

@@ -1,3 +1,5 @@
+import re
+
 import scriptures
 from num2words import num2words
 
@@ -254,15 +256,75 @@ books = {
 }
 
 
+_ONE_RANGE = re.compile(r"^[A-Za-z][A-Za-z ()]*?\s(\d+)(?::(\d+))?(?:-(\d+)(?::(\d+))?)?$")
+
+
+def written_range(passage):
+    """The range a one-range passage is written as: ((chapter, verse), (chapter, verse|None)), or None.
+
+    A passage with no chapter and verse ("Susanna 1-32", "Additions to Esther 13-14")
+    gives chapters; ``misread_reference`` reads it against the book.
+    """
+    match = _ONE_RANGE.match((passage or "").strip())
+    if not match:
+        return None
+    first, verse, second, end_verse = match.groups()
+    first = int(first)
+    if verse is None:
+        return (first, None), (int(second) if second else first, None)
+    verse = int(verse)
+    if second is None:
+        return (first, verse), (first, verse)
+    if end_verse is None:
+        return (first, verse), (first, int(second))
+    return (first, verse), (int(second), int(end_verse))
+
+
+def _one_chapter(book):
+    canon = scriptures.extract.__globals__.get("canon")
+    for entry in getattr(canon, "books", {}).values():
+        if entry[0] == book:
+            return len(entry[3]) == 1
+    return False
+
+
+def misread_reference(passage, reference):
+    """True if python-scriptures read ``passage`` as other verses than it names.
+
+    Where its numbering of a book differs from the translation's (as in Sirach,
+    Judith or II Esdras 7, or the Additions to Esther numbered 10:4-16:24), it reads a
+    range that runs past its last verse of a chapter as the whole book.
+    """
+    written = written_range(passage)
+    if not written or not reference:
+        return False
+    (chapter, verse), (end_chapter, end_verse) = written
+    book, start_chapter, start_verse, last_chapter, last_verse = reference[:5]
+    if verse is None and _one_chapter(book):
+        # "Susanna 1-32": the numbers are verses of its one chapter.
+        return (start_chapter, start_verse, last_chapter, last_verse) != (1, chapter, 1, end_chapter)
+    if verse is None:
+        return (start_chapter, start_verse, last_chapter) != (chapter, 1, end_chapter)
+    return (start_chapter, start_verse, last_chapter, last_verse) != (chapter, verse, end_chapter, end_verse)
+
+
 def passage_to_citation(passage, mass=False, language="english"):
     if not passage:
         return None
 
+    written = passage
     passage = scriptures.extract(passage)
     passage = passage[0]
 
     if not passage:
         return None
+
+    if misread_reference(written, passage):
+        # Announce the chapter and verse as written, not python-scriptures' reading.
+        (chapter, verse), _ = written_range(written)
+        if verse is None and _one_chapter(passage[0]):
+            chapter, verse = 1, chapter
+        passage = (passage[0], chapter, verse or 1) + tuple(passage[3:])
 
     book_name = passage[0]
     if book_name == "Song of Solomon":

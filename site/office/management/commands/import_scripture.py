@@ -9,6 +9,7 @@ from bible.sources import PassageNotFoundException
 from churchcal.models import MassReading
 from office import lectionary_1979
 from office.models import OfficeDay, Scripture
+from office.utils import misread_reference
 
 SCOPES = "https://www.googleapis.com/auth/spreadsheets.readonly"
 
@@ -52,6 +53,9 @@ class Command(BaseCommand):
             if not references:
                 return None
             if len(references) == 1:
+                if misread_reference(passage, references[0]):
+                    # Its numbering of the book differs: fetch the verses as written.
+                    return passage
                 return scriptures.reference_to_string(*references[0])
             return passage
         except:
@@ -182,6 +186,9 @@ class Command(BaseCommand):
 
         # The 1979 Daily Office Lectionary (an optional lectionary setting)
         for passage in lectionary_1979.all_passages():
+            Scripture.objects.get_or_create(passage=passage)
+        # and its supplementary readings at Midday Prayer
+        for passage in lectionary_1979.all_midday_passages():
             Scripture.objects.get_or_create(passage=passage)
 
         mass_readings = MassReading.objects.all()
