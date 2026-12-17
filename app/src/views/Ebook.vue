@@ -245,7 +245,10 @@ async function build() {
       settings,
       extraCollects: await extraCollects(),
       render: (item, data) =>
-        officePage(item, data, undefined, { dropCaps: displayState.dropCaps }),
+        officePage(item, data, undefined, {
+          dropCaps: displayState.dropCaps,
+          verseNumbers: displayState.verseNumbers,
+        }),
       onProgress: (done) => {
         progress.done = done;
       },

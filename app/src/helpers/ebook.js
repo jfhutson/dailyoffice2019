@@ -417,7 +417,12 @@ function lineClasses(line, base) {
   players, scripts, styles or data- attributes, and only elements an
   e-reader understands.
 */
-function appendHtml(doc, parent, html, { dropCaps = false } = {}) {
+function appendHtml(
+  doc,
+  parent,
+  html,
+  { dropCaps = false, verseNumbers = true } = {}
+) {
   const clean = DOMPurify.sanitize(
     String(dropCaps ? markDropCap(html) : html || ''),
     {
@@ -439,9 +444,18 @@ function appendHtml(doc, parent, html, { dropCaps = false } = {}) {
   wrapper.querySelectorAll('span').forEach((span) => {
     if (!span.childNodes.length && !span.attributes.length) span.remove();
   });
+  if (!verseNumbers) {
+    wrapper
+      .querySelectorAll(VERSE_MARKERS)
+      .forEach((marker) => marker.remove());
+  }
   wrapper.querySelectorAll('.drop-cap').forEach((p) => setInitial(doc, p));
   parent.append(wrapper);
 }
+
+// Verse and chapter numbers in reading markup (Bible Gateway, ESV, Oremus),
+// left out when the reader has turned verse numbers off (Display).
+const VERSE_MARKERS = '.versenum, .chapternum, .verse-num, .vnumVis';
 
 /*
   Drop caps (the Display option): the e-book sets the initial as its own
@@ -499,7 +513,12 @@ function appendFeast(doc, parent, html) {
 }
 
 /** Append an office's lines to `body`, as OfficeLines.vue draws them. */
-export function appendLines(doc, body, modules, { dropCaps = false } = {}) {
+export function appendLines(
+  doc,
+  body,
+  modules,
+  { dropCaps = false, verseNumbers = true } = {}
+) {
   for (const module of modules || []) {
     const lines = (module.lines || []).filter(
       (line) => String(line.line_type || '').trim() !== 'speaker'
@@ -534,7 +553,7 @@ export function appendLines(doc, body, modules, { dropCaps = false } = {}) {
           body.append(el(doc, 'div', { className: 'spacer' }));
           break;
         case 'html':
-          appendHtml(doc, body, content, { dropCaps });
+          appendHtml(doc, body, content, { dropCaps, verseNumbers });
           break;
         case 'leader_dialogue':
         case 'congregation_dialogue': {
@@ -562,7 +581,7 @@ export function appendLines(doc, body, modules, { dropCaps = false } = {}) {
           const p = el(doc, 'p', {
             className: lineClasses(line, people ? 'congregation' : 'leader'),
           });
-          if (line.preface) {
+          if (line.preface && verseNumbers) {
             p.append(
               el(doc, 'sup', { className: 'versenum', text: line.preface }),
               ' '
@@ -601,7 +620,12 @@ function markOpening(doc, body, start) {
 }
 
 /** One office of one day, as an XHTML file of the book. */
-export function officePage(item, data, lang = 'en', { dropCaps = false } = {}) {
+export function officePage(
+  item,
+  data,
+  lang = 'en',
+  { dropCaps = false, verseNumbers = true } = {}
+) {
   const card = data?.calendar_day || {};
   const evening = EVENING_OFFICES.includes(item.office);
   const feastHtml =
@@ -618,7 +642,7 @@ export function officePage(item, data, lang = 'en', { dropCaps = false } = {}) {
   );
   if (feast) appendFeast(doc, header, feastHtml);
   body.append(header);
-  appendLines(doc, body, data?.modules, { dropCaps });
+  appendLines(doc, body, data?.modules, { dropCaps, verseNumbers });
   return {
     id: `${isoDate(item.date)}-${item.serviceType}-${item.office}`.replace(
       /_/g,

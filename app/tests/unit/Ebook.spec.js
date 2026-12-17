@@ -509,3 +509,46 @@ describe('drop caps in the e-book', () => {
     expect(strFromU8(plain['OEBPS/style.css'])).not.toContain('@font-face');
   });
 });
+
+describe('verse numbers in the e-book', () => {
+  const DATA = {
+    modules: [
+      {
+        name: 'Psalms',
+        lines: [
+          { content: 'Psalm 23', line_type: 'heading' },
+          {
+            content: 'The Lord is my shepherd; *',
+            line_type: 'congregation',
+            preface: '1',
+          },
+        ],
+      },
+      {
+        name: 'Reading',
+        lines: [
+          {
+            content:
+              '<p><span class="chapternum">59 </span>Behold <sup class="versenum">2 </sup>But your</p>',
+            line_type: 'html',
+          },
+        ],
+      },
+    ],
+  };
+
+  it('keeps them by default and leaves them out when turned off', () => {
+    const date = new Date(2026, 11, 21);
+    const shown = officePage({ ...MP, date }, DATA).xhtml;
+    expect(shown).toContain('versenum');
+    expect(shown).toContain('59');
+    const hidden = officePage({ ...MP, date }, DATA, 'en', {
+      verseNumbers: false,
+    }).xhtml;
+    expect(hidden).not.toContain('versenum');
+    expect(hidden).not.toContain('chapternum');
+    expect(hidden).not.toMatch(/>\s*59\s*</);
+    expect(hidden).toContain('The Lord is my shepherd');
+    expect(hidden).toContain('But your');
+  });
+});
