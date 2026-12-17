@@ -266,7 +266,10 @@ class SettingTests(TestCase):
         self.assertIn("Daily Office Lectionary of the 1979 Book of Common Prayer", psalter.description)
         self.assertEqual(
             list(setting.settingoption_set.order_by("order").values_list("description", flat=True)),
-            ["Covers the vast majority of the Bible in two years", "Follows the weeks of the church year"],
+            [
+                "Covers the vast majority of the Bible in two years",
+                "Follows the weeks of the church year, with Midday readings that complete the Bible",
+            ],
         )
         self.assertEqual(
             psalter.settingoption_set.get(value="30").description,

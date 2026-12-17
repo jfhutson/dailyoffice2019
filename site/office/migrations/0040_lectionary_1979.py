@@ -59,7 +59,7 @@ def forward(apps, schema_editor):
                 (
                     "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer",
                     "1979",
-                    "Follows the weeks of the church year",
+                    "Follows the weeks of the church year, with Midday readings that complete the Bible",
                     "B",
                 ),
             ]

@@ -68,7 +68,7 @@ settings_dict = [
                 "hide": [],
                 "show": [],
                 "heading": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer",
-                "text": "Follows the weeks of the church year",
+                "text": "Follows the weeks of the church year, with Midday readings that complete the Bible",
             },
         ],
     },
