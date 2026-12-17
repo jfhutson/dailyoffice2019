@@ -35,6 +35,7 @@ import SettingRow from '@/components/SettingRow.vue';
 import {
   SETTING_CATEGORIES,
   createNormalizedApiSetting,
+  describedForLectionary,
   matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
 import { toast } from '@/ui/feedback';
@@ -88,12 +89,20 @@ export default {
     offlineEditing() {
       return !network.online && !this.values;
     },
+    // The Reading Cycle is described for the lectionary chosen.
+    lectionary() {
+      return this.getActiveSettingValue({
+        name: 'daily_office_lectionary',
+        options: [{ value: '2019' }],
+      });
+    },
     normalizedSettings() {
       return (this.availableSettings || [])
         .filter((setting) => setting.site_name === this.site)
         .map((setting) =>
-          createNormalizedApiSetting(setting, (value) =>
-            this.persistSettingChange(setting.name, value)
+          createNormalizedApiSetting(
+            describedForLectionary(setting, this.lectionary),
+            (value) => this.persistSettingChange(setting.name, value)
           )
         );
     },
