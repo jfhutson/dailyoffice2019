@@ -10,7 +10,8 @@
   Lord's Prayer, the collects, the General Thanksgiving and the dismissal.
 
   Left to the app's own rules: psalms (an initial at each psalm, not each
-  section of Psalm 119) and readings. Left plain: the Kyrie. An antiphon
+  section of Psalm 119) and readings. Left plain: the Kyrie and the short bidding to
+  confession ("Let us humbly confess"), as the server leaves them. An antiphon
   before a canticle (the Venite's "Our King and Savior draws near", the O
   Antiphons) gives way to the canticle's first verse.
 */
@@ -24,6 +25,8 @@ const SPOKEN = [
 ];
 const SKIPPED_MODULES = ['Psalms'];
 const KYRIE = /^(Lord|Christ), have mercy|^Kyrie|^Christe/i;
+// The short bidding to confession; the server marks only the long one.
+const PLAIN = /^Let us humbly confess/i;
 
 const hanging = (line) => /^hanging/i.test(String(line?.indented || ''));
 
@@ -67,7 +70,8 @@ export function guessedDropCapLines(lines, moduleName) {
     lastSpoken = line;
     if (!afterBreak) return;
     afterBreak = false;
-    if (KYRIE.test(String(line.content || '').trim())) return;
+    const text = String(line.content || '').trim();
+    if (KYRIE.test(text) || PLAIN.test(text)) return;
     // An antiphon: an unindented line just before the canticle's first verse.
     if (!line.indented) {
       let seen = 0;
