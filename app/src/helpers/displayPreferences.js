@@ -110,6 +110,8 @@ export const displayState = reactive({
   dropCaps: false,
   // Verse and chapter numbers in Bible readings and psalms.
   verseNumbers: true,
+  // Mark with ✠ where the sign of the cross is customarily made.
+  signOfTheCross: false,
   loaded: false,
 });
 
@@ -234,6 +236,7 @@ export async function loadDisplayPreferences() {
     chantMode,
     dropCaps,
     verseNumbers,
+    signOfTheCross,
   ] = await Promise.all([
     DynamicStorage.getItem('user-theme'),
     DynamicStorage.getItem('fontSize'),
@@ -244,6 +247,7 @@ export async function loadDisplayPreferences() {
     DynamicStorage.getItem('chantMode'),
     DynamicStorage.getItem('dropCaps'),
     DynamicStorage.getItem('verseNumbers'),
+    DynamicStorage.getItem('signOfTheCross'),
   ]);
   displayState.theme = THEME_VALUES.includes(theme) ? theme : 'auto';
   displayState.fontSize = parseFontSize(fontSize ?? DEFAULT_FONT_SIZE);
@@ -262,6 +266,8 @@ export async function loadDisplayPreferences() {
   displayState.verseNumbers = !(
     verseNumbers === 'false' || verseNumbers === false
   );
+  displayState.signOfTheCross =
+    signOfTheCross === 'true' || signOfTheCross === true;
   displayState.loaded = true;
   mirror('user-theme', displayState.theme);
   mirror('fontSize', displayState.fontSize);
@@ -360,6 +366,15 @@ export async function setVerseNumbers(show) {
   );
 }
 
+/** Mark with ✠ where the sign of the cross is customarily made. */
+export async function setSignOfTheCross(enabled) {
+  displayState.signOfTheCross = Boolean(enabled);
+  await DynamicStorage.setItem(
+    'signOfTheCross',
+    displayState.signOfTheCross ? 'true' : 'false'
+  );
+}
+
 export async function resetDisplayPreferences() {
   await Promise.all([
     setTheme('auto'),
@@ -371,5 +386,6 @@ export async function resetDisplayPreferences() {
     setChantMode(false),
     setDropCaps(false),
     setVerseNumbers(true),
+    setSignOfTheCross(false),
   ]);
 }

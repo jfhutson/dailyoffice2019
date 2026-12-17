@@ -105,6 +105,22 @@
 
     <section class="display-row display-row--inline">
       <div class="display-row__copy">
+        <h3 class="display-row__label">Sign of the cross</h3>
+        <p class="display-row__hint">
+          Mark with a red ✠ the places where Anglicans customarily sign
+          themselves with the cross: the opening versicles, the absolution, the
+          Gospel canticles, the end of the Creed, and Compline's blessing.
+        </p>
+      </div>
+      <UiSwitch
+        :model-value="state.signOfTheCross"
+        label="Mark the sign of the cross"
+        @update:model-value="setSignOfTheCross"
+      />
+    </section>
+
+    <section class="display-row display-row--inline">
+      <div class="display-row__copy">
         <h3 class="display-row__label">Pointed for chant</h3>
         <p class="display-row__hint">
           Mark psalms for singing to plainsong tones: a bar where the tone
@@ -181,6 +197,7 @@ import {
   setChantMode,
   setDropCaps,
   setVerseNumbers,
+  setSignOfTheCross,
   setFontSize,
   setReadingFont,
   setRubricStyle,
