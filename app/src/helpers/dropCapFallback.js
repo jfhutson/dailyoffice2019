@@ -50,10 +50,12 @@ export function guessedDropCapLines(lines, moduleName) {
     if (BREAKS.includes(line.line_type)) {
       // A rubric inside a canticle ("The following verses may be omitted")
       // does not start a new text: the verses run straight on.
+      const next = nextSpoken(lines, index);
       const runsOn =
         line.line_type === 'rubric' &&
         lastSpoken?.indented &&
-        hanging(nextSpoken(lines, index));
+        hanging(next) &&
+        lastSpoken.line_type === next.line_type;
       afterBreak = afterBreak || !runsOn;
       return;
     }
