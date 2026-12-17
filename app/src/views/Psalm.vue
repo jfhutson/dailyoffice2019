@@ -184,6 +184,7 @@
               >
                 <sup
                   v-if="!(showChant && verse.chant)"
+                  class="verse-number"
                   :class="{ 'drop-cap-number': verse.number === dropCapVerse }"
                   >{{ verse.number }}</sup
                 >
