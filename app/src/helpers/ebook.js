@@ -19,6 +19,7 @@
   Each office of each day is its own file, so no file is too large for an
   e-reader, and the contents list goes month, then day, then office.
 */
+import { markDropCap, officeDropCapLines } from '@/helpers/dropCap';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
@@ -412,12 +413,15 @@ function lineClasses(line, base) {
   players, scripts, styles or data- attributes, and only elements an
   e-reader understands.
 */
-function appendHtml(doc, parent, html) {
-  const clean = DOMPurify.sanitize(String(html || ''), {
-    FORBID_TAGS: ['iframe', 'script', 'style', 'audio', 'video', 'form'],
-    FORBID_ATTR: ['style', 'id'],
-    ALLOW_DATA_ATTR: false,
-  });
+function appendHtml(doc, parent, html, { dropCaps = false } = {}) {
+  const clean = DOMPurify.sanitize(
+    String(dropCaps ? markDropCap(html) : html || ''),
+    {
+      FORBID_TAGS: ['iframe', 'script', 'style', 'audio', 'video', 'form'],
+      FORBID_ATTR: ['style', 'id'],
+      ALLOW_DATA_ATTR: false,
+    }
+  );
   if (!clean.trim()) return;
   const parsed = new window.DOMParser().parseFromString(
     `<!DOCTYPE html><html><body>${clean}</body></html>`,
@@ -431,7 +435,29 @@ function appendHtml(doc, parent, html) {
   wrapper.querySelectorAll('span').forEach((span) => {
     if (!span.childNodes.length && !span.attributes.length) span.remove();
   });
+  wrapper.querySelectorAll('.drop-cap').forEach((p) => setInitial(doc, p));
   parent.append(wrapper);
+}
+
+/*
+  Drop caps (the Display option): the e-book sets the initial as its own
+  span, floated, since e-readers handle ::first-letter and initial-letter
+  unevenly. A verse or chapter number before it is left out, as in the app.
+*/
+export function setInitial(doc, p) {
+  p.querySelectorAll('.drop-cap-number').forEach((number) => number.remove());
+  const walker = doc.createTreeWalker(p, 4 /* NodeFilter.SHOW_TEXT */);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.parentElement?.closest('.who, sup')) continue;
+    const at = node.data.search(/[\p{L}\p{N}]/u);
+    if (at === -1) continue;
+    const rest = node.splitText(at);
+    rest.splitText(1);
+    const initial = el(doc, 'span', { className: 'initial', text: rest.data });
+    rest.replaceWith(initial);
+    return true;
+  }
+  return false;
 }
 
 /*
@@ -469,9 +495,14 @@ function appendFeast(doc, parent, html) {
 }
 
 /** Append an office's lines to `body`, as OfficeLines.vue draws them. */
-export function appendLines(doc, body, modules) {
+export function appendLines(doc, body, modules, { dropCaps = false } = {}) {
   for (const module of modules || []) {
-    for (const line of module.lines || []) {
+    const lines = (module.lines || []).filter(
+      (line) => String(line.line_type || '').trim() !== 'speaker'
+    );
+    const opening = dropCaps ? openingLines(lines, module, modules) : null;
+    lines.forEach((line, index) => {
+      const start = body.childNodes.length;
       const type = String(line.line_type || 'congregation').trim();
       const content = line.content;
       switch (type) {
@@ -499,7 +530,7 @@ export function appendLines(doc, body, modules) {
           body.append(el(doc, 'div', { className: 'spacer' }));
           break;
         case 'html':
-          appendHtml(doc, body, content);
+          appendHtml(doc, body, content, { dropCaps });
           break;
         case 'leader_dialogue':
         case 'congregation_dialogue': {
@@ -541,12 +572,29 @@ export function appendLines(doc, body, modules) {
           body.append(p);
         }
       }
-    }
+      if (opening?.has(index)) markOpening(doc, body, start);
+    });
   }
 }
 
+// The lines of a module that open a text, as in the app (helpers/dropCap.js).
+function openingLines(lines, module, modules) {
+  return officeDropCapLines(lines, module, modules);
+}
+
+function markOpening(doc, body, start) {
+  const p = Array.from(body.childNodes)
+    .slice(start)
+    .find((node) => node.nodeName?.toLowerCase() === 'p');
+  if (!p) return;
+  // A psalm's opening verse number gives way to the initial.
+  p.querySelectorAll(':scope > sup').forEach((sup) => sup.remove());
+  p.setAttribute('class', `${p.getAttribute('class') || ''} drop-cap`.trim());
+  setInitial(doc, p);
+}
+
 /** One office of one day, as an XHTML file of the book. */
-export function officePage(item, data, lang = 'en') {
+export function officePage(item, data, lang = 'en', { dropCaps = false } = {}) {
   const card = data?.calendar_day || {};
   const evening = EVENING_OFFICES.includes(item.office);
   const feastHtml =
@@ -563,7 +611,7 @@ export function officePage(item, data, lang = 'en') {
   );
   if (feast) appendFeast(doc, header, feastHtml);
   body.append(header);
-  appendLines(doc, body, data?.modules);
+  appendLines(doc, body, data?.modules, { dropCaps });
   return {
     id: `${isoDate(item.date)}-${item.serviceType}-${item.office}`.replace(
       /_/g,
@@ -578,6 +626,13 @@ export function officePage(item, data, lang = 'en') {
 }
 
 /* ---------------------------------------------------------------- EPUB */
+
+// Junicode's Lombardic capitals (SIL Open Font License), embedded only when
+// the book has drop caps.
+const INITIALS_FONT_FACE = `/* Lombardic capitals from Junicode by Peter S. Baker, SIL Open Font License 1.1 (https://openfontlicense.org). */
+@font-face { font-family: 'Junicode Lombardic'; src: url(fonts/JunicodeLombardic.woff) format('woff'); }
+span.initial { font-family: 'Junicode Lombardic', serif; }
+`;
 
 const STYLE = `
 @charset "utf-8";
@@ -608,6 +663,11 @@ sup, .versenum, .verse-num { font-size: 0.6em; vertical-align: super; line-heigh
 .title-page p { margin: 0.6em 0; }
 .title-page .note { font-size: 0.85em; font-style: italic; margin-top: 2em; }
 nav ol { list-style-type: none; padding-left: 1em; }
+p.drop-cap { text-indent: 0; margin-left: 0; }
+p.drop-cap::first-line { font-variant: small-caps; }
+span.initial { float: left; font-size: 3.3em; line-height: 0.82; margin: 0.06em 0.08em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
+p.versicle span.initial { float: none; font-size: 1.6em; line-height: 1; margin: 0 0.04em 0 0; }
+.drop-cap-number { display: none; }
 `;
 
 function escapeXml(text) {
@@ -747,8 +807,13 @@ function ncxDocument(id, title, pages) {
   );
 }
 
-function opfDocument({ id, title, lang, pages, modified }) {
+function opfDocument({ id, title, lang, pages, modified, font = false }) {
   const manifest = [
+    ...(font
+      ? [
+          '<item id="font-initials" href="fonts/JunicodeLombardic.woff" media-type="font/woff"/>',
+        ]
+      : []),
     '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
     '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
     '<item id="style" href="style.css" media-type="text/css"/>',
@@ -799,6 +864,8 @@ export function buildEpub({
   pages,
   language = 'english',
   now = new Date(),
+  // The Lombardic capitals (a WOFF file's bytes) for drop caps, if used.
+  initialsFont = null,
 }) {
   const lang = LANGUAGE_CODES[language] || 'en';
   const id = uuid();
@@ -808,17 +875,22 @@ export function buildEpub({
     mimetype: [strToU8('application/epub+zip'), { level: 0 }],
     'META-INF/container.xml': strToU8(CONTAINER),
     'OEBPS/content.opf': strToU8(
-      opfDocument({ id, title, lang, pages, modified })
+      opfDocument({ id, title, lang, pages, modified, font: !!initialsFont })
     ),
     'OEBPS/nav.xhtml': strToU8(navDocument(title, pages, lang)),
     'OEBPS/toc.ncx': strToU8(ncxDocument(id, title, pages)),
-    'OEBPS/style.css': strToU8(STYLE),
+    'OEBPS/style.css': strToU8(
+      initialsFont ? INITIALS_FONT_FACE + STYLE : STYLE
+    ),
     'OEBPS/title.xhtml': strToU8(
       titlePage({ title, subtitle, offices, note, lang })
     ),
   };
   for (const page of pages) {
     files[`OEBPS/${page.href}`] = strToU8(page.xhtml);
+  }
+  if (initialsFont) {
+    files['OEBPS/fonts/JunicodeLombardic.woff'] = initialsFont;
   }
   return zipSync(files, { level: 9 });
 }
