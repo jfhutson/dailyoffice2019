@@ -590,6 +590,166 @@ async function bibleText(passageText, kjv) {
   return `${html.trim()}</p>`;
 }
 
+// How the server announces each book (office/utils.py books).
+const ANNOUNCED = {
+  Acts: ['the Acts of the Apostles', false],
+  Amos: ['the Prophet Amos', false],
+  Baruch: ['the Book of Baruch the Prophet', false],
+  Colossians: ['the Epistle of St. Paul to the Colossians', false],
+  Daniel: ['the Prophet Daniel', false],
+  Deuteronomy: ['the Book of Deuteronomy', false],
+  Ecclesiastes: ['the Book of Ecclesiastes', false],
+  Ephesians: ['the Epistle of St. Paul to the Ephesians', false],
+  Esther: ['the Book of Esther', false],
+  Exodus: ['the Book of Exodus', false],
+  Ezekiel: ['the Prophet Ezekiel', false],
+  Ezra: ['the Book of Ezra', false],
+  Galatians: ['the Epistle of St. Paul to the Galatians', false],
+  Genesis: ['the Book of Genesis', false],
+  Habakkuk: ['the Prophet Habakkuk', false],
+  Haggai: ['the Prophet Haggai', false],
+  Hebrews: ['the Epistle to the Hebrews', false],
+  Hosea: ['the Prophet Hosea', false],
+  'I Corinthians': ["St. Paul's First Epistle to the Corinthians", false],
+  'I John': ['the First Epistle of St. John', false],
+  'I Kings': ['the First Book of Kings', false],
+  'I Maccabees': ['the First Book of the Maccabees', false],
+  'I Peter': ['the First Epistle of St. Peter', false],
+  'I Samuel': ['the First Book of Samuel', false],
+  'I Thessalonians': ["St. Paul's First Epistle to the Thessalonians", false],
+  'I Timothy': ["St. Paul's First Epistle to St. Timothy", false],
+  'II Chronicles': ['the Second Book of Chronicles', false],
+  'II Corinthians': ["St. Paul's Second Epistle to the Corinthians", false],
+  'II Esdras': ['the Second Book of Esdras', false],
+  'II John': ['the Second Epistle of St. John', true],
+  'II Kings': ['the Second Book of Kings', false],
+  'II Peter': ['the Second Epistle of St. Peter', false],
+  'II Samuel': ['the Second Book of Samuel', false],
+  'II Thessalonians': ["St. Paul's Second Epistle to the Thessalonians", false],
+  'II Timothy': ["St. Paul's Second Epistle to St. Timothy", false],
+  'III John': ['the Third Epistle of St. John', true],
+  Isaiah: ['the Prophet Isaiah', false],
+  James: ['the Epistle of St. James', false],
+  Jeremiah: ['the Book of Jeremiah', false],
+  Job: ['the Book of Job', false],
+  Joel: ['the Prophet Joel', false],
+  John: ['the Gospel of our Lord Jesus Christ according to St. John', false],
+  Jonah: ['the Prophet Jonah', false],
+  Joshua: ['the Book of Joshua', false],
+  Jude: ['the Epistle of St. Jude', true],
+  Judges: ['the Book of Judges', false],
+  Judith: ['the Book of Judith', false],
+  Lamentations: ['the Lamentations of Jeremiah', false],
+  Leviticus: ['the Book of Leviticus', false],
+  Luke: ['the Gospel of our Lord Jesus Christ according to St. Luke', false],
+  Malachi: ['the Prophet Malachi', false],
+  Mark: ['the Gospel of our Lord Jesus Christ according to St. Mark', false],
+  Matthew: [
+    'the Gospel of our Lord Jesus Christ according to St. Matthew',
+    false,
+  ],
+  Micah: ['the Prophet Micah', false],
+  Nahum: ['the Prophet Nahum', false],
+  Nehemiah: ['the Book of Nehemiah', false],
+  Numbers: ['the Book of Numbers', false],
+  Obadiah: ['the Prophet Obadiah', true],
+  Philemon: ["St. Paul's Epistle to Philemon", true],
+  Philippians: ['the Epistle of St. Paul to the Philippians', false],
+  Proverbs: ['Proverbs', false],
+  Revelation: ['the Revelation of Our Lord Jesus Christ to St. John', false],
+  Romans: ["St. Paul's Epistle to the Romans", false],
+  Ruth: ['the Book of Ruth', false],
+  Sirach: ['Ecclesiasticus, the Wisdom of Jesus Son of Sirach', false],
+  Titus: ["St. Paul's Epistle to St. Titus", false],
+  Wisdom: ['the Wisdom of Solomon', false],
+  Zechariah: ['the Prophet Zechariah', false],
+  Zephaniah: ['the Prophet Zephaniah', false],
+};
+
+const ONES = [
+  '',
+  'first',
+  'second',
+  'third',
+  'fourth',
+  'fifth',
+  'sixth',
+  'seventh',
+  'eighth',
+  'ninth',
+  'tenth',
+  'eleventh',
+  'twelfth',
+  'thirteenth',
+  'fourteenth',
+  'fifteenth',
+  'sixteenth',
+  'seventeenth',
+  'eighteenth',
+  'nineteenth',
+];
+const CARDINAL = [
+  '',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+];
+const TENS = [
+  '',
+  '',
+  'twenty',
+  'thirty',
+  'forty',
+  'fifty',
+  'sixty',
+  'seventy',
+  'eighty',
+  'ninety',
+];
+const TENTHS = [
+  '',
+  '',
+  'twentieth',
+  'thirtieth',
+  'fortieth',
+  'fiftieth',
+  'sixtieth',
+  'seventieth',
+  'eightieth',
+  'ninetieth',
+];
+
+// num2words(n, ordinal=True), as the server says chapter and verse numbers.
+function ordinal(n) {
+  if (n >= 100) {
+    const rest = n % 100;
+    const hundreds = `${CARDINAL[Math.floor(n / 100)]} hundred`;
+    return rest ? `${hundreds} and ${ordinal(rest)}` : `${hundreds}th`;
+  }
+  if (n < 20) return ONES[n];
+  const tens = Math.floor(n / 10);
+  const one = n % 10;
+  return one ? `${TENS[tens]}-${ONES[one]}` : TENTHS[tens];
+}
+
+// passage_to_citation (office/utils.py) for an English office.
+export function announcement(passageText) {
+  const [, book, chapter, verse] = passageText.match(
+    /^((?:I{1,3} )?[A-Za-z ]+?)\s+(\d+)(?::(\d+))?/
+  );
+  const [name, oneChapter] = ANNOUNCED[book] || [book, false];
+  if (oneChapter) {
+    return `A reading from ${name}, beginning with the ${ordinal(Number(chapter))} verse`;
+  }
+  return `A reading from ${name}, beginning with the ${ordinal(Number(chapter))} chapter, the ${ordinal(Number(verse || 1))} verse`;
+}
+
 async function readingLines(citation, settings) {
   const text = passage(citation, settings.reading_length === 'abbreviated');
   const book = text.replace(/\s+\d.*$/, '');
@@ -603,7 +763,7 @@ async function readingLines(citation, settings) {
   }
   return [
     line(text, 'subheading'),
-    line(`A Reading from ${book}.`, 'reader'),
+    line(announcement(text), 'reader'),
     line('', 'spacer'),
     body,
     line('', 'spacer'),

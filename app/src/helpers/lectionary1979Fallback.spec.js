@@ -1,6 +1,7 @@
 // TEST SITE ONLY (see lectionary1979Fallback.js).
 import { describe, expect, it } from 'vitest';
 import {
+  announcement,
   appointed,
   passage,
   serverHasLectionary,
@@ -28,6 +29,18 @@ describe('1979 lectionary stand-in', () => {
       'II Peter 2:10-16',
       'Matthew 3:1-12',
     ]);
+  });
+
+  it('announces readings as the server does', () => {
+    expect(announcement('II Peter 2:10-16')).toBe(
+      'A reading from the Second Epistle of St. Peter, beginning with the second chapter, the tenth verse'
+    );
+    expect(announcement('Jude 17-25')).toBe(
+      'A reading from the Epistle of St. Jude, beginning with the seventeenth verse'
+    );
+    expect(announcement('Psalms 119:145-176')).toContain(
+      'one hundred and nineteenth'
+    );
   });
 
   it('adds the settings only until the server has them', () => {
