@@ -232,7 +232,12 @@ class SettingTests(TestCase):
         family = Setting.objects.create(name="family", title="Family", site=2, setting_type=1, order=5)
         for order, value in enumerate(("60", "30")):
             SettingOption.objects.create(
-                setting=psalter, order=order, name=value, value=value, abbreviation="AB"[order]
+                setting=psalter,
+                order=order,
+                name=value,
+                value=value,
+                abbreviation="AB"[order],
+                description=f"Pray through the psalms once every {value} days",
             )
         editor = SimpleNamespace(connection=SimpleNamespace(alias="default"))
         for _ in range(2):
@@ -248,6 +253,10 @@ class SettingTests(TestCase):
         self.assertEqual(
             list(psalter.settingoption_set.order_by("order").values_list("value", "abbreviation")),
             [("60", "A"), ("30", "B"), ("1979", "C")],
+        )
+        self.assertEqual(
+            psalter.settingoption_set.get(value="30").description,
+            "Pray through the psalms once every 30 days, as appointed in the 2019 Book of Common Prayer",
         )
 
 
