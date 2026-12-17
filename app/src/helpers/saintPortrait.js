@@ -8,6 +8,8 @@
   ("/uploads/saints/…").
 */
 
+import { fallbackImages } from './saintPicturesFallback';
+
 function plain(text) {
   return String(text || '')
     .replace(/<[^>]*>/g, '')
@@ -19,9 +21,10 @@ export function saintPortraits(
   name = '',
   base = import.meta.env.VITE_API_URL
 ) {
+  // TEST SITE ONLY: the live server sends no `images` yet; see saintPicturesFallback.js.
   const images = Array.isArray(commemoration?.images)
     ? commemoration.images
-    : [];
+    : fallbackImages(commemoration);
   const plainName = plain(name || commemoration?.name);
   const portraits = [];
   for (const image of images) {
