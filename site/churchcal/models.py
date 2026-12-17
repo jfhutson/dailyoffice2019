@@ -1,3 +1,4 @@
+import re
 from builtins import NotImplementedError
 from datetime import date, timedelta
 
@@ -99,6 +100,22 @@ class Commemoration(BaseModel):
         help_text="Extra instructions appended to every AI regeneration prompt for this feast "
         "(e.g. do not confuse with another saint).",
     )
+
+    # Freely licensed pictures from Wikimedia Commons, kept on this site (see
+    # CommemorationImage, churchcal/saint_images.py and the fetch_saint_images
+    # command). Each is shown only once someone has approved it in the admin.
+    wikidata_ids = models.CharField(
+        "Wikidata IDs",
+        max_length=255,
+        blank=True,
+        default="",
+        help_text="The Wikidata item of the saint or feast, e.g. Q44344, whose image (P18) is fetched. "
+        "For a pair or group, list each in the order shown, separated by commas: Q212647, Q320136.",
+    )
+
+    @property
+    def wikidata_id_list(self):
+        return [part for part in re.split(r"[\s,;]+", self.wikidata_ids or "") if re.fullmatch(r"Q\d+", part)]
 
     @property
     def name_no_tags(self):
@@ -239,6 +256,55 @@ class Commemoration(BaseModel):
 
     def __str__(self):
         return "{} ({}) ({})".format(self.name, self.rank.formatted_name, self.color)
+
+
+class CommemorationImage(models.Model):
+    """One picture of a commemoration: a saint, or one of a pair or group, or a feast."""
+
+    commemoration = models.ForeignKey(Commemoration, on_delete=models.CASCADE, related_name="images")
+    position = models.PositiveSmallIntegerField(default=0)
+    wikidata_id = models.CharField("Wikidata ID", max_length=32)
+    commons_file = models.CharField(
+        "Commons file",
+        max_length=255,
+        blank=True,
+        default="",
+        help_text="A file on Wikimedia Commons to use instead of the Wikidata item's image, "
+        "e.g. Guido Reni - Saint James the Greater - Google Art Project.jpg. Its licence is checked the same way.",
+    )
+    subject = models.CharField(max_length=256, blank=True, default="", help_text="Whom it shows (from Wikidata).")
+    image = models.FileField(upload_to="saints/", blank=True, default="")
+    title = models.TextField(blank=True, default="")
+    artist = models.TextField(blank=True, default="")
+    license = models.CharField(max_length=128, blank=True, default="")
+    license_url = models.URLField(max_length=1024, blank=True, default="")
+    source_url = models.URLField(
+        max_length=1024, blank=True, default="", help_text="The file's page on Wikimedia Commons."
+    )
+    approved = models.BooleanField(
+        default=False, help_text="Show the picture on the site. Check that it shows this saint or feast first."
+    )
+    fetched_at = models.DateTimeField(null=True, blank=True)
+    note = models.TextField(blank=True, default="", help_text="Why the last fetch found no usable picture.")
+
+    class Meta:
+        ordering = ["position", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["commemoration", "wikidata_id"], name="unique_commemoration_image")
+        ]
+
+    def __str__(self):
+        return f"{self.subject or self.wikidata_id} ({self.commemoration})"
+
+    @property
+    def credit(self):
+        """A credit line, e.g. "Saint Felix, by Jane Doe. CC BY-SA 3.0, via Wikimedia Commons"."""
+        if not self.image:
+            return ""
+        parts = [part for part in (self.title, self.artist and f"by {self.artist}") if part]
+        credit = ", ".join(parts)
+        source = f"{self.license}, via Wikimedia Commons" if self.license else "Wikimedia Commons"
+        return f"{credit}. {source}" if credit else source
 
 
 class SanctoraleCommemoration(Commemoration):

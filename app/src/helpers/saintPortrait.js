@@ -1,0 +1,49 @@
+/*
+  A saint's pictures, as the commemoration API gives them
+  =======================================================
+  The API sends `images`: freely licensed pictures (public domain, CC BY or
+  CC BY-SA) kept on the site and approved (see site/churchcal/saint_images.py).
+  A saint or feast has one; a pair or group has one for each, in order, each
+  naming whom it shows (`subject`). Each `url` is a path on the API server
+  ("/uploads/saints/…").
+*/
+
+function plain(text) {
+  return String(text || '')
+    .replace(/<[^>]*>/g, '')
+    .trim();
+}
+
+export function saintPortraits(
+  commemoration,
+  name = '',
+  base = import.meta.env.VITE_API_URL
+) {
+  const images = Array.isArray(commemoration?.images)
+    ? commemoration.images
+    : [];
+  const plainName = plain(name || commemoration?.name);
+  const portraits = [];
+  for (const image of images) {
+    if (!image?.url) continue;
+    let url;
+    try {
+      url = new window.URL(image.url, base || window.location.origin).href;
+    } catch {
+      continue;
+    }
+    const subject = plain(image.subject);
+    const who = images.length > 1 && subject ? subject : plainName;
+    portraits.push({
+      url,
+      subject,
+      alt: image.title ? `${who}: ${image.title}` : who,
+      credit: image.credit || 'Wikimedia Commons',
+      source: image.source_url || url,
+      // CC BY and CC BY-SA ask for a link to the licence with the credit.
+      license: image.license || '',
+      licenseUrl: image.license_url || '',
+    });
+  }
+  return portraits;
+}

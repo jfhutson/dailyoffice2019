@@ -32,6 +32,41 @@
           </span>
         </p>
 
+        <div
+          v-if="portraits.length"
+          class="saint-portraits"
+          :class="{ 'saint-portraits--group': portraits.length > 1 }"
+        >
+          <figure
+            v-for="portrait in portraits"
+            :key="portrait.url"
+            class="saint-portrait"
+          >
+            <img
+              :src="portrait.url"
+              :alt="portrait.alt"
+              loading="lazy"
+              @error="failedPortraits.push(portrait.url)"
+            />
+            <figcaption>
+              <span
+                v-if="portraits.length > 1 && portrait.subject"
+                class="saint-portrait__subject"
+                >{{ portrait.subject }}</span
+              >
+              <a :href="portrait.source" target="_blank" rel="noopener">{{
+                portrait.credit
+              }}</a
+              ><template v-if="portrait.licenseUrl">
+                ·
+                <a :href="portrait.licenseUrl" target="_blank" rel="noopener"
+                  >License</a
+                ></template
+              >
+            </figcaption>
+          </figure>
+        </div>
+
         <p v-if="commemoration.ai_one_sentence" class="saint-header__summary">
           {{ commemoration.ai_one_sentence }}
         </p>
@@ -213,6 +248,7 @@
 <script>
 import Loading from '@/components/Loading.vue';
 import DOMPurify from 'dompurify';
+import { saintPortraits } from '@/helpers/saintPortrait';
 
 const LITURGICAL_COLORS = [
   'red',
@@ -366,6 +402,7 @@ export default {
       commemoration: null,
       loading: true,
       error: null,
+      failedPortraits: [],
     };
   },
   computed: {
@@ -397,6 +434,13 @@ export default {
       // Only a real name; some records have just a stray comma.
       const saintName = this.commemoration?.saint_name || '';
       return /\p{L}/u.test(saintName) ? saintName : this.title.name;
+    },
+    // Pictures kept on the site, shown once approved: one for a saint or
+    // feast, one each for a pair or group. Any that fail to load are hidden.
+    portraits() {
+      return saintPortraits(this.commemoration, this.title.name).filter(
+        (portrait) => !this.failedPortraits.includes(portrait.url)
+      );
     },
     verse() {
       const verse = this.commemoration?.ai_verse;
@@ -489,6 +533,7 @@ export default {
           `${import.meta.env.VITE_API_URL}api/v1/commemorations/${this.$route.params.uuid}`
         );
         this.commemoration = commemoration.data;
+        this.failedPortraits = [];
         document.title = `${String(this.commemoration?.name || 'Commemoration').replace(/<[^>]*>/g, '')} | The Daily Office`;
       } catch {
         this.error =
@@ -592,6 +637,61 @@ export default {
 .saint-swatch {
   margin-right: 0.45em;
   vertical-align: 0.05em;
+}
+
+.saint-portraits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin: 1.4em auto 0;
+}
+
+.saint-portrait {
+  margin: 0;
+  max-width: min(17rem, 100%);
+}
+
+/* A pair or group: smaller pictures side by side, wrapping on a phone. */
+.saint-portraits--group .saint-portrait {
+  flex: 1 1 9rem;
+  max-width: 12rem;
+}
+
+.saint-portraits--group .saint-portrait img {
+  max-height: min(16rem, 40vh);
+}
+
+.saint-portrait__subject {
+  display: block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.saint-portrait img {
+  display: block;
+  margin: 0 auto;
+  max-height: min(24rem, 55vh);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.saint-portrait figcaption {
+  margin-top: 0.5em;
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.saint-portrait figcaption a {
+  color: inherit;
 }
 
 .saint-header__summary {
