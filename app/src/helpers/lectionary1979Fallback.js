@@ -6,8 +6,8 @@
   office loads, with Bible text from bible-api.com (World English Bible, or
   the King James Version when that is chosen), and the supplementary readings
   of Midday Prayer. bible-api.com has no Apocrypha, so those readings show
-  their citation only. Holy days are kept on their
-  dates here, without the calendar's transfers. Once the server sends the
+  their citation only. Holy days follow the BCP 2019 calendar sent with the
+  office, with its precedence and transfers. Once the server sends the
   setting itself, none of this runs.
 */
 import data from '../../../site/office/data/lectionary_1979.json';
@@ -261,31 +261,91 @@ function find(number, key) {
   );
 }
 
+// The holy-day entry for a feast's date ("Nov 30"), not its eve.
+function holyDayOn(dayLabel) {
+  return (
+    data.holy_days.find(
+      (e) => e.day === dayLabel && !e.title.startsWith('Eve of')
+    ) || null
+  );
+}
+
 function holyDay(date) {
+  return holyDayOn(label(date));
+}
+
+// The evening-only entry for the eve of the feast on that date, if any.
+function eveOf(dayLabel) {
+  const [month, date] = dayLabel.split(' ');
+  const feast = day(2001, MONTHS.indexOf(month) + 1, Number(date));
+  const eve = label(addDays(feast, -1));
   return (
-    data.holy_days.find(
-      (e) => e.day === label(date) && !e.title.startsWith('Eve of')
-    ) || null
+    data.holy_days.find((e) => e.day === eve && e.title.startsWith('Eve of')) ||
+    null
   );
 }
 
-function eveFor(date) {
-  const feast = addDays(date, 1);
-  if (!keepsHolyDay(feast)) return null;
-  return (
-    data.holy_days.find(
-      (e) => e.day === label(date) && e.title.startsWith('Eve of')
-    ) || null
-  );
+/*
+  The BCP 2019 calendar decides which holy day is kept, and when, whichever
+  lectionary is chosen: as on the server (Office._feast_1979), a 1979 holy
+  day is kept only when it is the calendar's primary commemoration, so its
+  precedence and transfers apply. The office response names its feasts but
+  doesn't date them, so they are matched by their 2019 names.
+*/
+export const FEASTS_2019 = {
+  'confession of peter the apostle': 'Jan 18',
+  'conversion of paul the apostle': 'Jan 25',
+  'the presentation of our lord jesus christ in the temple (candlemas)':
+    'Feb 2',
+  'matthias the apostle': 'Feb 24',
+  'joseph, husband of the virgin mary and guardian of jesus': 'Mar 19',
+  'the annunciation of our lord jesus christ to the virgin mary': 'Mar 25',
+  'mark the evangelist': 'Apr 25',
+  'philip and james, apostles': 'May 1',
+  'the visitation of the virgin mary to elizabeth and zechariah': 'May 31',
+  'barnabas the apostle': 'Jun 11',
+  'the nativity of john the baptist': 'Jun 24',
+  'peter and paul, apostles': 'Jun 29',
+  'mary magdalene': 'Jul 22',
+  'james the elder, apostle': 'Jul 25',
+  'the transfiguration of our lord jesus christ': 'Aug 6',
+  'the virgin mary, mother of our lord jesus christ': 'Aug 15',
+  'bartholomew the apostle': 'Aug 24',
+  'holy cross day': 'Sep 14',
+  'matthew, apostle and evangelist': 'Sep 21',
+  'holy michael and all angels': 'Sep 29',
+  'luke the evangelist and companion of paul': 'Oct 18',
+  'james of jerusalem, bishop and martyr, brother of our lord': 'Oct 23',
+  'simon and jude, apostles': 'Oct 28',
+  "all saints' day": 'Nov 1',
+  'andrew the apostle': 'Nov 30',
+  'thomas the apostle': 'Dec 21',
+  'stephen, deacon and martyr': 'Dec 26',
+  'john, apostle and evangelist': 'Dec 27',
+  'the holy innocents': 'Dec 28',
+};
+
+function feast1979(commemoration) {
+  if (!commemoration?.name) return null;
+  const name = commemoration.name
+    .replace(/<[^>]*>/g, '')
+    .replace(/^Eve of\s+/i, '')
+    .replace(/\u2019/g, "'")
+    .trim()
+    .toLowerCase();
+  if (name.includes('thanksgiving day')) return 'thanksgiving';
+  return FEASTS_2019[name] || null;
 }
 
-// Without the calendar: no saints' days on Sundays or in Holy Week and
-// Easter Week.
-function keepsHolyDay(date) {
-  if (!holyDay(date)) return false;
-  const e = easter(date.getUTCFullYear());
-  if (date >= addDays(e, -7) && date < addDays(e, 7)) return false;
-  return date.getUTCDay() !== 0 || label(date) === 'Aug 6';
+/*
+  The 1979 holy day kept today and the one whose eve is kept this evening,
+  from the office response's calendar_day (the BCP 2019 calendar).
+*/
+export function feastsFromCalendar(calendarDay) {
+  return {
+    feast: feast1979(calendarDay?.commemorations?.[0]),
+    eveningFeast: feast1979(calendarDay?.evening_commemorations?.[0]),
+  };
 }
 
 function split(lessons) {
@@ -335,15 +395,34 @@ function fromEntry(number, entry, other, office, once) {
   };
 }
 
-export function appointed(date, office, once = false) {
+/*
+  feast and eveningFeast ("Nov 30", or "thanksgiving") come from the BCP 2019
+  calendar (feastsFromCalendar), as on the server.
+*/
+export function appointed(
+  date,
+  office,
+  once = false,
+  { feast = null, eveningFeast = null } = {}
+) {
   const number = yearNumber(date);
   const otherNumber = number === 1 ? 2 : 1;
-  if (office === 'ep' && !keepsHolyDay(date)) {
-    const eve = eveFor(date);
+  if (
+    office === 'ep' &&
+    eveningFeast &&
+    eveningFeast !== feast &&
+    eveningFeast !== 'thanksgiving'
+  ) {
+    const eve = eveOf(eveningFeast);
     if (eve) return fromEntry(number, eve, null, office, once);
   }
-  if (keepsHolyDay(date))
-    return fromEntry(number, holyDay(date), null, office, once);
+  if (feast) {
+    const entry =
+      feast === 'thanksgiving'
+        ? data.holy_days.find((e) => e.title === 'Thanksgiving Day')
+        : holyDayOn(feast);
+    if (entry) return fromEntry(number, entry, null, office, once);
+  }
   const [morningKey, eveningKey] = temporalKeys(date);
   if (office === 'ep' && eveningKey) {
     const entry = find(number, eveningKey);
@@ -899,7 +978,7 @@ function isoDate(date) {
 */
 export async function withLectionary1979(
   modules,
-  { office, date, settings, apiUrl, available }
+  { office, date, settings, apiUrl, available, calendarDay }
 ) {
   if (serverHasLectionary(available)) return null;
   if (office === 'midday_prayer' && Array.isArray(modules)) {
@@ -911,7 +990,12 @@ export async function withLectionary1979(
   const psalms = settings.psalter === '1979';
   if (!readings && !psalms) return null;
   const once = settings.reading_cycle === '2';
-  const appointedDay = appointed(isoDate(date), which, once);
+  const appointedDay = appointed(
+    isoDate(date),
+    which,
+    once,
+    feastsFromCalendar(calendarDay)
+  );
   const replaced = modules.map((m) => ({ ...m }));
   if (readings) {
     // Sundays and holy days keep the Mass readings when those are chosen

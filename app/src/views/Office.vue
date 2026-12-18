@@ -447,6 +447,7 @@ export default {
         settings,
         apiUrl: import.meta.env.VITE_API_URL,
         available: this.$store.state.availableSettings,
+        calendarDay: data.data.calendar_day,
       }).then((modules) => {
         if (modules && current()) this.modules = modules;
       });

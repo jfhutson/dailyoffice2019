@@ -3,12 +3,15 @@ import { describe, expect, it } from 'vitest';
 import {
   announcement,
   appointed,
+  FEASTS_2019,
+  feastsFromCalendar,
   middayPassages,
   passage,
   withLectionary1979,
   serverHasLectionary,
   withLectionarySettings,
 } from '@/helpers/lectionary1979Fallback';
+import lectionaryData from '../../../site/office/data/lectionary_1979.json';
 
 const date = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
 
@@ -22,6 +25,59 @@ describe('1979 lectionary stand-in', () => {
     );
     expect(mp).toEqual(['Isaiah 9:18-10:4', 'II Peter 2:10-16']);
     expect(ep).toEqual(['Zechariah 4:1-14', 'Matthew 3:1-12']);
+  });
+
+  it('names every 1979 holy day by its BCP 2019 calendar name', () => {
+    const named = new Set(Object.values(FEASTS_2019));
+    const days = lectionaryData.holy_days
+      .filter((e) => e.day && !e.title.startsWith('Eve of'))
+      .map((e) => e.day);
+    expect(days.filter((d) => !named.has(d))).toEqual([]);
+  });
+
+  it('keeps holy days as the BCP 2019 calendar does', () => {
+    const day = (primary, evening = primary) =>
+      feastsFromCalendar({
+        commemorations: [{ name: primary }],
+        evening_commemorations: [{ name: evening }],
+      });
+    const title = (d, office, calendar) =>
+      appointed(d, office, false, calendar).title;
+    // Stephen falls on a Sunday in 2027; the calendar moves him to Monday.
+    expect(
+      title(date(2027, 12, 26), 'mp', day('The First Sunday of Christmas'))
+    ).not.toMatch(/Stephen/);
+    expect(
+      title(date(2027, 12, 27), 'mp', day('Stephen, Deacon and Martyr'))
+    ).toBe('Saint Stephen, Deacon and Martyr');
+    // The Annunciation transferred out of Holy Week and Easter Week.
+    const annunciation =
+      'The Annunciation of our Lord Jesus Christ to the Virgin Mary';
+    expect(title(date(2027, 3, 25), 'mp', day('Maundy Thursday'))).not.toMatch(
+      /Annunciation/
+    );
+    expect(title(date(2027, 4, 5), 'mp', day(annunciation))).toMatch(
+      /Annunciation/
+    );
+    // Its eve, kept when the calendar keeps it.
+    expect(
+      title(
+        date(2026, 3, 24),
+        'ep',
+        day('Tuesday after the Fifth Sunday in Lent', `Eve of ${annunciation}`)
+      )
+    ).toBe('Eve of the Annunciation');
+    // A saint's day the calendar gives way to a Sunday.
+    expect(
+      title(
+        date(2027, 7, 25),
+        'mp',
+        day('The Tenth Sunday after Pentecost (Proper 12)')
+      )
+    ).not.toMatch(/James/);
+    expect(
+      title(date(2026, 11, 26), 'mp', day('Thanksgiving Day (United States)'))
+    ).toBe('Thanksgiving Day');
   });
 
   it('reads all three lessons with the Two Year cycle', () => {
