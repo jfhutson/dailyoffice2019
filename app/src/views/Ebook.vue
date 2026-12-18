@@ -126,11 +126,12 @@ import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
 import { displayState } from '@/helpers/displayPreferences';
 
-// With drop caps on, the book embeds the Lombardic capitals the app uses.
+// With drop caps on, the book embeds the Lombardic capitals the app uses, as
+// TrueType, the one format Kindle takes.
 async function loadInitialsFont() {
   try {
     const response = await window.fetch(
-      `${import.meta.env.BASE_URL}assets/fonts/JunicodeLombardic.woff`
+      `${import.meta.env.BASE_URL}assets/fonts/JunicodeLombardic.ttf`
     );
     if (!response.ok) return null;
     return new Uint8Array(await response.arrayBuffer());

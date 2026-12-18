@@ -672,9 +672,9 @@ export function officePage(item, data, lang = 'en', { dropCaps = false } = {}) {
 /* ---------------------------------------------------------------- EPUB */
 
 // Junicode's Lombardic capitals (SIL Open Font License), embedded only when
-// the book has drop caps.
+// the book has drop caps. A TrueType file, since Send to Kindle drops WOFF.
 const INITIALS_FONT_FACE = `/* Lombardic capitals from Junicode by Peter S. Baker, SIL Open Font License 1.1 (https://openfontlicense.org). */
-@font-face { font-family: 'Junicode Lombardic'; src: url(fonts/JunicodeLombardic.woff) format('woff'); }
+@font-face { font-family: 'Junicode Lombardic'; src: url(fonts/JunicodeLombardic.ttf) format('truetype'); }
 span.initial { font-family: 'Junicode Lombardic', serif; }
 `;
 
@@ -712,7 +712,9 @@ nav ol { list-style-type: none; padding-left: 1em; }
 p.drop-cap { text-indent: 0; margin-left: 0; }
 p.drop-cap::first-line { font-variant: small-caps; }
 span.initial { float: left; font-size: 3.3em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
-p.versicle span.initial { float: none; font-size: 1.6em; line-height: 1; margin: 0 0.04em 0 0; }
+/* The initial that opens the preces is raised: it stands on the line and rises
+   above it (line-height 0), so a one-line versicle keeps its response close. */
+p.versicle span.initial { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
 .drop-cap-number { display: none; }
 `;
 
@@ -871,7 +873,7 @@ function opfDocument({
       : []),
     ...(font
       ? [
-          '<item id="font-initials" href="fonts/JunicodeLombardic.woff" media-type="font/woff"/>',
+          '<item id="font-initials" href="fonts/JunicodeLombardic.ttf" media-type="font/ttf"/>',
         ]
       : []),
     '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
@@ -945,7 +947,7 @@ export function buildEpub({
   now = new Date(),
   // The cover (a JPEG file's bytes; see ebookCover.js), if there is one.
   cover = null,
-  // The Lombardic capitals (a WOFF file's bytes) for drop caps, if used.
+  // The Lombardic capitals (a TrueType file's bytes) for drop caps, if used.
   initialsFont = null,
 }) {
   const lang = LANGUAGE_CODES[language] || 'en';
@@ -984,7 +986,7 @@ export function buildEpub({
     files['OEBPS/cover.xhtml'] = strToU8(coverPage(title, lang));
   }
   if (initialsFont) {
-    files['OEBPS/fonts/JunicodeLombardic.woff'] = initialsFont;
+    files['OEBPS/fonts/JunicodeLombardic.ttf'] = initialsFont;
   }
   return zipSync(files, { level: 9 });
 }
