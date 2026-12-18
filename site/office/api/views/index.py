@@ -452,7 +452,7 @@ class Office(object):
                 office,
                 feast=self._feast_1979(self.date.primary),
                 evening_feast=evening_feast,
-                once=str(self.settings.get("reading_cycle")) == "2",
+                once=lectionary_1979.chosen(self.settings, office) == lectionary_1979.THREE_READINGS,
             )
         return self._appointed_1979[office]
 
@@ -464,6 +464,7 @@ class Office(object):
         passages = [
             lesson.passage(abbreviated)
             for office in ("mp", "ep")
+            if lectionary_1979.uses_readings(self.settings, office)
             for lesson in self.appointed_1979(office).lessons
             for abbreviated in (False, True)
         ]
@@ -800,7 +801,7 @@ class MPInvitatory(Module):
 
     def sixty_day_psalms(self):
         # With the 1979 lectionary's psalms, those take the 60-day cycle's place here.
-        if self.office.settings["psalter"] == "1979":
+        if lectionary_1979.uses_psalms(self.office.settings, "mp"):
             return self.office.appointed_1979_psalms("mp")
         return self.office.office_readings.mp_psalms.split(",")
 
@@ -815,9 +816,10 @@ class MPInvitatory(Module):
             canticles = self.celebratory_always()
 
         canticle = canticles[1]
-        if self.office.settings["psalter"] == "30":
+        appointed_psalms = lectionary_1979.uses_psalms(self.office.settings, "mp")
+        if self.office.settings["psalter"] == "30" and not appointed_psalms:
             canticle = canticles[0]
-        if self.office.settings["psalter"] == "1979" and self.office.appointed_1979("mp").psalms[:1] == ["95"]:
+        if appointed_psalms and self.office.appointed_1979("mp").psalms[:1] == ["95"]:
             # Psalm 95 is appointed "for the Invitatory" (BCP 1979, e.g. p. 952).
             canticle = "venite"
 
@@ -1003,7 +1005,7 @@ class ReadingModule(Module):
                 else self.get_mass_reading(number)
             )
 
-        if self.office.settings.get("daily_office_lectionary") == "1979":
+        if lectionary_1979.uses_readings(self.office.settings, office):
             return self.get_1979_reading(office, number)
 
         if number > 2:
@@ -1279,10 +1281,10 @@ class MPPsalms(CanticleModule, ReadingModule):
             if mass_psalms:
                 return mass_psalms
 
+        if lectionary_1979.uses_psalms(self.office.settings, self.attribute[:2]):
+            return self.lectionary_1979_psalms()
         if setting == "60":
             return self.sixty_days()
-        if setting == "1979":
-            return self.lectionary_1979_psalms()
         return self.thirty_days()
 
     def lectionary_1979_psalms(self):
@@ -1390,7 +1392,7 @@ class MPThirdReading(ReadingModule):
     name = "Third Reading"
 
     def get_lines(self):
-        if not self.has_mass_reading and not self.office.settings.get("daily_office_lectionary") == "1979":
+        if not self.has_mass_reading and not lectionary_1979.uses_readings(self.office.settings, "mp"):
             return None
 
         reading_heading = [Line("The Third Lesson", line_type="heading")]
@@ -1404,7 +1406,7 @@ class EPThirdReading(ReadingModule):
     name = "Third Reading"
 
     def get_lines(self):
-        if not self.has_mass_reading and not self.office.settings.get("daily_office_lectionary") == "1979":
+        if not self.has_mass_reading and not lectionary_1979.uses_readings(self.office.settings, "ep"):
             return None
 
         reading_heading = [Line("The Third Lesson", line_type="heading")]
@@ -2614,7 +2616,7 @@ class MiddayScripture(ReadingModule):
 
     def supplementary_1979(self):
         """The 1979 lectionary's supplementary Midday passages for the day, if it is chosen."""
-        if self.office.settings.get("daily_office_lectionary") != "1979":
+        if lectionary_1979.chosen(self.office.settings, "midday") != lectionary_1979.MIDDAY_SUPPLEMENT:
             return []
         return lectionary_1979.midday(self.office.date.date)
 
@@ -4942,11 +4944,6 @@ SETTING_UI_METADATA = {
         "ui_priority": 10,
         "ui_keywords": ["psalms", "cycle", "morning prayer", "evening prayer"],
     },
-    "daily_office_lectionary": {
-        "ui_category": "Readings",
-        "ui_priority": 15,
-        "ui_keywords": ["lectionary", "1979", "episcopal", "two year", "church year"],
-    },
     "reading_cycle": {
         "ui_category": "Readings",
         "ui_priority": 20,
@@ -4961,6 +4958,31 @@ SETTING_UI_METADATA = {
         "ui_category": "Readings",
         "ui_priority": 35,
         "ui_keywords": ["apocrypha", "alternate", "deuterocanon", "first lesson"],
+    },
+    "alternative_lectionaries": {
+        "ui_category": "Readings",
+        "ui_priority": 36,
+        "ui_keywords": ["lectionary", "1979", "episcopal", "church year", "midday", "whole bible"],
+    },
+    "morning_prayer_lectionary": {
+        "ui_category": "Readings",
+        "ui_priority": 37,
+        "ui_keywords": ["lectionary", "1979", "morning prayer", "three readings", "two readings"],
+    },
+    "midday_prayer_lectionary": {
+        "ui_category": "Readings",
+        "ui_priority": 38,
+        "ui_keywords": ["lectionary", "1979", "midday", "noonday", "supplement", "whole bible"],
+    },
+    "evening_prayer_lectionary": {
+        "ui_category": "Readings",
+        "ui_priority": 39,
+        "ui_keywords": ["lectionary", "1979", "evening prayer", "three readings", "two readings"],
+    },
+    "lectionary_1979_psalms": {
+        "ui_category": "Readings",
+        "ui_priority": 40,
+        "ui_keywords": ["psalms", "1979", "psalter"],
     },
     "reading_audio": {
         "ui_category": "Audio",

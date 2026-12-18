@@ -1,7 +1,11 @@
 """The Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001).
 
-An optional alternative to the BCP 2019 lectionary, chosen with the
-``daily_office_lectionary`` setting; ``psalter=1979`` uses its psalms.
+An optional alternative to the BCP 2019 lectionary. With the
+``alternative_lectionaries`` setting on, ``morning_prayer_lectionary`` and
+``evening_prayer_lectionary`` choose it for each Office, with two of the day's
+readings or all three, and ``lectionary_1979_psalms`` says whether its psalms
+come with it; ``midday_prayer_lectionary`` chooses the supplementary Midday
+readings below.
 
 The table follows the church year (weeks of the seasons and the Propers after
 Pentecost) rather than the calendar date, in two years: Year One begins on the
@@ -36,6 +40,35 @@ from churchcal.utils import advent, easter
 DATA_FILE = Path(__file__).parent / "data" / "lectionary_1979.json"
 # The supplementary Midday readings: what the table above leaves unread.
 MIDDAY_FILE = Path(__file__).parent / "data" / "midday_1979.json"
+
+# The choices of the per-office lectionary settings (see office/migrations/0040_lectionary_1979.py).
+OFFICE_SETTINGS = {
+    "mp": "morning_prayer_lectionary",
+    "midday": "midday_prayer_lectionary",
+    "ep": "evening_prayer_lectionary",
+}
+TWO_READINGS = "1979-2"
+THREE_READINGS = "1979-3"
+OFFICE_CHOICES = (TWO_READINGS, THREE_READINGS)
+MIDDAY_SUPPLEMENT = "1979-supplement"
+
+
+def chosen(settings, office):
+    """The lectionary chosen for "mp", "ep" or "midday": "2019" unless Alternative Lectionaries is on."""
+    if settings.get("alternative_lectionaries") != "on":
+        return "2019"
+    return settings.get(OFFICE_SETTINGS[office]) or "2019"
+
+
+def uses_readings(settings, office):
+    """True if Morning ("mp") or Evening ("ep") Prayer reads this lectionary."""
+    return chosen(settings, office) in OFFICE_CHOICES
+
+
+def uses_psalms(settings, office):
+    """True if that Office prays this lectionary's psalms too."""
+    return uses_readings(settings, office) and settings.get("lectionary_1979_psalms", "1979") == "1979"
+
 
 DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 CHRISTMAS = "Christmas Day and Following"
@@ -169,7 +202,7 @@ NEW_TESTAMENT = {
 
 @lru_cache(maxsize=1)
 def data():
-    return json.loads(DATA_FILE.read_text())
+    return json.loads(DATA_FILE.read_text(encoding="utf-8"))
 
 
 # Citations ---------------------------------------------------------------
@@ -552,7 +585,9 @@ def all_passages():
 
 # The supplementary Midday readings -----------------------------------------
 #
-# Read at Midday Prayer with the 1979 lectionary, these complete the Bible and
+# "Midday supplement to the 1979 Daily Office Lectionary", chosen with the
+# midday_prayer_lectionary setting. Read at Midday Prayer beside the 1979
+# lectionary at Morning and Evening Prayer, these complete the Bible and
 # the Apocrypha of Article VI over the two years: every verse that the table
 # never appoints, or appoints only in weeks that some years skip (Epiphany 5-8,
 # Propers 1-6). They are appointed Monday to Saturday in the weeks that every
@@ -564,7 +599,7 @@ def all_passages():
 
 @lru_cache(maxsize=1)
 def _midday_table():
-    data = json.loads(MIDDAY_FILE.read_text())
+    data = json.loads(MIDDAY_FILE.read_text(encoding="utf-8"))
     return {
         (number, entry["week"], entry["day"]): tuple(entry["passages"])
         for number, key in ((1, "year_one"), (2, "year_two"))

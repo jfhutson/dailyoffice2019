@@ -25,7 +25,7 @@ settings_dict = [
         "title": "Psalter Cycle",
         "name": "psalter",
         "help_text": mark_safe(
-            "During Morning and Evening Prayer, pray through all the Psalms either every <strong>60 days</strong> (fewer psalms per day) or once every <strong>30 days</strong> (more psalms per day), or pray the psalms appointed for each day in the <strong>Daily Office Lectionary of the 1979 Book of Common Prayer</strong>."
+            "During Morning and Evening Prayer, pray through all the Psalms either every <strong>60 days</strong> (fewer psalms per day) or once every <strong>30 days</strong> (more psalms per day)."
         ),
         "options": [
             {
@@ -33,42 +33,14 @@ settings_dict = [
                 "hide": ["psalter-thirty"],
                 "show": ["psalter-sixty"],
                 "heading": "60 Day",
-                "text": "Pray through the psalms once every 60 days, as appointed in the 2019 Book of Common Prayer",
+                "text": "Pray through the psalms once every 60 days",
             },
             {
                 "value": "30",
                 "hide": ["psalter-sixty"],
                 "show": ["psalter-thirty"],
                 "heading": "30 Day",
-                "text": "Pray through the psalms once every 30 days, as appointed in the 2019 Book of Common Prayer",
-            },
-            {
-                "value": "1979",
-                "hide": ["psalter-sixty", "psalter-thirty"],
-                "show": [],
-                "heading": "1979 Lectionary",
-                "text": "Pray the psalms appointed for the day in the Daily Office Lectionary of the 1979 Book of Common Prayer",
-            },
-        ],
-    },
-    {
-        "title": "Daily Office Lectionary",
-        "name": "daily_office_lectionary",
-        "help_text": "The readings for Morning and Evening Prayer.",
-        "options": [
-            {
-                "value": "2019",
-                "hide": [],
-                "show": [],
-                "heading": "The Daily Office Lectionary of the 2019 Book of Common Prayer",
-                "text": "Covers the vast majority of the Bible in two years",
-            },
-            {
-                "value": "1979",
-                "hide": [],
-                "show": [],
-                "heading": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer",
-                "text": "Follows the weeks of the church year",
+                "text": "Pray through the psalms once every 30 days",
             },
         ],
     },
@@ -166,6 +138,128 @@ settings_dict = [
                 "show": ["canticle-1979"],
                 "heading": "Daily Rotation",
                 "text": "A rotating set of canticles by day of week and season",
+            },
+        ],
+    },
+    # The 1979 Daily Office Lectionary and other alternatives, office by office
+    # (office/migrations/0040_lectionary_1979.py; the app shows the last four
+    # only when Alternative Lectionaries is on).
+    {
+        "title": "Alternative Lectionaries",
+        "name": "alternative_lectionaries",
+        "help_text": "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning, Midday and Evening Prayer, each on its own, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer.",
+        "options": [
+            {
+                "value": "off",
+                "hide": [],
+                "show": [],
+                "heading": "Off",
+                "text": "The psalms and readings of the 2019 Book of Common Prayer at every office, as set above",
+            },
+            {
+                "value": "on",
+                "hide": [],
+                "show": [],
+                "heading": "On",
+                "text": "Choose the lectionary for each office below",
+            },
+        ],
+    },
+    {
+        "title": "Morning Prayer Lectionary",
+        "name": "morning_prayer_lectionary",
+        "help_text": "The psalms and readings at Morning Prayer.",
+        "options": [
+            {
+                "value": "2019",
+                "hide": [],
+                "show": [],
+                "heading": "2019 Lectionary",
+                "text": "The psalms and readings of the 2019 Book of Common Prayer, by the Psalter Cycle and Reading Cycle above",
+            },
+            {
+                "value": "1979-2",
+                "hide": [],
+                "show": [],
+                "heading": "1979 Lectionary, Two Readings",
+                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with two of the day’s three readings, as its rubric directs when both Morning and Evening Prayer are said",
+            },
+            {
+                "value": "1979-3",
+                "hide": [],
+                "show": [],
+                "heading": "1979 Lectionary, Three Readings",
+                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
+            },
+        ],
+    },
+    {
+        "title": "Midday Prayer Lectionary",
+        "name": "midday_prayer_lectionary",
+        "help_text": "The reading at Midday Prayer.",
+        "options": [
+            {
+                "value": "2019",
+                "hide": [],
+                "show": [],
+                "heading": "2019 Prayer Book",
+                "text": "One of the short passages of Scripture printed in Midday Prayer in the 2019 Book of Common Prayer",
+            },
+            {
+                "value": "1979-supplement",
+                "hide": [],
+                "show": [],
+                "heading": "Midday Supplement to the 1979 Lectionary",
+                "text": "Readings, Monday to Saturday, of every part of the Bible and the Apocrypha that the 1979 Daily Office Lectionary leaves out, so that, read beside it at Morning and Evening Prayer, you read the entire Bible in two years. Sundays, and the few days without a supplementary reading, keep the usual passage.",
+            },
+        ],
+    },
+    {
+        "title": "Evening Prayer Lectionary",
+        "name": "evening_prayer_lectionary",
+        "help_text": "The psalms and readings at Evening Prayer.",
+        "options": [
+            {
+                "value": "2019",
+                "hide": [],
+                "show": [],
+                "heading": "2019 Lectionary",
+                "text": "The psalms and readings of the 2019 Book of Common Prayer, by the Psalter Cycle and Reading Cycle above",
+            },
+            {
+                "value": "1979-2",
+                "hide": [],
+                "show": [],
+                "heading": "1979 Lectionary, Two Readings",
+                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with two of the day’s three readings, as its rubric directs when both Morning and Evening Prayer are said",
+            },
+            {
+                "value": "1979-3",
+                "hide": [],
+                "show": [],
+                "heading": "1979 Lectionary, Three Readings",
+                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
+            },
+        ],
+    },
+    {
+        "title": "Psalms with the 1979 Lectionary",
+        "name": "lectionary_1979_psalms",
+        "help_text": "The psalms at an office that uses the 1979 lectionary.",
+        "options": [
+            {
+                "value": "1979",
+                "hide": [],
+                "show": [],
+                "heading": "1979 Psalms",
+                "text": "The psalms the 1979 lectionary appoints for the day",
+            },
+            {
+                "value": "cycle",
+                "hide": [],
+                "show": [],
+                "heading": "Psalter Cycle",
+                "text": "The psalms of the 60- or 30-day Psalter Cycle above",
             },
         ],
     },
