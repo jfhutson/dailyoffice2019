@@ -12,12 +12,14 @@
       v-for="portrait in portraits"
       :key="portrait.url"
       class="saint-portraits__figure"
+      :class="{ 'saint-portraits__figure--wide': wide.includes(portrait.url) }"
     >
       <router-link :to="link">
         <img
           :src="portrait.url"
           :alt="portrait.alt"
           loading="lazy"
+          @load="measure($event, portrait.url)"
           @error="failed.push(portrait.url)"
         />
       </router-link>
@@ -56,7 +58,16 @@ export default {
     small: { type: Boolean, default: false },
   },
   data() {
-    return { failed: [] };
+    return { failed: [], wide: [] };
+  },
+  methods: {
+    // A picture wider than it is tall gets a wider box, so it isn't shown
+    // much shorter than a portrait.
+    measure(event, url) {
+      const { naturalWidth, naturalHeight } = event.target;
+      if (naturalWidth > naturalHeight * 1.1 && !this.wide.includes(url))
+        this.wide.push(url);
+    },
   },
   computed: {
     portraits() {
@@ -153,6 +164,14 @@ export default {
 
 .saint-portraits--small.saint-portraits--group .saint-portraits__figure img {
   max-height: 6.5em;
+}
+
+.saint-portraits--small .saint-portraits__figure--wide {
+  max-width: 12.5em;
+}
+
+.saint-portraits--small.saint-portraits--group .saint-portraits__figure--wide {
+  flex-basis: 8.5em;
 }
 
 .saint-portraits--small .saint-portraits__figure figcaption {

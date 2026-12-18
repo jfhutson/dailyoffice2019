@@ -52,3 +52,23 @@ describe('saint pictures on the office pages', () => {
     expect(wrapper.findAll('img')).toHaveLength(0);
   });
 });
+
+describe('wide saint pictures', () => {
+  it('gives a picture wider than it is tall a wider box', async () => {
+    const wrapper = card([thomas, monday]);
+    const img = wrapper.find('.saint-portraits img');
+    Object.defineProperty(img.element, 'naturalWidth', { value: 960 });
+    Object.defineProperty(img.element, 'naturalHeight', { value: 600 });
+    await img.trigger('load');
+    expect(wrapper.find('.saint-portraits__figure--wide').exists()).toBe(true);
+  });
+
+  it('keeps a portrait in the narrow box', async () => {
+    const wrapper = card([thomas, monday]);
+    const img = wrapper.find('.saint-portraits img');
+    Object.defineProperty(img.element, 'naturalWidth', { value: 600 });
+    Object.defineProperty(img.element, 'naturalHeight', { value: 900 });
+    await img.trigger('load');
+    expect(wrapper.find('.saint-portraits__figure--wide').exists()).toBe(false);
+  });
+});
