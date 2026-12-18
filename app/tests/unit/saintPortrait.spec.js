@@ -27,7 +27,7 @@ describe('saintPortraits', () => {
       url: 'https://api.dailyoffice2019.com/uploads/saints/abc-Q44344.jpg',
       subject: 'Hilary of Poitiers',
       alt: 'Hilary of Poitiers: Saint Hilary',
-      credit: 'Saint Hilary. Public domain, via Wikimedia Commons',
+      credit: 'Public domain',
       source: 'https://commons.wikimedia.org/wiki/File:Hilary.jpg',
       license: 'Public domain',
       licenseUrl: '',
@@ -39,7 +39,12 @@ describe('saintPortraits', () => {
       {
         name: 'Timothy and Titus',
         images: [
-          { ...image, url: '/uploads/saints/t1.jpg', subject: 'Timothy', title: 'Saint Timothy' },
+          {
+            ...image,
+            url: '/uploads/saints/t1.jpg',
+            subject: 'Timothy',
+            title: 'Saint Timothy',
+          },
           {
             ...image,
             url: '/uploads/saints/t2.jpg',
@@ -91,7 +96,7 @@ describe('saintPortraits on the test site', () => {
       BASE
     );
     expect(portrait.url).toMatch(/^https:\/\/[a-z]+\.wikimedia\.org\//);
-    expect(portrait.credit).toMatch(/Wikimedia Commons$/);
+    expect(portrait.credit).toMatch(/^[^,]+, CC BY/);
   });
 
   it('keeps to what the server sends once it sends images', () => {
@@ -102,5 +107,32 @@ describe('saintPortraits on the test site', () => {
         BASE
       )
     ).toEqual([]);
+  });
+});
+
+describe('picture credits', () => {
+  it('names the artist only where the licence requires it, and never the title', () => {
+    const [cc, pd] = saintPortraits(
+      {
+        images: [
+          {
+            ...image,
+            url: '/a.jpg',
+            artist: 'Jane Doe',
+            license: 'CC BY-SA 4.0',
+          },
+          {
+            ...image,
+            url: '/b.jpg',
+            artist: 'Rubens',
+            license: 'Public domain',
+          },
+        ],
+      },
+      'Saints',
+      BASE
+    );
+    expect(cc.credit).toBe('Jane Doe, CC BY-SA 4.0');
+    expect(pd.credit).toBe('Public domain');
   });
 });

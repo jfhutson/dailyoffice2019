@@ -10,6 +10,15 @@
 
 import { fallbackImages } from './saintPicturesFallback';
 
+// The caption: the licence only, and the artist only where the licence
+// requires credit (CC BY and CC BY-SA); never the picture's title.
+function shortCredit(image) {
+  const license = plain(image.license);
+  const artist = plain(image.artist);
+  if (/^CC BY/.test(license) && artist) return `${artist}, ${license}`;
+  return license || 'Wikimedia Commons';
+}
+
 function plain(text) {
   return String(text || '')
     .replace(/<[^>]*>/g, '')
@@ -41,7 +50,7 @@ export function saintPortraits(
       url,
       subject,
       alt: image.title ? `${who}: ${image.title}` : who,
-      credit: image.credit || 'Wikimedia Commons',
+      credit: shortCredit(image),
       source: image.source_url || url,
       // CC BY and CC BY-SA ask for a link to the licence with the credit.
       license: image.license || '',
