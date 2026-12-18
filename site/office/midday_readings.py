@@ -1,0 +1,115 @@
+"""
+The reading at Midday Prayer, by the midday_prayer_lectionary setting.
+
+- "2019": one of the three short passages printed in Midday Prayer in the 2019
+  Book of Common Prayer, in turn through the week.
+- "aelfric-week": the same three passages divided across the week as the Saint
+  Aelfric Customary directs (https://saint-aelfric-customary.org/customary-midday-prayer/):
+  John 12:31-32 on Saturday and Sunday, 2 Corinthians 5:17-18 Monday to
+  Wednesday, and Malachi 1:11 on Thursday and Friday.
+- "aelfric-supplement": the Customary's Supplemental Lectionary, read beside
+  the 2019 Daily Office Lectionary (data/midday_aelfric.json): a lesson for
+  each date, and for the moveable holy days of Lent, Easter, Ascension and
+  Pentecost, which take precedence. Days it leaves blank keep the Customary's
+  weekly division.
+- "1979-supplement": the supplementary readings beside the 1979 lectionary
+  (lectionary_1979.midday). Days without one also keep the Customary's weekly
+  division.
+"""
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+from churchcal.utils import easter
+from office import lectionary_1979
+
+PRAYER_BOOK = "2019"
+AELFRIC_WEEK = "aelfric-week"
+AELFRIC_SUPPLEMENT = "aelfric-supplement"
+SUPPLEMENT_1979 = lectionary_1979.MIDDAY_SUPPLEMENT
+AELFRIC_FILE = Path(__file__).resolve().parent / "data" / "midday_aelfric.json"
+
+JOHN, CORINTHIANS, MALACHI = "john", "corinthians", "malachi"
+
+# Days from Easter of the moveable holy days in the Supplemental Lectionary.
+MOVEABLE = {
+    "ash_wednesday": -46,
+    "holy_monday": -6,
+    "holy_tuesday": -5,
+    "holy_wednesday": -4,
+    "maundy_thursday": -3,
+    "good_friday": -2,
+    "holy_saturday": -1,
+    "easter_day": 0,
+    "ascension_day": 39,
+    "pentecost": 49,
+    "pentecost_monday": 50,
+    "pentecost_tuesday": 51,
+}
+
+
+def chosen(settings):
+    return lectionary_1979.chosen(settings, "midday")
+
+
+def prayer_book_passage(date):
+    """Which of the three passages the 2019 Prayer Book's turn through the week gives."""
+    weekday = date.weekday()
+    if weekday in (0, 3, 6):
+        return JOHN
+    if weekday in (1, 4):
+        return CORINTHIANS
+    return MALACHI
+
+
+def aelfric_passage(date):
+    """Which of the three passages the Saint Aelfric Customary appoints for the day of the week."""
+    weekday = date.weekday()
+    if weekday in (5, 6):
+        return JOHN
+    if weekday in (0, 1, 2):
+        return CORINTHIANS
+    return MALACHI
+
+
+def short_passage(settings, date):
+    """The printed passage for the day: by the Customary's division unless the 2019 Prayer Book's own is chosen."""
+    if chosen(settings) == PRAYER_BOOK:
+        return prayer_book_passage(date)
+    return aelfric_passage(date)
+
+
+@lru_cache(maxsize=1)
+def _aelfric_table():
+    return json.loads(AELFRIC_FILE.read_text(encoding="utf-8"))
+
+
+def aelfric_supplement(date):
+    """The Supplemental Lectionary's passages for ``date`` ("I Esdras 1:46-58"), or []."""
+    table = _aelfric_table()
+    offset = (date - easter(date.year)).days
+    for name, days in MOVEABLE.items():
+        if days == offset:
+            return [table["moveable"][name]["passage"]]
+    entry = table["dates"].get(date.strftime("%m-%d"))
+    return [entry["passage"]] if entry else []
+
+
+def supplementary(settings, date):
+    """The supplementary passages for the day, by the lectionary chosen, or []."""
+    choice = chosen(settings)
+    if choice == SUPPLEMENT_1979:
+        return lectionary_1979.midday(date)
+    if choice == AELFRIC_SUPPLEMENT:
+        return aelfric_supplement(date)
+    return []
+
+
+def all_aelfric_passages():
+    table = _aelfric_table()
+    seen = set()
+    for entry in list(table["dates"].values()) + list(table["moveable"].values()):
+        if entry["passage"] not in seen:
+            seen.add(entry["passage"])
+            yield entry["passage"]

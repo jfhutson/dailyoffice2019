@@ -37,7 +37,7 @@ from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
 from churchcal.calculations import get_calendar_date, get_church_year
 from churchcal.models import Commemoration
-from office import audio_builds, lectionary_1979, midday_psalms, response_cache
+from office import audio_builds, lectionary_1979, midday_psalms, midday_readings, response_cache
 from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
@@ -2595,13 +2595,11 @@ class MiddayPsalms(Module):
 class MiddayScripture(ReadingModule):
     name = "Scripture"
 
-    def supplementary_1979(self):
-        """The 1979 lectionary's supplementary Midday passages for the day, if it is chosen."""
-        if lectionary_1979.chosen(self.office.settings, "midday") != lectionary_1979.MIDDAY_SUPPLEMENT:
-            return []
-        return lectionary_1979.midday(self.office.date.date)
+    def supplementary(self):
+        """The supplementary Midday passages for the day (1979 or Saint Aelfric Customary), if one is chosen."""
+        return midday_readings.supplementary(self.office.settings, self.office.date.date)
 
-    def supplementary_1979_lines(self, passages):
+    def supplementary_lines(self, passages):
         texts = {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
         lines = [Line("The Reading", "heading")]
         for passage in passages:
@@ -2622,21 +2620,22 @@ class MiddayScripture(ReadingModule):
         return lines
 
     def get_scripture(self):
-        if self.office.date.date.weekday() in [0, 3, 6]:
+        passage = midday_readings.short_passage(self.office.settings, self.office.date.date)
+        if passage == midday_readings.JOHN:
             return {
                 "sentence": "Jesus said, “Now is the judgment of this world; now will the ruler of this world be cast out. And I, when I am lifted up from the earth, will draw all people to myself.”",
                 "traditional": "Jesus said, “Now is the judgment of this world: now shall the prince of this world be cast out. And I, if I be lifted up from the earth, will draw all men unto me.”",
                 "citation": "JOHN 12:31-32",
             }
 
-        if self.office.date.date.weekday() in [1, 4]:
+        if passage == midday_readings.CORINTHIANS:
             return {
                 "sentence": "If anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come. All this is from God, who through Christ reconciled us to himself and gave us the ministry of reconciliation.",
                 "traditional": "If any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new. And all things are of God, who hath reconciled us to himself by Jesus Christ, and hath given to us the ministry of reconciliation.",
                 "citation": "2 CORINTHIANS 5:17-18",
             }
 
-        if self.office.date.date.weekday() in [2, 5]:
+        if passage == midday_readings.MALACHI:
             return {
                 "sentence": "From the rising of the sun to its setting my name will be great among the nations, and in every place incense will be offered to my name, and a pure offering. For my name will be great among the nations, says the Lord of Hosts.",
                 "traditional": "From the rising of the sun even unto the going down of the same my name shall be great among the Gentiles; and in every place incense shall be offered unto my name, and a pure offering: for my name shall be great among the heathen, saith the Lord of hosts.",
@@ -2644,9 +2643,9 @@ class MiddayScripture(ReadingModule):
             }
 
     def get_lines(self):
-        passages = self.supplementary_1979()
+        passages = self.supplementary()
         if passages:
-            return self.supplementary_1979_lines(passages)
+            return self.supplementary_lines(passages)
         scripture = self.get_scripture()
         language_style = self.office.settings["language_style"]
         field = "traditional" if language_style == "traditional" else "sentence"
