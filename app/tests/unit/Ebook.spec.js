@@ -510,15 +510,19 @@ describe('drop caps in the e-book', () => {
         initialsFont: font,
       })
     );
-    expect(files['OEBPS/fonts/JunicodeLombardic.woff']).toEqual(font);
+    // TrueType, the one embedded format Send to Kindle keeps.
+    expect(files['OEBPS/fonts/JunicodeLombardic.ttf']).toEqual(font);
     expect(strFromU8(files['OEBPS/content.opf'])).toContain(
-      'href="fonts/JunicodeLombardic.woff" media-type="font/woff"'
+      'href="fonts/JunicodeLombardic.ttf" media-type="font/ttf"'
+    );
+    expect(strFromU8(files['OEBPS/style.css'])).toContain(
+      "url(fonts/JunicodeLombardic.ttf) format('truetype')"
     );
     expect(strFromU8(files['OEBPS/style.css'])).toContain('@font-face');
     const plain = unzipSync(
       buildEpub({ title: 'T', offices: ['Morning Prayer'], pages: [page] })
     );
-    expect(plain['OEBPS/fonts/JunicodeLombardic.woff']).toBeUndefined();
+    expect(plain['OEBPS/fonts/JunicodeLombardic.ttf']).toBeUndefined();
     expect(strFromU8(plain['OEBPS/style.css'])).not.toContain('@font-face');
   });
 });
