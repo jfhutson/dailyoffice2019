@@ -367,5 +367,12 @@ class PicturesTests(TestCase):
         second.save()
         self.assertEqual(len(CommemorationSerializer().get_images(self.commemoration)), 1)
 
+    def test_api_shows_pictures_for_copies_made_by_the_calendar(self):
+        # A feast moved to another day, or kept as an eve, is a copy with no pk.
+        self.picture("Q212647", subject="Timothy", approved=True)
+        copy = self.commemoration.copy()
+        self.assertIsNone(copy.pk)
+        self.assertEqual([i["subject"] for i in CommemorationSerializer().get_images(copy)], ["Timothy"])
+
     def test_no_pictures_for_objects_without_them(self):
         self.assertEqual(CommemorationSerializer().get_images(SimpleNamespace(name="Feria")), [])

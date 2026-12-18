@@ -4,7 +4,7 @@ import re
 from django.db.models.query_utils import Q
 from rest_framework import serializers
 
-from churchcal.models import Commemoration
+from churchcal.models import Commemoration, CommemorationImage
 
 
 class RankSerializer(serializers.Serializer):
@@ -68,8 +68,15 @@ class CommemorationSerializer(serializers.Serializer):
     #     return re.sub(r'\[(\d+)\]', replace_match, text)
 
     def get_images(self, obj):
-        manager = getattr(obj, "images", None)
-        if manager is None or not getattr(obj, "pk", None):
+        if getattr(obj, "images", None) is None:
+            return []
+        # The calendar hands over copies of a commemoration (moved to another day, or as
+        # the eve of a feast: see BaseModel.copy) with no pk, keeping it in original_pk.
+        if getattr(obj, "pk", None):
+            pictures = obj.images.all()
+        elif getattr(obj, "original_pk", None):
+            pictures = CommemorationImage.objects.filter(commemoration_id=obj.original_pk)
+        else:
             return []
         return [
             {
@@ -82,7 +89,7 @@ class CommemorationSerializer(serializers.Serializer):
                 "source_url": picture.source_url,
                 "credit": picture.credit,
             }
-            for picture in manager.all()
+            for picture in pictures
             if picture.approved and picture.image
         ]
 
