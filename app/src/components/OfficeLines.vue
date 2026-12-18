@@ -90,6 +90,7 @@ import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
 import { displayState } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials, officeDropCapLines } from '@/helpers/dropCap';
+import { markCrossLines } from '@/helpers/signOfTheCross';
 import {
   guessedDropCapLines,
   serverMarksNoDropCaps,
@@ -176,7 +177,10 @@ function withGuesses(opening, lines, name) {
 // helpers/dropCap.js).
 const shownModules = computed(() =>
   props.modules.map((module) => {
-    const lines = module.lines.filter((l) => l.line_type !== 'speaker');
+    const lines = markCrossLines(
+      module.lines.filter((l) => l.line_type !== 'speaker'),
+      module.name
+    );
     return {
       name: module.name,
       lines,
