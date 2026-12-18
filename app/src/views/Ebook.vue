@@ -122,6 +122,7 @@ import {
 } from '@/helpers/ebook';
 import { monthUrl } from '@/offline/urls';
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
+import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
 import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
 import { displayState } from '@/helpers/displayPreferences';
@@ -245,17 +246,24 @@ async function build() {
       http: axios,
       settings,
       extraCollects: await extraCollects(),
-      // TEST SITE ONLY (helpers/lectionary1979Fallback.js): the lectionary
-      // settings the live server doesn't have yet, as the office page does.
+      // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
+      // helpers/kjvParagraphsFallback.js): the lectionary settings and KJV
+      // paragraphs the live server doesn't have yet, as the office page does.
       transform: async (item, data) => {
-        const modules = await withLectionary1979(data?.modules, {
+        const apiUrl = import.meta.env.VITE_API_URL;
+        const lectionary = await withLectionary1979(data?.modules, {
           office: item.serviceType === 'office' ? item.office : null,
           date: item.date,
           settings,
-          apiUrl: import.meta.env.VITE_API_URL,
+          apiUrl,
           available: store.state.availableSettings,
           calendarDay: data?.calendar_day,
         });
+        const modules =
+          (await withKjvParagraphs(lectionary || data?.modules, {
+            settings,
+            apiUrl,
+          })) || lectionary;
         return modules ? { ...data, modules } : data;
       },
       render: (item, data) =>

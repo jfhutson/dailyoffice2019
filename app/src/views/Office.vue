@@ -161,6 +161,7 @@
 
 <script>
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
+import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
 // @ is an alias to /src
 import { defineAsyncComponent } from 'vue';
 import Loading from '@/components/Loading.vue';
@@ -440,17 +441,27 @@ export default {
       this.networkError = false;
       this.setDocumentTitle();
       this.modules = data.data.modules;
-      // TEST SITE ONLY (helpers/lectionary1979Fallback.js).
+      // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
+      // helpers/kjvParagraphsFallback.js).
+      const apiUrl = import.meta.env.VITE_API_URL;
       withLectionary1979(this.modules, {
         office: this.serviceType === 'office' ? this.office : null,
         date: this.calendarDate,
         settings,
-        apiUrl: import.meta.env.VITE_API_URL,
+        apiUrl,
         available: this.$store.state.availableSettings,
         calendarDay: data.data.calendar_day,
-      }).then((modules) => {
-        if (modules && current()) this.modules = modules;
-      });
+      })
+        .then(async (modules) => {
+          const broken = await withKjvParagraphs(modules || data.data.modules, {
+            settings,
+            apiUrl,
+          });
+          return broken || modules;
+        })
+        .then((modules) => {
+          if (modules && current()) this.modules = modules;
+        });
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);
       this.error = false;
