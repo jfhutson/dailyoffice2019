@@ -693,10 +693,11 @@ span.initial { font-family: 'Junicode Lombardic', serif; }
 
 // The woodcut initials that open the psalms (public domain), embedded only
 // when the book has drop caps. Each is a block from the baseline to the cap
-// height: two lines tall, beside a psalm's first verse.
+// height: three lines tall, beside a psalm's first verse, where the Lombardic
+// initials are two, as in the app.
 const WOODCUT_FONT_FACE = `/* Woodcut initials traced from Henry Shaw, Alphabets, Numerals & Devices of the Middle Ages (1843). Public domain. */
 @font-face { font-family: 'Shaw Woodcut'; src: url(fonts/ShawWoodcut.ttf) format('truetype'); }
-span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif; font-size: 3.6em; line-height: 0.75; margin: 0.05em 0.15em 0 0; }
+span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif; font-size: 5.9em; line-height: 0.75; margin: 0.1em 0.15em 0 0; }
 `;
 
 const STYLE = `
@@ -732,7 +733,7 @@ span.sc { font-size: 0.78em; }
 nav ol { list-style-type: none; padding-left: 1em; }
 p.drop-cap { text-indent: 0; margin-left: 0; }
 p.drop-cap::first-line { font-variant: small-caps; }
-span.initial { float: left; font-size: 3.3em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
+span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
 /* The initial that opens the preces is raised: it stands on the line and rises
    above it (line-height 0), so a one-line versicle keeps its response close. */
 p.versicle span.initial { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
