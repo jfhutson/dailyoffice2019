@@ -150,7 +150,7 @@ describe('1979 lectionary stand-in', () => {
       'aelfric-supplement',
       '1979-supplement',
     ]);
-    expect(added[4].options[3].description).toContain('entire Bible');
+    expect(added[4].options[3].description).toContain('complete the Bible');
     expect(added[4].options[3].description).toContain(
       'href="/midday-supplement-1979"'
     );

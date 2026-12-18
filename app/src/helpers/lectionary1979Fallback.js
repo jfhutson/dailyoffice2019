@@ -639,17 +639,17 @@ const SETTINGS = [
       [
         'Saint Aelfric Customary, by the Week',
         'aelfric-week',
-        'The three short passages printed in Midday Prayer in the 2019 Book of Common Prayer, divided across the week as the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a> directs: John 12:31-32 on Saturday and Sunday, 2 Corinthians 5:17-18 from Monday to Wednesday, and Malachi 1:11 on Thursday and Friday',
+        'The three printed passages, divided across the week as in the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>',
       ],
       [
         'Saint Aelfric Customary Supplemental Lectionary',
         'aelfric-supplement',
-        'The Supplemental Lectionary of the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>: a reading for each date, with lessons for the chief holy days, from the books and chapters that the Daily Office Lectionary of the 2019 Book of Common Prayer leaves out, among them much of the Apocrypha. Days without one take the three short passages divided across the week as the Customary directs.',
+        'A reading for each day from the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>, read beside the 2019 lectionary',
       ],
       [
         'Midday Supplement to the 1979 Lectionary',
         '1979-supplement',
-        'Readings, Monday to Saturday, of every part of the Bible and the Apocrypha that the 1979 Daily Office Lectionary leaves out, so that, read beside it at Morning and Evening Prayer, you read the entire Bible in two years (<a href="/midday-supplement-1979">see the readings</a>). Sundays, and the few days without a supplementary reading, take the three short passages divided across the week as the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a> directs.',
+        '<a href="/midday-supplement-1979">Readings</a> that complete the Bible beside the 1979 lectionary',
       ],
     ],
   ],
@@ -662,12 +662,12 @@ const SETTINGS = [
       [
         '2019 Prayer Book',
         '2019',
-        'The four psalms printed in Midday Prayer in the 2019 Book of Common Prayer (Psalms 119:105-112, 121, 124 and 126), every day',
+        'Psalms 119:105-112, 121, 124 and 126 every day, as printed in Midday Prayer',
       ],
       [
         'Saint Aelfric Customary',
         'aelfric',
-        'A two-week cycle from the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>: in Advent, Lent and on Ember and Rogation Days, Psalm 119 by sections with Psalm 19, and Psalms 124 and 126 on Sundays; at Christmas, Easter and Whitsun and on Principal Feasts and Holy Days, the Psalms of Ascent (120 to 133); at other times, one psalm a day from Midday Prayer, or Psalm 67, 130 or 19',
+        'A two-week cycle by season, from the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>',
       ],
     ],
   ],
