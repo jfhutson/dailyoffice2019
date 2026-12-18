@@ -126,12 +126,12 @@ import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
 import { displayState } from '@/helpers/displayPreferences';
 
-// With drop caps on, the book embeds the Lombardic capitals the app uses, as
-// TrueType, the one format Kindle takes.
-async function loadInitialsFont() {
+// With drop caps on, the book embeds the Lombardic capitals and the psalms'
+// woodcut initials the app uses, as TrueType, the one format Kindle takes.
+async function loadFont(file) {
   try {
     const response = await window.fetch(
-      `${import.meta.env.BASE_URL}assets/fonts/JunicodeLombardic.ttf`
+      `${import.meta.env.BASE_URL}assets/fonts/${file}`
     );
     if (!response.ok) return null;
     return new Uint8Array(await response.arrayBuffer());
@@ -268,9 +268,12 @@ async function build() {
       title: 'Daily Office',
       season: chosenSeason.title,
     }).catch(() => null);
-    const initialsFont = displayState.dropCaps
-      ? await loadInitialsFont()
-      : null;
+    const [initialsFont, woodcutFont] = displayState.dropCaps
+      ? await Promise.all([
+          loadFont('JunicodeLombardic.ttf'),
+          loadFont('ShawWoodcut.ttf'),
+        ])
+      : [null, null];
     const bytes = buildEpub({
       title: `The Daily Office: ${chosenSeason.title}`,
       subtitle: `${seasonDates(chosenSeason)}. From the Book of Common Prayer (2019)`,
@@ -280,6 +283,7 @@ async function build() {
       language,
       cover,
       initialsFont,
+      woodcutFont,
     });
     book.value = {
       bytes,
