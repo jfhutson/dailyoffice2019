@@ -131,8 +131,9 @@ describe('1979 lectionary stand-in', () => {
         ['alternative_lectionaries', 10, 31],
         ['morning_prayer_lectionary', 11, 32],
         ['midday_prayer_lectionary', 12, 33],
-        ['evening_prayer_lectionary', 13, 34],
-        ['lectionary_1979_psalms', 14, 35],
+        ['midday_prayer_psalms', 13, 36],
+        ['evening_prayer_lectionary', 14, 34],
+        ['lectionary_1979_psalms', 15, 35],
       ]
     );
     // The Psalter Cycle is the server's own.
@@ -148,6 +149,10 @@ describe('1979 lectionary stand-in', () => {
       '1979-supplement',
     ]);
     expect(added[4].options[1].description).toContain('entire Bible');
+    expect(added[5].options.map((o) => o.value)).toEqual(['2019', 'aelfric']);
+    expect(added[5].options[1].description).toContain(
+      'https://saint-aelfric-customary.org/customary-midday-prayer/'
+    );
     expect(serverHasLectionary(added)).toBe(false);
     const server = [
       psalter,
@@ -377,6 +382,66 @@ describe('1979 lectionary stand-in', () => {
         date: new Date(2026, 11, 17),
         settings: { ...settings, midday_prayer_lectionary: '2019' },
         available: [],
+      })
+    ).toBeNull();
+  });
+
+  it('swaps the Midday psalms for the Saint Aelfric Customary', async () => {
+    const fetch = vi.fn(async (url) => ({
+      ok: true,
+      json: async () => ({
+        latin_title: 'Domine, quid multiplicati',
+        verses: [1, 2, 3, 20].map((number) => ({
+          number,
+          first_half: `First ${url.match(/psalms\/(\d+)/)[1]}:${number}`,
+          second_half: 'second',
+        })),
+      }),
+    }));
+    window.fetch = fetch;
+    const gloria = { content: 'Glory be to the Father, and to the Son' };
+    const modules = [
+      {
+        name: 'Psalms',
+        lines: [{ content: 'The Psalms' }, { content: 'Psalm 121' }, gloria],
+      },
+      { name: 'Scripture', lines: [{ content: 'JOHN 12:31-32' }] },
+    ];
+    const settings = {
+      alternative_lectionaries: 'on',
+      midday_prayer_psalms: 'aelfric',
+    };
+    const options = {
+      office: 'midday_prayer',
+      date: new Date(2026, 10, 30), // Monday, Week I of Advent
+      settings,
+      apiUrl: 'https://api.example/',
+      available: [],
+      calendarDay: { commemorations: [{ rank: { name: 'ADVENT_FERIA' } }] },
+    };
+    const swapped = await withLectionary1979(modules, options);
+    const lines = swapped[0].lines.map((l) => l.content);
+    expect(lines[0]).toBe('The Psalms');
+    expect(lines[1]).toBe('Psalm 19');
+    expect(lines).toContain('First 19:1 *');
+    expect(lines.at(-1)).toBe(gloria.content);
+    expect(swapped[1]).toBe(modules[1]);
+    // Andrew the Apostle: the Psalms of Ascent.
+    const feast = await withLectionary1979(modules, {
+      ...options,
+      calendarDay: { commemorations: [{ rank: { name: 'HOLY_DAY' } }] },
+    });
+    expect(feast[0].lines[1].content).toBe('Psalm 121');
+    expect(
+      await withLectionary1979(modules, {
+        ...options,
+        settings: { ...settings, alternative_lectionaries: 'off' },
+      })
+    ).toBeNull();
+    expect(
+      await withLectionary1979(modules, {
+        ...options,
+        settings: { ...settings, midday_prayer_psalms: '2019' },
       })
     ).toBeNull();
   });

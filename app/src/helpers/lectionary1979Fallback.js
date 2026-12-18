@@ -4,8 +4,9 @@
   which doesn't have it yet. Until it does, this adds the settings in the app
   (Alternative Lectionaries and the lectionary for each office) and swaps the
   psalms and lessons of Morning and Evening Prayer after the office loads, and
-  the supplementary readings of Midday Prayer. The Bible text comes from the
-  live server's passage API (api/v1/bible/<passage>/<version>) in the chosen
+  the supplementary readings and the psalms (middayPsalmsFallback.js, for
+  the Midday Prayer Psalms setting) of Midday Prayer. The Bible text comes from
+  the live server's passage API (api/v1/bible/<passage>/<version>) in the chosen
   translation, falling back as the server's own readings do; the ESV, from the
   server's ESV files, includes the Apocrypha. Holy days follow the BCP 2019 calendar sent with the
   office, with its precedence and transfers. Once the server sends the
@@ -13,6 +14,7 @@
 */
 import data from '../../../site/office/data/lectionary_1979.json';
 import middayData from '../../../site/office/data/midday_1979.json';
+import { middayPsalms } from './middayPsalmsFallback';
 
 const DAY_NAMES = [
   'Sunday',
@@ -634,6 +636,24 @@ const SETTINGS = [
       ],
     ],
   ],
+  // As in office/migrations/0041_midday_prayer_psalms.py.
+  [
+    'midday_prayer_psalms',
+    'Midday Prayer Psalms',
+    'The psalms at Midday Prayer.',
+    [
+      [
+        '2019 Prayer Book',
+        '2019',
+        'The four psalms printed in Midday Prayer in the 2019 Book of Common Prayer (Psalms 119:105-112, 121, 124 and 126), every day',
+      ],
+      [
+        'Saint Aelfric Customary',
+        'aelfric',
+        'A two-week cycle from the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>: in Advent, Lent and on Ember and Rogation Days, Psalm 119 by sections with Psalm 19, and Psalms 124 and 126 on Sundays; at Christmas, Easter and Whitsun and on Principal Feasts and Holy Days, the Psalms of Ascent (120 to 133); at other times, one psalm a day from Midday Prayer, or Psalm 67, 130 or 19',
+      ],
+    ],
+  ],
   [
     'evening_prayer_lectionary',
     'Evening Prayer Lectionary',
@@ -659,6 +679,15 @@ const SETTINGS = [
   ],
 ];
 
+const STRING_ORDER = [
+  'alternative_lectionaries',
+  'morning_prayer_lectionary',
+  'midday_prayer_lectionary',
+  'evening_prayer_lectionary',
+  'lectionary_1979_psalms',
+  'midday_prayer_psalms',
+];
+
 export function withLectionarySettings(available) {
   if (!Array.isArray(available) || serverHasLectionary(available)) {
     return available;
@@ -682,7 +711,8 @@ export function withLectionarySettings(available) {
       description,
       // After the other Daily Office settings, as the migration places them.
       order: order + 1 + index,
-      setting_string_order: stringOrder + 1 + index,
+      // Midday Prayer Psalms came later: appended, so older links still read.
+      setting_string_order: stringOrder + 1 + STRING_ORDER.indexOf(name),
       ui_category: null,
       ui_priority: null,
       ui_keywords: [],
@@ -1108,6 +1138,23 @@ async function withMidday1979(modules, date, settings, apiUrl) {
   return modules.map((m) => (m === module ? { ...m, lines } : m));
 }
 
+// The Midday Prayer Psalms setting (middayPsalmsFallback.js).
+async function withMiddayPsalms(modules, date, settings, apiUrl, calendarDay) {
+  const psalms = middayPsalms(settings, isoDate(date), calendarDay);
+  const module = modules.find((m) => m.name === 'Psalms');
+  if (!psalms || !module) return null;
+  const gloria = module.lines.findIndex((l) =>
+    /^Glory be to the Father/.test(l.content || '')
+  );
+  const tail = gloria > 0 ? module.lines.slice(gloria) : [];
+  const lines = [
+    line('The Psalms', 'heading'),
+    ...(await psalmLines(psalmList(psalms.split(',')), settings, apiUrl)),
+    ...tail,
+  ];
+  return modules.map((m) => (m === module ? { ...m, lines } : m));
+}
+
 const psalmCache = new Map();
 async function psalm(number, apiUrl) {
   if (!psalmCache.has(number)) {
@@ -1164,7 +1211,20 @@ export async function withLectionary1979(
 ) {
   if (serverHasLectionary(available)) return null;
   if (office === 'midday_prayer' && Array.isArray(modules)) {
-    return withMidday1979(modules, date, settings, apiUrl);
+    const withPsalms = await withMiddayPsalms(
+      modules,
+      date,
+      settings,
+      apiUrl,
+      calendarDay
+    );
+    const withReading = await withMidday1979(
+      withPsalms || modules,
+      date,
+      settings,
+      apiUrl
+    );
+    return withReading || withPsalms;
   }
   const which = { morning_prayer: 'mp', evening_prayer: 'ep' }[office];
   if (!which || !Array.isArray(modules)) return null;
