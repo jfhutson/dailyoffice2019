@@ -43,7 +43,7 @@ const utc = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
 const addDays = (date, n) => new Date(date.getTime() + n * DAY);
 const days = (a, b) => Math.round((a - b) / DAY);
 
-function easter(year) {
+export function easter(year) {
   const a = year % 19;
   const b = Math.floor(year / 100);
   const c = year % 100;

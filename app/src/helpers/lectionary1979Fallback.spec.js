@@ -146,9 +146,17 @@ describe('1979 lectionary stand-in', () => {
     ]);
     expect(added[4].options.map((o) => o.value)).toEqual([
       '2019',
+      'aelfric-week',
+      'aelfric-supplement',
       '1979-supplement',
     ]);
-    expect(added[4].options[1].description).toContain('entire Bible');
+    expect(added[4].options[3].description).toContain('entire Bible');
+    expect(added[4].options[3].description).toContain(
+      'href="/midday-supplement-1979"'
+    );
+    expect(added[4].options[1].description).toContain(
+      'saint-aelfric-customary.org'
+    );
     expect(added[5].options.map((o) => o.value)).toEqual(['2019', 'aelfric']);
     expect(added[5].options[1].description).toContain(
       'https://saint-aelfric-customary.org/customary-midday-prayer/'
@@ -384,6 +392,84 @@ describe('1979 lectionary stand-in', () => {
         available: [],
       })
     ).toBeNull();
+  });
+
+  it('reads the Customary at Midday', async () => {
+    const fetch = vi.fn(async (url) =>
+      url.includes('/esv_xml')
+        ? {
+            ok: true,
+            json: async () => ({ html: '<p>O death</p>', text: 'O death' }),
+          }
+        : { ok: false, status: 502 }
+    );
+    window.fetch = fetch;
+    const john = [
+      { content: 'The Reading', line_type: 'heading' },
+      { content: 'Jesus said', line_type: 'leader', drop_cap: true },
+      { content: 'JOHN 12:31-32', line_type: 'citation' },
+      { content: 'The Word of the Lord', line_type: 'leader_dialogue' },
+    ];
+    const modules = [{ name: 'Scripture', lines: john }];
+    const options = (date, choice, extra = {}) => ({
+      office: 'midday_prayer',
+      date,
+      settings: {
+        alternative_lectionaries: 'on',
+        midday_prayer_lectionary: choice,
+        bible_translation: 'esv',
+        ...extra,
+      },
+      apiUrl: 'https://api.example/',
+      available: [],
+    });
+    // Monday: 2 Corinthians by the week, where the server reads John.
+    const week = await withLectionary1979(
+      modules,
+      options(new Date(2026, 11, 21), 'aelfric-week')
+    );
+    expect(week[0].lines.map((l) => l.content)).toEqual([
+      'The Reading',
+      expect.stringMatching(/^If anyone is in Christ/),
+      '2 CORINTHIANS 5:17-18',
+      'The Word of the Lord',
+    ]);
+    expect(week[0].lines[1].drop_cap).toBe(true);
+    const traditional = await withLectionary1979(
+      modules,
+      options(new Date(2026, 11, 21), 'aelfric-week', {
+        language_style: 'traditional',
+      })
+    );
+    expect(traditional[0].lines[1].content).toMatch(/^If any man be/);
+    // Sunday: John either way.
+    expect(
+      await withLectionary1979(
+        modules,
+        options(new Date(2026, 11, 20), 'aelfric-week')
+      )
+    ).toBeNull();
+    // The Supplemental Lectionary on 22 December.
+    const supplement = await withLectionary1979(
+      modules,
+      options(new Date(2026, 11, 22), 'aelfric-supplement')
+    );
+    expect(fetch).toHaveBeenCalledWith(
+      'https://api.example/api/v1/bible/Sirach%2041/esv_xml'
+    );
+    expect(supplement[0].lines[1].content).toBe('Sirach 41');
+    // A blank day (Thursday 31 December) keeps the weekly division.
+    const blank = await withLectionary1979(
+      modules,
+      options(new Date(2026, 11, 31), 'aelfric-supplement')
+    );
+    expect(blank[0].lines[2].content).toBe('MALACHI 1:11');
+    // So does the 1979 supplement without a reading (6 Epiphany 2028).
+    const none1979 = await withLectionary1979(
+      modules,
+      options(new Date(2028, 1, 14), '1979-supplement')
+    );
+    expect(none1979[0].lines[2].content).toBe('2 CORINTHIANS 5:17-18');
   });
 
   it('swaps the Midday psalms for the Saint Aelfric Customary', async () => {

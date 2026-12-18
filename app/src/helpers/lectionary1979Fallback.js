@@ -5,7 +5,8 @@
   (Alternative Lectionaries and the lectionary for each office) and swaps the
   psalms and lessons of Morning and Evening Prayer after the office loads, and
   the supplementary readings and the psalms (middayPsalmsFallback.js, for
-  the Midday Prayer Psalms setting) of Midday Prayer. The Bible text comes from
+  the Midday Prayer Psalms setting; middayReadingsFallback.js for the Saint
+  Aelfric Customary's readings) of Midday Prayer. The Bible text comes from
   the live server's passage API (api/v1/bible/<passage>/<version>) in the chosen
   translation, falling back as the server's own readings do; the ESV, from the
   server's ESV files, includes the Apocrypha. Holy days follow the BCP 2019 calendar sent with the
@@ -15,6 +16,11 @@
 import data from '../../../site/office/data/lectionary_1979.json';
 import middayData from '../../../site/office/data/midday_1979.json';
 import { middayPsalms } from './middayPsalmsFallback';
+import {
+  aelfricPassage,
+  aelfricSupplement,
+  SHORT_PASSAGES,
+} from './middayReadingsFallback';
 
 const DAY_NAMES = [
   'Sunday',
@@ -629,10 +635,21 @@ const SETTINGS = [
         '2019',
         'One of the short passages of Scripture printed in Midday Prayer in the 2019 Book of Common Prayer',
       ],
+      // As in office/migrations/0042_midday_lectionary_aelfric.py.
+      [
+        'Saint Aelfric Customary, by the Week',
+        'aelfric-week',
+        'The three short passages printed in Midday Prayer in the 2019 Book of Common Prayer, divided across the week as the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a> directs: John 12:31-32 on Saturday and Sunday, 2 Corinthians 5:17-18 from Monday to Wednesday, and Malachi 1:11 on Thursday and Friday',
+      ],
+      [
+        'Saint Aelfric Customary Supplemental Lectionary',
+        'aelfric-supplement',
+        'The Supplemental Lectionary of the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>: a reading for each date, with lessons for the chief holy days, from the books and chapters that the Daily Office Lectionary of the 2019 Book of Common Prayer leaves out, among them much of the Apocrypha. Days without one take the three short passages divided across the week as the Customary directs.',
+      ],
       [
         'Midday Supplement to the 1979 Lectionary',
         '1979-supplement',
-        'Readings, Monday to Saturday, of every part of the Bible and the Apocrypha that the 1979 Daily Office Lectionary leaves out, so that, read beside it at Morning and Evening Prayer, you read the entire Bible in two years. Sundays, and the few days without a supplementary reading, keep the usual passage.',
+        'Readings, Monday to Saturday, of every part of the Bible and the Apocrypha that the 1979 Daily Office Lectionary leaves out, so that, read beside it at Morning and Evening Prayer, you read the entire Bible in two years (<a href="/midday-supplement-1979">see the readings</a>). Sundays, and the few days without a supplementary reading, take the three short passages divided across the week as the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a> directs.',
       ],
     ],
   ],
@@ -723,7 +740,7 @@ export function withLectionarySettings(available) {
         description: optionDescription,
         value,
         order: i,
-        abbreviation: 'ABC'[i],
+        abbreviation: 'ABCD'[i],
       })),
     })),
   ];
@@ -1126,15 +1143,47 @@ export function middayPassages(date) {
   return MIDDAY.get(`${yearNumber(date)}|${key[0]}|${key[1]}`) || [];
 }
 
+/*
+  The Midday reading by the Midday Prayer Lectionary (office/midday_readings.py):
+  a supplementary reading of the 1979 lectionary or of the Saint Aelfric
+  Customary, or else, with either of those or the Customary's weekly division,
+  the short passage the Customary appoints for the day of the week.
+*/
 async function withMidday1979(modules, date, settings, apiUrl) {
-  if (chosen(settings, 'midday') !== '1979-supplement') return null;
-  const passages = middayPassages(isoDate(date));
+  const choice = chosen(settings, 'midday');
   const module = modules.find((m) => m.name === 'Scripture');
-  if (!passages.length || !module) return null;
+  if (choice === '2019' || !module) return null;
+  const day = isoDate(date);
+  const passages =
+    choice === '1979-supplement'
+      ? middayPassages(day)
+      : choice === 'aelfric-supplement'
+        ? aelfricSupplement(day)
+        : [];
+  if (!passages.length) return withShortPassage(modules, module, day, settings);
   const lines = [line('The Reading', 'heading')];
   for (const text of passages)
     lines.push(...(await passageLines(text, settings, apiUrl)));
   lines.push(line('A meditation, silent or spoken, may follow.', 'rubric'));
+  return modules.map((m) => (m === module ? { ...m, lines } : m));
+}
+
+// The server's short passage swapped for the one the Customary appoints.
+function withShortPassage(modules, module, day, settings) {
+  const passage = SHORT_PASSAGES[aelfricPassage(day)];
+  const citation = module.lines.findIndex((l) => l.line_type === 'citation');
+  if (citation < 1 || module.lines[citation].content === passage.citation)
+    return null;
+  const text =
+    settings.language_style === 'traditional'
+      ? passage.traditional
+      : passage.sentence;
+  const lines = module.lines.map((l, i) => {
+    if (i === citation - 1) return { ...l, content: text, audio_id: null };
+    if (i === citation)
+      return { ...l, content: passage.citation, audio_id: null };
+    return l;
+  });
   return modules.map((m) => (m === module ? { ...m, lines } : m));
 }
 
