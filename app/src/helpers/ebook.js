@@ -930,7 +930,7 @@ p.versicle span.who { font-family: serif; font-variant: normal; font-weight: nor
 .drop-cap-number { display: none; }
 span.cross { color: #a3201d; font-weight: normal; font-style: normal; font-variant: normal; }
 /* A cross before an initial is centered on the initial's height. */
-p.drop-cap span.cross.leading { float: left; margin: 0.6em 0.25em 0 0; }
+p.drop-cap span.cross.leading { float: left; margin: 0.3em 0.25em 0 0; }
 .day-saints { margin: 0 0 1.4em; padding-bottom: 0.8em; border-bottom: 1px solid #999; }
 .day-saints .saint { margin: 0 0 1em; text-align: center; page-break-inside: avoid; }
 .saint-pictures { text-align: center; }
