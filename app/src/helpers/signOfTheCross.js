@@ -11,11 +11,15 @@
   The places follow Anglo-Catholic custom, which largely keeps that of the
   Sarum and Roman offices. Each is supported by at least one of: the 1960
   Roman Breviary's general rules (nos. 263–265); "The Daily Office" (Fr.
-  Nicholas Alford, ROCOR Western Rite, 2016, following the English Use); and
-  the "Manual of Catholic Worship" (Morehouse, 1934). In contemporary and
-  traditional language:
+  Nicholas Alford, ROCOR Western Rite, 2016, following the English Use); the
+  "Manual of Catholic Worship" (Morehouse, 1934); and the St. Bernard
+  Breviary, which the opening sentence, the cross before "open" at the
+  invitatory, the creed's place and the preces' unmarked second versicle
+  follow. In contemporary and traditional language:
 
-  - the opening sentence of each office, before its first word;
+  - the opening sentence of Scripture of each office, before its first
+    word; not Compline's, a versicle ("The Lord Almighty grant us a
+    peaceful night"), which keeps its cross at "Our help";
   - the opening versicles: "O Lord, open our lips" (a small cross on the
     lips, so the mark stands before "open") and "O God, make speed to save
     us" where it opens the office (Midday, Family Prayer), not where it
@@ -83,7 +87,10 @@ export function withCross(text) {
 
 // The module that holds the office's opening sentence of Scripture. Its
 // words change from day to day, so it is found by name, not by its text.
+// Compline's module of that name opens with a versicle, a dialogue line,
+// which is left unmarked.
 const OPENING_SENTENCE = 'Opening Sentence';
+const SENTENCE_LINE_TYPES = ['leader', 'reader', 'congregation'];
 
 // Marked only where it opens its section, not as the preces' second versicle.
 const ONLY_FIRST = /^O God, make speed to save us/;
@@ -103,7 +110,11 @@ export function markCrossLines(lines, moduleName) {
   const first = lines.findIndex(spoken);
   if (first === -1) return lines;
   return lines.map((line, index) => {
-    if (index === first && moduleName === OPENING_SENTENCE) {
+    if (
+      index === first &&
+      moduleName === OPENING_SENTENCE &&
+      SENTENCE_LINE_TYPES.includes(String(line?.line_type || '').trim())
+    ) {
       return { ...line, cross_first: true };
     }
     if (index > first && ONLY_FIRST.test(String(line?.content ?? ''))) {
