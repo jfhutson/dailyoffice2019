@@ -35,7 +35,7 @@ import SettingRow from '@/components/SettingRow.vue';
 import {
   SETTING_CATEGORIES,
   createNormalizedApiSetting,
-  describedForLectionary,
+  isSettingShown,
   matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
 import { toast } from '@/ui/feedback';
@@ -89,26 +89,30 @@ export default {
     offlineEditing() {
       return !network.online && !this.values;
     },
-    // The Reading Cycle is described for the lectionary chosen.
-    lectionary() {
-      return this.getActiveSettingValue({
-        name: 'daily_office_lectionary',
-        options: [{ value: '2019' }],
-      });
-    },
     normalizedSettings() {
       return (this.availableSettings || [])
         .filter((setting) => setting.site_name === this.site)
         .map((setting) =>
-          createNormalizedApiSetting(
-            describedForLectionary(setting, this.lectionary),
-            (value) => this.persistSettingChange(setting.name, value)
+          createNormalizedApiSetting(setting, (value) =>
+            this.persistSettingChange(setting.name, value)
           )
         );
     },
+    // The value of every setting as chosen now, for the settings that only
+    // show after another choice (isSettingShown).
+    activeValues() {
+      return Object.fromEntries(
+        this.normalizedSettings.map((setting) => [
+          setting.name,
+          this.getActiveSettingValue(setting),
+        ])
+      );
+    },
     filteredSettings() {
-      return this.normalizedSettings.filter((setting) =>
-        matchesSettingSearch(setting, this.searchQuery)
+      return this.normalizedSettings.filter(
+        (setting) =>
+          isSettingShown(setting, this.activeValues) &&
+          matchesSettingSearch(setting, this.searchQuery)
       );
     },
     // Settings grouped by category, in the order the Settings page shows

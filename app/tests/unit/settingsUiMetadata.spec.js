@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildSettingSearchText,
   createNormalizedApiSetting,
-  describedForLectionary,
+  isSettingShown,
   matchesSettingSearch,
   resolveSettingUiMetadata,
 } from '../../src/helpers/settingsUiMetadata';
@@ -99,32 +99,44 @@ it('places alternate Apocrypha readings in Readings and supports discovery', () 
   expect(matchesSettingSearch(setting, 'alternate')).toBe(true);
 });
 
-describe('describedForLectionary', () => {
-  const cycle = {
-    name: 'reading_cycle',
-    description: 'Read through most of the Bible…',
-    options: [
-      { value: '1', name: 'One Year', description: 'Each year.' },
-      { value: '2', name: 'Two Year', description: 'In two years.' },
-    ],
-  };
+describe('isSettingShown', () => {
+  const setting = (name) => ({ name });
 
-  it('keeps the Reading Cycle as it is with the 2019 lectionary', () => {
-    expect(describedForLectionary(cycle, '2019')).toBe(cycle);
+  it('shows the lectionary for each office only with Alternative Lectionaries on', () => {
+    for (const name of [
+      'morning_prayer_lectionary',
+      'midday_prayer_lectionary',
+      'evening_prayer_lectionary',
+    ]) {
+      expect(
+        isSettingShown(setting(name), { alternative_lectionaries: 'off' })
+      ).toBe(false);
+      expect(
+        isSettingShown(setting(name), { alternative_lectionaries: 'on' })
+      ).toBe(true);
+    }
   });
 
-  it('describes the Reading Cycle for the 1979 lectionary', () => {
-    const described = describedForLectionary(cycle, '1979');
-    expect(described.description).toContain('1979 lectionary');
-    expect(described.options.map((o) => [o.value, o.name])).toEqual([
-      ['1', 'Both Offices'],
-      ['2', 'One Office'],
-    ]);
-    expect(cycle.options[0].name).toBe('One Year');
+  it('shows the 1979 psalms only when an office reads the 1979 lectionary', () => {
+    const psalms = setting('lectionary_1979_psalms');
+    const on = { alternative_lectionaries: 'on' };
+    expect(isSettingShown(psalms, on)).toBe(false);
+    expect(
+      isSettingShown(psalms, { ...on, morning_prayer_lectionary: '2019' })
+    ).toBe(false);
+    expect(
+      isSettingShown(psalms, { ...on, evening_prayer_lectionary: '1979-3' })
+    ).toBe(true);
+    expect(
+      isSettingShown(psalms, {
+        alternative_lectionaries: 'off',
+        morning_prayer_lectionary: '1979-2',
+      })
+    ).toBe(false);
   });
 
-  it('leaves other settings alone', () => {
-    const other = { name: 'psalter', options: [] };
-    expect(describedForLectionary(other, '1979')).toBe(other);
+  it('shows every other setting', () => {
+    expect(isSettingShown(setting('psalter'), {})).toBe(true);
+    expect(isSettingShown(setting('alternative_lectionaries'))).toBe(true);
   });
 });

@@ -66,11 +66,6 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 10,
     keywords: ['psalms', 'cycle', 'morning prayer', 'evening prayer'],
   },
-  daily_office_lectionary: {
-    category: 'Readings',
-    priority: 15,
-    keywords: ['lectionary', '1979', 'episcopal', 'two year', 'church year'],
-  },
   reading_cycle: {
     category: 'Readings',
     priority: 20,
@@ -85,6 +80,38 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Readings',
     priority: 35,
     keywords: ['apocrypha', 'alternate', 'deuterocanon', 'first lesson'],
+  },
+  alternative_lectionaries: {
+    category: 'Readings',
+    priority: 36,
+    keywords: [
+      'lectionary',
+      '1979',
+      'episcopal',
+      'church year',
+      'midday',
+      'whole bible',
+    ],
+  },
+  morning_prayer_lectionary: {
+    category: 'Readings',
+    priority: 37,
+    keywords: ['lectionary', '1979', 'three readings', 'two readings'],
+  },
+  midday_prayer_lectionary: {
+    category: 'Readings',
+    priority: 38,
+    keywords: ['lectionary', '1979', 'noonday', 'supplement', 'whole bible'],
+  },
+  evening_prayer_lectionary: {
+    category: 'Readings',
+    priority: 39,
+    keywords: ['lectionary', '1979', 'three readings', 'two readings'],
+  },
+  lectionary_1979_psalms: {
+    category: 'Readings',
+    priority: 40,
+    keywords: ['psalms', '1979', 'psalter'],
   },
   reading_audio: {
     category: 'Audio',
@@ -317,37 +344,28 @@ export function slugifyLabel(value) {
 }
 
 /*
-  The Reading Cycle means something different with the 1979 Daily Office
-  Lectionary, which is already a two-year cycle: whether the day's three
-  readings are divided between the two Offices or all read at one.
+  Settings that only matter after another choice: the lectionary for each
+  office waits for Alternative Lectionaries, and the 1979 psalms for an office
+  that reads the 1979 lectionary. Given the reader's values, each says whether
+  it is shown.
 */
-const READING_CYCLE_1979 = {
-  description:
-    'With the 1979 lectionary, divide the day’s three readings between Morning and Evening Prayer if you pray <strong>both</strong>, or read all three at the <strong>one</strong> Office you pray.',
-  options: {
-    1: {
-      name: 'Both Offices',
-      description:
-        'Two readings at Morning Prayer and two at Evening Prayer, as the 1979 rubric suggests. (Use if you pray <strong>both</strong> Morning and Evening Prayer)',
-    },
-    2: {
-      name: 'One Office',
-      description:
-        'All three of the day’s readings at each Office. (Use if you pray <strong>either</strong> Morning <strong>or</strong> Evening Prayer)',
-    },
-  },
+const usesLectionary1979 = (values) =>
+  ['morning_prayer_lectionary', 'evening_prayer_lectionary'].some((name) =>
+    String(values[name] || '').startsWith('1979')
+  );
+
+const SETTING_CONDITIONS = {
+  morning_prayer_lectionary: (values) =>
+    values.alternative_lectionaries === 'on',
+  midday_prayer_lectionary: (values) =>
+    values.alternative_lectionaries === 'on',
+  evening_prayer_lectionary: (values) =>
+    values.alternative_lectionaries === 'on',
+  lectionary_1979_psalms: (values) =>
+    values.alternative_lectionaries === 'on' && usesLectionary1979(values),
 };
 
-export function describedForLectionary(setting, lectionary) {
-  if (setting.name !== 'reading_cycle' || lectionary !== '1979') {
-    return setting;
-  }
-  return {
-    ...setting,
-    description: READING_CYCLE_1979.description,
-    options: (setting.options || []).map((option) => ({
-      ...option,
-      ...(READING_CYCLE_1979.options[option.value] || {}),
-    })),
-  };
+export function isSettingShown(setting, values = {}) {
+  const condition = SETTING_CONDITIONS[setting.name];
+  return !condition || condition(values || {});
 }
