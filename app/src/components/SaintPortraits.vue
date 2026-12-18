@@ -5,6 +5,7 @@
     :class="{
       'saint-portraits--group': portraits.length > 1,
       'saint-portraits--centered': centered,
+      'saint-portraits--small': small,
     }"
   >
     <figure
@@ -51,6 +52,8 @@ export default {
   props: {
     commemoration: { type: Object, default: null },
     centered: { type: Boolean, default: false },
+    // Smaller, for the office pages.
+    small: { type: Boolean, default: false },
   },
   data() {
     return { failed: [] };
@@ -129,5 +132,30 @@ export default {
   font-variant-caps: all-small-caps;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
+}
+
+/* The office pages: a small picture beside the saint's short life. */
+.saint-portraits--small {
+  gap: 0.5em;
+}
+
+.saint-portraits--small .saint-portraits__figure {
+  max-width: 7.5em;
+}
+
+.saint-portraits--small .saint-portraits__figure img {
+  max-height: 9em;
+}
+
+.saint-portraits--small.saint-portraits--group .saint-portraits__figure {
+  flex: 0 1 5em;
+}
+
+.saint-portraits--small.saint-portraits--group .saint-portraits__figure img {
+  max-height: 6.5em;
+}
+
+.saint-portraits--small .saint-portraits__figure figcaption {
+  font-size: 0.62em;
 }
 </style>

@@ -18,6 +18,7 @@
       v-if="feastCommemoration"
       :commemoration="feastCommemoration"
       centered
+      small
     />
     <p
       v-if="card && card.fast && card.fast.fast_day"
