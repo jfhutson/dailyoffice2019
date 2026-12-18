@@ -13,18 +13,8 @@ AELFRIC_LINK = (
     'rel="noopener noreferrer">Saint Aelfric Customary</a>'
 )
 OPTIONS = [
-    (
-        "2019 Prayer Book",
-        "2019",
-        "The four psalms printed in Midday Prayer in the 2019 Book of Common Prayer (Psalms 119:105-112, 121, 124 and 126), every day",
-    ),
-    (
-        "Saint Aelfric Customary",
-        "aelfric",
-        "A two-week cycle from the "
-        + AELFRIC_LINK
-        + ": in Advent, Lent and on Ember and Rogation Days, Psalm 119 by sections with Psalm 19, and Psalms 124 and 126 on Sundays; at Christmas, Easter and Whitsun and on Principal Feasts and Holy Days, the Psalms of Ascent (120 to 133); at other times, one psalm a day from Midday Prayer, or Psalm 67, 130 or 19",
-    ),
+    ("2019 Prayer Book", "2019", "Psalms 119:105-112, 121, 124 and 126 every day, as printed in Midday Prayer"),
+    ("Saint Aelfric Customary", "aelfric", "A two-week cycle by season, from the " + AELFRIC_LINK),
 ]
 # Shown right below this setting.
 AFTER = "midday_prayer_lectionary"
