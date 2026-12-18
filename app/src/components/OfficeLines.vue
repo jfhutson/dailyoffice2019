@@ -16,6 +16,7 @@
           v-if="line.line_type === 'leader' || line.line_type === 'reader'"
           :line="line"
           :drop-cap="module.dropCaps.has(index)"
+          :woodcut="module.woodcuts.has(index)"
         />
         <OfficeLeaderDialogue
           v-if="line.line_type === 'leader_dialogue'"
@@ -26,6 +27,7 @@
           v-if="line.line_type === 'congregation'"
           :line="line"
           :drop-cap="module.dropCaps.has(index)"
+          :woodcut="module.woodcuts.has(index)"
         />
         <OfficeCongregationDialogue
           v-if="line.line_type === 'congregation_dialogue'"
@@ -89,7 +91,11 @@ import OfficeRubric from '@/components/OfficeRubric.vue';
 import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
 import { displayState } from '@/helpers/displayPreferences';
-import { keepRoomBesideInitials, officeDropCapLines } from '@/helpers/dropCap';
+import {
+  keepRoomBesideInitials,
+  officeDropCapLines,
+  officePsalmOpenings,
+} from '@/helpers/dropCap';
 import { markCrossLines } from '@/helpers/signOfTheCross';
 import {
   guessedDropCapLines,
@@ -174,7 +180,7 @@ function withGuesses(opening, lines, name) {
 
 // Speaker lines are for the audio only. With drop caps on, each psalm,
 // canticle, prayer and set of versicles opens with one (see
-// helpers/dropCap.js).
+// helpers/dropCap.js), a woodcut initial for each psalm.
 const shownModules = computed(() =>
   props.modules.map((module) => {
     const lines = markCrossLines(
@@ -186,6 +192,9 @@ const shownModules = computed(() =>
       lines,
       dropCaps: displayState.dropCaps
         ? withGuesses(officeDropCapLines(lines), lines, module.name)
+        : NO_DROP_CAPS,
+      woodcuts: displayState.dropCaps
+        ? officePsalmOpenings(lines)
         : NO_DROP_CAPS,
     };
   })
