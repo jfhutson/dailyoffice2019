@@ -215,6 +215,27 @@ settings_dict = [
         ],
     },
     {
+        "title": "Midday Prayer Psalms",
+        "name": "midday_prayer_psalms",
+        "help_text": "The psalms at Midday Prayer.",
+        "options": [
+            {
+                "value": "2019",
+                "hide": [],
+                "show": [],
+                "heading": "2019 Prayer Book",
+                "text": "The four psalms printed in Midday Prayer in the 2019 Book of Common Prayer (Psalms 119:105-112, 121, 124 and 126), every day",
+            },
+            {
+                "value": "aelfric",
+                "hide": [],
+                "show": [],
+                "heading": "Saint Aelfric Customary",
+                "text": 'A two-week cycle from the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>: in Advent, Lent and on Ember and Rogation Days, Psalm 119 by sections with Psalm 19, and Psalms 124 and 126 on Sundays; at Christmas, Easter and Whitsun and on Principal Feasts and Holy Days, the Psalms of Ascent (120 to 133); at other times, one psalm a day from Midday Prayer, or Psalm 67, 130 or 19',
+            },
+        ],
+    },
+    {
         "title": "Evening Prayer Lectionary",
         "name": "evening_prayer_lectionary",
         "help_text": "The psalms and readings at Evening Prayer.",

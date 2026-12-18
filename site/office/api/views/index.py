@@ -37,7 +37,7 @@ from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
 from churchcal.calculations import get_calendar_date, get_church_year
 from churchcal.models import Commemoration
-from office import audio_builds, lectionary_1979, response_cache
+from office import audio_builds, lectionary_1979, midday_psalms, response_cache
 from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
@@ -2599,7 +2599,7 @@ class MiddayPsalms(Module):
     name = "Psalms"
 
     def get_lines(self):
-        psalms = "119:105-112,121,124,126"
+        psalms = midday_psalms.psalms(self.office.settings, self.office.date)
         language_style = self.office.settings["language_style"]
         file_name = "gloria_patri_traditional" if language_style == "traditional" else "gloria_patri"
         psalm_style = self.office.settings["psalm_style"]
@@ -4973,6 +4973,11 @@ SETTING_UI_METADATA = {
         "ui_category": "Readings",
         "ui_priority": 38,
         "ui_keywords": ["lectionary", "1979", "midday", "noonday", "supplement", "whole bible"],
+    },
+    "midday_prayer_psalms": {
+        "ui_category": "Readings",
+        "ui_priority": 38.5,
+        "ui_keywords": ["psalms", "midday", "noonday", "aelfric", "customary", "cycle", "psalm 119", "ascent"],
     },
     "evening_prayer_lectionary": {
         "ui_category": "Readings",

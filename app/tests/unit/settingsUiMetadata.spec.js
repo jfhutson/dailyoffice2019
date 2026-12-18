@@ -106,6 +106,7 @@ describe('isSettingShown', () => {
     for (const name of [
       'morning_prayer_lectionary',
       'midday_prayer_lectionary',
+      'midday_prayer_psalms',
       'evening_prayer_lectionary',
     ]) {
       expect(
