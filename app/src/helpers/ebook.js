@@ -285,7 +285,9 @@ function wait(ms, signal) {
 /*
   Download every office in the plan, a few at a time, retrying a failed one
   twice. `render(item, data)` turns each answer into what the book keeps,
-  so a season's worth of API answers is never all in memory at once.
+  so a season's worth of API answers is never all in memory at once. An
+  optional `transform(item, data)` may first change an answer (and return
+  it, or a promise of it), as the office page does after it loads.
 */
 export async function downloadOffices({
   plan,
@@ -293,6 +295,7 @@ export async function downloadOffices({
   settings,
   extraCollects,
   render,
+  transform = null,
   onProgress = () => {},
   signal,
   concurrency = 4,
@@ -331,6 +334,7 @@ export async function downloadOffices({
       let data;
       try {
         data = await fetchOne(item);
+        if (transform) data = await transform(item, data);
       } catch (error) {
         if (signal?.aborted) throw error;
         const failure = new Error(

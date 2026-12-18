@@ -388,6 +388,19 @@ describe('downloading', () => {
     expect(calls[0]).toContain('bible_translation=kjv');
   });
 
+  it('lets the office be changed before it is rendered', async () => {
+    const http = { get: vi.fn().mockResolvedValue({ data: { modules: [] } }) };
+    const plan = planBook([new Date(2027, 0, 1)], ['office/midday_prayer']);
+    const results = await downloadOffices({
+      plan,
+      http,
+      settings: {},
+      transform: async (item, data) => ({ ...data, changed: item.office }),
+      render: (item, data) => data.changed,
+    });
+    expect(results).toEqual(['midday_prayer']);
+  });
+
   it('names the office it could not download', async () => {
     vi.useFakeTimers();
     const http = { get: vi.fn().mockRejectedValue(new Error('offline')) };
