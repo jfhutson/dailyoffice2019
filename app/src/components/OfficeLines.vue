@@ -41,6 +41,7 @@
             index === intercessionsLine
           "
           :date="intercessionsDate"
+          :office="intercessionsOffice"
         />
         <OfficeHymn
           v-if="hymn && moduleIndex === hymnAt && index === hymnLine"
@@ -55,6 +56,7 @@
           intercessionsLine === -1
         "
         :date="intercessionsDate"
+        :office="intercessionsOffice"
       />
       <OfficeHymn
         v-if="hymn && moduleIndex === hymnAt && hymnLine === -1"
@@ -106,18 +108,26 @@ const props = defineProps({
   // The office and its day ({ office, date }), for the office hymn when the
   // reader has turned hymns on. Left out where there is no office hymn.
   hymnFor: { type: Object, default: null },
+  // The office, as a key from OFFICES in helpers/intercessions.js, so each
+  // item shows only in the offices chosen for it.
+  intercessionsOffice: { type: String, default: null },
 });
 
 // Where the reader's intercessions go: in Intercessions, Thanksgivings, and
 // Praise (Morning and Evening Prayer), right after "The Officiant may invite
 // the People to offer intercessions and thanksgivings"; at the end of the
 // Intercessions of Family Prayer; and after the Great Litany when it is said
-// in their place.
+// in their place. Midday Prayer and Compline have no such section; there the
+// list goes after the collects, where the Prayer Book allows free
+// intercessions, that is at the end of the section before the Nunc Dimittis
+// (Compline) or the Dismissal (Midday Prayer).
 const INTERCESSION_HEADINGS = [
   'Intercessions, Thanksgivings, and Praise',
   'Intercessions',
 ];
 const LITANY_HEADINGS = ['The Great Litany', 'The Supplication'];
+// Module names, which stay the same in every language.
+const AFTER_COLLECTS_BEFORE = ['Nunc Dimittis', 'Conclusion'];
 const INVITATION =
   /^The Officiant may invite the People to offer intercessions/;
 
@@ -142,7 +152,13 @@ const intercessionsAt = computed(() => {
   const headings = props.modules.map(headingOf);
   const at = headings.findIndex((h) => INTERCESSION_HEADINGS.includes(h));
   if (at !== -1) return at;
-  return headings.findLastIndex((h) => LITANY_HEADINGS.includes(h));
+  const litany = headings.findLastIndex((h) => LITANY_HEADINGS.includes(h));
+  if (litany !== -1) return litany;
+  for (const name of AFTER_COLLECTS_BEFORE) {
+    const next = props.modules.findIndex((module) => module?.name === name);
+    if (next > 0) return next - 1;
+  }
+  return -1;
 });
 
 const NO_DROP_CAPS = new Set();
