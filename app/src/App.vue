@@ -27,7 +27,10 @@
 </template>
 
 <script>
-import { withLectionarySettings } from '@/helpers/lectionary1979Fallback';
+import {
+  migratedLectionarySettings,
+  withLectionarySettings,
+} from '@/helpers/lectionary1979Fallback';
 import { defineAsyncComponent } from 'vue';
 import { useActiveMeta, useMeta } from 'vue-meta';
 import { useRoute } from 'vue-router';
@@ -141,6 +144,9 @@ export default {
         withLectionarySettings(settingsData.data)
       );
       await this.$store.dispatch('initializeSettings');
+      // TEST SITE ONLY: settings saved by the stand-in's first version.
+      const migrated = migratedLectionarySettings(this.$store.state.settings);
+      if (migrated) await this.$store.dispatch('saveSettings', migrated);
     } catch {
       this.error = network.online
         ? 'There was an error loading the settings. Please try refreshing the page.'

@@ -2,8 +2,8 @@
   TEST SITE ONLY. The 1979 Daily Office Lectionary is a server feature
   (site/office/lectionary_1979.py), but the test site talks to the live server,
   which doesn't have it yet. Until it does, this adds the settings in the app
-  and swaps the psalms and lessons of Morning and Evening Prayer after the
-  office loads, with Bible text from bible-api.com (World English Bible, or
+  (Alternative Lectionaries and the lectionary for each office) and swaps the
+  psalms and lessons of Morning and Evening Prayer after the office loads, with Bible text from bible-api.com (World English Bible, or
   the King James Version when that is chosen), and the supplementary readings
   of Midday Prayer. bible-api.com has no Apocrypha, so those readings show
   their citation only. Holy days follow the BCP 2019 calendar sent with the
@@ -573,73 +573,165 @@ export function psalmList(citations) {
 export function serverHasLectionary(available) {
   return (available || []).some(
     (s) =>
-      s.name === 'daily_office_lectionary' && !s.uuid?.startsWith('test-site-')
+      s.name === 'alternative_lectionaries' && !s.uuid?.startsWith('test-site-')
   );
 }
+
+// As in office/migrations/0040_lectionary_1979.py.
+const OFFICE_OPTIONS = [
+  [
+    '2019 Lectionary',
+    '2019',
+    'The psalms and readings of the 2019 Book of Common Prayer, by the Psalter Cycle and Reading Cycle above',
+  ],
+  [
+    '1979 Lectionary, Two Readings',
+    '1979-2',
+    'The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with two of the day’s three readings, as its rubric directs when both Morning and Evening Prayer are said',
+  ],
+  [
+    '1979 Lectionary, Three Readings',
+    '1979-3',
+    'The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with all three of the day’s readings, for when only one of Morning and Evening Prayer is said',
+  ],
+];
+
+const SETTINGS = [
+  [
+    'alternative_lectionaries',
+    'Alternative Lectionaries',
+    'Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning, Midday and Evening Prayer, each on its own, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer.',
+    [
+      [
+        'Off',
+        'off',
+        'The psalms and readings of the 2019 Book of Common Prayer at every office, as set above',
+      ],
+      ['On', 'on', 'Choose the lectionary for each office below'],
+    ],
+  ],
+  [
+    'morning_prayer_lectionary',
+    'Morning Prayer Lectionary',
+    'The psalms and readings at Morning Prayer.',
+    OFFICE_OPTIONS,
+  ],
+  [
+    'midday_prayer_lectionary',
+    'Midday Prayer Lectionary',
+    'The reading at Midday Prayer.',
+    [
+      [
+        '2019 Prayer Book',
+        '2019',
+        'One of the short passages of Scripture printed in Midday Prayer in the 2019 Book of Common Prayer',
+      ],
+      [
+        'Midday Supplement to the 1979 Lectionary',
+        '1979-supplement',
+        'Readings, Monday to Saturday, of every part of the Bible and the Apocrypha that the 1979 Daily Office Lectionary leaves out, so that, read beside it at Morning and Evening Prayer, you read the entire Bible in two years. Sundays, and the few days without a supplementary reading, keep the usual passage.',
+      ],
+    ],
+  ],
+  [
+    'evening_prayer_lectionary',
+    'Evening Prayer Lectionary',
+    'The psalms and readings at Evening Prayer.',
+    OFFICE_OPTIONS,
+  ],
+  [
+    'lectionary_1979_psalms',
+    'Psalms with the 1979 Lectionary',
+    'The psalms at an office that uses the 1979 lectionary.',
+    [
+      [
+        '1979 Psalms',
+        '1979',
+        'The psalms the 1979 lectionary appoints for the day',
+      ],
+      [
+        'Psalter Cycle',
+        'cycle',
+        'The psalms of the 60- or 30-day Psalter Cycle above',
+      ],
+    ],
+  ],
+];
 
 export function withLectionarySettings(available) {
   if (!Array.isArray(available) || serverHasLectionary(available)) {
     return available;
   }
-  const settings = available.map((s) => ({ ...s }));
-  const psalter = settings.find((s) => s.name === 'psalter');
+  const psalter = available.find((s) => s.name === 'psalter');
   if (!psalter) return available;
-  psalter.description =
-    'During Morning and Evening Prayer, pray through all the Psalms either every <strong>60 days</strong> (fewer psalms per day) or once every <strong>30 days</strong> (more psalms per day), or pray the psalms appointed for each day in the <strong>Daily Office Lectionary of the 1979 Book of Common Prayer</strong>.';
-  psalter.options = [
-    ...psalter.options.map((option) =>
-      ['60', '30'].includes(option.value)
-        ? {
-            ...option,
-            description: `Pray through the psalms once every ${option.value} days, as appointed in the 2019 Book of Common Prayer`,
-          }
-        : option
-    ),
-    {
-      uuid: 'test-site-psalter-1979',
-      name: '1979 Lectionary',
-      description:
-        'Pray the psalms appointed for the day in the Daily Office Lectionary of the 1979 Book of Common Prayer',
-      value: '1979',
-      order: psalter.options.length,
-      abbreviation: 'C',
-    },
+  const daily = available.filter(
+    (s) => s.site === psalter.site && s.setting_type === psalter.setting_type
+  );
+  const order = Math.max(...daily.map((s) => s.order ?? 0));
+  const stringOrder = Math.max(
+    ...available.map((s) => s.setting_string_order || 0)
+  );
+  return [
+    ...available.filter((s) => !s.uuid?.startsWith('test-site-')),
+    ...SETTINGS.map(([name, title, description, options], index) => ({
+      ...psalter,
+      uuid: `test-site-${name}`,
+      name,
+      title,
+      description,
+      // After the other Daily Office settings, as the migration places them.
+      order: order + 1 + index,
+      setting_string_order: stringOrder + 1 + index,
+      ui_category: null,
+      ui_priority: null,
+      ui_keywords: [],
+      ui_help_short: null,
+      options: options.map(([optionName, value, optionDescription], i) => ({
+        uuid: `test-site-${name}-${value}`,
+        name: optionName,
+        description: optionDescription,
+        value,
+        order: i,
+        abbreviation: 'ABC'[i],
+      })),
+    })),
   ];
-  settings.push({
-    ...psalter,
-    uuid: 'test-site-daily-office-lectionary',
-    name: 'daily_office_lectionary',
-    title: 'Daily Office Lectionary',
-    description: 'The readings for Morning and Evening Prayer.',
-    // Directly below the Psalter Cycle.
-    order: (psalter.order ?? 0) + 0.5,
-    setting_string_order:
-      Math.max(...settings.map((s) => s.setting_string_order || 0)) + 1,
-    ui_category: 'Readings',
-    ui_priority: 15,
-    ui_keywords: ['lectionary', '1979', 'episcopal', 'two year', 'church year'],
-    ui_help_short: null,
-    options: [
-      {
-        uuid: 'test-site-lectionary-2019',
-        name: 'The Daily Office Lectionary of the 2019 Book of Common Prayer',
-        description: 'Covers the vast majority of the Bible in two years',
-        value: '2019',
-        order: 0,
-        abbreviation: 'A',
-      },
-      {
-        uuid: 'test-site-lectionary-1979',
-        name: 'The two-year Daily Office Lectionary of the 1979 Book of Common Prayer',
-        description:
-          'Follows the weeks of the church year, with Midday readings that complete the Bible',
-        value: '1979',
-        order: 1,
-        abbreviation: 'B',
-      },
-    ],
-  });
-  return settings;
+}
+
+/*
+  Settings saved with the test site's first version of this stand-in (the
+  1979 lectionary in the Psalter Cycle and a Daily Office Lectionary setting),
+  in the settings that replaced them, or null when there is nothing to move.
+*/
+export function migratedLectionarySettings(settings) {
+  if (!settings) return null;
+  const psalms = settings.psalter === '1979';
+  const readings = settings.daily_office_lectionary === '1979';
+  if (!psalms && !('daily_office_lectionary' in settings)) return null;
+  const next = { ...settings };
+  delete next.daily_office_lectionary;
+  if (psalms) next.psalter = '60';
+  if (readings) {
+    // Its Two Year cycle read all three lessons at each office.
+    const choice = settings.reading_cycle === '2' ? '1979-3' : '1979-2';
+    next.alternative_lectionaries = 'on';
+    next.morning_prayer_lectionary = choice;
+    next.evening_prayer_lectionary = choice;
+    next.midday_prayer_lectionary = '1979-supplement';
+    next.lectionary_1979_psalms = psalms ? '1979' : 'cycle';
+  }
+  return next;
+}
+
+// The lectionary chosen for an office (office/lectionary_1979.py chosen).
+function chosen(settings, office) {
+  if (settings.alternative_lectionaries !== 'on') return '2019';
+  const name = {
+    mp: 'morning_prayer_lectionary',
+    midday: 'midday_prayer_lectionary',
+    ep: 'evening_prayer_lectionary',
+  }[office];
+  return settings[name] || '2019';
 }
 
 const line = (content, line_type, extra = {}) => ({
@@ -915,7 +1007,7 @@ export function middayPassages(date) {
 }
 
 async function withMidday1979(modules, date, settings) {
-  if (settings.daily_office_lectionary !== '1979') return null;
+  if (chosen(settings, 'midday') !== '1979-supplement') return null;
   const passages = middayPassages(isoDate(date));
   const module = modules.find((m) => m.name === 'Scripture');
   if (!passages.length || !module) return null;
@@ -986,10 +1078,10 @@ export async function withLectionary1979(
   }
   const which = { morning_prayer: 'mp', evening_prayer: 'ep' }[office];
   if (!which || !Array.isArray(modules)) return null;
-  const readings = settings.daily_office_lectionary === '1979';
-  const psalms = settings.psalter === '1979';
-  if (!readings && !psalms) return null;
-  const once = settings.reading_cycle === '2';
+  const choice = chosen(settings, which);
+  if (!['1979-2', '1979-3'].includes(choice)) return null;
+  const psalms = settings.lectionary_1979_psalms !== 'cycle';
+  const once = choice === '1979-3';
   const appointedDay = appointed(
     isoDate(date),
     which,
@@ -997,39 +1089,37 @@ export async function withLectionary1979(
     feastsFromCalendar(calendarDay)
   );
   const replaced = modules.map((m) => ({ ...m }));
-  if (readings) {
-    // Sundays and holy days keep the Mass readings when those are chosen
-    // (the server sends a Third Lesson only then).
-    const massDay =
-      settings.lectionary === 'mass-readings' &&
-      replaced.some((m) => m.name === 'Third Reading' && m.lines?.length);
-    for (const [index, name] of [
-      [0, 'First Reading'],
-      [1, 'Second Reading'],
-    ]) {
-      const module = replaced.find((m) => m.name === name);
-      if (!module || massDay) continue;
-      const citation = appointedDay.lessons[index];
-      if (!citation) continue;
-      module.lines = [
-        module.lines[0],
-        ...(await readingLines(citation, settings)),
-      ];
-    }
-    // With the Two Year cycle the Office said once has all three readings.
-    const third = appointedDay.lessons[2];
-    if (third && !massDay) {
-      const lines = [
-        line('The Third Lesson', 'heading'),
-        ...(await readingLines(third, settings)),
-      ];
-      const existing = replaced.find((m) => m.name === 'Third Reading');
-      if (existing) {
-        existing.lines = lines;
-      } else {
-        const after = replaced.findIndex((m) => m.name === 'Second Canticle');
-        replaced.splice(after + 1, 0, { name: 'Third Reading', lines });
-      }
+  // Sundays and holy days keep the Mass readings when those are chosen
+  // (the server sends a Third Lesson only then).
+  const massDay =
+    settings.lectionary === 'mass-readings' &&
+    replaced.some((m) => m.name === 'Third Reading' && m.lines?.length);
+  for (const [index, name] of [
+    [0, 'First Reading'],
+    [1, 'Second Reading'],
+  ]) {
+    const module = replaced.find((m) => m.name === name);
+    if (!module || massDay) continue;
+    const citation = appointedDay.lessons[index];
+    if (!citation) continue;
+    module.lines = [
+      module.lines[0],
+      ...(await readingLines(citation, settings)),
+    ];
+  }
+  // With three readings, the third.
+  const third = appointedDay.lessons[2];
+  if (third && !massDay) {
+    const lines = [
+      line('The Third Lesson', 'heading'),
+      ...(await readingLines(third, settings)),
+    ];
+    const existing = replaced.find((m) => m.name === 'Third Reading');
+    if (existing) {
+      existing.lines = lines;
+    } else {
+      const after = replaced.findIndex((m) => m.name === 'Second Canticle');
+      replaced.splice(after + 1, 0, { name: 'Third Reading', lines });
     }
   }
   if (psalms) {
