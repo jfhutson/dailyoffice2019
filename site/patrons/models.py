@@ -92,7 +92,7 @@ class TextSchedule(TimeStampedModel):
             relative = "{} day{} before".format(abs(self.relative_days), "" if self.relative_days == -1 else "s")
         else:
             relative = "{} day{} after".format(self.relative_days, "" if self.relative_days == 1 else "s")
-        return "{} ET, {}".format(self.time.strftime("%-I:%M %p"), relative)
+        return "{} ET, {}".format("{}:{:%M %p}".format(self.time.hour % 12 or 12, self.time), relative)
 
 
 class PatronalFeast(TimeStampedModel):

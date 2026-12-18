@@ -29,7 +29,7 @@ def date_for_subject(date):
         return "Today"
     week_from_now = now + timedelta(days=6)
     weekday = date.strftime("%a")
-    day = date.strftime("%-d")
+    day = str(date.day)
     ordinal = get_ordinal(int(day))
     if date > week_from_now:
         return "{} {}".format(weekday, ordinal)
