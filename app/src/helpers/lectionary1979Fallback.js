@@ -3,10 +3,11 @@
   (site/office/lectionary_1979.py), but the test site talks to the live server,
   which doesn't have it yet. Until it does, this adds the settings in the app
   (Alternative Lectionaries and the lectionary for each office) and swaps the
-  psalms and lessons of Morning and Evening Prayer after the office loads, with Bible text from bible-api.com (World English Bible, or
-  the King James Version when that is chosen), and the supplementary readings
-  of Midday Prayer. bible-api.com has no Apocrypha, so those readings show
-  their citation only. Holy days follow the BCP 2019 calendar sent with the
+  psalms and lessons of Morning and Evening Prayer after the office loads, and
+  the supplementary readings of Midday Prayer. The Bible text comes from the
+  live server's passage API (api/v1/bible/<passage>/<version>) in the chosen
+  translation, falling back as the server's own readings do; the ESV, from the
+  server's ESV files, includes the Apocrypha. Holy days follow the BCP 2019 calendar sent with the
   office, with its precedence and transfers. Once the server sends the
   setting itself, none of this runs.
 */
@@ -742,35 +743,132 @@ const line = (content, line_type, extra = {}) => ({
   ...extra,
 });
 
-const escapeHtml = (s) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Scripture.BIBLE_TRANSLATIONS and OfficeDay.TRANSLATION_FALLBACKS (office/models.py).
+const BIBLE_TRANSLATIONS = new Set([
+  'esv',
+  'kjv',
+  'rsv',
+  'nrsvce',
+  'nabre',
+  'niv',
+  'nasb',
+  'coverdale',
+  'renewed_coverdale',
+  'cuvs',
+  'cuv',
+  'sigao',
+  'znsigao',
+  'nvi',
+  'rv1960',
+]);
+const TRANSLATION_FALLBACKS = {
+  cuvs: 'znsigao',
+  cuv: 'sigao',
+  esv: 'nrsvce',
+  niv: 'nrsvce',
+  nasb: 'nrsvce',
+  sigao: 'nrsvce',
+  znsigao: 'nrsvce',
+  nvi: 'nrsvce',
+  rv1960: 'nvi',
+};
 
-async function bibleText(passageText, kjv) {
-  const query = passageText
-    .replace(/^(Obadiah|Philemon|II John|III John|Jude) (\d)/, '$1 1:$2')
-    .replace(/^Song of Songs /, 'Song of Solomon ')
-    .replace(/^III /, '3 ')
-    .replace(/^II /, '2 ')
-    .replace(/^I /, '1 ');
-  const url = `https://bible-api.com/${encodeURIComponent(query)}${
-    kjv ? '?translation=kjv' : ''
-  }`;
-  const response = await window.fetch(url);
-  if (!response.ok) throw new Error(`bible-api.com ${response.status}`);
-  const json = await response.json();
-  let html = '<p>';
+/*
+  The passage API's versions to try, in the order the server falls back for its
+  own readings (scripture_translation in office/alternate_readings.py; the
+  import_scripture command fills the KJV's Apocrypha from "av"). The ESV comes
+  from the server's ESV files (esv_xml), which have every book. The other
+  versions are fetched from Bible Gateway or Oremus as they are asked for, and
+  those sites sometimes fail; the server reads its stored copies, so last of all
+  comes the ESV, which is always there.
+*/
+export function bibleSources(translation) {
+  const chosen = String(translation || '').toLowerCase();
+  const t = BIBLE_TRANSLATIONS.has(chosen) ? chosen : 'esv';
+  const order = t === 'kjv' ? ['kjv', 'av'] : [t];
+  order.push(TRANSLATION_FALLBACKS[t] || 'nrsvce', 'nrsvce', 'esv');
+  return [...new Set(order.map((s) => (s === 'esv' ? 'esv_xml' : s)))];
+}
+
+/*
+  A citation such as "Sirach 1:1-10, 18-27" as the passages the server fetches
+  one by one (break_apart_passages in import_scripture): "Sirach 1:1-10",
+  "Sirach 1:18-27".
+*/
+export function citationParts(passageText) {
+  const [, book, rest] = passageText.match(/^(.*?[A-Za-z])\s+(\d.*)$/);
   let chapter = null;
-  for (const v of json.verses) {
-    const number =
-      v.chapter !== chapter && chapter !== null
-        ? `${v.chapter}:${v.verse}`
-        : `${v.verse}`;
-    chapter = v.chapter;
-    html += `<sup class="verse-number">${number}</sup>${escapeHtml(
-      v.text.trim()
-    )} `;
+  return rest.split(/,\s*/).map((piece) => {
+    const text =
+      !piece.includes(':') && chapter ? `${chapter}:${piece}` : piece;
+    const chapters = [...piece.matchAll(/(\d+):/g)];
+    if (chapters.length) chapter = chapters[chapters.length - 1][1];
+    return `${book} ${text}`;
+  });
+}
+
+const passageCache = new Map();
+function fetchPassage(apiUrl, text, source) {
+  const key = `${source}|${text}`;
+  if (!passageCache.has(key)) {
+    const request = window
+      .fetch(`${apiUrl}api/v1/bible/${encodeURIComponent(text)}/${source}`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`${source} ${response.status}`);
+        const json = await response.json();
+        if (!json.text?.trim()) throw new Error(`${source}: no text`);
+        return json.html.trim();
+      });
+    // A failure (Bible Gateway is sometimes down) is tried again next time.
+    request.catch(() => passageCache.delete(key));
+    passageCache.set(key, request);
   }
-  return `${html.trim()}</p>`;
+  return passageCache.get(key);
+}
+
+const VERSE_NUMBER_CLASSES = ['versenum', 'verse-num', 'verse-number'];
+
+/*
+  As ReadingModule.remove_headings_if_needed: verse 1 in place of an opening
+  chapter number (Scripture.without_opening_chapter_number), and no headings
+  unless they are turned on (Scripture.no_headings).
+*/
+export function cleanReading(html, settings) {
+  const doc = new window.DOMParser().parseFromString(
+    `<div>${html}</div>`,
+    'text/html'
+  );
+  const root = doc.body.firstElementChild;
+  for (const tag of root.querySelectorAll('*')) {
+    if (VERSE_NUMBER_CLASSES.some((c) => tag.classList.contains(c))) break;
+    if (tag.classList.contains('chapternum')) {
+      const verse = doc.createElement('sup');
+      verse.className = 'versenum';
+      verse.textContent = '1 ';
+      tag.replaceWith(verse);
+      break;
+    }
+  }
+  if (settings.reading_headings !== 'on') {
+    root.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((h) => h.remove());
+  }
+  return root.innerHTML;
+}
+
+async function bibleText(passageText, settings, apiUrl) {
+  const parts = citationParts(passageText);
+  let error;
+  for (const source of bibleSources(settings.bible_translation)) {
+    try {
+      const html = await Promise.all(
+        parts.map((part) => fetchPassage(apiUrl, part, source))
+      );
+      return cleanReading(html.join(' '), settings);
+    } catch (e) {
+      error = e;
+    }
+  }
+  throw error;
 }
 
 // How the server announces each book (office/utils.py books).
@@ -946,21 +1044,12 @@ export function announcement(passageText) {
   return `A reading from ${name}, beginning with the ${ordinal(Number(chapter))} chapter, the ${ordinal(Number(verse || 1))} verse`;
 }
 
-async function passageLines(text, settings) {
+async function passageLines(text, settings, apiUrl) {
   const book = text.replace(/\s+\d.*$/, '');
   const apocrypha = APOCRYPHA.has(book);
-  const kjv = settings.bible_translation === 'kjv';
-  if (apocrypha) {
-    // bible-api.com has no Apocrypha: the server shows its text.
-    return [
-      line(text, 'subheading'),
-      line(announcement(text), 'reader'),
-      line('The text of this reading is not yet available here.', 'rubric'),
-    ];
-  }
   let body;
   try {
-    body = line(await bibleText(text, kjv), 'html');
+    body = line(await bibleText(text, settings, apiUrl), 'html');
   } catch {
     body = line('The text of this reading could not be loaded.', 'rubric');
   }
@@ -978,10 +1067,11 @@ async function passageLines(text, settings) {
   ];
 }
 
-async function readingLines(citation, settings) {
+async function readingLines(citation, settings, apiUrl) {
   return passageLines(
     passage(citation, settings.reading_length === 'abbreviated'),
-    settings
+    settings,
+    apiUrl
   );
 }
 
@@ -1006,14 +1096,14 @@ export function middayPassages(date) {
   return MIDDAY.get(`${yearNumber(date)}|${key[0]}|${key[1]}`) || [];
 }
 
-async function withMidday1979(modules, date, settings) {
+async function withMidday1979(modules, date, settings, apiUrl) {
   if (chosen(settings, 'midday') !== '1979-supplement') return null;
   const passages = middayPassages(isoDate(date));
   const module = modules.find((m) => m.name === 'Scripture');
   if (!passages.length || !module) return null;
   const lines = [line('The Reading', 'heading')];
   for (const text of passages)
-    lines.push(...(await passageLines(text, settings)));
+    lines.push(...(await passageLines(text, settings, apiUrl)));
   lines.push(line('A meditation, silent or spoken, may follow.', 'rubric'));
   return modules.map((m) => (m === module ? { ...m, lines } : m));
 }
@@ -1074,7 +1164,7 @@ export async function withLectionary1979(
 ) {
   if (serverHasLectionary(available)) return null;
   if (office === 'midday_prayer' && Array.isArray(modules)) {
-    return withMidday1979(modules, date, settings);
+    return withMidday1979(modules, date, settings, apiUrl);
   }
   const which = { morning_prayer: 'mp', evening_prayer: 'ep' }[office];
   if (!which || !Array.isArray(modules)) return null;
@@ -1104,7 +1194,7 @@ export async function withLectionary1979(
     if (!citation) continue;
     module.lines = [
       module.lines[0],
-      ...(await readingLines(citation, settings)),
+      ...(await readingLines(citation, settings, apiUrl)),
     ];
   }
   // With three readings, the third.
@@ -1112,7 +1202,7 @@ export async function withLectionary1979(
   if (third && !massDay) {
     const lines = [
       line('The Third Lesson', 'heading'),
-      ...(await readingLines(third, settings)),
+      ...(await readingLines(third, settings, apiUrl)),
     ];
     const existing = replaced.find((m) => m.name === 'Third Reading');
     if (existing) {

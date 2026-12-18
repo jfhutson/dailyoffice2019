@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   announcement,
   appointed,
+  bibleSources,
+  citationParts,
+  cleanReading,
   FEASTS_2019,
   feastsFromCalendar,
   middayPassages,
@@ -210,7 +213,7 @@ describe('1979 lectionary stand-in', () => {
       json: async () =>
         url.includes('/psalms/')
           ? { latin_title: '', verses: [] }
-          : { verses: [{ chapter: 1, verse: 1, text: 'Text' }] },
+          : { html: '<p>Text</p>', text: 'Text' },
     }));
     vi.stubGlobal('fetch', fetch);
     window.fetch = fetch;
@@ -278,7 +281,64 @@ describe('1979 lectionary stand-in', () => {
     );
   });
 
+  it('gets the text from the live server, falling back as it does', () => {
+    expect(bibleSources('esv')).toEqual(['esv_xml', 'nrsvce']);
+    expect(bibleSources('kjv')).toEqual(['kjv', 'av', 'nrsvce', 'esv_xml']);
+    expect(bibleSources('rv1960')).toEqual([
+      'rv1960',
+      'nvi',
+      'nrsvce',
+      'esv_xml',
+    ]);
+    expect(bibleSources('rsv')).toEqual(['rsv', 'nrsvce', 'esv_xml']);
+    expect(bibleSources(undefined)).toEqual(['esv_xml', 'nrsvce']);
+  });
+
+  it('fetches a citation in the pieces the server fetches', () => {
+    expect(citationParts('II Esdras 2:48-3:36')).toEqual([
+      'II Esdras 2:48-3:36',
+    ]);
+    expect(citationParts('Sirach 1:1-10, 18-27')).toEqual([
+      'Sirach 1:1-10',
+      'Sirach 1:18-27',
+    ]);
+    expect(citationParts('Song of Songs 1:1-2:3, 5-7, 3:1')).toEqual([
+      'Song of Songs 1:1-2:3',
+      'Song of Songs 2:5-7',
+      'Song of Songs 3:1',
+    ]);
+    expect(citationParts('Philemon 1-7, 10')).toEqual([
+      'Philemon 1-7',
+      'Philemon 10',
+    ]);
+  });
+
+  it('cleans the text as the server does', () => {
+    const html =
+      '<h3>Heading</h3><p><span class="chapternum">59 </span>A <span class="chapternum">60 </span>B</p>';
+    const cleaned = cleanReading(html, { reading_headings: 'off' });
+    expect(cleaned).not.toContain('Heading');
+    expect(cleaned).toContain('<sup class="versenum">1 </sup>A');
+    expect(cleaned).toContain('<span class="chapternum">60 </span>B');
+    expect(cleanReading(html, { reading_headings: 'on' })).toContain('Heading');
+    const numbered = '<p><sup class="verse-num">1</sup> A</p>';
+    expect(cleanReading(numbered, {})).toBe(numbered);
+  });
+
   it('swaps the Midday reading only with the Midday supplement', async () => {
+    const fetch = vi.fn(async (url) =>
+      url.includes('/esv_xml')
+        ? {
+            ok: true,
+            json: async () => ({
+              html: '<p>The second book of the prophet Ezra</p>',
+              text: 'The second book of the prophet Ezra',
+            }),
+          }
+        : { ok: false, status: 502 }
+    );
+    vi.stubGlobal('fetch', fetch);
+    window.fetch = fetch;
     const modules = [
       { name: 'Psalms', lines: [] },
       { name: 'Scripture', lines: [{ content: 'JOHN 12:31-32' }] },
@@ -290,15 +350,19 @@ describe('1979 lectionary stand-in', () => {
     const swapped = await withLectionary1979(modules, {
       office: 'midday_prayer',
       date: new Date(2026, 11, 17),
-      settings,
+      settings: { ...settings, bible_translation: 'esv' },
+      apiUrl: 'https://api.example/',
       available: [],
     });
+    expect(fetch).toHaveBeenCalledWith(
+      'https://api.example/api/v1/bible/II%20Esdras%202%3A48-3%3A36/esv_xml'
+    );
     const lines = swapped[1].lines.map((l) => l.content);
     expect(lines[0]).toBe('The Reading');
     expect(lines[1]).toBe('II Esdras 2:48-3:36');
-    expect(lines).toContain(
-      'The text of this reading is not yet available here.'
-    );
+    expect(lines).toContain('<p>The second book of the prophet Ezra</p>');
+    expect(lines).toContain('Here ends the Reading.');
+    vi.unstubAllGlobals();
     expect(
       await withLectionary1979(modules, {
         office: 'midday_prayer',
