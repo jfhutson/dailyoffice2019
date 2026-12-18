@@ -9,38 +9,26 @@ CUSTOMARY = (
     '<a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" '
     'rel="noopener noreferrer">Saint Aelfric Customary</a>'
 )
-WEEK = (
-    "John 12:31-32 on Saturday and Sunday, 2 Corinthians 5:17-18 from Monday to Wednesday, "
-    "and Malachi 1:11 on Thursday and Friday"
-)
 # (value, name, description, order, abbreviation)
 NEW_OPTIONS = [
     (
         "aelfric-week",
         "Saint Aelfric Customary, by the Week",
-        "The three short passages printed in Midday Prayer in the 2019 Book of Common Prayer, divided across the "
-        "week as the " + CUSTOMARY + " directs: " + WEEK,
+        "The three printed passages, divided across the week as in the " + CUSTOMARY,
         1,
         "C",
     ),
     (
         "aelfric-supplement",
         "Saint Aelfric Customary Supplemental Lectionary",
-        "The Supplemental Lectionary of the "
-        + CUSTOMARY
-        + ": a reading for each date, with lessons for the chief holy days, from the books and chapters that the "
-        "Daily Office Lectionary of the 2019 Book of Common Prayer leaves out, among them much of the Apocrypha. "
-        "Days without one take the three short passages divided across the week as the Customary directs.",
+        "A reading for each day from the " + CUSTOMARY + ", read beside the 2019 lectionary",
         2,
         "D",
     ),
 ]
 SUPPLEMENT_1979 = "1979-supplement"
 SUPPLEMENT_1979_DESCRIPTION = (
-    "Readings, Monday to Saturday, of every part of the Bible and the Apocrypha that the 1979 Daily Office "
-    "Lectionary leaves out, so that, read beside it at Morning and Evening Prayer, you read the entire Bible in two "
-    'years (<a href="/midday-supplement-1979">see the readings</a>). Sundays, and the few days without a '
-    "supplementary reading, take the three short passages divided across the week as the " + CUSTOMARY + " directs."
+    '<a href="/midday-supplement-1979">Readings</a> that complete the Bible beside the 1979 lectionary'
 )
 
 
