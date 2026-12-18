@@ -103,6 +103,18 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 38,
     keywords: ['lectionary', '1979', 'noonday', 'supplement', 'whole bible'],
   },
+  midday_prayer_psalms: {
+    category: 'Readings',
+    priority: 38.5,
+    keywords: [
+      'psalms',
+      'noonday',
+      'aelfric',
+      'customary',
+      'psalm 119',
+      'ascent',
+    ],
+  },
   evening_prayer_lectionary: {
     category: 'Readings',
     priority: 39,
@@ -345,9 +357,9 @@ export function slugifyLabel(value) {
 
 /*
   Settings that only matter after another choice: the lectionary for each
-  office waits for Alternative Lectionaries, and the 1979 psalms for an office
-  that reads the 1979 lectionary. Given the reader's values, each says whether
-  it is shown.
+  office and the Midday psalms wait for Alternative Lectionaries, and the 1979
+  psalms for an office that reads the 1979 lectionary. Given the reader's
+  values, each says whether it is shown.
 */
 const usesLectionary1979 = (values) =>
   ['morning_prayer_lectionary', 'evening_prayer_lectionary'].some((name) =>
@@ -359,6 +371,7 @@ const SETTING_CONDITIONS = {
     values.alternative_lectionaries === 'on',
   midday_prayer_lectionary: (values) =>
     values.alternative_lectionaries === 'on',
+  midday_prayer_psalms: (values) => values.alternative_lectionaries === 'on',
   evening_prayer_lectionary: (values) =>
     values.alternative_lectionaries === 'on',
   lectionary_1979_psalms: (values) =>
