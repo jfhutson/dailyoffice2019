@@ -4,7 +4,11 @@
       <span class="swatch" :class="`swatch--${colorName}`" aria-hidden="true" />
       <span v-html="commemoration.name" />
     </h2>
-    <SaintPortraits :commemoration="commemoration" centered />
+    <SaintPortraits
+      :commemoration="commemoration"
+      small
+      class="commemoration__portraits"
+    />
     <p v-if="commemoration.ai_one_sentence" class="commemoration__bio">
       {{ commemoration.ai_one_sentence }}
       <template v-if="infoSetting === 'full_hagiography' && hasBio">
@@ -102,5 +106,17 @@ export default {
 
 .commemoration__links .ui-icon {
   vertical-align: -0.1em;
+}
+
+/* The picture sits to the right of the short life, which wraps beside it. */
+.commemoration {
+  display: flow-root;
+}
+
+.commemoration__portraits {
+  float: right;
+  justify-content: flex-end;
+  max-width: 45%;
+  margin: 0.3em 0 0.3em 0.9em;
 }
 </style>
