@@ -120,6 +120,7 @@ import {
   planBook,
   seasonDates,
 } from '@/helpers/ebook';
+import { coverImage } from '@/helpers/ebookCover';
 import { monthUrl } from '@/offline/urls';
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
@@ -290,6 +291,10 @@ async function build() {
     const initialsFont = displayState.dropCaps
       ? await loadInitialsFont()
       : null;
+    const cover = await coverImage({
+      title: 'Daily Office',
+      season: chosenSeason.title,
+    }).catch(() => null);
     const bytes = buildEpub({
       title: `The Daily Office: ${chosenSeason.title}`,
       subtitle: `${seasonDates(chosenSeason)}. From the Book of Common Prayer (2019)`,
@@ -298,6 +303,7 @@ async function build() {
       pages,
       language,
       initialsFont,
+      cover,
     });
     book.value = {
       bytes,
