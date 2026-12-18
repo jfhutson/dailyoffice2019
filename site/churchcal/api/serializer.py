@@ -245,11 +245,11 @@ class DaySerializer(serializers.Serializer):
 
     def get_date_description(self, obj):
         return {
-            "date": obj.date.strftime("%Y-%-m-%-d"),
+            "date": f"{obj.date.year}-{obj.date.month}-{obj.date.day}",
             "weekday": obj.date.strftime("%A"),
-            "month": obj.date.strftime("%-m"),
+            "month": str(obj.date.month),
             "month_name": obj.date.strftime("%B"),
-            "day": obj.date.strftime("%-d"),
+            "day": str(obj.date.day),
             "year": obj.date.strftime("%Y"),
         }
 

@@ -825,10 +825,10 @@ class LectionaryItem(BaseModel):
             date_string = datetime.datetime(
                 2019, self.sanctorale_commemoration.month, self.sanctorale_commemoration.day
             )
-            return date_string.strftime("%B %-d")
+            return f"{date_string:%B} {date_string.day}"
         if self.proper:
-            start = self.proper.start_date.strftime("%B %-d")
-            end = self.proper.end_date.strftime("%B %-d")
+            start = f"{self.proper.start_date:%B} {self.proper.start_date.day}"
+            end = f"{self.proper.end_date:%B} {self.proper.end_date.day}"
             if self.proper.number in [1, 2]:
                 return f"Weekdays following the Sunday from {start} to {end}"
             return f"Sunday from {start} to {end}"
