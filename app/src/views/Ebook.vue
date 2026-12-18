@@ -121,6 +121,7 @@ import {
   seasonDates,
 } from '@/helpers/ebook';
 import { coverImage } from '@/helpers/ebookCover';
+import { pictureLoader } from '@/helpers/ebookPictures';
 import { monthUrl } from '@/offline/urls';
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
@@ -128,8 +129,8 @@ import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
 import { displayState } from '@/helpers/displayPreferences';
 
-// With drop caps on, the book embeds the Lombardic capitals the app uses, as
-// TrueType, the one format Kindle takes.
+// With drop caps or the sign of the cross on, the book embeds the Lombardic
+// capitals and cross the app uses, as TrueType, the one format Kindle takes.
 async function loadInitialsFont() {
   try {
     const response = await window.fetch(
@@ -268,10 +269,13 @@ async function build() {
           })) || lectionary;
         return modules ? { ...data, modules } : data;
       },
+      // Each day opens with its saints' pictures, embedded in the book.
+      pictures: pictureLoader(),
       render: (item, data) =>
         officePage(item, data, undefined, {
           dropCaps: displayState.dropCaps,
           verseNumbers: displayState.verseNumbers,
+          signOfTheCross: displayState.signOfTheCross,
         }),
       onProgress: (done) => {
         progress.done = done;
@@ -289,9 +293,10 @@ async function build() {
       day: 'numeric',
       year: 'numeric',
     });
-    const initialsFont = displayState.dropCaps
-      ? await loadInitialsFont()
-      : null;
+    const initialsFont =
+      displayState.dropCaps || displayState.signOfTheCross
+        ? await loadInitialsFont()
+        : null;
     const cover = await coverImage({
       title: 'Daily Office',
       season: chosenSeason.title,

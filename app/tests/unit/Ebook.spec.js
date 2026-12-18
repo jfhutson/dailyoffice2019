@@ -527,6 +527,115 @@ describe('drop caps in the e-book', () => {
   });
 });
 
+describe('the sign of the cross in the e-book', () => {
+  const MODULES = {
+    modules: [
+      {
+        name: 'Preces',
+        lines: [
+          {
+            content: 'O Lord, open our lips;',
+            line_type: 'leader_dialogue',
+            drop_cap: true,
+          },
+        ],
+      },
+      {
+        name: 'Canticle',
+        lines: [
+          {
+            content: 'My soul magnifies the Lord, *',
+            line_type: 'congregation',
+            drop_cap: true,
+          },
+          { content: 'My soul magnifies the Lord', line_type: 'rubric' },
+        ],
+      },
+    ],
+  };
+  const page = (options) =>
+    new DOMParser().parseFromString(
+      officePage(
+        { ...MP, date: new Date(2026, 11, 21) },
+        MODULES,
+        'en',
+        options
+      ).xhtml,
+      'application/xhtml+xml'
+    );
+
+  it('sets ✠ in a red span on spoken lines, with the option on', () => {
+    const doc = page({ signOfTheCross: true });
+    expect(doc.querySelector('parsererror')).toBeNull();
+    const crosses = [...doc.querySelectorAll('span.cross')];
+    expect(crosses.map((span) => span.textContent)).toEqual(['✠', '✠']);
+    expect(doc.querySelector('p.versicle').textContent).toContain(
+      'O Lord, ✠ open our lips;'
+    );
+    expect(doc.querySelector('p.rubric').textContent).not.toContain('✠');
+  });
+
+  it('puts a leading cross before the initial, not on it', () => {
+    const doc = page({ signOfTheCross: true, dropCaps: true });
+    const canticle = doc.querySelector('p.congregation.drop-cap');
+    const cross = canticle.querySelector('span.cross');
+    expect(cross.getAttribute('class')).toBe('cross leading');
+    expect(canticle.querySelector('span.initial').textContent).toBe('M');
+    expect(canticle.textContent).toMatch(/^✠My soul magnifies the Lord,\s\*$/);
+    // Within a versicle, the cross is not the line's first mark.
+    const versicle = doc.querySelector('p.versicle');
+    expect(versicle.querySelector('span.initial').textContent).toBe('O');
+    expect(versicle.querySelector('span.cross').getAttribute('class')).toBe(
+      'cross'
+    );
+  });
+
+  it('leaves the pages unmarked with the option off', () => {
+    expect(page({}).querySelector('span.cross')).toBeNull();
+  });
+
+  it('opens the opening sentence with the cross, but not the preces’ second versicle', () => {
+    const doc = new DOMParser().parseFromString(
+      officePage(
+        { ...MP, date: new Date(2026, 11, 21) },
+        {
+          modules: [
+            {
+              name: 'Opening Sentence',
+              lines: [
+                { content: 'Opening Sentence', line_type: 'heading' },
+                { content: 'Rejoice in the Lord always.', line_type: 'leader' },
+              ],
+            },
+            {
+              name: 'Preces',
+              lines: [
+                {
+                  content: 'O Lord, open our lips;',
+                  line_type: 'leader_dialogue',
+                },
+                {
+                  content: 'O God, make speed to save us;',
+                  line_type: 'leader_dialogue',
+                },
+              ],
+            },
+          ],
+        },
+        'en',
+        { signOfTheCross: true }
+      ).xhtml,
+      'application/xhtml+xml'
+    );
+    const texts = [...doc.querySelectorAll('p')].map((p) => p.textContent);
+    expect(texts).toContain('✠ Rejoice in the Lord always.');
+    expect(texts.some((t) => t.endsWith('O God, make speed to save us;'))).toBe(
+      true
+    );
+    expect(texts.some((t) => t.includes('✠ O God'))).toBe(false);
+  });
+});
+
 describe('verse numbers in the e-book', () => {
   const DATA = {
     modules: [
@@ -601,5 +710,133 @@ describe('small capitals in the e-book', () => {
       'The LORD is my shepherd'
     );
     expect(doc.body.textContent).toContain('O LORD, hear my prayer');
+  });
+});
+
+describe('the saints at the head of each day', () => {
+  const PICTURE_URL = 'https://upload.wikimedia.org/stephen.jpg';
+  const DAY = {
+    calendar_day: {
+      primary_feast: 'Stephen, Deacon and Martyr',
+      commemorations: [
+        {
+          uuid: 'stephen',
+          name: 'Stephen, Deacon and Martyr',
+          ai_one_sentence: 'Stephen was the first Christian martyr.',
+          images: [
+            {
+              url: PICTURE_URL,
+              title: 'Saint Stephen',
+              artist: 'A Painter',
+              license: 'CC BY-SA 4.0',
+            },
+          ],
+        },
+        {
+          uuid: 'friday',
+          name: 'Friday after Christmas Day',
+          ai_one_sentence: '',
+          images: [],
+        },
+        {
+          uuid: 'another',
+          name: 'Another Saint',
+          ai_one_sentence: 'Another saint’s life in a sentence.',
+          images: [],
+        },
+      ],
+    },
+    modules: [],
+  };
+  const PICTURE = {
+    href: 'images/picture-1.jpg',
+    bytes: new Uint8Array([0xff, 0xd8, 0xff, 0xd9]),
+    mediaType: 'image/jpeg',
+  };
+  const date = new Date(2026, 11, 26);
+
+  it('shows each picture and one-sentence life on the day’s first office', () => {
+    const page = officePage(
+      { ...MP, date, firstOfDay: true },
+      { ...DAY, dayPictures: new Map([[PICTURE_URL, PICTURE]]) }
+    );
+    const doc = parseXhtml(page.xhtml);
+    const section = doc.querySelector('section.day-saints');
+    expect(section).not.toBeNull();
+    const saints = section.querySelectorAll('.saint');
+    // The feria has neither picture nor life.
+    expect(saints).toHaveLength(2);
+    const img = saints[0].querySelector('img');
+    expect(img.getAttribute('src')).toBe('../images/picture-1.jpg');
+    expect(saints[0].querySelector('figcaption').textContent).toBe(
+      'A Painter, CC BY-SA 4.0'
+    );
+    // The feast is named in the title already.
+    expect(saints[0].querySelector('.saint-name')).toBeNull();
+    expect(saints[0].querySelector('.saint-life').textContent).toBe(
+      'Stephen was the first Christian martyr.'
+    );
+    expect(saints[1].querySelector('img')).toBeNull();
+    expect(saints[1].querySelector('.saint-name').textContent).toBe(
+      'Another Saint'
+    );
+    expect(page.images).toEqual([PICTURE]);
+  });
+
+  it('leaves the day’s later offices, and missing pictures, alone', () => {
+    const later = officePage(
+      { ...MP, office: 'evening_prayer', date, firstOfDay: false },
+      { ...DAY, dayPictures: new Map([[PICTURE_URL, PICTURE]]) }
+    );
+    expect(later.xhtml).not.toContain('day-saints');
+    expect(later.images).toEqual([]);
+    const unfetched = officePage({ ...MP, date, firstOfDay: true }, DAY);
+    expect(unfetched.xhtml).not.toContain('<img');
+    expect(unfetched.xhtml).toContain(
+      'Stephen was the first Christian martyr.'
+    );
+  });
+
+  it('fetches the pictures for the first office of each day only', async () => {
+    const http = { get: vi.fn().mockResolvedValue({ data: DAY }) };
+    const load = vi.fn().mockResolvedValue(PICTURE);
+    const plan = planBook(
+      [date],
+      ['office/morning_prayer', 'office/evening_prayer']
+    );
+    const results = await downloadOffices({
+      plan,
+      http,
+      settings: {},
+      pictures: load,
+      render: (item, data) => data.dayPictures,
+    });
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(load).toHaveBeenCalledWith(PICTURE_URL);
+    expect(results[0].get(PICTURE_URL)).toBe(PICTURE);
+    expect(results[1]).toBeUndefined();
+  });
+
+  it('embeds each picture once in the book', () => {
+    const pictures = new Map([[PICTURE_URL, PICTURE]]);
+    const pages = [
+      officePage(
+        { ...MP, date, firstOfDay: true },
+        { ...DAY, dayPictures: pictures }
+      ),
+      officePage(
+        { ...MP, date: new Date(2026, 11, 27), firstOfDay: true },
+        { ...DAY, dayPictures: pictures }
+      ),
+    ];
+    const files = unzipSync(
+      buildEpub({ title: 'T', offices: ['Morning Prayer'], pages })
+    );
+    expect(Array.from(files['OEBPS/images/picture-1.jpg'])).toEqual(
+      Array.from(PICTURE.bytes)
+    );
+    const opf = strFromU8(files['OEBPS/content.opf']);
+    expect(opf.match(/href="images\/picture-1\.jpg"/g)).toHaveLength(1);
+    expect(opf).toContain('media-type="image/jpeg"');
   });
 });

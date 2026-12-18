@@ -20,6 +20,7 @@
   e-reader, and the contents list goes month, then day, then office.
 */
 import { markDropCap, officeDropCapLines } from '@/helpers/dropCap';
+import { CROSS, lineWithCross, markCrossLines } from '@/helpers/signOfTheCross';
 import {
   guessedDropCapLines,
   serverMarksNoDropCaps,
@@ -27,6 +28,7 @@ import {
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
+import { saintPortraits } from '@/helpers/saintPortrait';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
 const XML_NS = 'http://www.w3.org/XML/1998/namespace';
@@ -269,7 +271,51 @@ function isoDate(date) {
 /** The offices to download for these days and choices, in book order. */
 export function planBook(days, choiceKeys) {
   const chosen = OFFICE_CHOICES.filter((c) => choiceKeys.includes(c.key));
-  return days.flatMap((date) => chosen.map((choice) => ({ ...choice, date })));
+  // The first office of each day opens it with the day's saints.
+  return days.flatMap((date) =>
+    chosen.map((choice, index) => ({
+      ...choice,
+      date,
+      firstOfDay: index === 0,
+    }))
+  );
+}
+
+/*
+  The observances at the head of a day, as the office title shows them: each
+  with its pictures (saintPortrait.js) and its one-sentence life. A day
+  whose observances have neither has none.
+*/
+export function dayCommemorations(item, data) {
+  const card = data?.calendar_day || {};
+  const evening = EVENING_OFFICES.includes(item.office);
+  const list = (evening && card.evening_commemorations) || card.commemorations;
+  return (Array.isArray(list) ? list : [])
+    .map((commemoration) => ({
+      commemoration,
+      portraits: saintPortraits(commemoration),
+      life: String(commemoration?.ai_one_sentence || '').trim(),
+    }))
+    .filter(({ portraits, life }) => portraits.length || life);
+}
+
+/*
+  Fetch the pictures of the day's observances with `load(url)` (see
+  ebookPictures.js): a map from each picture's URL to what the book embeds.
+  Pictures that fail are left out.
+*/
+async function dayPictures(item, data, load) {
+  const urls = dayCommemorations(item, data).flatMap(({ portraits }) =>
+    portraits.map((portrait) => portrait.url)
+  );
+  const pictures = new Map();
+  await Promise.all(
+    urls.map(async (url) => {
+      const picture = await load(url).catch(() => null);
+      if (picture) pictures.set(url, picture);
+    })
+  );
+  return pictures;
 }
 
 function wait(ms, signal) {
@@ -287,7 +333,9 @@ function wait(ms, signal) {
   twice. `render(item, data)` turns each answer into what the book keeps,
   so a season's worth of API answers is never all in memory at once. An
   optional `transform(item, data)` may first change an answer (and return
-  it, or a promise of it), as the office page does after it loads.
+  it, or a promise of it), as the office page does after it loads. With
+  `pictures(url)` (see ebookPictures.js), the first office of each day also
+  gets the day's saints' pictures, as `dayPictures`.
 */
 export async function downloadOffices({
   plan,
@@ -296,6 +344,7 @@ export async function downloadOffices({
   extraCollects,
   render,
   transform = null,
+  pictures = null,
   onProgress = () => {},
   signal,
   concurrency = 4,
@@ -335,6 +384,12 @@ export async function downloadOffices({
       try {
         data = await fetchOne(item);
         if (transform) data = await transform(item, data);
+        if (pictures && item.firstOfDay) {
+          data = {
+            ...data,
+            dayPictures: await dayPictures(item, data, pictures),
+          };
+        }
       } catch (error) {
         if (signal?.aborted) throw error;
         const failure = new Error(
@@ -514,8 +569,19 @@ const VERSE_MARKERS = '.versenum, .chapternum, .verse-num, .vnumVis';
 export function setInitial(doc, p) {
   p.querySelectorAll('.drop-cap-number').forEach((number) => number.remove());
   const walker = doc.createTreeWalker(p, 4 /* NodeFilter.SHOW_TEXT */);
+  let cross = null;
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node.parentElement?.closest('.who, sup')) continue;
+    // A sign of the cross before the first word stands before the initial
+    // (floated beside it in a paragraph, as in the app's book.css).
+    if (node.parentElement?.closest('.cross')) {
+      cross = node.parentElement.closest('.cross');
+      continue;
+    }
+    if (cross && !/\bversicle\b/.test(p.getAttribute('class') || '')) {
+      cross.setAttribute('class', 'cross leading');
+      node.data = node.data.replace(/^\s+/, '');
+    }
     const at = node.data.search(/[\p{L}\p{N}]/u);
     if (at === -1) continue;
     const rest = node.splitText(at);
@@ -566,17 +632,23 @@ export function appendLines(
   doc,
   body,
   modules,
-  { dropCaps = false, verseNumbers = true } = {}
+  { dropCaps = false, verseNumbers = true, signOfTheCross = false } = {}
 ) {
   for (const module of modules || []) {
-    const lines = (module.lines || []).filter(
-      (line) => String(line.line_type || '').trim() !== 'speaker'
+    const lines = markCrossLines(
+      (module.lines || []).filter(
+        (line) => String(line.line_type || '').trim() !== 'speaker'
+      ),
+      module.name
     );
     const opening = dropCaps ? openingLines(lines, module, modules) : null;
     lines.forEach((line, index) => {
       const start = body.childNodes.length;
       const type = String(line.line_type || 'congregation').trim();
-      const content = line.content;
+      // The Display option "Sign of the cross" (helpers/signOfTheCross.js).
+      const content = signOfTheCross
+        ? (lineWithCross(line) ?? line.content)
+        : line.content;
       switch (type) {
         case 'speaker':
         case 'audio':
@@ -617,9 +689,8 @@ export function appendLines(
             }),
             ' '
           );
-          const words = el(doc, people ? 'strong' : 'span', {
-            text: content,
-          });
+          const words = el(doc, people ? 'strong' : 'span');
+          words.append(...signedText(doc, content));
           p.append(words);
           body.append(p);
           break;
@@ -636,17 +707,30 @@ export function appendLines(
               ' '
             );
           }
-          p.append(
-            people
-              ? el(doc, 'strong', { text: verseText(content) })
-              : doc.createTextNode(verseText(content))
-          );
+          const words = signedText(doc, verseText(content));
+          if (people) {
+            const strong = el(doc, 'strong');
+            strong.append(...words);
+            p.append(strong);
+          } else {
+            p.append(...words);
+          }
           body.append(p);
         }
       }
       if (opening?.has(index)) markOpening(doc, body, start);
     });
   }
+}
+
+// Text as nodes, with each ✠ in its own span, red, as SignedText.vue sets it.
+function signedText(doc, text) {
+  return String(text ?? '')
+    .split(CROSS)
+    .flatMap((part, index) => [
+      ...(index ? [el(doc, 'span', { className: 'cross', text: CROSS })] : []),
+      ...(part ? [doc.createTextNode(part)] : []),
+    ]);
 }
 
 // The lines of a module that open a text, as in the app (helpers/dropCap.js).
@@ -673,7 +757,7 @@ export function officePage(
   item,
   data,
   lang = 'en',
-  { dropCaps = false, verseNumbers = true } = {}
+  { dropCaps = false, verseNumbers = true, signOfTheCross = false } = {}
 ) {
   const card = data?.calendar_day || {};
   const evening = EVENING_OFFICES.includes(item.office);
@@ -691,7 +775,14 @@ export function officePage(
   );
   if (feast) appendFeast(doc, header, feastHtml);
   body.append(header);
-  appendLines(doc, body, data?.modules, { dropCaps, verseNumbers });
+  const images = item.firstOfDay
+    ? appendDaySaints(doc, body, item, data, feast)
+    : [];
+  appendLines(doc, body, data?.modules, {
+    dropCaps,
+    verseNumbers,
+    signOfTheCross,
+  });
   return {
     id: `${isoDate(item.date)}-${item.serviceType}-${item.office}`.replace(
       /_/g,
@@ -701,22 +792,77 @@ export function officePage(
     title: item.label,
     date: item.date,
     feast,
+    images,
     xhtml: serialize(doc),
   };
 }
 
+/*
+  The head of a day: each observance's pictures (those fetched), with their
+  credits, its name (unless it is the day's feast, already named above) and
+  its one-sentence life, as the office title shows them in the app. Returns
+  the pictures used, for the book to embed.
+*/
+function appendDaySaints(doc, body, item, data, feast) {
+  const saints = dayCommemorations(item, data);
+  if (!saints.length) return [];
+  const pictures = data?.dayPictures || new Map();
+  const used = [];
+  const section = el(doc, 'section', { className: 'day-saints' });
+  for (const { commemoration, portraits, life } of saints) {
+    const shown = portraits.filter((portrait) => pictures.has(portrait.url));
+    const name = feastText(commemoration.name);
+    if (!shown.length && !life) continue;
+    const saint = el(doc, 'div', { className: 'saint' });
+    if (shown.length) {
+      const figures = el(doc, 'div', {
+        className: shown.length > 1 ? 'saint-pictures group' : 'saint-pictures',
+      });
+      for (const portrait of shown) {
+        const picture = pictures.get(portrait.url);
+        if (!used.includes(picture)) used.push(picture);
+        const figure = el(doc, 'figure');
+        const img = el(doc, 'img');
+        img.setAttribute('src', `../${picture.href}`);
+        img.setAttribute('alt', portrait.alt || name);
+        const caption = el(doc, 'figcaption');
+        if (shown.length > 1 && portrait.subject) {
+          caption.append(
+            el(doc, 'span', { className: 'subject', text: portrait.subject })
+          );
+        }
+        caption.append(portrait.credit);
+        figure.append(img, caption);
+        figures.append(figure);
+      }
+      saint.append(figures);
+    }
+    if (name && name.toLowerCase() !== feast.toLowerCase()) {
+      saint.append(el(doc, 'p', { className: 'saint-name', text: name }));
+    }
+    if (life)
+      saint.append(el(doc, 'p', { className: 'saint-life', text: life }));
+    section.append(saint);
+  }
+  if (section.childNodes.length) body.append(section);
+  return used;
+}
+
 /* ---------------------------------------------------------------- EPUB */
 
-// Junicode's Lombardic capitals (SIL Open Font License), embedded only when
-// the book has drop caps. A TrueType file, since Send to Kindle drops WOFF.
-const INITIALS_FONT_FACE = `/* Lombardic capitals from Junicode by Peter S. Baker, SIL Open Font License 1.1 (https://openfontlicense.org). */
+/*
+  Junicode's Lombardic capitals and its cross (SIL Open Font License), embedded
+  only when the book has drop caps or the sign of the cross. A TrueType file,
+  since Kindle (Send to Kindle) drops WOFF fonts, and its own fonts lack ✠.
+*/
+const INITIALS_FONT_FACE = `/* Lombardic capitals and cross from Junicode by Peter S. Baker, SIL Open Font License 1.1 (https://openfontlicense.org). */
 @font-face { font-family: 'Junicode Lombardic'; src: url(fonts/JunicodeLombardic.ttf) format('truetype'); }
-span.initial { font-family: 'Junicode Lombardic', serif; }
+span.initial, span.cross { font-family: 'Junicode Lombardic', serif; }
 `;
 
 const STYLE = `
 @charset "utf-8";
-body { font-family: serif; line-height: 1.4; margin: 0 0.5em; }
+body { font-family: serif; line-height: 1.55; margin: 0 0.5em; }
 h1, h2, h3 { font-weight: normal; text-align: center; page-break-after: avoid; }
 h1 { font-size: 1.5em; margin: 1em 0 0.2em; font-variant: small-caps; letter-spacing: 0.08em; }
 h2 { font-size: 1.05em; margin: 1.6em 0 0.4em; font-variant: small-caps; letter-spacing: 0.1em; }
@@ -726,16 +872,19 @@ h3.psalm-section { font-style: normal; font-variant: small-caps; }
 .office-title .date, .office-title .feast { text-align: center; margin: 0; }
 .office-title .feast { font-style: italic; }
 .office-title .feast em, .office-title .feast i { font-style: normal; }
-p { margin: 0.35em 0; text-indent: 0; }
-p.rubric { font-style: italic; font-size: 0.85em; }
-p.citation { text-align: right; font-variant: small-caps; margin-top: 0.2em; }
+p { margin: 0; text-indent: 0; }
+.html p { margin: 0 0 0.8em; }
+.html p + p { margin-top: 0.15em; }
+p.rubric { font-style: italic; font-size: 0.85em; margin: 0.6em 0; }
+p.citation { text-align: right; font-variant: small-caps; margin: 0.3em 0 0.6em; }
 p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
 p.indent { margin-left: 1.2em; }
-p.space-before { margin-top: 0.8em; }
+p.space-before { margin-top: 0.7em; }
 p.versicle { margin-left: 5em; text-indent: -5em; }
 p.versicle .who { display: inline-block; width: 5em; text-indent: 0; font-style: italic; font-size: 0.85em; }
-sup, .versenum, .verse-num { font-size: 0.6em; vertical-align: super; line-height: 0; }
-.spacer { height: 0.6em; }
+/* Raised by position, not vertical-align, which spreads the line on Kindle. */
+sup, .versenum, .verse-num { font-size: 0.6em; vertical-align: baseline; position: relative; top: -0.6em; line-height: 0; }
+.spacer { height: 0.8em; }
 .small-caps, .divine-name { font-variant: small-caps; }
 span.sc { font-size: 0.78em; }
 .html h3 { font-style: italic; }
@@ -750,7 +899,27 @@ span.initial { float: left; font-size: 3.3em; line-height: 0.82; margin: 0.06em 
 /* The initial that opens the preces is raised: it stands on the line and rises
    above it (line-height 0), so a one-line versicle keeps its response close. */
 p.versicle span.initial { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
+/* A versicle that opens the preces sets its words in small capitals, but
+   not its speaker: on Kindle, ::first-line and the initials' font reach the
+   "Officiant" label and garble it. */
+p.versicle.drop-cap::first-line { font-variant: normal; }
+p.versicle.drop-cap span, p.versicle.drop-cap strong { font-variant: small-caps; }
+p.versicle span.who { font-family: serif; font-variant: normal; font-weight: normal; }
 .drop-cap-number { display: none; }
+span.cross { color: #a3201d; font-weight: normal; font-style: normal; font-variant: normal; }
+/* A cross before an initial is centered on the initial's height. */
+p.drop-cap span.cross.leading { float: left; margin: 0.6em 0.25em 0 0; }
+.day-saints { margin: 0 0 1.4em; padding-bottom: 0.8em; border-bottom: 1px solid #999; }
+.day-saints .saint { margin: 0 0 1em; text-align: center; page-break-inside: avoid; }
+.saint-pictures { text-align: center; }
+.saint-pictures figure { display: inline-block; margin: 0 0.4em 0.4em; max-width: 70%; vertical-align: top; }
+.saint-pictures.group figure { max-width: 45%; }
+.saint-pictures img { max-width: 100%; max-height: 14em; }
+.saint-pictures.group img { max-height: 10em; }
+.saint-pictures figcaption { font-size: 0.65em; line-height: 1.3; color: #555; }
+.saint-pictures figcaption .subject { display: block; font-variant: small-caps; }
+p.saint-name { font-variant: small-caps; letter-spacing: 0.05em; margin: 0.2em 0 0; }
+p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
 `;
 
 function escapeXml(text) {
@@ -898,6 +1067,7 @@ function opfDocument({
   modified,
   font = false,
   cover = false,
+  images = [],
 }) {
   const manifest = [
     ...(cover
@@ -911,6 +1081,10 @@ function opfDocument({
           '<item id="font-initials" href="fonts/JunicodeLombardic.ttf" media-type="font/ttf"/>',
         ]
       : []),
+    ...images.map(
+      (image, index) =>
+        `<item id="image-${index + 1}" href="${image.href}" media-type="${image.mediaType}"/>`
+    ),
     '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
     '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
     '<item id="style" href="style.css" media-type="text/css"/>',
@@ -980,7 +1154,8 @@ export function buildEpub({
   pages,
   language = 'english',
   now = new Date(),
-  // The Lombardic capitals (a TrueType file's bytes) for drop caps, if used.
+  // The Lombardic capitals and cross (a TrueType file's bytes) for drop caps
+  // and the sign of the cross, if used.
   initialsFont = null,
   // The cover (a JPEG file's bytes; see ebookCover.js), if there is one.
   cover = null,
@@ -988,6 +1163,14 @@ export function buildEpub({
   const lang = LANGUAGE_CODES[language] || 'en';
   const id = uuid();
   const modified = now.toISOString().replace(/\.\d{3}Z$/, 'Z');
+  // The day's pictures, each once, however many pages show it.
+  const images = [
+    ...new Map(
+      pages
+        .flatMap((page) => page.images || [])
+        .map((image) => [image.href, image])
+    ).values(),
+  ];
   const files = {
     // First and uncompressed, as the EPUB specification requires.
     mimetype: [strToU8('application/epub+zip'), { level: 0 }],
@@ -1001,6 +1184,7 @@ export function buildEpub({
         modified,
         font: !!initialsFont,
         cover: !!cover,
+        images,
       })
     ),
     'OEBPS/nav.xhtml': strToU8(navDocument(title, pages, lang)),
@@ -1014,6 +1198,10 @@ export function buildEpub({
   };
   for (const page of pages) {
     files[`OEBPS/${page.href}`] = strToU8(page.xhtml);
+  }
+  for (const image of images) {
+    // Already compressed.
+    files[`OEBPS/${image.href}`] = [image.bytes, { level: 0 }];
   }
   if (initialsFont) {
     files['OEBPS/fonts/JunicodeLombardic.ttf'] = initialsFont;
