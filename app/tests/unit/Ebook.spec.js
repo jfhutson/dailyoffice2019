@@ -473,6 +473,9 @@ describe('drop caps in the e-book', () => {
       (span) => span.textContent
     );
     expect(initials).toEqual(['O', 'T', 'B']);
+    // The psalm's initial is a woodcut one; the others are Lombardic.
+    const woodcuts = [...doc.querySelectorAll('span.initial.woodcut')];
+    expect(woodcuts.map((span) => span.textContent)).toEqual(['T']);
     const verse = doc.querySelector('p.drop-cap.leader');
     expect(verse.textContent).toContain('he Lord is my shepherd');
     expect(verse.querySelector('sup')).toBeNull();
@@ -511,6 +514,30 @@ describe('drop caps in the e-book', () => {
     );
     expect(plain['OEBPS/fonts/JunicodeLombardic.ttf']).toBeUndefined();
     expect(strFromU8(plain['OEBPS/style.css'])).not.toContain('@font-face');
+  });
+
+  it('embeds the woodcut initials only when given them', () => {
+    const page = officePage({ ...MP, date: new Date(2026, 11, 21) }, MODULES);
+    const font = new Uint8Array([4, 5, 6]);
+    const files = unzipSync(
+      buildEpub({
+        title: 'T',
+        offices: ['Morning Prayer'],
+        pages: [page],
+        woodcutFont: font,
+      })
+    );
+    expect(files['OEBPS/fonts/ShawWoodcut.ttf']).toEqual(font);
+    expect(strFromU8(files['OEBPS/content.opf'])).toContain(
+      'href="fonts/ShawWoodcut.ttf" media-type="font/ttf"'
+    );
+    expect(strFromU8(files['OEBPS/style.css'])).toContain(
+      "url(fonts/ShawWoodcut.ttf) format('truetype')"
+    );
+    const plain = unzipSync(
+      buildEpub({ title: 'T', offices: ['Morning Prayer'], pages: [page] })
+    );
+    expect(plain['OEBPS/fonts/ShawWoodcut.ttf']).toBeUndefined();
   });
 });
 

@@ -19,7 +19,11 @@
   Each office of each day is its own file, so no file is too large for an
   e-reader, and the contents list goes month, then day, then office.
 */
-import { markDropCap, officeDropCapLines } from '@/helpers/dropCap';
+import {
+  markDropCap,
+  officeDropCapLines,
+  officePsalmOpenings,
+} from '@/helpers/dropCap';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
@@ -502,6 +506,7 @@ const VERSE_MARKERS = '.versenum, .chapternum, .verse-num, .vnumVis';
   Drop caps (the Display option): the e-book sets the initial as its own
   span, floated, since e-readers handle ::first-letter and initial-letter
   unevenly. A verse or chapter number before it is left out, as in the app.
+  A psalm's initial (drop-cap--woodcut) is a woodcut one.
 */
 export function setInitial(doc, p) {
   p.querySelectorAll('.drop-cap-number').forEach((number) => number.remove());
@@ -512,7 +517,11 @@ export function setInitial(doc, p) {
     if (at === -1) continue;
     const rest = node.splitText(at);
     rest.splitText(1);
-    const initial = el(doc, 'span', { className: 'initial', text: rest.data });
+    const woodcut = /\bdrop-cap--woodcut\b/.test(p.getAttribute('class') || '');
+    const initial = el(doc, 'span', {
+      className: woodcut ? 'initial woodcut' : 'initial',
+      text: rest.data,
+    });
     rest.replaceWith(initial);
     return true;
   }
@@ -565,6 +574,7 @@ export function appendLines(
       (line) => String(line.line_type || '').trim() !== 'speaker'
     );
     const opening = dropCaps ? openingLines(lines, module, modules) : null;
+    const psalms = dropCaps ? officePsalmOpenings(lines) : null;
     lines.forEach((line, index) => {
       const start = body.childNodes.length;
       const type = String(line.line_type || 'congregation').trim();
@@ -636,7 +646,9 @@ export function appendLines(
           body.append(p);
         }
       }
-      if (opening?.has(index)) markOpening(doc, body, start);
+      if (opening?.has(index)) {
+        markOpening(doc, body, start, psalms.has(index));
+      }
     });
   }
 }
@@ -646,14 +658,15 @@ function openingLines(lines, module, modules) {
   return officeDropCapLines(lines, module, modules);
 }
 
-function markOpening(doc, body, start) {
+function markOpening(doc, body, start, woodcut = false) {
   const p = Array.from(body.childNodes)
     .slice(start)
     .find((node) => node.nodeName?.toLowerCase() === 'p');
   if (!p) return;
   // A psalm's opening verse number gives way to the initial.
   p.querySelectorAll(':scope > sup').forEach((sup) => sup.remove());
-  p.setAttribute('class', `${p.getAttribute('class') || ''} drop-cap`.trim());
+  const classes = woodcut ? 'drop-cap drop-cap--woodcut' : 'drop-cap';
+  p.setAttribute('class', `${p.getAttribute('class') || ''} ${classes}`.trim());
   setInitial(doc, p);
 }
 
@@ -701,6 +714,14 @@ export function officePage(
 const INITIALS_FONT_FACE = `/* Lombardic capitals from Junicode by Peter S. Baker, SIL Open Font License 1.1 (https://openfontlicense.org). */
 @font-face { font-family: 'Junicode Lombardic'; src: url(fonts/JunicodeLombardic.ttf) format('truetype'); }
 span.initial { font-family: 'Junicode Lombardic', serif; }
+`;
+
+// The woodcut initials that open the psalms (public domain), embedded only
+// when the book has drop caps. Each is a block from the baseline to the cap
+// height: two lines tall, beside a psalm's first verse.
+const WOODCUT_FONT_FACE = `/* Woodcut initials traced from Henry Shaw, Alphabets, Numerals & Devices of the Middle Ages (1843). Public domain. */
+@font-face { font-family: 'Shaw Woodcut'; src: url(fonts/ShawWoodcut.ttf) format('truetype'); }
+span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif; font-size: 3.6em; line-height: 0.75; margin: 0.05em 0.15em 0 0; }
 `;
 
 const STYLE = `
@@ -879,11 +900,24 @@ function ncxDocument(id, title, pages) {
   );
 }
 
-function opfDocument({ id, title, lang, pages, modified, font = false }) {
+function opfDocument({
+  id,
+  title,
+  lang,
+  pages,
+  modified,
+  font = false,
+  woodcut = false,
+}) {
   const manifest = [
     ...(font
       ? [
           '<item id="font-initials" href="fonts/JunicodeLombardic.ttf" media-type="font/ttf"/>',
+        ]
+      : []),
+    ...(woodcut
+      ? [
+          '<item id="font-woodcut" href="fonts/ShawWoodcut.ttf" media-type="font/ttf"/>',
         ]
       : []),
     '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
@@ -938,6 +972,8 @@ export function buildEpub({
   now = new Date(),
   // The Lombardic capitals (a TrueType file's bytes) for drop caps, if used.
   initialsFont = null,
+  // The woodcut initials (a TrueType file's bytes) that open the psalms.
+  woodcutFont = null,
 }) {
   const lang = LANGUAGE_CODES[language] || 'en';
   const id = uuid();
@@ -947,12 +983,22 @@ export function buildEpub({
     mimetype: [strToU8('application/epub+zip'), { level: 0 }],
     'META-INF/container.xml': strToU8(CONTAINER),
     'OEBPS/content.opf': strToU8(
-      opfDocument({ id, title, lang, pages, modified, font: !!initialsFont })
+      opfDocument({
+        id,
+        title,
+        lang,
+        pages,
+        modified,
+        font: !!initialsFont,
+        woodcut: !!woodcutFont,
+      })
     ),
     'OEBPS/nav.xhtml': strToU8(navDocument(title, pages, lang)),
     'OEBPS/toc.ncx': strToU8(ncxDocument(id, title, pages)),
     'OEBPS/style.css': strToU8(
-      initialsFont ? INITIALS_FONT_FACE + STYLE : STYLE
+      (initialsFont ? INITIALS_FONT_FACE : '') +
+        STYLE +
+        (woodcutFont ? WOODCUT_FONT_FACE : '')
     ),
     'OEBPS/title.xhtml': strToU8(
       titlePage({ title, subtitle, offices, note, lang })
@@ -963,6 +1009,9 @@ export function buildEpub({
   }
   if (initialsFont) {
     files['OEBPS/fonts/JunicodeLombardic.ttf'] = initialsFont;
+  }
+  if (woodcutFont) {
+    files['OEBPS/fonts/ShawWoodcut.ttf'] = woodcutFont;
   }
   return zipSync(files, { level: 9 });
 }
