@@ -224,6 +224,10 @@ class OremusBibleBrowser(BibleSource):
             result = result.replace('<br/><sup class="ww vnumVis">', " <sup>")
             if not result:
                 raise PassageNotFoundException
+            if self.version == "av":
+                from bible.paragraphs import esv_paragraphs
+
+                result = esv_paragraphs(result, [self.passage])
             return result
         except Exception as e:
             raise PassageNotFoundException
