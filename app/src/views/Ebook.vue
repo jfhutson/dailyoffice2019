@@ -130,11 +130,12 @@ import { DynamicStorage } from '@/helpers/storage';
 import { displayState } from '@/helpers/displayPreferences';
 
 // With drop caps or the sign of the cross on, the book embeds the Lombardic
-// capitals and cross the app uses, as TrueType, the one format Kindle takes.
-async function loadInitialsFont() {
+// capitals and cross the app uses, and with drop caps the psalms' woodcut
+// initials, as TrueType, the one format Kindle takes.
+async function loadFont(file) {
   try {
     const response = await window.fetch(
-      `${import.meta.env.BASE_URL}assets/fonts/JunicodeLombardic.ttf`
+      `${import.meta.env.BASE_URL}assets/fonts/${file}`
     );
     if (!response.ok) return null;
     return new Uint8Array(await response.arrayBuffer());
@@ -293,10 +294,12 @@ async function build() {
       day: 'numeric',
       year: 'numeric',
     });
-    const initialsFont =
+    const [initialsFont, woodcutFont] = await Promise.all([
       displayState.dropCaps || displayState.signOfTheCross
-        ? await loadInitialsFont()
-        : null;
+        ? loadFont('JunicodeLombardic.ttf')
+        : null,
+      displayState.dropCaps ? loadFont('ShawWoodcut.ttf') : null,
+    ]);
     const cover = await coverImage({
       title: 'Daily Office',
       season: chosenSeason.title,
@@ -309,6 +312,7 @@ async function build() {
       pages,
       language,
       initialsFont,
+      woodcutFont,
       cover,
     });
     book.value = {
