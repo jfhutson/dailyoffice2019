@@ -1,14 +1,14 @@
 <template>
   <article class="commemoration">
-    <h2 class="commemoration__name">
-      <span class="swatch" :class="`swatch--${colorName}`" aria-hidden="true" />
-      <span v-html="commemoration.name" />
-    </h2>
     <SaintPortraits
       :commemoration="commemoration"
       small
       class="commemoration__portraits"
     />
+    <h2 class="commemoration__name">
+      <span class="swatch" :class="`swatch--${colorName}`" aria-hidden="true" />
+      <span v-html="commemoration.name" />
+    </h2>
     <p v-if="commemoration.ai_one_sentence" class="commemoration__bio">
       {{ commemoration.ai_one_sentence }}
       <template v-if="infoSetting === 'full_hagiography' && hasBio">
@@ -108,7 +108,8 @@ export default {
   vertical-align: -0.1em;
 }
 
-/* The picture sits to the right of the short life, which wraps beside it. */
+/* The picture sits to the right of the saint's name and short life, which
+   wrap beside it. */
 .commemoration {
   display: flow-root;
 }
