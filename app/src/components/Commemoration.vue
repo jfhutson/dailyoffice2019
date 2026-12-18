@@ -4,10 +4,7 @@
       <span class="swatch" :class="`swatch--${colorName}`" aria-hidden="true" />
       <span v-html="commemoration.name" />
     </h2>
-    <SaintPortraits
-      :commemoration="commemoration"
-      class="commemoration__portraits"
-    />
+    <SaintPortraits :commemoration="commemoration" centered />
     <p v-if="commemoration.ai_one_sentence" class="commemoration__bio">
       {{ commemoration.ai_one_sentence }}
       <template v-if="infoSetting === 'full_hagiography' && hasBio">
@@ -105,9 +102,5 @@ export default {
 
 .commemoration__links .ui-icon {
   vertical-align: -0.1em;
-}
-
-.commemoration__portraits {
-  padding-left: 1.05em;
 }
 </style>

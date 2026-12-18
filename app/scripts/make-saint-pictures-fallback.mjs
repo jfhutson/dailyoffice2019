@@ -72,14 +72,71 @@ function licence(meta) {
   return [open, name, url];
 }
 
+// Commons' metadata HTML holds more than the reader should see: hidden
+// Wikidata QuickStatements ("title QS:P1476,en:…"), the same title in several
+// languages ("Spanish: … English: …"), and notes after the artist's name.
+function visible(html) {
+  return String(html ?? '')
+    .replace(/<div style="display: ?none;?">[\s\S]*?<\/div>/g, ' ')
+    .replace(/<span[^>]*noprint[^>]*>[\s\S]*?<\/span>/g, ' ');
+}
+
+// The English text of a value given in several languages, when there is one.
+function english(html) {
+  const match =
+    html.match(/<(\w+)[^>]*\blang="en"[^>]*>([\s\S]*?)<\/\1>/) ||
+    html.match(/<(\w+)[^>]*\blang="en-[a-z]+"[^>]*>([\s\S]*?)<\/\1>/);
+  return match ? match[2] : html;
+}
+
+function shorten(text, max) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(' ') > max / 2 ? cut.lastIndexOf(' ') : max).replace(/[\s,;:.–-]+$/, '')}…`;
+}
+
+function cleanTitle(html) {
+  return shorten(
+    plain(english(visible(html)))
+      .replace(/\s+(title|label) QS:[\s\S]*$/, '')
+      .replace(/\s*Alternative title(\(s\))?:[\s\S]*$/, '')
+      .replace(/^([A-Z][a-z]+ ){0,2}[A-Z][a-z]+:\s+/, '')
+      .replace(/^\d+\.\s+/, '')
+      .trim(),
+    90
+  );
+}
+
+function cleanArtist(html) {
+  let artist = plain(visible(html))
+    .replace(/\s*Details on Google Art Project[\s\S]*$/, '')
+    .replace(/^The original uploader was (.+?) at [\s\S]*$/, '$1')
+    .replace(/\s*\(?(The )?original uploader[\s\S]*$/i, '')
+    .replace(/^User (.+?) on [a-z-]+\.wikipedia$/, '$1')
+    .replace(/\s*Public domain image\s*$/, '')
+    .replace(/^https?:\/\/commons\.wikimedia\.org\/wiki\/User:(\S+)$/, '$1')
+    .replace(/_/g, ' ')
+    .trim();
+  if (/^https?:|public domain|Gemeinfreiheit/i.test(artist)) artist = '';
+  artist = artist
+    .replace(
+      /^The name inscribed as photographer on the photo is "([^"]+)"[\s\S]*$/,
+      '$1'
+    )
+    .replace(/\s+\.+$/, '');
+  // A long note after the name (a book, dates, more names): keep the name.
+  if (artist.length > 40) artist = artist.split(/,\s|\s\(|\sAuthors of\s/)[0];
+  return shorten(artist, 90);
+}
+
 function describe(meta, fileName) {
-  let title = plain(meta.ObjectName?.value);
+  let title = cleanTitle(meta.ObjectName?.value);
   if (!title)
     title = fileName.replace(/\.[A-Za-z0-9]+$/, '').replace(/_/g, ' ');
-  let artist = plain(meta.Artist?.value);
+  let artist = cleanArtist(meta.Artist?.value);
   if (['unknown', 'unknown author', 'anonymous'].includes(artist.toLowerCase()))
     artist = '';
-  return [title.slice(0, 500), artist.slice(0, 500)];
+  return [title, artist];
 }
 
 // The server's CommemorationImage.credit.
@@ -88,7 +145,8 @@ function credit(title, artist, license) {
   const source = license
     ? `${license}, via Wikimedia Commons`
     : 'Wikimedia Commons';
-  return credited ? `${credited}. ${source}` : source;
+  if (!credited) return source;
+  return `${credited}${/[.…]$/.test(credited) ? '' : '.'} ${source}`;
 }
 
 const chunks = (list) =>
