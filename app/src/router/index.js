@@ -162,6 +162,14 @@ const routes = [
       import(/* webpackChunkName: "about" */ '../views/PrivacyPolicy.vue'),
   },
   {
+    path: '/midday-supplement-1979',
+    name: 'MiddaySupplement1979',
+    meta: {
+      title: 'Midday Supplement to the 1979 Lectionary | The Daily Office',
+    },
+    component: () => import('../views/MiddaySupplement1979.vue'),
+  },
+  {
     path: '/about',
     name: 'About',
     meta: {

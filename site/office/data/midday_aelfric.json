@@ -1,0 +1,1696 @@
+{
+ "source": "The Supplemental Lectionary for Midday Prayer of the Saint Aelfric Customary, read beside the Daily Office Lectionary of the 2019 Book of Common Prayer. Keyed by date (month-day), with lessons for the moveable holy days. Days not listed have none.",
+ "url": "https://saint-aelfric-customary.org/customary-midday-prayer/",
+ "dates": {
+  "01-01": {
+   "passage": "Genesis 17:9-27",
+   "printed": "Genesis 17:9",
+   "feast": true
+  },
+  "01-02": {
+   "passage": "Wisdom 12",
+   "printed": "Wisdom 12",
+   "feast": false
+  },
+  "01-03": {
+   "passage": "Wisdom 13",
+   "printed": "13",
+   "feast": false
+  },
+  "01-04": {
+   "passage": "Wisdom 14",
+   "printed": "14",
+   "feast": false
+  },
+  "01-05": {
+   "passage": "Wisdom 15",
+   "printed": "15",
+   "feast": false
+  },
+  "01-06": {
+   "passage": "Isaiah 49:13-23",
+   "printed": "Isaiah 49:13-23",
+   "feast": true
+  },
+  "01-07": {
+   "passage": "Wisdom 16",
+   "printed": "Wisdom 16",
+   "feast": false
+  },
+  "01-08": {
+   "passage": "Wisdom 17",
+   "printed": "17",
+   "feast": false
+  },
+  "01-09": {
+   "passage": "Wisdom 18",
+   "printed": "18",
+   "feast": false
+  },
+  "01-10": {
+   "passage": "Wisdom 19",
+   "printed": "19",
+   "feast": false
+  },
+  "01-11": {
+   "passage": "Tobit 1",
+   "printed": "Tobit 1",
+   "feast": false
+  },
+  "01-12": {
+   "passage": "Tobit 2",
+   "printed": "2",
+   "feast": false
+  },
+  "01-13": {
+   "passage": "Tobit 3",
+   "printed": "3",
+   "feast": false
+  },
+  "01-14": {
+   "passage": "Tobit 4",
+   "printed": "4",
+   "feast": false
+  },
+  "01-15": {
+   "passage": "Tobit 5",
+   "printed": "5",
+   "feast": false
+  },
+  "01-16": {
+   "passage": "Tobit 6",
+   "printed": "6",
+   "feast": false
+  },
+  "01-17": {
+   "passage": "Tobit 7",
+   "printed": "7",
+   "feast": false
+  },
+  "01-18": {
+   "passage": "Ezekiel 3:4-11",
+   "printed": "Ezekiel 3:4-11",
+   "feast": true
+  },
+  "01-19": {
+   "passage": "Tobit 9",
+   "printed": "Tobit 9",
+   "feast": false
+  },
+  "01-20": {
+   "passage": "Tobit 10",
+   "printed": "10",
+   "feast": false
+  },
+  "01-21": {
+   "passage": "Tobit 11",
+   "printed": "11",
+   "feast": false
+  },
+  "01-22": {
+   "passage": "Tobit 12",
+   "printed": "12",
+   "feast": false
+  },
+  "01-23": {
+   "passage": "Tobit 13",
+   "printed": "13",
+   "feast": false
+  },
+  "01-24": {
+   "passage": "Tobit 14",
+   "printed": "14",
+   "feast": false
+  },
+  "01-25": {
+   "passage": "Isaiah 49:1-12",
+   "printed": "Isaiah 49:1-12",
+   "feast": true
+  },
+  "01-30": {
+   "passage": "II Samuel 1",
+   "printed": "2 Samuel 1",
+   "feast": true
+  },
+  "01-31": {
+   "passage": "I Esdras 1:1-24",
+   "printed": "1 Esdras 1:1-24",
+   "feast": false
+  },
+  "02-01": {
+   "passage": "I Esdras 1:25-46",
+   "printed": "1 Esdras 1:25-46a",
+   "feast": false
+  },
+  "02-02": {
+   "passage": "Exodus 13:1-16",
+   "printed": "Exodus 13:1-16",
+   "feast": true
+  },
+  "02-03": {
+   "passage": "I Esdras 1:46-58",
+   "printed": "1 Esdras 1:46b",
+   "feast": false
+  },
+  "02-04": {
+   "passage": "I Esdras 2:1-15",
+   "printed": "2:1-15",
+   "feast": false
+  },
+  "02-05": {
+   "passage": "I Esdras 2:16-30",
+   "printed": "2:16",
+   "feast": false
+  },
+  "02-06": {
+   "passage": "I Esdras 3",
+   "printed": "3",
+   "feast": false
+  },
+  "02-07": {
+   "passage": "I Esdras 4:1-32",
+   "printed": "4:1-32",
+   "feast": false
+  },
+  "02-08": {
+   "passage": "I Esdras 4:33-63",
+   "printed": "4:33",
+   "feast": false
+  },
+  "02-09": {
+   "passage": "I Esdras 5:1-23",
+   "printed": "5:1-23",
+   "feast": false
+  },
+  "02-10": {
+   "passage": "I Esdras 5:24-46",
+   "printed": "5:24-46",
+   "feast": false
+  },
+  "02-11": {
+   "passage": "I Esdras 5:47-73",
+   "printed": "5:47",
+   "feast": false
+  },
+  "02-12": {
+   "passage": "I Esdras 6:1-22",
+   "printed": "6:1-22",
+   "feast": false
+  },
+  "02-13": {
+   "passage": "I Esdras 6:23-34",
+   "printed": "6:23",
+   "feast": false
+  },
+  "02-14": {
+   "passage": "I Esdras 7",
+   "printed": "7",
+   "feast": false
+  },
+  "02-15": {
+   "passage": "I Esdras 8:1-24",
+   "printed": "8:1-24",
+   "feast": false
+  },
+  "02-16": {
+   "passage": "I Esdras 8:25-49",
+   "printed": "8:25-49",
+   "feast": false
+  },
+  "02-17": {
+   "passage": "I Esdras 8:50-67",
+   "printed": "8:50-67",
+   "feast": false
+  },
+  "02-18": {
+   "passage": "I Esdras 8:68-96",
+   "printed": "8:68",
+   "feast": false
+  },
+  "02-19": {
+   "passage": "I Esdras 9:1-36",
+   "printed": "9:1-36",
+   "feast": false
+  },
+  "02-20": {
+   "passage": "I Esdras 9:37-55",
+   "printed": "9:37",
+   "feast": false
+  },
+  "02-21": {
+   "passage": "Baruch 1",
+   "printed": "Baruch 1",
+   "feast": false
+  },
+  "02-22": {
+   "passage": "Baruch 2",
+   "printed": "2",
+   "feast": false
+  },
+  "02-23": {
+   "passage": "Baruch 3",
+   "printed": "3",
+   "feast": false
+  },
+  "02-24": {
+   "passage": "I Samuel 2:27-35",
+   "printed": "1 Samuel 2:27-35",
+   "feast": true
+  },
+  "02-25": {
+   "passage": "II Esdras 1:1-23",
+   "printed": "2 Esdras 1:1-23",
+   "feast": false
+  },
+  "02-26": {
+   "passage": "II Esdras 1:24-2:14",
+   "printed": "1:24-2:14",
+   "feast": false
+  },
+  "02-27": {
+   "passage": "II Esdras 2:15-48",
+   "printed": "2:15",
+   "feast": false
+  },
+  "02-28": {
+   "passage": "II Esdras 3",
+   "printed": "3",
+   "feast": false
+  },
+  "03-01": {
+   "passage": "II Esdras 4:1-21",
+   "printed": "2 Esdras 4:1-21",
+   "feast": false
+  },
+  "03-02": {
+   "passage": "II Esdras 4:22-52",
+   "printed": "4:22",
+   "feast": false
+  },
+  "03-03": {
+   "passage": "II Esdras 5:1-20",
+   "printed": "5:1-20",
+   "feast": false
+  },
+  "03-04": {
+   "passage": "II Esdras 5:21-49",
+   "printed": "5:21-49",
+   "feast": false
+  },
+  "03-05": {
+   "passage": "II Esdras 5:50-6:10",
+   "printed": "5:50-6:10",
+   "feast": false
+  },
+  "03-06": {
+   "passage": "II Esdras 6:11-37",
+   "printed": "6:11-37",
+   "feast": false
+  },
+  "03-07": {
+   "passage": "II Esdras 6:38-59",
+   "printed": "6:38",
+   "feast": false
+  },
+  "03-08": {
+   "passage": "II Esdras 7:1-24",
+   "printed": "7:1-24",
+   "feast": false
+  },
+  "03-09": {
+   "passage": "II Esdras 7:25-61",
+   "printed": "7:25-61",
+   "feast": false
+  },
+  "03-10": {
+   "passage": "II Esdras 7:62-87",
+   "printed": "7:62-87",
+   "feast": false
+  },
+  "03-11": {
+   "passage": "II Esdras 7:83-115",
+   "printed": "7:83-115",
+   "feast": false
+  },
+  "03-12": {
+   "passage": "II Esdras 7:116-140",
+   "printed": "7:116",
+   "feast": false
+  },
+  "03-13": {
+   "passage": "II Esdras 8:1-36",
+   "printed": "8:1-36",
+   "feast": false
+  },
+  "03-14": {
+   "passage": "II Esdras 8:37-63",
+   "printed": "8:37",
+   "feast": false
+  },
+  "03-15": {
+   "passage": "II Esdras 9:1-25",
+   "printed": "9:1-25",
+   "feast": false
+  },
+  "03-16": {
+   "passage": "II Esdras 9:26-47",
+   "printed": "9:26",
+   "feast": false
+  },
+  "03-17": {
+   "passage": "II Esdras 10:1-28",
+   "printed": "10:1-28",
+   "feast": false
+  },
+  "03-18": {
+   "passage": "II Esdras 10:29-59",
+   "printed": "10:29",
+   "feast": false
+  },
+  "03-19": {
+   "passage": "II Esdras 11:1-35",
+   "printed": "11:1-35",
+   "feast": true
+  },
+  "03-20": {
+   "passage": "II Esdras 11:36-12:6",
+   "printed": "11:36-12:6",
+   "feast": false
+  },
+  "03-21": {
+   "passage": "II Esdras 12:7-39",
+   "printed": "12:7-39",
+   "feast": false
+  },
+  "03-22": {
+   "passage": "II Esdras 12:40-13:13",
+   "printed": "12:40-13:13a",
+   "feast": false
+  },
+  "03-23": {
+   "passage": "II Esdras 13:13-58",
+   "printed": "13:13b",
+   "feast": false
+  },
+  "03-24": {
+   "passage": "II Esdras 14:1-26",
+   "printed": "14:1-26",
+   "feast": false
+  },
+  "03-25": {
+   "passage": "Genesis 3:1-15",
+   "printed": "Genesis 3:1-15",
+   "feast": true
+  },
+  "03-26": {
+   "passage": "II Esdras 14:27-48",
+   "printed": "2 Esdras 14:27",
+   "feast": false
+  },
+  "03-27": {
+   "passage": "II Esdras 15:1-33",
+   "printed": "15:1-33",
+   "feast": false
+  },
+  "03-28": {
+   "passage": "II Esdras 15:34-63",
+   "printed": "15:34",
+   "feast": false
+  },
+  "03-29": {
+   "passage": "II Esdras 16:1-17",
+   "printed": "16:1-17",
+   "feast": false
+  },
+  "03-30": {
+   "passage": "II Esdras 16:18-50",
+   "printed": "16:18-50",
+   "feast": false
+  },
+  "03-31": {
+   "passage": "II Esdras 16:51-78",
+   "printed": "16:51",
+   "feast": false
+  },
+  "04-03": {
+   "passage": "Leviticus 2",
+   "printed": "Leviticus 2",
+   "feast": false
+  },
+  "04-04": {
+   "passage": "Leviticus 3",
+   "printed": "3",
+   "feast": false
+  },
+  "04-05": {
+   "passage": "Leviticus 4",
+   "printed": "4",
+   "feast": false
+  },
+  "04-06": {
+   "passage": "Leviticus 5",
+   "printed": "5",
+   "feast": false
+  },
+  "04-07": {
+   "passage": "Leviticus 6",
+   "printed": "6",
+   "feast": false
+  },
+  "04-08": {
+   "passage": "Leviticus 7",
+   "printed": "7",
+   "feast": false
+  },
+  "04-09": {
+   "passage": "Leviticus 9",
+   "printed": "9",
+   "feast": false
+  },
+  "04-10": {
+   "passage": "Leviticus 11",
+   "printed": "11",
+   "feast": false
+  },
+  "04-11": {
+   "passage": "Leviticus 12",
+   "printed": "12",
+   "feast": false
+  },
+  "04-12": {
+   "passage": "Leviticus 13",
+   "printed": "13",
+   "feast": false
+  },
+  "04-13": {
+   "passage": "Leviticus 14",
+   "printed": "14",
+   "feast": false
+  },
+  "04-14": {
+   "passage": "Leviticus 15",
+   "printed": "15",
+   "feast": false
+  },
+  "04-15": {
+   "passage": "Leviticus 21",
+   "printed": "21",
+   "feast": false
+  },
+  "04-16": {
+   "passage": "Leviticus 22",
+   "printed": "22",
+   "feast": false
+  },
+  "04-17": {
+   "passage": "Leviticus 24",
+   "printed": "24",
+   "feast": false
+  },
+  "04-18": {
+   "passage": "Leviticus 25",
+   "printed": "25",
+   "feast": false
+  },
+  "04-19": {
+   "passage": "Leviticus 27",
+   "printed": "27",
+   "feast": false
+  },
+  "04-20": {
+   "passage": "Numbers 1",
+   "printed": "Numbers 1",
+   "feast": false
+  },
+  "04-21": {
+   "passage": "Numbers 2",
+   "printed": "2",
+   "feast": false
+  },
+  "04-22": {
+   "passage": "Numbers 3",
+   "printed": "3",
+   "feast": false
+  },
+  "04-23": {
+   "passage": "Numbers 4",
+   "printed": "4",
+   "feast": false
+  },
+  "04-24": {
+   "passage": "Numbers 5",
+   "printed": "5",
+   "feast": false
+  },
+  "04-25": {
+   "passage": "Numbers 7",
+   "printed": "7",
+   "feast": true
+  },
+  "04-26": {
+   "passage": "Numbers 9",
+   "printed": "9",
+   "feast": false
+  },
+  "04-27": {
+   "passage": "Numbers 10",
+   "printed": "10",
+   "feast": false
+  },
+  "04-28": {
+   "passage": "Numbers 19",
+   "printed": "19",
+   "feast": false
+  },
+  "04-29": {
+   "passage": "Numbers 26",
+   "printed": "26",
+   "feast": false
+  },
+  "04-30": {
+   "passage": "Numbers 27",
+   "printed": "27",
+   "feast": false
+  },
+  "05-01": {
+   "passage": "Numbers 28",
+   "printed": "Numbers 28",
+   "feast": true
+  },
+  "05-02": {
+   "passage": "Numbers 29",
+   "printed": "29",
+   "feast": false
+  },
+  "05-03": {
+   "passage": "Numbers 30",
+   "printed": "30",
+   "feast": false
+  },
+  "05-04": {
+   "passage": "Numbers 31",
+   "printed": "31",
+   "feast": false
+  },
+  "05-05": {
+   "passage": "Numbers 32",
+   "printed": "32",
+   "feast": false
+  },
+  "05-06": {
+   "passage": "Numbers 33",
+   "printed": "33",
+   "feast": false
+  },
+  "05-07": {
+   "passage": "Numbers 34",
+   "printed": "34",
+   "feast": false
+  },
+  "05-08": {
+   "passage": "Numbers 35",
+   "printed": "35",
+   "feast": false
+  },
+  "05-09": {
+   "passage": "Numbers 36",
+   "printed": "36",
+   "feast": false
+  },
+  "05-10": {
+   "passage": "I Maccabees 1:1-19",
+   "printed": "1 Macc. 1:1-19",
+   "feast": false
+  },
+  "05-11": {
+   "passage": "I Maccabees 1:20-40",
+   "printed": "1:20-40",
+   "feast": false
+  },
+  "05-12": {
+   "passage": "I Maccabees 1:41-64",
+   "printed": "1:41",
+   "feast": false
+  },
+  "05-13": {
+   "passage": "I Maccabees 2:1-41",
+   "printed": "2:1-41",
+   "feast": false
+  },
+  "05-14": {
+   "passage": "I Maccabees 2:42-70",
+   "printed": "2:42",
+   "feast": false
+  },
+  "05-15": {
+   "passage": "I Maccabees 3:1-26",
+   "printed": "3:1-26",
+   "feast": false
+  },
+  "05-16": {
+   "passage": "I Maccabees 3:27-60",
+   "printed": "3:27",
+   "feast": false
+  },
+  "05-17": {
+   "passage": "I Maccabees 4:1-35",
+   "printed": "4:1-35",
+   "feast": false
+  },
+  "05-18": {
+   "passage": "I Maccabees 4:36-61",
+   "printed": "4:36",
+   "feast": false
+  },
+  "05-19": {
+   "passage": "I Maccabees 5:1-23",
+   "printed": "5:1-23",
+   "feast": false
+  },
+  "05-20": {
+   "passage": "I Maccabees 5:24-44",
+   "printed": "5:24-44",
+   "feast": false
+  },
+  "05-21": {
+   "passage": "I Maccabees 5:45-68",
+   "printed": "5:45",
+   "feast": false
+  },
+  "05-22": {
+   "passage": "I Maccabees 6:1-31",
+   "printed": "6:1-31",
+   "feast": false
+  },
+  "05-23": {
+   "passage": "I Maccabees 6:32-63",
+   "printed": "6:32",
+   "feast": false
+  },
+  "05-24": {
+   "passage": "I Maccabees 7:1-25",
+   "printed": "7:1-25",
+   "feast": false
+  },
+  "05-25": {
+   "passage": "I Maccabees 7:26-50",
+   "printed": "7:26",
+   "feast": false
+  },
+  "05-26": {
+   "passage": "I Maccabees 8",
+   "printed": "8",
+   "feast": true
+  },
+  "05-27": {
+   "passage": "I Maccabees 9:1-22",
+   "printed": "9:1-22",
+   "feast": false
+  },
+  "05-28": {
+   "passage": "I Maccabees 9:23-49",
+   "printed": "9:23-49",
+   "feast": false
+  },
+  "05-29": {
+   "passage": "I Maccabees 9:50-73",
+   "printed": "9:50",
+   "feast": false
+  },
+  "05-30": {
+   "passage": "I Maccabees 10:1-25",
+   "printed": "10:1-25a",
+   "feast": false
+  },
+  "05-31": {
+   "passage": "I Maccabees 10:25-45",
+   "printed": "10:25b-45",
+   "feast": true
+  },
+  "06-01": {
+   "passage": "I Maccabees 10:46-66",
+   "printed": "1 Macc. 10:46-66",
+   "feast": false
+  },
+  "06-02": {
+   "passage": "I Maccabees 10:67-89",
+   "printed": "10:67",
+   "feast": false
+  },
+  "06-03": {
+   "passage": "I Maccabees 11:1-37",
+   "printed": "11:1-37",
+   "feast": false
+  },
+  "06-04": {
+   "passage": "I Maccabees 11:38-74",
+   "printed": "11:38",
+   "feast": false
+  },
+  "06-05": {
+   "passage": "I Maccabees 12:1-23",
+   "printed": "12:1-23",
+   "feast": false
+  },
+  "06-06": {
+   "passage": "I Maccabees 12:24-53",
+   "printed": "12:24",
+   "feast": false
+  },
+  "06-07": {
+   "passage": "I Maccabees 13:1-30",
+   "printed": "13:1-30",
+   "feast": false
+  },
+  "06-08": {
+   "passage": "I Maccabees 13:31-53",
+   "printed": "13:31",
+   "feast": false
+  },
+  "06-09": {
+   "passage": "I Maccabees 14:1-24",
+   "printed": "14:1-24",
+   "feast": false
+  },
+  "06-10": {
+   "passage": "I Maccabees 14:25-49",
+   "printed": "14:25",
+   "feast": false
+  },
+  "06-11": {
+   "passage": "I Maccabees 15",
+   "printed": "15",
+   "feast": true
+  },
+  "06-12": {
+   "passage": "I Maccabees 16",
+   "printed": "16",
+   "feast": false
+  },
+  "06-13": {
+   "passage": "Joshua 11",
+   "printed": "Joshua 11",
+   "feast": false
+  },
+  "06-14": {
+   "passage": "Joshua 12",
+   "printed": "12",
+   "feast": false
+  },
+  "06-15": {
+   "passage": "Joshua 13",
+   "printed": "13",
+   "feast": false
+  },
+  "06-16": {
+   "passage": "Joshua 15",
+   "printed": "15",
+   "feast": false
+  },
+  "06-17": {
+   "passage": "Joshua 16",
+   "printed": "16",
+   "feast": false
+  },
+  "06-18": {
+   "passage": "Joshua 17",
+   "printed": "17",
+   "feast": false
+  },
+  "06-19": {
+   "passage": "Joshua 18",
+   "printed": "18",
+   "feast": false
+  },
+  "06-20": {
+   "passage": "Joshua 19",
+   "printed": "19",
+   "feast": false
+  },
+  "06-21": {
+   "passage": "Joshua 20",
+   "printed": "20",
+   "feast": false
+  },
+  "06-22": {
+   "passage": "Joshua 21",
+   "printed": "21",
+   "feast": false
+  },
+  "06-23": {
+   "passage": "Ezekiel 48",
+   "printed": "Ezekiel 48",
+   "feast": false
+  },
+  "06-24": {
+   "passage": "Prayer of Azariah 1-27",
+   "printed": "3YM 1-27",
+   "feast": true
+  },
+  "06-25": {
+   "passage": "Prayer of Azariah 28-68",
+   "printed": "28-68",
+   "feast": false
+  },
+  "06-28": {
+   "passage": "Bel and the Dragon 1-22",
+   "printed": "Bel 1-22",
+   "feast": false
+  },
+  "06-29": {
+   "passage": "Bel and the Dragon 23-42",
+   "printed": "23-42",
+   "feast": true
+  },
+  "07-01": {
+   "passage": "Judges 17",
+   "printed": "Judges 17",
+   "feast": false
+  },
+  "07-02": {
+   "passage": "Judges 18",
+   "printed": "18",
+   "feast": false
+  },
+  "07-03": {
+   "passage": "Judges 19:1-21",
+   "printed": "19:1-21",
+   "feast": false
+  },
+  "07-04": {
+   "passage": "Judges 19:22-30",
+   "printed": "19:22",
+   "feast": false
+  },
+  "07-05": {
+   "passage": "Additions to Esther 11:2-12:6",
+   "printed": "Esther 11:2-12:6",
+   "feast": false
+  },
+  "07-06": {
+   "passage": "Judges 20:1-23",
+   "printed": "Judges 20:1-23",
+   "feast": false
+  },
+  "07-07": {
+   "passage": "Judges 20:24-48",
+   "printed": "20:24",
+   "feast": false
+  },
+  "07-08": {
+   "passage": "Additions to Esther 13",
+   "printed": "Esther 13",
+   "feast": false
+  },
+  "07-09": {
+   "passage": "Additions to Esther 14",
+   "printed": "14",
+   "feast": false
+  },
+  "07-10": {
+   "passage": "Additions to Esther 15",
+   "printed": "15",
+   "feast": false
+  },
+  "07-11": {
+   "passage": "Judges 21",
+   "printed": "Judges 21",
+   "feast": false
+  },
+  "07-12": {
+   "passage": "Ezekiel 19",
+   "printed": "Ezekiel 19",
+   "feast": false
+  },
+  "07-13": {
+   "passage": "Additions to Esther 16",
+   "printed": "Esther 16",
+   "feast": false
+  },
+  "07-14": {
+   "passage": "Additions to Esther 10:4-11:1",
+   "printed": "1:4-11:1",
+   "feast": false
+  },
+  "07-15": {
+   "passage": "Ezra 2:1-35",
+   "printed": "Ezra 2:1-35",
+   "feast": false
+  },
+  "07-16": {
+   "passage": "Ezra 2:36-70",
+   "printed": "2:36",
+   "feast": false
+  },
+  "07-17": {
+   "passage": "Ezekiel 20",
+   "printed": "Ezekiel 20",
+   "feast": false
+  },
+  "07-18": {
+   "passage": "Ezekiel 21",
+   "printed": "21",
+   "feast": false
+  },
+  "07-19": {
+   "passage": "Ezekiel 22",
+   "printed": "22",
+   "feast": false
+  },
+  "07-20": {
+   "passage": "Ezekiel 23",
+   "printed": "23",
+   "feast": false
+  },
+  "07-21": {
+   "passage": "Ezekiel 24",
+   "printed": "24",
+   "feast": false
+  },
+  "07-22": {
+   "passage": "Zephaniah 3:14-20",
+   "printed": "Zephaniah 3:14-20",
+   "feast": true
+  },
+  "07-23": {
+   "passage": "Ezekiel 25",
+   "printed": "Ezekiel 25",
+   "feast": false
+  },
+  "07-24": {
+   "passage": "Ezekiel 26",
+   "printed": "26",
+   "feast": false
+  },
+  "07-25": {
+   "passage": "II Kings 1:1-15",
+   "printed": "2 Kings 1:1-15",
+   "feast": true
+  },
+  "07-26": {
+   "passage": "Ezekiel 27",
+   "printed": "Ezekiel 27",
+   "feast": false
+  },
+  "07-27": {
+   "passage": "Ezekiel 28",
+   "printed": "28",
+   "feast": false
+  },
+  "07-28": {
+   "passage": "Ezekiel 29",
+   "printed": "29",
+   "feast": false
+  },
+  "07-29": {
+   "passage": "Ezekiel 30",
+   "printed": "30",
+   "feast": false
+  },
+  "07-30": {
+   "passage": "Ezekiel 31",
+   "printed": "31",
+   "feast": false
+  },
+  "07-31": {
+   "passage": "Ezekiel 32",
+   "printed": "32",
+   "feast": false
+  },
+  "08-01": {
+   "passage": "Nehemiah 11",
+   "printed": "Nehemiah 11",
+   "feast": false
+  },
+  "08-02": {
+   "passage": "I Chronicles 1",
+   "printed": "1 Chron. 1",
+   "feast": false
+  },
+  "08-03": {
+   "passage": "I Chronicles 2",
+   "printed": "2",
+   "feast": false
+  },
+  "08-04": {
+   "passage": "I Chronicles 3",
+   "printed": "3",
+   "feast": false
+  },
+  "08-05": {
+   "passage": "I Chronicles 4",
+   "printed": "4",
+   "feast": false
+  },
+  "08-06": {
+   "passage": "I Chronicles 5",
+   "printed": "5",
+   "feast": true
+  },
+  "08-07": {
+   "passage": "I Chronicles 6:1-53",
+   "printed": "6:1-53",
+   "feast": false
+  },
+  "08-08": {
+   "passage": "I Chronicles 6:54-81",
+   "printed": "6:54",
+   "feast": false
+  },
+  "08-09": {
+   "passage": "I Chronicles 7",
+   "printed": "7",
+   "feast": false
+  },
+  "08-10": {
+   "passage": "I Chronicles 8",
+   "printed": "8",
+   "feast": false
+  },
+  "08-11": {
+   "passage": "I Chronicles 9",
+   "printed": "9",
+   "feast": false
+  },
+  "08-12": {
+   "passage": "I Chronicles 10",
+   "printed": "10",
+   "feast": false
+  },
+  "08-13": {
+   "passage": "I Chronicles 11:1-25",
+   "printed": "11:1-25",
+   "feast": false
+  },
+  "08-14": {
+   "passage": "I Chronicles 11:26-12:18",
+   "printed": "11:26-12:18",
+   "feast": false
+  },
+  "08-15": {
+   "passage": "I Chronicles 12:19-40",
+   "printed": "12:19",
+   "feast": true
+  },
+  "08-16": {
+   "passage": "I Chronicles 13",
+   "printed": "13",
+   "feast": false
+  },
+  "08-17": {
+   "passage": "I Chronicles 14",
+   "printed": "14",
+   "feast": false
+  },
+  "08-18": {
+   "passage": "I Chronicles 15",
+   "printed": "15",
+   "feast": false
+  },
+  "08-19": {
+   "passage": "I Chronicles 16",
+   "printed": "16",
+   "feast": false
+  },
+  "08-20": {
+   "passage": "I Chronicles 17",
+   "printed": "17",
+   "feast": false
+  },
+  "08-21": {
+   "passage": "I Chronicles 18",
+   "printed": "18",
+   "feast": false
+  },
+  "08-22": {
+   "passage": "I Chronicles 19",
+   "printed": "19",
+   "feast": false
+  },
+  "08-24": {
+   "passage": "Genesis 28:10-17",
+   "printed": "Genesis 28:10-17",
+   "feast": true
+  },
+  "08-25": {
+   "passage": "I Chronicles 23",
+   "printed": "1 Chron. 23",
+   "feast": false
+  },
+  "08-26": {
+   "passage": "I Chronicles 24",
+   "printed": "24",
+   "feast": false
+  },
+  "08-27": {
+   "passage": "I Chronicles 25",
+   "printed": "25",
+   "feast": false
+  },
+  "08-28": {
+   "passage": "I Chronicles 26",
+   "printed": "26",
+   "feast": false
+  },
+  "08-29": {
+   "passage": "I Chronicles 27",
+   "printed": "27",
+   "feast": false
+  },
+  "08-30": {
+   "passage": "Ezekiel 38",
+   "printed": "Ezekiel 38",
+   "feast": false
+  },
+  "08-31": {
+   "passage": "Ezekiel 39",
+   "printed": "39",
+   "feast": false
+  },
+  "09-01": {
+   "passage": "Ezekiel 41",
+   "printed": "Ezekiel 41",
+   "feast": false
+  },
+  "09-02": {
+   "passage": "Ezekiel 42",
+   "printed": "42",
+   "feast": false
+  },
+  "09-03": {
+   "passage": "Ezekiel 44",
+   "printed": "44",
+   "feast": false
+  },
+  "09-04": {
+   "passage": "Ezekiel 45",
+   "printed": "45",
+   "feast": false
+  },
+  "09-05": {
+   "passage": "I Chronicles 20",
+   "printed": "1 Chron. 20",
+   "feast": false
+  },
+  "09-06": {
+   "passage": "I Chronicles 21",
+   "printed": "21",
+   "feast": false
+  },
+  "09-07": {
+   "passage": "Ezekiel 46",
+   "printed": "Ezekiel 46",
+   "feast": false
+  },
+  "09-09": {
+   "passage": "I Chronicles 29",
+   "printed": "1 Chron. 29",
+   "feast": false
+  },
+  "09-11": {
+   "passage": "II Chronicles 1",
+   "printed": "2 Chron. 1",
+   "feast": false
+  },
+  "09-12": {
+   "passage": "II Chronicles 2",
+   "printed": "2",
+   "feast": false
+  },
+  "09-13": {
+   "passage": "II Chronicles 3",
+   "printed": "3",
+   "feast": false
+  },
+  "09-14": {
+   "passage": "II Chronicles 4",
+   "printed": "4",
+   "feast": true
+  },
+  "09-15": {
+   "passage": "II Chronicles 5",
+   "printed": "5",
+   "feast": false
+  },
+  "09-16": {
+   "passage": "II Chronicles 6",
+   "printed": "6",
+   "feast": false
+  },
+  "09-17": {
+   "passage": "II Chronicles 7",
+   "printed": "7",
+   "feast": false
+  },
+  "09-18": {
+   "passage": "II Chronicles 8",
+   "printed": "8",
+   "feast": false
+  },
+  "09-19": {
+   "passage": "II Chronicles 9",
+   "printed": "9",
+   "feast": false
+  },
+  "09-21": {
+   "passage": "I Kings 19:15-21",
+   "printed": "1 Kings 19:15",
+   "feast": true
+  },
+  "09-22": {
+   "passage": "II Chronicles 10",
+   "printed": "2 Chron. 10",
+   "feast": false
+  },
+  "09-24": {
+   "passage": "II Chronicles 11",
+   "printed": "2 Chron. 11",
+   "feast": false
+  },
+  "09-29": {
+   "passage": "Genesis 32",
+   "printed": "Genesis 32",
+   "feast": true
+  },
+  "09-30": {
+   "passage": "II Maccabees 1",
+   "printed": "2 Macc. 1",
+   "feast": false
+  },
+  "10-01": {
+   "passage": "II Maccabees 2",
+   "printed": "2 Macc. 2",
+   "feast": false
+  },
+  "10-02": {
+   "passage": "II Maccabees 3:1-21",
+   "printed": "3:1-21",
+   "feast": false
+  },
+  "10-03": {
+   "passage": "II Maccabees 3:22-40",
+   "printed": "3:22",
+   "feast": false
+  },
+  "10-04": {
+   "passage": "II Maccabees 4:1-29",
+   "printed": "4:1-29",
+   "feast": false
+  },
+  "10-05": {
+   "passage": "II Maccabees 4:30-50",
+   "printed": "4:30",
+   "feast": false
+  },
+  "10-06": {
+   "passage": "II Chronicles 17",
+   "printed": "2 Chron. 17",
+   "feast": false
+  },
+  "10-07": {
+   "passage": "II Chronicles 18",
+   "printed": "18",
+   "feast": false
+  },
+  "10-08": {
+   "passage": "II Chronicles 19",
+   "printed": "19",
+   "feast": false
+  },
+  "10-09": {
+   "passage": "II Chronicles 21",
+   "printed": "21",
+   "feast": false
+  },
+  "10-10": {
+   "passage": "II Chronicles 22",
+   "printed": "22",
+   "feast": false
+  },
+  "10-11": {
+   "passage": "II Maccabees 5",
+   "printed": "2 Macc. 5",
+   "feast": false
+  },
+  "10-14": {
+   "passage": "II Maccabees 9",
+   "printed": "2 Macc. 9",
+   "feast": false
+  },
+  "10-15": {
+   "passage": "II Maccabees 11",
+   "printed": "11",
+   "feast": false
+  },
+  "10-16": {
+   "passage": "II Maccabees 12",
+   "printed": "12",
+   "feast": false
+  },
+  "10-17": {
+   "passage": "II Maccabees 13",
+   "printed": "13",
+   "feast": false
+  },
+  "10-18": {
+   "passage": "II Maccabees 14",
+   "printed": "14",
+   "feast": true
+  },
+  "10-19": {
+   "passage": "II Maccabees 15",
+   "printed": "15",
+   "feast": false
+  },
+  "10-21": {
+   "passage": "II Chronicles 23",
+   "printed": "2 Chron. 23",
+   "feast": false
+  },
+  "10-22": {
+   "passage": "II Chronicles 24",
+   "printed": "24",
+   "feast": false
+  },
+  "10-23": {
+   "passage": "Jeremiah 11:18-23",
+   "printed": "Jeremiah 11:18-23",
+   "feast": true
+  },
+  "10-25": {
+   "passage": "II Chronicles 25",
+   "printed": "2 Chron. 25",
+   "feast": false
+  },
+  "10-27": {
+   "passage": "II Chronicles 27",
+   "printed": "2 Chron. 27",
+   "feast": false
+  },
+  "10-28": {
+   "passage": "Isaiah 28:9-16",
+   "printed": "Isaiah 28:9-16",
+   "feast": true
+  },
+  "11-01": {
+   "passage": "Wisdom 3:1-9",
+   "printed": "Wisdom 3:1-9",
+   "feast": true
+  },
+  "11-02": {
+   "passage": "Wisdom 5:1-16",
+   "printed": "5:1-16",
+   "feast": true
+  },
+  "11-04": {
+   "passage": "II Chronicles 31",
+   "printed": "2 Chron. 31",
+   "feast": false
+  },
+  "11-05": {
+   "passage": "II Chronicles 32",
+   "printed": "32",
+   "feast": false
+  },
+  "11-07": {
+   "passage": "Judith 1",
+   "printed": "Judith 1",
+   "feast": false
+  },
+  "11-08": {
+   "passage": "Judith 2",
+   "printed": "2",
+   "feast": false
+  },
+  "11-09": {
+   "passage": "II Chronicles 34",
+   "printed": "2 Chron. 34",
+   "feast": false
+  },
+  "11-10": {
+   "passage": "II Chronicles 35",
+   "printed": "35",
+   "feast": false
+  },
+  "11-11": {
+   "passage": "Judith 3",
+   "printed": "Judith 3",
+   "feast": false
+  },
+  "11-12": {
+   "passage": "II Chronicles 26",
+   "printed": "2 Chron. 26",
+   "feast": false
+  },
+  "11-13": {
+   "passage": "Judith 5",
+   "printed": "Judith 5",
+   "feast": false
+  },
+  "11-14": {
+   "passage": "Judith 6",
+   "printed": "6",
+   "feast": false
+  },
+  "11-15": {
+   "passage": "Judith 7",
+   "printed": "7",
+   "feast": false
+  },
+  "11-16": {
+   "passage": "Jeremiah 1:4-10",
+   "printed": "Jeremiah 1:4-10",
+   "feast": true
+  },
+  "11-24": {
+   "passage": "Sirach 3",
+   "printed": "Sirach 3",
+   "feast": false
+  },
+  "11-25": {
+   "passage": "Sirach 5",
+   "printed": "5",
+   "feast": false
+  },
+  "11-27": {
+   "passage": "Sirach 8",
+   "printed": "Sirach 8",
+   "feast": false
+  },
+  "11-28": {
+   "passage": "Sirach 12",
+   "printed": "12",
+   "feast": false
+  },
+  "11-29": {
+   "passage": "Sirach 13",
+   "printed": "13",
+   "feast": false
+  },
+  "11-30": {
+   "passage": "Isaiah 54",
+   "printed": "Isaiah 54",
+   "feast": true
+  },
+  "12-01": {
+   "passage": "Sirach 15",
+   "printed": "Sirach 15",
+   "feast": false
+  },
+  "12-02": {
+   "passage": "Sirach 16",
+   "printed": "16",
+   "feast": false
+  },
+  "12-03": {
+   "passage": "Sirach 19",
+   "printed": "19",
+   "feast": false
+  },
+  "12-04": {
+   "passage": "Sirach 20",
+   "printed": "20",
+   "feast": false
+  },
+  "12-05": {
+   "passage": "Sirach 22",
+   "printed": "22",
+   "feast": false
+  },
+  "12-06": {
+   "passage": "Sirach 23",
+   "printed": "23",
+   "feast": false
+  },
+  "12-07": {
+   "passage": "Sirach 24",
+   "printed": "24",
+   "feast": false
+  },
+  "12-08": {
+   "passage": "Sirach 25",
+   "printed": "25",
+   "feast": false
+  },
+  "12-09": {
+   "passage": "Sirach 26",
+   "printed": "26",
+   "feast": false
+  },
+  "12-10": {
+   "passage": "Sirach 27",
+   "printed": "27",
+   "feast": false
+  },
+  "12-11": {
+   "passage": "Sirach 28",
+   "printed": "28",
+   "feast": false
+  },
+  "12-12": {
+   "passage": "Sirach 29",
+   "printed": "29",
+   "feast": false
+  },
+  "12-13": {
+   "passage": "Sirach 30",
+   "printed": "30",
+   "feast": false
+  },
+  "12-14": {
+   "passage": "Sirach 31",
+   "printed": "31",
+   "feast": false
+  },
+  "12-15": {
+   "passage": "Sirach 32",
+   "printed": "32",
+   "feast": false
+  },
+  "12-16": {
+   "passage": "Sirach 33",
+   "printed": "33",
+   "feast": false
+  },
+  "12-17": {
+   "passage": "Sirach 35",
+   "printed": "35",
+   "feast": false
+  },
+  "12-18": {
+   "passage": "Sirach 36",
+   "printed": "36",
+   "feast": false
+  },
+  "12-19": {
+   "passage": "Sirach 37",
+   "printed": "37",
+   "feast": false
+  },
+  "12-20": {
+   "passage": "Sirach 40",
+   "printed": "40",
+   "feast": false
+  },
+  "12-21": {
+   "passage": "Job 42:1-6",
+   "printed": "Job 42:1-6",
+   "feast": true
+  },
+  "12-22": {
+   "passage": "Sirach 41",
+   "printed": "Sirach 41",
+   "feast": false
+  },
+  "12-23": {
+   "passage": "Sirach 42",
+   "printed": "42",
+   "feast": false
+  },
+  "12-24": {
+   "passage": "Sirach 43",
+   "printed": "43",
+   "feast": false
+  },
+  "12-25": {
+   "passage": "Isaiah 7:10-16",
+   "printed": "Isaiah 7:10-16",
+   "feast": true
+  },
+  "12-26": {
+   "passage": "Genesis 4:1-10",
+   "printed": "Genesis 4:1-10",
+   "feast": true
+  },
+  "12-27": {
+   "passage": "Isaiah 6",
+   "printed": "Isaiah 6",
+   "feast": true
+  },
+  "12-28": {
+   "passage": "Baruch 4:21-30",
+   "printed": "Baruch 4:21-30",
+   "feast": true
+  },
+  "12-29": {
+   "passage": "Letter of Jeremiah 1-40",
+   "printed": "Baruch 6:1-40a",
+   "feast": false
+  },
+  "12-30": {
+   "passage": "Letter of Jeremiah 40-73",
+   "printed": "Baruch 6:40b",
+   "feast": false
+  }
+ },
+ "moveable": {
+  "ash_wednesday": {
+   "passage": "Hebrews 12:3-17",
+   "printed": "Hebrews 12:3-17"
+  },
+  "holy_monday": {
+   "passage": "Hosea 13:1-14",
+   "printed": "Hosea 13:1-14"
+  },
+  "holy_tuesday": {
+   "passage": "Hosea 14",
+   "printed": "Hosea 14"
+  },
+  "holy_wednesday": {
+   "passage": "Lamentations 1",
+   "printed": "Lamentations 1"
+  },
+  "maundy_thursday": {
+   "passage": "Lamentations 2",
+   "printed": "Lamentations 2"
+  },
+  "good_friday": {
+   "passage": "Genesis 22:1-18",
+   "printed": "Gen. 22:1-18 or Isa. 52:13-53:12"
+  },
+  "holy_saturday": {
+   "passage": "Zechariah 9",
+   "printed": "Zechariah 9"
+  },
+  "easter_day": {
+   "passage": "Exodus 12:1-28",
+   "printed": "Exodus 12:1-28"
+  },
+  "ascension_day": {
+   "passage": "Daniel 7:9-14",
+   "printed": "Daniel 7:9-14"
+  },
+  "pentecost": {
+   "passage": "Deuteronomy 16:1-17",
+   "printed": "Deuteronomy 16:1-17"
+  },
+  "pentecost_monday": {
+   "passage": "Genesis 11:1-9",
+   "printed": "Genesis 11:1-9"
+  },
+  "pentecost_tuesday": {
+   "passage": "Joel 2:21-32",
+   "printed": "Joel 2:21"
+  }
+ }
+}
