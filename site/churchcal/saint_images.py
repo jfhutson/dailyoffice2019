@@ -76,14 +76,16 @@ def item_label(entity, qid):
 
 
 def image_file_name(entity, qid):
-    """The Commons file named by the item's P18, or None."""
+    """The Commons file named by the item's P18, or None. An image of preferred rank wins
+    over one of normal rank (C. S. Lewis has both); deprecated images are never used."""
     claims = (entity.get("entities", {}).get(qid) or {}).get("claims", {})
-    for claim in claims.get("P18", []):
-        if claim.get("rank") == "deprecated":
-            continue
-        value = claim.get("mainsnak", {}).get("datavalue", {}).get("value")
-        if value:
-            return value
+    for rank in ("preferred", "normal"):
+        for claim in claims.get("P18", []):
+            if claim.get("rank", "normal") != rank:
+                continue
+            value = claim.get("mainsnak", {}).get("datavalue", {}).get("value")
+            if value:
+                return value
     return None
 
 

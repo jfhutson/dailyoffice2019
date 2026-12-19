@@ -254,6 +254,21 @@ class LicenceTests(SimpleTestCase):
         self.assertEqual(image_file_name(entity, "Q1"), "new.jpg")
         self.assertIsNone(image_file_name({"entities": {}}, "Q1"))
 
+    def test_file_name_prefers_the_preferred_image(self):
+        entity = {
+            "entities": {
+                "Q1": {
+                    "claims": {
+                        "P18": [
+                            {"rank": "normal", "mainsnak": {"datavalue": {"value": "early.jpg"}}},
+                            {"rank": "preferred", "mainsnak": {"datavalue": {"value": "best.jpg"}}},
+                        ]
+                    }
+                }
+            }
+        }
+        self.assertEqual(image_file_name(entity, "Q1"), "best.jpg")
+
     def test_title_falls_back_to_the_file_name(self):
         self.assertEqual(describe({}, "Saint_Agnes_by_Zurbaran.jpg"), ("Saint Agnes by Zurbaran", ""))
 
