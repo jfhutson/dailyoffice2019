@@ -10,13 +10,14 @@ repeat it.
 
 Frontend (run from `app/`; Node version in `app/.nvmrc`):
 
-- `npm ci`, then `npm run dev` (Vite). `VITE_API_URL` picks the API: `.env.development` points at a local Django
-  server on `https://127.0.0.1:8006/`, `.env.production` at `https://api.dailyoffice2019.com/`. Override it on the
-  command line to test against either.
+- `npm ci`, then `npm run dev` (Vite, port 5176). `VITE_API_URL` picks the API: `.env.development` points at a local
+  Django server on `https://127.0.0.1:8006/`, `.env.production` at `https://api.dailyoffice2019.com/`. Override it on
+  the command line to test against either. `.env.development` also sets `VITE_FETCH_AUDIO_ON=false`; set it to `true`
+  and restart Vite to work on audio.
 - `npm run build`, `npm run lint`, `npm run typecheck`
 - Unit tests: `npx vitest run` (all), `npx vitest run tests/unit/saintPortrait.spec.js` (one file),
   `npx vitest run -t "name of test"` (by name). Tests live in `app/tests/unit/` and use jsdom.
-- E2E: `npm run test:e2e` (Cypress, `app/tests/e2e/`).
+- E2E: `npm run test:e2e` (Cypress, `app/tests/e2e/`). `npm run test:config` checks `capacitor.config.ts`.
 
 Backend (run from `site/`, virtualenv in `site/env`, settings from `site/website/.env`, copied from
 `site/website/.env.example`):
@@ -35,6 +36,8 @@ run `migrate --fake-initial` (some tables exist without their migration rows). D
 
 Deploying upstream: `make deploy` / `make deploy-api` / `make deploy-web` from a commit already on `origin/master`
 (see "Deploying" in README.md). Cloudflare Pages serves the frontend; the API deploys over SSH via `deploy/server.sh`.
+The root Makefile's `build`/`clean` targets (`distill-local`, static export) are retired, and so are the matching parts
+of `.github/copilot-instructions.md` (static generation, `/static_export/`, "never cancel" build times); don't run them.
 
 ## Architecture
 
@@ -49,7 +52,7 @@ Backend apps that matter most:
 - `churchcal/`: builds the liturgical calendar. `calculations.py` (`ChurchYear`, `get_calendar_date`) computes each
   day's commemorations from `Commemoration` subclasses (sanctorale, temporale, ferial) for one of two calendars in
   the database (ACNA BCP 2019, TEC BCP 1979/LFF 2006). Transfers, eves and renamings are made with
-  `BaseModel.copy()`, which returns an unsaved copy with `pk=None` and the original id in `original_pk`. Code that
+  `BaseModel.copy()` (`base_models.py`), which returns an unsaved copy with `pk=None` and the original id in `original_pk`. Code that
   looks up related rows for a commemoration must fall back to `original_pk` (as `calendar_feeds.py` and
   `CommemorationSerializer.get_images` do). `churchcal/api/serializer.py` (`DaySerializer`, `CommemorationSerializer`)
   shapes the calendar data the app receives.
