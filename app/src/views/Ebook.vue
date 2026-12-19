@@ -124,6 +124,7 @@ import { coverImage } from '@/helpers/ebookCover';
 import { pictureLoader } from '@/helpers/ebookPictures';
 import { monthUrl } from '@/offline/urls';
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
+import { withHistoricLectionaries } from '@/helpers/historicLectionariesFallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
 import { withDailyExamen } from '@/helpers/dailyExamenFallback';
 import { saveFile } from '@/helpers/saveFile';
@@ -256,14 +257,24 @@ async function build() {
       // paragraphs the live server doesn't have yet, as the office page does.
       transform: async (item, data) => {
         const apiUrl = import.meta.env.VITE_API_URL;
-        const lectionary = await withLectionary1979(data?.modules, {
+        const lectionaryContext = {
           office: item.serviceType === 'office' ? item.office : null,
           date: item.date,
           settings,
           apiUrl,
           available: store.state.availableSettings,
           calendarDay: data?.calendar_day,
-        });
+        };
+        const lectionary1979 = await withLectionary1979(
+          data?.modules,
+          lectionaryContext
+        );
+        // helpers/historicLectionariesFallback.js
+        const lectionary =
+          (await withHistoricLectionaries(
+            lectionary1979 || data?.modules,
+            lectionaryContext
+          )) || lectionary1979;
         const paragraphs =
           (await withKjvParagraphs(lectionary || data?.modules, {
             settings,

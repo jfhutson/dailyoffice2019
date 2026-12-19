@@ -155,7 +155,7 @@ const diffDays = (a, b) => Math.round((a - b) / 86400000);
 const label = (date) => `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}`;
 const same = (a, b) => a.getTime() === b.getTime();
 
-function easter(year) {
+export function easter(year) {
   const a = year % 19;
   const b = Math.floor(year / 100);
   const c = year % 100;
@@ -171,7 +171,7 @@ function easter(year) {
   return day(year, Math.floor(f / 31), (f % 31) + 1);
 }
 
-function advent(year) {
+export function advent(year) {
   const christmas = day(year, 12, 25);
   const back = christmas.getUTCDay() || 7;
   return addDays(christmas, -back - 21);
@@ -772,7 +772,7 @@ export function migratedLectionarySettings(settings) {
 }
 
 // The lectionary chosen for an office (office/lectionary_1979.py chosen).
-function chosen(settings, office) {
+export function chosen(settings, office) {
   if (settings.alternative_lectionaries !== 'on') return '2019';
   const name = {
     mp: 'morning_prayer_lectionary',
@@ -782,7 +782,7 @@ function chosen(settings, office) {
   return settings[name] || '2019';
 }
 
-const line = (content, line_type, extra = {}) => ({
+export const line = (content, line_type, extra = {}) => ({
   content,
   line_type,
   indented: false,
@@ -1091,7 +1091,7 @@ export function announcement(passageText) {
   return `A reading from ${name}, beginning with the ${ordinal(Number(chapter))} chapter, the ${ordinal(Number(verse || 1))} verse`;
 }
 
-async function passageLines(text, settings, apiUrl) {
+export async function passageLines(text, settings, apiUrl) {
   const book = text.replace(/\s+\d.*$/, '');
   const apocrypha = APOCRYPHA.has(book);
   let body;
@@ -1215,7 +1215,7 @@ async function psalm(number, apiUrl) {
   return psalmCache.get(number);
 }
 
-async function psalmLines(citations, settings, apiUrl) {
+export async function psalmLines(citations, settings, apiUrl) {
   const traditional = settings.psalm_translation === 'traditional';
   const lines = [];
   for (const { number, from, to } of citations) {

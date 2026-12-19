@@ -163,6 +163,7 @@
 
 <script>
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
+import { withHistoricLectionaries } from '@/helpers/historicLectionariesFallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
 import { withDailyExamen } from '@/helpers/dailyExamenFallback';
 // @ is an alias to /src
@@ -458,14 +459,23 @@ export default {
         available: this.$store.state.availableSettings,
       });
       if (examen) this.modules = examen;
-      withLectionary1979(this.modules, {
+      const lectionaryContext = {
         office: this.serviceType === 'office' ? this.office : null,
         date: this.calendarDate,
         settings,
         apiUrl,
         available: this.$store.state.availableSettings,
         calendarDay: data.data.calendar_day,
-      })
+      };
+      withLectionary1979(this.modules, lectionaryContext)
+        // helpers/historicLectionariesFallback.js
+        .then(
+          async (modules) =>
+            (await withHistoricLectionaries(
+              modules || this.modules,
+              lectionaryContext
+            )) || modules
+        )
         .then(async (modules) => {
           const broken = await withKjvParagraphs(modules || data.data.modules, {
             settings,

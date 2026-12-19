@@ -32,6 +32,7 @@ import {
   withLectionarySettings,
 } from '@/helpers/lectionary1979Fallback';
 import { withExamenSetting } from '@/helpers/dailyExamenFallback';
+import { withHistoricLectionarySettings } from '@/helpers/historicLectionariesFallback';
 import { defineAsyncComponent } from 'vue';
 import { useActiveMeta, useMeta } from 'vue-meta';
 import { useRoute } from 'vue-router';
@@ -140,10 +141,14 @@ export default {
         `${import.meta.env.VITE_API_URL}api/v1/available_settings/`
       );
       // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
-      // helpers/dailyExamenFallback.js).
+      // helpers/dailyExamenFallback.js, helpers/historicLectionariesFallback.js).
       await this.$store.commit(
         'saveAvailableSettings',
-        withExamenSetting(withLectionarySettings(settingsData.data))
+        withExamenSetting(
+          withHistoricLectionarySettings(
+            withLectionarySettings(settingsData.data)
+          )
+        )
       );
       await this.$store.dispatch('initializeSettings');
       // TEST SITE ONLY: settings saved by the stand-in's first version.
