@@ -577,3 +577,177 @@ class CanticleTableTests(SimpleTestCase):
         library = canticle_library()
         self.assertIn("aelfric", [rotation["key"] for rotation in library["rotations"]])
         self.assertIn("aelfric", [rotation["key"] for rotation in library["invitatory_rotations"]])
+
+
+# The holy days of the two calendars (ACNA 2019, TEC 1979), with whether the Customary says the Athanasian Creed
+# and the Canticle of the Martyred on them.
+HOLY_DAYS = [
+    # (name, rank, Athanasian Creed, Canticle of the Martyred)
+    ("The Nativity of our Lord Jesus Christ: Christmas Day", "PRINCIPAL_FEAST", True, False),
+    ("The Nativity of Our Lord Jesus Christ: Christmas Day", "PRINCIPAL_FEAST", True, False),
+    ("The Epiphany: The Manifestation of Christ to the Gentiles", "PRINCIPAL_FEAST", True, False),
+    ("The Epiphany, or the Manifestation of Christ to the Gentiles", "PRINCIPAL_FEAST", True, False),
+    ("Easter Day", "PRINCIPAL_FEAST", True, False),
+    ("The Sunday of the Resurrection, or Easter Day", "PRINCIPAL_FEAST", True, False),
+    ("Monday in Easter Week", "PRINCIPAL_FEAST", False, False),
+    ("Ascension Day", "PRINCIPAL_FEAST", True, False),
+    ("The Day of Pentecost: Whitsunday", "PRINCIPAL_FEAST", True, False),
+    ("Trinity Sunday", "PRINCIPAL_FEAST", True, False),
+    ("The First Sunday after Pentecost: Trinity Sunday", "PRINCIPAL_FEAST", True, False),
+    ("All Saints' Day", "PRINCIPAL_FEAST", False, False),
+    ("Stephen, Deacon and Martyr", "HOLY_DAY", False, True),
+    ("Saint Stephen, Deacon and Martyr", "OTHER_MAJOR_FEAST", False, True),
+    ("John, Apostle and Evangelist", "HOLY_DAY", False, False),
+    ("Saint John, Apostle and Evangelist", "OTHER_MAJOR_FEAST", False, False),
+    ("The Holy Innocents", "HOLY_DAY", False, True),
+    ("The Holy Innocents", "OTHER_MAJOR_FEAST", False, True),
+    ("Confession of Peter the Apostle", "HOLY_DAY", False, False),
+    ("The Confession of Saint Peter the Apostle", "OTHER_MAJOR_FEAST", False, False),
+    ("Conversion of Paul the Apostle", "HOLY_DAY", False, False),
+    ("The Conversion of Saint Paul the Apostle", "OTHER_MAJOR_FEAST", False, False),
+    ("Matthias the Apostle", "HOLY_DAY", True, True),
+    ("Saint Matthias the Apostle", "OTHER_MAJOR_FEAST", True, True),
+    ("Joseph, Husband of the Virgin Mary and Guardian of Jesus", "HOLY_DAY", False, False),
+    ("Mark the Evangelist", "HOLY_DAY", False, True),
+    ("Saint Mark the Evangelist", "OTHER_MAJOR_FEAST", False, True),
+    ("Philip and James, Apostles", "HOLY_DAY", False, True),
+    ("Saint Philip and Saint James, Apostles", "OTHER_MAJOR_FEAST", False, True),
+    ("Barnabas the Apostle", "HOLY_DAY", False, True),
+    ("Saint Barnabas the Apostle", "OTHER_MAJOR_FEAST", False, True),
+    ("The Nativity of John the Baptist", "HOLY_DAY", True, False),
+    ("The Nativity of Saint John the Baptist", "FEAST_OF_OUR_LORD", True, False),
+    ("Peter and Paul, Apostles", "HOLY_DAY", False, True),
+    ("Saint Peter and Saint Paul, Apostles", "OTHER_MAJOR_FEAST", False, True),
+    ("Mary Magdalene", "HOLY_DAY", False, False),
+    ("James the Elder, Apostle", "HOLY_DAY", True, True),
+    ("Saint James the Apostle", "OTHER_MAJOR_FEAST", True, True),
+    ("The Transfiguration of Our Lord Jesus Christ", "HOLY_DAY", False, False),
+    ("The Virgin Mary, Mother of our Lord Jesus Christ", "HOLY_DAY", False, False),
+    ("Bartholomew the Apostle", "HOLY_DAY", True, True),
+    ("Saint Bartholomew the Apostle", "OTHER_MAJOR_FEAST", True, True),
+    ("Holy Cross Day", "HOLY_DAY", False, False),
+    ("Matthew, Apostle and Evangelist", "HOLY_DAY", True, True),
+    ("Saint Matthew, Apostle and Evangelist", "OTHER_MAJOR_FEAST", True, True),
+    ("Holy Michael and All Angels", "HOLY_DAY", False, False),
+    ("Luke the Evangelist and Companion of Paul", "HOLY_DAY", False, False),
+    ("Saint Luke the Evangelist", "OTHER_MAJOR_FEAST", False, False),
+    ("James of Jerusalem, Bishop and Martyr, Brother of our Lord", "HOLY_DAY", False, True),
+    ("Saint James of Jerusalem, Brother of Our Lord Jesus Christ,", "OTHER_MAJOR_FEAST", False, True),
+    ("Simon and Jude, Apostles", "HOLY_DAY", True, True),
+    ("Saint Simon and Saint Jude, Apostles", "OTHER_MAJOR_FEAST", True, True),
+    ("Andrew the Apostle", "HOLY_DAY", True, True),
+    ("Saint Andrew the Apostle", "OTHER_MAJOR_FEAST", True, True),
+    ("Thomas the Apostle", "HOLY_DAY", False, True),
+    ("Saint Thomas the Apostle", "OTHER_MAJOR_FEAST", False, True),
+]
+
+
+class AthanasianCreedAndMartyrsTests(SimpleTestCase):
+    def test_the_holy_days(self):
+        for name, rank, athanasian, martyr in HOLY_DAYS:
+            with self.subTest(name=name):
+                calendar_day = day(date(2027, 6, 1), "Season After Pentecost", name, rank)
+                self.assertEqual(aelfric_customary.athanasian_creed(calendar_day), athanasian)
+                self.assertEqual(aelfric_customary.martyrs_feast(calendar_day), martyr)
+
+    def test_only_on_the_feast_itself(self):
+        # A lesser commemoration, or a feast kept in the evening only, is not the holy day.
+        lesser = day(date(2027, 11, 30), "Advent", "Andrew the Apostle", "OPTIONAL_COMMEMORATION")
+        self.assertFalse(aelfric_customary.athanasian_creed(lesser))
+        self.assertFalse(aelfric_customary.martyrs_feast(lesser))
+        eve = day(date(2027, 11, 29), "Advent", evening_name="Andrew the Apostle", evening_rank="HOLY_DAY")
+        self.assertFalse(aelfric_customary.martyrs_feast(eve))
+
+    def test_the_texts(self):
+        from office.api.line import file_to_lines
+
+        def verses(filename):
+            return [line for line in file_to_lines(filename) if line["line_type"] == "congregation"]
+
+        creed = verses("athanasian_creed")
+        self.assertEqual(len(creed), 84)  # 42 verses, in halves
+        self.assertEqual(creed[0]["content"], "Whosoever will be saved, *")
+        self.assertEqual(creed[-1]["content"], "which except a man believe faithfully, he cannot be saved.")
+        canticle = verses("canticle_martyred")
+        self.assertEqual(len(canticle), 64)  # 32 verses
+        self.assertEqual(canticle[0]["content"], "Righteous art thou, O Lord *")
+        self.assertEqual(file_to_lines("canticle_martyred")[-1]["line_type"], "citation")
+        for line in creed[::2] + canticle[::2]:
+            self.assertTrue(line["content"].endswith(" *"), line["content"])
+
+
+def module(cls, office_class, settings, calendar_day):
+    from office.api.views import index
+
+    instance = object.__new__(cls)
+    instance.office = object.__new__(getattr(index, office_class))
+    instance.office.settings = {
+        "language_style": "contemporary",
+        "language": "english",
+        "morning_prayer_invitatory": "invitatory_traditional",
+        "psalter": "60",
+        **settings,
+    }
+    instance.office.date = calendar_day
+    return instance
+
+
+class AthanasianCreedModuleTests(SimpleTestCase):
+    CHRISTMAS = day(
+        date(2027, 12, 25), "Christmastide", "The Nativity of our Lord Jesus Christ: Christmas Day", "PRINCIPAL_FEAST"
+    )
+
+    def heading(self, office_class, choice, calendar_day=CHRISTMAS):
+        from office.api.views.index import Creed
+
+        return module(Creed, office_class, {aelfric_customary.SETTING: choice}, calendar_day).get_lines()[0]["content"]
+
+    def test_in_place_of_the_apostles_creed_at_morning_prayer(self):
+        self.assertEqual(self.heading("MorningPrayer", "on"), "The Athanasian Creed")
+
+    def test_not_at_evening_prayer_or_without_the_customary(self):
+        self.assertEqual(self.heading("EveningPrayer", "on"), "The Apostles' Creed")
+        self.assertEqual(self.heading("MorningPrayer", "off"), "The Apostles' Creed")
+
+    def test_not_on_other_days(self):
+        weekday = day(date(2027, 12, 29), "Christmastide")
+        self.assertEqual(self.heading("MorningPrayer", "on", weekday), "The Apostles' Creed")
+
+
+class CanticleOfTheMartyredTests(SimpleTestCase):
+    ANDREW = day(date(2027, 11, 30), "Advent", "Andrew the Apostle", "HOLY_DAY")
+
+    def invitatory(self, choice, calendar_day=ANDREW):
+        from office.api.views.index import MPInvitatory
+
+        return module(MPInvitatory, "MorningPrayer", {"morning_prayer_invitatory": choice}, calendar_day)
+
+    def test_on_a_martyrs_feast_without_an_antiphon(self):
+        lines = self.invitatory(aelfric_customary.AELFRIC).get_lines()
+        contents = [line["content"] for line in lines]
+        self.assertEqual(contents[0], "The Canticle of the Martyred")
+        self.assertNotIn("The Lord is glorious in his saints:", contents)
+        # The Gloria Patri, then the citation.
+        self.assertTrue(contents[-3].startswith("Glory be to the Father"))
+        self.assertEqual(lines[-1]["line_type"], "citation")
+
+    def test_only_under_the_customary(self):
+        self.assertFalse(self.invitatory("invitatory_traditional").martyrs_canticle())
+
+    def test_not_in_easter_week(self):
+        mark = day(date(2027, 4, 1), "Eastertide", "Thursday in Easter Week", "PRINCIPAL_FEAST")
+        self.assertFalse(self.invitatory(aelfric_customary.AELFRIC, mark).martyrs_canticle())
+
+    def test_not_on_other_saints_days(self):
+        john = day(date(2027, 12, 27), "Christmastide", "John, Apostle and Evangelist", "HOLY_DAY")
+        self.assertFalse(self.invitatory(aelfric_customary.AELFRIC, john).martyrs_canticle())
+
+    def test_the_canticles_page_lists_it(self):
+        from office.canticle_library import canticle_library
+
+        library = canticle_library()
+        entry = next(entry for entry in library["canticles"] if entry["slug"] == "canticle-of-the-martyred")
+        self.assertEqual(entry["category"], "invitatory")
+        self.assertTrue(entry["gloria"])
+        self.assertTrue(entry["citation"].startswith("Psalm 119:137"))
+        self.assertTrue(entry["texts"]["traditional"][-1]["content"].startswith("as it was in the beginning"))

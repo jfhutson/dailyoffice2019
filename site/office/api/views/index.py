@@ -951,7 +951,16 @@ class MPInvitatory(Module):
             return self.ANTIPHONS[key] if key else None
         return self.antiphon
 
+    def martyrs_canticle(self):
+        """The Saint Aelfric Customary: the Canticle of the Martyred on the holy days of martyrs, outside Easter Week."""
+        name = self.office.date.primary.name
+        if "Easter Day" in name or "Easter Week" in name:
+            return False
+        return self.aelfric and aelfric_customary.martyrs_feast(self.office.date)
+
     def get_canticle_filename(self):
+        if self.martyrs_canticle():
+            return "canticle_martyred"
         setting = self.office.settings["morning_prayer_invitatory"]
         canticles = self.venite_most_days()
         if setting == "invitatory_jubilate_on_feasts":
@@ -1003,6 +1012,11 @@ class MPInvitatory(Module):
     def get_lines(self):
         filename = self.get_canticle_filename()
         language_style = self.office.settings["language_style"]
+        if filename == "canticle_martyred":
+            # Without an antiphon; the 1662 book ends it with the Gloria Patri, here before its citation.
+            gloria = "gloria_patri_traditional" if language_style == "traditional" else "gloria_patri"
+            canticle = self._ftl(filename)
+            return canticle[:-1] + self._ftl(gloria) + canticle[-1:]
         if language_style == "traditional":
             filename += "_traditional"
         if filename != "pascha_nostrum":
@@ -1649,6 +1663,12 @@ class Creed(Module):
     name = "The Apostle's Creed"
 
     def get_lines(self):
+        if (
+            type(self.office) == MorningPrayer
+            and aelfric_customary.uses_customary(self.office.settings)
+            and aelfric_customary.athanasian_creed(self.office.date)
+        ):
+            return self._ftl("athanasian_creed")
         language_style = self.office.settings["language_style"]
         file = "creed_traditional" if language_style == "traditional" else "creed"
         return [

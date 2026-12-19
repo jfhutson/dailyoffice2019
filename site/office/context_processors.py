@@ -650,7 +650,7 @@ minor_settings_dict = [
                 "hide": [],
                 "show": [],
                 "heading": "On",
-                "text": "Opening sentences by the day and season, the Gloria Patri after each psalm, the Prayer for Mission by the day of the week and the Occasional Prayers in a two-week cycle at Morning and Evening Prayer; one collect by the day at Midday Prayer; and the Customary's psalms, readings and collects at Compline",
+                "text": "Opening sentences by the day and season, the Gloria Patri after each psalm, the Prayer for Mission by the day of the week and the Occasional Prayers in a two-week cycle at Morning and Evening Prayer; the Athanasian Creed on the feasts that keep it at Morning Prayer; one collect by the day at Midday Prayer; and the Customary's psalms, readings and collects at Compline",
             },
         ],
     },

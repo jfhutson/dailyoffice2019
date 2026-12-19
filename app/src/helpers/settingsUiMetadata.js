@@ -186,7 +186,12 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
   morning_prayer_invitatory: {
     category: 'Prayer',
     priority: 210,
-    keywords: ['venite', 'jubilate', 'pascha nostrum'],
+    keywords: [
+      'venite',
+      'jubilate',
+      'pascha nostrum',
+      'canticle of the martyred',
+    ],
   },
   reading_headings: {
     category: 'Readings',
@@ -216,6 +221,7 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'customary',
       'opening sentences',
       'gloria patri',
+      'athanasian creed',
       'prayer for mission',
       'occasional prayers',
       'midday',
