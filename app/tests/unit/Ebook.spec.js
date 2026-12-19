@@ -473,9 +473,10 @@ describe('drop caps in the e-book', () => {
       (span) => span.textContent
     );
     expect(initials).toEqual(['O', 'T', 'B']);
-    // The psalm's initial is a woodcut one; the others are Lombardic.
+    // The psalm's and the reading's initials are woodcut ones; the
+    // versicle's is Lombardic.
     const woodcuts = [...doc.querySelectorAll('span.initial.woodcut')];
-    expect(woodcuts.map((span) => span.textContent)).toEqual(['T']);
+    expect(woodcuts.map((span) => span.textContent)).toEqual(['T', 'B']);
     const verse = doc.querySelector('p.drop-cap.leader');
     expect(verse.textContent).toContain('he Lord is my shepherd');
     expect(verse.querySelector('sup')).toBeNull();
