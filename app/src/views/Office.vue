@@ -166,6 +166,7 @@ import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 import { withHistoricLectionaries } from '@/helpers/historicLectionariesFallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
 import { withDailyExamen } from '@/helpers/dailyExamenFallback';
+import { withAelfricCustomary } from '@/helpers/aelfricCustomaryFallback';
 // @ is an alias to /src
 import { defineAsyncComponent } from 'vue';
 import Loading from '@/components/Loading.vue';
@@ -483,6 +484,14 @@ export default {
           });
           return broken || modules;
         })
+        // helpers/aelfricCustomaryFallback.js
+        .then(
+          async (modules) =>
+            (await withAelfricCustomary(
+              modules || data.data.modules,
+              lectionaryContext
+            )) || modules
+        )
         .then((modules) => {
           if (!modules || !current()) return;
           const office = this.serviceType === 'office' ? this.office : null;

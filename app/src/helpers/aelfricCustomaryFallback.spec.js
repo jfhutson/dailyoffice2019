@@ -1,0 +1,587 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  calendarDate,
+  keepsEve,
+  plainText,
+  serverHasCustomary,
+  trimmed,
+  withAelfricCustomary,
+  withCustomarySettings,
+  withGloriaAfterEachPsalm,
+} from './aelfricCustomaryFallback';
+
+const option = (value, abbreviation) => ({ value, abbreviation });
+const available = [
+  {
+    uuid: 'a',
+    name: 'canticle_rotation',
+    setting_string_order: 7,
+    options: [option('default', 'A'), option('2011', 'B'), option('1979', 'C')],
+  },
+  {
+    uuid: 'b',
+    name: 'collects',
+    order: 9,
+    site: 1,
+    setting_type: 2,
+    setting_string_order: 17,
+    options: [option('rotating', 'A'), option('fixed', 'B')],
+  },
+  {
+    uuid: 'c',
+    name: 'great_litany_ending',
+    setting_string_order: 29,
+    options: [option('supplication', 'S'), option('litany', 'L')],
+  },
+];
+
+const l = (content, line_type = 'congregation', extra = {}) => ({
+  content,
+  line_type,
+  ...extra,
+});
+const contents = (lines) => lines.map((x) => x.content);
+const commemoration = (name, rank = 'FERIA', precedence = 7) => ({
+  name,
+  rank: { name: rank, precedence },
+});
+const calendarDay = (date, season, primary = commemoration('A weekday')) => ({
+  date,
+  season: { name: season },
+  commemorations: [primary],
+  evening_commemorations: [primary],
+});
+const GLORIA = [
+  l('', 'spacer'),
+  l('Glory be to the Father, and to the Son, and to the Holy Spirit; *'),
+  l(
+    'as it was in the beginning, is now, and ever shall be, world without end. Amen.'
+  ),
+];
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+function stubFetch(routes) {
+  const fetch = vi.fn(async (url) => {
+    const route = routes.find(([pattern]) => pattern.test(url));
+    if (!route) return { ok: false, status: 404, json: async () => ({}) };
+    return { ok: true, json: async () => route[1](url) };
+  });
+  vi.stubGlobal('fetch', fetch);
+  return fetch;
+}
+
+const context = (office, day, settings) => ({
+  office,
+  date: new Date(
+    ...day.date.split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0))
+  ),
+  settings,
+  available,
+  calendarDay: day,
+  apiUrl: 'https://api.example/',
+});
+
+describe('Saint Aelfric Customary stand-in: settings', () => {
+  it('adds the switch below Additional Collects, appended to share links', () => {
+    const settings = withCustomarySettings(available);
+    expect(settings.map((s) => s.name)).toEqual([
+      'canticle_rotation',
+      'collects',
+      'saint_aelfric_customary',
+      'great_litany_ending',
+    ]);
+    const toggle = settings[2];
+    expect(toggle.setting_string_order).toBe(30);
+    expect(toggle.options.map((o) => [o.value, o.abbreviation])).toEqual([
+      ['off', 'A'],
+      ['on', 'B'],
+    ]);
+  });
+
+  it('adds the Customary as the last choice, with a letter not yet used', () => {
+    const settings = withCustomarySettings(available);
+    const last = (name) => settings.find((s) => s.name === name).options.at(-1);
+    expect([
+      last('canticle_rotation').value,
+      last('canticle_rotation').abbreviation,
+    ]).toEqual(['aelfric', 'D']);
+    expect(last('great_litany_ending').abbreviation).toBe('A');
+    expect(withCustomarySettings(settings)).toEqual(settings);
+  });
+
+  it('steps aside once the server has the setting', () => {
+    const live = [
+      ...available,
+      { uuid: 'real', name: 'saint_aelfric_customary', options: [] },
+    ];
+    expect(serverHasCustomary(live)).toBe(true);
+    expect(withCustomarySettings(live)).toBe(live);
+  });
+});
+
+describe('Saint Aelfric Customary stand-in: the calendar', () => {
+  it('takes the next day’s season on the eve of its feast', () => {
+    const day = {
+      ...calendarDay('2027-12-24', 'Advent'),
+      evening_commemorations: [
+        commemoration(
+          'Eve of The Nativity of Our Lord Jesus Christ',
+          'PRINCIPAL_FEAST',
+          1
+        ),
+      ],
+    };
+    expect(keepsEve(day)).toBe(true);
+    const cal = calendarDate(day, 'Christmastide');
+    expect([cal.season, cal.eveningSeason, cal.weekday]).toEqual([
+      'Advent',
+      'Christmastide',
+      4,
+    ]);
+    expect(keepsEve(calendarDay('2027-12-22', 'Advent'))).toBe(false);
+  });
+});
+
+describe('Saint Aelfric Customary stand-in: text', () => {
+  it('reads a passage as one plain paragraph', () => {
+    const html =
+      '<h3>Heading</h3><p><span class="chapternum">30 </span>For thus said the Lord God,<sup class="versenum">15</sup> “In returning and rest you shall be saved;</p><p class="line">in quietness and in trust shall be your strength.” But you were unwilling,</p>';
+    const text = plainText(html);
+    expect(text).toBe(
+      'For thus said the Lord God, “In returning and rest you shall be saved; in quietness and in trust shall be your strength.” But you were unwilling.'
+    );
+    expect(trimmed('Isaiah 30:15', text)).toBe(
+      'For thus said the Lord God, “In returning and rest you shall be saved; in quietness and in trust shall be your strength.”'
+    );
+    expect(plainText('-')).toBe('');
+  });
+
+  it('puts the Gloria after each psalm and section of Psalm 119', () => {
+    const lines = [
+      l('The Psalms', 'heading'),
+      l('Psalm 119:1-16', 'heading'),
+      l('Aleph', 'subheading'),
+      l('verse'),
+      l('Beth', 'subheading'),
+      l('verse'),
+      l('Psalm 121', 'heading'),
+      l('verse'),
+    ];
+    expect(contents(withGloriaAfterEachPsalm(lines, [l('G')]))).toEqual([
+      'The Psalms',
+      'Psalm 119:1-16',
+      'Aleph',
+      'verse',
+      'G',
+      'Beth',
+      'verse',
+      'G',
+      'Psalm 121',
+      'verse',
+      'G',
+    ]);
+  });
+});
+
+describe('Saint Aelfric Customary stand-in: the offices', () => {
+  it('does nothing unless something of the Customary is chosen', async () => {
+    const day = calendarDay('2027-09-06', 'Season After Pentecost');
+    const modules = [{ name: 'Psalms', lines: [] }];
+    expect(
+      await withAelfricCustomary(modules, context('morning_prayer', day, {}))
+    ).toBeNull();
+    const live = {
+      ...context('morning_prayer', day, { saint_aelfric_customary: 'on' }),
+    };
+    live.available = [{ uuid: 'real', name: 'saint_aelfric_customary' }];
+    expect(await withAelfricCustomary(modules, live)).toBeNull();
+  });
+
+  it('Morning Prayer: sentence, Glorias, Prayer for Mission and Occasional Prayers', async () => {
+    // Monday, December 7, 2026: Week II of the cycle that began on Advent Sunday.
+    const day = calendarDay('2026-12-07', 'Advent');
+    stubFetch([
+      [
+        /api\/v1\/collects$/,
+        () => [
+          {
+            title: 'A Prayer for Mission',
+            order: 9,
+            text: '<p>Second. <strong>Amen.</strong></p>',
+            tags: [{ key: 'morning_prayer' }],
+          },
+          {
+            title: 'A Prayer for Mission',
+            order: 8,
+            text: '<p>First. <strong>Amen.</strong></p>',
+            tags: [{ key: 'morning_prayer' }],
+          },
+          {
+            title: 'A Prayer for Mission',
+            order: 24,
+            text: '<p>Evening. Amen.</p>',
+            tags: [{ key: 'evening_prayer' }],
+          },
+          ...[6, 7, 8, 9, 10, 11].map((number) => ({
+            title: `Prayer ${number}`,
+            number,
+            text: `<p>Text ${number}. Amen.</p>`,
+          })),
+        ],
+      ],
+    ]);
+    const modules = [
+      {
+        name: 'Opening Sentence',
+        lines: [
+          l('Opening Sentence', 'heading'),
+          l('Old', 'leader'),
+          l('OLD 1:1', 'citation'),
+        ],
+      },
+      {
+        name: 'Psalms',
+        lines: [
+          l('Psalm 1', 'heading'),
+          l('verse'),
+          l('Psalm 2', 'heading'),
+          l('verse'),
+          ...GLORIA,
+        ],
+      },
+      {
+        name: 'Additional Collects',
+        lines: [
+          l('A Collect for the Renewal of Life', 'heading'),
+          l('Monday', 'subheading'),
+          l('Weekly', 'leader'),
+          l('Amen.'),
+          l('A Prayer for Mission', 'heading'),
+          l('Server’s pick', 'leader'),
+          l('Amen.'),
+        ],
+      },
+    ];
+    const out = await withAelfricCustomary(
+      modules,
+      context('morning_prayer', day, {
+        saint_aelfric_customary: 'on',
+        collects: 'rotating',
+      })
+    );
+    const by = Object.fromEntries(out.map((m) => [m.name, contents(m.lines)]));
+    // A weekday in Advent: the weekday sentence.
+    expect(by['Opening Sentence']).toEqual([
+      'Opening Sentence',
+      'Grace to you and peace from God our Father and the Lord Jesus Christ.',
+      'PHILIPPIANS 1:2',
+    ]);
+    expect(by.Psalms.filter((c) => c.startsWith('Glory be')).length).toBe(2);
+    expect(by['Additional Collects']).toEqual([
+      'A Collect for the Renewal of Life',
+      'Monday',
+      'Weekly',
+      'Amen.',
+      'A Prayer for Mission',
+      'First.',
+      'Amen.',
+      ...[6, 7, 8, 9, 10].flatMap((n) => [
+        `Prayer ${n}`,
+        `Text ${n}.`,
+        'Amen.',
+      ]),
+    ]);
+  });
+
+  it('the Venite: to verse 7 on most days, whole on Fridays, with an antiphon on Sundays', async () => {
+    const venite = [
+      l('Venite', 'heading'),
+      l('O Come', 'subheading'),
+      l('Officiant and People, all standing', 'rubric'),
+      l('Server antiphon', 'leader'),
+      l('O come, let us adore him.'),
+      l('', 'spacer'),
+      l('O come, let us sing unto the Lord; *'),
+      l('The following verses may be omitted.', 'rubric      '),
+      l('Today, if you will hear his voice'),
+      l('Psalm 95:1-7, 8-11', 'citation'),
+      l('Server antiphon', 'leader'),
+      l('O come, let us adore him.'),
+    ];
+    const settings = { morning_prayer_invitatory: 'aelfric' };
+    const run = async (day) =>
+      contents(
+        (
+          await withAelfricCustomary(
+            [{ name: 'Invitatory', lines: venite }],
+            context('morning_prayer', day, settings)
+          )
+        )[0].lines
+      );
+    expect(
+      await run(calendarDay('2027-09-09', 'Season After Pentecost'))
+    ).toEqual([
+      'Venite',
+      'O Come',
+      'Officiant and People, all standing',
+      '',
+      'O come, let us sing unto the Lord; *',
+      'Psalm 95:1-7',
+    ]);
+    expect(
+      await run(calendarDay('2027-09-10', 'Season After Pentecost'))
+    ).toEqual([
+      'Venite',
+      'O Come',
+      'Officiant and People, all standing',
+      '',
+      'O come, let us sing unto the Lord; *',
+      'Today, if you will hear his voice',
+    ]);
+    const sunday = await run(
+      calendarDay(
+        '2027-09-05',
+        'Season After Pentecost',
+        commemoration('Sunday', 'SUNDAY', 5)
+      )
+    );
+    expect(sunday[3]).toBe('Worship the Lord in the beauty of holiness:');
+    expect(sunday.at(-2)).toBe('Worship the Lord in the beauty of holiness:');
+  });
+
+  it('the canticles: REC 2011, the Te Deum on Maundy Thursday', async () => {
+    const day = calendarDay(
+      '2027-03-25',
+      'Holy Week',
+      commemoration('Maundy Thursday', 'PRIVILEGED_OBSERVANCE', 1)
+    );
+    const fetch = stubFetch([
+      [
+        /api\/v1\/office\/morning_prayer\/.*canticle_rotation=2011/,
+        () => ({
+          modules: [
+            {
+              name: 'First Canticle',
+              lines: [
+                l('', 'leader'),
+                l('KYRIE PANTOKRATOR', 'heading'),
+                l('A Song of Penitence', 'subheading'),
+                l(
+                  'The following Canticle is sung or said, all standing',
+                  'rubric'
+                ),
+                l('O Lord and Ruler'),
+              ],
+            },
+            { name: 'Second Canticle', lines: [l('BENEDICTUS', 'heading')] },
+          ],
+        }),
+      ],
+      [
+        /api\/v1\/canticles$/,
+        () => ({
+          canticles: [
+            {
+              slug: 'te-deum',
+              texts: { contemporary: [l('We praise you, O God; *')] },
+            },
+          ],
+        }),
+      ],
+    ]);
+    const modules = [
+      {
+        name: 'First Canticle',
+        lines: [l('BENEDICTUS ES, DOMINE', 'heading')],
+      },
+      { name: 'Second Canticle', lines: [l('BENEDICTUS', 'heading')] },
+    ];
+    const out = await withAelfricCustomary(
+      modules,
+      context('morning_prayer', day, { canticle_rotation: 'aelfric' })
+    );
+    expect(contents(out[0].lines)).toEqual([
+      '',
+      'TE DEUM LAUDAMUS',
+      'We Praise You, O God',
+      'The following Canticle is sung or said, all standing',
+      'We praise you, O God; *',
+    ]);
+    expect(fetch.mock.calls[0][0]).toContain('canticle_rotation=2011');
+  });
+
+  it('the canticles: the Nunc dimittis the server sent, on weekdays in Eastertide', async () => {
+    const day = calendarDay('2027-04-06', 'Eastertide');
+    stubFetch([
+      [
+        /canticle_rotation=2011/,
+        () => ({
+          modules: [
+            { name: 'First Canticle', lines: [l('MAGNIFICAT', 'heading')] },
+            {
+              name: 'Second Canticle',
+              lines: [l('DEUS MISEREATUR', 'heading')],
+            },
+          ],
+        }),
+      ],
+    ]);
+    const modules = [
+      { name: 'First Canticle', lines: [l('MAGNIFICAT', 'heading')] },
+      { name: 'Second Canticle', lines: [l('NUNC DIMITTIS', 'heading')] },
+    ];
+    const out = await withAelfricCustomary(
+      modules,
+      context('evening_prayer', day, { canticle_rotation: 'aelfric' })
+    );
+    expect(out[1].lines[0].content).toBe('NUNC DIMITTIS');
+  });
+
+  it('the Litany: asks for the Supplication on Fridays', async () => {
+    const day = calendarDay('2027-09-10', 'Season After Pentecost');
+    const fetch = stubFetch([
+      [
+        /great_litany_ending=supplication/,
+        () => ({
+          modules: [
+            { name: 'Great Litany', lines: [l('The Supplication', 'heading')] },
+          ],
+        }),
+      ],
+    ]);
+    const out = await withAelfricCustomary(
+      [
+        {
+          name: 'Great Litany',
+          lines: [l('A Prayer of St. John Chrysostom', 'heading')],
+        },
+      ],
+      context('morning_prayer', day, { great_litany_ending: 'aelfric' })
+    );
+    expect(out[0].lines[0].content).toBe('The Supplication');
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('Midday Prayer: one collect by the day', async () => {
+    const day = calendarDay('2027-09-11', 'Season After Pentecost'); // Saturday
+    const lines = [
+      l('The Prayers', 'heading'),
+      l('Let us pray.', 'leader_dialogue'),
+      l('', 'spacer'),
+      l('One', 'leader'),
+      l('Amen.'),
+      l('', 'spacer'),
+      l('Two', 'leader'),
+      l('Amen.'),
+    ];
+    const out = await withAelfricCustomary(
+      [{ name: 'Prayers', lines }],
+      context('midday_prayer', day, { saint_aelfric_customary: 'on' })
+    );
+    const result = contents(out[0].lines);
+    expect(result.length).toBe(5);
+    expect(result[3]).toMatch(/^Pour your grace into our hearts/);
+  });
+
+  it('Compline: the day’s psalms, its reading from the Bible, and its collects', async () => {
+    // Sunday, September 5, 2027: all four psalms, and Isaiah 30:15 after Proper 16.
+    const day = calendarDay(
+      '2027-09-05',
+      'Season After Pentecost',
+      commemoration('Sunday', 'SUNDAY', 5)
+    );
+    stubFetch([
+      [
+        /api\/v1\/bible\/Isaiah%2030%3A15\/esv_xml/,
+        () => ({
+          html: '<p><sup class="versenum">15 </sup>in quietness and in trust shall be your strength.” But you were unwilling,</p>',
+        }),
+      ],
+    ]);
+    const psalm = (n) => [
+      l(`Psalm ${n}`, 'heading'),
+      l('Latin', 'subheading'),
+      l('verse', 'leader'),
+    ];
+    const modules = [
+      {
+        name: 'Psalms',
+        lines: [
+          l('The Psalms', 'heading'),
+          ...psalm('4'),
+          ...psalm('31:1-6'),
+          ...psalm('91'),
+          ...psalm('134'),
+          ...GLORIA,
+        ],
+      },
+      {
+        name: 'Scripture',
+        lines: [
+          l('The Reading', 'heading'),
+          l('Old', 'leader'),
+          l('1 PETER 5:8-9', 'citation'),
+          l('The Word of the Lord', 'leader_dialogue'),
+          l('Thanks be to God.', 'congregation_dialogue'),
+        ],
+      },
+      {
+        name: 'Prayers',
+        lines: [
+          l('The Prayers', 'heading'),
+          l('Let us pray.', 'leader_dialogue'),
+          l('', 'spacer'),
+          l('A Collect for Evening', 'subheading'),
+          l('Old', 'leader'),
+          l('Amen.'),
+        ],
+      },
+    ];
+    const out = await withAelfricCustomary(
+      modules,
+      context('compline', day, {
+        saint_aelfric_customary: 'on',
+        bible_translation: 'esv',
+      })
+    );
+    const by = Object.fromEntries(out.map((m) => [m.name, contents(m.lines)]));
+    expect(by.Psalms.filter((c) => c.startsWith('Glory be')).length).toBe(4);
+    expect(by.Scripture.slice(0, 3)).toEqual([
+      'The Reading',
+      'in quietness and in trust shall be your strength.”',
+      'ISAIAH 30:15',
+    ]);
+    expect(by.Prayers.filter((c, i, all) => all[i - 1] === '' && c)).toEqual([
+      'A Collect for Evening',
+      'A Collect for Mission',
+    ]);
+  });
+
+  it('Compline on a weekday keeps two of the four psalms', async () => {
+    const day = calendarDay('2027-09-06', 'Season After Pentecost'); // Monday: Psalms 91 and 134
+    const psalm = (n) => [l(`Psalm ${n}`, 'heading'), l('verse', 'leader')];
+    const modules = [
+      {
+        name: 'Psalms',
+        lines: [
+          l('The Psalms', 'heading'),
+          ...psalm('4'),
+          ...psalm('31:1-6'),
+          ...psalm('91'),
+          ...psalm('134'),
+          ...GLORIA,
+        ],
+      },
+    ];
+    const out = await withAelfricCustomary(
+      modules,
+      context('compline', day, { saint_aelfric_customary: 'on' })
+    );
+    expect(
+      contents(out[0].lines).filter((c) => c.startsWith('Psalm '))
+    ).toEqual(['Psalm 91', 'Psalm 134']);
+  });
+});
