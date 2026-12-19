@@ -22,7 +22,7 @@
 import {
   markDropCap,
   officeDropCapLines,
-  officePsalmOpenings,
+  officeWoodcutLines,
 } from '@/helpers/dropCap';
 import { CROSS, lineWithCross, markCrossLines } from '@/helpers/signOfTheCross';
 import {
@@ -643,15 +643,22 @@ export function appendLines(
   modules,
   { dropCaps = false, verseNumbers = true, signOfTheCross = false } = {}
 ) {
-  for (const module of modules || []) {
+  const shown = (modules || []).map((module) => {
     const lines = markCrossLines(
       (module.lines || []).filter(
         (line) => String(line.line_type || '').trim() !== 'speaker'
       ),
       module.name
     );
-    const opening = dropCaps ? openingLines(lines, module, modules) : null;
-    const psalms = dropCaps ? officePsalmOpenings(lines) : null;
+    return {
+      name: module.name,
+      lines,
+      openings: dropCaps ? openingLines(lines, module, modules) : null,
+    };
+  });
+  // The openings that take a woodcut initial, as in the app.
+  const woodcuts = dropCaps ? officeWoodcutLines(shown) : [];
+  shown.forEach(({ lines, openings: opening }, at) => {
     lines.forEach((line, index) => {
       const start = body.childNodes.length;
       const type = String(line.line_type || 'congregation').trim();
@@ -729,10 +736,10 @@ export function appendLines(
         }
       }
       if (opening?.has(index)) {
-        markOpening(doc, body, start, psalms.has(index));
+        markOpening(doc, body, start, woodcuts[at].has(index));
       }
     });
-  }
+  });
 }
 
 // Text as nodes, with each ✠ in its own span, red, as SignedText.vue sets it.

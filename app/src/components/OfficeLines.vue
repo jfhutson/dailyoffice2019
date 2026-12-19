@@ -94,7 +94,7 @@ import { displayState } from '@/helpers/displayPreferences';
 import {
   keepRoomBesideInitials,
   officeDropCapLines,
-  officePsalmOpenings,
+  officeWoodcutLines,
 } from '@/helpers/dropCap';
 import { markCrossLines } from '@/helpers/signOfTheCross';
 import {
@@ -180,9 +180,10 @@ function withGuesses(opening, lines, name) {
 
 // Speaker lines are for the audio only. With drop caps on, each psalm,
 // canticle, prayer and set of versicles opens with one (see
-// helpers/dropCap.js), a woodcut initial for each psalm.
-const shownModules = computed(() =>
-  props.modules.map((module) => {
+// helpers/dropCap.js): a woodcut initial for each psalm, reading, canticle,
+// creed, confession and run of prayers, a Lombardic one for the rest.
+const shownModules = computed(() => {
+  const shown = props.modules.map((module) => {
     const lines = markCrossLines(
       module.lines.filter((l) => l.line_type !== 'speaker'),
       module.name
@@ -193,12 +194,20 @@ const shownModules = computed(() =>
       dropCaps: displayState.dropCaps
         ? withGuesses(officeDropCapLines(lines), lines, module.name)
         : NO_DROP_CAPS,
-      woodcuts: displayState.dropCaps
-        ? officePsalmOpenings(lines)
-        : NO_DROP_CAPS,
     };
-  })
-);
+  });
+  const woodcuts = officeWoodcutLines(
+    shown.map(({ name, lines, dropCaps }) => ({
+      name,
+      lines,
+      openings: dropCaps,
+    }))
+  );
+  return shown.map((module, index) => ({
+    ...module,
+    woodcuts: displayState.dropCaps ? woodcuts[index] : NO_DROP_CAPS,
+  }));
+});
 
 // The office hymn goes in the section where the Prayer Book allows a hymn:
 // right after its rubric where the office text has one ("A hymn or anthem
