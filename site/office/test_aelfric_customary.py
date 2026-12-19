@@ -276,6 +276,8 @@ class CustomaryCalendarTests(SimpleTestCase):
     def test_the_two_week_cycle_begins_on_advent_sunday(self):
         self.assertEqual(aelfric_customary.advent_sunday(2026), date(2026, 11, 29))
         self.assertEqual(aelfric_customary.advent_sunday(2027), date(2027, 11, 28))
+        self.assertEqual(aelfric_customary.advent_sunday(2022), date(2022, 11, 27))  # Christmas on a Sunday
+        self.assertEqual(aelfric_customary.advent_sunday(2032), date(2032, 11, 28))  # Christmas on a Saturday
         self.assertEqual(aelfric_customary.week_of_cycle(date(2026, 11, 29)), 0)
         self.assertEqual(aelfric_customary.week_of_cycle(date(2026, 12, 5)), 0)
         self.assertEqual(aelfric_customary.week_of_cycle(date(2026, 12, 6)), 1)
