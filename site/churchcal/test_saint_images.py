@@ -15,7 +15,7 @@ from churchcal.saint_images import (
     describe,
     entry_ids,
     fetch_image,
-    image_file_name,
+    image_file_names,
     licence,
     sync_pictures,
 )
@@ -204,6 +204,45 @@ class FetchTests(SimpleTestCase):
         self.assertEqual(titles, ["File:Guido Reni - Saint James the Greater.jpg"])
         self.assertEqual(item.subject, "Hilary of Poitiers")  # still named from the item
 
+    def two_images(self):
+        entity = json.loads(json.dumps(ENTITY))
+        entity["entities"]["Q44344"]["claims"]["P18"] = [
+            {"rank": "normal", "mainsnak": {"datavalue": {"value": "Early.jpg"}}},
+            {"rank": "preferred", "mainsnak": {"datavalue": {"value": "Best.jpg"}}},
+        ]
+        return entity
+
+    def commons_titles(self, http):
+        return [params.get("titles") for params in http.params if params.get("titles")]
+
+    def test_takes_the_preferred_image(self):
+        item = picture()
+        http = FakeHttp(entity=self.two_images())
+        self.assertTrue(fetch_image(item, http))
+        self.assertEqual(self.commons_titles(http), ["File:Best.jpg"])
+
+    def test_falls_back_when_the_preferred_image_cannot_be_used(self):
+        item = picture()
+        http = FakeHttp(entity=self.two_images())
+        closed = self.with_licence(LicenseShortName="Copyrighted free use", Copyrighted="True")
+        answers = iter([Response(closed), Response(COMMONS)])
+        ask = http.get
+
+        def get(url, **kwargs):
+            response = ask(url, **kwargs)  # records the request
+            return next(answers) if "commons.wikimedia.org/w/api.php" in url else response
+
+        http.get = get
+        self.assertTrue(fetch_image(item, http))
+        self.assertEqual(self.commons_titles(http), ["File:Best.jpg", "File:Early.jpg"])
+        self.assertEqual(item.license, "Public domain")
+
+    def test_gives_the_preferred_images_reason_when_none_can_be_used(self):
+        item = picture()
+        commons = self.with_licence(LicenseShortName="CC BY-NC 4.0", Copyrighted="True")
+        self.assertFalse(fetch_image(item, FakeHttp(entity=self.two_images(), commons=commons)))
+        self.assertIn("Best.jpg is not public domain", item.note)
+
     def test_sends_a_user_agent(self):
         self.assertIn("dailyoffice2019.com", saint_images.session().headers["User-Agent"])
 
@@ -251,10 +290,10 @@ class LicenceTests(SimpleTestCase):
                 }
             }
         }
-        self.assertEqual(image_file_name(entity, "Q1"), "new.jpg")
-        self.assertIsNone(image_file_name({"entities": {}}, "Q1"))
+        self.assertEqual(image_file_names(entity, "Q1"), ["new.jpg"])
+        self.assertEqual(image_file_names({"entities": {}}, "Q1"), [])
 
-    def test_file_name_prefers_the_preferred_image(self):
+    def test_file_names_put_preferred_images_first(self):
         entity = {
             "entities": {
                 "Q1": {
@@ -267,7 +306,7 @@ class LicenceTests(SimpleTestCase):
                 }
             }
         }
-        self.assertEqual(image_file_name(entity, "Q1"), "best.jpg")
+        self.assertEqual(image_file_names(entity, "Q1"), ["best.jpg", "early.jpg"])
 
     def test_title_falls_back_to_the_file_name(self):
         self.assertEqual(describe({}, "Saint_Agnes_by_Zurbaran.jpg"), ("Saint Agnes by Zurbaran", ""))
