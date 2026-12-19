@@ -623,10 +623,10 @@ describe('Saint Aelfric Customary stand-in: the Athanasian Creed and the Canticl
   it('Saint Andrew: the canticle, without an antiphon, and the Athanasian Creed', async () => {
     const office = await run(andrew, both);
     const canticle = office.Invitatory;
-    expect(canticle[0]).toBe('The Canticle of the Martyred');
-    expect(canticle[4]).toBe('Righteous art thou, O Lord *');
-    expect(canticle.at(-3)).toMatch(/^Glory be to the Father/);
-    expect(canticle.at(-1)).toMatch(/^Psalm 119:137;/);
+    expect(canticle[0]).toBe('Canticle of the Martyred');
+    expect(canticle[4]).toBe('Righteous are you, O LORD, *');
+    expect(canticle.at(-4)).toMatch(/^Glory be to the Father/);
+    expect(canticle.at(-1)).toMatch(/^Ps. 119:137,/);
     expect(office["The Apostle's Creed"][0]).toBe('The Athanasian Creed');
     expect(office["The Apostle's Creed"][4]).toBe('Whosoever will be saved, *');
   });
@@ -638,7 +638,7 @@ describe('Saint Aelfric Customary stand-in: the Athanasian Creed and the Canticl
     const canticleOnly = await run(andrew, {
       morning_prayer_invitatory: 'aelfric',
     });
-    expect(canticleOnly.Invitatory[0]).toBe('The Canticle of the Martyred');
+    expect(canticleOnly.Invitatory[0]).toBe('Canticle of the Martyred');
     expect(canticleOnly["The Apostle's Creed"][0]).toBe("The Apostles' Creed");
   });
 
