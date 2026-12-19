@@ -142,7 +142,7 @@ settings_dict = [
         ],
     },
     # The 1979 Daily Office Lectionary and other alternatives, office by office
-    # (office/migrations/0040_lectionary_1979.py; the app shows the last four
+    # (office/migrations/0040_lectionary_1979.py, 0043_historic_lectionaries.py; the app shows the rest
     # only when Alternative Lectionaries is on).
     {
         "title": "Alternative Lectionaries",
@@ -190,6 +190,27 @@ settings_dict = [
                 "show": [],
                 "heading": "1979 Lectionary, Three Readings",
                 "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
+            },
+            {
+                "value": "rec-2005",
+                "hide": [],
+                "show": [],
+                "heading": "Reformed Episcopal Church (2005)",
+                "text": "The psalms and lessons for the Christian Year of the Reformed Episcopal Church’s Book of Common Prayer (2005), each day of the church year",
+            },
+            {
+                "value": "1945",
+                "hide": [],
+                "show": [],
+                "heading": "1928 Prayer Book, 1945 Lectionary",
+                "text": "The psalms and lessons for the Christian Year authorized in 1943 for the 1928 Book of Common Prayer and printed in it from 1945",
+            },
+            {
+                "value": "1928",
+                "hide": [],
+                "show": [],
+                "heading": "1928 Prayer Book, Original Table",
+                "text": "The 1928 Book of Common Prayer’s own Table of Lessons, used until 1944, with its Proper Psalms and Psalms for the Sundays, and the 30-day Psalter on other days",
             },
         ],
     },
@@ -275,6 +296,27 @@ settings_dict = [
                 "heading": "1979 Lectionary, Three Readings",
                 "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
             },
+            {
+                "value": "rec-2005",
+                "hide": [],
+                "show": [],
+                "heading": "Reformed Episcopal Church (2005)",
+                "text": "The psalms and lessons for the Christian Year of the Reformed Episcopal Church’s Book of Common Prayer (2005), each day of the church year",
+            },
+            {
+                "value": "1945",
+                "hide": [],
+                "show": [],
+                "heading": "1928 Prayer Book, 1945 Lectionary",
+                "text": "The psalms and lessons for the Christian Year authorized in 1943 for the 1928 Book of Common Prayer and printed in it from 1945",
+            },
+            {
+                "value": "1928",
+                "hide": [],
+                "show": [],
+                "heading": "1928 Prayer Book, Original Table",
+                "text": "The 1928 Book of Common Prayer’s own Table of Lessons, used until 1944, with its Proper Psalms and Psalms for the Sundays, and the 30-day Psalter on other days",
+            },
         ],
     },
     {
@@ -288,6 +330,27 @@ settings_dict = [
                 "show": [],
                 "heading": "1979 Psalms",
                 "text": "The psalms the 1979 lectionary appoints for the day",
+            },
+            {
+                "value": "cycle",
+                "hide": [],
+                "show": [],
+                "heading": "Psalter Cycle",
+                "text": "The psalms of the 60- or 30-day Psalter Cycle above",
+            },
+        ],
+    },
+    {
+        "title": "Psalms with the Older Lectionaries",
+        "name": "historic_lectionary_psalms",
+        "help_text": "The psalms at an office that uses the Reformed Episcopal or a 1928 Prayer Book lectionary.",
+        "options": [
+            {
+                "value": "table",
+                "hide": [],
+                "show": [],
+                "heading": "Lectionary Psalms",
+                "text": "The psalms the lectionary appoints for the day (with the original 1928 table, the 30-day Psalter where it appoints none)",
             },
             {
                 "value": "cycle",

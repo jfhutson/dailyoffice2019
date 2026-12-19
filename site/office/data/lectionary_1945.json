@@ -1,0 +1,11236 @@
+{
+ "title": "1928 BCP (1945 lectionary)",
+ "source": "Psalms and Lessons for the Christian Year, authorized 1943 for the 1928 Book of Common Prayer (transcription of 1928commonprayer.org, checked against the printed table)",
+ "seasonal": [
+  {
+   "week": "Advent 1",
+   "day": "Sunday",
+   "title": "First Sunday in Advent",
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 3:1-6, 4:4-6",
+      "Luke 1:5-25"
+     ],
+     "psalms": "50"
+    },
+    {
+     "lessons": [
+      "Isaiah 28:14-22",
+      "Hebrews 12:14-29"
+     ],
+     "psalms": "46,97"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 62",
+      "Matthew 25:1-13"
+     ],
+     "psalms": "48,126"
+    },
+    {
+     "lessons": [
+      "Isaiah 13:6-13",
+      "I Thessalonians 5:1-11"
+     ],
+     "psalms": "18:1-20"
+    }
+   ]
+  },
+  {
+   "week": "Advent 1",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 1:1-9",
+      "Mark 1:1-13"
+     ],
+     "psalms": "1,3"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 1:10-20",
+      "Revelation 3:14-22"
+     ],
+     "psalms": "4,8"
+    }
+   ]
+  },
+  {
+   "week": "Advent 1",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 1:21-28",
+      "Mark 1:14-28"
+     ],
+     "psalms": "7"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 2:1-5",
+      "Revelation 4"
+     ],
+     "psalms": "11,12"
+    }
+   ]
+  },
+  {
+   "week": "Advent 1",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 2:6-19",
+      "Mark 1:29-39"
+     ],
+     "psalms": "9"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 3:1-3, 8-15",
+      "Revelation 5"
+     ],
+     "psalms": "15,19"
+    }
+   ]
+  },
+  {
+   "week": "Advent 1",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 4:2-6",
+      "Mark 1:40-45"
+     ],
+     "psalms": "10"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 5:1-7",
+      "Revelation 6:1-11"
+     ],
+     "psalms": "24,30"
+    }
+   ]
+  },
+  {
+   "week": "Advent 1",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 5:8-29",
+      "Mark 2:1-12"
+     ],
+     "psalms": "22"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 6:1-11",
+      "Revelation 7:1-4, 9-17"
+     ],
+     "psalms": "6,13"
+    }
+   ]
+  },
+  {
+   "week": "Advent 1",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 7:1-9",
+      "Mark 2:13-22"
+     ],
+     "psalms": "28,29"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 7:10-20",
+      "Revelation 10"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "week": "Advent 2",
+   "day": "Sunday",
+   "title": "Second Sunday in Advent",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 52:1-10",
+      "Luke 1:26-56"
+     ],
+     "psalms": "25"
+    },
+    {
+     "lessons": [
+      "Isaiah 55",
+      "II Timothy 3"
+     ],
+     "psalms": "119:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 3:1-8",
+      "I Thessalonians 2:1-13"
+     ],
+     "psalms": "119:89-104"
+    },
+    {
+     "lessons": [
+      "Isaiah 11:1-10",
+      "John 5:30-40"
+     ],
+     "psalms": "67,111"
+    }
+   ]
+  },
+  {
+   "week": "Advent 2",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 8:5-8, 11-20",
+      "Mark 2:23-3:6"
+     ],
+     "psalms": "33"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 9:8-17",
+      "Revelation 11:15-19"
+     ],
+     "psalms": "42,43"
+    }
+   ]
+  },
+  {
+   "week": "Advent 2",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 9:18-10:4",
+      "Mark 3:7-19"
+     ],
+     "psalms": "48"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 10:5-7, 13-21",
+      "Revelation 12:1-12"
+     ],
+     "psalms": "46,47"
+    }
+   ]
+  },
+  {
+   "week": "Advent 2",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 11:1-10",
+      "Mark 3:20-35"
+     ],
+     "psalms": "50"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 12",
+      "Revelation 13:1-10"
+     ],
+     "psalms": "49"
+    }
+   ]
+  },
+  {
+   "week": "Advent 2",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 13:1-5, 17-22",
+      "Mark 4:1-20"
+     ],
+     "psalms": "62,63"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 13:6-15",
+      "Revelation 14:1-13"
+     ],
+     "psalms": "66"
+    }
+   ]
+  },
+  {
+   "week": "Advent 2",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 24:16-23",
+      "Mark 4:21-29"
+     ],
+     "psalms": "73"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 26:11-19",
+      "Revelation 15"
+     ],
+     "psalms": "77"
+    }
+   ]
+  },
+  {
+   "week": "Advent 2",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 28:1-13",
+      "Mark 4:30-41"
+     ],
+     "psalms": "80"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 28:14-22",
+      "Revelation 18:1-10"
+     ],
+     "psalms": "65"
+    }
+   ]
+  },
+  {
+   "week": "Advent 3",
+   "day": "Sunday",
+   "title": "Third Sunday in Advent",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 1:4-10, 17-19",
+      "Luke 1:57-80"
+     ],
+     "psalms": "22:23-32,99"
+    },
+    {
+     "lessons": [
+      "Isaiah 35",
+      "I Thessalonians 5:12-23"
+     ],
+     "psalms": "85,107:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nahum 1:3-8, 15",
+      "I Corinthians 9:7-23"
+     ],
+     "psalms": "132,134"
+    },
+    {
+     "lessons": [
+      "Isaiah 26:1-11",
+      "Matthew 9:35-10:15"
+     ],
+     "psalms": "30,130"
+    }
+   ]
+  },
+  {
+   "week": "Advent 3",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 29:1-4, 9-14",
+      "Mark 5:1-20"
+     ],
+     "psalms": "84"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 29:15-24",
+      "Revelation 18:11-24"
+     ],
+     "psalms": "75,76"
+    }
+   ]
+  },
+  {
+   "week": "Advent 3",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 30:8-17",
+      "Mark 5:21-43"
+     ],
+     "psalms": "90"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 30:18-26",
+      "Revelation 19:1-16"
+     ],
+     "psalms": "91"
+    }
+   ]
+  },
+  {
+   "week": "Advent 3",
+   "day": "Wednesday",
+   "title": "Ember Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 23:9-15",
+      "Luke 12:35-48"
+     ],
+     "psalms": "1,15"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 23:16-22",
+      "Matthew 28:16-20"
+     ],
+     "psalms": "92"
+    }
+   ]
+  },
+  {
+   "week": "Advent 3",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 32:1-4, 15-20",
+      "Mark 6:1-6"
+     ],
+     "psalms": "96"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 33:1-10",
+      "Revelation 20:1-6"
+     ],
+     "psalms": "93,98"
+    }
+   ]
+  },
+  {
+   "week": "Advent 3",
+   "day": "Friday",
+   "title": "Ember Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 23:23-32",
+      "II Corinthians 5:5-21"
+     ],
+     "psalms": "40:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 26:1-7, 10-15",
+      "II Timothy 3:14-4:8"
+     ],
+     "psalms": "51"
+    }
+   ]
+  },
+  {
+   "week": "Advent 3",
+   "day": "Saturday",
+   "title": "Ember Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 2:1-9",
+      "Matthew 9:35-10:15"
+     ],
+     "psalms": "42,43"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Malachi 3:1-6",
+      "Hebrews 4:14-5:10"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Advent 4",
+   "day": "Sunday",
+   "title": "Fourth Sunday in Advent",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 40:1-11",
+      "Luke 3:1-17"
+     ],
+     "psalms": "80"
+    },
+    {
+     "lessons": [
+      "Jeremiah 33:7-16",
+      "I Thessalonians 1"
+     ],
+     "psalms": "77,100"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 40:12-18, 21-31",
+      "I Thessalonians 3:7-13"
+     ],
+     "psalms": "33"
+    },
+    {
+     "lessons": [
+      "Isaiah 42:1-16",
+      "Matthew 11:11-24"
+     ],
+     "psalms": "102:15-28,146"
+    }
+   ]
+  },
+  {
+   "week": "Advent 4",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 33:13-24",
+      "Luke 1:5-25"
+     ],
+     "psalms": "116"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 35",
+      "Revelation 20:7-15"
+     ],
+     "psalms": "104"
+    }
+   ]
+  },
+  {
+   "week": "Advent 4",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 25:1-9",
+      "Luke 1:26-38"
+     ],
+     "psalms": "130,131"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Genesis 49:1-2, 8-10",
+      "Revelation 21:1-8"
+     ],
+     "psalms": "114,122"
+    }
+   ]
+  },
+  {
+   "week": "Advent 4",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Zechariah 8:1-8, 20-23",
+      "Luke 1:39-45"
+     ],
+     "psalms": "132"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Haggai 2:1-9",
+      "Revelation 21:9-27"
+     ],
+     "psalms": "139"
+    }
+   ]
+  },
+  {
+   "week": "Advent 4",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 7:18-29",
+      "Luke 1:46-56"
+     ],
+     "psalms": "144"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zephaniah 3:14-20",
+      "Revelation 22:1-9"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "week": "Advent 4",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 2:1-10",
+      "Luke 1:57-66"
+     ],
+     "psalms": "147"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 23:5-8",
+      "Revelation 22:10-21"
+     ],
+     "psalms": "148,150"
+    }
+   ]
+  },
+  {
+   "week": "Advent 4",
+   "day": "Dec 24",
+   "title": "Christmas Eve",
+   "mp": [
+    {
+     "lessons": [
+      "Baruch 4:36-5:9",
+      "Luke 1:67-80"
+     ],
+     "psalms": "50"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zechariah 2:10-13",
+      "Matthew 1:18-25"
+     ],
+     "psalms": "85"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Dec 25",
+   "title": "Christmas Day",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 9:2-7",
+      "Luke 2:1-20"
+     ],
+     "psalms": "89:1-30"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 4:1-5, 5:2-4",
+      "I John 4:7-14"
+     ],
+     "psalms": "45"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Dec 26",
+   "title": "St. Stephen",
+   "mp": [
+    {
+     "lessons": [
+      "II Chronicles 24:17-22",
+      "Acts 6"
+     ],
+     "psalms": "118"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 4:7-15",
+      "Acts 7:59-8:8"
+     ],
+     "psalms": "30,31:1-6"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Dec 27",
+   "title": "St. John Evangelist",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 33:12-23",
+      "John 13:20-26, 31-35"
+     ],
+     "psalms": "23,24"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 6:1-8",
+      "Revelation 1"
+     ],
+     "psalms": "97"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Dec 28",
+   "title": "Holy Innocents",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 31:1-6, 15-16",
+      "Matthew 18:1-14"
+     ],
+     "psalms": "8,26"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 54:1-13",
+      "Mark 10:13-16, 23-31"
+     ],
+     "psalms": "19,126"
+    }
+   ]
+  },
+  {
+   "week": "Christmas 1",
+   "day": "Sunday",
+   "title": "First Sunday after Christmas",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 9:2-7",
+      "Luke 2:1-20"
+     ],
+     "psalms": "145"
+    },
+    {
+     "lessons": [
+      "Isaiah 49:8-13",
+      "Hebrews 2"
+     ],
+     "psalms": "98,138"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 63:7-16",
+      "II Peter 1:1-12"
+     ],
+     "psalms": "68"
+    },
+    {
+     "lessons": [
+      "Job 28:12-28",
+      "Matthew 11:25-30"
+     ],
+     "psalms": "8,113"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Dec 29",
+   "title": "December 29",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 56:1-8",
+      "I John 1"
+     ],
+     "psalms": "27"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 57:13-21",
+      "Hebrews 1"
+     ],
+     "psalms": "20,21:1-6"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Dec 30",
+   "title": "December 30",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 59:1-3, 15-21",
+      "I John 2:1-17"
+     ],
+     "psalms": "33"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 60:13-22",
+      "Hebrews 2"
+     ],
+     "psalms": "111,112"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Dec 31",
+   "title": "December 31",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 62",
+      "I John 2:18-29"
+     ],
+     "psalms": "147"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 10:12-11:1",
+      "Hebrews 3"
+     ],
+     "psalms": "90,150"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 1",
+   "title": "Circumcision",
+   "mp": [
+    {
+     "lessons": [
+      "Deuteronomy 30:1-10",
+      "Ephesians 2:11-22"
+     ],
+     "psalms": "103"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 30:11-20",
+      "Revelation 19:11-16"
+     ],
+     "psalms": "148"
+    }
+   ]
+  },
+  {
+   "week": "Christmas 2",
+   "day": "Sunday",
+   "title": "Second Sunday after Christmas",
+   "mp": [
+    {
+     "lessons": [
+      "Micah 4:1-5, 5:2-4",
+      "Luke 2:21-32"
+     ],
+     "psalms": "65,121"
+    },
+    {
+     "lessons": [
+      "Isaiah 44:1-8, 21-23",
+      "Colossians 2:6-17"
+     ],
+     "psalms": "89:1-30"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Proverbs 9:1-6, 10",
+      "II Corinthians 4:1-6"
+     ],
+     "psalms": "111,112"
+    },
+    {
+     "lessons": [
+      "Haggai 2:1-9",
+      "Luke 2:34-40"
+     ],
+     "psalms": "132"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 2",
+   "title": "January 2",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 63:7-14",
+      "I John 3:1-11"
+     ],
+     "psalms": "37:26-41"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 63:15-64:1",
+      "Hebrews 4:1-13"
+     ],
+     "psalms": "2,110"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 3",
+   "title": "January 3",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 64:4-12",
+      "I John 3:13-24"
+     ],
+     "psalms": "66"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 65:8-16",
+      "Hebrews 4:14-5:14"
+     ],
+     "psalms": "34"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 4",
+   "title": "January 4",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 65:17-25",
+      "I John 4"
+     ],
+     "psalms": "92"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 66:1-2, 5-13",
+      "Hebrews 6:1-12"
+     ],
+     "psalms": "91"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 5",
+   "title": "January 5",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 66:18-23",
+      "I John 5"
+     ],
+     "psalms": "144"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 49:1-7",
+      "Luke 3:15-22"
+     ],
+     "psalms": "29,98"
+    }
+   ],
+   "ep_eve_of": "Epiphany Eve"
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 6",
+   "title": "The Epiphany",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 60:1-9",
+      "II Corinthians 4:1-6"
+     ],
+     "psalms": "46,100"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 61",
+      "Romans 15:8-21"
+     ],
+     "psalms": "72"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 7",
+   "title": "January 7",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 42:1-9",
+      "Matthew 3:13-17"
+     ],
+     "psalms": "85"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 43:1-12",
+      "Acts 11:1-18"
+     ],
+     "psalms": "97,99"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 8",
+   "title": "January 8",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 45:20-25",
+      "Mark 9:2-13"
+     ],
+     "psalms": "65"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 48:12-21",
+      "Acts 26:1, 13-23"
+     ],
+     "psalms": "93,96"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 9",
+   "title": "January 9",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 49:8-13, 22-23",
+      "I John 1:1-9"
+     ],
+     "psalms": "22:23-32,24"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 54:1-10",
+      "Acts 28:23-31"
+     ],
+     "psalms": "48,117"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 10",
+   "title": "January 10",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 19:19-25",
+      "Colossians 2:6-17"
+     ],
+     "psalms": "67,87"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zechariah 8:11-13, 20-23",
+      "Romans 10:1-20"
+     ],
+     "psalms": "138,146"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 11",
+   "title": "January 11",
+   "mp": [
+    {
+     "lessons": [
+      "Jonah 4",
+      "I Peter 1:1-9"
+     ],
+     "psalms": "102:15-28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Tobit 13:1-5, 7-11",
+      "Romans 11:13-27"
+     ],
+     "psalms": "147"
+    }
+   ]
+  },
+  {
+   "week": "Christmas",
+   "day": "Jan 12",
+   "title": "January 12 †",
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 1:11-14",
+      "II Thessalonians 1"
+     ],
+     "psalms": "50"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 9:2-7",
+      "Galatians 3:27-4:7"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 1",
+   "day": "Sunday",
+   "title": "First Sunday after Epiphany",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 60:1-9",
+      "Matthew 2:1-12"
+     ],
+     "psalms": "72,97"
+    },
+    {
+     "lessons": [
+      "Proverbs 8:22-35",
+      "Colossians 1:9-29"
+     ],
+     "psalms": "92,93"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Samuel 1:21-28",
+      "Matthew 18:1-14"
+     ],
+     "psalms": "84,122"
+    },
+    {
+     "lessons": [
+      "Isaiah 49:1-7",
+      "I John 1:1-9"
+     ],
+     "psalms": "19,67"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 1",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 1:7-19",
+      "Ephesians 1"
+     ],
+     "psalms": "1,3"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 1:2-6, 24-28",
+      "John 1:1-18"
+     ],
+     "psalms": "4,8"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 1",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 2:1-9",
+      "Ephesians 2:1-10"
+     ],
+     "psalms": "5"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 2",
+      "John 1:19-34"
+     ],
+     "psalms": "11,12"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 1",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 3:1-7, 11-12",
+      "Ephesians 2:11-22"
+     ],
+     "psalms": "7"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 3:4-14",
+      "John 1:35-51"
+     ],
+     "psalms": "13,14"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 1",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 3:13-20",
+      "Ephesians 3:1-13"
+     ],
+     "psalms": "9"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 3:16-21",
+      "John 2:1-12"
+     ],
+     "psalms": "15,21"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 1",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 3:27-35",
+      "Ephesians 3:14-21"
+     ],
+     "psalms": "10"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 7:10-15, 23-27",
+      "John 2:13-25"
+     ],
+     "psalms": "6,26"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 1",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 4:7-18",
+      "Ephesians 4:1-16"
+     ],
+     "psalms": "16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 11:14-20",
+      "John 3:1-13"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 2",
+   "day": "Sunday",
+   "title": "Second Sunday after Epiphany",
+   "mp": [
+    {
+     "lessons": [
+      "Zechariah 8:1-8, 20-23",
+      "I Corinthians 12:12-31"
+     ],
+     "psalms": "118"
+    },
+    {
+     "lessons": [
+      "Exodus 34:29-35",
+      "Mark 9:2-13"
+     ],
+     "psalms": "29,99"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 45:1-15",
+      "Romans 9:14-26"
+     ],
+     "psalms": "102:15-28,117"
+    },
+    {
+     "lessons": [
+      "Isaiah 54:11-17",
+      "John 1:35-51"
+     ],
+     "psalms": "62,127"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 2",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 4:20-27",
+      "Ephesians 4:17-32"
+     ],
+     "psalms": "17"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 12:21-28",
+      "John 3:14-21"
+     ],
+     "psalms": "18:1-20"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 2",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 6:12-19",
+      "Ephesians 5:1-14"
+     ],
+     "psalms": "23,24"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 13:1-9",
+      "John 3:22-36"
+     ],
+     "psalms": "25"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 2",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 8:1-11",
+      "Ephesians 5:15-33"
+     ],
+     "psalms": "28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 14:1-11",
+      "John 4:1-14"
+     ],
+     "psalms": "31"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 2",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 8:12-20",
+      "Ephesians 6"
+     ],
+     "psalms": "30"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 14:12-20",
+      "John 4:15-26"
+     ],
+     "psalms": "33"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 2",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 8:22-35",
+      "Philippians 1:1-11"
+     ],
+     "psalms": "32"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 18:1-4, 19-23",
+      "John 4:27-42"
+     ],
+     "psalms": "40:1-16"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 2",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 9:1-6, 13-18",
+      "Philippians 1:12-26"
+     ],
+     "psalms": "36"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 18:26-32",
+      "John 4:43-54"
+     ],
+     "psalms": "34"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 3",
+   "day": "Sunday",
+   "title": "Third Sunday after Epiphany",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 41:8-10, 17-20",
+      "John 4:1-14"
+     ],
+     "psalms": "42,43"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 16:18-20, 17:8-11",
+      "James 2:1-13"
+     ],
+     "psalms": "11,12"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 56:1-8",
+      "John 2:13-25"
+     ],
+     "psalms": "27,134"
+    },
+    {
+     "lessons": [
+      "Isaiah 54:1-8",
+      "Romans 14:1-15:3"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 3",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 10:12-14, 18-21",
+      "Philippians 1:27-2:11"
+     ],
+     "psalms": "39"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 27:1-5, 26-36",
+      "John 5:1-15"
+     ],
+     "psalms": "37:1-24"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 3",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 10:22-29",
+      "Philippians 2:12-18"
+     ],
+     "psalms": "41"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 33:1-9",
+      "John 5:16-29"
+     ],
+     "psalms": "46,47"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 3",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 11:9-14, 24-30",
+      "Philippians 2:19-30"
+     ],
+     "psalms": "44"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 33:10-20",
+      "John 5:30-47"
+     ],
+     "psalms": "49"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 3",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 14:26-35",
+      "Philippians 3:1-16"
+     ],
+     "psalms": "45"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 33:23-33",
+      "John 6:1-14"
+     ],
+     "psalms": "50"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 3",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 15:16-23, 27-29",
+      "Philippians 3:17-4:3"
+     ],
+     "psalms": "51"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 34:1-10",
+      "John 6:15-29"
+     ],
+     "psalms": "54,57"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 3",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 16:25-33",
+      "Philippians 4:4-23"
+     ],
+     "psalms": "55"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 34:11-16",
+      "John 6:30-40"
+     ],
+     "psalms": "29,99"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 4",
+   "day": "Sunday",
+   "title": "Fourth Sunday after Epiphany",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 61",
+      "Luke 4:16-32"
+     ],
+     "psalms": "66"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 4:5-13, 32-40",
+      "Ephesians 2"
+     ],
+     "psalms": "18:1-20"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 45:20-25",
+      "Romans 10"
+     ],
+     "psalms": "145"
+    },
+    {
+     "lessons": [
+      "Daniel 10:10-19",
+      "Mark 6:45-56"
+     ],
+     "psalms": "30,36:5-12"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 4",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 20:9-12, 17-22",
+      "Colossians 1:1-17"
+     ],
+     "psalms": "56,60:1-5"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 34:25-31",
+      "John 6:41-59"
+     ],
+     "psalms": "65"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 4",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 21:21-31",
+      "Colossians 1:18-2:5"
+     ],
+     "psalms": "61,62"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 36:22-28",
+      "John 6:60-71"
+     ],
+     "psalms": "71"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 4",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 22:1-6, 17-25",
+      "Colossians 2:6-19"
+     ],
+     "psalms": "63,64"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 37:1-14",
+      "John 7:1-13"
+     ],
+     "psalms": "72"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 4",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 23:20-21, 29-35",
+      "Colossians 2:20-3:11"
+     ],
+     "psalms": "68:1-19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 37:21-28",
+      "John 7:14-24"
+     ],
+     "psalms": "73"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 4",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 24:23-34",
+      "Colossians 3:12-17"
+     ],
+     "psalms": "69:1-22,69:30-37"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 39:21-29",
+      "John 7:25-36"
+     ],
+     "psalms": "75,76"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 4",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 25:11-15, 17-22",
+      "Colossians 3:18-4:6"
+     ],
+     "psalms": "77"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 43:1-9",
+      "John 7:37-53"
+     ],
+     "psalms": "19,67"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 5",
+   "day": "Sunday",
+   "title": "Fifth Sunday after Epiphany",
+   "mp": [
+    {
+     "lessons": [
+      "Ruth 1:1-17",
+      "Colossians 3:5-11"
+     ],
+     "psalms": "15,85"
+    },
+    {
+     "lessons": [
+      "Habakkuk 1:12-2:4, 9-14",
+      "Luke 12:35-48"
+     ],
+     "psalms": "112,113"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Joel 3:9-17",
+      "Matthew 13:36-52"
+     ],
+     "psalms": "21,22:23-32"
+    },
+    {
+     "lessons": [
+      "Amos 5:14-24",
+      "Galatians 6:1-10"
+     ],
+     "psalms": "7"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 5",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 26:17-28",
+      "I Peter 1:1-12"
+     ],
+     "psalms": "79"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 14:3-11",
+      "I Thessalonians 1"
+     ],
+     "psalms": "81"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 5",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 27:1-6, 10-12",
+      "I Peter 1:13-25"
+     ],
+     "psalms": "82,101"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 14:12-20",
+      "I Thessalonians 2:1-13"
+     ],
+     "psalms": "90"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 5",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 28:1-13",
+      "I Peter 2:1-10"
+     ],
+     "psalms": "86"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 22:1-5, 12-14",
+      "I Thessalonians 2:17-3:13"
+     ],
+     "psalms": "91"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 5",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 29:11-25",
+      "I Peter 2:11-17"
+     ],
+     "psalms": "89:1-19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 24:1-6, 10-16",
+      "I Thessalonians 4:1-12"
+     ],
+     "psalms": "94"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 5",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 30:4-9",
+      "I Peter 2:18-25"
+     ],
+     "psalms": "92"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 31",
+      "I Thessalonians 4:13-18"
+     ],
+     "psalms": "102"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 5",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 31:10-31",
+      "I Peter 3:1-12"
+     ],
+     "psalms": "97"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 47:1, 7-15",
+      "I Thessalonians 5:1-11"
+     ],
+     "psalms": "84,122"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 6",
+   "day": "Sunday",
+   "title": "Sixth Sunday after Epiphany",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 2:6-19",
+      "Matthew 25:14-29"
+     ],
+     "psalms": "75,138"
+    },
+    {
+     "lessons": [
+      "Isaiah 66:1-2, 10, 12-16, 18-23",
+      "II Thessalonians 1"
+     ],
+     "psalms": "93,98"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Genesis 19:1-3, 12-17, 24-28",
+      "Luke 17:20-37"
+     ],
+     "psalms": "9"
+    },
+    {
+     "lessons": [
+      "II Esdras 8:63-9:13",
+      "II Peter 3:1-14, 17-18"
+     ],
+     "psalms": "76,96"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 6",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 1:1-6",
+      "I Peter 3:13-22"
+     ],
+     "psalms": "99,100"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 1:1-7",
+      "I Thessalonians 5:12-28"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 6",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 1:15-22",
+      "I Peter 4:1-6"
+     ],
+     "psalms": "107:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 6:1-11",
+      "II Thessalonians 1"
+     ],
+     "psalms": "104"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 6",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 2:1-10",
+      "I Peter 4:7-11"
+     ],
+     "psalms": "111,112"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 6:12-21",
+      "II Thessalonians 2:1-12"
+     ],
+     "psalms": "105"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 6",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 4:1-6, 9",
+      "I Peter 4:12-19"
+     ],
+     "psalms": "115"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 7:7-14",
+      "II Thessalonians 2:13-3:5"
+     ],
+     "psalms": "114,124"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 6",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 4:11-20",
+      "I Peter 5:1-7"
+     ],
+     "psalms": "106"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 7:15-22",
+      "II Thessalonians 3:6-18"
+     ],
+     "psalms": "116"
+    }
+   ]
+  },
+  {
+   "week": "Epiphany 6",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 5",
+      "I Peter 5:8-14"
+     ],
+     "psalms": "118"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 7:22-8:1",
+      "Jude"
+     ],
+     "psalms": "85,134"
+    }
+   ]
+  },
+  {
+   "week": "Septuagesima",
+   "day": "Sunday",
+   "title": "Septuagesima Sunday",
+   "mp": [
+    {
+     "lessons": [
+      "Joshua 1:1-9",
+      "II Timothy 2:1-13"
+     ],
+     "psalms": "20,121"
+    },
+    {
+     "lessons": [
+      "Ezekiel 3:4-11",
+      "Matthew 5:1-16"
+     ],
+     "psalms": "1,18:21-35"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 2:49-64",
+      "I Timothy 6:11-19"
+     ],
+     "psalms": "144"
+    },
+    {
+     "lessons": [
+      "Isaiah 5:1-7",
+      "Matthew 21:23-32"
+     ],
+     "psalms": "80"
+    }
+   ]
+  },
+  {
+   "week": "Septuagesima",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 1:1-19",
+      "Mark 6:7-13"
+     ],
+     "psalms": "123,127"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 7:1-8, 8:1-3",
+      "Galatians 1:1-10"
+     ],
+     "psalms": "126,128,131"
+    }
+   ]
+  },
+  {
+   "week": "Septuagesima",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 1:20-2:3",
+      "Mark 6:14-29"
+     ],
+     "psalms": "135"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 1:1-5, 13-2:3",
+      "Galatians 1:11-24"
+     ],
+     "psalms": "129,130"
+    }
+   ]
+  },
+  {
+   "week": "Septuagesima",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 2:4-9, 16-25",
+      "Mark 6:30-44"
+     ],
+     "psalms": "137:1-6,140"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 2:6-16",
+      "Galatians 2:1-10"
+     ],
+     "psalms": "132"
+    }
+   ]
+  },
+  {
+   "week": "Septuagesima",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 3",
+      "Mark 6:45-56"
+     ],
+     "psalms": "141"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 3",
+      "Galatians 2:11-21"
+     ],
+     "psalms": "139"
+    }
+   ]
+  },
+  {
+   "week": "Septuagesima",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 4:1-16",
+      "Mark 7:1-13"
+     ],
+     "psalms": "143"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 4:4-13",
+      "Galatians 3:1-9"
+     ],
+     "psalms": "142,146"
+    }
+   ]
+  },
+  {
+   "week": "Septuagesima",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 6:5-8, 13-22",
+      "Mark 7:14-23"
+     ],
+     "psalms": "149"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 5:1-13",
+      "Galatians 3:10-18"
+     ],
+     "psalms": "148,150"
+    }
+   ]
+  },
+  {
+   "week": "Sexagesima",
+   "day": "Sunday",
+   "title": "Sexagesima Sunday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 50:4-10",
+      "II Corinthians 12:1-12"
+     ],
+     "psalms": "71"
+    },
+    {
+     "lessons": [
+      "Isaiah 30:8-21",
+      "Mark 4:26-34"
+     ],
+     "psalms": "33"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 11:1-6",
+      "John 4:31-38"
+     ],
+     "psalms": "147"
+    },
+    {
+     "lessons": [
+      "Daniel 3:1-26",
+      "Matthew 10:16-23, 40-42"
+     ],
+     "psalms": "37:26-41,124"
+    }
+   ]
+  },
+  {
+   "week": "Sexagesima",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 7:1, 7-10, 17-23",
+      "Mark 7:24-37"
+     ],
+     "psalms": "2,3"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 5:14-24",
+      "Galatians 3:19-29"
+     ],
+     "psalms": "4,8"
+    }
+   ]
+  },
+  {
+   "week": "Sexagesima",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 8:6-22",
+      "Mark 8:11-26"
+     ],
+     "psalms": "5"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 6:1-8",
+      "Galatians 4:1-11"
+     ],
+     "psalms": "11,12"
+    }
+   ]
+  },
+  {
+   "week": "Sexagesima",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 9:8-17",
+      "Mark 8:27-9:1"
+     ],
+     "psalms": "7"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 8:4-12",
+      "Galatians 4:12-20"
+     ],
+     "psalms": "13,14"
+    }
+   ]
+  },
+  {
+   "week": "Sexagesima",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 11:1-9",
+      "Mark 9:2-13"
+     ],
+     "psalms": "9"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 9:1-10",
+      "Galatians 4:21-31"
+     ],
+     "psalms": "17"
+    }
+   ]
+  },
+  {
+   "week": "Sexagesima",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 11:27-12:8",
+      "Mark 9:14-29"
+     ],
+     "psalms": "22"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 7:10-17",
+      "Galatians 5:1-12"
+     ],
+     "psalms": "6,26"
+    }
+   ]
+  },
+  {
+   "week": "Sexagesima",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 13:2, 5-18",
+      "Mark 9:30-37"
+     ],
+     "psalms": "16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Hosea 4:1-2, 6-10",
+      "Galatians 5:13-26"
+     ],
+     "psalms": "93,98"
+    }
+   ]
+  },
+  {
+   "week": "Quinquagesima",
+   "day": "Sunday",
+   "title": "Quinquagesima Sunday",
+   "mp": [
+    {
+     "lessons": [
+      "Wisdom 7:7-14",
+      "John 15:1-17"
+     ],
+     "psalms": "103"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 10:12-15, 17-11:1",
+      "I John 2:1-17"
+     ],
+     "psalms": "19,23"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Leviticus 19:1-2, 9-18",
+      "I John 4"
+     ],
+     "psalms": "119:33-48"
+    },
+    {
+     "lessons": [
+      "Isaiah 51:1-8",
+      "Mark 9:14-32"
+     ],
+     "psalms": "139"
+    }
+   ]
+  },
+  {
+   "week": "Quinquagesima",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 18:1-16",
+      "Mark 9:38-50"
+     ],
+     "psalms": "18:1-20"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Hosea 5:10-6:6",
+      "Galatians 6:1-10"
+     ],
+     "psalms": "20,21:1-6"
+    }
+   ]
+  },
+  {
+   "week": "Quinquagesima",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 18:20-33",
+      "Mark 10:1-16"
+     ],
+     "psalms": "18:21-36"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Hosea 11:1-4, 13:5-16",
+      "Galatians 6:11-18"
+     ],
+     "psalms": "25"
+    }
+   ]
+  },
+  {
+   "week": "Quinquagesima",
+   "day": "Wednesday",
+   "title": "Ash Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 58:1-12",
+      "Hebrews 12:1-14"
+     ],
+     "psalms": "32,143"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jonah 3:1-10, 4:1-11",
+      "Luke 15:10-32"
+     ],
+     "psalms": "102,130"
+    }
+   ]
+  },
+  {
+   "week": "Quinquagesima",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 19:1-3, 12-17, 24-28",
+      "I Corinthians 1:1-17"
+     ],
+     "psalms": "27"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 1:4-10, 13-19",
+      "John 8:1-11"
+     ],
+     "psalms": "29,30"
+    }
+   ]
+  },
+  {
+   "week": "Quinquagesima",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 21:9-21",
+      "I Corinthians 1:18-31"
+     ],
+     "psalms": "95,40:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 2:1-9, 13",
+      "John 8:12-20, 31-36"
+     ],
+     "psalms": "31"
+    }
+   ]
+  },
+  {
+   "week": "Quinquagesima",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 22:1-14, 19",
+      "I Corinthians 2"
+     ],
+     "psalms": "28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 3:11-18",
+      "John 8:45-59"
+     ],
+     "psalms": "34"
+    }
+   ]
+  },
+  {
+   "week": "Lent 1",
+   "day": "Sunday",
+   "title": "First Sunday in Lent",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 58",
+      "Matthew 6:1-18"
+     ],
+     "psalms": "50"
+    },
+    {
+     "lessons": [
+      "Sirach 2",
+      "Romans 7:14-25"
+     ],
+     "psalms": "3,62"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 17:5-14",
+      "I Corinthians 10:1-13"
+     ],
+     "psalms": "15,92"
+    },
+    {
+     "lessons": [
+      "Daniel 9:3-10",
+      "Luke 5:33-6:10"
+     ],
+     "psalms": "69:1-19,69:30-37"
+    }
+   ]
+  },
+  {
+   "week": "Lent 1",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 24:1-27",
+      "I Corinthians 3:1-17"
+     ],
+     "psalms": "36"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 3:19-25",
+      "John 9:1-23"
+     ],
+     "psalms": "42,43"
+    }
+   ]
+  },
+  {
+   "week": "Lent 1",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 24:28-38, 49-51, 58-67",
+      "I Corinthians 3:18-4:5"
+     ],
+     "psalms": "37:1-24"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 4:1-9",
+      "John 9:24-41"
+     ],
+     "psalms": "46,47"
+    }
+   ]
+  },
+  {
+   "week": "Lent 1",
+   "day": "Wednesday",
+   "title": "Ember Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Ezekiel 2",
+      "Matthew 9:1-13"
+     ],
+     "psalms": "26"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 3:16-27",
+      "II Corinthians 4"
+     ],
+     "psalms": "4,16"
+    }
+   ]
+  },
+  {
+   "week": "Lent 1",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 25:28-34",
+      "I Corinthians 4:6-21"
+     ],
+     "psalms": "37:26-41"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 4:11-22",
+      "John 10:1-10"
+     ],
+     "psalms": "49"
+    }
+   ]
+  },
+  {
+   "week": "Lent 1",
+   "day": "Friday",
+   "title": "Ember Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Ezekiel 34:1-16",
+      "Matthew 10:24-33, 37-42"
+     ],
+     "psalms": "95,84"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 37:1-14",
+      "I Timothy 4"
+     ],
+     "psalms": "77"
+    }
+   ]
+  },
+  {
+   "week": "Lent 1",
+   "day": "Saturday",
+   "title": "Ember Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Ezekiel 34:17-25, 30-31",
+      "II Timothy 2:1-15"
+     ],
+     "psalms": "101"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 37:21-28",
+      "I Timothy 6:6-21"
+     ],
+     "psalms": "19,23"
+    }
+   ]
+  },
+  {
+   "week": "Lent 2",
+   "day": "Sunday",
+   "title": "Second Sunday in Lent",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 8:37-43",
+      "Colossians 3:12-17"
+     ],
+     "psalms": "86,142"
+    },
+    {
+     "lessons": [
+      "Ezekiel 18:1-4, 25-32",
+      "Matthew 5:27-37"
+     ],
+     "psalms": "30,32"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "II Samuel 12:1-10, 13-14",
+      "I Corinthians 6:9-20"
+     ],
+     "psalms": "26,119:1-16"
+    },
+    {
+     "lessons": [
+      "Sirach 51:1-12",
+      "Luke 18:1-8"
+     ],
+     "psalms": "31"
+    }
+   ]
+  },
+  {
+   "week": "Lent 2",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 27:1-29",
+      "I Corinthians 5"
+     ],
+     "psalms": "39"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 4:23-31",
+      "John 10:11-21"
+     ],
+     "psalms": "50"
+    }
+   ]
+  },
+  {
+   "week": "Lent 2",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 27:30-40",
+      "I Corinthians 6:1-11"
+     ],
+     "psalms": "41"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 5:1-9",
+      "John 10:22-38"
+     ],
+     "psalms": "51"
+    }
+   ]
+  },
+  {
+   "week": "Lent 2",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 27:46-28:4, 10-22",
+      "I Corinthians 6:12-20"
+     ],
+     "psalms": "56"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 5:10-19",
+      "John 11:1-16"
+     ],
+     "psalms": "65,67"
+    }
+   ]
+  },
+  {
+   "week": "Lent 2",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 29:1-13, 18-20",
+      "I Corinthians 7:1-17"
+     ],
+     "psalms": "62"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 5:20-31",
+      "John 11:17-27"
+     ],
+     "psalms": "66"
+    }
+   ]
+  },
+  {
+   "week": "Lent 2",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 32:22-31",
+      "I Corinthians 8"
+     ],
+     "psalms": "95,54,61"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 6:1-8",
+      "John 11:28-44"
+     ],
+     "psalms": "69:1-22,69:30-37"
+    }
+   ]
+  },
+  {
+   "week": "Lent 2",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 35:1-7, 16-20",
+      "I Corinthians 9:1-14"
+     ],
+     "psalms": "63"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 6:9-21",
+      "John 11:45-57"
+     ],
+     "psalms": "72"
+    }
+   ]
+  },
+  {
+   "week": "Lent 3",
+   "day": "Sunday",
+   "title": "Third Sunday in Lent",
+   "mp": [
+    {
+     "lessons": [
+      "Deuteronomy 6:1-9, 20-25",
+      "I Corinthians 3"
+     ],
+     "psalms": "25"
+    },
+    {
+     "lessons": [
+      "Zechariah 1:1-6, 12-17",
+      "Mark 8:27-9:1"
+     ],
+     "psalms": "34"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Amos 5:4-15",
+      "Galatians 5:16-24"
+     ],
+     "psalms": "119:113-128,143"
+    },
+    {
+     "lessons": [
+      "Proverbs 4:7-18",
+      "Luke 11:29-36"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "week": "Lent 3",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 37:3-28, 36",
+      "I Corinthians 9:15-27"
+     ],
+     "psalms": "68:1-19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 7:1-15",
+      "Mark 10:17-31"
+     ],
+     "psalms": "71"
+    }
+   ]
+  },
+  {
+   "week": "Lent 3",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 40",
+      "I Corinthians 10:1-13"
+     ],
+     "psalms": "74"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 7:21-29",
+      "Mark 10:32-45"
+     ],
+     "psalms": "73"
+    }
+   ]
+  },
+  {
+   "week": "Lent 3",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 41:1, 8, 14-24",
+      "I Corinthians 10:14-22"
+     ],
+     "psalms": "75,76"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 8:4-13",
+      "Mark 10:46-52"
+     ],
+     "psalms": "77"
+    }
+   ]
+  },
+  {
+   "week": "Lent 3",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 41:25-40",
+      "I Corinthians 10:23-11:1"
+     ],
+     "psalms": "85"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 9:2-16",
+      "Mark 11:12-26"
+     ],
+     "psalms": "80"
+    }
+   ]
+  },
+  {
+   "week": "Lent 3",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 42:1-26, 29, 35-38",
+      "I Corinthians 11:17-34"
+     ],
+     "psalms": "95,79"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 9:17-24",
+      "Mark 12:1-12"
+     ],
+     "psalms": "86"
+    }
+   ]
+  },
+  {
+   "week": "Lent 3",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 43:1-5, 11-16, 26-34",
+      "I Corinthians 12:1-11"
+     ],
+     "psalms": "89:1-19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 10:1-13",
+      "Mark 12:13-17"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Lent 4",
+   "day": "Sunday",
+   "title": "Fourth Sunday in Lent",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 16:4-15",
+      "John 6:27-40"
+     ],
+     "psalms": "147"
+    },
+    {
+     "lessons": [
+      "Ezekiel 39:21-29",
+      "II Corinthians 3:12-18"
+     ],
+     "psalms": "18:1-20"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 55",
+      "John 6:41-51"
+     ],
+     "psalms": "116"
+    },
+    {
+     "lessons": [
+      "II Esdras 2:15-32",
+      "Revelation 3:1-12"
+     ],
+     "psalms": "46,122"
+    }
+   ]
+  },
+  {
+   "week": "Lent 4",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 44",
+      "I Corinthians 12:12-31"
+     ],
+     "psalms": "90"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 13:15-27",
+      "Mark 12:18-27"
+     ],
+     "psalms": "91"
+    }
+   ]
+  },
+  {
+   "week": "Lent 4",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 45",
+      "I Corinthians 12:31-13:13"
+     ],
+     "psalms": "93,96"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 14:1-10",
+      "Mark 12:28-37"
+     ],
+     "psalms": "92"
+    }
+   ]
+  },
+  {
+   "week": "Lent 4",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 47:29-31, 48:8-20",
+      "I Corinthians 14:1-12"
+     ],
+     "psalms": "94"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 15:1-9",
+      "Mark 12:38-44"
+     ],
+     "psalms": "97,98"
+    }
+   ]
+  },
+  {
+   "week": "Lent 4",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 49:33-50:26",
+      "I Corinthians 14:13-25"
+     ],
+     "psalms": "104"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 15:10-21",
+      "Mark 13:1-13"
+     ],
+     "psalms": "99,100"
+    }
+   ]
+  },
+  {
+   "week": "Lent 4",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 1:8-14, 22",
+      "I Corinthians 14:26-40"
+     ],
+     "psalms": "95,102"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 16:5-13",
+      "Mark 13:14-23"
+     ],
+     "psalms": "107"
+    }
+   ]
+  },
+  {
+   "week": "Lent 4",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 2:1-22",
+      "I Corinthians 15:1-11"
+     ],
+     "psalms": "108:1-6,112"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 17:5-14",
+      "Mark 13:24-37"
+     ],
+     "psalms": "118"
+    }
+   ]
+  },
+  {
+   "week": "Lent 5",
+   "day": "Sunday",
+   "title": "Fifth Sunday in Lent",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 1:10-20",
+      "I Peter 4:12-19"
+     ],
+     "psalms": "51"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 18:15-22",
+      "Luke 20:9-18"
+     ],
+     "psalms": "71"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Hosea 6:1-6",
+      "Hebrews 10:1-25"
+     ],
+     "psalms": "42,43"
+    },
+    {
+     "lessons": [
+      "Jeremiah 14:7-21",
+      "John 10:17-38"
+     ],
+     "psalms": "40:1-16"
+    }
+   ]
+  },
+  {
+   "week": "Lent 5",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 3:1-15",
+      "I Corinthians 15:12-19"
+     ],
+     "psalms": "119:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 20:7-13",
+      "John 12:1-11"
+     ],
+     "psalms": "119:17-32,117"
+    }
+   ]
+  },
+  {
+   "week": "Lent 5",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 4:10-18, 27-31",
+      "I Corinthians 15:20-34"
+     ],
+     "psalms": "123,127"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 22:10-23",
+      "John 12:12-19"
+     ],
+     "psalms": "120,121,122"
+    }
+   ]
+  },
+  {
+   "week": "Lent 5",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 5:1-9, 19-6:1",
+      "I Corinthians 15:35-49"
+     ],
+     "psalms": "128,129"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 28:1-2, 10-17",
+      "John 12:20-33"
+     ],
+     "psalms": "132"
+    }
+   ]
+  },
+  {
+   "week": "Lent 5",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 11:1-8",
+      "I Corinthians 15:50-58"
+     ],
+     "psalms": "144"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 30:12-17, 23-24",
+      "John 12:34-43"
+     ],
+     "psalms": "133,134,137:1-6"
+    }
+   ]
+  },
+  {
+   "week": "Lent 5",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 12:21-28",
+      "I Corinthians 16:1-14"
+     ],
+     "psalms": "95,141:1-4,146"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 32:36-42",
+      "John 12:44-50"
+     ],
+     "psalms": "139"
+    }
+   ]
+  },
+  {
+   "week": "Lent 5",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 12:29-39, 42",
+      "I Corinthians 16:15-24"
+     ],
+     "psalms": "147"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 33:1-9, 14-16",
+      "John 13:1-17"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "week": "Lent 6",
+   "day": "Sunday",
+   "title": "Sixth Sunday in Lent (Palm Sunday)",
+   "mp": [
+    {
+     "lessons": [
+      "Zechariah 9:9-12",
+      "Mark 11:1-11"
+     ],
+     "psalms": "24,97"
+    },
+    {
+     "lessons": [
+      "Isaiah 52:13-53:12",
+      "Matthew 26"
+     ],
+     "psalms": "22"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 8:9-15, 18-9:1",
+      "I Corinthians 1:17-31"
+     ],
+     "psalms": "130,138"
+    },
+    {
+     "lessons": [
+      "Isaiah 59:1-3, 9-21",
+      "John 12:20-36"
+     ],
+     "psalms": "77"
+    }
+   ]
+  },
+  {
+   "week": "Lent 6",
+   "day": "Monday",
+   "title": "Monday before Easter",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 42:1-7",
+      "John 14:1-14"
+     ],
+     "psalms": "71"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Lamentations 1:7-12",
+      "John 14:15-31"
+     ],
+     "psalms": "42,43"
+    }
+   ]
+  },
+  {
+   "week": "Lent 6",
+   "day": "Tuesday",
+   "title": "Tuesday before Easter",
+   "mp": [
+    {
+     "lessons": [
+      "Hosea 14",
+      "John 15:1-16"
+     ],
+     "psalms": "6,12"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Lamentations 2:10, 13-19",
+      "John 15:17-27"
+     ],
+     "psalms": "51"
+    }
+   ]
+  },
+  {
+   "week": "Lent 6",
+   "day": "Wednesday",
+   "title": "Wednesday before Easter",
+   "mp": [
+    {
+     "lessons": [
+      "Zechariah 12:9-10, 13:1, 7-9",
+      "John 16:1-15"
+     ],
+     "psalms": "94"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Lamentations 3:1, 14-33",
+      "John 16:16-33"
+     ],
+     "psalms": "74"
+    }
+   ]
+  },
+  {
+   "week": "Lent 6",
+   "day": "Thursday",
+   "title": "Maundy Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 31:31-34",
+      "John 13:18-38"
+     ],
+     "psalms": "116"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Lamentations 3:40-58",
+      "John 17"
+     ],
+     "psalms": "142,143"
+    }
+   ]
+  },
+  {
+   "week": "Lent 6",
+   "day": "Friday",
+   "title": "Good Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 22:1-18",
+      "John 18"
+     ],
+     "psalms": "22,40:1-16,54"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 52:13-53:12",
+      "I Peter 2:11-25"
+     ],
+     "psalms": "69:1-22,88"
+    }
+   ]
+  },
+  {
+   "week": "Lent 6",
+   "day": "Saturday",
+   "title": "Easter Even",
+   "mp": [
+    {
+     "lessons": [
+      "Job 14:1-14",
+      "John 19:38-42"
+     ],
+     "psalms": "14,16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 19:21-27",
+      "Romans 6:3-11"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "week": "Easter",
+   "day": "Sunday",
+   "title": "Easter Day",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 25:1-9",
+      "Matthew 28:1-10, 16-20"
+     ],
+     "psalms": "93,111"
+    },
+    {
+     "lessons": [
+      "Exodus 12:1-14",
+      "Revelation 14:1-7, 12-13"
+     ],
+     "psalms": "57"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 51:9-16",
+      "Luke 24:13-35"
+     ],
+     "psalms": "98,114"
+    },
+    {
+     "lessons": [
+      "Isaiah 12",
+      "John 20:11-18"
+     ],
+     "psalms": "118"
+    }
+   ]
+  },
+  {
+   "week": "Easter",
+   "day": "Monday",
+   "title": "Easter Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 61:1-3, 10-11",
+      "Luke 24:1-12"
+     ],
+     "psalms": "2"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Exodus 15:1-13",
+      "John 20:1-10"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Easter",
+   "day": "Tuesday",
+   "title": "Easter Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Daniel 12:1-4, 13",
+      "I Thessalonians 4:13-18"
+     ],
+     "psalms": "30"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 30:18-21",
+      "John 20:11-18"
+     ],
+     "psalms": "115"
+    }
+   ]
+  },
+  {
+   "week": "Easter",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Micah 7:7-9, 18-20",
+      "I Timothy 6:11-19"
+     ],
+     "psalms": "97,99"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 26:12-16, 19",
+      "John 20:19-23"
+     ],
+     "psalms": "148"
+    }
+   ]
+  },
+  {
+   "week": "Easter",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Ezekiel 37:1-14",
+      "Philippians 3:7-21"
+     ],
+     "psalms": "149,150"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 52:1-10",
+      "John 20:24-31"
+     ],
+     "psalms": "147"
+    }
+   ]
+  },
+  {
+   "week": "Easter",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 65:17-25",
+      "Revelation 1:4-18"
+     ],
+     "psalms": "124,125,126"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zephaniah 3:14-20",
+      "John 21:1-14"
+     ],
+     "psalms": "110,114"
+    }
+   ]
+  },
+  {
+   "week": "Easter",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 25:1-9",
+      "Revelation 7:9-17"
+     ],
+     "psalms": "145"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 31:10-14",
+      "John 21:15-25"
+     ],
+     "psalms": "18:1-20"
+    }
+   ]
+  },
+  {
+   "week": "Easter 1",
+   "day": "Sunday",
+   "title": "First Sunday after Easter",
+   "mp": [
+    {
+     "lessons": [
+      "Wisdom 2:23-3:9",
+      "Romans 1:1-12"
+     ],
+     "psalms": "66"
+    },
+    {
+     "lessons": [
+      "Isaiah 43:1-12",
+      "Luke 24:36-49"
+     ],
+     "psalms": "103"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zephaniah 3:14-20",
+      "John 20:19-31"
+     ],
+     "psalms": "33"
+    },
+    {
+     "lessons": [
+      "II Esdras 2:33-48",
+      "Revelation 1:4-18"
+     ],
+     "psalms": "30,121"
+    }
+   ]
+  },
+  {
+   "week": "Easter 1",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 13:3-16",
+      "Hebrews 1"
+     ],
+     "psalms": "1,3"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 10:1-11",
+      "I Peter 1:1-12"
+     ],
+     "psalms": "4,11"
+    }
+   ]
+  },
+  {
+   "week": "Easter 1",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 13:17-14:4",
+      "Hebrews 2:1-8"
+     ],
+     "psalms": "5"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 40:12-17",
+      "I Peter 1:13-25"
+     ],
+     "psalms": "15,24"
+    }
+   ]
+  },
+  {
+   "week": "Easter 1",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 14:5-14, 19-21, 24-28, 30",
+      "Hebrews 2:9-18"
+     ],
+     "psalms": "22:23-32"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 40:18, 21-31",
+      "I Peter 2:1-10"
+     ],
+     "psalms": "25"
+    }
+   ]
+  },
+  {
+   "week": "Easter 1",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 15:20-27",
+      "Hebrews 3"
+     ],
+     "psalms": "28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 42:1-9",
+      "I Peter 2:11-17"
+     ],
+     "psalms": "29,46"
+    }
+   ]
+  },
+  {
+   "week": "Easter 1",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 16:1-7, 13-15",
+      "Hebrews 4:1-13"
+     ],
+     "psalms": "40:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 42:10-17",
+      "I Peter 2:18-25"
+     ],
+     "psalms": "39"
+    }
+   ]
+  },
+  {
+   "week": "Easter 1",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 17:1-7",
+      "Hebrews 4:14-5:14"
+     ],
+     "psalms": "42,43"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 43:1-7",
+      "I Peter 3:1-12"
+     ],
+     "psalms": "93,111"
+    }
+   ]
+  },
+  {
+   "week": "Easter 2",
+   "day": "Sunday",
+   "title": "Second Sunday after Easter",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 40:1-11",
+      "John 10:1-10"
+     ],
+     "psalms": "23,146"
+    },
+    {
+     "lessons": [
+      "Baruch 4:21-30",
+      "Philippians 3:7-16"
+     ],
+     "psalms": "34"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 34:11-16, 30-31",
+      "John 21:1-19"
+     ],
+     "psalms": "145"
+    },
+    {
+     "lessons": [
+      "II Esdras 8:20-30, 46, 51-54",
+      "I Corinthians 15:12-23"
+     ],
+     "psalms": "16,100"
+    }
+   ]
+  },
+  {
+   "week": "Easter 2",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 17:8-16",
+      "Hebrews 6:1-12"
+     ],
+     "psalms": "49"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 43:8-13",
+      "I Peter 3:13-22"
+     ],
+     "psalms": "48"
+    }
+   ]
+  },
+  {
+   "week": "Easter 2",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 18:1-12",
+      "Hebrews 6:13-20"
+     ],
+     "psalms": "50"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 43:15-21, 44:1-3",
+      "I Peter 4:1-6"
+     ],
+     "psalms": "61,62"
+    }
+   ]
+  },
+  {
+   "week": "Easter 2",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 18:13-27",
+      "Hebrews 7:1-11"
+     ],
+     "psalms": "63"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 44:6-8, 21-23",
+      "I Peter 4:7-11"
+     ],
+     "psalms": "65"
+    }
+   ]
+  },
+  {
+   "week": "Easter 2",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 19:1-7, 16-20",
+      "Hebrews 7:12-28"
+     ],
+     "psalms": "66"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 44:9-20",
+      "I Peter 4:12-19"
+     ],
+     "psalms": "71"
+    }
+   ]
+  },
+  {
+   "week": "Easter 2",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 20:1-21",
+      "Hebrews 8"
+     ],
+     "psalms": "51"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 44:24-45:4",
+      "I Peter 5:1-7"
+     ],
+     "psalms": "73"
+    }
+   ]
+  },
+  {
+   "week": "Easter 2",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 24:1-11, 16-18",
+      "Hebrews 9:1-14"
+     ],
+     "psalms": "72"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 45:5-12, 15-19",
+      "I Peter 5:8-14"
+     ],
+     "psalms": "33"
+    }
+   ]
+  },
+  {
+   "week": "Easter 3",
+   "day": "Sunday",
+   "title": "Third Sunday after Easter",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 12:15-23",
+      "John 14:1-14"
+     ],
+     "psalms": "36:5-12,138"
+    },
+    {
+     "lessons": [
+      "I Samuel 2:1-10",
+      "Acts 2:22-36"
+     ],
+     "psalms": "113,124"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 26:12-16, 19",
+      "II Corinthians 5"
+     ],
+     "psalms": "68:1-20"
+    },
+    {
+     "lessons": [
+      "Wisdom 5:1-6, 14-16",
+      "Luke 20:27-39"
+     ],
+     "psalms": "115"
+    }
+   ]
+  },
+  {
+   "week": "Easter 3",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 25:1-11, 17-22",
+      "Hebrews 9:15-28"
+     ],
+     "psalms": "85"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 45:20-25",
+      "Ephesians 1:1-14"
+     ],
+     "psalms": "77"
+    }
+   ]
+  },
+  {
+   "week": "Easter 3",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 28:1-4, 29-38",
+      "Hebrews 10:1-14"
+     ],
+     "psalms": "86"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 46:3-4, 9-13",
+      "Ephesians 1:15-23"
+     ],
+     "psalms": "84,117"
+    }
+   ]
+  },
+  {
+   "week": "Easter 3",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 32:1-7, 15-20",
+      "Hebrews 10:15-25"
+     ],
+     "psalms": "89:1-19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 48:12-21",
+      "Ephesians 2:1-10"
+     ],
+     "psalms": "90"
+    }
+   ]
+  },
+  {
+   "week": "Easter 3",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 32:21-24, 30-34",
+      "Hebrews 10:26-39"
+     ],
+     "psalms": "91"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 49:1-12",
+      "Ephesians 2:11-22"
+     ],
+     "psalms": "97,98"
+    }
+   ]
+  },
+  {
+   "week": "Easter 3",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 33:7-23",
+      "Hebrews 11:1-16"
+     ],
+     "psalms": "94"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 49:13-23",
+      "Ephesians 3:1-12"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Easter 3",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 34:1-10, 29-35",
+      "Hebrews 11:17-31"
+     ],
+     "psalms": "99,100"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 50:4-10",
+      "Ephesians 3:13-21"
+     ],
+     "psalms": "23,30"
+    }
+   ]
+  },
+  {
+   "week": "Easter 4",
+   "day": "Sunday",
+   "title": "Fourth Sunday after Easter",
+   "mp": [
+    {
+     "lessons": [
+      "Job 19:21-27",
+      "John 12:44-50"
+     ],
+     "psalms": "116"
+    },
+    {
+     "lessons": [
+      "Ezekiel 37:1-14",
+      "Acts 3:1-21"
+     ],
+     "psalms": "107:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 12:1-4, 13",
+      "I Thessalonians 4:13-18"
+     ],
+     "psalms": "18:1-20"
+    },
+    {
+     "lessons": [
+      "Isaiah 60:13-22",
+      "John 8:12-30"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "week": "Easter 4",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 10:29-36",
+      "Hebrews 11:32-40"
+     ],
+     "psalms": "110,114"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 51:1-11",
+      "Ephesians 4:1-16"
+     ],
+     "psalms": "111,113"
+    }
+   ]
+  },
+  {
+   "week": "Easter 4",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 11:4-6, 10-15, 23, 31-32",
+      "Hebrews 12:1-17"
+     ],
+     "psalms": "124,126"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 51:12-16",
+      "Ephesians 4:17-32"
+     ],
+     "psalms": "121,122"
+    }
+   ]
+  },
+  {
+   "week": "Easter 4",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 12",
+      "Hebrews 12:18-29"
+     ],
+     "psalms": "128,129"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 52:1-2, 7-12",
+      "Ephesians 5:1-14"
+     ],
+     "psalms": "135"
+    }
+   ]
+  },
+  {
+   "week": "Easter 4",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 13:17-26, 30-33",
+      "Hebrews 13:1-8"
+     ],
+     "psalms": "132"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 54:1-10",
+      "Ephesians 5:15-33"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "week": "Easter 4",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 14:1-10",
+      "Hebrews 13:9-16"
+     ],
+     "psalms": "143"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 54:11-17",
+      "Ephesians 6:1-9"
+     ],
+     "psalms": "130,138"
+    }
+   ]
+  },
+  {
+   "week": "Easter 4",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 14:11-25",
+      "Hebrews 13:17-25"
+     ],
+     "psalms": "146,149"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 55",
+      "Ephesians 6:10-24"
+     ],
+     "psalms": "148,150"
+    }
+   ]
+  },
+  {
+   "week": "Easter 5",
+   "day": "Sunday",
+   "title": "Fifth Sunday after Easter (Rogation Sunday)",
+   "mp": [
+    {
+     "lessons": [
+      "Ezekiel 34:25-31",
+      "Luke 11:1-13"
+     ],
+     "psalms": "65,67"
+    },
+    {
+     "lessons": [
+      "II Esdras 14:27-35",
+      "Acts 4:1-13, 33"
+     ],
+     "psalms": "118"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 48:12-21",
+      "Revelation 5"
+     ],
+     "psalms": "147"
+    },
+    {
+     "lessons": [
+      "Ezekiel 36:25-38",
+      "Mark 11:22-26"
+     ],
+     "psalms": "144"
+    }
+   ]
+  },
+  {
+   "week": "Easter 5",
+   "day": "Monday",
+   "title": "Rogation Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Deuteronomy 8:1-11, 17-20",
+      "Matthew 6:5-15"
+     ],
+     "psalms": "104"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 28:1-14",
+      "James 1:1-17"
+     ],
+     "psalms": "34"
+    }
+   ]
+  },
+  {
+   "week": "Easter 5",
+   "day": "Tuesday",
+   "title": "Rogation Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Deuteronomy 11:10-17",
+      "Matthew 6:24-34"
+     ],
+     "psalms": "80"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Kings 8:22-30",
+      "James 4:8-17"
+     ],
+     "psalms": "65,67"
+    }
+   ]
+  },
+  {
+   "week": "Easter 5",
+   "day": "Wednesday",
+   "title": "Rogation Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 14:1-9",
+      "I John 5:5-15"
+     ],
+     "psalms": "144"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Prayer of Azariah 29-37",
+      "Luke 24:44-53"
+     ],
+     "psalms": "99"
+    }
+   ],
+   "ep_eve_of": "Ascension Eve"
+  },
+  {
+   "week": "Easter 5",
+   "day": "Thursday",
+   "title": "Ascension Day",
+   "mp": [
+    {
+     "lessons": [
+      "Daniel 7:9-10, 13-14",
+      "Ephesians 4:1-16"
+     ],
+     "psalms": "96"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 33:5-6, 17, 20-22",
+      "Hebrews 4:14-5:10"
+     ],
+     "psalms": "24,47"
+    }
+   ]
+  },
+  {
+   "week": "Easter 5",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Micah 4:1-7",
+      "Romans 8:31-39"
+     ],
+     "psalms": "15,108:1-5"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 12",
+      "Acts 1:12-26"
+     ],
+     "psalms": "20,29"
+    }
+   ]
+  },
+  {
+   "week": "Easter 5",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 49:1-2, 8-10",
+      "II Thessalonians 2:13-17"
+     ],
+     "psalms": "45"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 23:5-8",
+      "Acts 2:1-21"
+     ],
+     "psalms": "8,98"
+    }
+   ]
+  },
+  {
+   "week": "Ascension",
+   "day": "Sunday",
+   "title": "Sunday after Ascension",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 33:5, 17, 20-22",
+      "John 17"
+     ],
+     "psalms": "21:1-6,24"
+    },
+    {
+     "lessons": [
+      "Isaiah 4:2-6",
+      "Hebrews 4:14-5:10"
+     ],
+     "psalms": "8,108:1-5"
+    },
+    {
+     "lessons": [
+      "Isaiah 65:17-25",
+      "Revelation 21:1-14, 21-27"
+     ],
+     "psalms": "72"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 9",
+      "Ephesians 1"
+     ],
+     "psalms": "93,96"
+    },
+    {
+     "lessons": [
+      "Isaiah 32:1-4, 15-20",
+      "John 3:16-21, 31-36"
+     ],
+     "psalms": "46,47"
+    },
+    {
+     "lessons": [
+      "Daniel 7:9-10, 13-14",
+      "Revelation 22"
+     ],
+     "psalms": "97,110"
+    }
+   ]
+  },
+  {
+   "week": "Ascension",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 2:1-10",
+      "Revelation 5"
+     ],
+     "psalms": "2"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 46:1-10, 13",
+      "Acts 2:22-36"
+     ],
+     "psalms": "147"
+    }
+   ]
+  },
+  {
+   "week": "Ascension",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 7:18-29",
+      "Revelation 11:15-19"
+     ],
+     "psalms": "92"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 26:1-7",
+      "Acts 2:37-47"
+     ],
+     "psalms": "57,138"
+    }
+   ]
+  },
+  {
+   "week": "Ascension",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 4:2-6",
+      "Revelation 19:11-16"
+     ],
+     "psalms": "21:1-6,23"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 25:1-9",
+      "Acts 3:1-10"
+     ],
+     "psalms": "33"
+    }
+   ]
+  },
+  {
+   "week": "Ascension",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 2:1-15",
+      "Revelation 21:1-8"
+     ],
+     "psalms": "66"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 9:2-7",
+      "Acts 3:11-26"
+     ],
+     "psalms": "72"
+    }
+   ]
+  },
+  {
+   "week": "Ascension",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 35",
+      "Revelation 21:9-27"
+     ],
+     "psalms": "115"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "II Samuel 22:32-34, 44-51",
+      "Acts 4:1-12"
+     ],
+     "psalms": "116,117"
+    }
+   ]
+  },
+  {
+   "week": "Ascension",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Zechariah 8:1-8, 20-23",
+      "Revelation 22:1-17"
+     ],
+     "psalms": "81"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 16:9-12",
+      "Romans 8:12-18"
+     ],
+     "psalms": "46,133"
+    }
+   ],
+   "ep_eve_of": "Whitsun Eve"
+  },
+  {
+   "week": "Whitsunday",
+   "day": "Sunday",
+   "title": "Whitsunday",
+   "mp": [
+    {
+     "lessons": [
+      "Wisdom 1:1-7",
+      "John 4:19-26"
+     ],
+     "psalms": "68"
+    },
+    {
+     "lessons": [
+      "Joel 2:28-32",
+      "Romans 8:1-11"
+     ],
+     "psalms": "145"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 7:22-8:1",
+      "I Corinthians 2"
+     ],
+     "psalms": "104"
+    },
+    {
+     "lessons": [
+      "Isaiah 11:1-9",
+      "John 6:53-69"
+     ],
+     "psalms": "48,122"
+    }
+   ]
+  },
+  {
+   "week": "Whitsunday",
+   "day": "Monday",
+   "title": "Whit Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Wisdom 9:1-6",
+      "I Corinthians 3:9-17"
+     ],
+     "psalms": "139"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 31:31-34",
+      "Acts 4:13-22"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Whitsunday",
+   "day": "Tuesday",
+   "title": "Whit Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Ezekiel 36:22-28",
+      "I Corinthians 12:1-13"
+     ],
+     "psalms": "148"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Numbers 11:16-17, 24-30",
+      "Acts 4:23-37"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "week": "Whitsunday",
+   "day": "Wednesday",
+   "title": "Ember Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Sirach 39:1-8",
+      "I Corinthians 2"
+     ],
+     "psalms": "132"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 9:9-11, 17-18",
+      "Acts 5:12-28"
+     ],
+     "psalms": "84"
+    }
+   ]
+  },
+  {
+   "week": "Whitsunday",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 44:1-8, 21-23",
+      "Galatians 5:16-25"
+     ],
+     "psalms": "48"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 11:21-12:2",
+      "Acts 5:29-42"
+     ],
+     "psalms": "18:1-20"
+    }
+   ]
+  },
+  {
+   "week": "Whitsunday",
+   "day": "Friday",
+   "title": "Ember Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 61:1-9",
+      "II Corinthians 3"
+     ],
+     "psalms": "122,125"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 52:1-10",
+      "Acts 6"
+     ],
+     "psalms": "43,134"
+    }
+   ]
+  },
+  {
+   "week": "Whitsunday",
+   "day": "Saturday",
+   "title": "Ember Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Micah 3:5-8",
+      "II Timothy 1:1-14"
+     ],
+     "psalms": "19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Numbers 6:22-27",
+      "II Corinthians 13:5-14"
+     ],
+     "psalms": "111,113"
+    }
+   ],
+   "ep_eve_of": "Trinity Eve"
+  },
+  {
+   "week": "Trinity",
+   "day": "Sunday",
+   "title": "Trinity Sunday",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 6:1-8",
+      "I Peter 1:1-12"
+     ],
+     "psalms": "29,99"
+    },
+    {
+     "lessons": [
+      "Genesis 1:1-2:3",
+      "John 1:1-18"
+     ],
+     "psalms": "33"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 43:1-12, 27-33",
+      "Ephesians 4:1-16"
+     ],
+     "psalms": "98,100"
+    },
+    {
+     "lessons": [
+      "Job 38:1-11, 16-18, 42:1-6",
+      "John 1:29-34"
+     ],
+     "psalms": "148,150"
+    }
+   ]
+  },
+  {
+   "week": "Trinity",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 16:1-14",
+      "Luke 1:1-25"
+     ],
+     "psalms": "2,3"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezra 1:1-8",
+      "Acts 7:1-16"
+     ],
+     "psalms": "4,8"
+    }
+   ]
+  },
+  {
+   "week": "Trinity",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 16:15-35",
+      "Luke 1:26-38"
+     ],
+     "psalms": "5"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezra 4:7, 11-24",
+      "Acts 7:17-34"
+     ],
+     "psalms": "16,20"
+    }
+   ]
+  },
+  {
+   "week": "Trinity",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 17:1-11",
+      "Luke 1:39-56"
+     ],
+     "psalms": "7"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Haggai 1:1-8, 12-15",
+      "Acts 7:35-53"
+     ],
+     "psalms": "25"
+    }
+   ]
+  },
+  {
+   "week": "Trinity",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 20:1-13",
+      "Luke 1:57-66"
+     ],
+     "psalms": "9"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Haggai 2:1-9",
+      "Acts 7:54-8:4"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "week": "Trinity",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 20:14-29",
+      "Luke 1:67-80"
+     ],
+     "psalms": "10"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zechariah 1:7-17",
+      "Acts 8:5-25"
+     ],
+     "psalms": "6,26"
+    }
+   ]
+  },
+  {
+   "week": "Trinity",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 21:4-9",
+      "Luke 2:1-20"
+     ],
+     "psalms": "13,14"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zechariah 2",
+      "Acts 8:26-40"
+     ],
+     "psalms": "29,30"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 1",
+   "day": "Sunday",
+   "title": "First Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 23:23-32",
+      "Matthew 7:13-14, 21-29"
+     ],
+     "psalms": "73"
+    },
+    {
+     "lessons": [
+      "Isaiah 5:8-12, 18-24",
+      "James 5"
+     ],
+     "psalms": "89:1-19"
+    },
+    {
+     "lessons": [
+      "Genesis 3",
+      "Romans 5"
+     ],
+     "psalms": "90"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 30:11-20",
+      "John 13:1-17, 34-35"
+     ],
+     "psalms": "119:33-48"
+    },
+    {
+     "lessons": [
+      "Job 21:17-33",
+      "Luke 16:19-31"
+     ],
+     "psalms": "49"
+    },
+    {
+     "lessons": [
+      "I Samuel 1:1-11, 19-20",
+      "Acts 6"
+     ],
+     "psalms": "85"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 1",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 22:2-14",
+      "Luke 2:21-40"
+     ],
+     "psalms": "28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezra 5:1-2, 6-17",
+      "Acts 9:1-19"
+     ],
+     "psalms": "31"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 1",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 22:15-21, 36-40",
+      "Luke 2:41-52"
+     ],
+     "psalms": "32"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezra 6:1-12",
+      "Acts 9:20-31"
+     ],
+     "psalms": "33"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 1",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 22:41-23:12",
+      "Luke 3:1-22"
+     ],
+     "psalms": "37:1-24"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezra 6:13-18",
+      "Acts 9:32-43"
+     ],
+     "psalms": "34"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 1",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 23:13-26",
+      "Luke 4:1-13"
+     ],
+     "psalms": "37:26-41"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zechariah 7:8-14",
+      "Acts 10:1-23"
+     ],
+     "psalms": "39"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 1",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Numbers 23:27-24:13, 25",
+      "Luke 4:14-30"
+     ],
+     "psalms": "40:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zechariah 8:1-13",
+      "Acts 10:24-33"
+     ],
+     "psalms": "41,54"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 1",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Deuteronomy 34",
+      "Luke 4:31-41"
+     ],
+     "psalms": "73"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zechariah 8:14-23",
+      "Acts 10:34-48"
+     ],
+     "psalms": "46,47"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 2",
+   "day": "Sunday",
+   "title": "Second Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Job 31:13-28",
+      "I Corinthians 13"
+     ],
+     "psalms": "15,19"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 20:1-9",
+      "Luke 9:57-62"
+     ],
+     "psalms": "76,125"
+    },
+    {
+     "lessons": [
+      "Genesis 6:5-8, 13-22",
+      "Matthew 24:32-42"
+     ],
+     "psalms": "11,12"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Samuel 20:1-7, 12-42",
+      "I Peter 1:17-25"
+     ],
+     "psalms": "112,113"
+    },
+    {
+     "lessons": [
+      "II Kings 4:8-17",
+      "Luke 14:12-24"
+     ],
+     "psalms": "138,146"
+    },
+    {
+     "lessons": [
+      "I Samuel 3:1-18",
+      "Acts 7:44-8:4"
+     ],
+     "psalms": "147"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 2",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Joshua 1",
+      "Luke 4:42-5:11"
+     ],
+     "psalms": "48"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezra 7:1, 6-16, 25-28",
+      "Acts 11:1-18"
+     ],
+     "psalms": "42,43"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 2",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Joshua 3:1-6, 13-17",
+      "Luke 5:12-26"
+     ],
+     "psalms": "49"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezra 8:15, 21-23, 31-36",
+      "Acts 11:19-30"
+     ],
+     "psalms": "50"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 2",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Joshua 4:1-8",
+      "Luke 5:27-39"
+     ],
+     "psalms": "57"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nehemiah 1",
+      "Acts 12:1-24"
+     ],
+     "psalms": "61,62"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 2",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Joshua 6:1-7, 11, 14-20",
+      "Luke 6:1-11"
+     ],
+     "psalms": "63"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nehemiah 2:1-8",
+      "Acts 12:25-13:12"
+     ],
+     "psalms": "65"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 2",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Joshua 14:6-15",
+      "Luke 6:12-26"
+     ],
+     "psalms": "71"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nehemiah 2:9-20",
+      "Acts 13:13-25"
+     ],
+     "psalms": "77"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 2",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Joshua 23:1-3, 11-16",
+      "Luke 6:27-38"
+     ],
+     "psalms": "73"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nehemiah 4:6-23",
+      "Acts 13:26-43"
+     ],
+     "psalms": "66"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 3",
+   "day": "Sunday",
+   "title": "Third Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 31:1-14",
+      "Matthew 9:9-13"
+     ],
+     "psalms": "145"
+    },
+    {
+     "lessons": [
+      "Proverbs 16:18-24, 32",
+      "Philippians 1:27-2:4"
+     ],
+     "psalms": "25"
+    },
+    {
+     "lessons": [
+      "Genesis 9:1-17",
+      "I Peter 3:17-4:6"
+     ],
+     "psalms": "27"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 23:1-8",
+      "Luke 19:2-10"
+     ],
+     "psalms": "32,36:5-12"
+    },
+    {
+     "lessons": [
+      "Ezekiel 34:20-24",
+      "Luke 15:1-10"
+     ],
+     "psalms": "103"
+    },
+    {
+     "lessons": [
+      "I Samuel 8",
+      "Acts 8:5-25"
+     ],
+     "psalms": "72"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 3",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 5:1-18",
+      "Luke 6:39-49"
+     ],
+     "psalms": "86"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nehemiah 5:1-13",
+      "Acts 13:44-14:7"
+     ],
+     "psalms": "84,85"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 3",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 5:19-31",
+      "Luke 7:1-10"
+     ],
+     "psalms": "89:1-19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nehemiah 8:1-3, 5-6, 9-12",
+      "Acts 14:8-18"
+     ],
+     "psalms": "90"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 3",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 6:1, 11-16, 33-35",
+      "Luke 7:11-17"
+     ],
+     "psalms": "92"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nehemiah 9:5-15",
+      "Acts 14:19-28"
+     ],
+     "psalms": "104"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 3",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 7:1-8",
+      "Luke 7:18-35"
+     ],
+     "psalms": "94"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nehemiah 9:32-38",
+      "Acts 15:1-12"
+     ],
+     "psalms": "111,114"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 3",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 7:16-25",
+      "Luke 7:36-50"
+     ],
+     "psalms": "102"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nehemiah 13:15-22",
+      "Acts 15:13-21"
+     ],
+     "psalms": "116"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 3",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 10:17, 11:29-40",
+      "Luke 8:1-15"
+     ],
+     "psalms": "107:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 1:1, 7-15",
+      "Acts 15:22-35"
+     ],
+     "psalms": "93,99"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 4",
+   "day": "Sunday",
+   "title": "Fourth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 3:22-33",
+      "Matthew 10:24-39"
+     ],
+     "psalms": "91"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 32:1-4, 34-39",
+      "Romans 2:1-16"
+     ],
+     "psalms": "75,82"
+    },
+    {
+     "lessons": [
+      "Genesis 12:1-9",
+      "Galatians 3:1-9"
+     ],
+     "psalms": "22:23-32,67"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 29:9-15",
+      "Matthew 15:1-20"
+     ],
+     "psalms": "51"
+    },
+    {
+     "lessons": [
+      "Proverbs 27:1, 10-12",
+      "Luke 6:36-42"
+     ],
+     "psalms": "139"
+    },
+    {
+     "lessons": [
+      "I Samuel 9:1-10, 18-19, 26-10:1",
+      "Acts 8:26-40"
+     ],
+     "psalms": "80"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 4",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 13:2-14, 24",
+      "Luke 8:16-25"
+     ],
+     "psalms": "119:49-64"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 1:41-53",
+      "Acts 15:36-16:5"
+     ],
+     "psalms": "119:65-80,117"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 4",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 16:4-14",
+      "Luke 8:26-39"
+     ],
+     "psalms": "123,124"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 1:54-64",
+      "Acts 16:6-15"
+     ],
+     "psalms": "126,127,130"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 4",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 16:15-22",
+      "Luke 8:40-56"
+     ],
+     "psalms": "125,138"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 2:1-14",
+      "Acts 16:16-24"
+     ],
+     "psalms": "132,134"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 4",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Judges 16:23-31",
+      "Luke 9:1-17"
+     ],
+     "psalms": "136"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 2:15-30",
+      "Acts 16:25-40"
+     ],
+     "psalms": "144"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 4",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Ruth 1:1-14",
+      "Luke 9:18-27"
+     ],
+     "psalms": "142,143"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 2:31-43",
+      "Acts 17:1-15"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 4",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Ruth 1:15-22",
+      "Luke 9:28-45"
+     ],
+     "psalms": "147"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 2:49-52, 61-70",
+      "Acts 17:16-34"
+     ],
+     "psalms": "148,150"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 5",
+   "day": "Sunday",
+   "title": "Fifth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Ecclesiastes 2:1-11, 18-23",
+      "Matthew 19:16-30"
+     ],
+     "psalms": "62,63"
+    },
+    {
+     "lessons": [
+      "Proverbs 15:1-10, 26",
+      "James 3"
+     ],
+     "psalms": "34"
+    },
+    {
+     "lessons": [
+      "Genesis 17:1-8",
+      "Hebrews 11:1-16"
+     ],
+     "psalms": "1,121"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Proverbs 3:1-7, 11-12",
+      "Luke 14:25-35"
+     ],
+     "psalms": "66"
+    },
+    {
+     "lessons": [
+      "Judges 6:11-23",
+      "Luke 5:1-11"
+     ],
+     "psalms": "65"
+    },
+    {
+     "lessons": [
+      "I Samuel 11",
+      "Acts 9:1-20"
+     ],
+     "psalms": "97,98"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 5",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Ruth 2:1-13",
+      "Luke 9:46-62"
+     ],
+     "psalms": "11,12"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 3:1-9",
+      "Acts 18:1-11"
+     ],
+     "psalms": "8,19"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 5",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Ruth 2:14-23",
+      "Luke 10:1-24"
+     ],
+     "psalms": "17"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 3:42-54",
+      "Acts 18:12-23"
+     ],
+     "psalms": "13,14"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 5",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Ruth 3:1-13",
+      "Luke 10:25-37"
+     ],
+     "psalms": "20,21:1-6"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 4:36-51",
+      "Acts 18:24-19:7"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 5",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Ruth 4:1-8",
+      "Luke 10:38-11:13"
+     ],
+     "psalms": "25"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Maccabees 4:52-61",
+      "Acts 19:8-20"
+     ],
+     "psalms": "30,31:1-6"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 5",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Ruth 4:9-17",
+      "Luke 11:14-28"
+     ],
+     "psalms": "26"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 1:1-7, 17-21",
+      "Acts 19:21-41"
+     ],
+     "psalms": "32,36:5-12"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 5",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 1:1-11",
+      "Luke 11:29-36"
+     ],
+     "psalms": "28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 2:1-6, 10-13",
+      "Acts 20:1-16"
+     ],
+     "psalms": "47,48"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 6",
+   "day": "Sunday",
+   "title": "Sixth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 19:16-23",
+      "Matthew 5:38-48"
+     ],
+     "psalms": "85"
+    },
+    {
+     "lessons": [
+      "Isaiah 57:13-19",
+      "II Timothy 2:7-13"
+     ],
+     "psalms": "16,111"
+    },
+    {
+     "lessons": [
+      "Genesis 18:1-16",
+      "Romans 4:13-25"
+     ],
+     "psalms": "71"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Exodus 24:1-11, 16-18",
+      "Hebrews 9:18-28"
+     ],
+     "psalms": "57,130"
+    },
+    {
+     "lessons": [
+      "Genesis 4:1-16",
+      "Matthew 5:20-26"
+     ],
+     "psalms": "94:1-22"
+    },
+    {
+     "lessons": [
+      "I Samuel 16:1-13",
+      "Acts 11:1-18"
+     ],
+     "psalms": "104"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 6",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 1:12-20",
+      "Luke 11:37-54"
+     ],
+     "psalms": "39"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 2:14-24",
+      "Acts 20:17-38"
+     ],
+     "psalms": "42,43"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 6",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 1:21-28, 2:11",
+      "Luke 12:1-12"
+     ],
+     "psalms": "45"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 2:25-35",
+      "Acts 21:1-14"
+     ],
+     "psalms": "49"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 6",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 2:18-26",
+      "Luke 12:13-21"
+     ],
+     "psalms": "56"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 2:36-45",
+      "Acts 21:15-26"
+     ],
+     "psalms": "62,63"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 6",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 3:1-18",
+      "Luke 12:22-34"
+     ],
+     "psalms": "65"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 3:1-7",
+      "Acts 21:27-36"
+     ],
+     "psalms": "66"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 6",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 4:1-11",
+      "Luke 12:35-48"
+     ],
+     "psalms": "69:1-22,69:30-37"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 3:8-18",
+      "Acts 21:37-22:16"
+     ],
+     "psalms": "71"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 6",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 4:12-22",
+      "Luke 12:49-59"
+     ],
+     "psalms": "72"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 3:19-30",
+      "Acts 22:17-29"
+     ],
+     "psalms": "15,46"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 7",
+   "day": "Sunday",
+   "title": "Seventh Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Hosea 14",
+      "Romans 6:12-18"
+     ],
+     "psalms": "18:1-20"
+    },
+    {
+     "lessons": [
+      "Sirach 6:5-17",
+      "John 15:12-27"
+     ],
+     "psalms": "133,134,138"
+    },
+    {
+     "lessons": [
+      "Genesis 22:1-18",
+      "Hebrews 6"
+     ],
+     "psalms": "40:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 5:1-9, 13-30",
+      "Romans 1:17-21, 28-32"
+     ],
+     "psalms": "50"
+    },
+    {
+     "lessons": [
+      "Micah 7:14-20",
+      "Mark 8:1-21"
+     ],
+     "psalms": "116"
+    },
+    {
+     "lessons": [
+      "I Samuel 17:1-11, 32, 40-50",
+      "Acts 11:19-30"
+     ],
+     "psalms": "24,29"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 7",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 8:4-22",
+      "Luke 13:1-9"
+     ],
+     "psalms": "75,76"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 4:4-5, 10-18",
+      "Acts 22:30-23:11"
+     ],
+     "psalms": "73"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 7",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 9:1-10",
+      "Luke 13:10-21"
+     ],
+     "psalms": "77"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 4:19-27",
+      "Acts 23:12-24"
+     ],
+     "psalms": "74"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 7",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 9:11-21",
+      "Luke 13:22-35"
+     ],
+     "psalms": "80"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 4:28-37",
+      "Acts 23:25-24:9"
+     ],
+     "psalms": "81"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 7",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 9:22-27",
+      "Luke 14:1-14"
+     ],
+     "psalms": "85"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 5:1-9",
+      "Acts 24:10-23"
+     ],
+     "psalms": "89:1-19"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 7",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 10:1-11",
+      "Luke 14:15-24"
+     ],
+     "psalms": "86"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 5:10-16",
+      "Acts 24:24-25:12"
+     ],
+     "psalms": "91"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 7",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 10:17-27",
+      "Luke 14:25-35"
+     ],
+     "psalms": "90"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 5:17-30",
+      "Acts 25:13-27"
+     ],
+     "psalms": "96,98"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 8",
+   "day": "Sunday",
+   "title": "Eighth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Sirach 1:18-27",
+      "John 7:14-24"
+     ],
+     "psalms": "119:33-48"
+    },
+    {
+     "lessons": [
+      "Zechariah 4:1-10",
+      "Galatians 3:24-4:7"
+     ],
+     "psalms": "126,127"
+    },
+    {
+     "lessons": [
+      "Genesis 24:1-27",
+      "Ephesians 5:22-33"
+     ],
+     "psalms": "84"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 6:22-37",
+      "Luke 10:38-42"
+     ],
+     "psalms": "25"
+    },
+    {
+     "lessons": [
+      "Proverbs 11:24-31",
+      "Matthew 7:15-21"
+     ],
+     "psalms": "92"
+    },
+    {
+     "lessons": [
+      "I Samuel 26:1-7, 12-17, 21-25",
+      "Acts 12:1-17"
+     ],
+     "psalms": "148,150"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 8",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 11:1-13",
+      "Luke 15:1-10"
+     ],
+     "psalms": "104"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 6:1-8",
+      "Acts 26:1-23"
+     ],
+     "psalms": "116"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 8",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 11:14-12:5",
+      "Luke 15:11-32"
+     ],
+     "psalms": "111,114"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 6:9-15",
+      "Acts 26:24-27:8"
+     ],
+     "psalms": "118"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 8",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 12:19-25",
+      "Luke 16:1-18"
+     ],
+     "psalms": "119:81-96"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Daniel 6:16-23, 25-27",
+      "Acts 27:9-26"
+     ],
+     "psalms": "119:97-112,117"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 8",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 15:1-9",
+      "Luke 16:19-31"
+     ],
+     "psalms": "128,129"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Esther 2:5-8, 17-23",
+      "Acts 27:27-44"
+     ],
+     "psalms": "132,134"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 8",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 15:10-23",
+      "Luke 17:1-10"
+     ],
+     "psalms": "139"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Esther 3:1-12",
+      "Acts 28:1-15"
+     ],
+     "psalms": "138,146"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 8",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 15:24-34",
+      "Luke 17:11-19"
+     ],
+     "psalms": "145"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Esther 4:1, 5-17",
+      "Acts 28:16-31"
+     ],
+     "psalms": "147"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 9",
+   "day": "Sunday",
+   "title": "Ninth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Ezekiel 14:1-11",
+      "I Thessalonians 4:1-12"
+     ],
+     "psalms": "115"
+    },
+    {
+     "lessons": [
+      "Wisdom 11:21-12:2",
+      "John 8:1-11"
+     ],
+     "psalms": "103"
+    },
+    {
+     "lessons": [
+      "Genesis 28:10-22",
+      "II Corinthians 9"
+     ],
+     "psalms": "91"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Proverbs 4:1-4, 20-27",
+      "Hebrews 12:1-13"
+     ],
+     "psalms": "119:9-24"
+    },
+    {
+     "lessons": [
+      "Lamentations 3:40-58",
+      "Luke 15:11-32"
+     ],
+     "psalms": "51"
+    },
+    {
+     "lessons": [
+      "I Samuel 31",
+      "Acts 13:1-3, 14-31, 38, 44-49"
+     ],
+     "psalms": "93,96"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 9",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 16:1-13",
+      "Luke 17:20-37"
+     ],
+     "psalms": "2,3"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Esther 5",
+      "Romans 1:1-17"
+     ],
+     "psalms": "4,8"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 9",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 16:14-23",
+      "Luke 18:1-14"
+     ],
+     "psalms": "5"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Esther 6",
+      "Romans 2:1-16"
+     ],
+     "psalms": "16,20"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 9",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 17:1-11",
+      "Luke 18:15-30"
+     ],
+     "psalms": "9"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Esther 7",
+      "Romans 2:17-29"
+     ],
+     "psalms": "19,23"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 9",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 17:17-27",
+      "Luke 18:31-43"
+     ],
+     "psalms": "10"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 1:1-7",
+      "Romans 3:1-20"
+     ],
+     "psalms": "21:1-6,24"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 9",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 17:28-40",
+      "Luke 19:1-10"
+     ],
+     "psalms": "22"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 2",
+      "Romans 3:21-31"
+     ],
+     "psalms": "25"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 9",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 17:41-51",
+      "Luke 19:11-28"
+     ],
+     "psalms": "18:1-20"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 3:1-8",
+      "Romans 4:1-12"
+     ],
+     "psalms": "84"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 10",
+   "day": "Sunday",
+   "title": "Tenth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Sirach 1:1-10",
+      "John 8:25-36"
+     ],
+     "psalms": "145"
+    },
+    {
+     "lessons": [
+      "Jeremiah 26:1-7, 10-15",
+      "Matthew 23:34-39"
+     ],
+     "psalms": "147"
+    },
+    {
+     "lessons": [
+      "Genesis 32:22-31",
+      "II Corinthians 4:7-18"
+     ],
+     "psalms": "144"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 44:1-8, 21-23",
+      "Romans 12:1-9"
+     ],
+     "psalms": "15,46"
+    },
+    {
+     "lessons": [
+      "Lamentations 1:1-12",
+      "Luke 19:41-48"
+     ],
+     "psalms": "42,43"
+    },
+    {
+     "lessons": [
+      "II Samuel 1:17-27",
+      "Acts 14:8-28"
+     ],
+     "psalms": "47,48"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 10",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 18:1-9",
+      "Luke 19:29-40"
+     ],
+     "psalms": "40:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 4:1-8",
+      "Romans 4:13-25"
+     ],
+     "psalms": "37:1-24"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 10",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 20:1-7, 12-23",
+      "Luke 19:47-20:8"
+     ],
+     "psalms": "41"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 4:9-5:1",
+      "Romans 5"
+     ],
+     "psalms": "37:26-41"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 10",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 20:24-39",
+      "Luke 20:9-26"
+     ],
+     "psalms": "44"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 6:1-8",
+      "Romans 6"
+     ],
+     "psalms": "39"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 10",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 22:6-23",
+      "Luke 20:27-40"
+     ],
+     "psalms": "49"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 6:9-16",
+      "Romans 7:1-13"
+     ],
+     "psalms": "50"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 10",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 23:7-18",
+      "Luke 20:41-21:4"
+     ],
+     "psalms": "51"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 7:1-9",
+      "Romans 7:14-25"
+     ],
+     "psalms": "54,57"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 10",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 28:3-19",
+      "Luke 21:5-19"
+     ],
+     "psalms": "66"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Micah 7:14-20",
+      "Romans 8:1-17"
+     ],
+     "psalms": "65,67"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 11",
+   "day": "Sunday",
+   "title": "Eleventh Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 26:12-16, 19",
+      "Romans 8:26-39"
+     ],
+     "psalms": "124,125"
+    },
+    {
+     "lessons": [
+      "Job 5:8-18",
+      "Matthew 23:13-31"
+     ],
+     "psalms": "33"
+    },
+    {
+     "lessons": [
+      "Genesis 37:3-4, 12-35",
+      "James 1:1-15"
+     ],
+     "psalms": "62,63"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 35:10-19",
+      "Mark 12:38-44"
+     ],
+     "psalms": "68"
+    },
+    {
+     "lessons": [
+      "Ecclesiastes 5:1-7",
+      "Luke 18:9-14"
+     ],
+     "psalms": "100,101"
+    },
+    {
+     "lessons": [
+      "II Samuel 7:18-29",
+      "Acts 15:1-21"
+     ],
+     "psalms": "30,121"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 11",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 31",
+      "Luke 21:20-38"
+     ],
+     "psalms": "71"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nahum 1:3-8, 15",
+      "Romans 8:18-27"
+     ],
+     "psalms": "77"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 11",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 1:1-16",
+      "Luke 22:1-13"
+     ],
+     "psalms": "73"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nahum 2",
+      "Romans 8:28-39"
+     ],
+     "psalms": "78"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 11",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 1:17-27",
+      "Luke 22:14-30"
+     ],
+     "psalms": "87,101"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Nahum 3",
+      "Romans 9:1-5, 14-24, 30-33"
+     ],
+     "psalms": "85,98"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 11",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 4:1, 5, 7-12",
+      "Luke 22:31-46"
+     ],
+     "psalms": "92"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Habakkuk 1:2-4, 12-2:4",
+      "Romans 10"
+     ],
+     "psalms": "90"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 11",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 5:1-10",
+      "Luke 22:47-62"
+     ],
+     "psalms": "94"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Habakkuk 2:9-14, 19-20",
+      "Romans 11:1-21"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 11",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 6:1-11",
+      "Luke 22:63-23:12"
+     ],
+     "psalms": "96"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Habakkuk 3:2-6, 10-13, 18-19",
+      "Romans 11:22-36"
+     ],
+     "psalms": "112,113"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 12",
+   "day": "Sunday",
+   "title": "Twelfth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Sirach 15:11-20",
+      "Philippians 2:12-18"
+     ],
+     "psalms": "139"
+    },
+    {
+     "lessons": [
+      "Sirach 38:1-14",
+      "Luke 4:31-44"
+     ],
+     "psalms": "102:15-28,146"
+    },
+    {
+     "lessons": [
+      "Genesis 41:1, 8, 14-40",
+      "Colossians 3:22-4:6"
+     ],
+     "psalms": "72"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Tobit 13:1-5, 7-11",
+      "Romans 15:14-21"
+     ],
+     "psalms": "27"
+    },
+    {
+     "lessons": [
+      "Isaiah 29:18-24",
+      "Mark 7:31-37"
+     ],
+     "psalms": "32,126"
+    },
+    {
+     "lessons": [
+      "II Samuel 15:1-23",
+      "Acts 15:36-16:5, 9-15"
+     ],
+     "psalms": "67,122"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 12",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 6:12-15, 17-19",
+      "Luke 23:13-25"
+     ],
+     "psalms": "107:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zephaniah 1:2-3, 7, 14-18",
+      "Romans 12"
+     ],
+     "psalms": "111,114"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 12",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 7:1-11, 16-17",
+      "Luke 23:26-38"
+     ],
+     "psalms": "115"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zephaniah 3:1-8",
+      "Romans 13"
+     ],
+     "psalms": "116"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 12",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 7:18-29",
+      "Luke 23:39-49"
+     ],
+     "psalms": "125,127,130"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zephaniah 3:9-20",
+      "Romans 14:1-12"
+     ],
+     "psalms": "121,123,124"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 12",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 9:1-9, 13",
+      "Luke 23:50-24:12"
+     ],
+     "psalms": "137:1-6,138"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 1:1-10",
+      "Romans 14:13-23"
+     ],
+     "psalms": "144"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 12",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 11:1-13",
+      "Luke 24:13-35"
+     ],
+     "psalms": "142,143"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 1:11-20, 26-27",
+      "Romans 15:1-16"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 12",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 11:14-27",
+      "Luke 24:36-53"
+     ],
+     "psalms": "147"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 2",
+      "Romans 15:17-33"
+     ],
+     "psalms": "148,150"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 13",
+   "day": "Sunday",
+   "title": "Thirteenth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Sirach 17:1-15",
+      "Mark 3:20-21, 31-35"
+     ],
+     "psalms": "104"
+    },
+    {
+     "lessons": [
+      "Habakkuk 1:12-2:4, 14",
+      "Hebrews 10:35-39"
+     ],
+     "psalms": "73"
+    },
+    {
+     "lessons": [
+      "Genesis 43:1-5, 11-16, 26-34",
+      "Hebrews 13:1-21"
+     ],
+     "psalms": "118"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 15:7-15",
+      "Matthew 26:6-13"
+     ],
+     "psalms": "11,12"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 24:10-22",
+      "Luke 10:23-37"
+     ],
+     "psalms": "112,113"
+    },
+    {
+     "lessons": [
+      "II Samuel 18:1, 6-14, 19-33",
+      "Acts 16:16-34"
+     ],
+     "psalms": "20,23"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 13",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 12:1-10, 13-15",
+      "II Corinthians 1"
+     ],
+     "psalms": "7"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 3:17-30",
+      "Matthew 1:18-25"
+     ],
+     "psalms": "4,8"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 13",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 12:15-23",
+      "II Corinthians 2"
+     ],
+     "psalms": "16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 4:1-18",
+      "Matthew 2:1-12"
+     ],
+     "psalms": "13,14"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 13",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 15:1-12",
+      "II Corinthians 3"
+     ],
+     "psalms": "17"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 4:20-5:7",
+      "Matthew 2:13-23"
+     ],
+     "psalms": "18:1-20"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 13",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 15:13-29",
+      "II Corinthians 4"
+     ],
+     "psalms": "25"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 15:11-20",
+      "Matthew 3"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 13",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 15:30-16:4",
+      "II Corinthians 5:1-10"
+     ],
+     "psalms": "32"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 16:17-28",
+      "Matthew 4:1-11"
+     ],
+     "psalms": "22"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 13",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 16:5-19",
+      "II Corinthians 5:11-21"
+     ],
+     "psalms": "31"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 19:4-18",
+      "Matthew 4:12-25"
+     ],
+     "psalms": "29,30"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 14",
+   "day": "Sunday",
+   "title": "Fourteenth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Micah 6:1-8",
+      "Philippians 4:4-13"
+     ],
+     "psalms": "19,24"
+    },
+    {
+     "lessons": [
+      "I Chronicles 29:10-17",
+      "Luke 17:5-10"
+     ],
+     "psalms": "65"
+    },
+    {
+     "lessons": [
+      "Genesis 45:1-15, 25-28",
+      "Romans 12:9-21"
+     ],
+     "psalms": "85"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 7:1-11",
+      "Luke 13:18-30"
+     ],
+     "psalms": "50"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 8:1-14, 17-20",
+      "Luke 17:11-19"
+     ],
+     "psalms": "92"
+    },
+    {
+     "lessons": [
+      "I Kings 3:4-15",
+      "Acts 17:16-34"
+     ],
+     "psalms": "42,43"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 14",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 16:23-17:14",
+      "II Corinthians 6:1-10"
+     ],
+     "psalms": "39"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 19:20-26",
+      "Matthew 5:1-16"
+     ],
+     "psalms": "33"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 14",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 17:15-23",
+      "II Corinthians 6:11-7:1"
+     ],
+     "psalms": "40:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 20:9-20",
+      "Matthew 5:17-26"
+     ],
+     "psalms": "36:5-12,47"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 14",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 18:1-17",
+      "II Corinthians 7:2-16"
+     ],
+     "psalms": "45"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 24:1-9, 18-22",
+      "Matthew 5:27-37"
+     ],
+     "psalms": "62,63"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 14",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 18:19-33",
+      "II Corinthians 8:1-15"
+     ],
+     "psalms": "56"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 28:13-26",
+      "Matthew 5:38-48"
+     ],
+     "psalms": "66"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 14",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 19:1-10",
+      "II Corinthians 8:16-24"
+     ],
+     "psalms": "69:1-22,69:30-37"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 31:12-18, 25-32:2",
+      "Matthew 6:1-18"
+     ],
+     "psalms": "51"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 14",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 19:11-23",
+      "II Corinthians 9"
+     ],
+     "psalms": "68:1-19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 34:1-8",
+      "Matthew 6:19-34"
+     ],
+     "psalms": "67,93"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 15",
+   "day": "Sunday",
+   "title": "Fifteenth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Sirach 5:1-10",
+      "Luke 12:13-21"
+     ],
+     "psalms": "49"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 7:6-13",
+      "Galatians 2:15-20"
+     ],
+     "psalms": "103"
+    },
+    {
+     "lessons": [
+      "Exodus 2:1-22",
+      "James 4"
+     ],
+     "psalms": "1,15"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 5:8-20",
+      "I Timothy 6:1-10"
+     ],
+     "psalms": "26,128"
+    },
+    {
+     "lessons": [
+      "Joel 2:21-27",
+      "Matthew 6:24-34"
+     ],
+     "psalms": "34"
+    },
+    {
+     "lessons": [
+      "I Kings 8:22-30, 54-63",
+      "Acts 18:1-17"
+     ],
+     "psalms": "84"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 15",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 19:24-39",
+      "II Corinthians 10"
+     ],
+     "psalms": "75"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 34:18-35:3",
+      "Matthew 7:1-12"
+     ],
+     "psalms": "71"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 15",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 23:8-17",
+      "II Corinthians 11:1-15"
+     ],
+     "psalms": "76"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 36:1-17",
+      "Matthew 7:13-29"
+     ],
+     "psalms": "72"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 15",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Samuel 24:1, 10-25",
+      "II Corinthians 11:16-33"
+     ],
+     "psalms": "77"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 37:6-15",
+      "Matthew 8:1-13"
+     ],
+     "psalms": "73"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 15",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 2:1-4, 10-12",
+      "II Corinthians 12:1-13"
+     ],
+     "psalms": "81"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 38:24-34",
+      "Matthew 8:14-27"
+     ],
+     "psalms": "80"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 15",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 3:4-15",
+      "II Corinthians 12:14-21"
+     ],
+     "psalms": "85"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 42:15-21",
+      "Matthew 8:28-9:8"
+     ],
+     "psalms": "89:1-19"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 15",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 3:16-28",
+      "II Corinthians 13"
+     ],
+     "psalms": "92"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 43:1-12",
+      "Matthew 9:9-17"
+     ],
+     "psalms": "46,96"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 16",
+   "day": "Sunday",
+   "title": "Sixteenth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 12",
+      "John 11:21-44"
+     ],
+     "psalms": "116"
+    },
+    {
+     "lessons": [
+      "Jeremiah 32:36-42",
+      "Romans 11:25-36"
+     ],
+     "psalms": "91"
+    },
+    {
+     "lessons": [
+      "Exodus 3:1-15",
+      "I Peter 5:1-11"
+     ],
+     "psalms": "145"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 33:1-9",
+      "Matthew 24:37-51"
+     ],
+     "psalms": "90"
+    },
+    {
+     "lessons": [
+      "I Kings 17:8-9, 17-24",
+      "Luke 7:11-17"
+     ],
+     "psalms": "142,146"
+    },
+    {
+     "lessons": [
+      "I Kings 12:1-20",
+      "Acts 19:21-41"
+     ],
+     "psalms": "66"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 16",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 8:1-11",
+      "I Thessalonians 1"
+     ],
+     "psalms": "103"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 43:13-19",
+      "Matthew 9:18-35"
+     ],
+     "psalms": "104"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 16",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 8:12-21",
+      "I Thessalonians 2:1-13"
+     ],
+     "psalms": "118"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 43:20-35",
+      "Matthew 9:36-10:15"
+     ],
+     "psalms": "111,113"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 16",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 8:22-30",
+      "I Thessalonians 2:17-3:13"
+     ],
+     "psalms": "119:113-128"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 44:1-15",
+      "Matthew 10:16-31"
+     ],
+     "psalms": "119:129-144,117"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 16",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 8:54-63",
+      "I Thessalonians 4:1-12"
+     ],
+     "psalms": "126,128"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 1:1-12",
+      "Matthew 10:32-11:1"
+     ],
+     "psalms": "121,122,138"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 16",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 9:1-9",
+      "I Thessalonians 4:13-18"
+     ],
+     "psalms": "102"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 1:13-22",
+      "Matthew 11:2-19"
+     ],
+     "psalms": "139"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 16",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 11:26-31, 34-37",
+      "I Thessalonians 5:1-11"
+     ],
+     "psalms": "143,149"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 2",
+      "Matthew 11:20-30"
+     ],
+     "psalms": "97,98"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 17",
+   "day": "Sunday",
+   "title": "Seventeenth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 13:15-21",
+      "Mark 10:35-45"
+     ],
+     "psalms": "25"
+    },
+    {
+     "lessons": [
+      "Sirach 8:1-9",
+      "II Timothy 2:19-26"
+     ],
+     "psalms": "10"
+    },
+    {
+     "lessons": [
+      "Exodus 5:1-9, 19-6:1",
+      "Hebrews 3"
+     ],
+     "psalms": "107:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Malachi 2:1-10",
+      "Luke 13:10-17"
+     ],
+     "psalms": "36:5-12,130"
+    },
+    {
+     "lessons": [
+      "Sirach 10:7-18",
+      "Luke 14:1-11"
+     ],
+     "psalms": "33"
+    },
+    {
+     "lessons": [
+      "I Kings 18:1-2, 17-39",
+      "Acts 20:17-38"
+     ],
+     "psalms": "144"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 17",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 12:1-11",
+      "I Thessalonians 5:12-28"
+     ],
+     "psalms": "18:1-20"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 3:1-10, 13-20",
+      "Matthew 12:1-13"
+     ],
+     "psalms": "7"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 17",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 12:12-20",
+      "II Thessalonians 1"
+     ],
+     "psalms": "20,23"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 4:12-21",
+      "Matthew 12:14-30"
+     ],
+     "psalms": "11,12"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 17",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 12:25-33",
+      "II Thessalonians 2:1-12"
+     ],
+     "psalms": "21:1-6,28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 5:8-18",
+      "Matthew 12:31-50"
+     ],
+     "psalms": "29,30"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 17",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 16:29-34",
+      "II Thessalonians 2:13-3:5"
+     ],
+     "psalms": "27"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 10:1-9, 12-18",
+      "Matthew 13:1-23"
+     ],
+     "psalms": "31"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 17",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 17:1-16",
+      "II Thessalonians 3:6-18"
+     ],
+     "psalms": "37:1-24"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 11:7-20",
+      "Matthew 13:24-30, 36-43"
+     ],
+     "psalms": "22"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 17",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 17:17-24",
+      "James 1:1-11"
+     ],
+     "psalms": "37:26-41"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 12:1-10",
+      "Matthew 13:31-35, 44-52"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 18",
+   "day": "Sunday",
+   "title": "Eighteenth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Proverbs 2:1-9",
+      "I Timothy 3:14-4:16"
+     ],
+     "psalms": "48,112"
+    },
+    {
+     "lessons": [
+      "Amos 8:4-12",
+      "John 7:37-53"
+     ],
+     "psalms": "62,63"
+    },
+    {
+     "lessons": [
+      "Exodus 14:5-14, 19-21, 24-28, 30",
+      "Hebrews 11:23-29, 32-40"
+     ],
+     "psalms": "77:11-20,114"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 11:18-21, 26-28, 32",
+      "Galatians 1:1-12"
+     ],
+     "psalms": "147"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 5:1-21",
+      "Matthew 22:34-46"
+     ],
+     "psalms": "119:89-104"
+    },
+    {
+     "lessons": [
+      "I Kings 19",
+      "Acts 21:7-19, 27-39"
+     ],
+     "psalms": "139"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 18",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 18:1-15",
+      "James 1:12-21"
+     ],
+     "psalms": "41"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 12:13-22",
+      "Matthew 13:53-14:12"
+     ],
+     "psalms": "33"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 18",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 18:16-24",
+      "James 1:22-27"
+     ],
+     "psalms": "42,43"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 14:1-14",
+      "Matthew 14:13-21"
+     ],
+     "psalms": "39"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 18",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 18:25-30, 36-46",
+      "James 2:1-13"
+     ],
+     "psalms": "44"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 18:5-7, 14-21",
+      "Matthew 14:22-36"
+     ],
+     "psalms": "50"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 18",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 19:1-8",
+      "James 2:14-26"
+     ],
+     "psalms": "49"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 21:7-20, 29-33",
+      "Matthew 15:1-20"
+     ],
+     "psalms": "73"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 18",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 19:9-21",
+      "James 3"
+     ],
+     "psalms": "51"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 24:1-4, 12-20",
+      "Matthew 15:21-39"
+     ],
+     "psalms": "85,86"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 18",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 21:1-10",
+      "James 4:1-12"
+     ],
+     "psalms": "71"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 25:2-6, 26:6-14",
+      "Matthew 16:1-12"
+     ],
+     "psalms": "98"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 19",
+   "day": "Sunday",
+   "title": "Nineteenth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Job 24:1-17",
+      "Titus 2"
+     ],
+     "psalms": "72"
+    },
+    {
+     "lessons": [
+      "Jeremiah 30:12-22",
+      "John 5:1-16"
+     ],
+     "psalms": "34"
+    },
+    {
+     "lessons": [
+      "Exodus 19:1-7, 16-19, 20:1-3",
+      "Romans 3:1-2, 19-31"
+     ],
+     "psalms": "29,99"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 5:7-19",
+      "II Corinthians 13"
+     ],
+     "psalms": "80"
+    },
+    {
+     "lessons": [
+      "Wisdom 12:12-19",
+      "Matthew 9:1-8"
+     ],
+     "psalms": "103"
+    },
+    {
+     "lessons": [
+      "I Kings 21:1-22",
+      "Acts 22:24-23:11"
+     ],
+     "psalms": "19,46"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 19",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 21:11-22",
+      "James 4:13-5:11"
+     ],
+     "psalms": "89:1-19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 28:12-28",
+      "Matthew 16:13-28"
+     ],
+     "psalms": "92"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 19",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 22:1-12",
+      "James 5:12-20"
+     ],
+     "psalms": "90"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 38:1-11, 16-18",
+      "Matthew 17:1-13"
+     ],
+     "psalms": "104"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 19",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 22:13-28",
+      "I Timothy 1:1-11"
+     ],
+     "psalms": "94"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 38:19-30",
+      "Matthew 17:14-27"
+     ],
+     "psalms": "113,114"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 19",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 22:29-40",
+      "I Timothy 1:12-20"
+     ],
+     "psalms": "100,110"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 38:31-38",
+      "Matthew 18:1-14"
+     ],
+     "psalms": "116"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 19",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 1:2-8, 17",
+      "I Timothy 2:1-10"
+     ],
+     "psalms": "119:145-160"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 39:19-30",
+      "Matthew 18:15-35"
+     ],
+     "psalms": "119:161-176,117"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 19",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 2:1-15",
+      "I Timothy 3:1-13"
+     ],
+     "psalms": "120,122,123"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 42:1-9",
+      "Matthew 19:1-15"
+     ],
+     "psalms": "144"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 20",
+   "day": "Sunday",
+   "title": "Twentieth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 2:14-17",
+      "Matthew 19:3-9, 13-15"
+     ],
+     "psalms": "11,12"
+    },
+    {
+     "lessons": [
+      "Ecclesiastes 9:4-10",
+      "Ephesians 6:1-9"
+     ],
+     "psalms": "1,15"
+    },
+    {
+     "lessons": [
+      "Exodus 32:1-6, 15-20, 30-34",
+      "I Corinthians 10:14-22"
+     ],
+     "psalms": "115"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 31:31-37",
+      "John 13:31-35"
+     ],
+     "psalms": "145"
+    },
+    {
+     "lessons": [
+      "Jeremiah 2:1-9, 13",
+      "Matthew 22:1-14"
+     ],
+     "psalms": "107:1-9,107:33-43"
+    },
+    {
+     "lessons": [
+      "II Kings 2:1-15",
+      "Acts 24:10-27"
+     ],
+     "psalms": "111,112"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 20",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 4:8-17",
+      "I Timothy 3:14-4:5"
+     ],
+     "psalms": "124,128"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 1:2-11",
+      "Matthew 19:16-30"
+     ],
+     "psalms": "131,133,134"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 20",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 4:18-25",
+      "I Timothy 4:6-16"
+     ],
+     "psalms": "125,126"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 2:1-11",
+      "Matthew 20:1-16"
+     ],
+     "psalms": "132"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 20",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 4:25-37",
+      "I Timothy 5:1-16"
+     ],
+     "psalms": "127,130"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 2:18-26",
+      "Matthew 20:17-34"
+     ],
+     "psalms": "135"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 20",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 5:1-8",
+      "I Timothy 5:17-25"
+     ],
+     "psalms": "141:1-4,142"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 3:1-2, 9-15",
+      "Matthew 21:1-16"
+     ],
+     "psalms": "137:1-6,138"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 20",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 5:9-19",
+      "I Timothy 6:1-11"
+     ],
+     "psalms": "143"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 3:16-22",
+      "Matthew 21:17-32"
+     ],
+     "psalms": "139"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 20",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 5:20-27",
+      "I Timothy 6:12-21"
+     ],
+     "psalms": "149"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 5:1-7",
+      "Matthew 21:33-46"
+     ],
+     "psalms": "19,46"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 21",
+   "day": "Sunday",
+   "title": "Twenty-first Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 59:15-21",
+      "II Corinthians 10:1-7, 17-18"
+     ],
+     "psalms": "76,121"
+    },
+    {
+     "lessons": [
+      "Baruch 3:14-15, 29-37",
+      "John 9:1-38"
+     ],
+     "psalms": "27"
+    },
+    {
+     "lessons": [
+      "Exodus 33:1, 12-23",
+      "Hebrews 4:1-13"
+     ],
+     "psalms": "91"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Genesis 15:1-6",
+      "Romans 4:1-8"
+     ],
+     "psalms": "25"
+    },
+    {
+     "lessons": [
+      "II Kings 5:1-15",
+      "John 4:46-54"
+     ],
+     "psalms": "30,146"
+    },
+    {
+     "lessons": [
+      "II Kings 6:8-23",
+      "Acts 25:1-22"
+     ],
+     "psalms": "118"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 21",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 6:8-14",
+      "II Timothy 1:1-14"
+     ],
+     "psalms": "2,3"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 5:8-20",
+      "Matthew 22:15-33"
+     ],
+     "psalms": "4,8"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 21",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 6:15-23",
+      "II Timothy 1:15-2:13"
+     ],
+     "psalms": "5"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 6:1-2, 7-12",
+      "Matthew 22:34-46"
+     ],
+     "psalms": "11,12"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 21",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 9:1-6, 10-16",
+      "II Timothy 2:14-26"
+     ],
+     "psalms": "9"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 8:12-9:1",
+      "Matthew 23:1-12"
+     ],
+     "psalms": "13,14"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 21",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 9:17-28",
+      "II Timothy 3"
+     ],
+     "psalms": "10"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 9:11-18",
+      "Matthew 23:13-23"
+     ],
+     "psalms": "16,17"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 21",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 9:30-37",
+      "II Timothy 4:1-8"
+     ],
+     "psalms": "22"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 11",
+      "Matthew 23:25-39"
+     ],
+     "psalms": "6,26"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 21",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 11:1-4, 9-16",
+      "II Timothy 4:9-22"
+     ],
+     "psalms": "21:1-6,23"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 12",
+      "Matthew 24:1-14"
+     ],
+     "psalms": "18:1-20"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 22",
+   "day": "Sunday",
+   "title": "Twenty-second Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Sirach 27:30-28:7",
+      "Matthew 18:7-20"
+     ],
+     "psalms": "32,43"
+    },
+    {
+     "lessons": [
+      "Baruch 5",
+      "I John 2:24-29"
+     ],
+     "psalms": "147"
+    },
+    {
+     "lessons": [
+      "Numbers 20:14-29",
+      "II Timothy 1:3-14"
+     ],
+     "psalms": "71"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Kings 8:46-53",
+      "Luke 7:36-50"
+     ],
+     "psalms": "51"
+    },
+    {
+     "lessons": [
+      "Zechariah 7:8-14",
+      "Matthew 18:21-35"
+     ],
+     "psalms": "7"
+    },
+    {
+     "lessons": [
+      "II Kings 9:1-6, 10-13, 16-26",
+      "Acts 26"
+     ],
+     "psalms": "65"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 22",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 17:6-8, 12-18",
+      "Titus 1"
+     ],
+     "psalms": "18:21-36"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 4:1-9",
+      "Matthew 24:15-28"
+     ],
+     "psalms": "20,24"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 22",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 21:1-3, 10-18",
+      "Titus 2"
+     ],
+     "psalms": "25"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 4:15-24",
+      "Matthew 24:29-41"
+     ],
+     "psalms": "29,36:5-12"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 22",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 22:3-13",
+      "Titus 3"
+     ],
+     "psalms": "28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 4:25-31",
+      "Matthew 24:42-51"
+     ],
+     "psalms": "34"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 22",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 22:14-20",
+      "Philemon"
+     ],
+     "psalms": "30"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 4:32-40",
+      "Matthew 25:1-13"
+     ],
+     "psalms": "37:1-24"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 22",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 23:1-4, 11-14, 21-23",
+      "II John"
+     ],
+     "psalms": "40:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 5:1-21",
+      "Matthew 25:14-30"
+     ],
+     "psalms": "37:26-41"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 22",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 23:24-30",
+      "III John"
+     ],
+     "psalms": "31"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 5:22-33",
+      "Matthew 25:31-46"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 23",
+   "day": "Sunday",
+   "title": "Twenty-third Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 29:1, 4-14",
+      "Titus 3:1-8"
+     ],
+     "psalms": "33"
+    },
+    {
+     "lessons": [
+      "Isaiah 64",
+      "Matthew 23:1-12"
+     ],
+     "psalms": "8,138"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 34",
+      "II Timothy 4:1-8"
+     ],
+     "psalms": "23,102:15-28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 33:30-33",
+      "I Corinthians 4:8-16"
+     ],
+     "psalms": "19,67"
+    },
+    {
+     "lessons": [
+      "Wisdom 6:1-11",
+      "Matthew 22:15-22"
+     ],
+     "psalms": "72"
+    },
+    {
+     "lessons": [
+      "II Kings 23:1-4, 11-14, 21-23",
+      "Acts 27:1-20, 27-32, 39-44"
+     ],
+     "psalms": "99,100"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 23",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 35:1-11",
+      "Colossians 1:1-17"
+     ],
+     "psalms": "41"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 6:1-9",
+      "Matthew 26:1-16"
+     ],
+     "psalms": "42,43"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 23",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 35:12-19",
+      "Colossians 1:18-2:5"
+     ],
+     "psalms": "44"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 6:10-16, 20-25",
+      "Matthew 26:17-30"
+     ],
+     "psalms": "46,85"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 23",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 36:1-8",
+      "Colossians 2:6-19"
+     ],
+     "psalms": "50"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 7:6-13",
+      "Matthew 26:31-46"
+     ],
+     "psalms": "47,48"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 23",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 36:11-19",
+      "Colossians 2:20-3:11"
+     ],
+     "psalms": "52,53"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 8:1-10",
+      "Matthew 26:47-56"
+     ],
+     "psalms": "49"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 23",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 36:20-26",
+      "Colossians 3:12-17"
+     ],
+     "psalms": "54,61"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 8:11-20",
+      "Matthew 26:57-75"
+     ],
+     "psalms": "51"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 23",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 25:8-11, 22, 25-26",
+      "Colossians 3:18-4:6"
+     ],
+     "psalms": "55"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 9:7-17, 25-29",
+      "Matthew 27:1-10"
+     ],
+     "psalms": "93,98"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 24",
+   "day": "Sunday",
+   "title": "Twenty-fourth Sunday after Trinity",
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 3:13-4:3",
+      "Luke 10:17-24"
+     ],
+     "psalms": "66"
+    },
+    {
+     "lessons": [
+      "Sirach 36:1-17",
+      "I Timothy 2:1-8"
+     ],
+     "psalms": "20,28"
+    },
+    {
+     "lessons": [
+      "Joshua 23:1-3, 11-16",
+      "Luke 13:1-9"
+     ],
+     "psalms": "136"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 33:1-3, 26-29",
+      "Jude 1-4, 17-25"
+     ],
+     "psalms": "139"
+    },
+    {
+     "lessons": [
+      "II Kings 4:18-37",
+      "Matthew 9:18-26"
+     ],
+     "psalms": "86"
+    },
+    {
+     "lessons": [
+      "II Chronicles 36:11-23",
+      "Acts 28:16-31"
+     ],
+     "psalms": "73"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 24",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Leviticus 19:1-2, 9-18",
+      "Philippians 1:1-11"
+     ],
+     "psalms": "63,64"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 10:12-22",
+      "Matthew 27:11-26"
+     ],
+     "psalms": "56,57"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 24",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Leviticus 19:26-37",
+      "Philippians 1:12-26"
+     ],
+     "psalms": "68:1-19"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 13:1-11",
+      "Matthew 27:27-44"
+     ],
+     "psalms": "67,84"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 24",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Leviticus 20:1-8",
+      "Philippians 1:27-2:18"
+     ],
+     "psalms": "71"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 15:7-15",
+      "Matthew 27:45-56"
+     ],
+     "psalms": "72"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 24",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Leviticus 25:23-31",
+      "Philippians 2:19-30"
+     ],
+     "psalms": "74"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 17:14-20",
+      "Matthew 27:57-66"
+     ],
+     "psalms": "77"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 24",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Leviticus 26:1-13",
+      "Philippians 3"
+     ],
+     "psalms": "69:1-22,69:30-37"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 18:15-22",
+      "Matthew 28:1-10"
+     ],
+     "psalms": "80"
+    }
+   ]
+  },
+  {
+   "week": "Trinity 24",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Leviticus 26:27-42",
+      "Philippians 4"
+     ],
+     "psalms": "79"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 19:11-21",
+      "Matthew 28:11-20"
+     ],
+     "psalms": "65"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 3",
+   "day": "Sunday",
+   "title": "Third Sunday before Advent",
+   "mp": [
+    {
+     "lessons": [
+      "Ruth 1:1-17",
+      "Colossians 3:5-11"
+     ],
+     "psalms": "15,85"
+    },
+    {
+     "lessons": [
+      "Habakkuk 1:12-2:4, 9-14",
+      "Luke 12:35-48"
+     ],
+     "psalms": "112,113"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Joel 3:9-17",
+      "Matthew 13:36-52"
+     ],
+     "psalms": "21,22:23-32"
+    },
+    {
+     "lessons": [
+      "Amos 5:14-24",
+      "Galatians 6:1-10"
+     ],
+     "psalms": "7"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 3",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Obadiah 1-9",
+      "I Peter 1:1-12"
+     ],
+     "psalms": "81"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 24:10-18",
+      "I Thessalonians 1"
+     ],
+     "psalms": "90"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 3",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Obadiah 10-21",
+      "I Peter 1:13-25"
+     ],
+     "psalms": "82,101"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 25:1-3, 13-16",
+      "I Thessalonians 2:1-16"
+     ],
+     "psalms": "91"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 3",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 1:6-11",
+      "I Peter 2:1-10"
+     ],
+     "psalms": "86"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 26:1-11",
+      "I Thessalonians 2:17-3:13"
+     ],
+     "psalms": "92"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 3",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 2:1-10",
+      "I Peter 2:11-17"
+     ],
+     "psalms": "94"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 28:1-14",
+      "I Thessalonians 4:1-12"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 3",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 3:1-15",
+      "I Peter 2:18-25"
+     ],
+     "psalms": "88"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 29:2, 9-21",
+      "I Thessalonians 4:13-18"
+     ],
+     "psalms": "102"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 3",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 3:16-4:6",
+      "I Peter 3:1-12"
+     ],
+     "psalms": "104"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 30:11-20",
+      "I Thessalonians 5:1-11"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 2",
+   "day": "Sunday",
+   "title": "Second Sunday before Advent",
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 2:6-19",
+      "Matthew 25:14-29"
+     ],
+     "psalms": "75,138"
+    },
+    {
+     "lessons": [
+      "Isaiah 66:1-2, 10, 12-16, 18-23",
+      "II Thessalonians 1"
+     ],
+     "psalms": "93,98"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Genesis 19:1-3, 12-17, 24-28",
+      "Luke 17:20-37"
+     ],
+     "psalms": "9"
+    },
+    {
+     "lessons": [
+      "II Esdras 8:63-9:13",
+      "II Peter 3:1-14, 17-18"
+     ],
+     "psalms": "76,96"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 2",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 1:1-6",
+      "I Peter 3:13-22"
+     ],
+     "psalms": "105"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 1:1-7",
+      "I Thessalonians 5:12-28"
+     ],
+     "psalms": "107"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 2",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 1:15-22",
+      "I Peter 4:1-6"
+     ],
+     "psalms": "106"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 6:1-11",
+      "II Thessalonians 1"
+     ],
+     "psalms": "111,112"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 2",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 2:1-10",
+      "I Peter 4:7-11"
+     ],
+     "psalms": "113,114"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 6:12-21",
+      "II Thessalonians 2:1-12"
+     ],
+     "psalms": "118"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 2",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 4:1-6, 9",
+      "I Peter 4:12-19"
+     ],
+     "psalms": "115"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 7:7-14",
+      "II Thessalonians 2:13-3:5"
+     ],
+     "psalms": "121,122"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 2",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 4:11-20",
+      "I Peter 5:1-7"
+     ],
+     "psalms": "116,117"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 7:15-22",
+      "II Thessalonians 3:6-18"
+     ],
+     "psalms": "125,126,127"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 2",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Lamentations 5",
+      "I Peter 5:8-14"
+     ],
+     "psalms": "120,123"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 7:22-8:1",
+      "Jude"
+     ],
+     "psalms": "99,100"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 1",
+   "day": "Sunday",
+   "title": "Sunday Next before Advent",
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 4:23-31",
+      "Matthew 25:31-46"
+     ],
+     "psalms": "39"
+    },
+    {
+     "lessons": [
+      "Jeremiah 3:14-18",
+      "I Corinthians 11:17-32"
+     ],
+     "psalms": "145"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ecclesiastes 11:9-12:8, 13-14",
+      "Hebrews 13:1-21"
+     ],
+     "psalms": "90"
+    },
+    {
+     "lessons": [
+      "Isaiah 25:1-9",
+      "John 5:17-29"
+     ],
+     "psalms": "103"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 1",
+   "day": "Monday",
+   "title": "Monday",
+   "mp": [
+    {
+     "lessons": [
+      "Joel 1:13-20",
+      "II Peter 1:1-11"
+     ],
+     "psalms": "124,128"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 9:1-4, 9-11",
+      "Revelation 1:1-8"
+     ],
+     "psalms": "131,133,134"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 1",
+   "day": "Tuesday",
+   "title": "Tuesday",
+   "mp": [
+    {
+     "lessons": [
+      "Joel 2:1-11",
+      "II Peter 1:12-21"
+     ],
+     "psalms": "129,130"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 9:13-18",
+      "Revelation 1:9-20"
+     ],
+     "psalms": "132"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 1",
+   "day": "Wednesday",
+   "title": "Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Joel 2:12-19",
+      "II Peter 2:1-10"
+     ],
+     "psalms": "136"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 10:1-4, 15-21",
+      "Revelation 2:1-11"
+     ],
+     "psalms": "139"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 1",
+   "day": "Thursday",
+   "title": "Thursday",
+   "mp": [
+    {
+     "lessons": [
+      "Joel 2:21-32",
+      "II Peter 2:10-22"
+     ],
+     "psalms": "137:1-6,138"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 11:21-12:2",
+      "Revelation 2:12-17"
+     ],
+     "psalms": "140,141:1-4"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 1",
+   "day": "Friday",
+   "title": "Friday",
+   "mp": [
+    {
+     "lessons": [
+      "Joel 3:1-8",
+      "II Peter 3:1-10"
+     ],
+     "psalms": "142,143"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 12:12-19",
+      "Revelation 3:1-6"
+     ],
+     "psalms": "144"
+    }
+   ]
+  },
+  {
+   "week": "Before Advent 1",
+   "day": "Saturday",
+   "title": "Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Joel 3:9-17",
+      "II Peter 3:11-18"
+     ],
+     "psalms": "146,149"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 13:1-9",
+      "Revelation 3:7-13"
+     ],
+     "psalms": "148,150"
+    }
+   ]
+  },
+  {
+   "week": "Autumn Ember",
+   "day": "Wednesday",
+   "title": "Ember Wednesday",
+   "mp": [
+    {
+     "lessons": [
+      "Deuteronomy 18:15-22",
+      "I Corinthians 1:1-18"
+     ],
+     "psalms": "1,15"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 42:1-6",
+      "I Timothy 3"
+     ],
+     "psalms": "24,26"
+    }
+   ]
+  },
+  {
+   "week": "Autumn Ember",
+   "day": "Friday",
+   "title": "Ember Friday",
+   "mp": [
+    {
+     "lessons": [
+      "II Kings 2:1-15",
+      "I Corinthians 9:7-27"
+     ],
+     "psalms": "48"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 13:1-9",
+      "II Timothy 2:19-26"
+     ],
+     "psalms": "84,134"
+    }
+   ]
+  },
+  {
+   "week": "Autumn Ember",
+   "day": "Saturday",
+   "title": "Ember Saturday",
+   "mp": [
+    {
+     "lessons": [
+      "Ezekiel 33:1-9",
+      "II Corinthians 6:1-10"
+     ],
+     "psalms": "132"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 6:1-8",
+      "Hebrews 13:7-21"
+     ],
+     "psalms": "100"
+    }
+   ]
+  }
+ ],
+ "holy_days": [
+  {
+   "title": "St. Andrew",
+   "month": 11,
+   "day": 30,
+   "eve": [
+    {
+     "lessons": [
+      "Isaiah 49:1-6",
+      "I Corinthians 4:1-16"
+     ],
+     "psalms": "102:15-28,117"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 55:1-5",
+      "John 1:35-42"
+     ],
+     "psalms": "34"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Zechariah 8:20-23",
+      "John 12:20-36"
+     ],
+     "psalms": "96,100"
+    }
+   ]
+  },
+  {
+   "title": "St. Thomas",
+   "month": 12,
+   "day": 21,
+   "eve": [
+    {
+     "lessons": [
+      "II Samuel 15:17-21",
+      "John 11:1-16"
+     ],
+     "psalms": "23,121"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Job 42:1-6",
+      "John 14:1-7"
+     ],
+     "psalms": "27"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 43:8-13",
+      "I Peter 1:3-9"
+     ],
+     "psalms": "112,113"
+    }
+   ]
+  },
+  {
+   "title": "Conversion of St. Paul",
+   "month": 1,
+   "day": 25,
+   "eve": [
+    {
+     "lessons": [
+      "Sirach 39:1-10",
+      "Galatians 1:1-5, 11-24"
+     ],
+     "psalms": "1,19"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 45:18-25",
+      "II Corinthians 12:1-9"
+     ],
+     "psalms": "66"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 1:4-10",
+      "Acts 26:1-23"
+     ],
+     "psalms": "67,138"
+    }
+   ]
+  },
+  {
+   "title": "The Purification",
+   "month": 2,
+   "day": 2,
+   "eve": [
+    {
+     "lessons": [
+      "Exodus 13:11-16",
+      "Hebrews 10:1-10"
+     ],
+     "psalms": "113,122"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 1:21-28",
+      "Galatians 4:1-7"
+     ],
+     "psalms": "84"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Haggai 2:1-9",
+      "I John 3:1-8"
+     ],
+     "psalms": "48,134"
+    }
+   ]
+  },
+  {
+   "title": "St. Matthias",
+   "month": 2,
+   "day": 24,
+   "eve": [
+    {
+     "lessons": [
+      "I Samuel 16:1-13",
+      "I John 2:15-29"
+     ],
+     "psalms": "33"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "I Samuel 2:27-35",
+      "Matthew 7:15-27"
+     ],
+     "psalms": "15,24"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Samuel 12:1-5",
+      "Acts 20:17-35"
+     ],
+     "psalms": "145"
+    }
+   ]
+  },
+  {
+   "title": "The Annunciation",
+   "month": 3,
+   "day": 25,
+   "eve": [
+    {
+     "lessons": [
+      "Genesis 3:1-15",
+      "Romans 5:12-21"
+     ],
+     "psalms": "111,131"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 52:7-10",
+      "Hebrews 2:5-18"
+     ],
+     "psalms": "8,113"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "I Samuel 2:1-10",
+      "Matthew 1:18-23"
+     ],
+     "psalms": "36:5-12,138"
+    }
+   ]
+  },
+  {
+   "title": "St. Mark",
+   "month": 4,
+   "day": 25,
+   "eve": [
+    {
+     "lessons": [
+      "Sirach 51:13-22",
+      "Acts 12:25-13:3"
+     ],
+     "psalms": "67,96"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 62:6-12",
+      "Romans 15:4-13"
+     ],
+     "psalms": "102:15-28"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 2:1-11",
+      "II Timothy 4:1-11, 16-18"
+     ],
+     "psalms": "19,112"
+    }
+   ]
+  },
+  {
+   "title": "St. Philip and St. James",
+   "month": 5,
+   "day": 1,
+   "eve": [
+    {
+     "lessons": [
+      "Proverbs 4:7-18",
+      "John 12:20-26"
+     ],
+     "psalms": "119:33-48"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Job 23:3-12",
+      "John 1:43-51"
+     ],
+     "psalms": "139"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 30:18-21",
+      "John 17:1-8"
+     ],
+     "psalms": "27"
+    }
+   ]
+  },
+  {
+   "title": "St. Barnabas",
+   "month": 6,
+   "day": 11,
+   "eve": [
+    {
+     "lessons": [
+      "Sirach 31:3-11",
+      "Acts 4:32-37"
+     ],
+     "psalms": "112,146"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Job 29:11-16",
+      "Acts 9:26-31"
+     ],
+     "psalms": "1,15"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 42:5-12",
+      "Acts 14:8-28"
+     ],
+     "psalms": "97,100"
+    }
+   ]
+  },
+  {
+   "title": "St. John Baptist",
+   "month": 6,
+   "day": 24,
+   "eve": [
+    {
+     "lessons": [
+      "Sirach 48:1-10",
+      "Luke 1:5-23"
+     ],
+     "psalms": "103"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Malachi 3:1-6",
+      "Matthew 3"
+     ],
+     "psalms": "82,98"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Malachi 4",
+      "Matthew 11:2-19"
+     ],
+     "psalms": "24,96"
+    }
+   ]
+  },
+  {
+   "title": "St. Peter",
+   "month": 6,
+   "day": 29,
+   "eve": [
+    {
+     "lessons": [
+      "Ezekiel 3:4-11",
+      "Acts 4:8-20"
+     ],
+     "psalms": "118"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Ezekiel 2:1-7",
+      "Acts 11:1-18"
+     ],
+     "psalms": "22:23-32,67"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Ezekiel 34:11-16",
+      "John 21:15-22"
+     ],
+     "psalms": "23,146"
+    }
+   ]
+  },
+  {
+   "title": "St. James",
+   "month": 7,
+   "day": 25,
+   "eve": [
+    {
+     "lessons": [
+      "Exodus 3:1-15",
+      "Mark 1:14-20"
+     ],
+     "psalms": "112,113"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Jeremiah 45",
+      "I Peter 1:22-2:10"
+     ],
+     "psalms": "34"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Jeremiah 26:8-15",
+      "Matthew 10:16-32"
+     ],
+     "psalms": "33"
+    }
+   ]
+  },
+  {
+   "title": "The Transfiguration",
+   "month": 8,
+   "day": 6,
+   "eve": [
+    {
+     "lessons": [
+      "I Kings 19:1-12",
+      "II Corinthians 4:1-6"
+     ],
+     "psalms": "97,99"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Exodus 34:29-35",
+      "II Corinthians 3"
+     ],
+     "psalms": "27"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Exodus 24:12-18",
+      "Philippians 3:13-21"
+     ],
+     "psalms": "29,93"
+    }
+   ]
+  },
+  {
+   "title": "St. Bartholomew",
+   "month": 8,
+   "day": 24,
+   "eve": [
+    {
+     "lessons": [
+      "Deuteronomy 18:15-19",
+      "Luke 6:12-23"
+     ],
+     "psalms": "1,15"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Genesis 28:10-12, 16-17",
+      "John 1:43-51"
+     ],
+     "psalms": "91"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 66:1-2, 18-23",
+      "I Peter 5:1-11"
+     ],
+     "psalms": "46,102:15-28"
+    }
+   ]
+  },
+  {
+   "title": "St. Matthew",
+   "month": 9,
+   "day": 21,
+   "eve": [
+    {
+     "lessons": [
+      "I Chronicles 29:9-17",
+      "Romans 10:1-15"
+     ],
+     "psalms": "65,117"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "I Kings 19:15-16, 19-21",
+      "Matthew 19:16-30"
+     ],
+     "psalms": "119:1-16"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Job 28:12-28",
+      "I Timothy 6:6-19"
+     ],
+     "psalms": "19,112"
+    }
+   ]
+  },
+  {
+   "title": "St. Michael and All Angels",
+   "month": 9,
+   "day": 29,
+   "eve": [
+    {
+     "lessons": [
+      "Daniel 12:1-3",
+      "Revelation 5"
+     ],
+     "psalms": "148,150"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Job 38:1-7",
+      "Hebrews 1:13-2:10"
+     ],
+     "psalms": "8,91"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "II Kings 6:8-17",
+      "Acts 12:1-11"
+     ],
+     "psalms": "34"
+    }
+   ]
+  },
+  {
+   "title": "St. Luke",
+   "month": 10,
+   "day": 18,
+   "eve": [
+    {
+     "lessons": [
+      "Ezekiel 47:1-2, 6-8, 12",
+      "Luke 1:1-4"
+     ],
+     "psalms": "103"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 52:7-10",
+      "Acts 1:1-8"
+     ],
+     "psalms": "67,96"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Sirach 38:1-14",
+      "Colossians 4:2-18"
+     ],
+     "psalms": "147"
+    }
+   ]
+  },
+  {
+   "title": "St. Simon and St. Jude",
+   "month": 10,
+   "day": 28,
+   "eve": [
+    {
+     "lessons": [
+      "Isaiah 4:2-6",
+      "Acts 1:6-14"
+     ],
+     "psalms": "66"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 28:9-16",
+      "Ephesians 2:11-18"
+     ],
+     "psalms": "118"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 32:1-4",
+      "John 14:15-31"
+     ],
+     "psalms": "62,121"
+    }
+   ]
+  },
+  {
+   "title": "All Saints",
+   "month": 11,
+   "day": 1,
+   "eve": [
+    {
+     "lessons": [
+      "Sirach 44:1-15",
+      "Hebrews 11:32-12:2"
+     ],
+     "psalms": "97,112"
+    }
+   ],
+   "mp": [
+    {
+     "lessons": [
+      "Wisdom 3:1-9",
+      "Revelation 19:1-16"
+     ],
+     "psalms": "1,15"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Wisdom 5:1-5, 14-16",
+      "Revelation 21:1-4, 22-22:5"
+     ],
+     "psalms": "148,150"
+    }
+   ]
+  },
+  {
+   "title": "Independence Day",
+   "month": 7,
+   "day": 4,
+   "mp": [
+    {
+     "lessons": [
+      "Isaiah 26:1-4, 7-8, 12",
+      "John 8:31-36"
+     ],
+     "psalms": "18:1-20"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Deuteronomy 4:1-14",
+      "Galatians 4:26-5:1"
+     ],
+     "psalms": "121,122"
+    }
+   ]
+  },
+  {
+   "title": "Thanksgiving Day",
+   "month": null,
+   "day": null,
+   "special": "thanksgiving",
+   "mp": [
+    {
+     "lessons": [
+      "Deuteronomy 8:1-11, 17-20",
+      "I Thessalonians 5:12-23"
+     ],
+     "psalms": "65"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 26:1-11",
+      "John 6:26-35"
+     ],
+     "psalms": "145"
+    }
+   ],
+   "ep": [
+    {
+     "lessons": [
+      "Isaiah 12",
+      "Philippians 4:4-7"
+     ],
+     "psalms": "147"
+    },
+    {
+     "lessons": [
+      "Deuteronomy 11:8-21",
+      "I Timothy 6:6-16"
+     ],
+     "psalms": "104"
+    }
+   ]
+  }
+ ]
+}

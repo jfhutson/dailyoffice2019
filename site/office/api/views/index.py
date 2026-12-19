@@ -37,7 +37,7 @@ from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
 from churchcal.calculations import get_calendar_date, get_church_year
 from churchcal.models import Commemoration
-from office import audio_builds, lectionary_1979, midday_psalms, midday_readings, response_cache
+from office import audio_builds, historic_lectionaries, lectionary_1979, midday_psalms, midday_readings, response_cache
 from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
@@ -455,6 +455,53 @@ class Office(object):
             )
         return self._appointed_1979[office]
 
+    def _feast_historic(self, table, commemoration):
+        if commemoration is None:
+            return None
+        if "Thanksgiving Day" in commemoration.name:
+            return "thanksgiving"
+        month, day = getattr(commemoration, "month", None), getattr(commemoration, "day", None)
+        if month and day and historic_lectionaries.holy_day(table, month, day):
+            return (month, day)
+        return None
+
+    def appointed_historic(self, office):
+        """The psalms and lessons of the older lectionary chosen for "mp" or "ep" (historic_lectionaries.py)."""
+        if not hasattr(self, "_appointed_historic"):
+            self._appointed_historic = {}
+        if office not in self._appointed_historic:
+            table = historic_lectionaries.chosen(self.settings, office)
+            evening_feast = self._feast_historic(table, self.date.primary_evening) if office == "ep" else None
+            self._appointed_historic[office] = historic_lectionaries.appointed(
+                table,
+                self.date.date,
+                office,
+                feast=self._feast_historic(table, self.date.primary),
+                evening_feast=evening_feast,
+            )
+        return self._appointed_historic[office]
+
+    def historic_psalms(self, office):
+        """The psalms the older lectionary appoints, without a Psalm 95 said as the Invitatory, or None."""
+        if not historic_lectionaries.uses_psalms(self.settings, office):
+            return None
+        psalms = self.appointed_historic(office).psalms
+        if not psalms:
+            return None
+        psalms = psalms.split(",")
+        return psalms
+
+    @cached_property
+    def readings_historic(self):
+        passages = [
+            passage
+            for office in ("mp", "ep")
+            if historic_lectionaries.uses_readings(self.settings, office)
+            for lesson in self.appointed_historic(office).lessons
+            for passage in lesson.passages
+        ]
+        return {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
+
     def appointed_1979_psalms(self, office):
         return lectionary_1979.psalms(self.appointed_1979(office).psalms).split(",")
 
@@ -798,6 +845,9 @@ class MPInvitatory(Module):
         # With the 1979 lectionary's psalms, those take the 60-day cycle's place here.
         if lectionary_1979.uses_psalms(self.office.settings, "mp"):
             return self.office.appointed_1979_psalms("mp")
+        # and so do an older lectionary's, on the days it appoints them.
+        if self.office.historic_psalms("mp"):
+            return self.office.historic_psalms("mp")
         return self.office.office_readings.mp_psalms.split(",")
 
     def get_canticle_filename(self):
@@ -812,10 +862,17 @@ class MPInvitatory(Module):
 
         canticle = canticles[1]
         appointed_psalms = lectionary_1979.uses_psalms(self.office.settings, "mp")
-        if self.office.settings["psalter"] == "30" and not appointed_psalms:
+        historic_psalms = self.office.historic_psalms("mp")
+        thirty_day = self.office.settings["psalter"] == "30" or (
+            historic_lectionaries.uses_psalms(self.office.settings, "mp") and not historic_psalms
+        )
+        if thirty_day and not appointed_psalms and not historic_psalms:
             canticle = canticles[0]
         if appointed_psalms and self.office.appointed_1979("mp").psalms[:1] == ["95"]:
             # Psalm 95 is appointed "for the Invitatory" (BCP 1979, e.g. p. 952).
+            canticle = "venite"
+        if historic_psalms and historic_psalms[0] == "95":
+            # "95 & 102": Psalm 95 is said in full in place of the Venite.
             canticle = "venite"
 
         lent = self.office.date.season.name == "Lent" or self.office.date.season.name == "Holy Week"
@@ -1000,6 +1057,8 @@ class ReadingModule(Module):
 
         if lectionary_1979.uses_readings(self.office.settings, office):
             return self.get_1979_reading(office, number)
+        if historic_lectionaries.uses_readings(self.office.settings, office):
+            return self.get_historic_reading(office, number)
 
         if number > 2:
             return None
@@ -1038,6 +1097,29 @@ class ReadingModule(Module):
             Line(passage_to_citation(passage, language=self.language), "reader"),
             Line("The text of this reading is not yet available here.", "rubric"),
         ]
+
+    def get_historic_reading(self, office, number):
+        lessons = self.office.appointed_historic(office).lessons
+        if number > 2:
+            return None
+        if number > len(lessons):
+            return []
+        lines = []
+        for passage in lessons[number - 1].passages:
+            testament = lectionary_1979.testament(passage)
+            scripture = self.office.readings_historic.get(passage)
+            text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
+            if text:
+                selection = ReadingSelection(scripture, testament, text, translation)
+                lines += self.get_reading(None, translation=self.bible_translation, selection=selection)
+            else:
+                # The text has not been imported yet (see the import_scripture command).
+                lines += [
+                    Line(passage, "subheading"),
+                    Line(passage_to_citation(passage, language=self.language), "reader"),
+                    Line("The text of this reading is not yet available here.", "rubric"),
+                ]
+        return lines
 
 
 class MPFirstReading(ReadingModule):
@@ -1276,9 +1358,30 @@ class MPPsalms(CanticleModule, ReadingModule):
 
         if lectionary_1979.uses_psalms(self.office.settings, self.attribute[:2]):
             return self.lectionary_1979_psalms()
+        if historic_lectionaries.uses_psalms(self.office.settings, self.attribute[:2]):
+            if self.office.historic_psalms(self.attribute[:2]):
+                return self.historic_lectionary_psalms()
+            # The 1928 table appoints psalms only for some days: the Psalter is read monthly.
+            return self.thirty_days()
         if setting == "60":
             return self.sixty_days()
         return self.thirty_days()
+
+    def historic_lectionary_psalms(self):
+        office = self.attribute[:2]
+        citations = self.office.historic_psalms(office)
+        if office == "mp" and citations[:1] == ["95"] and len(citations) > 1:
+            # Said as the Invitatory instead (see MPInvitatory).
+            citations = citations[1:]
+        psalms = ",".join(citations)
+        heading = self.heading(citations)
+        language_style = self.office.settings["psalm_translation"]
+        psalm_style = self.office.settings["psalm_style"]
+        psalms = get_psalms(
+            psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
+        )
+        subheading = self.office.appointed_historic(office).psalms_from
+        return [Line(heading, "heading"), Line(subheading, "subheading")] + psalms
 
     def lectionary_1979_psalms(self):
         office = self.attribute[:2]
@@ -4926,7 +5029,16 @@ SETTING_UI_METADATA = {
     "morning_prayer_lectionary": {
         "ui_category": "Readings",
         "ui_priority": 37,
-        "ui_keywords": ["lectionary", "1979", "morning prayer", "three readings", "two readings"],
+        "ui_keywords": [
+            "lectionary",
+            "1979",
+            "1928",
+            "1945",
+            "reformed episcopal",
+            "morning prayer",
+            "three readings",
+            "two readings",
+        ],
     },
     "midday_prayer_lectionary": {
         "ui_category": "Readings",
@@ -4941,12 +5053,26 @@ SETTING_UI_METADATA = {
     "evening_prayer_lectionary": {
         "ui_category": "Readings",
         "ui_priority": 39,
-        "ui_keywords": ["lectionary", "1979", "evening prayer", "three readings", "two readings"],
+        "ui_keywords": [
+            "lectionary",
+            "1979",
+            "1928",
+            "1945",
+            "reformed episcopal",
+            "evening prayer",
+            "three readings",
+            "two readings",
+        ],
     },
     "lectionary_1979_psalms": {
         "ui_category": "Readings",
         "ui_priority": 40,
         "ui_keywords": ["psalms", "1979", "psalter"],
+    },
+    "historic_lectionary_psalms": {
+        "ui_category": "Readings",
+        "ui_priority": 40.5,
+        "ui_keywords": ["psalms", "1928", "1945", "reformed episcopal", "proper psalms", "psalter"],
     },
     "reading_audio": {
         "ui_category": "Audio",

@@ -7,7 +7,7 @@ from django.core.management.base import BaseCommand
 from bible.passage import Passage
 from bible.sources import PassageNotFoundException
 from churchcal.models import MassReading
-from office import lectionary_1979, midday_readings
+from office import historic_lectionaries, lectionary_1979, midday_readings
 from office.models import OfficeDay, Scripture
 from office.utils import misread_reference
 
@@ -189,6 +189,9 @@ class Command(BaseCommand):
             Scripture.objects.get_or_create(passage=passage)
         # and its supplementary readings at Midday Prayer
         for passage in lectionary_1979.all_midday_passages():
+            Scripture.objects.get_or_create(passage=passage)
+        # The Reformed Episcopal and 1928 Prayer Book lectionaries (optional lectionary settings)
+        for passage in historic_lectionaries.all_passages():
             Scripture.objects.get_or_create(passage=passage)
         # The Saint Aelfric Customary's Supplemental Lectionary at Midday Prayer
         for passage in midday_readings.all_aelfric_passages():
