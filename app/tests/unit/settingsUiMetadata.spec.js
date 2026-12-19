@@ -136,6 +136,26 @@ describe('isSettingShown', () => {
     ).toBe(false);
   });
 
+  it('shows the older lectionaries’ psalms only when an office reads one', () => {
+    const psalms = setting('historic_lectionary_psalms');
+    const on = { alternative_lectionaries: 'on' };
+    expect(isSettingShown(psalms, on)).toBe(false);
+    expect(
+      isSettingShown(psalms, { ...on, morning_prayer_lectionary: '1979-2' })
+    ).toBe(false);
+    for (const value of ['rec-2005', '1945', '1928']) {
+      expect(
+        isSettingShown(psalms, { ...on, evening_prayer_lectionary: value })
+      ).toBe(true);
+    }
+    expect(
+      isSettingShown(psalms, {
+        alternative_lectionaries: 'off',
+        morning_prayer_lectionary: '1945',
+      })
+    ).toBe(false);
+  });
+
   it('shows every other setting', () => {
     expect(isSettingShown(setting('psalter'), {})).toBe(true);
     expect(isSettingShown(setting('alternative_lectionaries'))).toBe(true);

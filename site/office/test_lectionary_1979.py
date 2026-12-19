@@ -261,7 +261,8 @@ class SettingTests(TestCase):
 
     def test_migration_adds_the_settings_once(self):
         names = [name for name, _, _, _ in migration.SETTINGS]
-        Setting.objects.filter(name__in=names).delete()
+        # with the setting a later migration puts after these
+        Setting.objects.filter(name__in=names + ["historic_lectionary_psalms"]).delete()
         apocrypha = Setting.objects.create(
             name="apocrypha_readings", title="Apocrypha", site=1, setting_type=1, order=9
         )
