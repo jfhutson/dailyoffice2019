@@ -75,18 +75,17 @@ def item_label(entity, qid):
     return (labels.get("en") or {}).get("value", "")
 
 
-def image_file_name(entity, qid):
-    """The Commons file named by the item's P18, or None. An image of preferred rank wins
-    over one of normal rank (C. S. Lewis has both); deprecated images are never used."""
+def image_file_names(entity, qid):
+    """The Commons files named by the item's P18, best first: those of preferred rank, then
+    those of normal rank (C. S. Lewis has both). Deprecated images are left out."""
     claims = (entity.get("entities", {}).get(qid) or {}).get("claims", {})
+    names = []
     for rank in ("preferred", "normal"):
         for claim in claims.get("P18", []):
-            if claim.get("rank", "normal") != rank:
-                continue
             value = claim.get("mainsnak", {}).get("datavalue", {}).get("value")
-            if value:
-                return value
-    return None
+            if claim.get("rank", "normal") == rank and value and value not in names:
+                names.append(value)
+    return names
 
 
 def licence(metadata):
@@ -131,14 +130,27 @@ def session():
 
 def find_image(qid, http, file_name=None):
     """Everything about the item's image (or about ``file_name``, a Commons file chosen
-    instead), or NoImage."""
+    instead), or NoImage. If the item has several images, the first one this site may use
+    is taken, best rank first; if none may be used, the best one's reason is given."""
     response = http.get(WIKIDATA_ENTITY.format(qid=qid), timeout=30)
     response.raise_for_status()
     entity = response.json()
     subject = item_label(entity, qid)
-    file_name = re.sub(r"^File:", "", (file_name or "").strip()) or image_file_name(entity, qid)
-    if not file_name:
+    chosen = re.sub(r"^File:", "", (file_name or "").strip())
+    names = [chosen] if chosen else image_file_names(entity, qid)
+    if not names:
         raise NoImage("The Wikidata item has no image (P18).", subject)
+    first_reason = None
+    for name in names:
+        try:
+            return describe_file(name, subject, http)
+        except NoImage as reason:
+            first_reason = first_reason or reason
+    raise first_reason
+
+
+def describe_file(file_name, subject, http):
+    """Everything about one Commons file, or NoImage if this site may not use it."""
     time.sleep(PAUSE)
     response = http.get(
         COMMONS_API,
