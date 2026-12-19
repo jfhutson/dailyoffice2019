@@ -37,7 +37,15 @@ from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
 from churchcal.calculations import get_calendar_date, get_church_year
 from churchcal.models import Commemoration
-from office import audio_builds, historic_lectionaries, lectionary_1979, midday_psalms, midday_readings, response_cache
+from office import (
+    aelfric_customary,
+    audio_builds,
+    historic_lectionaries,
+    lectionary_1979,
+    midday_psalms,
+    midday_readings,
+    response_cache,
+)
 from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
@@ -49,7 +57,15 @@ from office.api.translations import get_csv_suffix, is_chinese
 from office.api.views import Module
 from office.api.views.ep import EPOpeningSentence
 from office.api.views.tts import get_tts_provider
-from office.canticles import DefaultCanticles, BCP1979CanticleTable, REC2011CanticleTable, EP2, EP1, S8
+from office.canticles import (
+    AelfricCanticleTable,
+    DefaultCanticles,
+    BCP1979CanticleTable,
+    REC2011CanticleTable,
+    EP2,
+    EP1,
+    S8,
+)
 from office.models import (
     UpdateNotice,
     HolyDayOfficeDay,
@@ -259,20 +275,114 @@ class MPOpeningSentence(Module):
     name = "Opening Sentence"
     opens_with_drop_cap = True
 
+    # The opening sentences, by citation.
+    SENTENCES = {
+        "PROVERBS 3:9-10": {
+            "sentence": "Honor the Lord with your wealth and with the firstfruits of all your produce; then your barns will be filled with plenty, and your vats will be bursting with wine.",
+            "traditional": "Honor the Lord with thy substance, and with the firstfruits of all thine increase: So shall thy barns be filled with plenty, and thy presses shall burst out with new wine.",
+            "citation": "PROVERBS 3:9-10",
+        },
+        "LAMENTATIONS 1:12": {
+            "sentence": "Is it nothing to you, all you who pass by? Look and see if there is any sorrow like my sorrow, which was brought upon me, which the Lord inflicted on the day of his fierce anger.",
+            "traditional": "Is it nothing to you, all ye that pass by? Behold, and see if there be any sorrow like unto my sorrow, which is done unto me, wherewith the Lord hath afflicted me in the day of his fierce anger.",
+            "citation": "LAMENTATIONS 1:12",
+        },
+        "MATTHEW 3:2": {
+            "sentence": "Repent, for the kingdom of heaven is at hand.",
+            "traditional": "Repent ye: for the kingdom of heaven is at hand.",
+            "citation": "MATTHEW 3:2",
+        },
+        "PSALM 51:9": {
+            "sentence": "Turn your face from my sins, and blot out all my misdeeds.",
+            "traditional": "Turn thy face from my sins, and put out all my misdeeds.",
+            "citation": "PSALM 51:9",
+        },
+        "MARK 8:34": {
+            "sentence": "If anyone would come after me, let him deny himself and take up his cross and follow me.",
+            "traditional": "Whosoever will come after me, let him deny himself, and take up his cross, and follow me.",
+            "citation": "MARK 8:34",
+        },
+        "ISAIAH 40:3": {
+            "sentence": "In the wilderness prepare the way of the Lord; make straight in the desert a highway for our God.",
+            "traditional": "Prepare ye the way of the Lord, make straight in the desert a highway for our God.",
+            "citation": "ISAIAH 40:3",
+        },
+        "LUKE 2:10-11": {
+            "sentence": "Fear not, for behold, I bring you good news of great joy that will be for all the people. For unto you is born this day in the city of David a Savior, who is Christ the Lord.",
+            "traditional": "Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Savior, which is Christ the Lord.",
+            "citation": "LUKE 2:10-11",
+        },
+        "MALACHI 1:11": {
+            "sentence": "From the rising of the sun to its setting my name will be great among the nations, and in every place incense will be offered to my name, and a pure offering. For my name will be great among the nations, says the Lord of hosts.",
+            "traditional": "For from the rising of the sun even unto the going down of the same my name shall be great among the Gentiles; and in every place incense shall be offered unto my name, and a pure offering: for my name shall be great among the heathen, saith the Lord of hosts.",
+            "citation": "MALACHI 1:11",
+        },
+        "HEBREWS 4:14, 16": {
+            "sentence": "Since then we have a great high priest who has passed through the heavens, Jesus, the Son of God, let us hold fast our confession. Let us then with confidence draw near to the throne of grace, that we may receive mercy and find grace to help in time of need.",
+            "traditional": "Seeing then that we have a great high priest, that is passed into the heavens, Jesus the Son of God, let us hold fast our profession. Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.",
+            "citation": "HEBREWS 4:14, 16",
+        },
+        "ACTS 1:8": {
+            "sentence": "You will receive power when the Holy Spirit has come upon you, and you will be my witnesses in Jerusalem and in all Judea and Samaria, and to the end of the earth.",
+            "traditional": "Ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth.",
+            "citation": "ACTS 1:8",
+        },
+        "REVELATION 4:8": {
+            "sentence": "Holy, holy, holy, is the Lord God Almighty, who was and is and is to come!",
+            "traditional": "Holy, holy, holy, is the Lord God Almighty, which was, and is, and is to come.",
+            "citation": "REVELATION 4:8",
+        },
+        "COLOSSIANS 3:1": {
+            "sentence": "If then you have been raised with Christ, seek the things that are above, where Christ is, seated at the right hand of God.",
+            "traditional": "If ye then be risen with Christ, seek those things which are above, where Christ sitteth on the right hand of God.",
+            "citation": "COLOSSIANS 3:1",
+        },
+        "PHILIPPIANS 1:2": {
+            "sentence": "Grace to you and peace from God our Father and the Lord Jesus Christ.",
+            "traditional": "Grace be unto you and peace, from God our Father, and from the Lord Jesus Christ.",
+            "citation": "PHILIPPIANS 1:2",
+        },
+        "PSALM 122:1": {
+            "sentence": "I was glad when they said unto me, “We will go into the house of the Lord.",
+            "traditional": "I was glad when they said unto me, We will go into the house of the Lord.",
+            "citation": "PSALM 122:1",
+        },
+        "PSALM 19:14": {
+            "sentence": "Let the words of my mouth and the meditation of my heart be always acceptable in your sight, O Lord, my rock and my redeemer.",
+            "traditional": "Let the words of my mouth, and the meditation of my heart, be alway acceptable in your sight, O Lord, my strength and my redeemer.",
+            "citation": "PSALM 19:14",
+        },
+        "HABAKKUK 2:20": {
+            "sentence": "The Lord is in his holy temple; let all the earth keep silence before him.",
+            "traditional": "The Lord is in his holy temple: let all the earth keep silence before him.",
+            "citation": "HABAKKUK 2:20",
+        },
+        "PSALM 43:3": {
+            "sentence": "O send out your light and your truth, that they may lead me, and bring me to your holy hill, and to your dwelling.",
+            "traditional": "O send out thy light and thy truth, that they may lead me, and bring me unto thy holy hill, and to thy dwelling",
+            "citation": "PSALM 43:3",
+        },
+        "ISAIAH 57:15": {
+            "sentence": "Thus says the One who is high and lifted up, who inhabits eternity, whose name is Holy: “I dwell in the high and holy place, and also with him who is of a contrite and lowly spirit, to revive the spirit of the lowly, and to revive the heart of the contrite.”",
+            "traditional": "Thus saith the high and lofty One that inhabiteth eternity, whose name is Holy; I dwell in the high and holy place, with him also that is of a contrite and humble spirit, to revive the spirit of the humble, and to revive the heart of the contrite ones.",
+            "citation": "ISAIAH 57:15",
+        },
+        "JOHN 4:23": {
+            "sentence": "The hour is coming, and is now here, when the true worshipers will worship the Father in spirit and truth, for the Father is seeking such people to worship him.",
+            "traditional": "The hour cometh, and now is, when the true worshipers shall worship the Father in spirit and in truth: for the Father seeketh such to worship him.",
+            "citation": "JOHN 4:23",
+        },
+    }
+
     def get_sentence(self):
+        if aelfric_customary.uses_customary(self.office.settings):
+            return self.SENTENCES[aelfric_customary.mp_sentence(self.office.date)]
+
         if "Thanksgiving Day" in self.office.date.primary.name:
-            return {
-                "sentence": "Honor the Lord with your wealth and with the firstfruits of all your produce; then your barns will be filled with plenty, and your vats will be bursting with wine.",
-                "traditional": "Honor the Lord with thy substance, and with the firstfruits of all thine increase: So shall thy barns be filled with plenty, and thy presses shall burst out with new wine.",
-                "citation": "PROVERBS 3:9-10",
-            }
+            return self.SENTENCES["PROVERBS 3:9-10"]
 
         if self.office.date.season.name == "Holy Week":
-            return {
-                "sentence": "Is it nothing to you, all you who pass by? Look and see if there is any sorrow like my sorrow, which was brought upon me, which the Lord inflicted on the day of his fierce anger.",
-                "traditional": "Is it nothing to you, all ye that pass by? Behold, and see if there be any sorrow like unto my sorrow, which is done unto me, wherewith the Lord hath afflicted me in the day of his fierce anger.",
-                "citation": "LAMENTATIONS 1:12",
-            }
+            return self.SENTENCES["LAMENTATIONS 1:12"]
 
         if (
             self.office.date.season.name == "Lent"
@@ -280,126 +390,58 @@ class MPOpeningSentence(Module):
             or self.office.date.primary.rank.name == "ROGATION_DAY"
         ):
             if self.office.date.date.weekday() in [6, 2]:  # Sunday, Wednesday
-                return {
-                    "sentence": "Repent, for the kingdom of heaven is at hand.",
-                    "traditional": "Repent ye: for the kingdom of heaven is at hand.",
-                    "citation": "MATTHEW 3:2",
-                }
+                return self.SENTENCES["MATTHEW 3:2"]
 
             if self.office.date.date.weekday() in [0, 3, 5]:  # Monday, Thursday, Saturday
-                return {
-                    "sentence": "Turn your face from my sins, and blot out all my misdeeds.",
-                    "traditional": "Turn thy face from my sins, and put out all my misdeeds.",
-                    "citation": "PSALM 51:9",
-                }
+                return self.SENTENCES["PSALM 51:9"]
 
-            return {
-                "sentence": "If anyone would come after me, let him deny himself and take up his cross and follow me.",
-                "traditional": "Whosoever will come after me, let him deny himself, and take up his cross, and follow me.",
-                "citation": "MARK 8:34",
-            }
+            return self.SENTENCES["MARK 8:34"]
 
         if self.office.date.season.name == "Advent":
-            return {
-                "sentence": "In the wilderness prepare the way of the Lord; make straight in the desert a highway for our God.",
-                "traditional": "Prepare ye the way of the Lord, make straight in the desert a highway for our God.",
-                "citation": "ISAIAH 40:3",
-            }
+            return self.SENTENCES["ISAIAH 40:3"]
 
         if self.office.date.season.name == "Christmastide":
-            return {
-                "sentence": "Fear not, for behold, I bring you good news of great joy that will be for all the people. For unto you is born this day in the city of David a Savior, who is Christ the Lord.",
-                "traditional": "Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Savior, which is Christ the Lord.",
-                "citation": "LUKE 2:10-11",
-            }
+            return self.SENTENCES["LUKE 2:10-11"]
 
         if self.office.date.season.name == "Epiphanytide":
-            return {
-                "sentence": "From the rising of the sun to its setting my name will be great among the nations, and in every place incense will be offered to my name, and a pure offering. For my name will be great among the nations, says the Lord of hosts.",
-                "traditional": "For from the rising of the sun even unto the going down of the same my name shall be great among the Gentiles; and in every place incense shall be offered unto my name, and a pure offering: for my name shall be great among the heathen, saith the Lord of hosts.",
-                "citation": "MALACHI 1:11",
-            }
+            return self.SENTENCES["MALACHI 1:11"]
 
         if (
             "Ascension" in self.office.date.primary.name
             or len(self.office.date.all) > 1
             and "Ascension" in self.office.date.all[1].name
         ):
-            return {
-                "sentence": "Since then we have a great high priest who has passed through the heavens, Jesus, the Son of God, let us hold fast our confession. Let us then with confidence draw near to the throne of grace, that we may receive mercy and find grace to help in time of need.",
-                "traditional": "Seeing then that we have a great high priest, that is passed into the heavens, Jesus the Son of God, let us hold fast our profession. Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.",
-                "citation": "HEBREWS 4:14, 16",
-            }
+            return self.SENTENCES["HEBREWS 4:14, 16"]
 
         if self.office.date.primary.name == "The Day of Pentecost":
-            return {
-                "sentence": "You will receive power when the Holy Spirit has come upon you, and you will be my witnesses in Jerusalem and in all Judea and Samaria, and to the end of the earth.",
-                "traditional": "Ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth.",
-                "citation": "ACTS 1:8",
-            }
+            return self.SENTENCES["ACTS 1:8"]
 
         if self.office.date.primary.name == "Trinity Sunday":
-            return {
-                "sentence": "Holy, holy, holy, is the Lord God Almighty, who was and is and is to come!",
-                "traditional": "Holy, holy, holy, is the Lord God Almighty, which was, and is, and is to come.",
-                "citation": "REVELATION 4:8",
-            }
+            return self.SENTENCES["REVELATION 4:8"]
 
         if self.office.date.season.name == "Eastertide":
-            return {
-                "sentence": "If then you have been raised with Christ, seek the things that are above, where Christ is, seated at the right hand of God.",
-                "traditional": "If ye then be risen with Christ, seek those things which are above, where Christ sitteth on the right hand of God.",
-                "citation": "COLOSSIANS 3:1",
-            }
+            return self.SENTENCES["COLOSSIANS 3:1"]
 
         if self.office.date.date.weekday() == 6:
-            return {
-                "sentence": "Grace to you and peace from God our Father and the Lord Jesus Christ.",
-                "traditional": "Grace be unto you and peace, from God our Father, and from the Lord Jesus Christ.",
-                "citation": "PHILIPPIANS 1:2",
-            }
+            return self.SENTENCES["PHILIPPIANS 1:2"]
 
         if self.office.date.date.weekday() == 0:
-            return {
-                "sentence": "I was glad when they said unto me, “We will go into the house of the Lord.",
-                "traditional": "I was glad when they said unto me, We will go into the house of the Lord.",
-                "citation": "PSALM 122:1",
-            }
+            return self.SENTENCES["PSALM 122:1"]
 
         if self.office.date.date.weekday() == 1:
-            return {
-                "sentence": "Let the words of my mouth and the meditation of my heart be always acceptable in your sight, O Lord, my rock and my redeemer.",
-                "traditional": "Let the words of my mouth, and the meditation of my heart, be alway acceptable in your sight, O Lord, my strength and my redeemer.",
-                "citation": "PSALM 19:14",
-            }
+            return self.SENTENCES["PSALM 19:14"]
 
         if self.office.date.date.weekday() == 2:
-            return {
-                "sentence": "The Lord is in his holy temple; let all the earth keep silence before him.",
-                "traditional": "The Lord is in his holy temple: let all the earth keep silence before him.",
-                "citation": "HABAKKUK 2:20",
-            }
+            return self.SENTENCES["HABAKKUK 2:20"]
 
         if self.office.date.date.weekday() == 3:
-            return {
-                "sentence": "O send out your light and your truth, that they may lead me, and bring me to your holy hill, and to your dwelling.",
-                "traditional": "O send out thy light and thy truth, that they may lead me, and bring me unto thy holy hill, and to thy dwelling",
-                "citation": "PSALM 43:3",
-            }
+            return self.SENTENCES["PSALM 43:3"]
 
         if self.office.date.date.weekday() == 4:
-            return {
-                "sentence": "Thus says the One who is high and lifted up, who inhabits eternity, whose name is Holy: “I dwell in the high and holy place, and also with him who is of a contrite and lowly spirit, to revive the spirit of the lowly, and to revive the heart of the contrite.”",
-                "traditional": "Thus saith the high and lofty One that inhabiteth eternity, whose name is Holy; I dwell in the high and holy place, with him also that is of a contrite and humble spirit, to revive the spirit of the humble, and to revive the heart of the contrite ones.",
-                "citation": "ISAIAH 57:15",
-            }
+            return self.SENTENCES["ISAIAH 57:15"]
 
         if self.office.date.date.weekday() == 5:
-            return {
-                "sentence": "The hour is coming, and is now here, when the true worshipers will worship the Father in spirit and truth, for the Father is seeking such people to worship him.",
-                "traditional": "The hour cometh, and now is, when the true worshipers shall worship the Father in spirit and in truth: for the Father seeketh such to worship him.",
-                "citation": "JOHN 4:23",
-            }
+            return self.SENTENCES["JOHN 4:23"]
 
     def get_lines(self):
         sentence = self.get_sentence()
@@ -633,67 +675,138 @@ class Preces(Module):
 class MPInvitatory(Module):
     name = "Invitatory"
 
+    # The invitatory antiphons, by name.
+    ANTIPHONS = {
+        "incarnation": {
+            "first_line": "The Word was made flesh and dwelt among us:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "The Word was made flesh and dwelt among us: *",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "pentecost": {
+            "first_line": "Alleluia. The Spirit of the Lord renews the face of the earth:",
+            "second_line": "O come, let us adore him. Alleluia.",
+            "first_line_traditional": "Alleluia. The Spirit of the Lord filleth the world: *",
+            "second_line_traditional": "O come, let us adore him. Alleluia.",
+        },
+        "trinity": {
+            "first_line": "Father, Son, and Holy Spirit, one God:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "Father, Son, and Holy Ghost, one God: * ",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "easter_day": {
+            "first_line": "Alleluia. The Lord is risen indeed:",
+            "second_line": "O come, let us adore him. Alleluia.",
+            "first_line_traditional": "Alleluia. The Lord is risen indeed: *",
+            "second_line_traditional": "O come, let us adore him. Alleluia.",
+        },
+        "ascension_day": {
+            "first_line": "Alleluia. Christ the Lord has ascended into heaven:",
+            "second_line": "O come, let us adore him. Alleluia.",
+            "first_line_traditional": "Alleluia. Christ the Lord ascendeth into heaven: *",
+            "second_line_traditional": "O come, let us adore him. Alleluia.",
+        },
+        "transfiguration": {
+            "first_line": "The Lord has shown forth his glory:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "The Lord hath manifested forth his glory:",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "all_saints": {
+            "first_line": "The Lord is glorious in his saints:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "The Lord hath manifested forth his glory: * ",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "saints": {
+            "first_line": "The Lord is glorious in his saints:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "The Lord is glorious in his saints: *",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "lent": {
+            "first_line": "The Lord is full of compassion and mercy:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "The Lord is full of compassion and mercy: *",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "advent": {
+            "first_line": "Our King and Savior now draws near:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "Our King and Savior draweth nigh: *",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "christmas": {
+            "first_line": "Alleluia, to us a child is born:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "Alleluia, unto us a child is born: *",
+            "second_line_traditional": "O come, let us adore him. Alleluia.",
+        },
+        "epiphany": {
+            "first_line": "The Lord has shown forth his glory:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "The Lord hath manifested forth his glory: *",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "ascension": {
+            "first_line": "Alleluia. Christ the Lord has ascended into heaven:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "Alleluia. Christ the Lord ascendeth into heaven: *",
+            "second_line_traditional": "O come, let us adore him. Alleluia.",
+        },
+        "easter": {
+            "first_line": "Alleluia. The Lord is risen indeed:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "Alleluia. The Lord is risen indeed: *",
+            "second_line_traditional": "O come, let us adore him. Alleluia.",
+        },
+        "earth": {
+            "first_line": "The earth is the Lord’s for he made it: ",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "The earth is the Lord’s for he made it: *",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "worship": {
+            "first_line": "Worship the Lord in the beauty of holiness:",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "Worship the Lord in the beauty of holiness: *",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+        "mercy": {
+            "first_line": "The mercy of the Lord is everlasting: ",
+            "second_line": "O come, let us adore him.",
+            "first_line_traditional": "The mercy of the Lord is everlasting: *",
+            "second_line_traditional": "O come, let us adore him.",
+        },
+    }
+
     @cached_property
     def antiphon(self):
         if "Presentation" in self.office.date.primary.name or "Annunciation" in self.office.date.primary.name:
-            return {
-                "first_line": "The Word was made flesh and dwelt among us:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "The Word was made flesh and dwelt among us: *",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["incarnation"]
 
         if self.office.date.primary.name == "The Day of Pentecost":
-            return {
-                "first_line": "Alleluia. The Spirit of the Lord renews the face of the earth:",
-                "second_line": "O come, let us adore him. Alleluia.",
-                "first_line_traditional": "Alleluia. The Spirit of the Lord filleth the world: *",
-                "second_line_traditional": "O come, let us adore him. Alleluia.",
-            }
+            return self.ANTIPHONS["pentecost"]
 
         if self.office.date.primary.name == "Trinity Sunday":
-            return {
-                "first_line": "Father, Son, and Holy Spirit, one God:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "Father, Son, and Holy Ghost, one God: * ",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["trinity"]
 
         if self.office.date.primary.name == "Easter Day":
-            return {
-                "first_line": "Alleluia. The Lord is risen indeed:",
-                "second_line": "O come, let us adore him. Alleluia.",
-                "first_line_traditional": "Alleluia. The Lord is risen indeed: *",
-                "second_line_traditional": "O come, let us adore him. Alleluia.",
-            }
+            return self.ANTIPHONS["easter_day"]
 
         if (
             "Ascension" in self.office.date.primary.name
             or len(self.office.date.all) > 1
             and "Ascension" in self.office.date.all[1].name
         ):
-            return {
-                "first_line": "Alleluia. Christ the Lord has ascended into heaven:",
-                "second_line": "O come, let us adore him. Alleluia.",
-                "first_line_traditional": "Alleluia. Christ the Lord ascendeth into heaven: *",
-                "second_line_traditional": "O come, let us adore him. Alleluia.",
-            }
+            return self.ANTIPHONS["ascension_day"]
 
         if self.office.date.primary.name == "The Transfiguration of Our Lord Jesus Christ":
-            return {
-                "first_line": "The Lord has shown forth his glory:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "The Lord hath manifested forth his glory:",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["transfiguration"]
 
         if self.office.date.primary.name == "All Saints’ Day":
-            return {
-                "first_line": "The Lord is glorious in his saints:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "The Lord hath manifested forth his glory: * ",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["all_saints"]
 
         if self.office.date.primary.rank.name == "HOLY_DAY" and self.office.date.primary.name not in (
             "The Circumcision and Holy Name of our Lord Jesus Christ",
@@ -701,85 +814,35 @@ class MPInvitatory(Module):
             "Holy Cross Day",
             "The Holy Innocents",
         ):
-            return {
-                "first_line": "The Lord is glorious in his saints:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "The Lord is glorious in his saints: *",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["saints"]
 
         if self.office.date.season.name == "Lent" or self.office.date.season.name == "Holy Week":
-            return {
-                "first_line": "The Lord is full of compassion and mercy:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "The Lord is full of compassion and mercy: *",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["lent"]
 
         if self.office.date.season.name == "Advent":
-            return {
-                "first_line": "Our King and Savior now draws near:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "Our King and Savior draweth nigh: *",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["advent"]
 
         if self.office.date.season.name == "Christmastide":
-            return {
-                "first_line": "Alleluia, to us a child is born:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "Alleluia, unto us a child is born: *",
-                "second_line_traditional": "O come, let us adore him. Alleluia.",
-            }
+            return self.ANTIPHONS["christmas"]
 
         if self.office.date.season.name == "Epiphanytide":
-            return {
-                "first_line": "The Lord has shown forth his glory:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "The Lord hath manifested forth his glory: *",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["epiphany"]
 
         if self.office.date.season.name == "Eastertide":
             for commemoration in self.office.date.all:
                 if "Ascension Day" in commemoration.name:
-                    return {
-                        "first_line": "Alleluia. Christ the Lord has ascended into heaven:",
-                        "second_line": "O come, let us adore him.",
-                        "first_line_traditional": "Alleluia. Christ the Lord ascendeth into heaven: *",
-                        "second_line_traditional": "O come, let us adore him. Alleluia.",
-                    }
+                    return self.ANTIPHONS["ascension"]
 
-            return {
-                "first_line": "Alleluia. The Lord is risen indeed:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "Alleluia. The Lord is risen indeed: *",
-                "second_line_traditional": "O come, let us adore him. Alleluia.",
-            }
+            return self.ANTIPHONS["easter"]
 
         if self.office.date.date.weekday() in [0, 3, 6]:
-            return {
-                "first_line": "The earth is the Lord’s for he made it: ",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "The earth is the Lord’s for he made it: *",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["earth"]
 
         if self.office.date.date.weekday() in [1, 4]:
-            return {
-                "first_line": "Worship the Lord in the beauty of holiness:",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "Worship the Lord in the beauty of holiness: *",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["worship"]
 
         if self.office.date.date.weekday() in [2, 5]:
-            return {
-                "first_line": "The mercy of the Lord is everlasting: ",
-                "second_line": "O come, let us adore him.",
-                "first_line_traditional": "The mercy of the Lord is everlasting: *",
-                "second_line_traditional": "O come, let us adore him.",
-            }
+            return self.ANTIPHONS["mercy"]
 
     def rotating(self):
         if "Easter Day" in self.office.date.primary.name or "Easter Week" in self.office.date.primary.name:
@@ -877,6 +940,17 @@ class MPInvitatory(Module):
             return self.office.historic_psalms("mp")
         return self.office.office_readings.mp_psalms.split(",")
 
+    @property
+    def aelfric(self):
+        return self.office.settings["morning_prayer_invitatory"] == aelfric_customary.AELFRIC
+
+    def get_antiphon(self):
+        """The antiphon, or None where the Saint Aelfric Customary says the invitatory without one."""
+        if self.aelfric:
+            key = aelfric_customary.antiphon(self.office.date)
+            return self.ANTIPHONS[key] if key else None
+        return self.antiphon
+
     def get_canticle_filename(self):
         setting = self.office.settings["morning_prayer_invitatory"]
         canticles = self.venite_most_days()
@@ -905,8 +979,26 @@ class MPInvitatory(Module):
         lent = self.office.date.season.name == "Lent" or self.office.date.season.name == "Holy Week"
         if canticle == "venite" and lent:
             canticle = "venite_lent"
+        # The Saint Aelfric Customary: the whole Venite on its days, otherwise verses 1 to 7 (see short_venite).
+        if canticle == "venite" and self.aelfric and aelfric_customary.full_venite(self.office.date):
+            canticle = "venite_lent"
 
         return canticle
+
+    @staticmethod
+    def short_venite(canticle):
+        """The Venite to verse 7, without the verses the Prayer Book says may be omitted."""
+        omitted = next(
+            (
+                index
+                for index, line in enumerate(canticle)
+                if index > 3 and (line.get("line_type") or "").strip() == "rubric"
+            ),
+            None,
+        )
+        if omitted is None:
+            return canticle
+        return canticle[:omitted] + [Line("Psalm 95:1-7", "citation")]
 
     def get_lines(self):
         filename = self.get_canticle_filename()
@@ -917,14 +1009,15 @@ class MPInvitatory(Module):
             first_line_field = "first_line_traditional" if language_style == "traditional" else "first_line"
             second_line_field = "second_line_traditional" if language_style == "traditional" else "second_line"
             canticle = self._ftl(filename)
+            if self.aelfric and filename.startswith("venite") and not filename.startswith("venite_lent"):
+                canticle = self.short_venite(canticle)
             canticle_heading = canticle[:3]
             canticle_body = drop_cap(canticle[3:])
-            return (
-                canticle_heading
-                + [Line(self.antiphon[first_line_field], "leader"), Line(self.antiphon[second_line_field])]
-                + canticle_body
-                + [Line(self.antiphon[first_line_field], "leader"), Line(self.antiphon[second_line_field])]
-            )
+            antiphon = self.get_antiphon()
+            if not antiphon:
+                return canticle_heading + canticle_body
+            antiphon_lines = [Line(antiphon[first_line_field], "leader"), Line(antiphon[second_line_field])]
+            return canticle_heading + antiphon_lines + canticle_body + antiphon_lines
         return drop_cap(self._ftl(filename))
 
 
@@ -1304,6 +1397,8 @@ class MPFirstCanticle(CanticleModule):
             data = BCP1979CanticleTable().get_mp_canticle_1(self.office.date)
         elif rotation == "2011":
             data = REC2011CanticleTable().get_mp_canticle_1(self.office.date)
+        elif rotation == aelfric_customary.AELFRIC:
+            data = AelfricCanticleTable().get_mp_canticle_1(self.office.date)
         else:
             data = DefaultCanticles().get_mp_canticle_1(self.office.date)
         return self.get_canticle(data)
@@ -1435,6 +1530,8 @@ class MPPsalms(CanticleModule, ReadingModule):
         return [Line("", "spacer", audio_break=True)] + self._ftl(file)
 
     def get_lines(self):
+        if aelfric_customary.uses_customary(self.office.settings):
+            return aelfric_customary.with_gloria_after_each_psalm(self.get_psalm_lines(), self.gloria_patri())
         return self.get_psalm_lines() + self.gloria_patri()
 
 
@@ -1454,6 +1551,9 @@ class EPFirstCanticle(CanticleModule):
         elif rotation == "2011":
             cant2 = REC2011CanticleTable().get_ep_canticle_2(self.office.date, self.office.office_readings)
             data = REC2011CanticleTable().get_ep_canticle_1(self.office.date)
+        elif rotation == aelfric_customary.AELFRIC:
+            cant2 = AelfricCanticleTable().get_ep_canticle_2(self.office.date, self.office.office_readings)
+            data = AelfricCanticleTable().get_ep_canticle_1(self.office.date)
         else:
             cant2 = DefaultCanticles().get_ep_canticle_2(self.office.date)
             data = DefaultCanticles().get_ep_canticle_1(self.office.date)
@@ -1475,6 +1575,8 @@ class MPSecondCanticle(CanticleModule):
             data = BCP1979CanticleTable().get_mp_canticle_2(self.office.date)
         elif rotation == "2011":
             data = REC2011CanticleTable().get_mp_canticle_2(self.office.date)
+        elif rotation == aelfric_customary.AELFRIC:
+            data = AelfricCanticleTable().get_mp_canticle_2(self.office.date)
         else:
             data = DefaultCanticles().get_mp_canticle_2(self.office.date)
         return self.get_canticle(data)
@@ -1489,6 +1591,8 @@ class EPSecondCanticle(CanticleModule):
             data = BCP1979CanticleTable().get_ep_canticle_2(self.office.date)
         elif rotation == "2011":
             data = REC2011CanticleTable().get_ep_canticle_2(self.office.date, self.office.office_readings)
+        elif rotation == aelfric_customary.AELFRIC:
+            data = AelfricCanticleTable().get_ep_canticle_2(self.office.date, self.office.office_readings)
         else:
             data = DefaultCanticles().get_ep_canticle_2(self.office.date)
         antiphon = False
@@ -1675,7 +1779,9 @@ class AdditionalCollects(Module):
         lines = []
         weekly_collect = self.pick_weekly_collect()
         weekly_collect["weekly"] = True
-        collects = (weekly_collect,) + self.get_mission_collects() + self.get_extra_collects()
+        collects = (
+            (weekly_collect,) + self.get_mission_collects() + self.get_occasional_prayers() + self.get_extra_collects()
+        )
         language_style = self.office.settings["language_style"]
         for collect in collects:
             text = collect["traditional"] if language_style == "traditional" else collect["contemporary"]
@@ -1692,7 +1798,12 @@ class AdditionalCollects(Module):
         lines = []
         language_style = self.office.settings["language_style"]
 
-        for collect in self.pick_fixed_collects() + self.get_mission_collects() + self.get_extra_collects():
+        for collect in (
+            self.pick_fixed_collects()
+            + self.get_mission_collects()
+            + self.get_occasional_prayers()
+            + self.get_extra_collects()
+        ):
             text = collect["traditional"] if language_style == "traditional" else collect["contemporary"]
             text = self.t(text)
             title = self.t(collect["title"])
@@ -1720,6 +1831,7 @@ class AdditionalCollects(Module):
                 "contemporary": collect.text_no_tags,
                 "traditional": collect.traditional_text_no_tags,
                 "created": collect.created,
+                "order": collect.order,
             }
             if collect["title"] == "A Prayer for Mission":
                 mission_collects.append(collect)
@@ -1742,10 +1854,36 @@ class AdditionalCollects(Module):
             return ()
         return (self.pick_mission_collect(),)
 
+    # The Saint Aelfric Customary's Prayer for Mission and Occasional Prayers for this office (see MPAdditionalCollects).
+    customary_mission = None
+    customary_office = None
+
     def pick_mission_collect(self):
+        if self.customary_mission and aelfric_customary.uses_customary(self.office.settings):
+            in_book_order = sorted(self.possible_mission_collects, key=lambda collect: collect["order"])
+            return in_book_order[self.customary_mission[self.office.date.date.weekday()]]
         day_of_year = self.office.date.date.timetuple().tm_yday
         collect_number = day_of_year % 3
         return self.possible_mission_collects[collect_number - 1]
+
+    def get_occasional_prayers(self):
+        """The Saint Aelfric Customary's Occasional Prayers for the day, in its two-week cycle."""
+        if not self.customary_office or not aelfric_customary.uses_customary(self.office.settings):
+            return ()
+        numbers = aelfric_customary.occasional_prayers(self.customary_office, self.office.date.date)
+        prayers = {
+            prayer.number: prayer
+            for prayer in Collect.objects.filter(collect_type__name="Occasional Prayers", number__in=numbers)
+        }
+        return tuple(
+            {
+                "title": prayers[number].title,
+                "contemporary": prayers[number].text_no_tags,
+                "traditional": prayers[number].traditional_text_no_tags,
+            }
+            for number in numbers
+            if number in prayers
+        )
 
     def get_extra_collects(self):
         extra_collects = self.office.settings["extra_collects"]
@@ -1763,6 +1901,9 @@ class AdditionalCollects(Module):
 
 
 class MPAdditionalCollects(AdditionalCollects):
+    customary_mission = aelfric_customary.MP_MISSION
+    customary_office = "morning_prayer"
+
     tag_name = "Morning Prayer"
 
     def pick_fixed_collects(self):
@@ -1787,6 +1928,9 @@ class MPAdditionalCollects(AdditionalCollects):
 
 
 class EPAdditionalCollects(AdditionalCollects):
+    customary_mission = aelfric_customary.EP_MISSION
+    customary_office = "evening_prayer"
+
     tag_name = "Evening Prayer"
 
     def pick_fixed_collects(self):
@@ -1968,10 +2112,17 @@ class GreatLitany(ShowGreatLitanyMixin, Module):
             return "your servants His Majesty King Charles, the Sovereign, and Mark Carney, the Prime Minister of Canada, "
         return "your servant Donald Trump, the President of the United States of America, your servants His Majesty King Charles, the Sovereign, and Mark Carney, the Prime Minister of Canada, Claudia Sheinbaum Pardo, the president of Mexico, "
 
+    def with_supplication(self):
+        ending = self.office.settings.get("great_litany_ending", "supplication")
+        if ending == aelfric_customary.AELFRIC:
+            date = getattr(self.office, "date", None)
+            return aelfric_customary.litany_with_supplication(date) if date else True
+        return ending != "litany"
+
     def get_ending(self, style):
         # The Supplication replaces the versicle and collect, not the whole
         # conclusion (BCP 2019, pp. 97-98). Keep the existing full form default.
-        if self.office.settings.get("great_litany_ending", "supplication") == "litany":
+        if not self.with_supplication():
             template = (
                 "great_litany_short_ending_traditional" if style == "traditional" else "great_litany_short_ending"
             )
@@ -2834,6 +2985,10 @@ class MiddayPrayers(Module):
     ]
 
     def get_collects(self):
+        if aelfric_customary.uses_customary(self.office.settings):
+            # The Saint Aelfric Customary: one collect, by the day of the week.
+            return (self.collects[aelfric_customary.MIDDAY_COLLECT[self.office.date.date.weekday()]],)
+
         day_of_year = self.office.date.date.timetuple().tm_yday
         collect_number = day_of_year % 3 + 1
 
@@ -3071,51 +3226,91 @@ class ComplinePsalms(Module):
         file = "gloria_patri_traditional" if language_style == "traditional" else "gloria_patri"
         return [Line("", "spacer")] + self._ftl(file)
 
-    def get_lines(self):
-        psalms = "4,31:1-6,91,134"
-        language_style = self.office.settings["language_style"]
-        psalm_style = self.office.settings["psalm_style"]
-        psalms = get_psalms(
-            psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
+    def get_psalms(self, citations):
+        return get_psalms(
+            citations,
+            api=True,
+            language_style=self.office.settings["language_style"],
+            headings=self.office.settings["psalm_style"],
+            display_language=self.language,
         )
 
-        return [Line("The Psalms", "heading")] + psalms + self.gloria_patri()
+    def get_lines(self):
+        if aelfric_customary.uses_customary(self.office.settings):
+            # The Saint Aelfric Customary: the psalms of the day, each with the Gloria Patri.
+            lines = [Line("The Psalms", "heading")]
+            for citation in aelfric_customary.compline_psalms(self.office.date.date).split(","):
+                lines += self.get_psalms(citation) + self.gloria_patri()
+            return lines
+
+        return [Line("The Psalms", "heading")] + self.get_psalms("4,31:1-6,91,134") + self.gloria_patri()
 
 
 class ComplineScripture(Module):
     name = "Scripture"
 
+    # The four readings printed in Compline.
+    PRAYER_BOOK_READINGS = {
+        aelfric_customary.JEREMIAH: {
+            "sentence": "You, O Lord, are in the midst of us, and we are called by your name; do not leave us.",
+            "traditional": "Thou, O Lord, art in the midst of us, and we are called by thy Name. Leave us not, O Lord our God.",
+            "citation": "JEREMIAH 14:9",
+        },
+        aelfric_customary.MATTHEW_11: {
+            "sentence": "Come to me, all who labor and are heavy laden, and I will give you rest. Take my yoke upon you, and learn from me, for I am gentle and lowly in heart, and you will find rest for your souls. For my yoke is easy, and my burden is light.",
+            "traditional": "Come unto me, all ye that labor and are heavy laden, and I will give you rest. Take my yoke upon you, and learn of me; for I am meek and lowly in heart; and ye shall find rest unto your souls. For my yoke is easy, and my burden is light. ",
+            "citation": "MATTHEW 11:28-30",
+        },
+        aelfric_customary.HEBREWS: {
+            "sentence": "Now may the God of peace who brought again from the dead our Lord Jesus, the great shepherd of the sheep, by the blood of the eternal covenant, equip you with everything good that you may do his will, working in us that which is pleasing in his sight, through Jesus Christ, to whom be glory forever and ever. Amen.",
+            "traditional": "Now the God of peace, that brought again from the dead our Lord Jesus, that great Shepherd of the sheep, through the blood of the everlasting covenant, make you perfect in every good work to do his will, working in you that which is well pleasing in his sight; through Jesus Christ, to whom be glory for ever and ever. Amen.",
+            "citation": "HEBREWS 13:20-21",
+        },
+        aelfric_customary.PETER: {
+            "sentence": "Be sober-minded; be watchful. Your adversary the devil prowls around like a roaring lion, seeking someone to devour. Resist him, firm in your faith.",
+            "traditional": "Be sober, be vigilant, because your adversary the devil, as a roaring lion, walketh about, seeking whom he may devour: whom resist, steadfast in the faith.",
+            "citation": "1 PETER 5:8-9",
+        },
+    }
+
+    def prayer_book_reading(self):
+        weekday = self.office.date.date.weekday()
+        if weekday in [0, 4]:
+            return aelfric_customary.JEREMIAH
+        if weekday in [1, 5]:
+            return aelfric_customary.MATTHEW_11
+        if weekday in [2, 6]:
+            return aelfric_customary.HEBREWS
+        return aelfric_customary.PETER
+
+    def bible_reading(self, passage):
+        """A reading the Saint Aelfric Customary adds, from the Scripture table in the reader's translation."""
+        scripture = Scripture.objects.filter(passage=passage).first()
+        text, _ = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
+        text = aelfric_customary.plain_text(text)
+        return {
+            "sentence": aelfric_customary.trimmed(passage, text) if text else None,
+            "citation": passage.upper(),
+        }
+
     def get_scripture(self):
-        if self.office.date.date.weekday() in [0, 4]:
-            return {
-                "sentence": "You, O Lord, are in the midst of us, and we are called by your name; do not leave us.",
-                "traditional": "Thou, O Lord, art in the midst of us, and we are called by thy Name. Leave us not, O Lord our God.",
-                "citation": "JEREMIAH 14:9",
-            }
-
-        if self.office.date.date.weekday() in [1, 5]:
-            return {
-                "sentence": "Come to me, all who labor and are heavy laden, and I will give you rest. Take my yoke upon you, and learn from me, for I am gentle and lowly in heart, and you will find rest for your souls. For my yoke is easy, and my burden is light.",
-                "traditional": "Come unto me, all ye that labor and are heavy laden, and I will give you rest. Take my yoke upon you, and learn of me; for I am meek and lowly in heart; and ye shall find rest unto your souls. For my yoke is easy, and my burden is light. ",
-                "citation": "MATTHEW 11:28-30",
-            }
-
-        if self.office.date.date.weekday() in [2, 6]:
-            return {
-                "sentence": "Now may the God of peace who brought again from the dead our Lord Jesus, the great shepherd of the sheep, by the blood of the eternal covenant, equip you with everything good that you may do his will, working in us that which is pleasing in his sight, through Jesus Christ, to whom be glory forever and ever. Amen.",
-                "traditional": "Now the God of peace, that brought again from the dead our Lord Jesus, that great Shepherd of the sheep, through the blood of the everlasting covenant, make you perfect in every good work to do his will, working in you that which is well pleasing in his sight; through Jesus Christ, to whom be glory for ever and ever. Amen.",
-                "citation": "HEBREWS 13:20-21",
-            }
-
-        if self.office.date.date.weekday() in [3]:
-            return {
-                "sentence": "Be sober-minded; be watchful. Your adversary the devil prowls around like a roaring lion, seeking someone to devour. Resist him, firm in your faith.",
-                "traditional": "Be sober, be vigilant, because your adversary the devil, as a roaring lion, walketh about, seeking whom he may devour: whom resist, steadfast in the faith.",
-                "citation": "1 PETER 5:8-9",
-            }
+        if aelfric_customary.uses_customary(self.office.settings):
+            reading = aelfric_customary.compline_reading(self.office.date)
+        else:
+            reading = self.prayer_book_reading()
+        if reading in self.PRAYER_BOOK_READINGS:
+            return self.PRAYER_BOOK_READINGS[reading]
+        return self.bible_reading(reading)
 
     def get_lines(self):
         scripture = self.get_scripture()
+        if not scripture["sentence"]:
+            # The text has not been imported yet (see the import_scripture command).
+            return [
+                Line("The Reading", "heading"),
+                Line(scripture["citation"], "citation"),
+                Line("The text of this reading is not yet available here.", "rubric"),
+            ]
         return [
             Line("The Reading", "heading"),
             Line(scripture["sentence"], "leader", drop_cap=True),
@@ -3167,6 +3362,10 @@ class ComplinePrayers(AdditionalCollects):
     ]
 
     def get_collects(self):
+        if aelfric_customary.uses_customary(self.office.settings):
+            # The Saint Aelfric Customary: the collect of the day and one prayer after it.
+            return tuple(self.collects[index] for index in aelfric_customary.compline_collects(self.office.date.date))
+
         if self.office.date.date.weekday() in [6]:  # Sunday
             return self.collects[0], self.collects[1], self.collects[5]
 
@@ -5208,6 +5407,20 @@ SETTING_UI_METADATA = {
         "ui_category": "Prayer",
         "ui_priority": 260,
         "ui_keywords": ["additional collects", "fixed", "rotating"],
+    },
+    "saint_aelfric_customary": {
+        "ui_category": "Prayer",
+        "ui_priority": 265,
+        "ui_keywords": [
+            "aelfric",
+            "customary",
+            "opening sentences",
+            "gloria patri",
+            "prayer for mission",
+            "occasional prayers",
+            "midday",
+            "compline",
+        ],
     },
     "pandemic_prayers": {
         "ui_category": "Prayer",

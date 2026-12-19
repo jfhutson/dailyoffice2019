@@ -97,8 +97,8 @@ class CanticleLibraryTests(SimpleTestCase):
     def test_uses_record_offices_and_rotations(self):
         self.assertEqual(self.by_slug["nunc-dimittis"]["offices"], ["evening", "compline"])
         self.assertEqual(self.by_slug["ecce-deus"]["offices"], ["morning", "evening"])
-        self.assertEqual(self.by_slug["ecce-deus"]["rotations"], ["2011", "1979"])
-        self.assertEqual(self.by_slug["te-deum"]["rotations"], ["default", "2011", "1979"])
+        self.assertEqual(self.by_slug["ecce-deus"]["rotations"], ["2011", "1979", "aelfric"])
+        self.assertEqual(self.by_slug["te-deum"]["rotations"], ["default", "2011", "1979", "aelfric"])
         self.assertIn("invitatory", self.by_slug["venite"]["slots"])
 
     def test_api_route(self):
@@ -106,4 +106,4 @@ class CanticleLibraryTests(SimpleTestCase):
         request = APIRequestFactory().get("/api/v1/canticles")
         response = CanticlesView.as_view()(request)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.data["rotations"]), 3)
+        self.assertEqual(len(response.data["rotations"]), 4)

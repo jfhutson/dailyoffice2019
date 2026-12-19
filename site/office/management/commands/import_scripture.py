@@ -7,7 +7,7 @@ from django.core.management.base import BaseCommand
 from bible.passage import Passage
 from bible.sources import PassageNotFoundException
 from churchcal.models import MassReading
-from office import historic_lectionaries, lectionary_1979, midday_readings
+from office import aelfric_customary, historic_lectionaries, lectionary_1979, midday_readings
 from office.models import OfficeDay, Scripture
 from office.utils import misread_reference
 
@@ -39,6 +39,12 @@ class Command(BaseCommand):
             type=int,
             default=0,
             help="Max number of passages to import (0 = all)",
+        )
+        parser.add_argument(
+            "--passages",
+            nargs="+",
+            default=[],
+            help='Import only these passages, as stored (e.g. "Isaiah 30:15")',
         )
         parser.add_argument(
             "--sleep",
@@ -205,7 +211,13 @@ class Command(BaseCommand):
                 if passage:
                     Scripture.objects.get_or_create(passage=passage)
 
+        # The readings the Saint Aelfric Customary adds at Compline (the saint_aelfric_customary setting)
+        for passage in aelfric_customary.BIBLE_PASSAGES:
+            Scripture.objects.get_or_create(passage=passage)
+
         scriptures = Scripture.objects.all()
+        if options["passages"]:
+            scriptures = scriptures.filter(passage__in=options["passages"])
         total = scriptures.count()
         imported = 0
         errors = 0

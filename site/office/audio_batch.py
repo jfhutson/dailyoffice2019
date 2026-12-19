@@ -62,6 +62,7 @@ BASE_SETTINGS = {
     "national_holidays": "all",
     "suffrages": "rotating",
     "collects": "rotating",
+    "saint_aelfric_customary": "off",
     "mp_great_litany": "mp_litany_on",
     "ep_great_litany": "ep_litany_on",
     "general_thanksgiving": "on",
@@ -106,6 +107,7 @@ VARIATIONS = [
     {"reading_length": "abbreviated"},
     {"apocrypha_readings": "alternate"},
     {"daily_examen": "both"},
+    {"saint_aelfric_customary": "on"},
 ]
 
 
