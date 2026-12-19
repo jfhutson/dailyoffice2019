@@ -22,7 +22,7 @@
 import {
   markDropCap,
   officeDropCapLines,
-  officePsalmOpenings,
+  officeWoodcutLines,
 } from '@/helpers/dropCap';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
@@ -549,12 +549,19 @@ function appendFeast(doc, parent, html) {
 
 /** Append an office's lines to `body`, as OfficeLines.vue draws them. */
 export function appendLines(doc, body, modules, { dropCaps = false } = {}) {
-  for (const module of modules || []) {
+  const shown = (modules || []).map((module) => {
     const lines = (module.lines || []).filter(
       (line) => String(line.line_type || '').trim() !== 'speaker'
     );
-    const opening = dropCaps ? openingLines(lines, module, modules) : null;
-    const psalms = dropCaps ? officePsalmOpenings(lines) : null;
+    return {
+      name: module.name,
+      lines,
+      openings: dropCaps ? openingLines(lines, module, modules) : null,
+    };
+  });
+  // The openings that take a woodcut initial, as in the app.
+  const woodcuts = dropCaps ? officeWoodcutLines(shown) : [];
+  shown.forEach(({ lines, openings: opening }, at) => {
     lines.forEach((line, index) => {
       const start = body.childNodes.length;
       const type = String(line.line_type || 'congregation').trim();
@@ -627,10 +634,10 @@ export function appendLines(doc, body, modules, { dropCaps = false } = {}) {
         }
       }
       if (opening?.has(index)) {
-        markOpening(doc, body, start, psalms.has(index));
+        markOpening(doc, body, start, woodcuts[at].has(index));
       }
     });
-  }
+  });
 }
 
 // The lines of a module that open a text, as in the app (helpers/dropCap.js).
