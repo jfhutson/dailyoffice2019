@@ -33,6 +33,7 @@ import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
 import { saintPortraits } from '@/helpers/saintPortrait';
+import { readingFaceCss } from '@/helpers/ebookFonts';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
 const XML_NS = 'http://www.w3.org/XML/1998/namespace';
@@ -1098,6 +1099,7 @@ function opfDocument({
   woodcut = false,
   cover = false,
   images = [],
+  readingFonts = [],
 }) {
   const manifest = [
     ...(cover
@@ -1106,6 +1108,10 @@ function opfDocument({
           '<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>',
         ]
       : []),
+    ...readingFonts.map(
+      (font, index) =>
+        `<item id="font-reading-${index + 1}" href="${font.href}" media-type="${font.mediaType}"/>`
+    ),
     ...(font
       ? [
           '<item id="font-initials" href="fonts/JunicodeLombardic.ttf" media-type="font/ttf"/>',
@@ -1196,6 +1202,8 @@ export function buildEpub({
   woodcutFont = null,
   // The cover (a JPEG file's bytes; see ebookCover.js), if there is one.
   cover = null,
+  // The reader's typeface (see loadReadingFace in ebookFonts.js), if any.
+  readingFace = null,
 }) {
   const lang = LANGUAGE_CODES[language] || 'en';
   const id = uuid();
@@ -1223,6 +1231,7 @@ export function buildEpub({
         woodcut: !!woodcutFont,
         cover: !!cover,
         images,
+        readingFonts: readingFace?.fonts || [],
       })
     ),
     'OEBPS/nav.xhtml': strToU8(navDocument(title, pages, lang)),
@@ -1230,6 +1239,7 @@ export function buildEpub({
     'OEBPS/style.css': strToU8(
       (initialsFont ? INITIALS_FONT_FACE : '') +
         STYLE +
+        readingFaceCss(readingFace) +
         (woodcutFont ? WOODCUT_FONT_FACE : '')
     ),
     'OEBPS/title.xhtml': strToU8(
@@ -1253,6 +1263,9 @@ export function buildEpub({
     // Already compressed.
     files['OEBPS/cover.jpg'] = [cover, { level: 0 }];
     files['OEBPS/cover.xhtml'] = strToU8(coverPage(title, lang));
+  }
+  for (const font of readingFace?.fonts || []) {
+    files[`OEBPS/${font.href}`] = font.bytes;
   }
   return zipSync(files, { level: 9 });
 }
