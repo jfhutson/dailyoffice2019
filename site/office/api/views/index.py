@@ -551,6 +551,28 @@ class Confession(Module):
         )
 
 
+def uses_daily_examen(settings, office):
+    """Whether the reader's Daily Examen setting replaces the confession at this office.
+
+    office is "evening_prayer" or "compline"; the setting is "off", one of those, or "both".
+    """
+    choice = settings.get("daily_examen", "off")
+    return choice == "both" or choice == office
+
+
+class DailyExamen(Module):
+    """A daily examen in place of the Confession of Sin at Evening Prayer or Compline.
+
+    Compiled by Fr. Ben Jefferies (St. Bernard Breviary), as published at
+    https://anglicancompass.com/a-daily-examen/.
+    """
+
+    name = "Daily Examen"
+
+    def get_lines(self):
+        return [Line("Daily Examen", "heading")] + self._ftl("daily_examen")
+
+
 class Preces(Module):
     name = "Preces"
     opens_with_drop_cap = True
@@ -2548,7 +2570,7 @@ class EveningPrayer(Office):
         litany = EPGreatLitany(self)
         modules = [
             EPOpeningSentence(self),
-            Confession(self),
+            DailyExamen(self) if uses_daily_examen(self.settings, "evening_prayer") else Confession(self),
             Preces(self),
             EPInvitatory(self),
             EPPsalms(self),
@@ -3188,7 +3210,7 @@ class Compline(Office):
     def get_modules(self):
         return [
             ComplineOpeningSentence(self),
-            ComplineConfession(self),
+            DailyExamen(self) if uses_daily_examen(self.settings, "compline") else ComplineConfession(self),
             ComplineInvitatory(self),
             ComplinePsalms(self),
             ComplineScripture(self),
@@ -5013,6 +5035,11 @@ SETTING_UI_METADATA = {
         "ui_category": "Prayer",
         "ui_priority": 200,
         "ui_keywords": ["priest", "lay", "deacon"],
+    },
+    "daily_examen": {
+        "ui_category": "Prayer",
+        "ui_priority": 205,
+        "ui_keywords": ["examen", "evening prayer", "compline", "confession", "examination of conscience"],
     },
     "morning_prayer_invitatory": {
         "ui_category": "Prayer",

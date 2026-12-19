@@ -151,6 +151,17 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 200,
     keywords: ['priest', 'lay', 'deacon'],
   },
+  daily_examen: {
+    category: 'Prayer',
+    priority: 205,
+    keywords: [
+      'examen',
+      'evening prayer',
+      'compline',
+      'confession',
+      'examination of conscience',
+    ],
+  },
   morning_prayer_invitatory: {
     category: 'Prayer',
     priority: 210,
