@@ -132,6 +132,20 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 260,
     keywords: ['additional collects', 'fixed', 'rotating'],
   },
+  saint_aelfric_customary: {
+    category: 'Prayer',
+    priority: 265,
+    keywords: [
+      'aelfric',
+      'customary',
+      'opening sentences',
+      'gloria patri',
+      'prayer for mission',
+      'occasional prayers',
+      'midday',
+      'compline',
+    ],
+  },
   pandemic_prayers: {
     category: 'Prayer',
     priority: 270,

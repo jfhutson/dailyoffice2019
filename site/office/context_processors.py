@@ -414,6 +414,27 @@ minor_settings_dict = [
         ],
     },
     {
+        "title": "Saint Aelfric Customary",
+        "name": "saint_aelfric_customary",
+        "help_text": "Follow the Saint Aelfric Customary where the Prayer Book leaves a choice and no other setting covers it.",
+        "options": [
+            {
+                "value": "off",
+                "hide": [],
+                "show": [],
+                "heading": "Off",
+                "text": "Each office as the Prayer Book and the other settings have it",
+            },
+            {
+                "value": "on",
+                "hide": [],
+                "show": [],
+                "heading": "On",
+                "text": "Opening sentences by the day and season, the Gloria Patri after each psalm, the Prayer for Mission by the day of the week and the Occasional Prayers in a two-week cycle at Morning and Evening Prayer; one collect by the day at Midday Prayer; and the Customary's psalms, readings and collects at Compline",
+            },
+        ],
+    },
+    {
         "title": "Prayers in the Time of Pandemic",
         "name": "pandemic_prayers",
         "help_text": "Include a rotating set of collects for the duration of this pandemic",
