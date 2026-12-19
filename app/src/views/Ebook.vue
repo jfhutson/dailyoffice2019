@@ -120,6 +120,7 @@ import {
   planBook,
   seasonDates,
 } from '@/helpers/ebook';
+import { loadReadingFace } from '@/helpers/ebookFonts';
 import { monthUrl } from '@/offline/urls';
 import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
@@ -272,6 +273,10 @@ async function build() {
           loadFont('ShawWoodcut.ttf'),
         ])
       : [null, null];
+    // The typeface chosen under Display, embedded so the book keeps it.
+    const readingFace = await loadReadingFace(displayState.readingFont).catch(
+      () => null
+    );
     const bytes = buildEpub({
       title: `The Daily Office: ${chosenSeason.title}`,
       subtitle: `${seasonDates(chosenSeason)}. From the Book of Common Prayer (2019)`,
@@ -281,6 +286,7 @@ async function build() {
       language,
       initialsFont,
       woodcutFont,
+      readingFace,
     });
     book.value = {
       bytes,
