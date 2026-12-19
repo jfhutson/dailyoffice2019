@@ -156,10 +156,9 @@ INVITATORIES = [
         "english_name": "The Canticle of the Martyred",
         "category": "invitatory",
         "suggested": ["Holy days of martyrs"],
-        "gloria": True,
         "notes": [
-            "From the 1662 Prayer Book's form of prayer for January 30. The Saint Aelfric Customary appoints it, "
-            "without an antiphon, on the holy days of martyrs."
+            "The Saint Aelfric Customary's rendering of the hymn in the 1662 Prayer Book's form of prayer for "
+            "January 30. The Customary appoints it, without an antiphon, on the holy days of martyrs."
         ],
     },
     {

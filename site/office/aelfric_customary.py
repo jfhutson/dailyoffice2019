@@ -7,8 +7,8 @@ office/canticles.py), the Morning Prayer Invitatory and the Great Litany Ending.
 Everything else it directs is under one switch, the ``saint_aelfric_customary``
 setting, for all the offices:
 
-Under the Morning Prayer Invitatory's choice, the Canticle of the Martyred (from the 1662 Prayer Book's form for
-January 30) is the invitatory, without an antiphon, on the holy days of martyrs (MARTYRS_FEASTS).
+Under the Morning Prayer Invitatory's choice, the Canticle of the Martyred (the Customary's rendering of the hymn
+in the 1662 Prayer Book's form for January 30) is the invitatory, without an antiphon, on the holy days of martyrs (MARTYRS_FEASTS).
 
 Morning Prayer
 - The Athanasian Creed in place of the Apostles' Creed on the feasts of ATHANASIAN_FEASTS.

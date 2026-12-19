@@ -668,12 +668,13 @@ class AthanasianCreedAndMartyrsTests(SimpleTestCase):
         self.assertEqual(len(creed), 84)  # 42 verses, in halves
         self.assertEqual(creed[0]["content"], "Whosoever will be saved, *")
         self.assertEqual(creed[-1]["content"], "which except a man believe faithfully, he cannot be saved.")
-        canticle = verses("canticle_martyred")
-        self.assertEqual(len(canticle), 64)  # 32 verses
-        self.assertEqual(canticle[0]["content"], "Righteous art thou, O Lord *")
-        self.assertEqual(file_to_lines("canticle_martyred")[-1]["line_type"], "citation")
-        for line in creed[::2] + canticle[::2]:
+        for line in creed[::2]:
             self.assertTrue(line["content"].endswith(" *"), line["content"])
+        canticle = verses("canticle_martyred")
+        self.assertEqual(len([line for line in canticle if line["content"].endswith(" *")]), 33)  # with the Gloria
+        self.assertEqual(canticle[0]["content"], "Righteous are you, O LORD, *")
+        self.assertEqual(canticle[-1]["content"], "world without end. Amen.")
+        self.assertEqual(file_to_lines("canticle_martyred")[-1]["line_type"], "citation")
 
 
 def module(cls, office_class, settings, calendar_day):
@@ -725,10 +726,10 @@ class CanticleOfTheMartyredTests(SimpleTestCase):
     def test_on_a_martyrs_feast_without_an_antiphon(self):
         lines = self.invitatory(aelfric_customary.AELFRIC).get_lines()
         contents = [line["content"] for line in lines]
-        self.assertEqual(contents[0], "The Canticle of the Martyred")
+        self.assertEqual(contents[0], "Canticle of the Martyred")
         self.assertNotIn("The Lord is glorious in his saints:", contents)
-        # The Gloria Patri, then the citation.
-        self.assertTrue(contents[-3].startswith("Glory be to the Father"))
+        # Its Gloria Patri, then the citation.
+        self.assertTrue(contents[-4].startswith("Glory be to the Father"))
         self.assertEqual(lines[-1]["line_type"], "citation")
 
     def test_only_under_the_customary(self):
@@ -748,6 +749,5 @@ class CanticleOfTheMartyredTests(SimpleTestCase):
         library = canticle_library()
         entry = next(entry for entry in library["canticles"] if entry["slug"] == "canticle-of-the-martyred")
         self.assertEqual(entry["category"], "invitatory")
-        self.assertTrue(entry["gloria"])
-        self.assertTrue(entry["citation"].startswith("Psalm 119:137"))
-        self.assertTrue(entry["texts"]["traditional"][-1]["content"].startswith("as it was in the beginning"))
+        self.assertTrue(entry["citation"].startswith("Ps. 119:137"))
+        self.assertEqual(entry["texts"]["traditional"][-1]["content"], "world without end. Amen.")
