@@ -164,6 +164,7 @@
 <script>
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
+import { withDailyExamen } from '@/helpers/dailyExamenFallback';
 // @ is an alias to /src
 import { defineAsyncComponent } from 'vue';
 import Loading from '@/components/Loading.vue';
@@ -449,8 +450,14 @@ export default {
       this.setDocumentTitle();
       this.modules = data.data.modules;
       // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
-      // helpers/kjvParagraphsFallback.js).
+      // helpers/kjvParagraphsFallback.js, helpers/dailyExamenFallback.js).
       const apiUrl = import.meta.env.VITE_API_URL;
+      const examen = withDailyExamen(this.modules, {
+        office: this.serviceType === 'office' ? this.office : null,
+        settings,
+        available: this.$store.state.availableSettings,
+      });
+      if (examen) this.modules = examen;
       withLectionary1979(this.modules, {
         office: this.serviceType === 'office' ? this.office : null,
         date: this.calendarDate,
@@ -467,7 +474,14 @@ export default {
           return broken || modules;
         })
         .then((modules) => {
-          if (modules && current()) this.modules = modules;
+          if (!modules || !current()) return;
+          const office = this.serviceType === 'office' ? this.office : null;
+          this.modules =
+            withDailyExamen(modules, {
+              office,
+              settings,
+              available: this.$store.state.availableSettings,
+            }) || modules;
         });
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);

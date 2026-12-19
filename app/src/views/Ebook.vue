@@ -125,6 +125,7 @@ import { pictureLoader } from '@/helpers/ebookPictures';
 import { monthUrl } from '@/offline/urls';
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
+import { withDailyExamen } from '@/helpers/dailyExamenFallback';
 import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
 import { displayState } from '@/helpers/displayPreferences';
@@ -263,11 +264,18 @@ async function build() {
           available: store.state.availableSettings,
           calendarDay: data?.calendar_day,
         });
-        const modules =
+        const paragraphs =
           (await withKjvParagraphs(lectionary || data?.modules, {
             settings,
             apiUrl,
           })) || lectionary;
+        // helpers/dailyExamenFallback.js
+        const modules =
+          withDailyExamen(paragraphs || data?.modules, {
+            office: item.serviceType === 'office' ? item.office : null,
+            settings,
+            available: store.state.availableSettings,
+          }) || paragraphs;
         return modules ? { ...data, modules } : data;
       },
       // Each day opens with its saints' pictures, embedded in the book.

@@ -1,5 +1,5 @@
 /* global process */
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, searchForWorkspaceRoot } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import path from 'path';
 import fs from 'fs';
@@ -99,6 +99,14 @@ export default defineConfig({
   server: {
     port: 5176,
     strictPort: true,
+    fs: {
+      // TEST SITE ONLY (helpers/dailyExamenFallback.js reads the server's
+      // examen text with ?raw, which Vite serves only from allowed folders).
+      allow: [
+        searchForWorkspaceRoot(process.cwd()),
+        path.resolve(process.cwd(), '../site/office/api/texts'),
+      ],
+    },
   },
   plugins: [vue(), offlineServiceWorker()],
   build: {
