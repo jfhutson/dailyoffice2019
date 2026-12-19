@@ -9,7 +9,9 @@
 
   - The texts the server keeps in code (opening sentences, invitatory
     antiphons, the Midday and Compline collects, Compline's printed readings)
-    come from aelfricCustomaryData.json, exported from those server classes.
+    come from aelfricCustomaryData.json, exported from those server classes,
+    and so do the Athanasian Creed and the Canticle of the Martyred, which the
+    live server doesn't have.
   - The canticles are the live server's REC 2011 rotation, asked for again,
     with the Customary's two differences; the Litany is asked for again with
     the ending the Customary appoints.
@@ -45,13 +47,13 @@ const SWITCH = {
     [
       'On',
       'on',
-      'At Morning and Evening Prayer, opening sentences by the day and season, the Gloria Patri after each psalm, the Prayer for Mission by the day of the week, and the Occasional Prayers in a two-week cycle; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of psalms, readings and collects',
+      'At Morning and Evening Prayer, opening sentences by the day and season, the Gloria Patri after each psalm, the Prayer for Mission by the day of the week, and the Occasional Prayers in a two-week cycle; at Morning Prayer, the Athanasian Creed on the feasts that keep it; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of psalms, readings and collects',
     ],
   ],
 };
 const CHOICES = {
   canticle_rotation: `The Seasonal Rotation as the ${LINK} keeps it: the Te Deum on Sundays, feasts, Christmastide and Maundy Thursday, and the Nunc dimittis at Evening Prayer except on weekdays of Advent, Lent, Epiphany and after Trinity`,
-  morning_prayer_invitatory: `As the ${LINK} directs: the Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, the Jubilate when Psalm 95 is appointed, the Pascha nostrum in Easter Week, and an antiphon only on Sundays and holy days`,
+  morning_prayer_invitatory: `As the ${LINK} directs: the Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, the Jubilate when Psalm 95 is appointed, the Pascha nostrum in Easter Week, the Canticle of the Martyred on the holy days of martyrs, and an antiphon only on Sundays and holy days`,
   great_litany_ending: `As the ${LINK} directs: the Supplication on Fridays, and on other days but Wednesday in Advent, Lent, and on Ember and Rogation Days`,
 };
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -385,6 +387,52 @@ export function antiphon(cal) {
   if (number <= 20) return 'worship';
   return 'mercy';
 }
+
+// Whether Morning Prayer's principal commemoration is a feast whose name matches.
+const primaryFeastMatches = (cal, patterns) =>
+  isFeast(cal) && patterns.some((pattern) => pattern.test(cal.primary.name));
+
+// ATHANASIAN_FEASTS: the Athanasian Creed in place of the Apostles' Creed.
+const ATHANASIAN_FEASTS = [
+  /Christmas Day/,
+  /^The Epiphany/,
+  /\bMatthias\b/,
+  /Easter Day/,
+  /^Ascension Day/,
+  /Day of Pentecost/,
+  /Trinity Sunday/,
+  /Nativity of (Saint )?John the Baptist/,
+  /\bJames the (Elder|Apostle)/,
+  /\bBartholomew\b/,
+  /\bMatthew, Apostle/,
+  /\bSimon and (Saint )?Jude\b/,
+  /\bAndrew the Apostle/,
+];
+export const athanasianCreed = (cal) =>
+  primaryFeastMatches(cal, ATHANASIAN_FEASTS);
+
+// MARTYRS_FEASTS: the holy days of martyrs, with the Canticle of the Martyred.
+const MARTYRS_FEASTS = [
+  /\bStephen, Deacon and Martyr/,
+  /\bHoly Innocents\b/,
+  /\bMatthias\b/,
+  /\bMark the Evangelist/,
+  /\bPhilip and (Saint )?James\b/,
+  /\bBarnabas\b/,
+  /\bPeter and (Saint )?Paul\b/,
+  /\bJames the (Elder|Apostle)/,
+  /\bBartholomew\b/,
+  /\bMatthew, Apostle/,
+  /\bJames of Jerusalem/,
+  /\bSimon and (Saint )?Jude\b/,
+  /\bAndrew the Apostle/,
+  /\bThomas the Apostle/,
+];
+export const martyrsFeast = (cal) => primaryFeastMatches(cal, MARTYRS_FEASTS);
+
+// MPInvitatory.martyrs_canticle: not in Easter Week.
+export const martyrsCanticle = (cal) =>
+  !/Easter Day|Easter Week/.test(cal.primary.name) && martyrsFeast(cal);
 
 // AelfricCanticleTable (office/canticles.py): where it differs from REC 2011.
 export const teDeumInstead = (cal) => cal.primary.name === 'Maundy Thursday';
@@ -747,7 +795,20 @@ async function additionalCollectLines(lines, office, cal, settings, apiUrl) {
 
 const VENITE_RUBRIC = /^The following verses may be omitted/;
 
+// Lines exported from the server (aelfricCustomaryData.json), shaped as the API sends them.
+const exported = (lines) =>
+  lines.map((l) =>
+    line(l.content, l.line_type, {
+      indented: l.indented,
+      extra_space_before: !!l.extra_space_before,
+    })
+  );
+
 function invitatoryLines(lines, cal, settings) {
+  if (martyrsCanticle(cal)) {
+    const style = traditional(settings) ? 'traditional' : 'contemporary';
+    return exported(data.canticleMartyred[style]);
+  }
   const heading = lines[0]?.content || '';
   if (!/^Venite|^Jubilate/i.test(heading)) return lines;
   const head = lines.slice(0, 3);
@@ -925,6 +986,12 @@ export async function withAelfricCustomary(modules, ctx) {
         const table =
           office === 'morning_prayer' ? data.mpSentences : data.epSentences;
         if (table[key]) lines = sentenceLines(lines, table[key], settings);
+      } else if (
+        office === 'morning_prayer' &&
+        module.name === "The Apostle's Creed" &&
+        athanasianCreed(cal)
+      ) {
+        lines = exported(data.athanasianCreed);
       } else if (daily && module.name === 'Psalms') {
         lines = withPsalmGlorias(lines);
       } else if (daily && module.name === 'Additional Collects') {

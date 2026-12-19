@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  athanasianCreed,
   calendarDate,
   keepsEve,
+  martyrsCanticle,
+  martyrsFeast,
   plainText,
   serverHasCustomary,
   trimmed,
@@ -583,5 +586,97 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
     expect(
       contents(out[0].lines).filter((c) => c.startsWith('Psalm '))
     ).toEqual(['Psalm 91', 'Psalm 134']);
+  });
+});
+
+describe('Saint Aelfric Customary stand-in: the Athanasian Creed and the Canticle of the Martyred', () => {
+  const venite = [
+    l('Venite', 'heading'),
+    l('O Come', 'subheading'),
+    l('Officiant and People, all standing', 'rubric'),
+    l('', 'spacer'),
+    l('O come, let us sing unto the Lord; *'),
+  ];
+  const apostles = [l("The Apostles' Creed", 'heading'), l('I believe in God')];
+  const run = async (day, settings) =>
+    Object.fromEntries(
+      (
+        await withAelfricCustomary(
+          [
+            { name: 'Invitatory', lines: venite },
+            { name: "The Apostle's Creed", lines: apostles },
+          ],
+          context('morning_prayer', day, settings)
+        )
+      ).map((m) => [m.name, contents(m.lines)])
+    );
+  const andrew = calendarDay(
+    '2027-11-30',
+    'Advent',
+    commemoration('Andrew the Apostle', 'HOLY_DAY', 4)
+  );
+  const both = {
+    saint_aelfric_customary: 'on',
+    morning_prayer_invitatory: 'aelfric',
+  };
+
+  it('Saint Andrew: the canticle, without an antiphon, and the Athanasian Creed', async () => {
+    const office = await run(andrew, both);
+    const canticle = office.Invitatory;
+    expect(canticle[0]).toBe('The Canticle of the Martyred');
+    expect(canticle[4]).toBe('Righteous art thou, O Lord *');
+    expect(canticle.at(-3)).toMatch(/^Glory be to the Father/);
+    expect(canticle.at(-1)).toMatch(/^Psalm 119:137;/);
+    expect(office["The Apostle's Creed"][0]).toBe('The Athanasian Creed');
+    expect(office["The Apostle's Creed"][4]).toBe('Whosoever will be saved, *');
+  });
+
+  it('each under its own setting', async () => {
+    const creedOnly = await run(andrew, { saint_aelfric_customary: 'on' });
+    expect(creedOnly.Invitatory[0]).toBe('Venite');
+    expect(creedOnly["The Apostle's Creed"][0]).toBe('The Athanasian Creed');
+    const canticleOnly = await run(andrew, {
+      morning_prayer_invitatory: 'aelfric',
+    });
+    expect(canticleOnly.Invitatory[0]).toBe('The Canticle of the Martyred');
+    expect(canticleOnly["The Apostle's Creed"][0]).toBe("The Apostles' Creed");
+  });
+
+  it('the days', () => {
+    const cal = (name, rank = 'HOLY_DAY') =>
+      calendarDate(
+        calendarDay(
+          '2027-06-01',
+          'Season After Pentecost',
+          commemoration(name, rank, 4)
+        )
+      );
+    expect(
+      athanasianCreed(
+        cal('The Sunday of the Resurrection, or Easter Day', 'PRINCIPAL_FEAST')
+      )
+    ).toBe(true);
+    expect(
+      athanasianCreed(
+        cal('The Nativity of Saint John the Baptist', 'FEAST_OF_OUR_LORD')
+      )
+    ).toBe(true);
+    expect(athanasianCreed(cal('Stephen, Deacon and Martyr'))).toBe(false);
+    expect(martyrsFeast(cal('Stephen, Deacon and Martyr'))).toBe(true);
+    expect(
+      martyrsFeast(
+        cal('Saint Peter and Saint Paul, Apostles', 'OTHER_MAJOR_FEAST')
+      )
+    ).toBe(true);
+    expect(martyrsFeast(cal('John, Apostle and Evangelist'))).toBe(false);
+    expect(martyrsFeast(cal('Luke the Evangelist and Companion of Paul'))).toBe(
+      false
+    );
+    expect(
+      martyrsFeast(cal('Andrew the Apostle', 'OPTIONAL_COMMEMORATION'))
+    ).toBe(false);
+    expect(
+      martyrsCanticle(cal('Thursday in Easter Week', 'PRINCIPAL_FEAST'))
+    ).toBe(false);
   });
 });

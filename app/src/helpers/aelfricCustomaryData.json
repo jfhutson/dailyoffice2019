@@ -368,5 +368,1163 @@
       "traditional": "Be sober, be vigilant, because your adversary the devil, as a roaring lion, walketh about, seeking whom he may devour: whom resist, steadfast in the faith.",
       "citation": "1 PETER 5:8-9"
     }
+  },
+  "athanasianCreed": [
+    {
+      "content": "The Athanasian Creed",
+      "line_type": "heading",
+      "indented": false
+    },
+    {
+      "content": "Quicunque Vult",
+      "line_type": "subheading",
+      "indented": false
+    },
+    {
+      "content": "Officiant and People, all standing",
+      "line_type": "rubric",
+      "indented": false
+    },
+    {
+      "content": "",
+      "line_type": "spacer",
+      "indented": false
+    },
+    {
+      "content": "Whosoever will be saved, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "before all things it is necessary that he hold the Catholic Faith.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "Which Faith except everyone do keep whole and undefiled, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "without doubt he shall perish everlastingly.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "And the Catholic Faith is this: *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "That we worship one God in Trinity, and Trinity in Unity,",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "Neither confounding the Persons, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "nor dividing the Substance.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "For there is one Person of the Father, another of the Son, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and another of the Holy Ghost.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "But the Godhead of the Father, of the Son, and of the Holy Ghost, is all one, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "the Glory equal, the Majesty co-eternal.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "Such as the Father is, such is the Son, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and such is the Holy Ghost.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "The Father uncreate, the Son uncreate, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and the Holy Ghost uncreate.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "The Father incomprehensible, the Son incomprehensible, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and the Holy Ghost incomprehensible.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "The Father eternal, the Son eternal, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and the Holy Ghost eternal.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "And yet they are not three eternals, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "but one eternal.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "As also there are not three incomprehensibles, nor three uncreated, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "but one uncreated, and one incomprehensible.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "So likewise the Father is Almighty, the Son Almighty, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and the Holy Ghost Almighty.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "And yet they are not three Almighties, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "but one Almighty.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "So the Father is God, the Son is God, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and the Holy Ghost is God.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "And yet they are not three Gods, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "but one God.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "So likewise the Father is Lord, the Son Lord, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and the Holy Ghost Lord.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "And yet not three Lords, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "but one Lord.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "For like as we are compelled by the Christian verity *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "to acknowledge every Person by himself to be both God and Lord,",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "So are we forbidden by the Catholic Religion, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "to say, There be three Gods, or three Lords.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "The Father is made of none, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "neither created, nor begotten.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "The Son is of the Father alone, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "not made, nor created, but begotten.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "The Holy Ghost is of the Father and of the Son, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "neither made, nor created, nor begotten, but proceeding.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "So there is one Father, not three Fathers; one Son, not three Sons; *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "one Holy Ghost, not three Holy Ghosts.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "And in this Trinity none is afore, or after other; *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "none is greater, or less than another;",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "But the whole three Persons are co-eternal together *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and co-equal.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "So that in all things, as is aforesaid, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "the Unity in Trinity and the Trinity in Unity is to be worshipped.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "He therefore that will be saved *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "must thus think of the Trinity.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "Furthermore, it is necessary to everlasting salvation *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "that he also believe rightly the Incarnation of our Lord Jesus Christ.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "For the right Faith is, that we believe and confess, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "that our Lord Jesus Christ, the Son of God, is God and Man;",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "God, of the Substance of the Father, begotten before the worlds; *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and Man, of the Substance of his Mother, born in the world;",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "Perfect God and perfect Man, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "of a reasonable soul and human flesh subsisting;",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "Equal to the Father, as touching his Godhead; *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and inferior to the Father, as touching his Manhood.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "Who, although he be God and Man, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "yet he is not two, but one Christ;",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "One, not by conversion of the Godhead into flesh, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "but by taking of the Manhood into God;",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "One altogether; not by confusion of Substance, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "but by unity of Person.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "For as the reasonable soul and flesh is one man, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "so God and Man is one Christ;",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "Who suffered for our salvation, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "descended into hell, rose again the third day from the dead.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "He ascended into heaven, he sitteth on the right hand of the Father, God Almighty, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "from whence he shall come to judge the quick and the dead.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "At whose coming all men shall rise again with their bodies *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and shall give account for their own works.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "And they that have done good shall go into life everlasting; *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "and they that have done evil into everlasting fire.",
+      "line_type": "congregation",
+      "indented": "indent"
+    },
+    {
+      "content": "This is the Catholic Faith, *",
+      "line_type": "congregation",
+      "indented": "hangingIndent"
+    },
+    {
+      "content": "which except a man believe faithfully, he cannot be saved.",
+      "line_type": "congregation",
+      "indented": "indent"
+    }
+  ],
+  "canticleMartyred": {
+    "contemporary": [
+      {
+        "content": "The Canticle of the Martyred",
+        "line_type": "heading",
+        "indented": false
+      },
+      {
+        "content": "Justus es, Domine",
+        "line_type": "subheading",
+        "indented": false
+      },
+      {
+        "content": "Officiant and People, all standing",
+        "line_type": "rubric",
+        "indented": false
+      },
+      {
+        "content": "",
+        "line_type": "spacer",
+        "indented": false
+      },
+      {
+        "content": "Righteous art thou, O Lord *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and just are thy judgements.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Thou art just, O Lord, in all that is brought upon us *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "for thou hast done right, but we have done wickedly.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Nevertheless, our feet were almost gone *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "our treadings had well-nigh slipped.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "For why? we were grieved at the wicked *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "we did also see the ungodly in such prosperity.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "The people stood up, and the rulers took counsel together *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "against the Lord, and against his Anointed.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They cast their heads together with one consent *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and were confederate against him.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "He heard the blasphemy of the multitude, and fear was on every side *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "while they conspired together against him, to take away his life.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They spoke against him with false tongues, and compassed him about with words of hatred *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and fought against him without a cause.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Yea, his own familiar friends, whom he trusted *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "they that eat of his bread laid great wait for him.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They rewarded him evil for good *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "to the great discomfort of his soul.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They took their counsel together, saying, God hath forsaken him *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "persecute him, and take him, for there is none to deliver him.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "The breath of our nostrils, the Anointed of the Lord was taken in their pits *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "of whom we said, Under his shadow we shall be safe.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "The adversary and the enemy entered into the gates of Jerusalem *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "saying, When shall he die, and his name perish?",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Let the sentence of guiltiness proceed against him *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and now that he lieth, let him rise up no more.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "False witnesses also did rise up against him *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "they laid to his charge things that he knew not.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "For the sins of the people, and the iniquities of the priests *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "they shed the blood of the just in the midst of Jerusalem.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "O my soul, come not thou into their secret; unto their assembly, mine honour, be not thou united *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "for in their anger they slew a man.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Even the man of thy right hand *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "the Son of man, whom thou hadst made so strong for thine own self.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "In the sight of the unwise he seemed to die *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and his departure was taken for misery.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They fools counted his life madness, and his end to be without honour *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "but he is in peace.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "For though he was punished in the sight of men *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "yet was his hope full of immortality.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "How is he numbered with the children of God *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and his lot is among the saints!",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "But, O Lord God, to whom vengeance belongeth, thou God, to whom vengeance belongeth *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "be favourable and gracious unto Sion.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Be merciful, O Lord, unto thy people, whom thou hast redeemed *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and lay not innocent blood to our charge.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "O shut not up our souls with sinners *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "nor our lives with the bloodthirsty.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Deliver us from blood-guiltiness, O God, thou that art the God of our salvation *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and our tongues shall sing of thy righteousness.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "For thou art the God that hast no pleasure in wickedness *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "neither shall any evil dwell with thee.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Thou wilt destroy them that speak leasing *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "the Lord abhors both the blood-thirsty and deceitful man.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "O how suddenly do they consume *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "perish, and come to a fearful end!",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Yea, even like a dream, when one awaketh *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "so didst thou make their image to vanish out of the city.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Great and marvellous are thy works, O Lord God Almighty *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "just and true are thy ways, O King of saints!",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Righteous art thou, O Lord *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and just are thy judgements.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Glory be to the Father, and to the Son, and to the Holy Spirit; *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "as it was in the beginning, is now, and ever shall be, world without end. Amen.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Psalm 119:137; Nehemiah 9:33; Psalms 73:2-3, 2:2, 83:5, 31:15, 109:2, 41:9, 35:12, 71:9; Lamentations 4:20, 12; Psalms 41:5, 8, 35:11; Lamentations 4:13; Genesis 49:6; Psalm 80:17; Wisdom 3:2, 5:4, 3:3, 3:4, 5:5; Psalms 94:1, 51:18; Deuteronomy 21:8; Psalms 26:9, 51:14, 5:4, 6, 73:18-19; Revelation 15:3; Psalm 119:137",
+        "line_type": "citation",
+        "indented": false
+      }
+    ],
+    "traditional": [
+      {
+        "content": "The Canticle of the Martyred",
+        "line_type": "heading",
+        "indented": false
+      },
+      {
+        "content": "Justus es, Domine",
+        "line_type": "subheading",
+        "indented": false
+      },
+      {
+        "content": "Officiant and People, all standing",
+        "line_type": "rubric",
+        "indented": false
+      },
+      {
+        "content": "",
+        "line_type": "spacer",
+        "indented": false
+      },
+      {
+        "content": "Righteous art thou, O Lord *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and just are thy judgements.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Thou art just, O Lord, in all that is brought upon us *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "for thou hast done right, but we have done wickedly.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Nevertheless, our feet were almost gone *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "our treadings had well-nigh slipped.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "For why? we were grieved at the wicked *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "we did also see the ungodly in such prosperity.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "The people stood up, and the rulers took counsel together *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "against the Lord, and against his Anointed.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They cast their heads together with one consent *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and were confederate against him.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "He heard the blasphemy of the multitude, and fear was on every side *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "while they conspired together against him, to take away his life.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They spoke against him with false tongues, and compassed him about with words of hatred *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and fought against him without a cause.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Yea, his own familiar friends, whom he trusted *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "they that eat of his bread laid great wait for him.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They rewarded him evil for good *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "to the great discomfort of his soul.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They took their counsel together, saying, God hath forsaken him *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "persecute him, and take him, for there is none to deliver him.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "The breath of our nostrils, the Anointed of the Lord was taken in their pits *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "of whom we said, Under his shadow we shall be safe.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "The adversary and the enemy entered into the gates of Jerusalem *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "saying, When shall he die, and his name perish?",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Let the sentence of guiltiness proceed against him *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and now that he lieth, let him rise up no more.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "False witnesses also did rise up against him *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "they laid to his charge things that he knew not.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "For the sins of the people, and the iniquities of the priests *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "they shed the blood of the just in the midst of Jerusalem.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "O my soul, come not thou into their secret; unto their assembly, mine honour, be not thou united *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "for in their anger they slew a man.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Even the man of thy right hand *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "the Son of man, whom thou hadst made so strong for thine own self.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "In the sight of the unwise he seemed to die *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and his departure was taken for misery.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "They fools counted his life madness, and his end to be without honour *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "but he is in peace.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "For though he was punished in the sight of men *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "yet was his hope full of immortality.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "How is he numbered with the children of God *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and his lot is among the saints!",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "But, O Lord God, to whom vengeance belongeth, thou God, to whom vengeance belongeth *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "be favourable and gracious unto Sion.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Be merciful, O Lord, unto thy people, whom thou hast redeemed *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and lay not innocent blood to our charge.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "O shut not up our souls with sinners *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "nor our lives with the bloodthirsty.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Deliver us from blood-guiltiness, O God, thou that art the God of our salvation *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and our tongues shall sing of thy righteousness.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "For thou art the God that hast no pleasure in wickedness *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "neither shall any evil dwell with thee.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Thou wilt destroy them that speak leasing *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "the Lord abhors both the blood-thirsty and deceitful man.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "O how suddenly do they consume *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "perish, and come to a fearful end!",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Yea, even like a dream, when one awaketh *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "so didst thou make their image to vanish out of the city.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Great and marvellous are thy works, O Lord God Almighty *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "just and true are thy ways, O King of saints!",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Righteous art thou, O Lord *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "and just are thy judgements.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Glory be to the Father, and to the Son, and to the Holy Ghost; *",
+        "line_type": "congregation",
+        "indented": "hangingIndent"
+      },
+      {
+        "content": "as it was in the beginning, is now, and ever shall be, world without end. Amen.",
+        "line_type": "congregation",
+        "indented": "indent"
+      },
+      {
+        "content": "Psalm 119:137; Nehemiah 9:33; Psalms 73:2-3, 2:2, 83:5, 31:15, 109:2, 41:9, 35:12, 71:9; Lamentations 4:20, 12; Psalms 41:5, 8, 35:11; Lamentations 4:13; Genesis 49:6; Psalm 80:17; Wisdom 3:2, 5:4, 3:3, 3:4, 5:5; Psalms 94:1, 51:18; Deuteronomy 21:8; Psalms 26:9, 51:14, 5:4, 6, 73:18-19; Revelation 15:3; Psalm 119:137",
+        "line_type": "citation",
+        "indented": false
+      }
+    ]
   }
 }
