@@ -250,7 +250,8 @@ EP_OCCASIONAL = {
 
 def advent_sunday(year):
     christmas = Date(year, 12, 25)
-    return christmas - timedelta(days=(christmas.weekday() + 1) % 7 + 21)
+    # The fourth Sunday before Christmas: three weeks before the last Sunday before it (a week back from a Sunday).
+    return christmas - timedelta(days=christmas.weekday() + 1 + 21)
 
 
 def week_of_cycle(date):
