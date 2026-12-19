@@ -150,6 +150,19 @@ INVITATORIES = [
         "notes": [],
     },
     {
+        "slug": "canticle-of-the-martyred",
+        "file": "canticle_martyred",
+        "latin_name": "Justus es, Domine",
+        "english_name": "The Canticle of the Martyred",
+        "category": "invitatory",
+        "suggested": ["Holy days of martyrs"],
+        "gloria": True,
+        "notes": [
+            "From the 1662 Prayer Book's form of prayer for January 30. The Saint Aelfric Customary appoints it, "
+            "without an antiphon, on the holy days of martyrs."
+        ],
+    },
+    {
         "slug": "phos-hilaron",
         "file": "phos_hilaron",
         "latin_name": "Phos Hilaron",
@@ -290,6 +303,7 @@ INVITATORY_ROTATIONS = [
         "antiphon only on Sundays and holy days.",
         "appointments": [
             {"when": "Easter Week", "canticles": ["pascha-nostrum"]},
+            {"when": "Holy days of martyrs", "canticles": ["canticle-of-the-martyred"]},
             {
                 "when": "Advent, Lent, Ember Days, and Fridays outside Christmas and Easter (verses 1 to 11)",
                 "canticles": ["venite"],
@@ -468,7 +482,7 @@ def _title_case(text):
 def _canticle_entries():
     entries = []
     for invitatory in INVITATORIES:
-        texts, citation = _texts(invitatory["file"], gloria=False)
+        texts, citation = _texts(invitatory["file"], gloria=invitatory.get("gloria", False))
         entries.append(
             {
                 "slug": invitatory["slug"],
@@ -477,7 +491,7 @@ def _canticle_entries():
                 "citation": citation,
                 "category": invitatory["category"],
                 "suggested": invitatory["suggested"],
-                "gloria": False,
+                "gloria": invitatory.get("gloria", False),
                 "notes": invitatory["notes"],
                 "texts": texts,
             }

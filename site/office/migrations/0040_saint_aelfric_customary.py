@@ -24,9 +24,9 @@ OPTIONS = [
         "On",
         "on",
         "At Morning and Evening Prayer, opening sentences by the day and season, the Gloria Patri after each psalm, "
-        "the Prayer for Mission by the day of the week, and the Occasional Prayers in a two-week cycle; at Midday "
-        "Prayer, one collect by the day of the week; at Compline, its weekly rotation of psalms, readings and "
-        "collects",
+        "the Prayer for Mission by the day of the week, and the Occasional Prayers in a two-week cycle; at Morning "
+        "Prayer, the Athanasian Creed on the feasts that keep it; at Midday Prayer, one collect by the day of the "
+        "week; at Compline, its weekly rotation of psalms, readings and collects",
     ),
 ]
 # Shown right below this setting.
@@ -47,7 +47,8 @@ CHOICES = {
         "As the "
         + LINK
         + " directs: the Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, the Jubilate "
-        "when Psalm 95 is appointed, the Pascha nostrum in Easter Week, and an antiphon only on Sundays and holy days",
+        "when Psalm 95 is appointed, the Pascha nostrum in Easter Week, the Canticle of the Martyred on the holy days "
+        "of martyrs, and an antiphon only on Sundays and holy days",
     ),
     "great_litany_ending": (
         "Saint Aelfric Customary",

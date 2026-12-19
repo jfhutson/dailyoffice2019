@@ -7,6 +7,12 @@ office/canticles.py), the Morning Prayer Invitatory and the Great Litany Ending.
 Everything else it directs is under one switch, the ``saint_aelfric_customary``
 setting, for all the offices:
 
+Under the Morning Prayer Invitatory's choice, the Canticle of the Martyred (from the 1662 Prayer Book's form for
+January 30) is the invitatory, without an antiphon, on the holy days of martyrs (MARTYRS_FEASTS).
+
+Morning Prayer
+- The Athanasian Creed in place of the Apostles' Creed on the feasts of ATHANASIAN_FEASTS.
+
 Morning and Evening Prayer
 - Opening sentences: the season's sentence on Sundays and holy days, three
   sentences by the day of the week otherwise, with their own on Ember and
@@ -333,6 +339,65 @@ def antiphon(calendar_date):
     if number <= 20:
         return "worship"
     return "mercy"
+
+
+def _primary_feast_matches(calendar_date, patterns):
+    """Whether the day's principal commemoration at Morning Prayer is a feast whose name matches a pattern."""
+    commemoration = calendar_date.primary
+    if not commemoration or not is_feast(calendar_date):
+        return False
+    return any(re.search(pattern, commemoration.name) for pattern in patterns)
+
+
+# The feasts on which the Athanasian Creed is said at Morning Prayer in place of the Apostles' Creed: the 1662
+# Prayer Book's list, names as both calendars give them.
+ATHANASIAN_FEASTS = (
+    r"Christmas Day",
+    r"^The Epiphany",
+    r"\bMatthias\b",
+    r"Easter Day",
+    r"^Ascension Day",
+    r"Day of Pentecost",
+    r"Trinity Sunday",
+    r"Nativity of (Saint )?John the Baptist",
+    r"\bJames the (Elder|Apostle)",
+    r"\bBartholomew\b",
+    r"\bMatthew, Apostle",
+    r"\bSimon and (Saint )?Jude\b",
+    r"\bAndrew the Apostle",
+)
+
+
+def athanasian_creed(calendar_date):
+    """Whether Morning Prayer says the Athanasian Creed in place of the Apostles' Creed."""
+    return _primary_feast_matches(calendar_date, ATHANASIAN_FEASTS)
+
+
+# The holy days of martyrs, on which the Canticle of the Martyred is the invitatory: those whose saints the Church
+# has long held to have died for the faith. Not Saint John (who died in old age), Saint Luke (the tradition is
+# divided), the Confession of Saint Peter or the Conversion of Saint Paul (not their deaths), or the Nativity of
+# Saint John the Baptist (his birth).
+MARTYRS_FEASTS = (
+    r"\bStephen, Deacon and Martyr",
+    r"\bHoly Innocents\b",
+    r"\bMatthias\b",
+    r"\bMark the Evangelist",
+    r"\bPhilip and (Saint )?James\b",
+    r"\bBarnabas\b",
+    r"\bPeter and (Saint )?Paul\b",
+    r"\bJames the (Elder|Apostle)",
+    r"\bBartholomew\b",
+    r"\bMatthew, Apostle",
+    r"\bJames of Jerusalem",
+    r"\bSimon and (Saint )?Jude\b",
+    r"\bAndrew the Apostle",
+    r"\bThomas the Apostle",
+)
+
+
+def martyrs_feast(calendar_date):
+    """Whether the day is the holy day of a martyr, at Morning Prayer."""
+    return _primary_feast_matches(calendar_date, MARTYRS_FEASTS)
 
 
 # Compline. Python's weekday(): Monday is 0, Sunday 6.
