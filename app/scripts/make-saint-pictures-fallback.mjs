@@ -172,26 +172,34 @@ for (const ids of chunks(allIds)) {
     languages: 'en',
   });
   for (const [qid, entity] of Object.entries(data.entities || {})) {
-    const claim = (entity.claims?.P18 || []).find(
-      (c) => c.rank !== 'deprecated' && c.mainsnak?.datavalue?.value
+    // Best first: preferred images, then normal ones; deprecated ones never count.
+    const claims = entity.claims?.P18 || [];
+    const ranked = ['preferred', 'normal'].flatMap((rank) =>
+      claims
+        .filter((c) => (c.rank || 'normal') === rank)
+        .map((c) => c.mainsnak?.datavalue?.value)
+        .filter(Boolean)
     );
     items[qid] = {
       subject: entity.labels?.en?.value || '',
-      file: claim?.mainsnak.datavalue.value || null,
+      files: [...new Set(ranked)],
     };
   }
   await sleep(PAUSE);
 }
 
 // 2. Each file's thumbnail and licence, 50 files a request.
-const fileFor = (entry, qid) =>
-  (entry.files?.[qid] || '').replace(/^File:/, '').trim() || items[qid]?.file;
+// The files an item may show, best first: the one the list chose, or its images.
+const filesFor = (entry, qid) => {
+  const chosen = (entry.files?.[qid] || '').replace(/^File:/, '').trim();
+  return chosen ? [chosen] : items[qid]?.files || [];
+};
 const files = {};
 const allFiles = [
   ...new Set(
-    entries.flatMap((entry) => entry.ids.map((qid) => fileFor(entry, qid)))
+    entries.flatMap((entry) => entry.ids.flatMap((qid) => filesFor(entry, qid)))
   ),
-].filter(Boolean);
+];
 for (const names of chunks(allFiles)) {
   const data = await getJson('https://commons.wikimedia.org/w/api.php', {
     action: 'query',
@@ -219,26 +227,31 @@ const skipped = [];
 for (const entry of entries) {
   const images = [];
   for (const qid of entry.ids) {
-    const fileName = fileFor(entry, qid);
-    const info = fileName && files[fileName];
-    const why = !fileName
-      ? 'no image (P18)'
-      : !info
-        ? `Commons has no file ${fileName}`
-        : '';
-    if (why) {
+    const candidates = filesFor(entry, qid);
+    // The first file that may be shown; if none, the best one's reason.
+    let found = null;
+    let why = candidates.length ? '' : 'no image (P18)';
+    for (const fileName of candidates) {
+      const info = files[fileName];
+      if (!info) {
+        why ||= `Commons has no file ${fileName}`;
+        continue;
+      }
+      const meta = info.extmetadata || {};
+      const [open, license, licenseUrl] = licence(meta);
+      const [title, artist] = describe(meta, fileName);
+      if (!open || (ATTRIBUTION.test(license) && !artist)) {
+        why ||= `${fileName} (${license || 'no licence'})`;
+        continue;
+      }
+      found = { info, license, licenseUrl, title, artist };
+      break;
+    }
+    if (!found) {
       skipped.push(`${entry.name} [${qid}]: ${why}`);
       continue;
     }
-    const meta = info.extmetadata || {};
-    const [open, license, licenseUrl] = licence(meta);
-    const [title, artist] = describe(meta, fileName);
-    if (!open || (ATTRIBUTION.test(license) && !artist)) {
-      skipped.push(
-        `${entry.name} [${qid}]: ${fileName} (${license || 'no licence'})`
-      );
-      continue;
-    }
+    const { info, license, licenseUrl, title, artist } = found;
     images.push({
       url: info.thumburl || info.url,
       subject: items[qid]?.subject || '',
