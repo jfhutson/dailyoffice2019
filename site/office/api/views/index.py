@@ -871,10 +871,8 @@ class MPInvitatory(Module):
         filename = self.get_canticle_filename()
         language_style = self.office.settings["language_style"]
         if filename == "canticle_martyred":
-            # Without an antiphon; the 1662 book ends it with the Gloria Patri, here before its citation.
-            gloria = "gloria_patri_traditional" if language_style == "traditional" else "gloria_patri"
-            canticle = self._ftl(filename)
-            return canticle[:-1] + self._ftl(gloria) + canticle[-1:]
+            # The Customary's text, with its own Gloria Patri, and without an antiphon.
+            return self._ftl(filename)
         if language_style == "traditional":
             filename += "_traditional"
         if filename != "pascha_nostrum":
