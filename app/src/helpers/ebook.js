@@ -598,6 +598,14 @@ export function setInitial(doc, p) {
       text: rest.data,
     });
     rest.replaceWith(initial);
+    // Before a woodcut, the cross and the initial float as one, the cross
+    // raised to the block's middle: as two floats side by side, e-readers
+    // set the block lower than the first line.
+    if (woodcut && cross?.getAttribute('class') === 'cross leading') {
+      const set = el(doc, 'span', { className: 'initial-set' });
+      initial.replaceWith(set);
+      set.append(cross, initial);
+    }
     return true;
   }
   return false;
@@ -888,6 +896,12 @@ span.initial, span.cross { font-family: 'Junicode Lombardic', serif; }
 const WOODCUT_FONT_FACE = `/* Woodcut initials traced from Henry Shaw, Alphabets, Numerals & Devices of the Middle Ages (1843). Public domain. */
 @font-face { font-family: 'Shaw Woodcut'; src: url(fonts/ShawWoodcut.ttf) format('truetype'); }
 span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif; font-size: 5.9em; line-height: 0.6; margin: 0.175em 0.15em 0 0; }
+/* A cross and woodcut that float as one (setInitial): the set takes the
+   woodcut's margins (in its own em), and the cross stands on the block's
+   middle line, raised by position, not vertical-align (Kindle). */
+span.initial-set { float: left; line-height: 0; margin: 1.03em 0.885em 0 0; }
+span.initial-set span.initial.woodcut { float: none; margin: 0; }
+p.drop-cap span.initial-set span.cross.leading { float: none; margin: 0 0.25em 0 0; line-height: 0; position: relative; top: -1.7em; }
 `;
 
 const STYLE = `
@@ -924,6 +938,9 @@ span.sc { font-size: 0.78em; }
 .title-page .note { font-size: 0.85em; font-style: italic; margin-top: 2em; }
 nav ol { list-style-type: none; padding-left: 1em; }
 p.drop-cap { text-indent: 0; margin-left: 0; }
+/* A versicle that opens its set keeps its hanging indent, so a wrapped line
+   stays under the words, not under the speaker. */
+p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }
 p.drop-cap::first-line { font-variant: small-caps; }
 span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
 /* The initial that opens the preces is raised: it stands on the line and rises

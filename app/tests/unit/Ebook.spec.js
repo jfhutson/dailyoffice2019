@@ -610,12 +610,45 @@ describe('the sign of the cross in the e-book', () => {
     expect(cross.getAttribute('class')).toBe('cross leading');
     expect(canticle.querySelector('span.initial').textContent).toBe('M');
     expect(canticle.textContent).toMatch(/^✠My soul magnifies the Lord,\s\*$/);
+    // Before a Lombardic initial, each floats on its own.
+    expect(canticle.querySelector('span.initial-set')).toBeNull();
     // Within a versicle, the cross is not the line's first mark.
     const versicle = doc.querySelector('p.versicle');
     expect(versicle.querySelector('span.initial').textContent).toBe('O');
     expect(versicle.querySelector('span.cross').getAttribute('class')).toBe(
       'cross'
     );
+  });
+
+  it('floats a leading cross and a woodcut initial as one', () => {
+    const doc = new DOMParser().parseFromString(
+      officePage(
+        { ...MP, date: new Date(2026, 11, 21) },
+        {
+          modules: [
+            {
+              name: 'Second Canticle',
+              lines: [
+                {
+                  content: 'My soul magnifies the Lord, *',
+                  line_type: 'congregation',
+                  drop_cap: true,
+                },
+              ],
+            },
+          ],
+        },
+        'en',
+        { signOfTheCross: true, dropCaps: true }
+      ).xhtml,
+      'application/xhtml+xml'
+    );
+    const canticle = doc.querySelector('p.drop-cap--woodcut');
+    const set = canticle.querySelector('span.initial-set');
+    expect([...set.children].map((span) => span.getAttribute('class'))).toEqual(
+      ['cross leading', 'initial woodcut']
+    );
+    expect(canticle.textContent).toMatch(/^✠My soul magnifies the Lord,\s\*$/);
   });
 
   it('leaves the pages unmarked with the option off', () => {
