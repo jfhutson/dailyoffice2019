@@ -638,6 +638,39 @@ export function appendLines(doc, body, modules, { dropCaps = false } = {}) {
       }
     });
   });
+  keepWoodcutsWithText(doc, body);
+}
+
+/*
+  A woodcut initial floats three lines deep. Near the foot of a page an
+  e-reader moves a float that does not fit to the next page and leaves the
+  text where it was, so the initial lands below the words it opens. A short
+  opening (a psalm verse) is kept on one page with the lines that follow it,
+  enough to run beside the initial; a long one (a reading's paragraph) keeps
+  its own first three lines together (orphans, in the style sheet).
+*/
+const WOODCUT_KEEP_CHARS = 160;
+
+function keepWoodcutsWithText(doc, root) {
+  root.querySelectorAll('p.drop-cap--woodcut').forEach((p) => {
+    if (p.parentElement?.classList.contains('woodcut-keep')) return;
+    let length = p.textContent.trim().length;
+    const kept = [];
+    for (
+      let next = p.nextElementSibling;
+      next && length < WOODCUT_KEEP_CHARS && kept.length < 3;
+      next = next.nextElementSibling
+    ) {
+      if (next.nodeName.toLowerCase() !== 'p') break;
+      if (/\bdrop-cap\b/.test(next.getAttribute('class') || '')) break;
+      kept.push(next);
+      length += next.textContent.trim().length;
+    }
+    if (!kept.length) return;
+    const keep = el(doc, 'div', { className: 'woodcut-keep' });
+    p.replaceWith(keep);
+    keep.append(p, ...kept);
+  });
 }
 
 // The lines of a module that open a text, as in the app (helpers/dropCap.js).
@@ -705,6 +738,9 @@ span.initial { font-family: 'Junicode Lombardic', serif; }
 const WOODCUT_FONT_FACE = `/* Woodcut initials traced from Henry Shaw, Alphabets, Numerals & Devices of the Middle Ages (1843). Public domain. */
 @font-face { font-family: 'Shaw Woodcut'; src: url(fonts/ShawWoodcut.ttf) format('truetype'); }
 span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif; font-size: 5.9em; line-height: 0.6; margin: 0.175em 0.15em 0 0; }
+/* The woodcut stays on the page with the words beside it (keepWoodcutsWithText). */
+div.woodcut-keep { page-break-inside: avoid; break-inside: avoid; }
+p.drop-cap--woodcut { orphans: 3; }
 `;
 
 const STYLE = `
