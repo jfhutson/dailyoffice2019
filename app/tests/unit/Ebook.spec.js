@@ -493,6 +493,13 @@ describe('drop caps in the e-book', () => {
     const verse = doc.querySelector('p.drop-cap.leader');
     expect(verse.textContent).toContain('he Lord is my shepherd');
     expect(verse.querySelector('sup')).toBeNull();
+    // The psalm's short first line stays on its page with the next one, so
+    // an e-reader cannot push the woodcut below them; the reading has no
+    // next paragraph to keep.
+    const keeps = [...doc.querySelectorAll('div.woodcut-keep')];
+    expect(keeps).toHaveLength(1);
+    expect(keeps[0].firstElementChild).toBe(verse);
+    expect(keeps[0].textContent).toContain('therefore can I lack nothing');
     expect(doc.body.textContent).not.toContain('59');
     expect(doc.querySelector('parsererror')).toBeNull();
   });

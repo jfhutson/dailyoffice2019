@@ -749,6 +749,39 @@ export function appendLines(
       }
     });
   });
+  keepWoodcutsWithText(doc, body);
+}
+
+/*
+  A woodcut initial floats three lines deep. Near the foot of a page an
+  e-reader moves a float that does not fit to the next page and leaves the
+  text where it was, so the initial lands below the words it opens. A short
+  opening (a psalm verse) is kept on one page with the lines that follow it,
+  enough to run beside the initial; a long one (a reading's paragraph) keeps
+  its own first three lines together (orphans, in the style sheet).
+*/
+const WOODCUT_KEEP_CHARS = 160;
+
+function keepWoodcutsWithText(doc, root) {
+  root.querySelectorAll('p.drop-cap--woodcut').forEach((p) => {
+    if (p.parentElement?.classList.contains('woodcut-keep')) return;
+    let length = p.textContent.trim().length;
+    const kept = [];
+    for (
+      let next = p.nextElementSibling;
+      next && length < WOODCUT_KEEP_CHARS && kept.length < 3;
+      next = next.nextElementSibling
+    ) {
+      if (next.nodeName.toLowerCase() !== 'p') break;
+      if (/\bdrop-cap\b/.test(next.getAttribute('class') || '')) break;
+      kept.push(next);
+      length += next.textContent.trim().length;
+    }
+    if (!kept.length) return;
+    const keep = el(doc, 'div', { className: 'woodcut-keep' });
+    p.replaceWith(keep);
+    keep.append(p, ...kept);
+  });
 }
 
 // Text as nodes, with each ✠ in its own span, red, as SignedText.vue sets it.
@@ -902,6 +935,9 @@ span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif;
 span.initial-set { float: left; line-height: 0; margin: 1.03em 0.885em 0 0; }
 span.initial-set span.initial.woodcut { float: none; margin: 0; }
 p.drop-cap span.initial-set span.cross.leading { float: none; margin: 0 0.25em 0 0; line-height: 0; position: relative; top: -1.7em; }
+/* The woodcut stays on the page with the words beside it (keepWoodcutsWithText). */
+div.woodcut-keep { page-break-inside: avoid; break-inside: avoid; }
+p.drop-cap--woodcut { orphans: 3; }
 `;
 
 const STYLE = `
