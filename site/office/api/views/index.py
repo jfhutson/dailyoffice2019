@@ -1658,7 +1658,7 @@ class AdditionalCollects(Module):
 
     def get_occasional_prayers(self):
         """The Saint Aelfric Customary's Occasional Prayers for the day, in its two-week cycle."""
-        if not self.customary_office or not aelfric_customary.uses_customary(self.office.settings):
+        if not self.customary_office or not aelfric_customary.uses_occasional_prayers(self.office.settings):
             return ()
         numbers = aelfric_customary.occasional_prayers(self.customary_office, self.office.date.date)
         prayers = {
@@ -5088,9 +5088,19 @@ SETTING_UI_METADATA = {
             "opening sentences",
             "gloria patri",
             "prayer for mission",
-            "occasional prayers",
             "midday",
             "compline",
+        ],
+    },
+    "aelfric_occasional_prayers": {
+        "ui_category": "Prayer",
+        "ui_priority": 266,
+        "ui_keywords": [
+            "aelfric",
+            "customary",
+            "occasional prayers",
+            "prayer cycle",
+            "two week",
         ],
     },
     "pandemic_prayers": {

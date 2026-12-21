@@ -24,9 +24,9 @@ OPTIONS = [
         "On",
         "on",
         "At Morning and Evening Prayer, opening sentences by the day and season, the Gloria Patri after each psalm, "
-        "the Prayer for Mission by the day of the week, and the Occasional Prayers in a two-week cycle; at Morning "
-        "Prayer, the Athanasian Creed on the feasts that keep it; at Midday Prayer, one collect by the day of the "
-        "week; at Compline, its weekly rotation of psalms, readings and collects",
+        "and the Prayer for Mission by the day of the week; at Morning Prayer, the Athanasian Creed on the feasts "
+        "that keep it; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of "
+        "psalms, readings and collects",
     ),
 ]
 # Shown right below this setting.

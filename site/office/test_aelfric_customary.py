@@ -35,6 +35,24 @@ class ComplineCustomaryChoiceTests(SimpleTestCase):
         self.assertFalse(aelfric_customary.uses_customary({"saint_aelfric_customary": "off"}))
         self.assertTrue(aelfric_customary.uses_customary({"saint_aelfric_customary": "on"}))
 
+    def test_the_occasional_prayer_cycle_is_secondary_and_defaults_off(self):
+        self.assertFalse(aelfric_customary.uses_occasional_prayers({}))
+        self.assertFalse(
+            aelfric_customary.uses_occasional_prayers(
+                {"saint_aelfric_customary": "on", "aelfric_occasional_prayers": "off"}
+            )
+        )
+        self.assertFalse(
+            aelfric_customary.uses_occasional_prayers(
+                {"saint_aelfric_customary": "off", "aelfric_occasional_prayers": "on"}
+            )
+        )
+        self.assertTrue(
+            aelfric_customary.uses_occasional_prayers(
+                {"saint_aelfric_customary": "on", "aelfric_occasional_prayers": "on"}
+            )
+        )
+
 
 class ComplineCustomaryPsalmTests(SimpleTestCase):
     def test_the_weekly_rotation(self):

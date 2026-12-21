@@ -145,11 +145,20 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'customary',
       'opening sentences',
       'gloria patri',
-      'athanasian creed',
       'prayer for mission',
-      'occasional prayers',
       'midday',
       'compline',
+    ],
+  },
+  aelfric_occasional_prayers: {
+    category: 'Prayer',
+    priority: 266,
+    keywords: [
+      'aelfric',
+      'customary',
+      'occasional prayers',
+      'prayer cycle',
+      'two week',
     ],
   },
   pandemic_prayers: {
