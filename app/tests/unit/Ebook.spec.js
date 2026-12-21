@@ -908,3 +908,126 @@ describe('the saints at the head of each day', () => {
     expect(opf).toContain('media-type="image/jpeg"');
   });
 });
+
+describe('my intercessions in the e-book', () => {
+  const PRAYERS = {
+    calendar_day: { primary_feast: 'Thomas the Apostle' },
+    modules: [
+      {
+        name: 'Prayers',
+        lines: [
+          { line_type: 'heading', content: 'The Prayers' },
+          { line_type: 'leader', content: 'Lord, have mercy.' },
+        ],
+      },
+      {
+        name: 'Intercessions',
+        lines: [
+          { line_type: 'speaker', content: 'audio only' },
+          {
+            line_type: 'heading',
+            content: 'Intercessions, Thanksgivings, and Praise',
+          },
+          {
+            line_type: 'rubric',
+            content:
+              'The Officiant may invite the People to offer intercessions and thanksgivings.',
+          },
+          { line_type: 'leader', content: 'A Prayer for Mission' },
+        ],
+      },
+      {
+        name: 'Conclusion',
+        lines: [{ line_type: 'leader', content: 'Let us bless the Lord.' }],
+      },
+    ],
+  };
+  const LIST = [
+    { id: 'a', name: 'Anna', note: 'Healing', days: [], offices: [] },
+    // Mondays only (21 December 2026 is a Monday).
+    { id: 'b', name: 'Benedict', note: '', days: [1], offices: [] },
+    { id: 'c', name: 'Clare', note: '', days: [2], offices: [] },
+    {
+      id: 'd',
+      name: 'Dunstan',
+      note: '',
+      days: [],
+      offices: ['office/evening_prayer'],
+    },
+    { id: 'e', name: 'Edith', days: [], offices: [], answered: '2026-12-01' },
+    { id: 'f', name: 'Felix', days: [], offices: [], expires: '2026-12-20' },
+  ];
+  const monday = { ...MP, date: new Date(2026, 11, 21) };
+
+  it('lists the items due that day in that office, after the invitation', () => {
+    const page = officePage(monday, PRAYERS, 'en', { intercessions: LIST });
+    const doc = parseXhtml(page.xhtml);
+    const section = doc.querySelector('section.my-intercessions');
+    expect(section.querySelector('h3').textContent).toBe('My intercessions');
+    const names = [...section.querySelectorAll('.name')].map(
+      (n) => n.textContent
+    );
+    expect(names).toEqual(['Anna', 'Benedict']);
+    expect(section.querySelector('.note').textContent).toBe('Healing');
+    // Right after the rubric, before the office's own prayers go on.
+    expect(section.previousElementSibling.textContent).toMatch(
+      /^The Officiant may invite/
+    );
+    expect(section.nextElementSibling.textContent).toBe('A Prayer for Mission');
+  });
+
+  it('keeps items chosen for another office to that office', () => {
+    const page = officePage(
+      {
+        ...monday,
+        key: 'office/evening_prayer',
+        office: 'evening_prayer',
+        label: 'Evening Prayer',
+      },
+      PRAYERS,
+      'en',
+      { intercessions: LIST }
+    );
+    const names = [
+      ...parseXhtml(page.xhtml).querySelectorAll('.my-intercessions .name'),
+    ].map((n) => n.textContent);
+    expect(names).toEqual(['Anna', 'Benedict', 'Dunstan']);
+  });
+
+  it('goes at the end of the section before the conclusion without one', () => {
+    const modules = [
+      {
+        name: 'Collects',
+        lines: [
+          { line_type: 'heading', content: 'The Collects' },
+          { line_type: 'leader', content: 'Keep watch, dear Lord.' },
+        ],
+      },
+      PRAYERS.modules[2],
+    ];
+    const page = officePage(
+      { ...monday, key: 'office/compline', office: 'compline' },
+      { modules },
+      'en',
+      { intercessions: LIST }
+    );
+    const section = parseXhtml(page.xhtml).querySelector('.my-intercessions');
+    expect(section.previousElementSibling.textContent).toBe(
+      'Keep watch, dear Lord.'
+    );
+    expect(section.nextElementSibling.textContent).toBe(
+      'Let us bless the Lord.'
+    );
+  });
+
+  it('leaves the list out without one, or with nothing due', () => {
+    const without = parseXhtml(officePage(monday, PRAYERS).xhtml);
+    expect(without.querySelector('.my-intercessions')).toBeNull();
+    const nothingDue = officePage(monday, PRAYERS, 'en', {
+      intercessions: [LIST[2], LIST[4], LIST[5]],
+    });
+    expect(
+      parseXhtml(nothingDue.xhtml).querySelector('.my-intercessions')
+    ).toBeNull();
+  });
+});

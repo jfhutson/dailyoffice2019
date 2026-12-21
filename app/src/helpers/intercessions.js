@@ -329,3 +329,62 @@ if (typeof window !== 'undefined') {
     }
   });
 }
+
+/*
+  Where the list goes in an office (OfficeLines.vue and the e-book): in
+  Intercessions, Thanksgivings, and Praise (Morning and Evening Prayer), right
+  after "The Officiant may invite the People to offer intercessions and
+  thanksgivings"; at the end of the Intercessions of Family Prayer; and after
+  the Great Litany when it is said in their place. Midday Prayer and Compline
+  have no such section; there the list goes after the collects, where the
+  Prayer Book allows free intercessions, that is at the end of the section
+  before the Nunc Dimittis (Compline) or the Dismissal (Midday Prayer).
+*/
+const INTERCESSION_HEADINGS = [
+  'Intercessions, Thanksgivings, and Praise',
+  'Intercessions',
+];
+const LITANY_HEADINGS = ['The Great Litany', 'The Supplication'];
+// Module names, which stay the same in every language.
+const AFTER_COLLECTS_BEFORE = ['Nunc Dimittis', 'Conclusion'];
+const INVITATION =
+  /^The Officiant may invite the People to offer intercessions/;
+
+function headingOf(module) {
+  const heading = (module?.lines || []).find(
+    (line) => line.line_type === 'heading'
+  );
+  return heading ? String(heading.content).trim() : '';
+}
+
+/**
+ * The place for the list among an office's modules: `module`, the index of
+ * the section (-1 when the office has none), and `line`, the index of the line
+ * it follows, counted without the audio's speaker lines (-1 for the end of
+ * the section).
+ */
+export function intercessionsPlace(modules) {
+  const list = Array.isArray(modules) ? modules : [];
+  const headings = list.map(headingOf);
+  let at = headings.findIndex((h) => INTERCESSION_HEADINGS.includes(h));
+  if (at === -1) {
+    at = headings.findLastIndex((h) => LITANY_HEADINGS.includes(h));
+  }
+  if (at === -1) {
+    for (const name of AFTER_COLLECTS_BEFORE) {
+      const next = list.findIndex((module) => module?.name === name);
+      if (next > 0) {
+        at = next - 1;
+        break;
+      }
+    }
+  }
+  if (at === -1) return { module: -1, line: -1 };
+  const line = (list[at].lines || [])
+    .filter((l) => l.line_type !== 'speaker')
+    .findIndex(
+      (l) =>
+        l.line_type === 'rubric' && INVITATION.test(String(l.content).trim())
+    );
+  return { module: at, line };
+}

@@ -34,6 +34,7 @@ import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
 import { saintPortraits } from '@/helpers/saintPortrait';
 import { readingFaceCss } from '@/helpers/ebookFonts';
+import { dueOn, intercessionsPlace } from '@/helpers/intercessions';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
 const XML_NS = 'http://www.w3.org/XML/1998/namespace';
@@ -650,8 +651,18 @@ export function appendLines(
   doc,
   body,
   modules,
-  { dropCaps = false, verseNumbers = true, signOfTheCross = false } = {}
+  {
+    dropCaps = false,
+    verseNumbers = true,
+    signOfTheCross = false,
+    // The reader's own intercessions due in this office (see
+    // helpers/intercessions.js), set where the office page shows them.
+    myIntercessions = [],
+  } = {}
 ) {
+  const place = myIntercessions.length
+    ? intercessionsPlace(modules)
+    : { module: -1, line: -1 };
   const shown = (modules || []).map((module) => {
     const lines = markCrossLines(
       (module.lines || []).filter(
@@ -747,9 +758,32 @@ export function appendLines(
       if (opening?.has(index)) {
         markOpening(doc, body, start, woodcuts[at].has(index));
       }
+      if (at === place.module && index === place.line) {
+        appendMyIntercessions(doc, body, myIntercessions);
+      }
     });
+    if (at === place.module && place.line === -1) {
+      appendMyIntercessions(doc, body, myIntercessions);
+    }
   });
   keepWoodcutsWithText(doc, body);
+}
+
+// The reader's own intercessions, as MyIntercessions.vue shows them.
+function appendMyIntercessions(doc, body, items) {
+  const section = el(doc, 'section', { className: 'my-intercessions' });
+  section.append(el(doc, 'h3', { text: 'My intercessions' }));
+  const list = el(doc, 'ul');
+  for (const item of items) {
+    const li = el(doc, 'li');
+    li.append(el(doc, 'span', { className: 'name', text: item.name }));
+    if (item.note) {
+      li.append(el(doc, 'span', { className: 'note', text: item.note }));
+    }
+    list.append(li);
+  }
+  section.append(list);
+  body.append(section);
 }
 
 /*
@@ -819,7 +853,14 @@ export function officePage(
   item,
   data,
   lang = 'en',
-  { dropCaps = false, verseNumbers = true, signOfTheCross = false } = {}
+  {
+    dropCaps = false,
+    verseNumbers = true,
+    signOfTheCross = false,
+    // The reader's list (helpers/intercessions.js), or none: each page shows
+    // the items due on its day and chosen for its office.
+    intercessions = null,
+  } = {}
 ) {
   const card = data?.calendar_day || {};
   const evening = EVENING_OFFICES.includes(item.office);
@@ -844,6 +885,9 @@ export function officePage(
     dropCaps,
     verseNumbers,
     signOfTheCross,
+    myIntercessions: intercessions
+      ? dueOn(intercessions, item.date, item.key)
+      : [],
   });
   return {
     id: `${isoDate(item.date)}-${item.serviceType}-${item.office}`.replace(
@@ -1003,6 +1047,12 @@ p.drop-cap span.cross.leading { float: left; margin: 0.3em 0.25em 0 0; }
 .saint-pictures figcaption .subject { display: block; font-variant: small-caps; }
 p.saint-name { font-variant: small-caps; letter-spacing: 0.05em; margin: 0.2em 0 0; }
 p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
+.my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; page-break-inside: avoid; }
+.my-intercessions h3 { margin: 0 0 0.3em; text-align: left; font-style: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #a3201d; }
+.my-intercessions ul { list-style-type: none; margin: 0; padding: 0; }
+.my-intercessions li { margin: 0 0 0.3em; }
+.my-intercessions .name { font-weight: bold; }
+.my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
 `;
 
 function escapeXml(text) {
