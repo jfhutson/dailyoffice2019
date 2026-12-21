@@ -4,6 +4,7 @@ from office.api.views import Module, Line
 
 class EPOpeningSentence(Module):
     name = "Opening Sentence"
+    opens_with_drop_cap = True
 
     # The opening sentences, by citation.
     SENTENCES = {
