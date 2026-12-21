@@ -110,7 +110,12 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
   morning_prayer_invitatory: {
     category: 'Prayer',
     priority: 210,
-    keywords: ['venite', 'jubilate', 'pascha nostrum'],
+    keywords: [
+      'venite',
+      'jubilate',
+      'pascha nostrum',
+      'canticle of the martyred',
+    ],
   },
   reading_headings: {
     category: 'Readings',
@@ -131,6 +136,30 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Prayer',
     priority: 260,
     keywords: ['additional collects', 'fixed', 'rotating'],
+  },
+  saint_aelfric_customary: {
+    category: 'Prayer',
+    priority: 265,
+    keywords: [
+      'aelfric',
+      'customary',
+      'opening sentences',
+      'gloria patri',
+      'prayer for mission',
+      'midday',
+      'compline',
+    ],
+  },
+  aelfric_occasional_prayers: {
+    category: 'Prayer',
+    priority: 266,
+    keywords: [
+      'aelfric',
+      'customary',
+      'occasional prayers',
+      'prayer cycle',
+      'two week',
+    ],
   },
   pandemic_prayers: {
     category: 'Prayer',

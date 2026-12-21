@@ -61,6 +61,9 @@ BASE_SETTINGS = {
     "national_holidays": "all",
     "suffrages": "rotating",
     "collects": "rotating",
+    "saint_aelfric_customary": "off",
+    "aelfric_occasional_prayers": "off",
+    "aelfric_occasional_prayers": "off",
     "mp_great_litany": "mp_litany_on",
     "ep_great_litany": "ep_litany_on",
     "general_thanksgiving": "on",
@@ -104,6 +107,8 @@ VARIATIONS = [
     {"morning_prayer_invitatory": "invitatory_rotating"},
     {"reading_length": "abbreviated"},
     {"apocrypha_readings": "alternate"},
+    {"saint_aelfric_customary": "on"},
+    {"saint_aelfric_customary": "on", "aelfric_occasional_prayers": "on"},
 ]
 
 

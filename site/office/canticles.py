@@ -1,4 +1,5 @@
 from django.template.loader import render_to_string
+from churchcal.utils import easter
 
 
 class Canticle(object):
@@ -416,3 +417,44 @@ class REC2011CanticleTable(CanticleRules):
             return thirty_day, sixty_day
 
         return EP2
+
+
+class AelfricCanticleTable(REC2011CanticleTable):
+    """The canticles of the Saint Aelfric Customary (https://saint-aelfric-customary.org/customary-morning-prayer/
+    and /customary-evening-prayer/), the REC 2011 table with these differences:
+
+    - The Te Deum on Maundy Thursday.
+    - The Nunc dimittis on the eve of a holy day, from Maundy Thursday to Holy Saturday, and on weekdays in
+      Christmastide, Eastertide and Whitsun week, where the Customary appoints no other canticle (its canticles
+      for the season after Trinity begin on Trinity Sunday).
+    """
+
+    @staticmethod
+    def _is_holy_day(commemoration):
+        rank = getattr(commemoration, "rank", None)
+        return bool(rank) and rank.precedence_rank in [1, 3] and rank.name != "PRIVILEGED_OBSERVANCE"
+
+    @staticmethod
+    def _from_maundy_thursday(calendar_date):
+        days = (easter(calendar_date.date.year) - calendar_date.date).days
+        return 1 <= days <= 3
+
+    def get_mp_canticle_1(self, calendar_date):
+        if calendar_date.primary.name == "Maundy Thursday":
+            return MP1
+        return super().get_mp_canticle_1(calendar_date)
+
+    def get_ep_canticle_2(self, calendar_date, office_readings):
+        evening = getattr(calendar_date, "primary_evening", None)
+        if evening is not None and self._is_holy_day(evening):
+            return EP2
+        if self._from_maundy_thursday(calendar_date):
+            return EP2
+        if any("Day of Pentecost" in commemoration.name for commemoration in calendar_date.all):
+            return EP2
+        if calendar_date.date.weekday() not in (5, 6) and calendar_date.season.name in [
+            "Christmastide",
+            "Eastertide",
+        ]:
+            return EP2
+        return super().get_ep_canticle_2(calendar_date, office_readings)

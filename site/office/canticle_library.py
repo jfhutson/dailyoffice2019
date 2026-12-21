@@ -20,6 +20,7 @@ from types import SimpleNamespace
 
 from office.api.line import file_to_lines
 from office.canticles import (
+    AelfricCanticleTable,
     BCP1979CanticleTable,
     DefaultCanticles,
     EP1,
@@ -149,6 +150,18 @@ INVITATORIES = [
         "notes": [],
     },
     {
+        "slug": "canticle-of-the-martyred",
+        "file": "canticle_martyred",
+        "latin_name": "Justus es, Domine",
+        "english_name": "The Canticle of the Martyred",
+        "category": "invitatory",
+        "suggested": ["Holy days of martyrs"],
+        "notes": [
+            "The Saint Aelfric Customary's rendering of the hymn in the 1662 Prayer Book's form of prayer for "
+            "January 30. The Customary appoints it, without an antiphon, on the holy days of martyrs."
+        ],
+    },
+    {
         "slug": "phos-hilaron",
         "file": "phos_hilaron",
         "latin_name": "Phos Hilaron",
@@ -215,6 +228,39 @@ ROTATIONS = [
         "rules": BCP1979CanticleTable,
         "notes": [],
     },
+    {
+        "key": "aelfric",
+        "setting_value": "aelfric",
+        "name": "Saint Aelfric Customary",
+        "description": "The Seasonal Rotation as the Saint Aelfric Customary keeps it: the Te Deum on feasts, "
+        "and the Nunc dimittis at Evening Prayer except on weekdays of Advent, Lent, Epiphany and after Trinity.",
+        "rules": AelfricCanticleTable,
+        "notes": [
+            {
+                "slot": "mp1",
+                "text": "The Te Deum is also said on Maundy Thursday; on weekdays that keep the Ascension or "
+                "Pentecost, the Dignus es.",
+                "canticles": ["te-deum", "dignus-es"],
+            },
+            {
+                "slot": "mp2",
+                "text": "On April 29 the Jubilate is said in place of the Benedictus.",
+                "canticles": ["jubilate"],
+            },
+            {
+                "slot": "ep1",
+                "text": "On November 13 the Cantate Domino is said in place of the Magnificat.",
+                "canticles": ["cantate-domino"],
+            },
+            {
+                "slot": "ep2",
+                "text": "The Nunc dimittis is said on the eve of a holy day and from Maundy Thursday to Holy "
+                "Saturday. In Epiphany and after Pentecost, it replaces the Deus misereatur whenever Psalm 67 "
+                "is appointed that evening.",
+                "canticles": ["nunc-dimittis", "deus-misereatur"],
+            },
+        ],
+    },
 ]
 
 INVITATORY_ROTATIONS = [
@@ -247,6 +293,22 @@ INVITATORY_ROTATIONS = [
             {"when": "Easter Week", "canticles": ["pascha-nostrum"]},
             {"when": "Every third day of Eastertide", "canticles": ["pascha-nostrum"]},
             {"when": "Alternating days", "canticles": ["venite", "jubilate"]},
+        ],
+    },
+    {
+        "key": "aelfric",
+        "name": "Saint Aelfric Customary",
+        "description": "The Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, and an "
+        "antiphon only on Sundays and holy days.",
+        "appointments": [
+            {"when": "Easter Week", "canticles": ["pascha-nostrum"]},
+            {"when": "Holy days of martyrs", "canticles": ["canticle-of-the-martyred"]},
+            {
+                "when": "Advent, Lent, Ember Days, and Fridays outside Christmas and Easter (verses 1 to 11)",
+                "canticles": ["venite"],
+            },
+            {"when": "All other days (verses 1 to 7)", "canticles": ["venite"]},
+            {"when": "When Psalm 95 is appointed", "canticles": ["jubilate"]},
         ],
     },
     {
@@ -419,7 +481,7 @@ def _title_case(text):
 def _canticle_entries():
     entries = []
     for invitatory in INVITATORIES:
-        texts, citation = _texts(invitatory["file"], gloria=False)
+        texts, citation = _texts(invitatory["file"], gloria=invitatory.get("gloria", False))
         entries.append(
             {
                 "slug": invitatory["slug"],
@@ -428,7 +490,7 @@ def _canticle_entries():
                 "citation": citation,
                 "category": invitatory["category"],
                 "suggested": invitatory["suggested"],
-                "gloria": False,
+                "gloria": invitatory.get("gloria", False),
                 "notes": invitatory["notes"],
                 "texts": texts,
             }
