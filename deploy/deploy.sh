@@ -9,7 +9,7 @@ set -euo pipefail
 
 TARGET="${1:-all}"
 
-SSH_HOST=root@104.237.147.195
+SSH_HOST="${API_DEPLOY_SSH_TARGET:-root@104.237.147.195}"
 SERVER_REPO=/var/repo/api.dailyoffice2019.com
 SERVER_DIR=/var/www/api.dailyoffice2019.com
 PAGES_PROJECT=dailyoffice2019
@@ -69,7 +69,11 @@ fi
 if [ "$TARGET" != web ]; then
   step "Deploying API"
   git push --force production "$SHA:refs/heads/live"
-  ssh "$SSH_HOST" "git --git-dir=$SERVER_REPO --work-tree=$SERVER_DIR checkout --force $SHA && bash $SERVER_DIR/deploy/server.sh"
+  SERVER_COMMAND="bash $SERVER_DIR/deploy/server.sh"
+  if [ "${API_DEPLOY_USE_SUDO:-false}" = true ]; then
+    SERVER_COMMAND="sudo -n $SERVER_COMMAND"
+  fi
+  ssh "$SSH_HOST" "git --git-dir=$SERVER_REPO --work-tree=$SERVER_DIR checkout --force $SHA && $SERVER_COMMAND"
   code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$API_URL")
   [ "$code" = 200 ] || fail "$API_URL returned $code"
   echo "$API_URL -> 200"

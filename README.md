@@ -669,8 +669,13 @@ does not build from Git. The API commit is pushed to the `production` remote and
 server over SSH. The deploy stops at the first failure and checks that both sites respond.
 
 The GitHub Pages site at `jfhutson.github.io/dailyoffice2019` is a separate build of the frontend. The
-`Deploy GitHub Pages` workflow builds it on every push to `master` and publishes the generated files to
-`gh-pages`; do not edit that branch directly.
+`Deploy GitHub Pages and API` workflow runs on every push to `master`, deploys the API (including database
+migrations) to production, and publishes the generated frontend files to `gh-pages`; do not edit that branch
+directly. The workflow needs `PRODUCTION_DEPLOY_SSH_KEY` and `PRODUCTION_DEPLOY_KNOWN_HOSTS` Actions secrets.
+The `dailyoffice-deploy` server account must be able to update the production bare repository and work tree, and
+must have passwordless sudo permission to run `bash /var/www/api.dailyoffice2019.com/deploy/server.sh`.
+The private key must be installed for that account; pin the server's verified host key in
+`PRODUCTION_DEPLOY_KNOWN_HOSTS`.
 
 Office API responses are cached for 60 seconds (`OFFICE_API_CACHE_SECONDS`), so database edits appear within about a
 minute; admin saves and every deploy (which flushes memcached) clear the cache at once, and
