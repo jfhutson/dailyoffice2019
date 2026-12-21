@@ -112,6 +112,37 @@
   margin-top: 0.15em;
 }
 
+/* Secondary prose paragraphs use a typographic initial instead of a woodcut. */
+:is(#main, .book)
+  :is(.officeHTML, .collect__text)
+  p:not(:first-of-type)
+  > img:first-child,
+:is(#main, .book)
+  .reading:not(.psalm):not(.the_psalm):not(.the_psalms)
+  .readingText
+  p:not(:first-of-type)
+  > img:first-child {
+  display: none;
+}
+
+:is(#main, .book)
+  .collect__text
+  p:not(:first-of-type):not(
+    :has(.versenum, .verse-num, .verse-number, .chapternum, .vnumVis)
+  )::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  color: var(--accent);
+  font-size: 2.4em;
+  font-weight: 600;
+  font-family: 'Junicode Lombardic', var(--font-reading);
+  line-height: 0.85;
+}
+
+:is(#main, .book) .readingText p.drop-cap--lombardic > img:first-child {
+  display: none;
+}
+
 /* Congregational text: semibold, as in the printed book. */
 :is(#main, .book) :is(strong, b) {
   font-weight: 600;
