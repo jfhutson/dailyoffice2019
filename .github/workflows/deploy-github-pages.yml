@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: Deploy GitHub Pages and API
 
 on:
   push:
@@ -10,8 +10,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: true
+  group: master-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -42,6 +42,32 @@ jobs:
         run: |
           find app/dist -type f -name '*.map' -delete
           cp app/dist/index.html app/dist/404.html
+
+      - name: Configure production API deployment
+        env:
+          PRODUCTION_DEPLOY_SSH_KEY: ${{ secrets.PRODUCTION_DEPLOY_SSH_KEY }}
+          PRODUCTION_DEPLOY_KNOWN_HOSTS: ${{ secrets.PRODUCTION_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$PRODUCTION_DEPLOY_SSH_KEY" ]; then
+            echo "::error::Set the PRODUCTION_DEPLOY_SSH_KEY Actions secret."
+            exit 1
+          fi
+          if [ -z "$PRODUCTION_DEPLOY_KNOWN_HOSTS" ]; then
+            echo "::error::Set the PRODUCTION_DEPLOY_KNOWN_HOSTS Actions secret."
+            exit 1
+          fi
+
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$PRODUCTION_DEPLOY_SSH_KEY" > "$HOME/.ssh/production-deploy"
+          chmod 600 "$HOME/.ssh/production-deploy"
+          printf '%s\n' "$PRODUCTION_DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          git remote add production dailyoffice-deploy@104.237.147.195:/var/repo/api.dailyoffice2019.com
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/production-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          API_DEPLOY_SSH_TARGET=dailyoffice-deploy@104.237.147.195 \
+          API_DEPLOY_USE_SUDO=true \
+            deploy/deploy.sh api
 
       - uses: peaceiris/actions-gh-pages@v4
         with:

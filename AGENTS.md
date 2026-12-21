@@ -57,4 +57,4 @@ This project is a full-stack application divided into a modern Vue frontend and 
 - **Explore First**: Use your read and search tools to understand the existing patterns in both `app/` and `site/` before creating new files or modifying existing ones.
 - **Match Style**: Always match the existing coding style of the file you are editing.
 - **Verify**: After making changes, run relevant tests and **always run `pre-commit run`**.
-- **Deploying**: `master` is the only long-lived source branch; deploy production with `make deploy` (see "Deploying" in README.md). GitHub Actions publishes the generated GitHub Pages site to `gh-pages`; do not edit that branch directly.
+- **Deploying**: `master` is the only long-lived source branch; deploy production manually with `make deploy` (see "Deploying" in README.md). GitHub Actions deploys the API and publishes the generated GitHub Pages site to `gh-pages`; do not edit that branch directly.
