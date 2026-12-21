@@ -164,9 +164,12 @@ export function installPwa() {
 
   const register = async () => {
     try {
-      registration = await navigator.serviceWorker.register('/sw.js', {
-        scope: '/',
-      });
+      registration = await navigator.serviceWorker.register(
+        `${import.meta.env.BASE_URL}sw.js`,
+        {
+          scope: import.meta.env.BASE_URL,
+        }
+      );
       lastUpdateCheck = Date.now();
       watchForUpdates(registration);
       if (pwaState.installed) enableBackgroundSync(registration);
