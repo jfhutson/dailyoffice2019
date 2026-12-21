@@ -347,3 +347,80 @@ if (typeof window !== 'undefined') {
     }
   });
 }
+
+/*
+  Where the list goes in an office (OfficeLines.vue and the e-book): in
+  Intercessions, Thanksgivings, and Praise (Morning and Evening Prayer), right
+  after "The Officiant may invite the People to offer intercessions and
+  thanksgivings"; at the end of the Intercessions of Family Prayer; and after
+  the Great Litany when it is said in their place, but before the Prayer of
+  St. John Chrysostom and the Grace that may end it. Midday Prayer and Compline
+  have no such section; there the list goes after the collects, where the
+  Prayer Book allows free intercessions, that is at the end of the section
+  before the Nunc Dimittis (Compline) or the Dismissal (Midday Prayer).
+*/
+
+// Module names, which stay the same in every language.
+const INTERCESSIONS_MODULE = 'Intercessions, Thanksgivings, and Praise';
+const LITANY_MODULE = 'Great Litany';
+const AFTER_COLLECTS_BEFORE = ['Nunc Dimittis', 'Conclusion'];
+// Family Prayer's modules have no names of their own: its section is found by
+// its heading, in each language (site/office/api/translations.py).
+const INTERCESSION_HEADINGS = [
+  'Intercessions, Thanksgivings, and Praise',
+  'Intercessions',
+  'Intercesiones',
+  '代禱',
+];
+const LITANY_HEADINGS = ['The Great Litany', 'The Supplication'];
+// The rubrics that open the closing prayers of the Litany and Supplication,
+// in English and Spanish (there is no Chinese text; the English is used).
+const LITANY_ENDING =
+  /^The Officiant may add other prayers, and may end the Litany|^The Supplication may end here|^El Oficiante puede agregar otras oraciones|^La Súplica puede terminar aquí/;
+
+function headingOf(module) {
+  const heading = (module?.lines || []).find(
+    (line) => line.line_type === 'heading'
+  );
+  return heading ? String(heading.content).trim() : '';
+}
+
+const isIntercessions = (module) =>
+  module?.name === INTERCESSIONS_MODULE ||
+  INTERCESSION_HEADINGS.includes(headingOf(module));
+const isLitany = (module) =>
+  module?.name === LITANY_MODULE || LITANY_HEADINGS.includes(headingOf(module));
+
+/**
+ * The place for the list among an office's modules: `module`, the index of
+ * the section (-1 when the office has none), and `line`, the index of the line
+ * it follows, counted without the audio's speaker lines (-1 for the end of
+ * the section).
+ */
+export function intercessionsPlace(modules) {
+  const list = Array.isArray(modules) ? modules : [];
+  let at = list.findIndex(isIntercessions);
+  // Not findLastIndex, which iPhones lack before iOS 15.4.
+  if (at === -1) at = list.map(isLitany).lastIndexOf(true);
+  if (at === -1) {
+    for (const name of AFTER_COLLECTS_BEFORE) {
+      const next = list.findIndex((module) => module?.name === name);
+      if (next > 0) {
+        at = next - 1;
+        break;
+      }
+    }
+  }
+  if (at === -1) return { module: -1, line: -1 };
+  const lines = (list[at].lines || []).filter((l) => l.line_type !== 'speaker');
+  const rubricAt = (test) =>
+    lines.findIndex(
+      (l) => l.line_type === 'rubric' && test(String(l.content).trim())
+    );
+  // The section's first rubric invites the People to offer intercessions.
+  if (isIntercessions(list[at])) {
+    return { module: at, line: rubricAt(() => true) };
+  }
+  const ending = rubricAt((content) => LITANY_ENDING.test(content));
+  return { module: at, line: ending > 0 ? ending - 1 : -1 };
+}

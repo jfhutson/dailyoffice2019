@@ -38,6 +38,7 @@ import { markPrayerInitials } from '@/helpers/prayerInitials';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
+import { dueOn, intercessionsPlace } from '@/helpers/intercessions';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
 const XML_NS = 'http://www.w3.org/XML/1998/namespace';
@@ -763,8 +764,14 @@ export function appendLines(
     // were fetched (officeInitials).
     blackInitials = false,
     initials = new Map(),
+    // The reader's own intercessions due in this office (see
+    // helpers/intercessions.js), set where the office page shows them.
+    myIntercessions = [],
   } = {}
 ) {
+  const place = myIntercessions.length
+    ? intercessionsPlace(modules)
+    : { module: -1, line: -1 };
   const shown = dropCaps
     ? markInitials(modules, blackInitials, (file) => initials.has(file))
     : (modules || []).map((module) => ({ lines: spokenLines(module) }));
@@ -776,7 +783,7 @@ export function appendLines(
   };
   // Where the lines go: the page, or the block beside a picture.
   let into = body;
-  shown.forEach(({ lines, pictures, openings, woodcuts }) => {
+  shown.forEach(({ lines, pictures, openings, woodcuts }, at) => {
     lines.forEach((line, index) => {
       const picture = pictures?.[index];
       if (picture) {
@@ -865,7 +872,13 @@ export function appendLines(
         const kind = woodcuts.has(index) ? 'woodcut' : null;
         markOpening(doc, into, start, kind, letters);
       }
+      if (at === place.module && index === place.line) {
+        appendMyIntercessions(doc, body, myIntercessions);
+      }
     });
+    if (at === place.module && place.line === -1) {
+      appendMyIntercessions(doc, body, myIntercessions);
+    }
   });
   keepLettersWithText(doc, body);
   keepPicturesWithText(doc, body);
@@ -909,6 +922,23 @@ function appendPictured(doc, body, picture, image, line) {
   block.setAttribute('data-em', em);
   body.append(block);
   return block;
+}
+
+// The reader's own intercessions, as MyIntercessions.vue shows them.
+function appendMyIntercessions(doc, body, items) {
+  const section = el(doc, 'section', { className: 'my-intercessions' });
+  section.append(el(doc, 'h3', { text: 'My intercessions' }));
+  const list = el(doc, 'ul');
+  for (const item of items) {
+    const li = el(doc, 'li');
+    li.append(el(doc, 'span', { className: 'name', text: item.name }));
+    if (item.note) {
+      li.append(el(doc, 'span', { className: 'note', text: item.note }));
+    }
+    list.append(li);
+  }
+  section.append(list);
+  body.append(section);
 }
 
 /*
@@ -1037,7 +1067,13 @@ export function officePage(
   item,
   data,
   lang = 'en',
-  { dropCaps = false, blackInitials = false } = {}
+  {
+    dropCaps = false,
+    blackInitials = false,
+    // The reader's list (helpers/intercessions.js), or none: each page shows
+    // the items due on its day and chosen for its office.
+    intercessions = null,
+  } = {}
 ) {
   const card = data?.calendar_day || {};
   const evening = EVENING_OFFICES.includes(item.office);
@@ -1059,6 +1095,9 @@ export function officePage(
     dropCaps,
     blackInitials,
     initials: data?.initials,
+    myIntercessions: intercessions
+      ? dueOn(intercessions, item.date, item.key)
+      : [],
   });
   return {
     id: `${isoDate(item.date)}-${item.serviceType}-${item.office}`.replace(
@@ -1176,6 +1215,12 @@ span.level.painted { font-size: 2.5em; }
 .pictured-verses p.indent { text-indent: 0; }
 .pictured-verses p.rubric { margin-left: 1.41em; text-indent: -1.41em; }
 .pictured h2, .pictured h3 { text-align: left; margin: 0 0 0.2em 1.2em; text-indent: -1.2em; }
+.my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; page-break-inside: avoid; }
+.my-intercessions h3 { margin: 0 0 0.3em; text-align: left; font-style: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #a3201d; }
+.my-intercessions ul { list-style-type: none; margin: 0; padding: 0; }
+.my-intercessions li { margin: 0 0 0.3em; }
+.my-intercessions .name { font-weight: bold; }
+.my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
 `;
 
 /* The Display option "Initials", in black and white: the woodcuts and capitals

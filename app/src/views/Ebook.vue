@@ -41,6 +41,16 @@
         />
       </fieldset>
 
+      <fieldset v-if="hasIntercessions" class="ebook-prayers" :disabled="busy">
+        <legend class="section-title">My intercessions</legend>
+        <UiCheckbox v-model="withIntercessions" label="Include my list" />
+        <p class="ebook-settings">
+          Each office lists the names due on its day and chosen for it, as the
+          office page does. Anyone who reads the book will see them.
+          <router-link to="/intercessions">Edit my list</router-link>
+        </p>
+      </fieldset>
+
       <p class="ebook-settings">
         Uses your settings
         <span v-if="translation">(the {{ translation }} for the readings)</span
@@ -126,6 +136,7 @@ import { monthUrl } from '@/offline/urls';
 import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
 import { displayState } from '@/helpers/displayPreferences';
+import { intercessions, isExpired } from '@/helpers/intercessions';
 
 // With the Initials setting on, the book embeds the Lombardic capitals and the
 // woodcut initials the app uses, as TrueType, the one format Kindle takes.
@@ -187,6 +198,13 @@ const groups = ['Daily Office', 'Family Prayer'].map((name) => ({
 }));
 const chosen = ref(['office/morning_prayer', 'office/evening_prayer']);
 
+// My intercessions (helpers/intercessions.js): offered when the list has an
+// item still prayed for, and ticked when the office shows the list.
+const hasIntercessions = computed(() =>
+  intercessions.items.some((item) => !item.answered && !isExpired(item))
+);
+const withIntercessions = ref(intercessions.show);
+
 const plannedCount = computed(
   () => (season.value?.days.length || 0) * chosen.value.length
 );
@@ -237,6 +255,11 @@ async function build() {
   // The Initials setting, one for the whole book
   const { dropCaps } = displayState;
   const blackInitials = displayState.initialStyle === 'black';
+  // A copy, so the book is made from the list as it was when started.
+  const bookIntercessions =
+    withIntercessions.value && hasIntercessions.value
+      ? intercessions.items.map((item) => ({ ...item }))
+      : null;
   try {
     await store.dispatch('initializeSettings');
     const settings = { ...(store.state.settings || {}) };
@@ -256,7 +279,11 @@ async function build() {
         : null,
       blackInitials,
       render: (item, data) =>
-        officePage(item, data, undefined, { dropCaps, blackInitials }),
+        officePage(item, data, undefined, {
+          dropCaps,
+          blackInitials,
+          intercessions: bookIntercessions,
+        }),
       onProgress: (done) => {
         progress.done = done;
       },
