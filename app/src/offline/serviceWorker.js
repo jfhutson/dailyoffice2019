@@ -22,6 +22,7 @@
 */
 
 const VERSION = '__VERSION__';
+const BASE_URL = __BASE_URL__; // eslint-disable-line no-undef
 const PRECACHE = __PRECACHE__; // eslint-disable-line no-undef
 const SHELL_CACHE = `shell-${VERSION}`;
 const RUNTIME_CACHE = 'runtime-assets';
@@ -62,7 +63,11 @@ function isHtmlFor(path, response) {
 // /assets/name-hash.js): one already kept by an earlier version is the same
 // file, so a new version needn't download it again.
 function isHashedAsset(path) {
-  return /^\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.[a-z0-9]+$/.test(path);
+  const basePath = new URL(BASE_URL, self.location.origin).pathname;
+  const relativePath = path.startsWith(basePath)
+    ? path.slice(basePath.length)
+    : path;
+  return /^assets\/[^/]+-[A-Za-z0-9_-]{8,}\.[a-z0-9]+$/.test(relativePath);
 }
 
 self.addEventListener('install', (event) => {
@@ -130,7 +135,7 @@ async function shellResponse(request) {
 
 async function navigation(request) {
   // The app shell, at once; the network only when it isn't cached yet.
-  const cached = await shellResponse('/');
+  const cached = await shellResponse(BASE_URL);
   if (cached) return cached;
   try {
     return await fetch(request);
@@ -184,7 +189,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   if (url.origin === self.location.origin) {
-    if (url.pathname.startsWith('/api/')) return;
+    const basePath = new URL(BASE_URL, self.location.origin).pathname;
+    if (url.pathname.startsWith(`${basePath}api/`)) return;
     if (request.mode === 'navigate') {
       // Files with an extension (sitemap.xml, robots.txt) are not pages.
       if (/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('.html'))
@@ -192,7 +198,7 @@ self.addEventListener('fetch', (event) => {
       event.respondWith(navigation(request));
       return;
     }
-    if (url.pathname === '/sw.js') return;
+    if (url.pathname === `${basePath}sw.js`) return;
     if (
       /\.(js|css|woff2?|png|ico|svg|webmanifest|json|jpg|webp)$/i.test(
         url.pathname
