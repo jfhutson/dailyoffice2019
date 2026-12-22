@@ -669,7 +669,7 @@ does not build from Git. The API commit is pushed to the `production` remote and
 server over SSH. The deploy stops at the first failure and checks that both sites respond.
 
 The GitHub Pages site at `jfhutson.github.io/dailyoffice2019` is a separate build of the frontend. The
-`Deploy GitHub Pages` workflow builds it on every push to `master` and publishes the generated files to
+`Deploy GitHub Pages` workflow builds it on every push to `test-site` and publishes the generated files to
 `gh-pages`; do not edit that branch directly.
 
 Office API responses are cached for 60 seconds (`OFFICE_API_CACHE_SECONDS`), so database edits appear within about a

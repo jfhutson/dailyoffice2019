@@ -3,7 +3,7 @@ name: Deploy GitHub Pages
 on:
   push:
     branches:
-      - master
+      - test-site
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,7 @@ jobs:
         working-directory: app
         env:
           VITE_BASE_PATH: /dailyoffice2019/
+          VITE_SERVICE_WORKER: 'false'
 
       - name: Remove unpublished source maps and enable SPA routes
         run: |

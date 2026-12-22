@@ -6,6 +6,58 @@ Read `AGENTS.md` first: it holds the project's coding standards (Vue design syst
 Django conventions) and the rule to run `pre-commit run` on staged files before every commit. This file does not
 repeat it.
 
+## Purpose of this repository
+
+This is a fork, `jfhutson/dailyoffice2019` (remote `origin`), of the open source project `blocher/dailyoffice2019`
+("upstream"), which runs https://www.dailyoffice2019.com. The fork exists to develop enhancements, try them on a test
+site, and offer them upstream as pull requests. It is not a separate product. So:
+
+- Write every feature so the upstream maintainer can review and merge it: one feature per branch, a small diff, upstream's
+  conventions (`AGENTS.md`), tests included, no unrelated refactoring or reformatting.
+- Keep fork-only material (this file, test-site code, local tooling, Pages deployment) out of upstream pull requests.
+- Production belongs to upstream. Never run `make deploy*` or `deploy/` scripts from this fork, or add automation that does.
+- Where `AGENTS.md` or README.md describes branches and deployment, it describes upstream; this section governs the fork.
+
+### Branches
+
+- **Feature branches** (e.g. `intercessions`, `sign-of-the-cross`): start from upstream's `master`, never from `test-site`:
+  `git fetch upstream`, then `git switch --no-track -c <name> upstream/master`. (`upstream` is the remote
+  `https://github.com/blocher/dailyoffice2019.git`; add it with `git remote add` in a new clone.)
+  If a feature needs another unmerged one, branch from that and say so in the pull request.
+- **`test-site`**: all features merged together for trying out, plus test-only code. Merge feature branches into it with
+  `--no-ff`; never merge it into a feature branch. Fix a feature on its own branch, then merge again. This file is
+  tracked only here, so a feature branch or worktree does not have it.
+- **`master`** (fork): an exact copy of upstream's `master`. Never commit or merge features into it; update it with
+  `git push origin upstream/master:master`.
+- **`gh-pages`**: built output only. Never edit it by hand, force-push it or branch from it.
+
+### Upstream pull requests
+
+- Before opening one, read the whole diff against upstream (`git diff upstream/master...HEAD`). It must
+  not contain `CLAUDE.md`, `TEST SITE ONLY` code or commits from other features.
+- Open it with `gh pr create -R blocher/dailyoffice2019 --base master --head jfhutson:<branch>`, only when the user asks.
+- See what is already open with `gh pr list -R blocher/dailyoffice2019 --author jfhutson`. Pushing to one of those
+  branches changes the pull request at once.
+
+### Test site
+
+- https://jfhutson.github.io/dailyoffice2019/ is served by GitHub Pages from `gh-pages`. Every push to `test-site` runs
+  `.github/workflows/deploy-github-pages.yml`, which runs the unit tests, builds the app and publishes it, replacing the
+  whole site. Do not publish manual builds. Follow a run with `gh run list -R jfhutson/dailyoffice2019`.
+- The workflow sets `VITE_BASE_PATH=/dailyoffice2019/` and `VITE_SERVICE_WORKER=false`. To reproduce its build in Git
+  Bash, also set `MSYS_NO_PATHCONV=1`, or the base path is rewritten into a Windows path.
+- The test site uses the production API, which runs upstream code, so features that need new server data are imitated
+  in front-end code marked `TEST SITE ONLY` (e.g. `app/src/helpers/lectionary1979Fallback.js`,
+  `saintPicturesFallback.js`). Each switches itself off once the API sends the real field.
+
+## Approach
+- Read existing files before writing. Don't re-read unless changed.
+- Thorough in reasoning, concise in output.
+- Skip files over 100KB unless required.
+- No sycophantic openers or closing fluff.
+- No emojis or em-dashes.
+- Do not guess APIs, versions, flags, commit SHAs, or package names. Verify by reading code or docs before asserting.
+
 ## Commands
 
 Frontend (run from `app/`; Node version in `app/.nvmrc`):
@@ -34,8 +86,8 @@ Local database: the README's setup loads `site/dailyoffice_2024_01_30.sql.zip` (
 That dump has no indexes and leaves every ID sequence at 1, so reset the sequences to `max(id)` after loading, then
 run `migrate --fake-initial` (some tables exist without their migration rows). Data added since 2024 is missing.
 
-Deploying upstream: `make deploy` / `make deploy-api` / `make deploy-web` from a commit already on `origin/master`
-(see "Deploying" in README.md). Cloudflare Pages serves the frontend; the API deploys over SSH via `deploy/server.sh`.
+Production deployment is the upstream maintainer's job (`make deploy`, see "Deploying" in README.md). Cloudflare Pages
+serves the frontend; the API deploys over SSH via `deploy/server.sh`.
 The root Makefile's `build`/`clean` targets (`distill-local`, static export) are retired, and so are the matching parts
 of `.github/copilot-instructions.md` (static generation, `/static_export/`, "never cancel" build times); don't run them.
 
@@ -73,15 +125,3 @@ The server code assumes Linux. Known gaps: `fcntl` is imported for audio-build f
 in the virtualenv's `site-packages` is enough for local work), `uvloop` from `requirements.txt` does not install, and
 glibc-only `strftime` codes such as `%-d` fail with "Invalid format string", so build such strings from the date's
 fields. A few churchcal tests fail on Windows only, because a served file is still open when the temp folder is removed.
-
-## This fork (jfhutson/dailyoffice2019)
-
-- `test-site` collects work for the test site at https://jfhutson.github.io/dailyoffice2019/, served by GitHub
-  Pages from the `gh-pages` branch (a built `app/dist`, committed on top; never force-push). Build it with
-  `--base /dailyoffice2019/` and `VITE_SERVICE_WORKER=false`, then copy `index.html` to `404.html` and add `.nojekyll`.
-  In Git Bash set `MSYS_NO_PATHCONV=1`, or the base path is rewritten into a Windows path.
-- The test site uses the production API, which runs upstream code, so features that need new server data are
-  imitated in front-end code marked `TEST SITE ONLY` (e.g. `app/src/helpers/lectionary1979Fallback.js`,
-  `saintPicturesFallback.js`). Each switches itself off once the API sends the real field.
-- Feature branches meant for upstream (e.g. `saint-images`) are merged into `test-site` with `--no-ff`; keep test-only
-  code off them.
