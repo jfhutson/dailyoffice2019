@@ -19,7 +19,8 @@ Morning and Evening Prayer
   Rogation Days, in Holy Week and in Whitsun week.
 - The Gloria Patri after each psalm, and after each section of Psalm 119.
 - The Prayer for Mission by the day of the week.
-- The Occasional Prayers in a two-week cycle after the collects.
+- The Occasional Prayers in a two-week cycle after the collects, only with
+  the ``aelfric_occasional_prayers`` setting on too.
 
 Midday Prayer
 - One collect, by the day of the week.
@@ -49,7 +50,6 @@ from churchcal.utils import easter
 SETTING = "saint_aelfric_customary"
 ON = "on"
 OCCASIONAL_SETTING = "aelfric_occasional_prayers"
-OCCASIONAL_ON = "on"
 # The choice under the Canticle Rotation, Morning Prayer Invitatory and Great Litany Ending settings.
 AELFRIC = "aelfric"
 
@@ -73,17 +73,7 @@ def uses_customary(settings):
 
 def uses_occasional_prayers(settings):
     """Use the two-week Occasional Prayer cycle only when both its option and the Customary are enabled."""
-    if not uses_customary(settings):
-        return False
-    return any(
-        settings.get(name, "off") == OCCASIONAL_ON
-        for name in (
-            OCCASIONAL_SETTING,
-            "saint_aelfric_occasional_prayers",
-            "occasional_prayer_cycle",
-            "occasional_prayers",
-        )
-    )
+    return uses_customary(settings) and settings.get(OCCASIONAL_SETTING, "off") == ON
 
 
 def season_name(calendar_date, evening=False):
