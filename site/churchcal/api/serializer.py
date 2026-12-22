@@ -90,6 +90,7 @@ class CommemorationSerializer(serializers.Serializer):
             return None
         next = (
             Commemoration.objects.filter(
+                calendar=obj.calendar,
                 sanctoralecommemoration__month__isnull=False,
                 sanctoralecommemoration__day__isnull=False,
                 ai_one_sentence__isnull=False,
@@ -114,6 +115,7 @@ class CommemorationSerializer(serializers.Serializer):
             return None
         next = (
             Commemoration.objects.filter(
+                calendar=obj.calendar,
                 sanctoralecommemoration__month__isnull=False,
                 sanctoralecommemoration__day__isnull=False,
                 ai_one_sentence__isnull=False,
