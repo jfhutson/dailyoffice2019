@@ -63,7 +63,6 @@ BASE_SETTINGS = {
     "collects": "rotating",
     "saint_aelfric_customary": "off",
     "aelfric_occasional_prayers": "off",
-    "aelfric_occasional_prayers": "off",
     "mp_great_litany": "mp_litany_on",
     "ep_great_litany": "ep_litany_on",
     "general_thanksgiving": "on",

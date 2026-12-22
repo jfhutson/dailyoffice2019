@@ -75,7 +75,7 @@ class BatchSetup:
 class BatchPlanningTests(BatchSetup, SimpleTestCase):
     def test_seven_days_all_offices_styles_and_baseline(self):
         items = list(batch.office_requests(date(2026, 10, 3), 7))
-        self.assertEqual(len(items), 7 * 8 * 2 * 14)
+        self.assertEqual(len(items), 7 * 8 * 2 * 15)
         self.assertEqual({url[-10:] for url, _ in items}, {f"2026-10-{day:02}" for day in range(3, 10)})
         self.assertEqual({params["language_style"] for _, params in items}, {"traditional", "contemporary"})
         self.assertEqual(items[0][1]["psalter"], "60")
