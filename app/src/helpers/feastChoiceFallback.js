@@ -87,6 +87,23 @@ async function eucharistModules(
       .map((reading) => reading[length] || reading.full)
       .find((reading) => reading.reading_number === number)?.citation;
 
+  // An ordinary weekday has no third lesson.
+  const second = modules.findIndex((m) => m.name === 'Second Reading');
+  if (
+    citation(LESSONS['Third Reading']) &&
+    second >= 0 &&
+    !modules.some((m) => m.name === 'Third Reading')
+  ) {
+    const heading = {
+      ...modules[second].lines[0],
+      content: 'The Third Lesson',
+    };
+    modules = modules.toSpliced(second + 1, 0, {
+      name: 'Third Reading',
+      lines: [heading],
+    });
+  }
+
   return Promise.all(
     modules.map(async (module) => {
       const lesson = LESSONS[module.name] && citation(LESSONS[module.name]);
@@ -110,7 +127,13 @@ async function eucharistModules(
       return {
         ...module,
         lines: [
-          ...module.lines.slice(0, 2),
+          ...module.lines.slice(0, 2).map((l) => {
+            if (l.content === 'The Psalm Appointed')
+              return { ...l, content: 'The Psalms Appointed' };
+            return / Cycle$/.test(l.content || '')
+              ? { ...l, content: 'Sunday & Holy Day Psalms' }
+              : l;
+          }),
           ...(await psalmLines(list, settings, apiUrl)),
           ...(gloria > 0 ? module.lines.slice(gloria - 1) : []),
         ],

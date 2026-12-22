@@ -124,17 +124,30 @@ async function workOut(first, last, getDay, alternates) {
       alternate = { ...second };
       if (date.getDay() === 0) alternate.observance_note ||= SUNDAY_NOTE;
     }
-    const keepsAlternate = alternate && alternates.includes(iso(date));
-    const kept = keepsAlternate ? alternate : primary;
+    // An optional commemoration may be kept instead of a lone holy day.
+    let commemoration = null;
+    if (required.length === 1 && rank(primary) === 'HOLY_DAY') {
+      commemoration = optional.find(isCommemoration) || null;
+      if (commemoration && !(await canMove(date, getDay))) commemoration = null;
+    }
+    const picked = alternates.includes(iso(date));
+    const keepsAlternate = Boolean(alternate && picked);
+    const givesWay = Boolean(commemoration && picked);
+    let kept = keepsAlternate ? alternate : primary;
+    if (givesWay) kept = null;
     const place = date;
     moved = (
-      keepsAlternate ? [primary, ...required.slice(2)] : required.slice(1)
+      keepsAlternate || givesWay
+        ? [primary, ...required.slice(2)]
+        : required.slice(1)
     )
       .filter((c) => rank(c) !== 'SUNDAY')
       .map((c) => ({
         ...c,
-        observance_note: c.observance_note || transferredFrom(place, kept),
+        observance_note:
+          c.observance_note || transferredFrom(place, kept || commemoration),
       }));
+    const offered = alternate || (commemoration && { ...commemoration });
 
     if (FEASTS.includes(rank(kept))) {
       const giveWay = optional.filter(isCommemoration);
@@ -151,9 +164,9 @@ async function workOut(first, last, getDay, alternates) {
       date,
       raw,
       primary,
-      alternate,
+      alternate: offered,
       kept,
-      keepsAlternate,
+      keepsAlternate: keepsAlternate || givesWay,
       others: required.slice(1).filter((c) => rank(c) === 'SUNDAY'),
       optional,
     });

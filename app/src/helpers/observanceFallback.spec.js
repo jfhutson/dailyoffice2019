@@ -148,6 +148,31 @@ describe('the test site imitating transfers and their notes', () => {
     );
   });
 
+  it('keeps a commemoration instead of a holy day, which moves on', async () => {
+    const choices = async () =>
+      (await observe('2026-12-29')).feast_choices.map((c) => [
+        c.name,
+        c.selected,
+      ]);
+    expect(await choices()).toEqual([
+      [INNOCENTS, true],
+      [BECKET, false],
+    ]);
+    kept = ['2026-12-29'];
+    expect(await choices()).toEqual([
+      [INNOCENTS, false],
+      [BECKET, true],
+    ]);
+    expect(names((await observe('2026-12-29')).commemorations)).toEqual([
+      'Tuesday',
+      BECKET,
+    ]);
+    expect(names((await observe('2026-12-30')).commemorations)).toEqual([
+      INNOCENTS,
+      'Wednesday',
+    ]);
+  });
+
   it('makes the evening before the eve of the feast kept', async () => {
     kept = ['2026-12-27'];
     const saturday = await observe('2026-12-26');
