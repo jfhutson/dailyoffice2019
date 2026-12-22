@@ -181,6 +181,40 @@ export async function withFeastChoice(data, context) {
 }
 
 /*
+  withFeastChoice for the many offices of an e-book. `days` are calendar days
+  already loaded (by dayUrl), so few are asked for again. A page falls back to
+  the live calendar when it can't load what it needs, but a book would then
+  mix the two, so this tries again and then throws.
+*/
+export function bookFeastChoice(get, days) {
+  const loaded = new Map(days);
+  const load = async (url, tries = 3) => {
+    try {
+      return await get(url);
+    } catch (error) {
+      if (tries <= 1 || error?.name === 'CanceledError') throw error;
+      return load(url, tries - 1);
+    }
+  };
+  return async (data, context) => {
+    let failure = null;
+    const result = await withFeastChoice(data, {
+      ...context,
+      get: (url) => {
+        if (!loaded.has(url)) loaded.set(url, load(url));
+        return Promise.resolve(loaded.get(url)).catch((error) => {
+          loaded.delete(url);
+          failure = error;
+          throw error;
+        });
+      },
+    });
+    if (failure) throw failure;
+    return result;
+  };
+}
+
+/*
   The Readings page with the reader's feasts: the services of those kept. One
   the live server has on another day is taken from the readings of that day.
 */

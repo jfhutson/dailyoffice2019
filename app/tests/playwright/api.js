@@ -17,6 +17,7 @@ export const OFFICE = {
         uuid: 'stephen',
         name: 'Stephen, Deacon and Martyr',
         ai_one_sentence: 'Stephen was the first Christian martyr.',
+        observance_note: 'may be transferred from December 25th',
         links: [],
         images: [
           {

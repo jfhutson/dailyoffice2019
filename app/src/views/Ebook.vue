@@ -55,7 +55,9 @@
         Uses your settings
         <span v-if="translation">(the {{ translation }} for the readings)</span
         >. To change them, go to
-        <router-link to="/settings">Settings</router-link> first.
+        <router-link to="/settings">Settings</router-link> first. On a day with
+        a choice of feasts, the book keeps the one you chose in the app, or else
+        the calendar's own.
       </p>
 
       <UiAlert v-if="error" tone="error" :title="error">
@@ -133,7 +135,8 @@ import {
 import { coverImage } from '@/helpers/ebookCover';
 import { pictureLoader } from '@/helpers/ebookPictures';
 import { loadReadingFace } from '@/helpers/ebookFonts';
-import { monthUrl } from '@/offline/urls';
+import { dayUrl, monthUrl, officeUrl } from '@/offline/urls';
+import { bookFeastChoice } from '@/helpers/feastChoiceFallback';
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 import { withHistoricLectionaries } from '@/helpers/historicLectionariesFallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
@@ -141,6 +144,7 @@ import { withDailyExamen } from '@/helpers/dailyExamenFallback';
 import { withAelfricCustomary } from '@/helpers/aelfricCustomaryFallback';
 import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
+import { keptAlternates } from '@/helpers/feastChoice';
 import { displayState } from '@/helpers/displayPreferences';
 import { intercessions, isExpired } from '@/helpers/intercessions';
 
@@ -181,13 +185,25 @@ const seasonHint = computed(() =>
     : ''
 );
 
+// TEST SITE ONLY (helpers/feastChoiceFallback.js): the calendar's days, by
+// address, to work out what is kept on each.
+const calendarDays = new Map();
+
+async function loadMonth(year, month) {
+  const { data } = await axios.get(monthUrl(year, month));
+  for (const day of data) {
+    const [y, m, d] = String(day.date).split('-').map(Number);
+    calendarDays.set(dayUrl(new Date(y, m - 1, d)), { data: day });
+  }
+  return data;
+}
+
 async function findSeasons() {
   seasonsLoading.value = true;
   seasonsError.value = '';
   try {
     seasons.value = await loadSeasons({
-      fetchMonth: async (year, month) =>
-        (await axios.get(monthUrl(year, month))).data,
+      fetchMonth: loadMonth,
     });
     seasonId.value = seasons.value[0]?.id || '';
     if (!seasons.value.length) throw new Error('No seasons');
@@ -272,16 +288,37 @@ async function build() {
     progress.done = 0;
     progress.total = plan.length;
     progress.stage = 'download';
+    const signal = controller.signal;
+    const collects = await extraCollects();
+    const keepFeasts = bookFeastChoice(
+      (url) => axios.get(url, { signal }),
+      calendarDays
+    );
     const pages = await downloadOffices({
       plan,
       http: axios,
       settings,
-      extraCollects: await extraCollects(),
+      extraCollects: collects,
+      alternates: await keptAlternates(),
       // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
       // helpers/kjvParagraphsFallback.js): the lectionary settings and KJV
       // paragraphs the live server doesn't have yet, as the office page does.
-      transform: async (item, data) => {
+      transform: async (item, live) => {
         const apiUrl = import.meta.env.VITE_API_URL;
+        const data = await keepFeasts(live, {
+          office: item.serviceType === 'office' ? item.office : null,
+          date: item.date,
+          settings,
+          apiUrl,
+          officeUrl: (date, changed = {}) =>
+            officeUrl({
+              serviceType: item.serviceType,
+              office: item.office,
+              date,
+              settings: { ...settings, ...changed },
+              extraCollects: collects,
+            }),
+        });
         const lectionaryContext = {
           office: item.serviceType === 'office' ? item.office : null,
           date: item.date,
@@ -332,7 +369,7 @@ async function build() {
       onProgress: (done) => {
         progress.done = done;
       },
-      signal: controller.signal,
+      signal,
     });
     progress.stage = 'package';
     // Let the progress text paint before the (synchronous) zip.

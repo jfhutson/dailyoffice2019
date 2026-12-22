@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  bookFeastChoice,
   withFeastChoice,
   withReadingsKept,
 } from '@/helpers/feastChoiceFallback';
 import { observedDay, observedMonth } from '@/helpers/observanceFallback';
+import { dayUrl } from '@/offline/urls';
 
 let kept = [];
 vi.mock('@/helpers/feastChoice', () => ({
@@ -218,6 +220,27 @@ describe('the test site imitating transfers and their notes', () => {
     expect(await load('2026-12-29')).toEqual([['Tuesday', BECKET], true]);
     kept = ['2026-12-28'];
     expect(await load('2026-12-29')).toEqual([[JOHN, 'Tuesday'], true]);
+  });
+
+  it('makes a book from the days already loaded, or not at all', async () => {
+    const make = (request, days) =>
+      bookFeastChoice(request, days)(
+        { calendar_day: calendar('2026-12-30'), modules: [] },
+        { office: 'morning_prayer', date: at('2026-12-30'), settings: {} }
+      );
+    const days = Object.keys(DAYS).map((key) => {
+      const [y, m, d] = key.split('-').map(Number);
+      return [dayUrl(new Date(y, m - 1, d)), { data: calendar(key) }];
+    });
+    const request = vi.fn().mockRejectedValue(new Error('offline'));
+    const made = await make(request, days);
+    expect(names(made.calendar_day.commemorations)).toEqual([
+      'Wednesday',
+      BECKET,
+    ]);
+    expect(request).not.toHaveBeenCalled();
+    await expect(make(request, [])).rejects.toThrow('offline');
+    expect(request).toHaveBeenCalledTimes(3);
   });
 
   it('gives the readings of what is kept', async () => {

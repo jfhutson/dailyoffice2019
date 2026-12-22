@@ -297,7 +297,9 @@ describe('the EPUB', () => {
   it('keeps hanging indents on versicles with drop caps', () => {
     const { bytes } = book();
     const css = strFromU8(unzipSync(bytes)['OEBPS/style.css']);
-    expect(css).toContain('p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }');
+    expect(css).toContain(
+      'p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }'
+    );
   });
 
   it('lists every page in the package, spine and contents', () => {
@@ -405,6 +407,30 @@ describe('downloading', () => {
       render: (item, data) => data.changed,
     });
     expect(results).toEqual(['midday_prayer']);
+  });
+
+  it('asks for the feasts the reader keeps, and says where one is from', async () => {
+    const note =
+      'transferred from December 27th, the First Sunday of Christmas';
+    const john = {
+      name: 'John, Apostle and Evangelist',
+      observance_note: note,
+    };
+    const data = {
+      calendar_day: { primary_feast: john.name, commemorations: [john] },
+      modules: [],
+    };
+    const http = { get: vi.fn().mockResolvedValue({ data }) };
+    const [page] = await downloadOffices({
+      plan: planBook([new Date(2026, 11, 29)], ['office/morning_prayer']),
+      http,
+      settings: {},
+      alternates: ['2026-11-01', '2026-12-28'],
+      render: (item, sent) => officePage(item, sent),
+    });
+    // Only the choices near the day.
+    expect(http.get.mock.calls[0][0]).toMatch(/&alternates=2026-12-28$/);
+    expect(page.xhtml).toContain(`<p class="note">${note}</p>`);
   });
 
   it('names the office it could not download', async () => {
@@ -816,6 +842,7 @@ describe('the saints at the head of each day', () => {
           uuid: 'another',
           name: 'Another Saint',
           ai_one_sentence: 'Another saint’s life in a sentence.',
+          observance_note: 'may be transferred from December 25th',
           images: [],
         },
       ],
@@ -853,6 +880,9 @@ describe('the saints at the head of each day', () => {
     expect(saints[1].querySelector('img')).toBeNull();
     expect(saints[1].querySelector('.saint-name').textContent).toBe(
       'Another Saint'
+    );
+    expect(saints[1].querySelector('.saint-note').textContent).toBe(
+      'may be transferred from December 25th'
     );
     expect(page.images).toEqual([PICTURE]);
   });

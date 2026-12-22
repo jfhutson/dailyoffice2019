@@ -348,6 +348,7 @@ export async function downloadOffices({
   http,
   settings,
   extraCollects,
+  alternates = [],
   render,
   transform = null,
   pictures = null,
@@ -366,6 +367,7 @@ export async function downloadOffices({
       date: item.date,
       settings,
       extraCollects,
+      alternates,
     });
     for (let attempt = 0; ; attempt += 1) {
       try {
@@ -877,6 +879,11 @@ export function officePage(
     el(doc, 'p', { className: 'date', text: longDate(item.date) })
   );
   if (feast) appendFeast(doc, header, feastHtml);
+  // Where a feast was transferred from, or may be.
+  const observances =
+    (evening && card.evening_commemorations) || card.commemorations || [];
+  const note = observances.find((c) => c.name === feastHtml)?.observance_note;
+  if (note) header.append(el(doc, 'p', { className: 'note', text: note }));
   body.append(header);
   const images = item.firstOfDay
     ? appendDaySaints(doc, body, item, data, feast)
@@ -945,6 +952,9 @@ function appendDaySaints(doc, body, item, data, feast) {
     }
     if (name && name.toLowerCase() !== feast.toLowerCase()) {
       saint.append(el(doc, 'p', { className: 'saint-name', text: name }));
+      const note = commemoration.observance_note;
+      if (note)
+        saint.append(el(doc, 'p', { className: 'saint-note', text: note }));
     }
     if (life)
       saint.append(el(doc, 'p', { className: 'saint-life', text: life }));
@@ -996,6 +1006,7 @@ h3.psalm-section { font-style: normal; font-variant: small-caps; }
 .office-title .date, .office-title .feast { text-align: center; margin: 0; }
 .office-title .feast { font-style: italic; }
 .office-title .feast em, .office-title .feast i { font-style: normal; }
+.office-title .note { font-size: 0.85em; font-style: italic; text-align: center; margin: 0.2em 1em 0; }
 p { margin: 0; text-indent: 0; }
 .html p { margin: 0 0 0.8em; }
 .html p + p { margin-top: 0.15em; }
@@ -1047,6 +1058,7 @@ p.drop-cap span.cross.leading { float: left; margin: 0.3em 0.25em 0 0; }
 .saint-pictures figcaption { font-size: 0.65em; line-height: 1.3; color: #555; }
 .saint-pictures figcaption .subject { display: block; font-variant: small-caps; }
 p.saint-name { font-variant: small-caps; letter-spacing: 0.05em; margin: 0.2em 0 0; }
+p.saint-note { font-size: 0.85em; margin: 0.2em 1em 0; }
 p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
 .my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; page-break-inside: avoid; }
 .my-intercessions h3 { margin: 0 0 0.3em; text-align: left; font-style: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #a3201d; }
