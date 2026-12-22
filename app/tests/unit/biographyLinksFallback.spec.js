@@ -19,11 +19,11 @@ const info = (...values) => [
 describe('the test site stand-in for biography links', () => {
   it('gives the links the server would', () => {
     const links = fallbackBiographyLinks({ uuid: LAUD });
-    expect(links.map((l) => [l.source, l.pdf])).toEqual([
-      ['Lesser Feasts and Fasts (Episcopal Church)', true],
-      ['A Great Cloud of Witnesses (Episcopal Church)', true],
-      ['For All the Saints (blog)', false],
-      ['For All the Saints (Canada)', true],
+    expect(links.map((l) => [l.source, l.origin, l.pdf])).toEqual([
+      ['Lesser Feasts and Fasts', 'TEC', true],
+      ['A Great Cloud of Witnesses', 'TEC', true],
+      ['For All the Saints', 'blog', false],
+      ['For All the Saints', 'ACC', true],
     ]);
     expect(links[0].url).toMatch(/\.pdf#page=42$/);
     expect(links[2].url).toMatch(/^https:\/\/forallsaints\.wordpress\.com\/20/);

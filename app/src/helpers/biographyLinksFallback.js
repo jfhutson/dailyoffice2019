@@ -21,6 +21,7 @@ function sourceLinks(source, place) {
     places = place.map((life) => [life.title, `#page=${life.page}`]);
   return places.map(([title, end]) => ({
     source: source.name,
+    origin: source.origin,
     title,
     url: source.url + end,
     pdf: source.pdf,
