@@ -2,9 +2,9 @@
   TEST SITE ONLY. Choosing between a day's two feasts is a server feature
   (Office._choose_feast in site/office/api/views/index.py), but the test site
   talks to the live server, which doesn't have it yet. Until it does, this
-  lists the choices, and for the alternate feast changes the day's title and
-  color, the order of the collects and, with the Sunday & Holy Day lectionary,
-  the psalms and lessons. The 1979 and older lectionaries take the feast from
+  lists the choices, leaves out the feast not kept and its collect, and for the
+  alternate feast changes the day's title and color and, with the Sunday & Holy
+  Day lectionary, the psalms and lessons. The 1979 and older lectionaries take the feast from
   the calendar day changed here. Left out: canticles and an invitatory that
   differ between the two feasts, and the audio, which the live server makes for
   the day's own feast. Once the server sends feast_choices, none of this runs.
@@ -24,6 +24,8 @@ const plain = (html) =>
   String(html || '')
     .replace(/<[^>]*>/g, '')
     .trim();
+
+const without = (list, name) => (list || []).filter((c) => c.name !== name);
 
 function keepFirst(list, name) {
   const kept = (list || []).find((c) => c.name === name);
@@ -49,15 +51,13 @@ function calendarKeeping(day, name) {
 }
 
 // Each collect is a heading, its feast's name, the prayer and the Amen.
-function collectsKeeping(lines, name) {
+function collectsWithout(lines, name) {
   const collects = [];
   for (const l of lines) {
     if (l.line_type === 'heading' || !collects.length) collects.push([]);
     collects[collects.length - 1].push(l);
   }
-  const kept = collects.find((c) => plain(c[1]?.content) === plain(name));
-  if (!kept) return lines;
-  return [kept, ...collects.filter((c) => c !== kept)].flat();
+  return collects.filter((c) => plain(c[1]?.content) !== plain(name)).flat();
 }
 
 async function eucharistKeeping(
@@ -135,13 +135,22 @@ export async function withFeastChoice(data, context) {
     { value: 'primary', name: plain(primary.name), selected: !keep },
     { value: 'alternate', name: plain(alternate.name), selected: keep },
   ];
-  if (!keep) return { ...data, feast_choices };
-
+  const dropped = keep ? primary.name : alternate.name;
+  const calendar_day = {
+    ...data.calendar_day,
+    commemorations: without(list, dropped),
+    evening_commemorations: without(
+      data.calendar_day.evening_commemorations,
+      dropped
+    ),
+  };
   let modules = data.modules.map((module) =>
     module.name === 'Collect(s) of the Day'
-      ? { ...module, lines: collectsKeeping(module.lines, alternate.name) }
+      ? { ...module, lines: collectsWithout(module.lines, dropped) }
       : module
   );
+  if (!keep) return { ...data, modules, calendar_day, feast_choices };
+
   if (
     ['morning_prayer', 'evening_prayer'].includes(context.office) &&
     context.settings.lectionary === 'mass-readings'
@@ -151,7 +160,7 @@ export async function withFeastChoice(data, context) {
   return {
     ...data,
     modules,
-    calendar_day: calendarKeeping(data.calendar_day, alternate.name),
+    calendar_day: calendarKeeping(calendar_day, alternate.name),
     feast_choices,
     feast_imitated: true,
   };

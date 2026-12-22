@@ -83,6 +83,13 @@ const context = (more) => ({
 const contents = (data, name) =>
   data.modules.find((m) => m.name === name).lines.map((l) => l.content);
 
+const names = (list) => list.map((c) => c.name);
+const collects = (data) =>
+  data.modules
+    .find((m) => m.name === 'Collect(s) of the Day')
+    .lines.filter((l) => l.line_type === 'subheading')
+    .map((l) => l.content);
+
 describe('the test site imitating the choice of feast', () => {
   beforeEach(() => {
     vi.stubGlobal(
@@ -114,7 +121,13 @@ describe('the test site imitating the choice of feast', () => {
       [JOHN, true],
       [INNOCENTS, false],
     ]);
-    expect(result.modules).toBe(data.modules);
+    expect(result.calendar_day.primary_feast).toBe(JOHN);
+    expect(names(result.calendar_day.commemorations)).toEqual([JOHN, 'Monday']);
+    expect(names(result.calendar_day.evening_commemorations)).toEqual([
+      JOHN,
+      'Monday',
+    ]);
+    expect(collects(result)).toEqual([JOHN]);
     expect(result.feast_imitated).toBeUndefined();
   });
 
@@ -135,7 +148,11 @@ describe('the test site imitating the choice of feast', () => {
       feast: 'Dec 28',
       eveningFeast: 'Dec 28',
     });
-    expect(contents(result, 'Collect(s) of the Day')[1]).toBe(INNOCENTS);
+    expect(names(result.calendar_day.commemorations)).toEqual([
+      INNOCENTS,
+      'Monday',
+    ]);
+    expect(collects(result)).toEqual([INNOCENTS]);
     expect(result.feast_imitated).toBe(true);
     // The 2019 lessons go by the date, and the response isn't changed in place.
     expect(contents(result, 'First Reading')[1]).toBe('Exodus 33:18-23');
