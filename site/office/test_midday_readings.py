@@ -30,7 +30,21 @@ class ShortPassageTests(SimpleTestCase):
     def test_the_customarys_division(self):
         expected = ["john", "corinthians", "corinthians", "corinthians", "malachi", "malachi", "john"]
         for choice in ("aelfric-week", "aelfric-supplement", "1979-supplement"):
-            self.assertEqual(self.week(**ON, midday_prayer_lectionary=choice), expected, choice)
+            beside = "1979-2" if choice == "1979-supplement" else "2019"
+            week = self.week(**ON, midday_prayer_lectionary=choice, morning_evening_prayer_lectionary=beside)
+            self.assertEqual(week, expected, choice)
+
+    def test_a_supplement_is_read_only_beside_its_own_lectionary(self):
+        read_beside = {
+            "aelfric-supplement": ["2019"],
+            "1979-supplement": ["1979-2", "1979-3"],
+            "aelfric-week": ["2019", "1979-2", "1979-3", "rec-2005", "1945", "1928"],
+        }
+        for choice, lectionaries in read_beside.items():
+            for office in ("2019", "1979-2", "1979-3", "rec-2005", "1945", "1928"):
+                settings = dict(ON, midday_prayer_lectionary=choice, morning_evening_prayer_lectionary=office)
+                expected = choice if office in lectionaries else "2019"
+                self.assertEqual(midday_readings.chosen(settings), expected, (choice, office))
 
     def test_the_prayer_books_turn_without_alternative_lectionaries(self):
         self.assertEqual(self.week(midday_prayer_lectionary="aelfric-week")[1], "john")
@@ -74,11 +88,12 @@ class MiddayScriptureTests(TestCase):
         self.assertEqual(contents[2], "2 CORINTHIANS 5:17-18")
 
     def test_customary_supplement(self, *mocks):
+        customary = dict(midday_prayer_lectionary="aelfric-supplement", morning_evening_prayer_lectionary="2019")
         Scripture.objects.create(passage="Sirach 41", esv="<p>O death, how bitter</p>")
-        contents = self.midday(D(2026, 12, 22), midday_prayer_lectionary="aelfric-supplement")
+        contents = self.midday(D(2026, 12, 22), **customary)
         self.assertEqual(contents[:2], ["The Reading", "Sirach 41"])
         self.assertTrue(any("how bitter" in str(content) for content in contents))
-        contents = self.midday(D(2026, 12, 31), midday_prayer_lectionary="aelfric-supplement")  # Thursday, blank
+        contents = self.midday(D(2026, 12, 31), **customary)  # Thursday, blank
         self.assertEqual(contents[2], "MALACHI 1:11")
 
     def test_1979_supplement_without_a_reading_keeps_the_customarys_division(self, *mocks):

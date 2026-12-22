@@ -1,6 +1,7 @@
 // TEST SITE ONLY (see lectionary1979Fallback.js).
 import { describe, expect, it, vi } from 'vitest';
 import {
+  chosen,
   announcement,
   appointed,
   bibleSources,
@@ -129,11 +130,9 @@ describe('1979 lectionary stand-in', () => {
         ['psalter', 4, 3],
         ['apocrypha_readings', 9, 30],
         ['alternative_lectionaries', 10, 31],
-        ['morning_prayer_lectionary', 11, 32],
+        ['morning_evening_prayer_lectionary', 11, 32],
         ['midday_prayer_lectionary', 12, 33],
-        ['midday_prayer_psalms', 13, 36],
-        ['evening_prayer_lectionary', 14, 34],
-        ['lectionary_1979_psalms', 15, 35],
+        ['midday_prayer_psalms', 13, 34],
       ]
     );
     // The Psalter Cycle is the server's own.
@@ -182,10 +181,8 @@ describe('1979 lectionary stand-in', () => {
       psalter: '60',
       reading_cycle: '2',
       alternative_lectionaries: 'on',
-      morning_prayer_lectionary: '1979-3',
-      evening_prayer_lectionary: '1979-3',
+      morning_evening_prayer_lectionary: '1979-3',
       midday_prayer_lectionary: '1979-supplement',
-      lectionary_1979_psalms: '1979',
     });
     expect(
       migratedLectionarySettings({
@@ -195,8 +192,7 @@ describe('1979 lectionary stand-in', () => {
       })
     ).toMatchObject({
       psalter: '30',
-      morning_prayer_lectionary: '1979-2',
-      lectionary_1979_psalms: 'cycle',
+      morning_evening_prayer_lectionary: '1979-2',
     });
     expect(
       migratedLectionarySettings({
@@ -204,6 +200,50 @@ describe('1979 lectionary stand-in', () => {
         daily_office_lectionary: '2019',
       })
     ).toEqual({ psalter: '60' });
+  });
+
+  it('moves a lectionary for each office into the one for both', () => {
+    const moved = (morning, evening, extra = {}) =>
+      migratedLectionarySettings({
+        alternative_lectionaries: 'on',
+        morning_prayer_lectionary: morning,
+        evening_prayer_lectionary: evening,
+        lectionary_1979_psalms: 'cycle',
+        historic_lectionary_psalms: 'table',
+        ...extra,
+      });
+    const settings = (lectionary) => ({
+      alternative_lectionaries: 'on',
+      morning_evening_prayer_lectionary: lectionary,
+    });
+    // The store has already given the new setting its default.
+    const initial = { morning_evening_prayer_lectionary: '2019' };
+    expect(moved('1945', '1979-2', initial)).toEqual(settings('1945'));
+    expect(moved('2019', '1979-2', initial)).toEqual(settings('1979-2'));
+    expect(moved('2019', '2019', initial)).toEqual(settings('2019'));
+    // A choice already made in the new setting stays.
+    expect(
+      moved('1945', '1945', { morning_evening_prayer_lectionary: '1928' })
+    ).toEqual(settings('1928'));
+    expect(migratedLectionarySettings(settings('1945'))).toBeNull();
+  });
+
+  it('reads a Midday supplement only beside its own lectionary', () => {
+    const midday = (lectionary, choice) =>
+      chosen(
+        {
+          alternative_lectionaries: 'on',
+          morning_evening_prayer_lectionary: lectionary,
+          midday_prayer_lectionary: choice,
+        },
+        'midday'
+      );
+    expect(midday('1979-2', '1979-supplement')).toBe('1979-supplement');
+    expect(midday('2019', '1979-supplement')).toBe('2019');
+    expect(midday('2019', 'aelfric-supplement')).toBe('aelfric-supplement');
+    expect(midday('1979-3', 'aelfric-supplement')).toBe('2019');
+    expect(midday('1945', 'aelfric-supplement')).toBe('2019');
+    expect(midday('1945', 'aelfric-week')).toBe('aelfric-week');
   });
 
   const officeModules = () => [
@@ -220,7 +260,7 @@ describe('1979 lectionary stand-in', () => {
     available: [],
   });
 
-  it('reads the 1979 lessons only at the offices that choose them', async () => {
+  it('reads the 1979 psalms and lessons only when they are chosen', async () => {
     const fetch = vi.fn(async (url) => ({
       ok: true,
       json: async () =>
@@ -232,9 +272,7 @@ describe('1979 lectionary stand-in', () => {
     window.fetch = fetch;
     const settings = {
       alternative_lectionaries: 'on',
-      morning_prayer_lectionary: '1979-3',
-      evening_prayer_lectionary: '2019',
-      lectionary_1979_psalms: 'cycle',
+      morning_evening_prayer_lectionary: '1979-3',
     };
     const morning = await withLectionary1979(
       officeModules(),
@@ -243,12 +281,14 @@ describe('1979 lectionary stand-in', () => {
     const names = morning.map((m) => m.name);
     expect(names).toContain('Third Reading');
     expect(morning[1].lines[1].content).toBe('Isaiah 9:18-10:4');
-    // The Psalter Cycle's psalms stay.
-    expect(morning[0].lines[0].content).toBe('Psalm 1');
+    expect(morning[0].lines[1].content).toBe('1979 Daily Office Lectionary');
     expect(
       await withLectionary1979(
         officeModules(),
-        office('evening_prayer', settings)
+        office('evening_prayer', {
+          ...settings,
+          morning_evening_prayer_lectionary: '2019',
+        })
       )
     ).toBeNull();
     expect(
@@ -264,8 +304,7 @@ describe('1979 lectionary stand-in', () => {
       officeModules(),
       office('evening_prayer', {
         ...settings,
-        evening_prayer_lectionary: '1979-2',
-        lectionary_1979_psalms: '1979',
+        morning_evening_prayer_lectionary: '1979-2',
       })
     );
     expect(twoReadings.map((m) => m.name)).not.toContain('Third Reading');
@@ -358,6 +397,7 @@ describe('1979 lectionary stand-in', () => {
     ];
     const settings = {
       alternative_lectionaries: 'on',
+      morning_evening_prayer_lectionary: '1979-2',
       midday_prayer_lectionary: '1979-supplement',
     };
     const swapped = await withLectionary1979(modules, {
@@ -416,6 +456,8 @@ describe('1979 lectionary stand-in', () => {
       date,
       settings: {
         alternative_lectionaries: 'on',
+        morning_evening_prayer_lectionary:
+          choice === '1979-supplement' ? '1979-2' : '2019',
         midday_prayer_lectionary: choice,
         bible_translation: 'esv',
         ...extra,

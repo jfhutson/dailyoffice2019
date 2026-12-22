@@ -15,6 +15,10 @@ The reading at Midday Prayer, by the midday_prayer_lectionary setting.
 - "1979-supplement": the supplementary readings beside the 1979 lectionary
   (lectionary_1979.midday). Days without one also keep the Customary's weekly
   division.
+
+Each supplementary lectionary completes one Morning and Evening Prayer
+lectionary, and is read only beside it; beside any other, the Prayer Book's
+own passages are.
 """
 
 import json
@@ -28,6 +32,11 @@ PRAYER_BOOK = "2019"
 AELFRIC_WEEK = "aelfric-week"
 AELFRIC_SUPPLEMENT = "aelfric-supplement"
 SUPPLEMENT_1979 = lectionary_1979.MIDDAY_SUPPLEMENT
+# The Morning and Evening Prayer lectionaries each supplementary one is read beside.
+BESIDE = {
+    AELFRIC_SUPPLEMENT: (PRAYER_BOOK,),
+    SUPPLEMENT_1979: lectionary_1979.OFFICE_CHOICES,
+}
 AELFRIC_FILE = Path(__file__).resolve().parent / "data" / "midday_aelfric.json"
 
 JOHN, CORINTHIANS, MALACHI = "john", "corinthians", "malachi"
@@ -50,7 +59,10 @@ MOVEABLE = {
 
 
 def chosen(settings):
-    return lectionary_1979.chosen(settings, "midday")
+    choice = lectionary_1979.chosen(settings, "midday")
+    if choice in BESIDE and lectionary_1979.chosen(settings, "mp") not in BESIDE[choice]:
+        return PRAYER_BOOK
+    return choice
 
 
 def prayer_book_passage(date):

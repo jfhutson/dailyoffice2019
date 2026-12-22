@@ -141,13 +141,13 @@ settings_dict = [
             },
         ],
     },
-    # The 1979 Daily Office Lectionary and other alternatives, office by office
-    # (office/migrations/0040_lectionary_1979.py, 0043_historic_lectionaries.py; the app shows the rest
+    # The 1979 Daily Office Lectionary and other alternatives
+    # (office/migrations/0040_lectionary_1979.py to 0044_one_office_lectionary.py; the app shows the rest
     # only when Alternative Lectionaries is on).
     {
         "title": "Alternative Lectionaries",
         "name": "alternative_lectionaries",
-        "help_text": "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning, Midday and Evening Prayer, each on its own, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer.",
+        "help_text": "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning and Evening Prayer, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, and the readings and psalms for Midday Prayer.",
         "options": [
             {
                 "value": "off",
@@ -161,14 +161,14 @@ settings_dict = [
                 "hide": [],
                 "show": [],
                 "heading": "On",
-                "text": "Choose the lectionary for each office below",
+                "text": "Choose the lectionaries below",
             },
         ],
     },
     {
-        "title": "Morning Prayer Lectionary",
-        "name": "morning_prayer_lectionary",
-        "help_text": "The psalms and readings at Morning Prayer.",
+        "title": "Morning & Evening Prayer Lectionary",
+        "name": "morning_evening_prayer_lectionary",
+        "help_text": "The psalms and readings at Morning and Evening Prayer. Every lectionary but the 2019 brings its own psalms, in place of the Psalter Cycle above.",
         "options": [
             {
                 "value": "2019",
@@ -267,97 +267,6 @@ settings_dict = [
                 "show": [],
                 "heading": "Saint Aelfric Customary",
                 "text": 'A two-week cycle by season, from the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>',
-            },
-        ],
-    },
-    {
-        "title": "Evening Prayer Lectionary",
-        "name": "evening_prayer_lectionary",
-        "help_text": "The psalms and readings at Evening Prayer.",
-        "options": [
-            {
-                "value": "2019",
-                "hide": [],
-                "show": [],
-                "heading": "2019 Lectionary",
-                "text": "The psalms and readings of the 2019 Book of Common Prayer, by the Psalter Cycle and Reading Cycle above",
-            },
-            {
-                "value": "1979-2",
-                "hide": [],
-                "show": [],
-                "heading": "1979 Lectionary, Two Readings",
-                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with two of the day’s three readings, as its rubric directs when both Morning and Evening Prayer are said",
-            },
-            {
-                "value": "1979-3",
-                "hide": [],
-                "show": [],
-                "heading": "1979 Lectionary, Three Readings",
-                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
-            },
-            {
-                "value": "rec-2005",
-                "hide": [],
-                "show": [],
-                "heading": "Reformed Episcopal Church (2005)",
-                "text": "The psalms and lessons for the Christian Year of the Reformed Episcopal Church’s Book of Common Prayer (2005), each day of the church year",
-            },
-            {
-                "value": "1945",
-                "hide": [],
-                "show": [],
-                "heading": "1928 Prayer Book, 1945 Lectionary",
-                "text": "The psalms and lessons for the Christian Year authorized in 1943 for the 1928 Book of Common Prayer and printed in it from 1945",
-            },
-            {
-                "value": "1928",
-                "hide": [],
-                "show": [],
-                "heading": "1928 Prayer Book, Original Table",
-                "text": "The 1928 Book of Common Prayer’s own Table of Lessons, used until 1944, with its Proper Psalms and Psalms for the Sundays, and the 30-day Psalter on other days",
-            },
-        ],
-    },
-    {
-        "title": "Psalms with the 1979 Lectionary",
-        "name": "lectionary_1979_psalms",
-        "help_text": "The psalms at an office that uses the 1979 lectionary.",
-        "options": [
-            {
-                "value": "1979",
-                "hide": [],
-                "show": [],
-                "heading": "1979 Psalms",
-                "text": "The psalms the 1979 lectionary appoints for the day",
-            },
-            {
-                "value": "cycle",
-                "hide": [],
-                "show": [],
-                "heading": "Psalter Cycle",
-                "text": "The psalms of the 60- or 30-day Psalter Cycle above",
-            },
-        ],
-    },
-    {
-        "title": "Psalms with the Older Lectionaries",
-        "name": "historic_lectionary_psalms",
-        "help_text": "The psalms at an office that uses the Reformed Episcopal or a 1928 Prayer Book lectionary.",
-        "options": [
-            {
-                "value": "table",
-                "hide": [],
-                "show": [],
-                "heading": "Lectionary Psalms",
-                "text": "The psalms the lectionary appoints for the day (with the original 1928 table, the 30-day Psalter where it appoints none)",
-            },
-            {
-                "value": "cycle",
-                "hide": [],
-                "show": [],
-                "heading": "Psalter Cycle",
-                "text": "The psalms of the 60- or 30-day Psalter Cycle above",
             },
         ],
     },

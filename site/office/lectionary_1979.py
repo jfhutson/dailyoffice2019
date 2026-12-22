@@ -1,11 +1,10 @@
 """The Daily Office Lectionary of the 1979 Book of Common Prayer (pp. 934-1001).
 
 An optional alternative to the BCP 2019 lectionary. With the
-``alternative_lectionaries`` setting on, ``morning_prayer_lectionary`` and
-``evening_prayer_lectionary`` choose it for each Office, with two of the day's
-readings or all three, and ``lectionary_1979_psalms`` says whether its psalms
-come with it; ``midday_prayer_lectionary`` chooses the supplementary Midday
-readings below.
+``alternative_lectionaries`` setting on, ``morning_evening_prayer_lectionary``
+chooses it for Morning and Evening Prayer, with its psalms and two of the
+day's readings or all three; ``midday_prayer_lectionary`` chooses the
+supplementary Midday readings below.
 
 The table follows the church year (weeks of the seasons and the Propers after
 Pentecost) rather than the calendar date, in two years: Year One begins on the
@@ -41,11 +40,11 @@ DATA_FILE = Path(__file__).parent / "data" / "lectionary_1979.json"
 # The supplementary Midday readings: what the table above leaves unread.
 MIDDAY_FILE = Path(__file__).parent / "data" / "midday_1979.json"
 
-# The choices of the per-office lectionary settings (see office/migrations/0040_lectionary_1979.py).
+# The lectionary settings (see office/migrations/0040_lectionary_1979.py, 0044_one_office_lectionary.py).
 OFFICE_SETTINGS = {
-    "mp": "morning_prayer_lectionary",
+    "mp": "morning_evening_prayer_lectionary",
     "midday": "midday_prayer_lectionary",
-    "ep": "evening_prayer_lectionary",
+    "ep": "morning_evening_prayer_lectionary",
 }
 TWO_READINGS = "1979-2"
 THREE_READINGS = "1979-3"
@@ -60,14 +59,9 @@ def chosen(settings, office):
     return settings.get(OFFICE_SETTINGS[office]) or "2019"
 
 
-def uses_readings(settings, office):
-    """True if Morning ("mp") or Evening ("ep") Prayer reads this lectionary."""
+def uses(settings, office):
+    """True if Morning ("mp") or Evening ("ep") Prayer follows this lectionary, in its psalms and its readings."""
     return chosen(settings, office) in OFFICE_CHOICES
-
-
-def uses_psalms(settings, office):
-    """True if that Office prays this lectionary's psalms too."""
-    return uses_readings(settings, office) and settings.get("lectionary_1979_psalms", "1979") == "1979"
 
 
 DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")

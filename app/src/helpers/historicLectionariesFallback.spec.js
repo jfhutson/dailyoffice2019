@@ -71,7 +71,7 @@ describe('older lectionaries stand-in', () => {
     );
   });
 
-  it('adds the choices and setting only until the server has them', () => {
+  it('adds the choices only until the server has them', () => {
     const daily = { site: 1, setting_type: 1 };
     const psalter = {
       ...daily,
@@ -84,8 +84,11 @@ describe('older lectionaries stand-in', () => {
     const added = withHistoricLectionarySettings(
       withLectionarySettings([psalter])
     );
-    const morning = added.find((s) => s.name === 'morning_prayer_lectionary');
-    expect(morning.options.map((o) => [o.value, o.abbreviation])).toEqual([
+    const lectionary = (settings) =>
+      settings.find((s) => s.name === 'morning_evening_prayer_lectionary');
+    expect(
+      lectionary(added).options.map((o) => [o.value, o.abbreviation])
+    ).toEqual([
       ['2019', 'A'],
       ['1979-2', 'B'],
       ['1979-3', 'C'],
@@ -93,22 +96,19 @@ describe('older lectionaries stand-in', () => {
       ['1945', 'E'],
       ['1928', 'F'],
     ]);
-    const names = added.map((s) => s.name);
-    expect(names.indexOf('historic_lectionary_psalms')).toBe(
-      names.indexOf('lectionary_1979_psalms') + 1
-    );
     // Run again (settings reloaded): no duplicates.
     const again = withHistoricLectionarySettings(added);
-    expect(
-      again.filter((s) => s.name === 'historic_lectionary_psalms')
-    ).toHaveLength(1);
-    expect(
-      again.find((s) => s.name === 'evening_prayer_lectionary').options
-    ).toHaveLength(6);
+    expect(again).toHaveLength(added.length);
+    expect(lectionary(again).options).toHaveLength(6);
     const server = [
-      ...added,
-      { name: 'historic_lectionary_psalms', uuid: 'real', options: [] },
+      psalter,
+      {
+        name: 'morning_evening_prayer_lectionary',
+        uuid: 'real',
+        options: [{ uuid: 'o', value: 'rec-2005' }],
+      },
     ];
+    expect(serverHasHistoricLectionaries(added)).toBe(false);
     expect(serverHasHistoricLectionaries(server)).toBe(true);
     expect(withHistoricLectionarySettings(server)).toBe(server);
   });
@@ -135,7 +135,7 @@ describe('older lectionaries stand-in', () => {
     available: [],
   });
 
-  it('swaps the lessons and psalms at the offices that choose a table', async () => {
+  it('swaps the lessons and psalms when a table is chosen', async () => {
     const fetch = vi.fn(async (url) => ({
       ok: true,
       json: async () =>
@@ -147,9 +147,7 @@ describe('older lectionaries stand-in', () => {
     window.fetch = fetch;
     const settings = {
       alternative_lectionaries: 'on',
-      morning_prayer_lectionary: '1945',
-      evening_prayer_lectionary: '2019',
-      historic_lectionary_psalms: 'table',
+      morning_evening_prayer_lectionary: '1945',
     };
     const morning = await withHistoricLectionaries(
       officeModules(),
@@ -168,24 +166,18 @@ describe('older lectionaries stand-in', () => {
     expect(
       await withHistoricLectionaries(
         officeModules(),
-        office('evening_prayer', settings)
+        office('evening_prayer', {
+          ...settings,
+          morning_evening_prayer_lectionary: '2019',
+        })
       )
     ).toBeNull();
-    // The Psalter Cycle keeps the server's psalms.
-    const cycle = await withHistoricLectionaries(
-      officeModules(),
-      office('morning_prayer', {
-        ...settings,
-        historic_lectionary_psalms: 'cycle',
-      })
-    );
-    expect(cycle[0].lines[0].content).toBe('Psalm 1');
     // The 1928 table on a day without psalms: the monthly Psalter.
     const monthly = await withHistoricLectionaries(
       officeModules(),
       office(
         'evening_prayer',
-        { ...settings, evening_prayer_lectionary: '1928' },
+        { ...settings, morning_evening_prayer_lectionary: '1928' },
         new Date(2027, 0, 25)
       )
     );
@@ -194,7 +186,13 @@ describe('older lectionaries stand-in', () => {
     expect(
       await withHistoricLectionaries(officeModules(), {
         ...office('morning_prayer', settings),
-        available: [{ name: 'historic_lectionary_psalms', uuid: 'real' }],
+        available: [
+          {
+            name: 'morning_evening_prayer_lectionary',
+            uuid: 'real',
+            options: [{ uuid: 'o', value: 'rec-2005' }],
+          },
+        ],
       })
     ).toBeNull();
     vi.unstubAllGlobals();

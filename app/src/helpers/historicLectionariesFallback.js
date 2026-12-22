@@ -3,13 +3,12 @@
   2005, the 1928 Prayer Book's of 1945, and its own Table of Lessons of 1928)
   are a server feature (site/office/historic_lectionaries.py), but the test
   site talks to the live server, which doesn't have them yet. Until it does,
-  this adds them to the Morning and Evening Prayer Lectionary settings, adds
-  the Psalms with the Older Lectionaries setting, and swaps the psalms and
-  lessons after the office loads, as lectionary1979Fallback.js does for the
-  1979 lectionary. One thing the server does is left out: when a table
-  appoints Psalm 95 first, it is dropped from the psalms here, but the
+  this adds them to the Morning & Evening Prayer Lectionary setting, and swaps
+  the psalms and lessons after the office loads, as lectionary1979Fallback.js
+  does for the 1979 lectionary. One thing the server does is left out: when a
+  table appoints Psalm 95 first, it is dropped from the psalms here, but the
   invitatory isn't changed to say it in full in place of the Venite. Once the
-  server sends the setting itself, none of this runs.
+  server sends the choices itself, none of this runs.
 */
 import rec2005 from '../../../site/office/data/lectionary_rec2005.json';
 import lectionary1945 from '../../../site/office/data/lectionary_1945.json';
@@ -20,6 +19,7 @@ import {
   easter,
   FEASTS_2019,
   line,
+  OFFICE_SETTING,
   passageLines,
   psalmLines,
   psalmList,
@@ -30,7 +30,6 @@ const DATA = {
   1945: lectionary1945,
   1928: lectionary1928,
 };
-export const PSALMS_SETTING = 'historic_lectionary_psalms';
 const SUBHEADINGS = {
   'rec-2005': 'Reformed Episcopal Church Lectionary',
   1945: '1928 Prayer Book Lectionary (1945)',
@@ -296,7 +295,11 @@ export function feastsFromCalendar(calendarDay) {
 
 export function serverHasHistoricLectionaries(available) {
   return (available || []).some(
-    (s) => s.name === PSALMS_SETTING && !s.uuid?.startsWith('test-site-')
+    (s) =>
+      s.name === OFFICE_SETTING &&
+      s.options?.some(
+        (o) => o.value === 'rec-2005' && !o.uuid?.startsWith('test-site-')
+      )
   );
 }
 
@@ -318,83 +321,30 @@ const OFFICE_OPTIONS = [
     'The 1928 Book of Common Prayer’s own Table of Lessons, used until 1944, with its Proper Psalms and Psalms for the Sundays, and the 30-day Psalter on other days',
   ],
 ];
-const OFFICE_SETTINGS = [
-  'morning_prayer_lectionary',
-  'evening_prayer_lectionary',
-];
-const PSALMS_OPTIONS = [
-  [
-    'Lectionary Psalms',
-    'table',
-    'The psalms the lectionary appoints for the day (with the original 1928 table, the 30-day Psalter where it appoints none)',
-  ],
-  [
-    'Psalter Cycle',
-    'cycle',
-    'The psalms of the 60- or 30-day Psalter Cycle above',
-  ],
-];
 
 export function withHistoricLectionarySettings(available) {
   if (!Array.isArray(available) || serverHasHistoricLectionaries(available))
     return available;
-  const after = available.find((s) => s.name === 'lectionary_1979_psalms');
-  if (!after) return available;
-  const settings = available
-    .filter((s) => s.uuid !== `test-site-${PSALMS_SETTING}`)
-    .map((s) => {
-      if (!OFFICE_SETTINGS.includes(s.name)) return s;
-      const options = s.options.filter(
-        (o) => !OFFICE_OPTIONS.some(([, value]) => value === o.value)
-      );
-      return {
-        ...s,
-        options: [
-          ...options,
-          ...OFFICE_OPTIONS.map(([name, value, description], i) => ({
-            uuid: `test-site-${s.name}-${value}`,
-            name,
-            description,
-            value,
-            order: options.length + i,
-            abbreviation: 'ABCDEFGHIJ'[options.length + i],
-          })),
-        ],
-      };
-    });
-  const stringOrder = Math.max(
-    ...settings.map((s) => s.setting_string_order || 0)
-  );
-  const psalms = {
-    ...after,
-    uuid: `test-site-${PSALMS_SETTING}`,
-    name: PSALMS_SETTING,
-    title: 'Psalms with the Older Lectionaries',
-    description:
-      'The psalms at an office that uses the Reformed Episcopal or a 1928 Prayer Book lectionary.',
-    order: (after.order ?? 0) + 0.5,
-    setting_string_order: stringOrder + 1,
-    ui_category: null,
-    ui_priority: null,
-    ui_keywords: [],
-    ui_help_short: null,
-    options: PSALMS_OPTIONS.map(([name, value, description], i) => ({
-      uuid: `test-site-${PSALMS_SETTING}-${value}`,
-      name,
-      description,
-      value,
-      order: i,
-      abbreviation: 'AB'[i],
-    })),
-  };
-  const index = settings.indexOf(
-    settings.find((s) => s.name === 'lectionary_1979_psalms')
-  );
-  return [
-    ...settings.slice(0, index + 1),
-    psalms,
-    ...settings.slice(index + 1),
-  ];
+  return available.map((s) => {
+    if (s.name !== OFFICE_SETTING) return s;
+    const options = s.options.filter(
+      (o) => !OFFICE_OPTIONS.some(([, value]) => value === o.value)
+    );
+    return {
+      ...s,
+      options: [
+        ...options,
+        ...OFFICE_OPTIONS.map(([name, value, description], i) => ({
+          uuid: `test-site-${s.name}-${value}`,
+          name,
+          description,
+          value,
+          order: options.length + i,
+          abbreviation: 'ABCDEFGHIJ'[options.length + i],
+        })),
+      ],
+    };
+  });
 }
 
 // The office ---------------------------------------------------------------
@@ -439,7 +389,7 @@ export async function withHistoricLectionaries(
     module.lines = lines;
   }
   const module = replaced.find((m) => m.name === 'Psalms');
-  if (settings[PSALMS_SETTING] !== 'cycle' && module) {
+  if (module) {
     const thirtyDays = !appointedDay.psalms;
     const psalms = thirtyDays
       ? THIRTY_DAYS[isoDate(date).getUTCDate()][which === 'mp' ? 0 : 1].split(

@@ -17,7 +17,7 @@
           v-for="setting in group.settings"
           :key="setting.uuid || setting.name"
           :setting="setting"
-          :value="getActiveSettingValue(setting)"
+          :value="shownSettingValue(setting)"
           :open="isOpen(setting)"
           :saved="savedSettingName === setting.name"
           :offline="offlineEditing"
@@ -50,6 +50,8 @@ import {
   createNormalizedApiSetting,
   isSettingShown,
   matchesSettingSearch,
+  shownValue,
+  withShownOptions,
 } from '@/helpers/settingsUiMetadata';
 import { toast } from '@/ui/feedback';
 import { DynamicStorage } from '@/helpers/storage';
@@ -123,14 +125,16 @@ export default {
     },
     filteredSettings() {
       // A nested setting is found by way of the setting it belongs to.
-      return this.normalizedSettings.filter(
-        (setting) =>
-          !NESTED_SETTINGS[setting.name] &&
-          isSettingShown(setting, this.activeValues) &&
-          [setting, ...this.settingsWithin(setting)].some((each) =>
-            matchesSettingSearch(each, this.searchQuery)
-          )
-      );
+      return this.normalizedSettings
+        .map((setting) => withShownOptions(setting, this.activeValues))
+        .filter(
+          (setting) =>
+            !NESTED_SETTINGS[setting.name] &&
+            isSettingShown(setting, this.activeValues) &&
+            [setting, ...this.settingsWithin(setting)].some((each) =>
+              matchesSettingSearch(each, this.searchQuery)
+            )
+        );
     },
     // Settings grouped by category, in the order the Settings page shows
     // them. Core (setting_type 1) settings lead within each group, then the
@@ -273,6 +277,13 @@ export default {
         return storeValue;
       }
       return setting.active;
+    },
+    shownSettingValue(setting) {
+      return shownValue(
+        setting,
+        this.getActiveSettingValue(setting),
+        this.activeValues
+      );
     },
     setActiveSettingValue(settingName, value) {
       this.localActiveSettingValues = {

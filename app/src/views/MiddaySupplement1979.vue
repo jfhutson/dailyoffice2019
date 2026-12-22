@@ -61,9 +61,9 @@
         <h2 class="section-title">Using it</h2>
         <p>
           In <router-link to="/settings">Settings</router-link>, turn on
-          Alternative Lectionaries and choose the Midday Supplement to the 1979
-          Lectionary for the Midday Prayer Lectionary. It is meant to be read
-          with the 1979 lectionary chosen for Morning and Evening Prayer.
+          Alternative Lectionaries and choose the 1979 lectionary for Morning
+          and Evening Prayer. The Midday Supplement to the 1979 Lectionary is
+          then among the choices for the Midday Prayer Lectionary.
         </p>
       </section>
 

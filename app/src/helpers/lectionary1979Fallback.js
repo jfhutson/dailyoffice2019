@@ -586,7 +586,7 @@ export function serverHasLectionary(available) {
   );
 }
 
-// As in office/migrations/0040_lectionary_1979.py.
+// As in office/migrations/0040_lectionary_1979.py and 0044_one_office_lectionary.py.
 const OFFICE_OPTIONS = [
   [
     '2019 Lectionary',
@@ -605,24 +605,26 @@ const OFFICE_OPTIONS = [
   ],
 ];
 
+export const OFFICE_SETTING = 'morning_evening_prayer_lectionary';
+
 const SETTINGS = [
   [
     'alternative_lectionaries',
     'Alternative Lectionaries',
-    'Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning, Midday and Evening Prayer, each on its own, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer.',
+    'Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning and Evening Prayer, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, and the readings and psalms for Midday Prayer.',
     [
       [
         'Off',
         'off',
         'The psalms and readings of the 2019 Book of Common Prayer at every office, as set above',
       ],
-      ['On', 'on', 'Choose the lectionary for each office below'],
+      ['On', 'on', 'Choose the lectionaries below'],
     ],
   ],
   [
-    'morning_prayer_lectionary',
-    'Morning Prayer Lectionary',
-    'The psalms and readings at Morning Prayer.',
+    OFFICE_SETTING,
+    'Morning & Evening Prayer Lectionary',
+    'The psalms and readings at Morning and Evening Prayer. Every lectionary but the 2019 brings its own psalms, in place of the Psalter Cycle above.',
     OFFICE_OPTIONS,
   ],
   [
@@ -671,37 +673,12 @@ const SETTINGS = [
       ],
     ],
   ],
-  [
-    'evening_prayer_lectionary',
-    'Evening Prayer Lectionary',
-    'The psalms and readings at Evening Prayer.',
-    OFFICE_OPTIONS,
-  ],
-  [
-    'lectionary_1979_psalms',
-    'Psalms with the 1979 Lectionary',
-    'The psalms at an office that uses the 1979 lectionary.',
-    [
-      [
-        '1979 Psalms',
-        '1979',
-        'The psalms the 1979 lectionary appoints for the day',
-      ],
-      [
-        'Psalter Cycle',
-        'cycle',
-        'The psalms of the 60- or 30-day Psalter Cycle above',
-      ],
-    ],
-  ],
 ];
 
 const STRING_ORDER = [
   'alternative_lectionaries',
-  'morning_prayer_lectionary',
+  OFFICE_SETTING,
   'midday_prayer_lectionary',
-  'evening_prayer_lectionary',
-  'lectionary_1979_psalms',
   'midday_prayer_psalms',
 ];
 
@@ -746,40 +723,63 @@ export function withLectionarySettings(available) {
   ];
 }
 
+// The settings that OFFICE_SETTING replaced.
+const EARLIER_SETTINGS = [
+  'morning_prayer_lectionary',
+  'evening_prayer_lectionary',
+  'lectionary_1979_psalms',
+  'historic_lectionary_psalms',
+];
+
 /*
-  Settings saved with the test site's first version of this stand-in (the
-  1979 lectionary in the Psalter Cycle and a Daily Office Lectionary setting),
+  Settings saved with the test site's earlier versions of this stand-in (first
+  the 1979 lectionary in the Psalter Cycle and a Daily Office Lectionary
+  setting, then a lectionary for each office and settings for their psalms),
   in the settings that replaced them, or null when there is nothing to move.
+  The old names must go: a share link needs every saved setting to be known.
 */
 export function migratedLectionarySettings(settings) {
   if (!settings) return null;
   const psalms = settings.psalter === '1979';
-  const readings = settings.daily_office_lectionary === '1979';
-  if (!psalms && !('daily_office_lectionary' in settings)) return null;
+  const first = 'daily_office_lectionary' in settings;
+  if (!psalms && !first && !EARLIER_SETTINGS.some((name) => name in settings))
+    return null;
   const next = { ...settings };
-  delete next.daily_office_lectionary;
   if (psalms) next.psalter = '60';
-  if (readings) {
+  // Where the offices differed, Morning Prayer's lectionary, unless only
+  // Evening Prayer had another than the 2019.
+  let choice = [
+    settings.morning_prayer_lectionary,
+    settings.evening_prayer_lectionary,
+  ].find((value) => value && value !== '2019');
+  if (settings.daily_office_lectionary === '1979') {
     // Its Two Year cycle read all three lessons at each office.
-    const choice = settings.reading_cycle === '2' ? '1979-3' : '1979-2';
+    choice = settings.reading_cycle === '2' ? '1979-3' : '1979-2';
     next.alternative_lectionaries = 'on';
-    next.morning_prayer_lectionary = choice;
-    next.evening_prayer_lectionary = choice;
     next.midday_prayer_lectionary = '1979-supplement';
-    next.lectionary_1979_psalms = psalms ? '1979' : 'cycle';
   }
+  if (choice && (next[OFFICE_SETTING] || '2019') === '2019')
+    next[OFFICE_SETTING] = choice;
+  delete next.daily_office_lectionary;
+  for (const name of EARLIER_SETTINGS) delete next[name];
   return next;
 }
 
-// The lectionary chosen for an office (office/lectionary_1979.py chosen).
+// The Morning and Evening Prayer lectionaries that each supplementary Midday
+// lectionary is read beside (office/midday_readings.py BESIDE).
+const BESIDE = {
+  'aelfric-supplement': ['2019'],
+  '1979-supplement': ['1979-2', '1979-3'],
+};
+
+// The lectionary chosen for an office (office/lectionary_1979.py and
+// midday_readings.py chosen).
 export function chosen(settings, office) {
   if (settings.alternative_lectionaries !== 'on') return '2019';
-  const name = {
-    mp: 'morning_prayer_lectionary',
-    midday: 'midday_prayer_lectionary',
-    ep: 'evening_prayer_lectionary',
-  }[office];
-  return settings[name] || '2019';
+  const lectionary = settings[OFFICE_SETTING] || '2019';
+  if (office !== 'midday') return lectionary;
+  const midday = settings.midday_prayer_lectionary || '2019';
+  return BESIDE[midday]?.includes(lectionary) === false ? '2019' : midday;
 }
 
 export const line = (content, line_type, extra = {}) => ({
@@ -1279,7 +1279,6 @@ export async function withLectionary1979(
   if (!which || !Array.isArray(modules)) return null;
   const choice = chosen(settings, which);
   if (!['1979-2', '1979-3'].includes(choice)) return null;
-  const psalms = settings.lectionary_1979_psalms !== 'cycle';
   const once = choice === '1979-3';
   const appointedDay = appointed(
     isoDate(date),
@@ -1321,27 +1320,24 @@ export async function withLectionary1979(
       replaced.splice(after + 1, 0, { name: 'Third Reading', lines });
     }
   }
+  const psalms = replaced.find((m) => m.name === 'Psalms');
   if (psalms) {
-    const module = replaced.find((m) => m.name === 'Psalms');
-    if (module) {
-      let citations = appointedDay.psalms;
-      if (which === 'mp' && citations[0] === '95')
-        citations = citations.slice(1);
-      const list = psalmList(citations);
-      const gloria = module.lines.findIndex((l) =>
-        /^Glory be to the Father/.test(l.content || '')
-      );
-      const tail = gloria > 0 ? module.lines.slice(gloria - 1) : [];
-      module.lines = [
-        line(
-          list.length > 1 ? 'The Psalms Appointed' : 'The Psalm Appointed',
-          'heading'
-        ),
-        line('1979 Daily Office Lectionary', 'subheading'),
-        ...(await psalmLines(list, settings, apiUrl)),
-        ...tail,
-      ];
-    }
+    let citations = appointedDay.psalms;
+    if (which === 'mp' && citations[0] === '95') citations = citations.slice(1);
+    const list = psalmList(citations);
+    const gloria = psalms.lines.findIndex((l) =>
+      /^Glory be to the Father/.test(l.content || '')
+    );
+    const tail = gloria > 0 ? psalms.lines.slice(gloria - 1) : [];
+    psalms.lines = [
+      line(
+        list.length > 1 ? 'The Psalms Appointed' : 'The Psalm Appointed',
+        'heading'
+      ),
+      line('1979 Daily Office Lectionary', 'subheading'),
+      ...(await psalmLines(list, settings, apiUrl)),
+      ...tail,
+    ];
   }
   return replaced;
 }
