@@ -88,20 +88,24 @@ const context = (office, day, settings) => ({
 });
 
 describe('Saint Aelfric Customary stand-in: settings', () => {
-  it('adds the switch below Additional Collects, appended to share links', () => {
+  it('adds the switches below Additional Collects, off first, appended to share links', () => {
     const settings = withCustomarySettings(available);
     expect(settings.map((s) => s.name)).toEqual([
       'canticle_rotation',
       'collects',
       'saint_aelfric_customary',
+      'aelfric_occasional_prayers',
       'great_litany_ending',
     ]);
-    const toggle = settings[2];
-    expect(toggle.setting_string_order).toBe(30);
-    expect(toggle.options.map((o) => [o.value, o.abbreviation])).toEqual([
-      ['off', 'A'],
-      ['on', 'B'],
-    ]);
+    const toggles = settings.slice(2, 4);
+    expect(toggles.map((s) => s.setting_string_order)).toEqual([30, 31]);
+    expect(toggles[0].order).toBeLessThan(toggles[1].order);
+    for (const toggle of toggles) {
+      expect(toggle.options.map((o) => [o.value, o.abbreviation])).toEqual([
+        ['off', 'A'],
+        ['on', 'B'],
+      ]);
+    }
   });
 
   it('adds the Customary as the last choice, with a letter not yet used', () => {
@@ -196,6 +200,12 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
     expect(
       await withAelfricCustomary(modules, context('morning_prayer', day, {}))
     ).toBeNull();
+    expect(
+      await withAelfricCustomary(
+        modules,
+        context('morning_prayer', day, { aelfric_occasional_prayers: 'on' })
+      )
+    ).toBeNull();
     const live = {
       ...context('morning_prayer', day, { saint_aelfric_customary: 'on' }),
     };
@@ -203,7 +213,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
     expect(await withAelfricCustomary(modules, live)).toBeNull();
   });
 
-  it('Morning Prayer: sentence, Glorias, Prayer for Mission and Occasional Prayers', async () => {
+  it('Morning Prayer: sentence, Glorias, Prayer for Mission, and Occasional Prayers only when chosen', async () => {
     // Monday, December 7, 2026: Week II of the cycle that began on Advent Sunday.
     const day = calendarDay('2026-12-07', 'Advent');
     stubFetch([
@@ -268,14 +278,20 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
         ],
       },
     ];
-    const out = await withAelfricCustomary(
-      modules,
-      context('morning_prayer', day, {
-        saint_aelfric_customary: 'on',
-        collects: 'rotating',
-      })
-    );
-    const by = Object.fromEntries(out.map((m) => [m.name, contents(m.lines)]));
+    const run = async (settings) =>
+      Object.fromEntries(
+        (
+          await withAelfricCustomary(
+            modules,
+            context('morning_prayer', day, {
+              saint_aelfric_customary: 'on',
+              collects: 'rotating',
+              ...settings,
+            })
+          )
+        ).map((m) => [m.name, contents(m.lines)])
+      );
+    const by = await run({});
     // A weekday in Advent: the weekday sentence.
     expect(by['Opening Sentence']).toEqual([
       'Opening Sentence',
@@ -283,7 +299,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
       'PHILIPPIANS 1:2',
     ]);
     expect(by.Psalms.filter((c) => c.startsWith('Glory be')).length).toBe(2);
-    expect(by['Additional Collects']).toEqual([
+    const collects = [
       'A Collect for the Renewal of Life',
       'Monday',
       'Weekly',
@@ -291,6 +307,13 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
       'A Prayer for Mission',
       'First.',
       'Amen.',
+    ];
+    expect(by['Additional Collects']).toEqual(collects);
+    const off = await run({ aelfric_occasional_prayers: 'off' });
+    expect(off['Additional Collects']).toEqual(collects);
+    const on = await run({ aelfric_occasional_prayers: 'on' });
+    expect(on['Additional Collects']).toEqual([
+      ...collects,
       ...[6, 7, 8, 9, 10].flatMap((n) => [
         `Prayer ${n}`,
         `Text ${n}.`,

@@ -3,9 +3,10 @@
   (site/office/aelfric_customary.py, with AelfricCanticleTable in
   office/canticles.py), but the test site talks to the live server, which
   doesn't have it yet. Until it does, this adds the settings in the app (the
-  Saint Aelfric Customary switch, and a "Saint Aelfric Customary" choice under
-  Canticle Rotation, Morning Prayer Invitatory and Great Litany Ending), and
-  reshapes each office after it loads:
+  Saint Aelfric Customary switch, the Occasional Prayer Cycle switch that
+  shows once it is on (SettingsPanel.vue), and a "Saint Aelfric Customary"
+  choice under Canticle Rotation, Morning Prayer Invitatory and Great Litany
+  Ending), and reshapes each office after it loads:
 
   - The texts the server keeps in code (opening sentences, invitatory
     antiphons, the Midday and Compline collects, Compline's printed readings)
@@ -30,12 +31,24 @@ import { dayUrl, officeUrl } from '@/offline/urls';
 import { bibleSources, easter, line } from './lectionary1979Fallback';
 
 export const SETTING = 'saint_aelfric_customary';
+export const OCCASIONAL_SETTING = 'aelfric_occasional_prayers';
 const CHOICE = 'aelfric';
 const LINK =
   '<a href="https://saint-aelfric-customary.org/table-of-contents/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>';
 
 // As office/migrations/0040_saint_aelfric_customary.py.
 const SWITCH = {
+  name: SETTING,
+  priority: 265,
+  keywords: [
+    'saint aelfric customary',
+    'customary',
+    'opening sentences',
+    'gloria patri',
+    'prayer for mission',
+    'compline',
+    'midday prayer',
+  ],
   title: 'Saint Aelfric Customary',
   description: `Follow the ${LINK} where the Prayer Book leaves a choice and no other setting covers it. Its canticles, Venite and antiphons, and ending of the Great Litany are choices under those settings.`,
   options: [
@@ -47,10 +60,34 @@ const SWITCH = {
     [
       'On',
       'on',
-      'At Morning and Evening Prayer, opening sentences by the day and season, the Gloria Patri after each psalm, the Prayer for Mission by the day of the week, and the Occasional Prayers in a two-week cycle; at Morning Prayer, the Athanasian Creed on the feasts that keep it; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of psalms, readings and collects',
+      'At Morning and Evening Prayer, opening sentences by the day and season, the Gloria Patri after each psalm, and the Prayer for Mission by the day of the week; at Morning Prayer, the Athanasian Creed on the feasts that keep it; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of psalms, readings and collects',
     ],
   ],
 };
+// As office/migrations/0041_aelfric_occasional_prayers_setting.py.
+const OCCASIONAL_SWITCH = {
+  name: OCCASIONAL_SETTING,
+  priority: 266,
+  keywords: [
+    'aelfric',
+    'customary',
+    'occasional prayers',
+    'prayer cycle',
+    'two week',
+  ],
+  title: 'Occasional Prayer Cycle',
+  description:
+    'After selecting the Saint Aelfric Customary, optionally use its two-week cycle of Occasional Prayers at Morning and Evening Prayer.',
+  options: [
+    ['Off', 'off', "Do not use the Customary's Occasional Prayer cycle"],
+    [
+      'On',
+      'on',
+      "Use the Customary's two-week Occasional Prayer cycle at Morning and Evening Prayer",
+    ],
+  ],
+};
+const SWITCHES = [SWITCH, OCCASIONAL_SWITCH];
 const CHOICES = {
   canticle_rotation: `The Seasonal Rotation as the ${LINK} keeps it: the Te Deum on Sundays, feasts, Christmastide and Maundy Thursday, and the Nunc dimittis at Evening Prayer except on weekdays of Advent, Lent, Epiphany and after Trinity`,
   morning_prayer_invitatory: `As the ${LINK} directs: the Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, the Jubilate when Psalm 95 is appointed, the Pascha nostrum in Easter Week, the Canticle of the Martyred on the holy days of martyrs, and an antiphon only on Sundays and holy days`,
@@ -65,14 +102,14 @@ export function serverHasCustomary(available) {
 }
 
 /*
-  The available settings with the switch below Additional Collects, and the
+  The available settings with the switches below Additional Collects, and the
   Customary as the last choice of the three settings that cover part of it.
 */
 export function withCustomarySettings(available) {
   if (!Array.isArray(available) || serverHasCustomary(available))
     return available;
   const settings = available
-    .filter((s) => s.uuid !== `test-site-${SETTING}`)
+    .filter((s) => !SWITCHES.some(({ name }) => s.uuid === `test-site-${name}`))
     .map((s) => {
       if (!CHOICES[s.name]) return s;
       const options = s.options.filter((o) => o.value !== CHOICE);
@@ -97,41 +134,32 @@ export function withCustomarySettings(available) {
   const stringOrder = Math.max(
     ...settings.map((s) => s.setting_string_order || 0)
   );
-  const toggle = {
+  const toggles = SWITCHES.map((toggle, position) => ({
     ...after,
-    uuid: `test-site-${SETTING}`,
-    name: SETTING,
-    title: SWITCH.title,
-    description: SWITCH.description,
-    order: (after.order ?? 0) + 0.5,
+    uuid: `test-site-${toggle.name}`,
+    name: toggle.name,
+    title: toggle.title,
+    description: toggle.description,
+    order: (after.order ?? 0) + 0.5 + position / 10,
     // Appended, so older share links still read.
-    setting_string_order: stringOrder + 1,
+    setting_string_order: stringOrder + 1 + position,
     ui_category: 'Prayer',
-    ui_priority: 265,
-    ui_keywords: [
-      'saint aelfric customary',
-      'customary',
-      'opening sentences',
-      'gloria patri',
-      'occasional prayers',
-      'prayer for mission',
-      'compline',
-      'midday prayer',
-    ],
+    ui_priority: toggle.priority,
+    ui_keywords: toggle.keywords,
     ui_help_short: null,
-    options: SWITCH.options.map(([name, value, description], i) => ({
-      uuid: `test-site-${SETTING}-${value}`,
+    options: toggle.options.map(([name, value, description], i) => ({
+      uuid: `test-site-${toggle.name}-${value}`,
       name,
       description,
       value,
       order: i,
       abbreviation: LETTERS[i],
     })),
-  };
+  }));
   const index = settings.indexOf(after);
   return [
     ...settings.slice(0, index + 1),
-    toggle,
+    ...toggles,
     ...settings.slice(index + 1),
   ];
 }
@@ -767,6 +795,7 @@ async function additionalCollectLines(lines, office, cal, settings, apiUrl) {
       out[mission + 1] = { ...out[mission + 1], content: text(chosen) };
     }
   }
+  if (settings[OCCASIONAL_SETTING] !== 'on') return out;
   const numbers = occasionalPrayers(office, cal.date);
   const byNumber = new Map(
     collects.filter((c) => c.number).map((c) => [c.number, c])
