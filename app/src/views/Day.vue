@@ -21,7 +21,13 @@
     <UiAlert v-if="error" tone="error" :title="error" />
 
     <template v-if="!loading">
-      <CalendarCard v-if="card" :calendar-date="calendarDate" :card="card" />
+      <FeastChoice :choices="feastChoices" @choose="chooseFeast" />
+      <CalendarCard
+        v-if="card"
+        :calendar-date="calendarDate"
+        :card="card"
+        :show-feast-note="feastChoices.length < 2"
+      />
 
       <div class="divider" aria-hidden="true"><Ornament glyph="o" /></div>
 
@@ -61,8 +67,12 @@ import PageNotFound from '@/views/PageNotFound.vue';
 import { DynamicStorage } from '@/helpers/storage';
 import { resolveColorFromCard, setSeasonAccent } from '@/helpers/seasonAccent';
 import { openPanel } from '@/helpers/panels';
-import { withObservances } from '@/helpers/observanceFallback';
+import { observedDay } from '@/helpers/observanceFallback';
+import { toast } from '@/ui/feedback';
+import { getKept, keepFeast } from '@/helpers/feastChoice';
+import { dayUrl } from '@/offline/urls';
 import CalendarCard from '@/components/CalendarCard.vue';
+import FeastChoice from '@/components/FeastChoice.vue';
 import Loading from '@/components/Loading.vue';
 
 export default {
@@ -71,6 +81,7 @@ export default {
     OfficeNav,
     PageNotFound,
     CalendarCard,
+    FeastChoice,
     Loading,
   },
   data() {
@@ -87,6 +98,9 @@ export default {
     };
   },
   computed: {
+    feastChoices() {
+      return this.card?.feast_choices || [];
+    },
     formattedDate() {
       if (!this.calendarDate) return 'The Day';
       return this.calendarDate.toLocaleDateString('en-US', {
@@ -155,6 +169,27 @@ export default {
     scrollToTop() {
       window.scrollTo(0, 0);
     },
+    async loadCard() {
+      const { response } = await getKept(this.$http, (alternates) =>
+        dayUrl(this.calendarDate, alternates)
+      );
+      // TEST SITE ONLY (helpers/observanceFallback.js).
+      const { day } = await observedDay(response.data, {
+        date: this.calendarDate,
+        get: (url) => this.$http.get(url),
+      });
+      return { data: day };
+    },
+    // The day stays on the page until the other feast's arrives.
+    async chooseFeast(feast) {
+      await keepFeast(this.calendarDate, feast);
+      try {
+        this.card = (await this.loadCard()).data;
+        this.applySeasonAccentFromCard(this.card);
+      } catch {
+        toast.warning("Your choice of feast couldn't be loaded.");
+      }
+    },
     setDay: async function () {
       this.loading = true;
       this.error = null;
@@ -169,9 +204,7 @@ export default {
       this.year = this.$route.params.year;
       let data;
       try {
-        data = await this.$http.get(
-          `${import.meta.env.VITE_API_URL}api/v1/calendar/${this.year}-${this.month}-${this.day}`
-        );
+        data = await this.loadCard();
       } catch (e) {
         if (String(e?.response?.status) === '404') {
           this.notFound = true;
@@ -182,12 +215,7 @@ export default {
         this.loading = false;
         return;
       }
-      // TEST SITE ONLY (helpers/observanceFallback.js).
-      const { day } = await withObservances(data.data, {
-        date: this.calendarDate,
-        get: (url) => this.$http.get(url),
-      });
-      this.card = day;
+      this.card = data.data;
       this.applySeasonAccentFromCard(this.card);
 
       this.scrollToTop();

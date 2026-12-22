@@ -1,55 +1,27 @@
 /*
-  TEST SITE ONLY. Choosing between a day's two feasts is a server feature
-  (Office._choose_feast in site/office/api/views/index.py), but the test site
-  talks to the live server, which doesn't have it yet. Until it does, this
-  lists the choices, leaves out the feast not kept and its collect, and for the
-  alternate feast changes the day's title and color and, with the Sunday & Holy
-  Day lectionary, the psalms and lessons. The 1979 and older lectionaries take the feast from
-  the calendar day changed here. Left out: canticles and an invitatory that
-  differ between the two feasts, and the audio, which the live server makes for
-  the day's own feast. Once the server sends feast_choices, none of this runs.
+  TEST SITE ONLY. The server makes an office and the readings of a day for the
+  feasts the reader keeps (kept_calendar_date in site/office/api/views/index.py),
+  but the live server doesn't yet. Until it does, this puts the calendar day of
+  observanceFallback.js in their place and changes what follows from it: the
+  collects, the Eucharist's readings and, with the Sunday & Holy Day
+  lectionary, an office's psalms and lessons. The 1979 and older lectionaries
+  take the feast from the calendar day changed here. Left out: canticles and an
+  invitatory that differ between two feasts, and the audio, which the live
+  server makes for its own calendar. Once the server sends feast_choices, none
+  of this runs.
 */
 import { readingsUrl } from '@/offline/urls';
-import { withObservances } from './observanceFallback';
+import { observedDay, plain } from './observanceFallback';
 import { passageLines, psalmLines, psalmList } from './lectionary1979Fallback';
 
-const HOLY_DAY = {
-  name: 'HOLY_DAY',
-  formatted_name: 'Holy Day',
-  precedence: 3,
-};
+const COLLECTS = 'Collect(s) of the Day';
 // The Eucharist's reading_number for each lesson; 2 is the psalm.
 const LESSONS = { 'First Reading': 1, 'Second Reading': 3, 'Third Reading': 4 };
+const PSALMS = 'Psalms';
 
-const plain = (html) =>
-  String(html || '')
-    .replace(/<[^>]*>/g, '')
-    .trim();
-
-const without = (list, name) => (list || []).filter((c) => c.name !== name);
-
-function keepFirst(list, name) {
-  const kept = (list || []).find((c) => c.name === name);
-  if (!kept) return list;
-  return [{ ...kept, rank: HOLY_DAY }, ...list.filter((c) => c !== kept)];
-}
-
-function calendarKeeping(day, name) {
-  const commemorations = keepFirst(day.commemorations, name);
-  const evening = keepFirst(day.evening_commemorations, name);
-  const color = (list, own) => list?.[0]?.colors?.[0] || own;
-  return {
-    ...day,
-    commemorations,
-    evening_commemorations: evening,
-    primary_feast: name,
-    primary_evening_feast: evening?.[0]?.name || name,
-    primary_color: color(commemorations, day.primary_color),
-    primary_evening_color: color(evening, day.primary_evening_color),
-    major_feast: name,
-    major_or_minor_feast: name,
-  };
-}
+const names = (commemorations) => (commemorations || []).map((c) => c.name);
+const withoutEve = (name) => name.replace(/^Eve of /, '');
+const isFeast = (commemoration) => commemoration.rank.precedence <= 4;
 
 // Each collect is a heading, its feast's name, the prayer and the Amen.
 function splitCollects(lines) {
@@ -63,44 +35,34 @@ function splitCollects(lines) {
 
 const collectOf = (name) => (c) => plain(c[1]?.content) === plain(name);
 
-const collectsWithout = (lines, name) =>
-  splitCollects(lines)
-    .filter((c) => !collectOf(name)(c))
-    .flat();
-
-const COLLECTS = 'Collect(s) of the Day';
-
 /*
-  The office with the notes and transfers of observanceFallback.js, and the
-  collects to match: one moved here is taken from the office of its own day.
+  The collects of the commemorations now listed. One the live server has on
+  another day is taken from the office of that day.
 */
-async function withTransfers(data, { date, get, officeUrl }) {
-  const { day, removed, added } = await withObservances(data.calendar_day, {
-    date,
-    get,
-  });
-  if (day === data.calendar_day) return data;
-  const modules = [];
-  for (const module of data.modules) {
-    if (module.name !== COLLECTS) {
-      modules.push(module);
-      continue;
-    }
-    let lines = removed.reduce(collectsWithout, module.lines);
-    for (const { name, from } of added) {
-      const own = await get(officeUrl(from)).catch(() => null);
-      const collects = own?.data.modules.find((m) => m.name === COLLECTS);
-      lines = [
-        ...lines,
-        ...(splitCollects(collects?.lines || []).find(collectOf(name)) || []),
-      ];
-    }
-    modules.push({ ...module, lines });
+async function collectsFor(lines, before, after, sources, getOffice) {
+  let collects = splitCollects(lines);
+  for (const name of before.filter((n) => !after.includes(n)))
+    collects = collects.filter((c) => !collectOf(name)(c));
+  for (const name of after.filter((n) => !before.includes(n))) {
+    const own = await getOffice(sources.get(name)).catch(() => null);
+    const module = own?.modules.find((m) => m.name === COLLECTS);
+    const found = splitCollects(module?.lines || []).find(
+      collectOf(withoutEve(name))
+    );
+    if (!found) continue;
+    const collect = [
+      found[0],
+      { ...found[1], content: name },
+      ...found.slice(2),
+    ];
+    if (name === after[0]) collects.unshift(collect);
+    else collects.push(collect);
   }
-  return { ...data, modules, calendar_day: day };
+  return collects.flat();
 }
 
-async function eucharistKeeping(
+// The psalms and lessons of the Eucharist of this feast.
+async function eucharistModules(
   modules,
   name,
   { date, settings, apiUrl, get }
@@ -138,7 +100,7 @@ async function eucharistKeeping(
         };
       }
       const psalms = citation(2)?.match(/^Psalms?\s+(\d.*)$/)?.[1];
-      if (module.name !== 'Psalms' || !psalms) return module;
+      if (module.name !== PSALMS || !psalms) return module;
       const list = psalmList(
         psalms.includes(':') ? [psalms] : psalms.split(',')
       );
@@ -158,55 +120,116 @@ async function eucharistKeeping(
 }
 
 /*
-  The office response with feast_choices and, when feast is "alternate", the
-  other feast kept. feast_imitated marks an office changed here.
+  An office with the reader's feasts. feast_imitated marks one whose feast is
+  not the live server's. officeUrl(date, changedSettings) is this office's
+  address on another day or with other settings.
 */
-export async function withFeastChoice(response, context) {
-  if (!response?.calendar_day || 'feast_choices' in response) return response;
-  const data = await withTransfers(response, context);
-  const list = data.calendar_day.commemorations || [];
-  const primary = list[0];
-  const alternate = list
-    .slice(1)
-    .find((c) => c.rank?.name === 'ALTERNATE_SUNDAY');
-  if (!alternate || primary.rank?.name === 'PRINCIPAL_FEAST') return data;
+export async function withFeastChoice(data, context) {
+  const { office, date, settings, get, officeUrl } = context;
+  const live = data?.calendar_day;
+  if (!live) return data;
+  const { day, sources } = await observedDay(live, { date, get });
+  if (day === live) return data;
 
-  const keep = context.feast === 'alternate';
-  const feast_choices = [
-    { value: 'primary', feast: primary, selected: !keep },
-    { value: 'alternate', feast: alternate, selected: keep },
-  ].map(({ feast, ...choice }) => ({
-    ...choice,
-    name: plain(feast.name),
-    note: feast.observance_note || '',
-  }));
-  const dropped = keep ? primary.name : alternate.name;
-  const calendar_day = {
-    ...data.calendar_day,
-    commemorations: without(list, dropped),
-    evening_commemorations: without(
-      data.calendar_day.evening_commemorations,
-      dropped
-    ),
-  };
-  let modules = data.modules.map((module) =>
-    module.name === COLLECTS
-      ? { ...module, lines: collectsWithout(module.lines, dropped) }
-      : module
+  const kept = day.commemorations[0];
+  const evening = ['evening_prayer', 'compline'].includes(office);
+  const list = evening ? 'evening_commemorations' : 'commemorations';
+  const changed = names(live.commemorations)[0] !== kept.name;
+  const getOffice = async (on, changes) =>
+    (await get(officeUrl(on, changes))).data;
+
+  let modules = await Promise.all(
+    data.modules.map(async (module) =>
+      module.name === COLLECTS
+        ? {
+            ...module,
+            lines: await collectsFor(
+              module.lines,
+              names(live[list]),
+              names(day[list]),
+              sources,
+              getOffice
+            ),
+          }
+        : module
+    )
   );
-  if (!keep) return { ...data, modules, calendar_day, feast_choices };
-
   if (
-    ['morning_prayer', 'evening_prayer'].includes(context.office) &&
-    context.settings.lectionary === 'mass-readings'
+    changed &&
+    ['morning_prayer', 'evening_prayer'].includes(office) &&
+    settings.lectionary === 'mass-readings'
   ) {
-    modules = await eucharistKeeping(modules, alternate.name, context);
+    if (isFeast(kept)) {
+      modules = await eucharistModules(modules, kept.name, {
+        ...context,
+        date: sources.get(kept.name),
+      });
+    } else {
+      // No feast after all: the lessons of the day in the daily lectionary.
+      const daily = await getOffice(date, {
+        lectionary: 'daily-office-readings',
+      });
+      // A third lesson is only for a feast.
+      modules = modules.flatMap((module) =>
+        module.name === PSALMS || LESSONS[module.name]
+          ? daily.modules.filter((m) => m.name === module.name)
+          : module
+      );
+    }
   }
+  return { ...data, modules, calendar_day: day, feast_imitated: changed };
+}
+
+/*
+  The Readings page with the reader's feasts: the services of those kept. One
+  the live server has on another day is taken from the readings of that day.
+*/
+export async function withReadingsKept(data, { date, get, readingsUrl: url }) {
+  const live = data?.calendarDate;
+  if (!live || !data.services) return data;
+  const { day, sources } = await observedDay(live, { date, get });
+  if (day === live) return data;
+
+  const of = (services, name) =>
+    Object.values(services).filter(
+      (service) =>
+        service.type !== 'daily_office' &&
+        (service.name.trim() === name || service.name.startsWith(`${name} (`))
+    );
+  const primary = live.commemorations[0].name;
+  const daily = Object.values(data.services)
+    .filter((service) => service.type === 'daily_office')
+    .map((service) => ({
+      ...service,
+      name: service.name.replace(`(${primary})`, `(${day.primary_feast})`),
+    }));
+  const listed = [...day.commemorations];
+  for (const c of day.evening_commemorations)
+    if (!listed.some(({ name }) => name === c.name)) listed.push(c);
+  const eucharists = [];
+  for (const { name, rank } of listed) {
+    let found = of(data.services, name);
+    if (!found.length && sources.has(name)) {
+      const own = await get(url(sources.get(name))).catch(() => null);
+      const base = withoutEve(name);
+      found = of(own?.data.services || {}, base).map((service) => ({
+        ...service,
+        name: service.name.replace(base, name),
+      }));
+    }
+    eucharists.push(
+      ...found.map((service) => ({ ...service, rank: rank.name }))
+    );
+  }
+  const feria = (service) => service.rank.includes('FERIA');
+  const services = [
+    ...daily,
+    ...eucharists.filter((service) => !feria(service)),
+    ...eucharists.filter(feria),
+  ];
   return {
     ...data,
-    modules,
-    calendar_day: calendarKeeping(calendar_day, alternate.name),
-    feast_choices,
-    feast_imitated: true,
+    calendarDate: day,
+    services: Object.fromEntries(services.map((s) => [s.name, s])),
   };
 }

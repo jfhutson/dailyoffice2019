@@ -2,12 +2,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { withFeastChoice } from '@/helpers/feastChoiceFallback';
 import { feastsFromCalendar } from '@/helpers/lectionary1979Fallback';
 
+const kept = vi.hoisted(() => ({ dates: [] }));
+vi.mock('@/helpers/feastChoice', () => ({
+  keptAlternates: async () => kept.dates,
+}));
+
 const JOHN = 'John, Apostle and Evangelist';
 const INNOCENTS = 'The Holy Innocents';
-const feast = (name, rank, color) => ({
+const PRECEDENCE = { HOLY_DAY: 3, ALTERNATE_SUNDAY: 4, FERIA: 7 };
+const feast = (name, rank, color, date_string = null) => ({
   name,
-  rank: { name: rank },
+  rank: { name: rank, precedence: PRECEDENCE[rank] },
   colors: [color],
+  date_string,
 });
 const collect = (name) => [
   { content: 'Collect of the Day', line_type: 'heading' },
@@ -22,12 +29,14 @@ const lesson = (name, citation) => ({
   ],
 });
 
-function office(primaryRank = 'HOLY_DAY') {
-  const commemorations = [
-    feast(JOHN, primaryRank, 'white'),
-    feast(INNOCENTS, 'ALTERNATE_SUNDAY', 'purple'),
-    feast('Monday', 'FERIA', 'white'),
-  ];
+const monday = () => [
+  feast(JOHN, 'HOLY_DAY', 'white', 'December 28'),
+  feast(INNOCENTS, 'ALTERNATE_SUNDAY', 'purple', 'December 28'),
+  feast('Monday', 'FERIA', 'white'),
+];
+const weekday = [feast('A weekday', 'FERIA', 'white')];
+
+function office(commemorations = monday()) {
   return {
     calendar_day: {
       commemorations,
@@ -60,23 +69,28 @@ const reading = (number, citation) => ({
   full: { reading_number: number, citation },
 });
 const context = (more) => ({
-  feast: 'alternate',
   office: 'morning_prayer',
   date: new Date(2026, 11, 28),
   settings: {},
   apiUrl: '/',
-  get: vi.fn().mockResolvedValue({
-    data: {
-      services: {
-        [INNOCENTS]: {
-          readings: [
-            reading(1, 'Jeremiah 31:15-17'),
-            reading(2, 'Psalms 124'),
-            reading(4, 'Matthew 2:13-18'),
-          ],
+  officeUrl: (_, changes) => `office/${changes?.lectionary || ''}`,
+  get: vi.fn(async (url) => {
+    if (url.includes('/calendar/'))
+      return { data: { commemorations: weekday, season: {} } };
+    return {
+      data: {
+        modules: [lesson('First Reading', 'Wisdom 9')],
+        services: {
+          [INNOCENTS]: {
+            readings: [
+              reading(1, 'Jeremiah 31:15-17'),
+              reading(2, 'Psalms 124'),
+              reading(4, 'Matthew 2:13-18'),
+            ],
+          },
         },
       },
-    },
+    };
   }),
   ...more,
 });
@@ -92,6 +106,7 @@ const collects = (data) =>
 
 describe('the test site imitating the choice of feast', () => {
   beforeEach(() => {
+    kept.dates = ['2026-12-28'];
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url) => ({
@@ -110,39 +125,14 @@ describe('the test site imitating the choice of feast', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('leaves an office alone once the server sends the choices', async () => {
-    const data = { ...office(), feast_choices: [] };
-    expect(await withFeastChoice(data, context())).toBe(data);
-  });
-
-  it("lists the choices and keeps the day's own feast", async () => {
     const data = office();
-    const result = await withFeastChoice(data, context({ feast: 'primary' }));
-    expect(result.feast_choices.map((c) => [c.name, c.selected])).toEqual([
-      [JOHN, true],
-      [INNOCENTS, false],
-    ]);
-    expect(result.calendar_day.primary_feast).toBe(JOHN);
-    expect(names(result.calendar_day.commemorations)).toEqual([JOHN, 'Monday']);
-    expect(names(result.calendar_day.evening_commemorations)).toEqual([
-      JOHN,
-      'Monday',
-    ]);
-    expect(collects(result)).toEqual([JOHN]);
-    expect(result.feast_imitated).toBeUndefined();
-  });
-
-  it('offers nothing instead of a Principal Feast', async () => {
-    const result = await withFeastChoice(office('PRINCIPAL_FEAST'), context());
-    expect(result.feast_choices).toBeUndefined();
-    expect(result.calendar_day.primary_feast).toBe(JOHN);
-    expect(names(result.calendar_day.commemorations)).toEqual([JOHN, 'Monday']);
-    expect(collects(result)).toEqual([JOHN]);
+    data.calendar_day.feast_choices = [];
+    expect(await withFeastChoice(data, context())).toBe(data);
   });
 
   it('keeps the other feast, for the other lectionaries too', async () => {
     const data = office();
-    const request = context();
-    const result = await withFeastChoice(data, request);
+    const result = await withFeastChoice(data, context());
     expect(result.calendar_day.primary_feast).toBe(INNOCENTS);
     expect(result.calendar_day.primary_evening_feast).toBe(INNOCENTS);
     expect(result.calendar_day.primary_color).toBe('purple');
@@ -159,7 +149,6 @@ describe('the test site imitating the choice of feast', () => {
     expect(result.feast_imitated).toBe(true);
     // The 2019 lessons go by the date, and the response isn't changed in place.
     expect(contents(result, 'First Reading')[1]).toBe('Exodus 33:18-23');
-    expect(request.get).not.toHaveBeenCalled();
     expect(data).toEqual(office());
   });
 
@@ -174,5 +163,39 @@ describe('the test site imitating the choice of feast', () => {
     expect(psalms).toContain('Psalm 124');
     expect(psalms).not.toContain('Psalm 92');
     expect(psalms.at(-1)).toBe('Glory be to the Father');
+  });
+
+  it('reads the daily lessons on a day left without a feast', async () => {
+    // Nothing is kept here once the feast is kept on the day before.
+    kept.dates = ['2026-12-27'];
+    const get = context().get;
+    const result = await withFeastChoice(
+      office([
+        feast(INNOCENTS, 'HOLY_DAY', 'purple', 'December 27'),
+        feast('Monday', 'FERIA', 'white'),
+      ]),
+      context({
+        settings: { lectionary: 'mass-readings' },
+        get: async (url) => {
+          if (!url.endsWith('2026-12-27')) return get(url);
+          return {
+            data: {
+              season: {},
+              commemorations: [
+                {
+                  ...feast('Sunday', 'SUNDAY', 'white'),
+                  rank: { name: 'SUNDAY', precedence: 2 },
+                },
+                feast(INNOCENTS, 'ALTERNATE_SUNDAY', 'purple', 'December 27'),
+              ],
+            },
+          };
+        },
+      })
+    );
+    expect(result.calendar_day.primary_feast).toBe('Monday');
+    expect(contents(result, 'First Reading')[1]).toBe('Wisdom 9');
+    // A third lesson is only for a feast.
+    expect(result.modules.map((m) => m.name)).not.toContain('Third Reading');
   });
 });

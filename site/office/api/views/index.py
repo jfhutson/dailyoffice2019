@@ -35,7 +35,7 @@ from rest_framework.viewsets import ViewSet
 
 from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
-from churchcal.calculations import get_calendar_date, get_church_year
+from churchcal.calculations import alternates_near, get_calendar_date, get_church_year
 from churchcal.models import Commemoration
 from office import (
     aelfric_customary,
@@ -456,6 +456,14 @@ class MPOpeningSentence(Module):
         ]
 
 
+def kept_calendar_date(request, year, month, day):
+    """The calendar's day, with the feasts the reader keeps (?alternates=)."""
+    alternates = alternates_near(request.GET.get("alternates"), datetime.date(year, month, day))
+    date = get_calendar_date("{}-{}-{}".format(year, month, day), alternates)
+    date.keep_one_feast()
+    return date
+
+
 class Office(object):
     tag = "office"
 
@@ -463,8 +471,7 @@ class Office(object):
 
         self.settings = Settings(request)
 
-        self.date = get_calendar_date("{}-{}-{}".format(year, month, day))
-        self.feast_choices = self._choose_feast(request.query_params.get("feast"))
+        self.date = kept_calendar_date(request, year, month, day)
 
         try:
             self.office_readings = HolyDayOfficeDay.objects.get(commemoration=self.date.primary)
@@ -559,24 +566,6 @@ class Office(object):
             for abbreviated in (False, True)
         ]
         return {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
-
-    def _choose_feast(self, feast):
-        """On a day with two feasts, keep only the one asked for (?feast=alternate), and list both as choices."""
-        alternate = self.date.alternate_feast
-        if not alternate:
-            return []
-        feasts = {"primary": self.date.primary, "alternate": alternate}
-        selected = "alternate" if feast == "alternate" else "primary"
-        self.date.keep_one_feast(alternate=selected == "alternate")
-        return [
-            {
-                "value": value,
-                "name": feast.name_no_tags,
-                "note": getattr(feast, "observance_note", ""),
-                "selected": value == selected,
-            }
-            for value, feast in feasts.items()
-        ]
 
     @cached_property
     def readings(self):
@@ -3563,7 +3552,7 @@ class Readings(Module):
     def __init__(self, request, year, month, day, translation="esv", psalms="contemporary", style="whole_verse"):
         self.settings = Settings(request)
 
-        self.date = get_calendar_date("{}-{}-{}".format(year, month, day))
+        self.date = kept_calendar_date(request, year, month, day)
         self.mass_year = get_church_year("{}-{}-{}".format(year, month, day)).mass_year
         self.translation = translation
         self.psalms = psalms
@@ -4649,7 +4638,6 @@ class GenericDailyOfficeSerializer(serializers.Serializer):
 
 class OfficeSerializer(GenericDailyOfficeSerializer):
     calendar_day = DaySerializer(source="date")
-    feast_choices = serializers.ListField()
     modules = serializers.SerializerMethodField()
 
 

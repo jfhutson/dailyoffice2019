@@ -1,23 +1,37 @@
-import { describe, expect, it, vi } from 'vitest';
-import { withFeastChoice } from '@/helpers/feastChoiceFallback';
-import { withObservances } from '@/helpers/observanceFallback';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  withFeastChoice,
+  withReadingsKept,
+} from '@/helpers/feastChoiceFallback';
+import { observedDay, observedMonth } from '@/helpers/observanceFallback';
 
+let kept = [];
+vi.mock('@/helpers/feastChoice', () => ({
+  keptAlternates: vi.fn(async () => kept),
+}));
+
+const PRECEDENCE = { PRINCIPAL_FEAST: 1, PRIVILEGED_OBSERVANCE: 1, SUNDAY: 2 };
+const LESSER = { HOLY_DAY: 3, ALTERNATE_SUNDAY: 4 };
 const feast = (name, rank, date_string = null) => ({
   name,
-  rank: { name: rank },
+  rank: {
+    name: rank,
+    precedence: PRECEDENCE[rank] || LESSER[rank] || 7,
+  },
   date_string,
 });
+const SUNDAY = 'The First Sunday of Christmas';
 const JOHN = 'John, Apostle and Evangelist';
 const INNOCENTS = 'The Holy Innocents';
 const BECKET = 'Thomas Becket';
 
-// December 24 to 30, 2026, and some other days, as the live server sends them.
+// December 24 to 31, 2026, and some other days, as the live server sends them.
 const DAYS = {
   '2026-12-24': [feast('Thursday', 'ADVENT_FERIA')],
   '2026-12-25': [feast('Christmas Day', 'PRINCIPAL_FEAST', 'December 25')],
   '2026-12-26': [feast('Stephen', 'HOLY_DAY', 'December 26')],
   '2026-12-27': [
-    feast('The First Sunday of Christmas', 'SUNDAY'),
+    feast(SUNDAY, 'SUNDAY'),
     feast(JOHN, 'ALTERNATE_SUNDAY', 'December 27'),
   ],
   '2026-12-28': [
@@ -31,11 +45,15 @@ const DAYS = {
     feast(BECKET, 'COMMEMORATION_ANGLICAN', 'December 29'),
   ],
   '2026-12-30': [feast('Wednesday', 'FERIA')],
+  '2026-12-31': [feast('Thursday', 'FERIA')],
+  '2026-5-30': [feast('Saturday', 'FERIA')],
   '2026-5-31': [
     feast('Trinity Sunday (Proper 4)', 'PRINCIPAL_FEAST'),
     feast('The Visitation', 'ALTERNATE_SUNDAY', 'May 31'),
   ],
   '2026-6-1': [feast('The Visitation', 'HOLY_DAY', 'May 31')],
+  '2026-6-2': [feast('Tuesday', 'FERIA')],
+  '2027-3-27': [feast('Holy Saturday', 'PRIVILEGED_OBSERVANCE')],
   '2027-3-28': [
     feast('Easter Day', 'PRINCIPAL_FEAST'),
     feast('A Commemoration', 'COMMEMORATION_ANGLICAN', 'March 28'),
@@ -43,33 +61,46 @@ const DAYS = {
   '2027-3-29': [feast('Monday of Easter Week', 'PRIVILEGED_OBSERVANCE')],
 };
 const calendar = (key) => ({
+  date: key,
+  season: { name: key > '2027' ? 'Eastertide' : 'Christmastide' },
   commemorations: DAYS[key],
   evening_commemorations: DAYS[key],
 });
+const keyOf = (url) => url.split('/').pop();
 const get = () =>
   vi.fn(async (url) => {
-    const key = url.split('/').pop();
-    if (!DAYS[key]) throw new Error(`no ${key}`);
-    return { data: calendar(key) };
+    if (!DAYS[keyOf(url)]) throw new Error(`no ${url}`);
+    return { data: calendar(keyOf(url)) };
   });
 const at = (key) => {
   const [y, m, d] = key.split('-').map(Number);
   return new Date(y, m - 1, d, 15, 30);
 };
+const observe = async (key) =>
+  (await observedDay(calendar(key), { date: at(key), get: get() })).day;
 const observed = async (key) =>
-  (
-    await withObservances(calendar(key), { date: at(key), get: get() })
-  ).day.commemorations.map((c) => [c.name, c.observance_note || '']);
+  (await observe(key)).commemorations.map((c) => [c.name, c.observance_note]);
+const names = (list) => list.map((c) => c.name);
 
 describe('the test site imitating transfers and their notes', () => {
-  it('notes a holy day on a Sunday, and where it is transferred from', async () => {
-    expect((await observed('2026-12-27'))[1]).toEqual([
-      JOHN,
-      'may be observed on this Sunday or transferred to the nearest following weekday',
+  beforeEach(() => {
+    kept = [];
+  });
+
+  it('offers a holy day on a Sunday, and says where one is from', async () => {
+    const sunday = await observe('2026-12-27');
+    expect(names(sunday.commemorations)).toEqual([SUNDAY]);
+    expect(sunday.feast_choices).toEqual([
+      { value: 'primary', name: SUNDAY, note: '', selected: true },
+      {
+        value: 'alternate',
+        name: JOHN,
+        note: 'may be observed on this Sunday or transferred to the nearest following weekday',
+        selected: false,
+      },
     ]);
     expect(await observed('2026-12-28')).toEqual([
       [JOHN, 'transferred from December 27th, the First Sunday of Christmas'],
-      [INNOCENTS, ''],
       ['Monday', ''],
     ]);
     expect(await observed('2026-6-1')).toEqual([
@@ -78,7 +109,7 @@ describe('the test site imitating transfers and their notes', () => {
   });
 
   it('moves a commemoration off a holy day to the next free weekday', async () => {
-    expect((await observed('2026-12-29')).map(([name]) => name)).toEqual([
+    expect(names((await observe('2026-12-29')).commemorations)).toEqual([
       INNOCENTS,
       'Tuesday',
     ]);
@@ -88,30 +119,65 @@ describe('the test site imitating transfers and their notes', () => {
     ]);
   });
 
+  it('carries a choice over to the days after', async () => {
+    const month = async () =>
+      (
+        await observedMonth(
+          Object.keys(DAYS)
+            .filter((key) => key > '2026-12-24' && key < '2026-12-30')
+            .map(calendar),
+          get()
+        )
+      ).map((day) => day.commemorations.map((c) => c.name).join(', '));
+    kept = ['2026-12-27'];
+    expect((await month()).slice(2)).toEqual([
+      JOHN,
+      `${INNOCENTS}, Monday`,
+      `Tuesday, ${BECKET}`,
+    ]);
+    kept = ['2026-12-28'];
+    expect((await month()).slice(2)).toEqual([
+      SUNDAY,
+      `${INNOCENTS}, Monday`,
+      `${JOHN}, Tuesday`,
+    ]);
+    expect(names((await observe('2026-12-30')).commemorations)).toContain(
+      BECKET
+    );
+  });
+
+  it('makes the evening before the eve of the feast kept', async () => {
+    kept = ['2026-12-27'];
+    const saturday = await observe('2026-12-26');
+    expect(names(saturday.evening_commemorations)).toEqual([
+      'Stephen',
+      `Eve of ${JOHN}`,
+    ]);
+  });
+
   it('offers no holy day in place of a Principal Feast', async () => {
-    expect(await observed('2026-5-31')).toHaveLength(1);
+    const trinity = await observe('2026-5-31');
+    expect(trinity.commemorations).toHaveLength(1);
+    expect(trinity.feast_choices).toEqual([]);
   });
 
   it('leaves a commemoration that Easter Week would keep waiting', async () => {
     expect(await observed('2027-3-28')).toHaveLength(2);
   });
 
-  it('leaves the calendar alone offline, and once the server has the notes', async () => {
+  it('leaves the calendar alone offline, and once the server has the choices', async () => {
     const day = calendar('2026-12-30');
     const offline = vi.fn().mockRejectedValue(new Error('offline'));
     const date = at('2026-12-30');
-    expect((await withObservances(day, { date, get: offline })).day).toBe(day);
-    const noted = {
-      commemorations: [{ ...DAYS['2026-12-28'][0], observance_note: '' }],
-    };
+    expect((await observedDay(day, { date, get: offline })).day).toBe(day);
+    const sent = { ...day, feast_choices: [] };
     const request = get();
-    expect((await withObservances(noted, { date, get: request })).day).toBe(
-      noted
-    );
+    expect((await observedDay(sent, { date, get: request })).day).toBe(sent);
+    expect(await observedMonth([sent], request)).toEqual([sent]);
     expect(request).not.toHaveBeenCalled();
   });
 
-  it("moves the commemoration's collect with it", async () => {
+  it('gives an office the collects of what is kept', async () => {
     const collect = (name) => [
       { content: 'Collect of the Day', line_type: 'heading' },
       { content: name, line_type: 'subheading' },
@@ -128,18 +194,62 @@ describe('the test site imitating transfers and their notes', () => {
     const load = async (key) => {
       const calendarGet = get();
       const result = await withFeastChoice(office(key), {
+        office: 'morning_prayer',
         date: at(key),
         settings: {},
-        feast: 'primary',
-        officeUrl: () => 'office',
+        officeUrl: (d) =>
+          `office/${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`,
         get: async (url) =>
-          url === 'office' ? { data: office('2026-12-29') } : calendarGet(url),
+          url.startsWith('office')
+            ? { data: office(keyOf(url)) }
+            : calendarGet(url),
       });
-      return result.modules[0].lines
-        .filter((l) => l.line_type === 'subheading')
-        .map((l) => l.content);
+      return [
+        result.modules[0].lines
+          .filter((l) => l.line_type === 'subheading')
+          .map((l) => l.content),
+        result.feast_imitated,
+      ];
     };
-    expect(await load('2026-12-29')).toEqual([INNOCENTS, 'Tuesday']);
-    expect(await load('2026-12-30')).toEqual(['Wednesday', BECKET]);
+    expect(await load('2026-12-28')).toEqual([[JOHN, 'Monday'], false]);
+    expect(await load('2026-12-30')).toEqual([['Wednesday', BECKET], false]);
+    // The live server's office for December 29 is of the Holy Innocents.
+    kept = ['2026-12-27'];
+    expect(await load('2026-12-29')).toEqual([['Tuesday', BECKET], true]);
+    kept = ['2026-12-28'];
+    expect(await load('2026-12-29')).toEqual([[JOHN, 'Tuesday'], true]);
+  });
+
+  it('gives the readings of what is kept', async () => {
+    const readings = (key) => ({
+      calendarDate: calendar(key),
+      services: Object.fromEntries(
+        [
+          {
+            name: `Morning Prayer (${DAYS[key][0].name})`,
+            type: 'daily_office',
+          },
+          ...DAYS[key].map(({ name }) => ({ name, type: 'mass', on: key })),
+        ].map((service) => [service.name, service])
+      ),
+    });
+    kept = ['2026-12-28'];
+    const calendarGet = get();
+    const result = await withReadingsKept(readings('2026-12-29'), {
+      date: at('2026-12-29'),
+      readingsUrl: (d) => `readings/2026-12-${d.getDate()}`,
+      get: async (url) =>
+        url.startsWith('readings')
+          ? { data: readings(keyOf(url)) }
+          : calendarGet(url),
+    });
+    expect(result.calendarDate.primary_feast).toBe(JOHN);
+    expect(
+      Object.values(result.services).map((s) => [s.name, s.on, s.rank])
+    ).toEqual([
+      [`Morning Prayer (${JOHN})`, undefined, undefined],
+      [JOHN, '2026-12-27', 'HOLY_DAY'],
+      ['Tuesday', '2026-12-29', 'FERIA'],
+    ]);
   });
 });

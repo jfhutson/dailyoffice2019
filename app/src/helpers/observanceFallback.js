@@ -1,21 +1,38 @@
 /*
-  TEST SITE ONLY. The server's calendar says when a feast is transferred, and
-  moves a commemoration off a holy day (observance_note and
-  _transfer_commemorations in site/churchcal/calculations.py; BCP 2019, pages
-  687-690), but the live server doesn't yet. Until it does, this works the same
-  out from the live calendar's days, for the offices and the page of a day.
-  The month's calendar, the Readings page and the audio are left as they are.
-  Once the server sends observance_note, none of this runs.
+  TEST SITE ONLY. The server works out the calendar with the reader's choices
+  of feast (?alternates=), moves commemorations off holy days and says what is
+  transferred (site/churchcal/calculations.py; BCP 2019, pages 687-690), but
+  the live server doesn't yet. Until it does, this works the same out again
+  from the live calendar's days, for the calendar, the page of a day, the
+  offices and the readings. Once the server sends feast_choices, none of this
+  runs.
 */
+import { keptAlternates } from '@/helpers/feastChoice';
+import { isoDate } from '@/offline/keys';
 import { dayUrl } from '@/offline/urls';
 
 const SUNDAY_NOTE =
   'may be observed on this Sunday or transferred to the nearest following weekday';
+const HOLY_DAY = {
+  name: 'HOLY_DAY',
+  formatted_name: 'Holy Day',
+  precedence: 3,
+};
 const FEASTS = ['PRINCIPAL_FEAST', 'HOLY_DAY'];
+const REQUIRED = ['PRIVILEGED_OBSERVANCE', 'SUNDAY', ...FEASTS];
+const NO_ALTERNATE = ['Advent', 'Lent', 'Holy Week', 'Eastertide'];
+
+export const plain = (html) =>
+  String(html || '')
+    .replace(/<[^>]*>/g, '')
+    .trim();
 
 const rank = (commemoration) => commemoration?.rank?.name || '';
 const primaryRank = (day) => rank(day?.commemorations?.[0]);
 const isCommemoration = (c) => rank(c).startsWith('COMMEMORATION_');
+const isFeria = (c) => rank(c).includes('FERIA');
+const isFeastOrSunday = (name) => name === 'SUNDAY' || FEASTS.includes(name);
+const iso = (d) => isoDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
 const addDays = (date, n) =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
 
@@ -24,9 +41,9 @@ function ordinal(n) {
   return `${n}${(!teen && { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10]) || 'th'}`;
 }
 
-function transferredFrom(date, day) {
+function transferredFrom(date, kept) {
   // Without what the live calendar adds to a name for its own day.
-  const name = day.commemorations[0].name
+  const name = kept.name
     .replace(/<em>.*?<\/em>/g, '')
     .replace(/<[^>]*>/g, '')
     .replace(/, or Septuagesima/, '')
@@ -50,83 +67,205 @@ function ownDate(commemoration, date) {
 async function canMove(date, getDay) {
   for (let n = 1; ; n += 1) {
     const next = primaryRank(await getDay(addDays(date, n)));
-    if (next !== 'SUNDAY' && !FEASTS.includes(next))
+    if (!isFeastOrSunday(next))
       return Boolean(next) && next !== 'PRIVILEGED_OBSERVANCE';
   }
 }
 
-// The commemorations of the feasts just before this day, moved to it.
-async function movedHere(date, getDay) {
-  const moved = [];
-  for (let n = 1; ; n += 1) {
-    const from = addDays(date, -n);
-    const day = await getDay(from);
-    const kept = primaryRank(day);
-    if (kept !== 'SUNDAY' && !FEASTS.includes(kept)) return moved;
-    if (kept === 'SUNDAY') continue;
-    const note = `may be ${transferredFrom(from, day)}`;
-    moved.unshift(
-      ...day.commemorations
-        .filter(isCommemoration)
-        .map((c) => ({ ...c, observance_note: note, from }))
-    );
+/*
+  The days from `first` to `last`, and the one after for its eve, worked out
+  as ChurchYear does: from the last day before them that nothing can have been
+  moved from. `from` on a feast is the day the live server has it on.
+*/
+async function workOut(first, last, getDay, alternates) {
+  let date = first;
+  while (isFeastOrSunday(primaryRank(await getDay(addDays(date, -1)))))
+    date = addDays(date, -1);
+
+  const days = [];
+  const choices = new Set(); // feasts the live calendar offers, then moves on
+  let moved = [];
+  let waiting = [];
+  for (; date <= addDays(last, 1); date = addDays(date, 1)) {
+    const raw = await getDay(date);
+    const own = [];
+    for (const c of raw.commemorations) {
+      // All Saints' Sunday has no date of its own, and isn't transferred.
+      const holy =
+        rank(c) === 'HOLY_DAY' ||
+        (rank(c) === 'ALTERNATE_SUNDAY' && c.date_string);
+      const its = holy && ownDate(c, date);
+      const elsewhere = its && its.getTime() !== date.getTime();
+      // One moved here by the live calendar is moved again, or not, below.
+      if (elsewhere && choices.has(c.name)) continue;
+      if (holy && rank(c) !== 'HOLY_DAY') choices.add(c.name);
+      const feast = { ...c, from: date, observance_note: '' };
+      if (holy) feast.rank = HOLY_DAY;
+      if (elsewhere)
+        feast.observance_note = transferredFrom(
+          its,
+          (await getDay(its)).commemorations[0]
+        );
+      own.push(feast);
+    }
+    const required = [
+      ...moved,
+      ...own.filter((c) => REQUIRED.includes(rank(c))),
+    ].sort((a, b) => a.rank.precedence - b.rank.precedence);
+    let optional = own.filter((c) => !REQUIRED.includes(rank(c)));
+
+    const [primary, second] = required;
+    let alternate = null;
+    if (
+      rank(second) === 'HOLY_DAY' &&
+      rank(primary) !== 'PRINCIPAL_FEAST' &&
+      !NO_ALTERNATE.includes(raw.season?.name)
+    ) {
+      alternate = { ...second };
+      if (date.getDay() === 0) alternate.observance_note ||= SUNDAY_NOTE;
+    }
+    const keepsAlternate = alternate && alternates.includes(iso(date));
+    const kept = keepsAlternate ? alternate : primary;
+    const place = date;
+    moved = (
+      keepsAlternate ? [primary, ...required.slice(2)] : required.slice(1)
+    )
+      .filter((c) => rank(c) !== 'SUNDAY')
+      .map((c) => ({
+        ...c,
+        observance_note: c.observance_note || transferredFrom(place, kept),
+      }));
+
+    if (FEASTS.includes(rank(kept))) {
+      const giveWay = optional.filter(isCommemoration);
+      if (giveWay.length && (await canMove(date, getDay))) {
+        optional = optional.filter((c) => !isCommemoration(c));
+        const observance_note = `may be ${transferredFrom(date, kept)}`;
+        waiting.push(...giveWay.map((c) => ({ ...c, observance_note })));
+      }
+    } else if (!isFeastOrSunday(rank(kept))) {
+      optional = [...optional, ...waiting];
+      waiting = [];
+    }
+    days.push({
+      date,
+      raw,
+      primary,
+      alternate,
+      kept,
+      keepsAlternate,
+      others: required.slice(1).filter((c) => rank(c) === 'SUNDAY'),
+      optional,
+    });
   }
+  return days
+    .slice(0, -1)
+    .map((day, index) => asTheServerSends(day, days[index + 1]))
+    .filter(({ date: d }) => d >= first);
+}
+
+function asTheServerSends(result, next) {
+  const { date, raw, primary, alternate, kept, keepsAlternate } = result;
+  const required = [kept, ...result.others].filter(Boolean);
+  const all = [...required, ...result.optional];
+  let evening = all;
+  if (REQUIRED.includes(rank(next.kept)) && rank(next.kept) !== REQUIRED[0]) {
+    const offered = [primary, alternate, ...all].map((c) => c?.name);
+    // The eve goes without the day's O Antiphon.
+    const name = `Eve of ${next.kept.name.replace(/ <em>.*<\/em>/, '')}`;
+    const eve = !offered.includes(next.kept.name) && {
+      ...next.kept,
+      observance_note: '',
+      ...raw.evening_commemorations.find((c) => c.name === name),
+      name,
+    };
+    const dropFeria = rank(next.primary) === 'SUNDAY';
+    evening = [
+      ...required.filter((c) => rank(c) !== 'PRIVILEGED_OBSERVANCE'),
+      ...(eve ? [eve] : []),
+      ...result.optional.filter((c) => !dropFeria || !isFeria(c)),
+    ];
+  }
+  const color = (c) => c?.colors?.[0] || null;
+  const sources = new Map([...all, ...evening].map((c) => [c.name, c.from]));
+  const sent = (list) => list.map(({ from, ...c }) => c); // eslint-disable-line no-unused-vars
+  return {
+    date,
+    sources,
+    day: {
+      ...raw,
+      commemorations: sent(all),
+      evening_commemorations: sent(evening),
+      primary_feast: all[0].name,
+      primary_evening_feast: evening[0].name,
+      primary_color: color(all[0]),
+      primary_evening_color: color(evening[0]),
+      major_feast: required[0]?.name || null,
+      major_or_minor_feast: all.find((c) => !isFeria(c))?.name || null,
+      feast_choices: alternate
+        ? [
+            ['primary', primary, !keepsAlternate],
+            ['alternate', alternate, Boolean(keepsAlternate)],
+          ].map(([value, c, selected]) => ({
+            value,
+            name: plain(c.name),
+            note: c.observance_note,
+            selected,
+          }))
+        : [],
+    },
+  };
+}
+
+// The live server's days by date, those known and then those asked for.
+function dayGetter(known, get) {
+  const days = new Map(known);
+  return (date) => {
+    const key = iso(date);
+    if (!days.has(key))
+      days.set(
+        key,
+        get(dayUrl(date)).then(({ data }) => data)
+      );
+    return days.get(key);
+  };
 }
 
 /*
-  A calendar day with its notes: { day, removed, added }, the names taken off
-  it and the commemorations moved to it (each with the date it is from).
+  A calendar day with the reader's feasts: { day, sources }, the second being
+  the date the live server has each of its commemorations on.
 */
-export async function withObservances(day, { date: moment, get }) {
-  const date = addDays(moment, 0); // midnight, whatever the hour today
-  const unchanged = { day, removed: [], added: [] };
-  const list = day?.commemorations || [];
-  const kept = primaryRank(day);
-  if (!kept || list.some((c) => 'observance_note' in c)) return unchanged;
-  const getDay = async (d) => (await get(dayUrl(d))).data;
+export async function observedDay(raw, { date, get }) {
+  const unchanged = { day: raw, sources: new Map() };
+  if (!raw?.commemorations?.length || 'feast_choices' in raw) return unchanged;
+  const day = addDays(date, 0); // midnight, whatever the hour today
+  const getDay = dayGetter([[iso(day), raw]], get);
   try {
-    const notes = new Map();
-    for (const c of list) {
-      if (!['HOLY_DAY', 'ALTERNATE_SUNDAY'].includes(rank(c))) continue;
-      const own = ownDate(c, date);
-      if (own && own.getTime() !== date.getTime())
-        notes.set(c.name, transferredFrom(own, await getDay(own)));
-      else if (rank(c) === 'ALTERNATE_SUNDAY' && date.getDay() === 0)
-        notes.set(c.name, SUNDAY_NOTE);
-    }
-
-    const removed = [];
-    let added = [];
-    if (kept === 'PRINCIPAL_FEAST')
-      removed.push(...list.filter((c) => rank(c) === 'ALTERNATE_SUNDAY'));
-    if (FEASTS.includes(kept)) {
-      const optional = list.filter(isCommemoration);
-      if (optional.length && (await canMove(date, getDay)))
-        removed.push(...optional);
-    } else if (kept !== 'SUNDAY' && kept !== 'PRIVILEGED_OBSERVANCE') {
-      added = await movedHere(date, getDay);
-    }
-
-    const names = removed.map((c) => c.name);
-    const rewrite = (commemorations) => [
-      ...(commemorations || [])
-        .filter((c) => !names.includes(c.name))
-        .map((c) =>
-          notes.has(c.name) ? { ...c, observance_note: notes.get(c.name) } : c
-        ),
-      ...added,
-    ];
-    return {
-      day: {
-        ...day,
-        commemorations: rewrite(list),
-        evening_commemorations: rewrite(day.evening_commemorations),
-      },
-      removed: names,
-      added,
-    };
+    return (await workOut(day, day, getDay, await keptAlternates()))[0];
   } catch {
     // Offline, or a day that couldn't be had: the calendar as it came.
     return unchanged;
+  }
+}
+
+// The same for all the days of a month, in order.
+export async function observedMonth(raw, get) {
+  if (!raw?.length || !raw[0].commemorations || 'feast_choices' in raw[0])
+    return raw;
+  const parse = ({ date }) => {
+    const [y, m, d] = date.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  };
+  const known = raw.map((day) => [iso(parse(day)), day]);
+  try {
+    const days = await workOut(
+      parse(raw[0]),
+      parse(raw[raw.length - 1]),
+      dayGetter(known, get),
+      await keptAlternates()
+    );
+    return days.map(({ day }) => day);
+  } catch {
+    return raw;
   }
 }
