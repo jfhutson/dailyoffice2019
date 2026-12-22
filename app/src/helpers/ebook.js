@@ -1005,6 +1005,7 @@ p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
 p.indent { margin-left: 1.2em; }
 p.space-before { margin-top: 0.7em; }
 p.versicle { margin-left: 5em; text-indent: -5em; }
+p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }
 p.versicle .who { display: inline-block; width: 5em; text-indent: 0; font-style: italic; font-size: 0.85em; }
 /* Raised by position, not vertical-align, which spreads the line on Kindle. */
 sup, .versenum, .verse-num { font-size: 0.6em; vertical-align: baseline; position: relative; top: -0.6em; line-height: 0; }
