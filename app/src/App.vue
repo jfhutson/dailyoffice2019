@@ -34,6 +34,7 @@ import {
 import { withExamenSetting } from '@/helpers/dailyExamenFallback';
 import { withHistoricLectionarySettings } from '@/helpers/historicLectionariesFallback';
 import { withCustomarySettings } from '@/helpers/aelfricCustomaryFallback';
+import { withBiographyLinksOption } from '@/helpers/biographyLinksFallback';
 import { defineAsyncComponent } from 'vue';
 import { useActiveMeta, useMeta } from 'vue-meta';
 import { useRoute } from 'vue-router';
@@ -143,13 +144,15 @@ export default {
       );
       // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
       // helpers/dailyExamenFallback.js, helpers/historicLectionariesFallback.js,
-      // helpers/aelfricCustomaryFallback.js).
+      // helpers/aelfricCustomaryFallback.js, helpers/biographyLinksFallback.js).
       await this.$store.commit(
         'saveAvailableSettings',
         withCustomarySettings(
           withExamenSetting(
             withHistoricLectionarySettings(
-              withLectionarySettings(settingsData.data)
+              withLectionarySettings(
+                withBiographyLinksOption(settingsData.data)
+              )
             )
           )
         )
