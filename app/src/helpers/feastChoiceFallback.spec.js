@@ -1,0 +1,158 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withFeastChoice } from '@/helpers/feastChoiceFallback';
+import { feastsFromCalendar } from '@/helpers/lectionary1979Fallback';
+
+const JOHN = 'John, Apostle and Evangelist';
+const INNOCENTS = 'The Holy Innocents';
+const feast = (name, rank, color) => ({
+  name,
+  rank: { name: rank },
+  colors: [color],
+});
+const collect = (name) => [
+  { content: 'Collect of the Day', line_type: 'heading' },
+  { content: name, line_type: 'subheading' },
+  { content: `Prayer of ${name}`, line_type: 'leader' },
+];
+const lesson = (name, citation) => ({
+  name,
+  lines: [
+    { content: name, line_type: 'heading' },
+    { content: citation, line_type: 'subheading' },
+  ],
+});
+
+function office(primaryRank = 'HOLY_DAY') {
+  const commemorations = [
+    feast(JOHN, primaryRank, 'white'),
+    feast(INNOCENTS, 'ALTERNATE_SUNDAY', 'purple'),
+    feast('Monday', 'FERIA', 'white'),
+  ];
+  return {
+    calendar_day: {
+      commemorations,
+      evening_commemorations: commemorations,
+      primary_feast: JOHN,
+      primary_color: 'white',
+    },
+    modules: [
+      {
+        name: 'Psalms',
+        lines: [
+          { content: 'The Psalms Appointed', line_type: 'heading' },
+          { content: 'Sunday & Holy Day Psalms', line_type: 'subheading' },
+          { content: 'Psalm 92', line_type: 'heading' },
+          { content: '', line_type: 'spacer' },
+          { content: 'Glory be to the Father', line_type: 'congregation' },
+        ],
+      },
+      lesson('First Reading', 'Exodus 33:18-23'),
+      lesson('Third Reading', 'John 21:9-25'),
+      {
+        name: 'Collect(s) of the Day',
+        lines: [...collect(JOHN), ...collect(INNOCENTS)],
+      },
+    ],
+  };
+}
+
+const reading = (number, citation) => ({
+  full: { reading_number: number, citation },
+});
+const context = (more) => ({
+  feast: 'alternate',
+  office: 'morning_prayer',
+  date: new Date(2026, 11, 28),
+  settings: {},
+  apiUrl: '/',
+  get: vi.fn().mockResolvedValue({
+    data: {
+      services: {
+        [INNOCENTS]: {
+          readings: [
+            reading(1, 'Jeremiah 31:15-17'),
+            reading(2, 'Psalms 124'),
+            reading(4, 'Matthew 2:13-18'),
+          ],
+        },
+      },
+    },
+  }),
+  ...more,
+});
+const contents = (data, name) =>
+  data.modules.find((m) => m.name === name).lines.map((l) => l.content);
+
+describe('the test site imitating the choice of feast', () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url) => ({
+        ok: true,
+        json: async () =>
+          url.includes('/bible/')
+            ? { text: 'text', html: '<p>text</p>' }
+            : {
+                number: 124,
+                latin_title: 'Nisi quia Dominus',
+                verses: [{ number: 1, first_half: 'If', second_half: 'now' }],
+              },
+      }))
+    );
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('leaves an office alone once the server sends the choices', async () => {
+    const data = { ...office(), feast_choices: [] };
+    expect(await withFeastChoice(data, context())).toBe(data);
+  });
+
+  it("lists the choices and keeps the day's own feast", async () => {
+    const data = office();
+    const result = await withFeastChoice(data, context({ feast: 'primary' }));
+    expect(result.feast_choices.map((c) => [c.name, c.selected])).toEqual([
+      [JOHN, true],
+      [INNOCENTS, false],
+    ]);
+    expect(result.modules).toBe(data.modules);
+    expect(result.feast_imitated).toBeUndefined();
+  });
+
+  it('offers nothing instead of a Principal Feast', async () => {
+    const data = office('PRINCIPAL_FEAST');
+    expect(await withFeastChoice(data, context())).toBe(data);
+  });
+
+  it('keeps the other feast, for the other lectionaries too', async () => {
+    const data = office();
+    const request = context();
+    const result = await withFeastChoice(data, request);
+    expect(result.calendar_day.primary_feast).toBe(INNOCENTS);
+    expect(result.calendar_day.primary_evening_feast).toBe(INNOCENTS);
+    expect(result.calendar_day.primary_color).toBe('purple');
+    expect(result.calendar_day.commemorations[0].rank.name).toBe('HOLY_DAY');
+    expect(feastsFromCalendar(result.calendar_day)).toEqual({
+      feast: 'Dec 28',
+      eveningFeast: 'Dec 28',
+    });
+    expect(contents(result, 'Collect(s) of the Day')[1]).toBe(INNOCENTS);
+    expect(result.feast_imitated).toBe(true);
+    // The 2019 lessons go by the date, and the response isn't changed in place.
+    expect(contents(result, 'First Reading')[1]).toBe('Exodus 33:18-23');
+    expect(request.get).not.toHaveBeenCalled();
+    expect(data).toEqual(office());
+  });
+
+  it("reads the other feast's Eucharist psalms and lessons", async () => {
+    const result = await withFeastChoice(
+      office(),
+      context({ settings: { lectionary: 'mass-readings' } })
+    );
+    expect(contents(result, 'First Reading')[1]).toBe('Jeremiah 31:15-17');
+    expect(contents(result, 'Third Reading')[1]).toBe('Matthew 2:13-18');
+    const psalms = contents(result, 'Psalms');
+    expect(psalms).toContain('Psalm 124');
+    expect(psalms).not.toContain('Psalm 92');
+    expect(psalms.at(-1)).toBe('Glory be to the Father');
+  });
+});
