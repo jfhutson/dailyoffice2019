@@ -1,6 +1,13 @@
 <template>
-  <div class="setting-row" :class="{ 'is-open': open }">
+  <div class="setting-row" :class="{ 'is-open': open, 'is-nested': nested }">
+    <p v-if="nested" :id="`${baseId}-toggle`" class="setting-row__nested-title">
+      {{ setting.title }}
+      <span v-if="saved" class="setting-row__saved">
+        <UiIcon name="check" /> Saved
+      </span>
+    </p>
     <button
+      v-else
       :id="`${baseId}-toggle`"
       type="button"
       class="setting-row__summary"
@@ -36,7 +43,7 @@
     </button>
 
     <div
-      v-if="open"
+      v-if="open || nested"
       :id="`${baseId}-panel`"
       class="setting-row__panel"
       role="region"
@@ -110,6 +117,7 @@
           </span>
         </label>
       </div>
+      <slot />
     </div>
   </div>
 </template>
@@ -121,11 +129,14 @@ import { computed, useId } from 'vue';
   One setting on the Settings page. Closed, it shows the title and the
   current choice; open, it explains the setting and lists every option.
   The first option is the default (the store initializes settings that way).
+  Nested, it is part of another setting's open panel (its slot): always open,
+  under a plain title.
 */
 const props = defineProps({
   setting: { type: Object, required: true },
   value: { type: [String, Number, Boolean], default: null },
   open: { type: Boolean, default: false },
+  nested: { type: Boolean, default: false },
   saved: { type: Boolean, default: false },
   // Offline: the choices that would leave nothing downloaded to pray.
   offline: { type: Boolean, default: false },
@@ -271,6 +282,29 @@ const isChanged = computed(() => {
 .setting-row__panel {
   padding: var(--space-2) var(--space-4) var(--space-4);
   background-color: var(--paper-sunken);
+}
+
+/* A setting inside another's panel */
+.setting-row.is-nested {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.setting-row.is-nested .setting-row__panel {
+  padding: 0;
+}
+
+.setting-row__nested-title {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.setting-row__nested-title .setting-row__saved {
+  font-size: var(--text-sm);
 }
 
 .setting-row__description,
