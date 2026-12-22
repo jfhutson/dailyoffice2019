@@ -29,6 +29,7 @@
           :calendar-date="calendarDate"
           :card="card"
           :service-type="serviceType"
+          :show-feast-note="feastChoices.length < 2"
         />
         <div
           v-if="!loading && !offlineMiss"
@@ -472,6 +473,14 @@ export default {
             settings,
             apiUrl: import.meta.env.VITE_API_URL,
             get: (url) => this.$http.get(url),
+            officeUrl: (date) =>
+              officeUrl({
+                serviceType: this.serviceType,
+                office: this.office,
+                date,
+                settings,
+                extraCollects: this.extraCollects,
+              }),
           }),
         };
       } catch (error) {

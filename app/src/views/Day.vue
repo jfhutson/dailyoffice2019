@@ -61,6 +61,7 @@ import PageNotFound from '@/views/PageNotFound.vue';
 import { DynamicStorage } from '@/helpers/storage';
 import { resolveColorFromCard, setSeasonAccent } from '@/helpers/seasonAccent';
 import { openPanel } from '@/helpers/panels';
+import { withObservances } from '@/helpers/observanceFallback';
 import CalendarCard from '@/components/CalendarCard.vue';
 import Loading from '@/components/Loading.vue';
 
@@ -181,7 +182,12 @@ export default {
         this.loading = false;
         return;
       }
-      this.card = data.data;
+      // TEST SITE ONLY (helpers/observanceFallback.js).
+      const { day } = await withObservances(data.data, {
+        date: this.calendarDate,
+        get: (url) => this.$http.get(url),
+      });
+      this.card = day;
       this.applySeasonAccentFromCard(this.card);
 
       this.scrollToTop();

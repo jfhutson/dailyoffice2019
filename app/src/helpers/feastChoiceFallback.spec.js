@@ -132,8 +132,11 @@ describe('the test site imitating the choice of feast', () => {
   });
 
   it('offers nothing instead of a Principal Feast', async () => {
-    const data = office('PRINCIPAL_FEAST');
-    expect(await withFeastChoice(data, context())).toBe(data);
+    const result = await withFeastChoice(office('PRINCIPAL_FEAST'), context());
+    expect(result.feast_choices).toBeUndefined();
+    expect(result.calendar_day.primary_feast).toBe(JOHN);
+    expect(names(result.calendar_day.commemorations)).toEqual([JOHN, 'Monday']);
+    expect(collects(result)).toEqual([JOHN]);
   });
 
   it('keeps the other feast, for the other lectionaries too', async () => {

@@ -14,6 +14,7 @@
       />
       <span v-html="feast" />
     </p>
+    <p v-if="feastNote" class="office-title__note">{{ feastNote }}</p>
     <SaintPortraits
       v-if="feastCommemoration"
       :commemoration="feastCommemoration"
@@ -64,7 +65,14 @@ function plainText(html) {
 export default {
   name: 'CalendarCard',
   components: { Commemoration, SaintPortraits },
-  props: ['card', 'calendarDate', 'office', 'serviceType'],
+  props: {
+    card: { type: [Object, String], default: null },
+    calendarDate: { type: Date, default: null },
+    office: { type: String, default: null },
+    serviceType: { type: String, default: null },
+    // False where the choice of feast already carries the note.
+    showFeastNote: { type: Boolean, default: true },
+  },
   computed: {
     isEvening() {
       return this.office === 'evening_prayer' || this.office === 'compline';
@@ -99,6 +107,12 @@ export default {
         (Array.isArray(list) ? list : []).find(
           (c) => plainText(c.name) === feast
         ) || null
+      );
+    },
+    // That the feast is transferred, and from where.
+    feastNote() {
+      return (
+        (this.showFeastNote && this.feastCommemoration?.observance_note) || ''
       );
     },
     // Other observances of the day, skipping the one already named as the
@@ -164,6 +178,15 @@ export default {
   font-size: 1.12em;
   font-style: italic;
   line-height: 1.35;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.office-title__note {
+  margin: 0.2em auto 0;
+  max-width: 32em;
+  font-size: 0.94em;
+  font-style: italic;
   color: var(--ink-soft);
   text-wrap: balance;
 }
