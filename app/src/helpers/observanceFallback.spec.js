@@ -148,6 +148,31 @@ describe('the test site imitating transfers and their notes', () => {
     );
   });
 
+  it('moves no commemoration in Advent or Lent, but offers it', async () => {
+    const inAdvent = vi.fn(async (url) => {
+      if (!DAYS[keyOf(url)]) throw new Error(`no ${url}`);
+      return {
+        data: { ...calendar(keyOf(url)), season: { name: 'Advent' } },
+      };
+    });
+    const on = async (key) =>
+      (
+        await observedDay((await inAdvent(key)).data, {
+          date: at(key),
+          get: inAdvent,
+        })
+      ).day;
+    const tuesday = await on('2026-12-29');
+    expect(names(tuesday.commemorations)).toEqual([INNOCENTS, 'Tuesday']);
+    expect(tuesday.feast_choices.map((c) => c.name)).toEqual([
+      INNOCENTS,
+      BECKET,
+    ]);
+    expect(names((await on('2026-12-30')).commemorations)).toEqual([
+      'Wednesday',
+    ]);
+  });
+
   it('keeps a commemoration instead of a holy day, which moves on', async () => {
     const choices = async () =>
       (await observe('2026-12-29')).feast_choices.map((c) => [

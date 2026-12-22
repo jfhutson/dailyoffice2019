@@ -63,14 +63,18 @@ function ownDate(commemoration, date) {
   return own;
 }
 
-// Whether a day after this feast is free before Holy Week or Easter Week.
-async function canMove(date, getDay) {
+// The first free day after this feast, if it is before Holy Week or Easter Week.
+async function freeDayAfter(date, getDay) {
   for (let n = 1; ; n += 1) {
-    const next = primaryRank(await getDay(addDays(date, n)));
+    const day = await getDay(addDays(date, n));
+    const next = primaryRank(day);
     if (!isFeastOrSunday(next))
-      return Boolean(next) && next !== 'PRIVILEGED_OBSERVANCE';
+      return next && next !== 'PRIVILEGED_OBSERVANCE' ? day : null;
   }
 }
+
+// When commemorations are to be limited: one displaced isn't moved.
+const isLimited = (day) => ['Advent', 'Lent'].includes(day.season?.name);
 
 /*
   The days from `first` to `last`, and the one after for its eve, worked out
@@ -128,7 +132,8 @@ async function workOut(first, last, getDay, alternates) {
     let commemoration = null;
     if (required.length === 1 && rank(primary) === 'HOLY_DAY') {
       commemoration = optional.find(isCommemoration) || null;
-      if (commemoration && !(await canMove(date, getDay))) commemoration = null;
+      if (commemoration && !(await freeDayAfter(date, getDay)))
+        commemoration = null;
     }
     const picked = alternates.includes(iso(date));
     const keepsAlternate = Boolean(alternate && picked);
@@ -151,10 +156,12 @@ async function workOut(first, last, getDay, alternates) {
 
     if (FEASTS.includes(rank(kept))) {
       const giveWay = optional.filter(isCommemoration);
-      if (giveWay.length && (await canMove(date, getDay))) {
+      const free = giveWay.length && (await freeDayAfter(date, getDay));
+      if (free) {
         optional = optional.filter((c) => !isCommemoration(c));
         const observance_note = `may be ${transferredFrom(date, kept)}`;
-        waiting.push(...giveWay.map((c) => ({ ...c, observance_note })));
+        if (!isLimited(raw) && !isLimited(free))
+          waiting.push(...giveWay.map((c) => ({ ...c, observance_note })));
       }
     } else if (!isFeastOrSunday(rank(kept))) {
       optional = [...optional, ...waiting];
