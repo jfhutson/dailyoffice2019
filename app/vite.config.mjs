@@ -31,6 +31,7 @@ self.addEventListener('activate', (event) => {
 function offlineServiceWorker() {
   let outDir;
   let root;
+  let base;
   let disabled = false;
   return {
     name: 'offline-service-worker',
@@ -38,6 +39,7 @@ function offlineServiceWorker() {
     configResolved(config) {
       root = config.root;
       outDir = path.resolve(config.root, config.build.outDir);
+      base = config.base.endsWith('/') ? config.base : `${config.base}/`;
       disabled =
         loadEnv(config.mode, config.envDir || root, 'VITE_')
           .VITE_SERVICE_WORKER === 'false';
@@ -66,8 +68,8 @@ function offlineServiceWorker() {
           .map((file) => `assets/fonts/${file}`),
       ].filter((file) => fs.existsSync(path.join(outDir, file)));
       const precache = [
-        '/',
-        ...[...built, ...fromPublic].sort().map((f) => `/${f}`),
+        base,
+        ...[...built, ...fromPublic].sort().map((file) => `${base}${file}`),
       ];
       // The files' contents, not just their names: public/ files keep their
       // names when they change (the manifest, an icon, a font).
@@ -83,6 +85,10 @@ function offlineServiceWorker() {
       const source = template
         .replace("'__VERSION__'", JSON.stringify(version))
         .replace(
+          'const BASE_URL = __BASE_URL__;',
+          `const BASE_URL = ${JSON.stringify(base)};`
+        )
+        .replace(
           'const PRECACHE = __PRECACHE__;',
           `const PRECACHE = ${JSON.stringify(precache, null, 2)};`
         );
@@ -96,6 +102,7 @@ function offlineServiceWorker() {
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   server: {
     port: 5176,
     strictPort: true,

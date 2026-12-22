@@ -668,6 +668,10 @@ uploaded to the `dailyoffice2019` Cloudflare Pages project with Wrangler (`npx w
 does not build from Git. The API commit is pushed to the `production` remote and `deploy/server.sh` runs on the
 server over SSH. The deploy stops at the first failure and checks that both sites respond.
 
+The GitHub Pages site at `jfhutson.github.io/dailyoffice2019` is a separate build of the frontend. The
+`Deploy GitHub Pages` workflow builds it on every push to `master` and publishes the generated files to
+`gh-pages`; do not edit that branch directly.
+
 Office API responses are cached for 60 seconds (`OFFICE_API_CACHE_SECONDS`), so database edits appear within about a
 minute; admin saves and every deploy (which flushes memcached) clear the cache at once, and
 `python manage.py clear_office_cache` clears it by hand. Office audio that is not built yet is prepared in the

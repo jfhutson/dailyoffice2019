@@ -10,11 +10,12 @@
         <div class="note-text">
           <p v-if="!isEsvOrKjv">
             Audio is available with the English Standard Version (ESV) or King
-            James Version (KJV). <a href="/settings">Change settings</a>
+            James Version (KJV).
+            <router-link to="/settings">Change settings</router-link>
           </p>
           <p v-if="!isWithinSevenDays">
             Audio is available from three days ago through nine days ahead.
-            <a href="/">Go to today</a>
+            <router-link to="/">Go to today</router-link>
           </p>
         </div>
         <button
@@ -320,8 +321,16 @@ const highlightModes = ['word', 'sentence', 'off'];
 // native players read the file from the app's bundled web assets.
 const ARTWORK_FILE = 'android-chrome-512x512.png';
 const ARTWORK = [
-  { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
-  { src: `/${ARTWORK_FILE}`, sizes: '512x512', type: 'image/png' },
+  {
+    src: `${import.meta.env.BASE_URL}android-chrome-192x192.png`,
+    sizes: '192x192',
+    type: 'image/png',
+  },
+  {
+    src: `${import.meta.env.BASE_URL}${ARTWORK_FILE}`,
+    sizes: '512x512',
+    type: 'image/png',
+  },
 ];
 
 // Wrap node.data[start, end) in `wrapper` without a Range. Every live Range

@@ -109,10 +109,19 @@ export default {
       );
     },
     filteredSettings() {
-      return this.normalizedSettings.filter(
+      const filtered = this.normalizedSettings.filter(
         (setting) =>
           isSettingShown(setting, this.activeValues) &&
           matchesSettingSearch(setting, this.searchQuery)
+      );
+      const customary = this.normalizedSettings.find(
+        (setting) => setting.name === 'saint_aelfric_customary'
+      );
+      const customaryOn =
+        Boolean(customary) && this.getActiveSettingValue(customary) === 'on';
+      return filtered.filter(
+        (setting) =>
+          setting.name !== 'aelfric_occasional_prayers' || customaryOn
       );
     },
     // Settings grouped by category, in the order the Settings page shows

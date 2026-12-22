@@ -21,13 +21,13 @@
             Audio is available when English is selected as the display language,
             along with the English Standard Version (ESV) or King James Version
             (KJV) Bible translation.
-            <a href="/settings"> Change settings </a>
+            <router-link to="/settings"> Change settings </router-link>
           </small>
         </span>
         <span v-else-if="!isWithinSevenDays" class="audio-message">
           <small>
             Audio is available from three days ago through nine days ahead.
-            <a href="/"> Go to today </a>
+            <router-link to="/"> Go to today </router-link>
           </small>
         </span>
         <span
