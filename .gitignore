@@ -35,3 +35,10 @@ site/.dev-certs/
 
 # Local Codex config (holds personal tokens).
 .codex/config.toml
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+# Playwright test output
+app/test-results/
+app/playwright-report/
+# Local copy of the EPUB validator (CI downloads its own)
+/epubcheck-*/

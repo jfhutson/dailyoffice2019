@@ -33,6 +33,19 @@ jobs:
       - run: npm run test:unit -- --run
         working-directory: app
 
+      - name: Install the browser and EPUBCheck for the browser tests
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip"
+          echo "33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  epubcheck-5.4.0.zip" | sha256sum --check
+          unzip -q epubcheck-5.4.0.zip
+          echo "EPUBCHECK_JAR=$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" >> "$GITHUB_ENV"
+        working-directory: app
+
+      - run: npm run test:playwright
+        working-directory: app
+
       - run: npm run build
         working-directory: app
         env:

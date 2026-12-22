@@ -42,8 +42,8 @@ site, and offer them upstream as pull requests. It is not a separate product. So
 ### Test site
 
 - https://jfhutson.github.io/dailyoffice2019/ is served by GitHub Pages from `gh-pages`. Every push to `test-site` runs
-  `.github/workflows/deploy-github-pages.yml`, which runs the unit tests, builds the app and publishes it, replacing the
-  whole site. Do not publish manual builds. Follow a run with `gh run list -R jfhutson/dailyoffice2019`.
+  `.github/workflows/deploy-github-pages.yml`, which runs the unit and browser tests (with EPUBCheck), builds the app
+  and publishes it, replacing the whole site. Do not publish manual builds. Follow a run with `gh run list -R jfhutson/dailyoffice2019`.
 - The workflow sets `VITE_BASE_PATH=/dailyoffice2019/` and `VITE_SERVICE_WORKER=false`. To reproduce its build in Git
   Bash, also set `MSYS_NO_PATHCONV=1`, or the base path is rewritten into a Windows path.
 - The test site uses the production API, which runs upstream code, so features that need new server data are imitated
@@ -69,7 +69,24 @@ Frontend (run from `app/`; Node version in `app/.nvmrc`):
 - `npm run build`, `npm run lint`, `npm run typecheck`
 - Unit tests: `npx vitest run` (all), `npx vitest run tests/unit/saintPortrait.spec.js` (one file),
   `npx vitest run -t "name of test"` (by name). Tests live in `app/tests/unit/` and use jsdom.
-- E2E: `npm run test:e2e` (Cypress, `app/tests/e2e/`). `npm run test:config` checks `capacitor.config.ts`.
+- Browser tests: `npm run test:playwright` (Playwright, Chromium only, `app/tests/playwright/`; first run
+  `npx playwright install chromium`). It starts its own Vite on port 5186 and imitates the API (`api.js` there), so it
+  needs no Django server or connection.
+- `npm run test:config` checks `capacitor.config.ts`.
+
+Choosing a test:
+
+- Default to Vitest. Use Playwright only for what jsdom cannot show (canvas, fonts, layout, real downloads), and keep
+  those tests few. While working, run only the spec files you touched; run each full suite once before committing.
+- Playwright is fork-only: upstream's E2E tool is Cypress (`npm run test:e2e`), whose only spec is a placeholder. Do not
+  add Cypress tests, and keep Playwright files and its dependency out of upstream pull requests; cover features there
+  with Vitest.
+- E-books: test content and packaging in Vitest (`Ebook*.spec.js`, `ebook*.spec.js`), by unzipping the result of
+  `buildEpub`. `app/tests/playwright/ebook.spec.js` makes and downloads one whole book and validates it with EPUBCheck.
+  Locally that needs Java and EPUBCheck 5.4.0, unzipped so that `epubcheck-5.4.0/epubcheck-5.4.0/epubcheck.jar` exists
+  in the repository root (git-ignored), or `EPUBCHECK_JAR`; without it the validation is skipped. CI always runs it.
+  When a feature adds markup, fonts or pictures to the book, add an example to `api.js` so they are validated. How a
+  Kindle shows the book still needs a look by eye.
 
 Backend (run from `site/`, virtualenv in `site/env`, settings from `site/website/.env`, copied from
 `site/website/.env.example`):
