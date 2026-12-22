@@ -287,6 +287,7 @@ export async function downloadOffices({
   http,
   settings,
   extraCollects,
+  alternates = [],
   render,
   onProgress = () => {},
   signal,
@@ -303,6 +304,7 @@ export async function downloadOffices({
       date: item.date,
       settings,
       extraCollects,
+      alternates,
     });
     for (let attempt = 0; ; attempt += 1) {
       try {
@@ -606,6 +608,11 @@ export function officePage(item, data, lang = 'en') {
     el(doc, 'p', { className: 'date', text: longDate(item.date) })
   );
   if (feast) appendFeast(doc, header, feastHtml);
+  // Where a feast was transferred from, or may be.
+  const observances =
+    (evening && card.evening_commemorations) || card.commemorations || [];
+  const note = observances.find((c) => c.name === feastHtml)?.observance_note;
+  if (note) header.append(el(doc, 'p', { className: 'note', text: note }));
   body.append(header);
   appendLines(doc, body, data?.modules);
   return {
@@ -635,6 +642,7 @@ h3.psalm-section { font-style: normal; font-variant: small-caps; }
 .office-title .date, .office-title .feast { text-align: center; margin: 0; }
 .office-title .feast { font-style: italic; }
 .office-title .feast em, .office-title .feast i { font-style: normal; }
+.office-title .note { font-size: 0.85em; font-style: italic; text-align: center; margin: 0.2em 1em 0; }
 p { margin: 0.35em 0; text-indent: 0; }
 p.rubric { font-style: italic; font-size: 0.85em; }
 p.citation { text-align: right; font-variant: small-caps; margin-top: 0.2em; }

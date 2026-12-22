@@ -45,7 +45,9 @@
         Uses your settings
         <span v-if="translation">(the {{ translation }} for the readings)</span
         >. To change them, go to
-        <router-link to="/settings">Settings</router-link> first.
+        <router-link to="/settings">Settings</router-link> first. On a day with
+        a choice of feasts, the book keeps the one you chose in the app, or else
+        the calendar's own.
       </p>
 
       <UiAlert v-if="error" tone="error" :title="error">
@@ -124,6 +126,7 @@ import { coverImage } from '@/helpers/ebookCover';
 import { monthUrl } from '@/offline/urls';
 import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
+import { keptAlternates } from '@/helpers/feastChoice';
 
 const store = useStore();
 
@@ -231,6 +234,7 @@ async function build() {
       http: axios,
       settings,
       extraCollects: await extraCollects(),
+      alternates: await keptAlternates(),
       render: (item, data) => officePage(item, data),
       onProgress: (done) => {
         progress.done = done;
