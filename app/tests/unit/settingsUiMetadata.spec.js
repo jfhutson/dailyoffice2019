@@ -102,12 +102,11 @@ it('places alternate Apocrypha readings in Readings and supports discovery', () 
 describe('isSettingShown', () => {
   const setting = (name) => ({ name });
 
-  it('shows the lectionary for each office only with Alternative Lectionaries on', () => {
+  it('shows the other lectionaries only with Alternative Lectionaries on', () => {
     for (const name of [
-      'morning_prayer_lectionary',
+      'morning_evening_prayer_lectionary',
       'midday_prayer_lectionary',
       'midday_prayer_psalms',
-      'evening_prayer_lectionary',
     ]) {
       expect(
         isSettingShown(setting(name), { alternative_lectionaries: 'off' })
@@ -116,44 +115,6 @@ describe('isSettingShown', () => {
         isSettingShown(setting(name), { alternative_lectionaries: 'on' })
       ).toBe(true);
     }
-  });
-
-  it('shows the 1979 psalms only when an office reads the 1979 lectionary', () => {
-    const psalms = setting('lectionary_1979_psalms');
-    const on = { alternative_lectionaries: 'on' };
-    expect(isSettingShown(psalms, on)).toBe(false);
-    expect(
-      isSettingShown(psalms, { ...on, morning_prayer_lectionary: '2019' })
-    ).toBe(false);
-    expect(
-      isSettingShown(psalms, { ...on, evening_prayer_lectionary: '1979-3' })
-    ).toBe(true);
-    expect(
-      isSettingShown(psalms, {
-        alternative_lectionaries: 'off',
-        morning_prayer_lectionary: '1979-2',
-      })
-    ).toBe(false);
-  });
-
-  it('shows the older lectionaries’ psalms only when an office reads one', () => {
-    const psalms = setting('historic_lectionary_psalms');
-    const on = { alternative_lectionaries: 'on' };
-    expect(isSettingShown(psalms, on)).toBe(false);
-    expect(
-      isSettingShown(psalms, { ...on, morning_prayer_lectionary: '1979-2' })
-    ).toBe(false);
-    for (const value of ['rec-2005', '1945', '1928']) {
-      expect(
-        isSettingShown(psalms, { ...on, evening_prayer_lectionary: value })
-      ).toBe(true);
-    }
-    expect(
-      isSettingShown(psalms, {
-        alternative_lectionaries: 'off',
-        morning_prayer_lectionary: '1945',
-      })
-    ).toBe(false);
   });
 
   it('shows every other setting', () => {

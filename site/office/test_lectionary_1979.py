@@ -155,10 +155,8 @@ def fake_office(date, **settings):
     office = Office.__new__(Office)
     office.settings = dict(
         alternative_lectionaries="on",
-        morning_prayer_lectionary="1979-2",
+        morning_evening_prayer_lectionary="1979-2",
         midday_prayer_lectionary="1979-supplement",
-        evening_prayer_lectionary="1979-2",
-        lectionary_1979_psalms="1979",
         lectionary="daily-office-readings",
         reading_cycle="1",
         reading_length="full",
@@ -207,12 +205,13 @@ class OfficeTests(TestCase):
         get_reading.assert_called_once()
 
     def test_other_lectionary_is_untouched(self, *mocks):
-        self.assert_2019_reading(fake_office(D(2026, 12, 17), morning_prayer_lectionary="2019"))
+        self.assert_2019_reading(fake_office(D(2026, 12, 17), morning_evening_prayer_lectionary="2019"))
 
-    def test_each_office_has_its_own_lectionary(self, *mocks):
-        office = fake_office(D(2026, 12, 17), evening_prayer_lectionary="2019")
+    def test_one_lectionary_for_both_offices(self, *mocks):
+        office = fake_office(D(2026, 12, 17))
         self.assertEqual(ReadingModule(office).get_lines_for_reading("mp", 1)[0]["content"], "Isaiah 9:18-10:4")
-        self.assert_2019_reading(office, "ep")
+        self.assertEqual(ReadingModule(office).get_lines_for_reading("ep", 2)[0]["content"], "Matthew 3:1-12")
+        self.assert_2019_reading(fake_office(D(2026, 12, 17), morning_evening_prayer_lectionary="2019"), "ep")
 
     def test_choices_wait_for_alternative_lectionaries(self, *mocks):
         office = fake_office(D(2026, 12, 17), alternative_lectionaries="off")
@@ -222,7 +221,7 @@ class OfficeTests(TestCase):
 
     def test_third_lesson_only_with_three_readings(self, *mocks):
         self.assertIsNone(MPThirdReading(fake_office(D(2026, 12, 17))).get_lines())
-        lines = MPThirdReading(fake_office(D(2026, 12, 17), morning_prayer_lectionary="1979-3")).get_lines()
+        lines = MPThirdReading(fake_office(D(2026, 12, 17), morning_evening_prayer_lectionary="1979-3")).get_lines()
         self.assertEqual([line["content"] for line in lines[:2]], ["The Third Lesson", "Matthew 3:1-12"])
         # The Reading Cycle is the 2019 lectionary's alone.
         self.assertIsNone(MPThirdReading(fake_office(D(2026, 12, 17), reading_cycle="2")).get_lines())
@@ -240,29 +239,25 @@ class OfficeTests(TestCase):
         office.date.season = SimpleNamespace(name="Lent")
         self.assertEqual(MPInvitatory(office).get_canticle_filename(), "venite_lent")
 
-    def test_psalter_cycle_with_the_1979_readings(self, *mocks):
-        office = fake_office(D(2027, 2, 12), lectionary_1979_psalms="cycle")
-        with patch.object(MPPsalms, "sixty_days", return_value=["60"]):
-            self.assertEqual(MPPsalms(office).get_psalm_lines(), ["60"])
-        self.assertEqual(ReadingModule(office).get_lines_for_reading("mp", 1)[0]["content"], "Deuteronomy 7:12-16")
-
-    def test_1979_psalms_only_at_an_office_that_uses_it(self, *mocks):
-        office = fake_office(D(2027, 2, 12), evening_prayer_lectionary="2019", psalter="30")
+    def test_the_psalms_follow_the_lectionary(self, *mocks):
+        for psalter in ("60", "30"):
+            office = fake_office(D(2027, 2, 12), psalter=psalter)
+            with patch("office.api.views.index.get_psalms", return_value=[]):
+                self.assertEqual(EPPsalms(office).get_psalm_lines()[1]["content"], "1979 Daily Office Lectionary")
+        office = fake_office(D(2027, 2, 12), morning_evening_prayer_lectionary="2019", psalter="30")
         with patch.object(MPPsalms, "thirty_days", return_value=["30"]):
             self.assertEqual(EPPsalms(office).get_psalm_lines(), ["30"])
-        with patch("office.api.views.index.get_psalms", return_value=[]):
-            self.assertEqual(MPPsalms(office).get_psalm_lines()[1]["content"], "1979 Daily Office Lectionary")
 
 
 class SettingTests(TestCase):
     def test_metadata(self):
-        for name, _, _, _ in migration.SETTINGS:
+        for name in ("alternative_lectionaries",) + tuple(lectionary.OFFICE_SETTINGS.values()):
             self.assertEqual(SETTING_UI_METADATA[name]["ui_category"], "Readings")
 
     def test_migration_adds_the_settings_once(self):
         names = [name for name, _, _, _ in migration.SETTINGS]
-        # with the setting a later migration puts after these
-        Setting.objects.filter(name__in=names + ["historic_lectionary_psalms"]).delete()
+        # with the setting a later migration makes of these
+        Setting.objects.filter(name__in=names + ["morning_evening_prayer_lectionary"]).delete()
         apocrypha = Setting.objects.create(
             name="apocrypha_readings", title="Apocrypha", site=1, setting_type=1, order=9
         )
@@ -288,6 +283,7 @@ class SettingTests(TestCase):
         self.assertEqual(settings[0].settingoption_set.order_by("order").first().value, "off")
 
     def test_migration_undoes_its_earlier_version(self):
+        Setting.objects.filter(name="morning_evening_prayer_lectionary").delete()
         psalter = Setting.objects.create(
             name="psalter",
             title="Psalter",

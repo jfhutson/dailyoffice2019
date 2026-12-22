@@ -21,6 +21,7 @@ from office.context_processors import settings_dict
 from office.models import Scripture, Setting, SettingOption
 
 migration = importlib.import_module("office.migrations.0043_historic_lectionaries")
+consolidation = importlib.import_module("office.migrations.0044_one_office_lectionary")
 D = datetime.date
 TABLES = ("rec-2005", "1945", "1928")
 
@@ -143,11 +144,8 @@ def fake_office(date, **settings):
     office = Office.__new__(Office)
     office.settings = dict(
         alternative_lectionaries="on",
-        morning_prayer_lectionary="1945",
+        morning_evening_prayer_lectionary="1945",
         midday_prayer_lectionary="2019",
-        evening_prayer_lectionary="1945",
-        lectionary_1979_psalms="1979",
-        historic_lectionary_psalms="table",
         lectionary="daily-office-readings",
         reading_cycle="1",
         reading_length="full",
@@ -187,7 +185,7 @@ class OfficeTests(TestCase):
         self.assertIsNone(MPThirdReading(office).get_lines())
 
     def test_a_lesson_in_two_books(self, *mocks):
-        office = fake_office(D(2027, 1, 13), evening_prayer_lectionary="1928")
+        office = fake_office(D(2027, 1, 13), morning_evening_prayer_lectionary="1928")
         lines = ReadingModule(office).get_lines_for_reading("ep", 1)
         citations = [line["content"] for line in lines if line["line_type"] == "subheading"]
         self.assertEqual(citations, ["I Kings 22:51-53", "II Kings 1"])
@@ -212,30 +210,34 @@ class OfficeTests(TestCase):
         self.assertEqual(MPInvitatory(office).get_canticle_filename(), "venite_lent")
 
     def test_1928_reads_the_monthly_psalter_on_other_days(self, *mocks):
-        office = fake_office(D(2027, 1, 25), morning_prayer_lectionary="1928")
+        office = fake_office(D(2027, 1, 25), morning_evening_prayer_lectionary="1928")
         with patch.object(MPPsalms, "thirty_days", return_value=["30"]):
             self.assertEqual(MPPsalms(office).get_psalm_lines(), ["30"])
 
-    def test_psalter_cycle(self, *mocks):
-        office = fake_office(D(2026, 11, 29), historic_lectionary_psalms="cycle")
-        with patch.object(MPPsalms, "sixty_days", return_value=["60"]):
-            self.assertEqual(MPPsalms(office).get_psalm_lines(), ["60"])
-        self.assertEqual(ReadingModule(office).get_lines_for_reading("mp", 1)[0]["content"], "Malachi 3:1-6, 4:4-6")
+    def test_the_psalms_follow_the_lectionary(self, *mocks):
+        office = fake_office(D(2026, 11, 29), psalter="30")
+        with patch("office.api.views.index.get_psalms", return_value=[]):
+            self.assertEqual(MPPsalms(office).get_psalm_lines()[1]["content"], lectionaries.SUBHEADINGS["1945"])
 
     def test_choices_wait_for_alternative_lectionaries(self, *mocks):
         office = fake_office(D(2026, 11, 29), alternative_lectionaries="off")
         self.assertIsNone(lectionaries.chosen(office.settings, "mp"))
-        self.assertFalse(lectionaries.uses_psalms(office.settings, "mp"))
+        self.assertFalse(lectionaries.uses(office.settings, "mp"))
 
 
 class SettingTests(TestCase):
     def test_metadata_and_context(self):
-        self.assertEqual(SETTING_UI_METADATA[migration.NAME]["ui_category"], "Readings")
+        name = consolidation.NAME
+        self.assertEqual(SETTING_UI_METADATA[name]["ui_category"], "Readings")
         settings = {setting["name"]: setting for setting in settings_dict}
-        for name in migration.OFFICE_SETTINGS:
-            values = [option["value"] for option in settings[name]["options"]]
-            self.assertEqual(values[-3:], [value for _, value, _ in migration.OFFICE_OPTIONS])
-        self.assertEqual([option["value"] for option in settings[migration.NAME]["options"]], ["table", "cycle"])
+        self.assertEqual(
+            (settings[name]["title"], settings[name]["help_text"]), (consolidation.TITLE, consolidation.DESCRIPTION)
+        )
+        values = [option["value"] for option in settings[name]["options"]]
+        self.assertEqual(values[-3:], [value for _, value, _ in migration.OFFICE_OPTIONS])
+        for removed in consolidation.REMOVED:
+            self.assertNotIn(removed, settings)
+            self.assertNotIn(removed, SETTING_UI_METADATA)
 
     def test_migration_adds_the_choices_and_setting_once(self):
         editor = SimpleNamespace(connection=SimpleNamespace(alias="default"))
@@ -265,3 +267,40 @@ class SettingTests(TestCase):
         self.assertEqual(
             list(new.settingoption_set.order_by("order").values_list("value", flat=True)), ["table", "cycle"]
         )
+
+    def test_migration_leaves_one_lectionary_and_no_gap_for_share_links(self):
+        editor = SimpleNamespace(connection=SimpleNamespace(alias="default"))
+        Setting.objects.all().delete()
+        names = [
+            consolidation.ALTERNATIVES,
+            consolidation.OLD_NAME,
+            "midday_prayer_lectionary",
+            "evening_prayer_lectionary",
+            "lectionary_1979_psalms",
+            "midday_prayer_psalms",
+            "historic_lectionary_psalms",
+            "daily_examen",
+        ]
+        for place, name in enumerate(names):
+            setting = Setting.objects.create(
+                name=name, title=name, site=1, setting_type=1, order=place, setting_string_order=place
+            )
+            SettingOption.objects.create(setting=setting, order=0, name="2019", value="2019", abbreviation="A")
+        for _ in range(2):
+            consolidation.forward(apps, editor)
+        self.assertEqual(
+            list(Setting.objects.order_by("setting_string_order").values_list("name", "setting_string_order")),
+            [
+                (consolidation.ALTERNATIVES, 0),
+                (consolidation.NAME, 1),
+                ("midday_prayer_lectionary", 2),
+                ("midday_prayer_psalms", 3),
+                ("daily_examen", 4),
+            ],
+        )
+        office = Setting.objects.get(name=consolidation.NAME)
+        self.assertEqual(office.title, consolidation.TITLE)
+        self.assertEqual(office.settingoption_set.count(), 1)
+        # Undone, it has its earlier name, which the migrations before this one look for.
+        consolidation.backward(apps, editor)
+        self.assertEqual(Setting.objects.get(pk=office.pk).name, consolidation.OLD_NAME)

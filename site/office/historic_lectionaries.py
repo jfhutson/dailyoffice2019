@@ -2,9 +2,8 @@
 
 Optional alternatives to the BCP 2019 lectionary, chosen like the 1979
 lectionary (see lectionary_1979.py): with the ``alternative_lectionaries``
-setting on, ``morning_prayer_lectionary`` and ``evening_prayer_lectionary``
-choose one for each Office, and ``historic_lectionary_psalms`` says whether
-its psalms come with it.
+setting on, ``morning_evening_prayer_lectionary`` chooses one for Morning and
+Evening Prayer, and its psalms come with it.
 
 - ``rec-2005``: "Psalms and Lessons for the Christian Year" of the Book of
   Common Prayer of the Reformed Episcopal Church (2005), pp. xvi-liii. Its
@@ -45,9 +44,6 @@ TABLES = {
     "1945": "lectionary_1945.json",
     "1928": "lectionary_1928.json",
 }
-PSALMS_SETTING = "historic_lectionary_psalms"
-TABLE_PSALMS = "table"
-CYCLE_PSALMS = "cycle"
 SUBHEADINGS = {
     "rec-2005": "Reformed Episcopal Church Lectionary",
     "1945": "1928 Prayer Book Lectionary (1945)",
@@ -64,12 +60,9 @@ def chosen(settings, office):
     return value if value in TABLES else None
 
 
-def uses_readings(settings, office):
+def uses(settings, office):
+    """True if that Office follows one of these tables, in its psalms and its lessons."""
     return chosen(settings, office) is not None
-
-
-def uses_psalms(settings, office):
-    return uses_readings(settings, office) and settings.get(PSALMS_SETTING, TABLE_PSALMS) == TABLE_PSALMS
 
 
 @lru_cache(maxsize=None)

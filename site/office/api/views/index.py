@@ -483,7 +483,7 @@ class Office(object):
 
     def historic_psalms(self, office):
         """The psalms the older lectionary appoints, without a Psalm 95 said as the Invitatory, or None."""
-        if not historic_lectionaries.uses_psalms(self.settings, office):
+        if not historic_lectionaries.uses(self.settings, office):
             return None
         psalms = self.appointed_historic(office).psalms
         if not psalms:
@@ -496,7 +496,7 @@ class Office(object):
         passages = [
             passage
             for office in ("mp", "ep")
-            if historic_lectionaries.uses_readings(self.settings, office)
+            if historic_lectionaries.uses(self.settings, office)
             for lesson in self.appointed_historic(office).lessons
             for passage in lesson.passages
         ]
@@ -510,7 +510,7 @@ class Office(object):
         passages = [
             lesson.passage(abbreviated)
             for office in ("mp", "ep")
-            if lectionary_1979.uses_readings(self.settings, office)
+            if lectionary_1979.uses(self.settings, office)
             for lesson in self.appointed_1979(office).lessons
             for abbreviated in (False, True)
         ]
@@ -843,7 +843,7 @@ class MPInvitatory(Module):
 
     def sixty_day_psalms(self):
         # With the 1979 lectionary's psalms, those take the 60-day cycle's place here.
-        if lectionary_1979.uses_psalms(self.office.settings, "mp"):
+        if lectionary_1979.uses(self.office.settings, "mp"):
             return self.office.appointed_1979_psalms("mp")
         # and so do an older lectionary's, on the days it appoints them.
         if self.office.historic_psalms("mp"):
@@ -861,10 +861,10 @@ class MPInvitatory(Module):
             canticles = self.celebratory_always()
 
         canticle = canticles[1]
-        appointed_psalms = lectionary_1979.uses_psalms(self.office.settings, "mp")
+        appointed_psalms = lectionary_1979.uses(self.office.settings, "mp")
         historic_psalms = self.office.historic_psalms("mp")
         thirty_day = self.office.settings["psalter"] == "30" or (
-            historic_lectionaries.uses_psalms(self.office.settings, "mp") and not historic_psalms
+            historic_lectionaries.uses(self.office.settings, "mp") and not historic_psalms
         )
         if thirty_day and not appointed_psalms and not historic_psalms:
             canticle = canticles[0]
@@ -1055,9 +1055,9 @@ class ReadingModule(Module):
                 else self.get_mass_reading(number)
             )
 
-        if lectionary_1979.uses_readings(self.office.settings, office):
+        if lectionary_1979.uses(self.office.settings, office):
             return self.get_1979_reading(office, number)
-        if historic_lectionaries.uses_readings(self.office.settings, office):
+        if historic_lectionaries.uses(self.office.settings, office):
             return self.get_historic_reading(office, number)
 
         if number > 2:
@@ -1356,9 +1356,9 @@ class MPPsalms(CanticleModule, ReadingModule):
             if mass_psalms:
                 return mass_psalms
 
-        if lectionary_1979.uses_psalms(self.office.settings, self.attribute[:2]):
+        if lectionary_1979.uses(self.office.settings, self.attribute[:2]):
             return self.lectionary_1979_psalms()
-        if historic_lectionaries.uses_psalms(self.office.settings, self.attribute[:2]):
+        if historic_lectionaries.uses(self.office.settings, self.attribute[:2]):
             if self.office.historic_psalms(self.attribute[:2]):
                 return self.historic_lectionary_psalms()
             # The 1928 table appoints psalms only for some days: the Psalter is read monthly.
@@ -1488,7 +1488,7 @@ class MPThirdReading(ReadingModule):
     name = "Third Reading"
 
     def get_lines(self):
-        if not self.has_mass_reading and not lectionary_1979.uses_readings(self.office.settings, "mp"):
+        if not self.has_mass_reading and not lectionary_1979.uses(self.office.settings, "mp"):
             return None
 
         reading_heading = [Line("The Third Lesson", line_type="heading")]
@@ -1502,7 +1502,7 @@ class EPThirdReading(ReadingModule):
     name = "Third Reading"
 
     def get_lines(self):
-        if not self.has_mass_reading and not lectionary_1979.uses_readings(self.office.settings, "ep"):
+        if not self.has_mass_reading and not lectionary_1979.uses(self.office.settings, "ep"):
             return None
 
         reading_heading = [Line("The Third Lesson", line_type="heading")]
@@ -5026,7 +5026,7 @@ SETTING_UI_METADATA = {
         "ui_priority": 36,
         "ui_keywords": ["lectionary", "1979", "episcopal", "church year", "midday", "whole bible"],
     },
-    "morning_prayer_lectionary": {
+    "morning_evening_prayer_lectionary": {
         "ui_category": "Readings",
         "ui_priority": 37,
         "ui_keywords": [
@@ -5036,6 +5036,8 @@ SETTING_UI_METADATA = {
             "1945",
             "reformed episcopal",
             "morning prayer",
+            "evening prayer",
+            "psalms",
             "three readings",
             "two readings",
         ],
@@ -5049,30 +5051,6 @@ SETTING_UI_METADATA = {
         "ui_category": "Readings",
         "ui_priority": 38.5,
         "ui_keywords": ["psalms", "midday", "noonday", "aelfric", "customary", "cycle", "psalm 119", "ascent"],
-    },
-    "evening_prayer_lectionary": {
-        "ui_category": "Readings",
-        "ui_priority": 39,
-        "ui_keywords": [
-            "lectionary",
-            "1979",
-            "1928",
-            "1945",
-            "reformed episcopal",
-            "evening prayer",
-            "three readings",
-            "two readings",
-        ],
-    },
-    "lectionary_1979_psalms": {
-        "ui_category": "Readings",
-        "ui_priority": 40,
-        "ui_keywords": ["psalms", "1979", "psalter"],
-    },
-    "historic_lectionary_psalms": {
-        "ui_category": "Readings",
-        "ui_priority": 40.5,
-        "ui_keywords": ["psalms", "1928", "1945", "reformed episcopal", "proper psalms", "psalter"],
     },
     "reading_audio": {
         "ui_category": "Audio",
