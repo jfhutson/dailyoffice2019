@@ -20,6 +20,14 @@ export const SETTING_CATEGORIES = [
   { key: 'Expert', label: 'Advanced' },
 ];
 
+/*
+  Settings that refine a choice of another setting: shown inside that
+  setting's open panel, once it has the value they wait for.
+*/
+export const NESTED_SETTINGS = {
+  aelfric_occasional_prayers: { within: 'saint_aelfric_customary', when: 'on' },
+};
+
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
     category: 'Language',
