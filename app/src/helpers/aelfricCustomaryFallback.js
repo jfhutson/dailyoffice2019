@@ -44,13 +44,12 @@ const SWITCH = {
     'saint aelfric customary',
     'customary',
     'opening sentences',
-    'gloria patri',
     'prayer for mission',
     'compline',
     'midday prayer',
   ],
   title: 'Saint Aelfric Customary',
-  description: `Follow the ${LINK} where the Prayer Book leaves a choice and no other setting covers it. Its canticles, Venite and antiphons, and ending of the Great Litany are choices under those settings.`,
+  description: `Follow the ${LINK} where the Prayer Book leaves a choice and no other setting covers it. Its canticles, Venite and antiphons, ending of the Great Litany, and Gloria Patri after each psalm are choices under those settings.`,
   options: [
     [
       'Off',
@@ -60,7 +59,7 @@ const SWITCH = {
     [
       'On',
       'on',
-      'At Morning and Evening Prayer, opening sentences by the day and season, the Gloria Patri after each psalm, and the Prayer for Mission by the day of the week; at Morning Prayer, the Athanasian Creed on the feasts that keep it; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of psalms, readings and collects',
+      'At Morning and Evening Prayer, opening sentences by the day and season, and the Prayer for Mission by the day of the week; at Morning Prayer, the Athanasian Creed on the feasts that keep it; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of psalms, readings and collects',
     ],
   ],
 };
@@ -599,35 +598,12 @@ const stripped = (html) => {
 // Lines --------------------------------------------------------------------
 
 const type = (l) => String(l?.line_type || '').trim();
-const isVerse = (l) => ['congregation', 'leader'].includes(type(l));
-
-// The Gloria Patri after each psalm, and after each section of Psalm 119.
-export function withGloriaAfterEachPsalm(lines, gloria) {
-  const out = [];
-  let verses = false;
-  for (const l of lines) {
-    const t = type(l);
-    if (t === 'heading' || (t === 'subheading' && verses)) {
-      if (verses) out.push(...gloria);
-      verses = false;
-    } else if (isVerse(l)) {
-      verses = true;
-    }
-    out.push(l);
-  }
-  return verses ? [...out, ...gloria] : out;
-}
 
 // A module's lines split at its last spacer: the psalms, and the Gloria after them.
 function psalmsAndGloria(lines) {
   const at = lines.map(type).lastIndexOf('spacer');
   if (at < 1) return null;
   return [lines.slice(0, at), lines.slice(at)];
-}
-
-function withPsalmGlorias(lines) {
-  const split = psalmsAndGloria(lines);
-  return split ? withGloriaAfterEachPsalm(...split) : lines;
 }
 
 const traditional = (settings) => settings.language_style === 'traditional';
@@ -678,7 +654,7 @@ function complinePrayerLines(lines, cal, settings) {
   ];
 }
 
-// The day's psalms out of the four the server sends, each with the Gloria.
+// The day's psalms out of the four the server sends.
 function complinePsalmLines(lines, cal) {
   const split = psalmsAndGloria(lines);
   if (!split) return lines;
@@ -693,8 +669,8 @@ function complinePsalmLines(lines, cal) {
   const kept = starts
     .map((start, i) => psalms.slice(start, starts[i + 1]))
     .filter((psalm) => wanted.has(psalm[0].content.replace(/^Psalm /, '')))
-    .flatMap((psalm) => [...psalm, ...gloria]);
-  return [...psalms.slice(0, starts[0]), ...kept];
+    .flat();
+  return [...psalms.slice(0, starts[0]), ...kept, ...gloria];
 }
 
 async function complineScriptureLines(lines, cal, settings, apiUrl) {
@@ -1021,8 +997,6 @@ export async function withAelfricCustomary(modules, ctx) {
         athanasianCreed(cal)
       ) {
         lines = exported(data.athanasianCreed);
-      } else if (daily && module.name === 'Psalms') {
-        lines = withPsalmGlorias(lines);
       } else if (daily && module.name === 'Additional Collects') {
         lines = await additionalCollectLines(
           lines,

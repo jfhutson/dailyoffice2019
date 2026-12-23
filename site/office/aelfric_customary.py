@@ -4,6 +4,8 @@ The Saint Aelfric Customary (https://saint-aelfric-customary.org/), as options.
 Where the app already has a setting for a part of the office, the Customary is
 one of its choices: the Canticle Rotation (AelfricCanticleTable in
 office/canticles.py), the Morning Prayer Invitatory and the Great Litany Ending.
+The Gloria Patri after each psalm, which it also directs, is a choice of the
+``gloria_patri`` setting (office/gloria_patri.py).
 Everything else it directs is under one switch, the ``saint_aelfric_customary``
 setting, for all the offices:
 
@@ -17,7 +19,6 @@ Morning and Evening Prayer
 - Opening sentences: the season's sentence on Sundays and holy days, three
   sentences by the day of the week otherwise, with their own on Ember and
   Rogation Days, in Holy Week and in Whitsun week.
-- The Gloria Patri after each psalm, and after each section of Psalm 119.
 - The Prayer for Mission by the day of the week.
 - The Occasional Prayers in a two-week cycle after the collects, only with
   the ``aelfric_occasional_prayers`` setting on too.
@@ -27,7 +28,7 @@ Midday Prayer
 
 Compline (https://saint-aelfric-customary.org/customary-compline/)
 - Psalms: a weekly rotation of Psalms 4, 31:1-6, 91 and 134, all four on
-  Sunday and two on each weekday, with the Gloria Patri after each psalm.
+  Sunday and two on each weekday.
 - Reading: one for each weekday, and on Sunday one for the season: 2
   Corinthians 4:6 from Advent to Epiphanytide, Matthew 11:28-30 from Pre-Lent
   through Lent (and Holy Week), Hebrews 13:20-21 from Easter to Trinity Sunday,
@@ -199,29 +200,6 @@ def ep_sentence(calendar_date):
     if season in EASTER:
         return "1 CORINTHIANS 15:57"
     return "PSALM 96:9" if proper(calendar_date.date) <= 16 else "PSALM 16:8-9"
-
-
-def _line_type(line):
-    line_type = line.get("line_type") if isinstance(line, dict) else getattr(line, "line_type", None)
-    return (line_type or "").strip()
-
-
-def with_gloria_after_each_psalm(lines, gloria):
-    """Psalm lines with the Gloria Patri after each psalm and each section of Psalm 119 (BCP 2019, p. 734).
-
-    A psalm starts with a heading; a section of Psalm 119 is a subheading after its verses have begun."""
-    result = []
-    verses = False
-    for line in lines:
-        line_type = _line_type(line)
-        if line_type == "heading" or (line_type == "subheading" and verses):
-            if verses:
-                result += gloria
-            verses = False
-        elif line_type in ("congregation", "leader"):
-            verses = True
-        result.append(line)
-    return result + gloria if verses else result
 
 
 # The Prayer for Mission (0 to 2, as in the Prayer Book), by the day of the week.

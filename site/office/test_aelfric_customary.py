@@ -89,10 +89,10 @@ class ComplineCustomaryPsalmTests(SimpleTestCase):
             lines = module.get_lines()
         return asked, lines[1:]
 
-    def test_the_customary_says_the_gloria_after_each_psalm(self):
+    def test_the_customary_reads_the_psalms_of_the_day(self):
         asked, lines = self.module_lines("on", WEEK["fri"])
-        self.assertEqual(asked, ["4", "91"])
-        self.assertEqual(lines, ["psalm 4", "gloria", "psalm 91", "gloria"])
+        self.assertEqual(asked, ["4,91"])
+        self.assertEqual(lines, ["psalm 4,91", "gloria"])
 
     def test_the_prayer_book_says_all_four_with_one_gloria(self):
         asked, lines = self.module_lines("off", WEEK["fri"])
@@ -351,7 +351,7 @@ class OpeningSentenceTests(SimpleTestCase):
 
         source = open(aelfric_customary.__file__, encoding="utf-8").read()
         morning = source[source.index("def mp_sentence") : source.index("def ep_sentence")]
-        evening = source[source.index("def ep_sentence") : source.index("def _line_type")]
+        evening = source[source.index("def ep_sentence") : source.index("# The Prayer for Mission (0")]
         for text, table, weekdays in (
             (morning, MPOpeningSentence.SENTENCES, aelfric_customary.MP_WEEKDAY_SENTENCES),
             (evening, EPOpeningSentence.SENTENCES, aelfric_customary.EP_WEEKDAY_SENTENCES),
@@ -370,43 +370,6 @@ class OpeningSentenceTests(SimpleTestCase):
         self.assertEqual(module.get_sentence()["citation"], "PHILIPPIANS 1:2")  # Sunday
         module.office.date = day(date(2027, 2, 17), "Lent")
         self.assertEqual(module.get_sentence()["citation"], "MATTHEW 3:2")  # Wednesday in Lent
-
-
-class GloriaTests(SimpleTestCase):
-    def test_after_each_psalm_and_section_of_psalm_119(self):
-        lines = [
-            {"line_type": "heading", "content": "The Psalms"},
-            {"line_type": "heading", "content": "Psalm 119:1-16"},
-            {"line_type": "subheading", "content": "Beati immaculati"},
-            {"line_type": "subheading", "content": "Aleph"},
-            {"line_type": "congregation", "content": "verse"},
-            {"line_type": "subheading", "content": "Beth"},
-            {"line_type": "congregation", "content": "verse"},
-            {"line_type": "heading", "content": "Psalm 121"},
-            {"line_type": "subheading", "content": "Levavi oculos"},
-            {"line_type": "congregation", "content": "verse"},
-        ]
-        result = [
-            line["content"] for line in aelfric_customary.with_gloria_after_each_psalm(lines, [{"content": "G"}])
-        ]
-        self.assertEqual(
-            result,
-            [
-                "The Psalms",
-                "Psalm 119:1-16",
-                "Beati immaculati",
-                "Aleph",
-                "verse",
-                "G",
-                "Beth",
-                "verse",
-                "G",
-                "Psalm 121",
-                "Levavi oculos",
-                "verse",
-                "G",
-            ],
-        )
 
 
 class PrayerTests(SimpleTestCase):

@@ -41,6 +41,7 @@ from churchcal.models import Commemoration
 from office import (
     aelfric_customary,
     audio_builds,
+    gloria_patri,
     historic_lectionaries,
     lectionary_1979,
     midday_psalms,
@@ -1220,7 +1221,7 @@ class ReadingModule(Module):
         lessons = self.office.appointed_1979(office).lessons
         if number > len(lessons):
             return [] if number < 3 else None
-        passage = lessons[number - 1].passage(self.office.settings["reading_length"] == "abbreviated")
+        passage = lessons[number - 1].passage(shortens_readings(self.office.settings, office))
         testament = lectionary_1979.testament(passage)
         scripture = self.office.readings_1979.get(passage)
         text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
@@ -1544,9 +1545,7 @@ class MPPsalms(CanticleModule, ReadingModule):
         return [Line("", "spacer", audio_break=True)] + self._ftl(file)
 
     def get_lines(self):
-        if aelfric_customary.uses_customary(self.office.settings):
-            return aelfric_customary.with_gloria_after_each_psalm(self.get_psalm_lines(), self.gloria_patri())
-        return self.get_psalm_lines() + self.gloria_patri()
+        return gloria_patri.with_gloria(self.office.settings, self.get_psalm_lines(), self.gloria_patri())
 
 
 class EPPsalms(MPPsalms):
@@ -3014,12 +3013,12 @@ class MiddayPsalms(Module):
         language_style = self.office.settings["language_style"]
         file_name = "gloria_patri_traditional" if language_style == "traditional" else "gloria_patri"
         psalm_style = self.office.settings["psalm_style"]
-        lines = self._ftl(file_name)
+        gloria = [Line("", "spacer")] + self._ftl(file_name)
         psalms = get_psalms(
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
 
-        return [Line("The Psalms", "heading")] + psalms + lines
+        return gloria_patri.with_gloria(self.office.settings, [Line("The Psalms", "heading")] + psalms, gloria)
 
 
 class MiddayScripture(ReadingModule):
@@ -3372,14 +3371,11 @@ class ComplinePsalms(Module):
         )
 
     def get_lines(self):
+        citations = "4,31:1-6,91,134"
         if aelfric_customary.uses_customary(self.office.settings):
-            # The Saint Aelfric Customary: the psalms of the day, each with the Gloria Patri.
-            lines = [Line("The Psalms", "heading")]
-            for citation in aelfric_customary.compline_psalms(self.office.date.date).split(","):
-                lines += self.get_psalms(citation) + self.gloria_patri()
-            return lines
-
-        return [Line("The Psalms", "heading")] + self.get_psalms("4,31:1-6,91,134") + self.gloria_patri()
+            citations = aelfric_customary.compline_psalms(self.office.date.date)
+        lines = [Line("The Psalms", "heading")] + self.get_psalms(citations)
+        return gloria_patri.with_gloria(self.office.settings, lines, self.gloria_patri())
 
 
 class ComplineScripture(Module):
@@ -5404,6 +5400,11 @@ SETTING_UI_METADATA = {
         "ui_priority": 10,
         "ui_keywords": ["psalms", "cycle", "morning prayer", "evening prayer"],
     },
+    "gloria_patri": {
+        "ui_category": "Readings",
+        "ui_priority": 14,
+        "ui_keywords": ["psalms", "doxology", "glory be"],
+    },
     "reading_cycle": {
         "ui_category": "Readings",
         "ui_priority": 20,
@@ -5565,7 +5566,6 @@ SETTING_UI_METADATA = {
             "aelfric",
             "customary",
             "opening sentences",
-            "gloria patri",
             "prayer for mission",
             "midday",
             "compline",

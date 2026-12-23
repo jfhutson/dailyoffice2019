@@ -196,7 +196,7 @@ describe('the tabs of the Settings page', () => {
   it('can show and restore only what Family Prayer uses', async () => {
     const { wrapper, store } = await mountSettings('readings');
     await wrapper.find('.settings-family [role=switch]').trigger('click');
-    expect(titles(wrapper)).toEqual(['Pointed for Chant']);
+    expect(titles(wrapper)).toEqual(['Pointed for Chant', 'Psalm Argumenta']);
     await wrapper.find('#settings-search').setValue('psalter');
     expect(titles(wrapper)).toEqual([]);
     await wrapper.find('#settings-search').setValue('');
@@ -206,7 +206,7 @@ describe('the tabs of the Settings page', () => {
     expect(store.dispatch.mock.lastCall[1].psalter).toBe('30');
 
     await tab(wrapper, 'Prayers').trigger('click');
-    expect(titles(wrapper)).toEqual(['family-creed']);
+    expect(titles(wrapper)).toEqual(['Sign of the Cross', 'family-creed']);
   });
 
   it('points a search to the other tabs', async () => {
