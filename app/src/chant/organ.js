@@ -65,6 +65,12 @@ export function strike(context, output, midi, at, duration) {
   osc.start(at);
   osc.stop(noteEnd + RELEASE + 0.02);
   let stopped = false;
+  // The loudness the envelope above has reached at a given time.
+  const levelAt = (time) => {
+    if (time < attackEnd) return (PEAK * (time - at)) / (attackEnd - at);
+    if (time < noteEnd) return PEAK;
+    return PEAK * (0.0001 / PEAK) ** Math.min(1, (time - noteEnd) / RELEASE);
+  };
   return {
     get onended() {
       return osc.onended;
@@ -85,7 +91,9 @@ export function strike(context, output, midi, at, duration) {
         return;
       }
       try {
+        // Cancelling alone would jump back to the last value set: a click.
         gain.gain.cancelScheduledValues(when);
+        gain.gain.setValueAtTime(levelAt(when), when);
         gain.gain.setTargetAtTime(0.0001, when, 0.012);
       } catch {
         // Some older Web Audio implementations lack these methods.

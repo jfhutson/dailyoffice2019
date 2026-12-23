@@ -121,6 +121,11 @@ export function underlay({ text, notes, anchors = [], pins = [] }) {
         cur = point.group;
         const entry = point.source ?? 0;
         curSources = cur.map((_, note) => ({ entry, note }));
+      } else if (cur.length > 1) {
+        // The voice hears more syllables than the pointing has (de-si-re):
+        // hold the end of the slur rather than sing it again.
+        cur = cur.slice(-1);
+        curSources = curSources.slice(-1);
       }
       groups.push(cur);
       groupSources.push(curSources);
@@ -319,7 +324,17 @@ export function render(events) {
 }
 
 // Keep just two half-verses of PCM in memory, including for long psalms.
-export function sing(context, lines, offset, nodes, active, done, startAt) {
+// `first` is the first line already rendered, if the caller has it.
+export function sing(
+  context,
+  lines,
+  offset,
+  nodes,
+  active,
+  done,
+  startAt,
+  first
+) {
   const queue = lines.map((line) =>
     phrase(line.text, line.notes, offset, line)
   );
@@ -328,7 +343,7 @@ export function sing(context, lines, offset, nodes, active, done, startAt) {
   function schedule() {
     if (!active() || index >= queue.length) return;
     const i = index++;
-    const samples = render(queue[i]);
+    const samples = (i === 0 && first) || render(queue[i]);
     const buffer = context.createBuffer(1, samples.length, sampleRate);
     buffer.copyToChannel(samples, 0);
     const src = context.createBufferSource();

@@ -1,6 +1,7 @@
 import { beforeAll, it, expect } from 'vitest';
 import { prepare } from './music';
 import { loadLexicon, underlay, phrase } from './localSinger';
+import { psalmModes } from './repertoire';
 
 beforeAll(loadLexicon);
 function pair(a, b, name = 'Preces') {
@@ -92,4 +93,46 @@ it('recognizes the reshaped intonation and Gloria cadence in any key', async () 
       alignDetailed(up([-67, 66, 67, -67, 66, 67]), 10).groups.flat()
     ).toEqual([67, 67, 66, 67, 67, 67, 67, 67, 66, 67].map((n) => n + t));
   }
+});
+it('sings a slur once when the voice counts more syllables than the pointing', () => {
+  const verses = ['desire', 'wicked', 'forgotten', 'dominion', 'power'];
+  for (const mode of psalmModes) {
+    const lines = verses.flatMap((word, i) => [
+      {
+        line_type: 'leader',
+        preface: i + 1,
+        content: `You know my ${word}; *`,
+      },
+      { line_type: 'leader', content: `consider, O Lord, my ${word}.` },
+    ]);
+    const rows = prepare([{ name: 'Psalms', lines }], 'book', {
+      gregorian: true,
+      mode,
+    })[0].lines;
+    const changes = (pitches) =>
+      pitches.map(Math.abs).filter((p, i, all) => p !== all[i - 1]);
+    for (const line of rows.flatMap((row) => row.localLines || []))
+      expect(
+        changes(underlay(line).groups.flat()),
+        `${mode} ${line.text}`
+      ).toEqual(changes(line.notes.flat()));
+  }
+});
+it('starts a collect’s cadence inside a long word', () => {
+  const content =
+    'O God, you give us the hope of immortality: Hear us; through Jesus Christ our Lord.';
+  const [line] = prepare(
+    [
+      {
+        name: 'Additional Collects',
+        lines: [
+          { line_type: 'leader', content },
+          { line_type: 'congregation', content: 'Amen.' },
+        ],
+      },
+    ],
+    'leader'
+  )[0].lines;
+  const { text, anchors } = line.localLines[0];
+  expect(text.slice(anchors[0].at)).toBe('mortality:');
 });
