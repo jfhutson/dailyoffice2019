@@ -103,24 +103,8 @@
       />
     </section>
 
-    <section class="display-row display-row--inline">
-      <div class="display-row__copy">
-        <h3 class="display-row__label">Sign of the cross</h3>
-        <p class="display-row__hint">
-          Mark with a red ✠ the places where Anglicans customarily sign
-          themselves with the cross: the opening sentence and versicles, the
-          absolution, the Gospel canticles, the resurrection of the body in the
-          Creed, and Compline's blessing.
-        </p>
-      </div>
-      <UiSwitch
-        :model-value="state.signOfTheCross"
-        label="Mark the sign of the cross"
-        @update:model-value="setSignOfTheCross"
-      />
-    </section>
-
-    <section class="display-row display-row--inline">
+    <!-- Under All services on the Settings page; kept at hand here -->
+    <section v-if="compact" class="display-row display-row--inline">
       <div class="display-row__copy">
         <h3 class="display-row__label">Pointed for chant</h3>
         <p class="display-row__hint">
@@ -150,54 +134,11 @@
         @update:model-value="setDropCaps"
       />
     </section>
-
-    <section v-if="showAudio" class="display-row display-row--inline">
-      <div class="display-row__copy">
-        <h3 class="display-row__label">Audio player</h3>
-        <p class="display-row__hint">
-          Listen along with the office. Available for recent and upcoming days
-          in English with the ESV or KJV.
-        </p>
-      </div>
-      <UiSwitch
-        :model-value="state.audioEnabled"
-        label="Show audio player"
-        @update:model-value="setAudioEnabled"
-      />
-    </section>
-
-    <section class="display-row display-row--inline">
-      <div class="display-row__copy">
-        <h3 class="display-row__label">Office hymns</h3>
-        <p class="display-row__hint">
-          Print the words of the day's office hymn from
-          <a :href="HYMN_BOOK_URL" target="_blank" rel="noopener noreferrer"
-            >The English Hymnal (1906)</a
-          >
-          where the Prayer Book allows a hymn, in English, with their tunes, to
-          read and to hear, from
-          <a :href="TUNE_BOOK_URL" target="_blank" rel="noopener noreferrer"
-            >the edition with music</a
-          >.
-        </p>
-      </div>
-      <UiSwitch
-        :model-value="officeHymns.show"
-        label="Show office hymns"
-        @update:model-value="setShowOfficeHymns"
-      />
-    </section>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
-import {
-  HYMN_BOOK_URL,
-  TUNE_BOOK_URL,
-  officeHymns,
-  setShowOfficeHymns,
-} from '@/helpers/officeHymns';
 import TextSizeControl from '@/components/TextSizeControl.vue';
 import {
   DEFAULT_FONT_SIZE,
@@ -206,11 +147,9 @@ import {
   THEMES,
   displayState as state,
   fontSizePercent,
-  setAudioEnabled,
   setChantMode,
   setDropCaps,
   setVerseNumbers,
-  setSignOfTheCross,
   setFontSize,
   setReadingFont,
   setRubricStyle,
@@ -219,7 +158,7 @@ import {
 } from '@/helpers/displayPreferences';
 
 defineProps({
-  showAudio: { type: Boolean, default: true },
+  // In the Display panel, beside the office.
   compact: { type: Boolean, default: false },
 });
 

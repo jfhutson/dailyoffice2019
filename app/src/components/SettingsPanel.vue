@@ -51,6 +51,7 @@ import {
   createNormalizedApiSetting,
   isSettingShown,
   matchesSettingSearch,
+  settingSite,
   shownValue,
   withShownOptions,
 } from '@/helpers/settingsUiMetadata';
@@ -110,7 +111,7 @@ export default {
       // Those kept on this device are the reader's own, not part of a copy.
       const deviceSettings = this.values ? [] : DEVICE_SETTINGS;
       return [...(this.availableSettings || []), ...deviceSettings]
-        .filter((setting) => setting.site_name === this.site)
+        .filter((setting) => settingSite(setting) === this.site)
         .map((setting) =>
           createNormalizedApiSetting(
             setting,
@@ -273,6 +274,8 @@ export default {
       if (this.values) {
         return this.values[setting.name] ?? setting.options?.[0]?.value;
       }
+      // Kept on this device, and changed elsewhere too (the Display panel).
+      if (setting.save) return setting.active;
       if (
         Object.prototype.hasOwnProperty.call(
           this.localActiveSettingValues,

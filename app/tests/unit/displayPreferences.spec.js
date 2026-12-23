@@ -141,10 +141,5 @@ describe('display preferences', () => {
     for (const label of ['Caslon', 'Baskerville', 'Black Letter']) {
       expect(text).toContain(label);
     }
-    expect(text).toContain('Audio player');
-    expect(text).toContain('Pointed for chant');
-
-    await wrapper.setProps({ showAudio: false });
-    expect(wrapper.text()).not.toContain('Audio player');
   });
 });
