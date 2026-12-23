@@ -217,12 +217,18 @@ const uses = computed(() => {
   return result;
 });
 
-// The closed row answers for the reader's own rotation.
+// The closed row answers for the reader's own settings.
 const summary = computed(() => {
-  const use =
-    uses.value.find((u) => u.yours) || uses.value.find((u) => !u.rotation);
-  const when = (use?.lines || []).flatMap((line) => line.when);
-  return [...new Set(when)].join('; ');
+  const lines =
+    uses.value.find((use) => use.yours)?.lines ||
+    describeAlways(
+      library.value,
+      own.value,
+      canticle.value.slug,
+      store.state.settings?.morning_prayer_invitatory ||
+        'invitatory_traditional'
+    );
+  return [...new Set(lines.flatMap((line) => line.when))].join('; ');
 });
 
 const rotationNotes = computed(() =>

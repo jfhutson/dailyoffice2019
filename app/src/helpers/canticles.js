@@ -298,18 +298,30 @@ const ALWAYS_LABELS = {
   compline: 'Compline, the Song of Simeon',
 };
 
-// The same for the places a canticle is said whatever the rotation.
-export function describeAlways(library, appointments, slug) {
-  const invitatoryWhen = library.invitatory_rotations.flatMap((rotation) =>
-    rotation.appointments
-      .filter((a) => a.canticles.includes(slug))
-      .map((a) => a.when)
-  );
+/*
+  The same for the places a canticle is said whatever the rotation. The
+  invitatory has a setting of its own: with one given, only what that setting
+  appoints; otherwise a line for each setting.
+*/
+export function describeAlways(library, appointments, slug, invitatory) {
+  const settings = library.invitatory_rotations;
+  const chosen = invitatory
+    ? [settings.find((s) => s.key === invitatory) || settings[0]]
+    : settings;
   return appointments
     .filter((a) => !a.rotation)
-    .map((a) => ({
-      label: ALWAYS_LABELS[a.slot] || a.slot,
-      when:
-        a.slot === 'invitatory' ? [...new Set(invitatoryWhen)] : ['Every day'],
-    }));
+    .flatMap((a) => {
+      const label = ALWAYS_LABELS[a.slot] || a.slot;
+      if (a.slot !== 'invitatory') return [{ label, when: ['Every day'] }];
+      return chosen.map((setting) => ({
+        label: invitatory ? label : `${label} (${setting.name})`,
+        // "Other days" only makes sense beside the rest of the table.
+        when: setting.appointments
+          .filter(({ canticles }) => canticles.includes(slug))
+          .map(({ when }) =>
+            when.replace(/^(All other|Other) days/, 'Most days')
+          ),
+      }));
+    })
+    .filter((line) => line.when.length);
 }

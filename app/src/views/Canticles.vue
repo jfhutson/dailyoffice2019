@@ -481,7 +481,7 @@ function whenSaid({ slug }) {
   const own = appointments.value[slug] || [];
   return [
     ...describeAppointments(library.value, own, filters.rotation),
-    ...describeAlways(library.value, own, slug),
+    ...describeAlways(library.value, own, slug, userInvitatory.value),
   ];
 }
 

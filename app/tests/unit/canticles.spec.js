@@ -150,11 +150,27 @@ describe('appointment summaries', () => {
     expect(always('phos-hilaron')).toEqual([
       { label: 'Evening Prayer, at the opening', when: ['Every day'] },
     ]);
-    const [venite] = always('venite');
-    expect(venite.label).toBe('Morning Prayer, the invitatory');
-    expect(venite.when).toContain('All other days');
-    expect(new Set(venite.when).size).toBe(venite.when.length);
     expect(always('ecce-deus')).toEqual([]);
+    // One line for each invitatory setting.
+    expect(always('venite').map(({ label }) => label)).toEqual(
+      LIBRARY.invitatory_rotations.map(
+        ({ name }) => `Morning Prayer, the invitatory (${name})`
+      )
+    );
+  });
+
+  it('describes the invitatory for one setting', () => {
+    const when = (slug, setting) =>
+      describeAlways(LIBRARY, appointments[slug], slug, setting).flatMap(
+        (line) => line.when
+      );
+    expect(when('venite', 'invitatory_traditional')).toEqual(['Most days']);
+    expect(when('venite', 'celebratory_always')).toEqual([
+      'When Psalm 100 is appointed',
+    ]);
+    expect(when('jubilate', 'celebratory_always')).toEqual(['Most days']);
+    // A setting the library does not know: the default, as on the list page.
+    expect(when('jubilate', 'unknown')).toEqual(['When Psalm 95 is appointed']);
   });
 });
 
@@ -284,6 +300,7 @@ describe('Canticle page', () => {
       'When it is saidMonday; Saturday'
     );
     expect(await summary('phos-hilaron', {})).toBe('When it is saidEvery day');
+    expect(await summary('venite', {})).toBe('When it is saidMost days');
     // Not in the Traditional rotation, and said nowhere else.
     expect(await summary('ecce-deus', {})).toBe('When it is said');
   });
