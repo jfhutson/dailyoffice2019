@@ -15,13 +15,10 @@
     >
     <template v-if="chant"
       ><ChantText :segments="chant" /><template v-if="asterisk"
-        >&nbsp;*</template
+        >&nbsp;<span class="verse-asterisk">*</span></template
       ></template
     >
-    <SignedText v-else-if="signed" :text="spoken" />
-    <template v-else>{{
-      line.content.replace(' *', '*').replace('*', '&nbsp;*')
-    }}</template>
+    <VerseText v-else :content="shown" />
   </p>
   <p
     v-if="line.extra_space_before"
@@ -36,24 +33,20 @@
       class="verse-number"
       :class="{ 'drop-cap-number': dropCap }"
       >{{ line.preface }}</sup
-    >
-    <SignedText v-if="signed" :text="spoken" />
-    <template v-else>{{
-      line.content.replace(' *', '*').replace('*', '&nbsp;*')
-    }}</template>
+    >{{ ' ' }}<VerseText :content="shown" />
   </p>
 </template>
 
 <script>
 // @ is an alias to /src
 import ChantText from '@/components/ChantText.vue';
-import SignedText from '@/components/SignedText.vue';
+import VerseText from '@/components/VerseText.vue';
 import { displayState } from '@/helpers/displayPreferences';
 import { shownContent } from '@/helpers/signOfTheCross';
 
 export default {
   name: 'Office Leader',
-  components: { ChantText, SignedText },
+  components: { ChantText, VerseText },
   // dropCap: this line opens a psalm, canticle, prayer… (see OfficeLines.vue);
   // woodcut: it opens a psalm, with a woodcut initial.
   props: ['line', 'dropCap', 'woodcut'],
@@ -66,12 +59,6 @@ export default {
     // has "Sign of the cross" on (helpers/signOfTheCross.js).
     shown() {
       return shownContent(this.line);
-    },
-    signed() {
-      return this.shown.includes('✠');
-    },
-    spoken() {
-      return this.shown.replace(' *', '*').replace('*', '\u00a0*');
     },
     asterisk() {
       return this.line.content.includes('*');
