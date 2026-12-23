@@ -46,6 +46,7 @@ from office import (
     midday_readings,
     response_cache,
 )
+from office.additional_readings import comment_on_lesson, rule_of_benedict_for
 from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
@@ -1665,6 +1666,59 @@ class EPThirdReading(ReadingModule):
         return None
 
 
+class PatristicReading(Module):
+    """A Church Father's comment on the lesson just read, when that lesson is from a Gospel."""
+
+    name = "Reading from the Fathers"
+
+    def __init__(self, office, lesson):
+        super().__init__(office)
+        self.lesson = lesson
+
+    def get_lines(self):
+        passage = next(
+            (line["content"] for line in self.lesson.json["lines"] or [] if line["line_type"] == "subheading"), ""
+        )
+        comment = comment_on_lesson(passage, self.office.date.date.year)
+        if not comment:
+            return None
+        return [
+            Line(f"A Reading from {comment['father']}", "subheading"),
+            Line(f"A reading from {comment['father']}.", "speaker"),
+            Line(comment["text"], "reader"),
+            Line(f"On {comment['citation']}", "citation"),
+        ]
+
+
+class RuleOfBenedict(Module):
+    name = "The Rule of St. Benedict"
+
+    def get_lines(self):
+        lines = [Line("The Rule of St. Benedict", "heading")]
+        title = None
+        for portion in rule_of_benedict_for(self.office.date.date):
+            if portion["title"] != title:
+                title = portion["title"]
+                lines.append(Line(title, "subheading"))
+            lines.extend(Line(paragraph, "reader") for paragraph in portion["paragraphs"])
+        return lines
+
+
+def with_additional_readings(office, modules):
+    """Add the readings from outside Scripture that the reader has chosen, if any."""
+    if office.settings.get("patristic_readings", "off") == "on":
+        lessons = (MPFirstReading, EPFirstReading, MPSecondReading, EPSecondReading, MPThirdReading, EPThirdReading)
+        modules = [
+            added
+            for module in modules
+            for added in ([module, PatristicReading(office, module)] if isinstance(module, lessons) else [module])
+        ]
+    rule = office.settings.get("rule_of_benedict", "off")
+    if rule != "off" and rule == office.name.lower().replace(" ", "_"):
+        modules = modules + [RuleOfBenedict(office)]
+    return modules
+
+
 class Creed(Module):
     name = "The Apostle's Creed"
 
@@ -2238,12 +2292,16 @@ class MorningPrayer(Office):
         ]
         # When used here, the Litany concludes the Office (BCP 2019, pp. 24/50).
         if litany.show_great_litany:
-            return modules
-        return modules + [
-            Intercessions(self),
-            FinalPrayers(self),
-            Dismissal(self),
-        ]
+            return with_additional_readings(self, modules)
+        return with_additional_readings(
+            self,
+            modules
+            + [
+                Intercessions(self),
+                FinalPrayers(self),
+                Dismissal(self),
+            ],
+        )
 
 
 class FamilyRubricSection(Module):
@@ -2867,12 +2925,16 @@ class EveningPrayer(Office):
         ]
         # When used here, the Litany concludes the Office (BCP 2019, pp. 24/50).
         if litany.show_great_litany:
-            return modules
-        return modules + [
-            Intercessions(self),
-            FinalPrayers(self),
-            Dismissal(self),
-        ]
+            return with_additional_readings(self, modules)
+        return with_additional_readings(
+            self,
+            modules
+            + [
+                Intercessions(self),
+                FinalPrayers(self),
+                Dismissal(self),
+            ],
+        )
 
 
 class MiddayInvitatory(Module):
@@ -3133,7 +3195,7 @@ class MiddayPrayer(Office):
     name = "Midday Prayer"
 
     def get_modules(self):
-        return [
+        modules = [
             MiddayInvitatory(self),
             MiddayPsalms(self),
             MiddayScripture(self),
@@ -3141,6 +3203,7 @@ class MiddayPrayer(Office):
             MiddayAdditonalCollects(self),
             MiddayConclusion(self),
         ]
+        return with_additional_readings(self, modules)
 
 
 class ComplineOpeningSentence(Module):
@@ -3536,7 +3599,7 @@ class Compline(Office):
     name = "Compline"
 
     def get_modules(self):
-        return [
+        modules = [
             ComplineOpeningSentence(self),
             DailyExamen(self) if uses_daily_examen(self.settings, "compline") else ComplineConfession(self),
             ComplineInvitatory(self),
@@ -3546,6 +3609,7 @@ class Compline(Office):
             ComplineCanticle(self),
             ComplineConclusion(self),
         ]
+        return with_additional_readings(self, modules)
 
 
 class Readings(Module):
@@ -5338,6 +5402,16 @@ SETTING_UI_METADATA = {
         "ui_category": "Readings",
         "ui_priority": 38.5,
         "ui_keywords": ["psalms", "midday", "noonday", "aelfric", "customary", "cycle", "psalm 119", "ascent"],
+    },
+    "patristic_readings": {
+        "ui_category": "Readings",
+        "ui_priority": 225,
+        "ui_keywords": ["patristic", "church fathers", "catena aurea", "commentary", "gospel"],
+    },
+    "rule_of_benedict": {
+        "ui_category": "Readings",
+        "ui_priority": 226,
+        "ui_keywords": ["benedict", "benedictine", "oblate", "monastic", "rule"],
     },
     "reading_audio": {
         "ui_category": "Audio",
