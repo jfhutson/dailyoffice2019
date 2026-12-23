@@ -65,7 +65,12 @@ export const READING_FONTS = [
 
 export const RUBRIC_STYLES = [
   { value: 'italic', label: 'Italic', note: 'As in the 2019 Prayer Book' },
-  { value: 'red', label: 'Red', note: 'As in older Prayer Books' },
+  // Headings, citations and all else that is not said turn red too (book.css).
+  {
+    value: 'red',
+    label: 'Red',
+    note: 'With headings, as in older Prayer Books',
+  },
 ];
 
 const MIRRORED_KEYS = ['user-theme', 'fontSize', 'readingFont', 'rubricStyle'];
