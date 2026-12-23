@@ -124,7 +124,8 @@
         <h3 class="display-row__label">Office hymns</h3>
         <p class="display-row__hint">
           Print the words of the day's office hymn from The English Hymnal
-          (1906) where the Prayer Book allows a hymn, in English.
+          (1906) where the Prayer Book allows a hymn, in English. Some have
+          their tune, to read and to hear.
         </p>
       </div>
       <UiSwitch
