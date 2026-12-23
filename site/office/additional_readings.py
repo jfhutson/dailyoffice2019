@@ -33,6 +33,12 @@ END_OF_CHAPTER = 999
 # The portion for February 24 in leap years; in other years it is read with the one before it.
 LEAP_YEAR_PORTION = 54
 SOURCES = ("fathers", "homilies", "keble", "rule")
+# The setting with the office each source is read at. The comments of the Fathers follow a Gospel lesson at any office.
+OFFICE_SETTINGS = {
+    "homilies": "matins_homilies_office",
+    "keble": "christian_year_office",
+    "rule": "rule_of_benedict_office",
+}
 ROMAN = (
     "i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx xxi xxii xxiii xxiv xxv xxvi xxvii xxviii"
 )
@@ -74,6 +80,16 @@ def chosen_readings(settings):
     """The sources chosen in the additional_readings setting: "off", or their names joined by hyphens."""
     chosen = (settings.get("additional_readings") or "off").split("-")
     return [source for source in SOURCES if source in chosen]
+
+
+def readings_at(settings, office):
+    """The sources chosen that are read at an office, such as "morning_prayer"."""
+    return [
+        source
+        for source in chosen_readings(settings)
+        if source not in OFFICE_SETTINGS
+        or (settings.get(OFFICE_SETTINGS[source]) or "morning_prayer") in (office, "both")
+    ]
 
 
 def gospel_source_url(book, chapter):

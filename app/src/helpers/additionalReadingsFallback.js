@@ -1,6 +1,7 @@
 /*
   TEST SITE ONLY. The Additional Readings setting (the Church Fathers, the
-  homilies of Matins, John Keble's poems and the Rule of St. Benedict) is a
+  homilies of Matins, John Keble's poems and the Rule of St. Benedict), with
+  the office each is read at, is a
   server feature (site/office/additional_readings.py,
   office/migrations/0041_additional_readings.py), but the test site talks to
   the live server, which doesn't have it yet. Until it does, this adds the
@@ -12,6 +13,13 @@
 import { advent, easter } from './lectionary1979Fallback';
 
 const NAME = 'additional_readings';
+// The setting with the office each source is read at. The comments of the
+// Fathers follow a Gospel lesson at any office.
+const OFFICE_SETTINGS = {
+  homilies: 'matins_homilies_office',
+  keble: 'christian_year_office',
+  rule: 'rule_of_benedict_office',
+};
 // Shown right below this setting.
 const AFTER = 'reading_headings';
 
@@ -32,7 +40,7 @@ const SOURCES = [
     'fathers',
     'Church Fathers on the Gospels',
     'Church Fathers',
-    `After a Gospel lesson, a short comment on it by one of the Church Fathers, from the Catena Aurea of St. Thomas Aquinas (${CATENA})`,
+    `After a Gospel lesson at any office, a short comment on it by one of the Church Fathers, from the Catena Aurea of St. Thomas Aquinas (${CATENA})`,
   ],
   [
     'homilies',
@@ -42,15 +50,15 @@ const SOURCES = [
   ],
   [
     'keble',
-    'The Christian Year',
-    'Christian Year',
-    `On Sundays and holy days, John Keble’s poem for the day at the end of Evening Prayer, from ${link('https://www.gutenberg.org/ebooks/4272', 'The Christian Year')}`,
+    'Poems by John Keble',
+    'Poems by John Keble',
+    `On Sundays and holy days, the poem for the day at the end of an office, from ${link('https://www.gutenberg.org/ebooks/4272', 'The Christian Year')}`,
   ],
   [
     'rule',
     'Rule of St. Benedict',
     'Rule of St. Benedict',
-    `The day’s portion at the end of Morning Prayer, nearest its traditional place, after Prime. The whole Rule is read three times a year, in ${link('https://www.gutenberg.org/ebooks/50040', 'Leonard J. Doyle’s translation')}`,
+    `The day’s portion at the end of an office. The whole Rule is read three times a year, in ${link('https://www.gutenberg.org/ebooks/50040', 'Leonard J. Doyle’s translation')}`,
   ],
 ];
 
@@ -89,27 +97,31 @@ export function serverHasReadings(available) {
   );
 }
 
-/*
-  The available settings with this one added below Reading Headings. Call it
-  after the other stand-ins, so their share link order stays as it was.
-*/
-export function withAdditionalReadingsSettings(available) {
-  if (!Array.isArray(available)) return available;
-  const after = available.findIndex((s) => s.name === AFTER && s.site === 1);
-  if (after === -1 || available.some((s) => s.name === NAME)) return available;
-  const setting = {
-    ...available[after],
-    uuid: `test-site-${NAME}`,
+const OFFICE_NAMES = {
+  morning_prayer: 'Morning Prayer',
+  midday_prayer: 'Midday Prayer',
+  evening_prayer: 'Evening Prayer',
+  compline: 'Compline',
+  both: 'Morning and Evening Prayer',
+};
+const officeOptions = (...values) =>
+  values.map((value) => [OFFICE_NAMES[value], value, '']);
+const ALL_OFFICES = officeOptions(
+  'morning_prayer',
+  'midday_prayer',
+  'evening_prayer',
+  'compline'
+);
+// As SETTINGS in the migration, with the keywords of SETTING_UI_METADATA in
+// office/api/views/index.py.
+export const SETTINGS = [
+  {
     name: NAME,
     title: 'Additional Readings',
     description:
-      'Add readings from outside Scripture to Morning and Evening Prayer. Choose any of them. They are in English.',
-    // Appended, so older share links still read.
-    setting_string_order:
-      Math.max(...available.map((s) => s.setting_string_order || 0)) + 1,
-    ui_category: 'Readings',
-    ui_priority: 225,
-    ui_keywords: [
+      'Add readings from outside Scripture to the offices. Choose any of them. They are in English.',
+    options: OPTIONS,
+    keywords: [
       'patristic',
       'church fathers',
       'catena aurea',
@@ -125,19 +137,73 @@ export function withAdditionalReadingsSettings(available) {
       'oblate',
       'monastic',
     ],
-    ui_help_short: null,
-    options: OPTIONS.map(([name, value, description], i) => ({
-      uuid: `test-site-${NAME}-${value}`,
+  },
+  {
+    name: OFFICE_SETTINGS.homilies,
+    title: 'Office for the homilies',
+    description:
+      'A homily is read when this office has a Gospel lesson with one.',
+    options: officeOptions('morning_prayer', 'evening_prayer', 'both'),
+    keywords: ['homily', 'matins', 'breviary'],
+  },
+  {
+    name: OFFICE_SETTINGS.keble,
+    title: 'Office for the poems by John Keble',
+    description: '',
+    options: ALL_OFFICES,
+    keywords: ['keble', 'christian year', 'poem'],
+  },
+  {
+    name: OFFICE_SETTINGS.rule,
+    title: 'Office for the Rule of St. Benedict',
+    description: '',
+    options: [
+      [
+        'Morning Prayer',
+        'morning_prayer',
+        'Nearest its traditional place, after Prime',
+      ],
+      ...ALL_OFFICES.slice(1),
+    ],
+    keywords: ['benedict', 'oblate', 'monastic'],
+  },
+];
+
+/*
+  The available settings with these added below Reading Headings. Call it
+  after the other stand-ins, so their share link order stays as it was.
+*/
+export function withAdditionalReadingsSettings(available) {
+  if (!Array.isArray(available)) return available;
+  const after = available.findIndex((s) => s.name === AFTER && s.site === 1);
+  if (after === -1 || available.some((s) => s.name === NAME)) return available;
+  // Appended, so older share links still read.
+  const next = Math.max(...available.map((s) => s.setting_string_order || 0));
+  const added = SETTINGS.map(
+    ({ name, title, description, options, keywords }, position) => ({
+      ...available[after],
+      uuid: `test-site-${name}`,
       name,
+      title,
       description,
-      value,
-      order: i,
-      abbreviation: 'ABCDEFGHIJKLMNOP'[i],
-    })),
-  };
+      setting_string_order: next + 1 + position,
+      ui_category: 'Readings',
+      ui_priority: 225 + position,
+      ui_keywords: keywords,
+      ui_help_short: null,
+      options: options.map(([optionName, value, optionDescription], i) => ({
+        uuid: `test-site-${name}-${value}`,
+        name: optionName,
+        description: optionDescription,
+        value,
+        order: i,
+        abbreviation: 'ABCDEFGHIJKLMNOP'[i],
+      })),
+    })
+  );
   return [
     ...available.slice(0, after + 1),
-    setting,
+    ...added,
     ...available.slice(after + 1),
   ];
 }
@@ -156,6 +222,7 @@ export function migratedReadingsSettings(settings) {
   ].filter(Boolean);
   if (chosen.length && (next[NAME] || 'off') === 'off') {
     next[NAME] = chosen.join('-');
+    if (OFFICE_NAMES[rule]) next[OFFICE_SETTINGS.rule] = rule;
   }
   return next;
 }
@@ -449,8 +516,8 @@ export function homilyModule(homily) {
 }
 
 export function poemModule(poem) {
-  return module('The Christian Year', [
-    ['The Christian Year', 'heading'],
+  return module('Poems by John Keble', [
+    ['Poems by John Keble', 'heading'],
     [poem.day, 'subheading'],
     [poem.epigraph, 'reader'],
     ...poem.stanzas.flatMap((stanza) =>
@@ -507,11 +574,15 @@ export async function withAdditionalReadings(
     return null;
   }
   const chosen = (settings?.[NAME] || 'off').split('-');
-  const wants = (source) => chosen.includes(source);
-  const wantsRule = wants('rule') && office === 'morning_prayer';
-  const poemDay =
-    wants('keble') && office === 'evening_prayer' && christianYearDay(date);
-  if (!wants('fathers') && !wants('homilies') && !wantsRule && !poemDay) {
+  // As readings_at in office/additional_readings.py.
+  const wants = (source) =>
+    chosen.includes(source) &&
+    (!OFFICE_SETTINGS[source] ||
+      [office, 'both'].includes(
+        settings[OFFICE_SETTINGS[source]] || 'morning_prayer'
+      ));
+  const poemDay = wants('keble') && christianYearDay(date);
+  if (!wants('fathers') && !wants('homilies') && !wants('rule') && !poemDay) {
     return null;
   }
   try {
@@ -539,7 +610,7 @@ export async function withAdditionalReadings(
         ];
       });
     }
-    if (wantsRule) {
+    if (wants('rule')) {
       const { default: portions } =
         await import('../../../site/office/data/rule_of_benedict.json');
       result = [...result, ruleModule(rulePortions(portions, date))];
