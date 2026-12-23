@@ -47,14 +47,23 @@ const context = (settings, extra = {}) => ({
 const names = (modules) => modules.map((m) => m.name);
 
 describe('settings', () => {
-  it('adds one below Reading Headings, off, and appended to share links', () => {
+  it('adds them below Reading Headings, off, and appended to share links', () => {
     const settings = withAdditionalReadingsSettings(available);
     expect(names(settings)).toEqual([
       'psalter',
       'reading_headings',
       'additional_readings',
+      'matins_homilies_office',
+      'christian_year_office',
+      'rule_of_benedict_office',
       'grace',
     ]);
+    expect(settings.slice(2, 6).map((s) => s.setting_string_order)).toEqual([
+      4, 5, 6, 7,
+    ]);
+    for (const { options } of settings.slice(3, 6)) {
+      expect(options[0].value).toBe('morning_prayer');
+    }
     const [, , added] = settings;
     expect(added).toMatchObject({ site: 1, setting_string_order: 4 });
     expect(added.options.slice(0, 5).map((o) => o.value)).toEqual([
@@ -85,7 +94,11 @@ describe('settings', () => {
         rule_of_benedict: 'compline',
         additional_readings: 'off',
       })
-    ).toEqual({ psalter: '60', additional_readings: 'fathers-rule' });
+    ).toEqual({
+      psalter: '60',
+      additional_readings: 'fathers-rule',
+      rule_of_benedict_office: 'compline',
+    });
     expect(
       migratedReadingsSettings({
         patristic_readings: 'off',
@@ -251,29 +264,69 @@ describe('the office', () => {
     expect(names(epistle)).toEqual(names(office('Romans 8')));
   });
 
-  it('ends the morning with the Rule and the evening with the poem', async () => {
-    const settings = { additional_readings: 'keble-rule' };
+  it('ends with the Rule and the poem, each at the office chosen', async () => {
     const sunday = new Date(2026, 11, 20);
-    const last = async (name, date = sunday) =>
+    const last = async (name, settings, date = sunday) =>
       (
         await withAdditionalReadings(
           office('Romans 8'),
           context(settings, { office: name, date })
         )
       )?.at(-1);
-    const rule = await last('morning_prayer');
-    expect(rule.name).toBe('The Rule of St. Benedict');
-    expect(rule.lines.at(-1).source_url).toContain('#chapter-');
-    const poem = await last('evening_prayer');
+    const both = { additional_readings: 'keble-rule' };
+    // Morning Prayer, until another is chosen.
+    const rule = { additional_readings: 'rule' };
+    expect((await last('morning_prayer', rule)).name).toBe(
+      'The Rule of St. Benedict'
+    );
+    expect(
+      (await last('morning_prayer', rule)).lines.at(-1).source_url
+    ).toContain('#chapter-');
+    const poem = await last('morning_prayer', both);
+    expect(poem.name).toBe('Poems by John Keble');
     expect(poem.lines[1].content).toBe('Fourth Sunday in Advent');
     expect(poem.lines[3]).toMatchObject({
       extra_space_before: true,
       indented: false,
     });
+    expect(await last('evening_prayer', both)).toBeUndefined();
+
+    const moved = {
+      ...both,
+      christian_year_office: 'evening_prayer',
+      rule_of_benedict_office: 'compline',
+    };
+    expect(await last('morning_prayer', moved)).toBeUndefined();
+    expect((await last('evening_prayer', moved)).name).toBe(
+      'Poems by John Keble'
+    );
+    expect((await last('compline', moved)).name).toBe(
+      'The Rule of St. Benedict'
+    );
+    // No poem on a weekday.
     expect(
-      await last('evening_prayer', new Date(2026, 11, 22))
+      await last('evening_prayer', moved, new Date(2026, 11, 22))
     ).toBeUndefined();
-    expect(await last('compline')).toBeUndefined();
+  });
+
+  it.each([
+    [undefined, true, false],
+    ['evening_prayer', false, true],
+    ['both', true, true],
+  ])('has the homilies at the office chosen (%s)', async (chosen, am, pm) => {
+    const settings = {
+      additional_readings: 'homilies',
+      matins_homilies_office: chosen,
+    };
+    const has = async (name) =>
+      (
+        await withAdditionalReadings(
+          office('Luke 6:12-19'),
+          context(settings, { office: name })
+        )
+      )?.some((m) => m.name === 'Homily on the Gospel') || false;
+    expect(await has('morning_prayer')).toBe(am);
+    expect(await has('evening_prayer')).toBe(pm);
   });
 
   it('is left to the server once it has the setting, and to family prayer', async () => {

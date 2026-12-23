@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest';
+import { mount } from '@vue/test-utils';
+import SettingsPanel from '@/components/SettingsPanel.vue';
+
+const setting = (name, title, values, order) => ({
+  uuid: name,
+  name,
+  title,
+  site_name: 'Daily Office',
+  setting_type: 2,
+  order,
+  options: values.map((value) => ({ value, name: value })),
+});
+const OFFICES = ['morning_prayer', 'midday_prayer', 'evening_prayer'];
+
+function panel(values, searchQuery = '') {
+  return mount(SettingsPanel, {
+    props: {
+      availableSettings: [
+        setting(
+          'additional_readings',
+          'Additional Readings',
+          ['off', 'fathers', 'homilies', 'keble', 'rule', 'homilies-rule'],
+          1
+        ),
+        setting('matins_homilies_office', 'Homilies office', OFFICES, 2),
+        setting('christian_year_office', 'Poems office', OFFICES, 3),
+        setting('rule_of_benedict_office', 'Rule office', OFFICES, 4),
+      ],
+      tab: 'readings',
+      values,
+      searchQuery,
+    },
+    global: { stubs: { UiIcon: true } },
+  });
+}
+const nested = (wrapper) =>
+  wrapper.findAll('.setting-row__nested-title').map((title) => title.text());
+
+describe('the office for each of the Additional Readings', () => {
+  it('shows once its readings are chosen, in the open row', async () => {
+    const wrapper = panel({ additional_readings: 'homilies-rule' });
+    expect(wrapper.findAll('.setting-row')).toHaveLength(1);
+    await wrapper.find('.setting-row__summary').trigger('click');
+    expect(nested(wrapper)).toEqual(['Homilies office', 'Rule office']);
+
+    await wrapper.setProps({ values: { additional_readings: 'keble' } });
+    expect(nested(wrapper)).toEqual(['Poems office']);
+    await wrapper.setProps({ values: { additional_readings: 'fathers' } });
+    expect(nested(wrapper)).toEqual([]);
+  });
+
+  it('is Morning Prayer by default, and changes only its own setting', async () => {
+    const wrapper = panel({ additional_readings: 'keble' });
+    await wrapper.find('.setting-row__summary').trigger('click');
+    const offices = wrapper.findAll('.is-nested input');
+    expect(offices.map((office) => office.element.checked)).toEqual([
+      true,
+      false,
+      false,
+    ]);
+    await offices[2].trigger('change');
+    expect(wrapper.emitted('update:values')).toEqual([
+      [
+        {
+          additional_readings: 'keble',
+          christian_year_office: 'evening_prayer',
+        },
+      ],
+    ]);
+  });
+
+  it('is found by a search, by way of Additional Readings', () => {
+    const wrapper = panel({}, 'poems office');
+    expect(wrapper.find('.setting-row__title').text()).toContain(
+      'Additional Readings'
+    );
+  });
+});

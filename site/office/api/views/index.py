@@ -48,10 +48,10 @@ from office import (
     response_cache,
 )
 from office.additional_readings import (
-    chosen_readings,
     christian_year_poem,
     comment_on_lesson,
     homily_on_lesson,
+    readings_at,
     rule_of_benedict_for,
     rule_source_url,
 )
@@ -1722,14 +1722,14 @@ class MatinsHomily(PatristicReading):
 class ChristianYear(Module):
     """John Keble's poem for a Sunday or holy day."""
 
-    name = "The Christian Year"
+    name = "Poems by John Keble"
 
     def get_lines(self):
         poem = christian_year_poem(self.office.date.date)
         if not poem:
             return None
         lines = [
-            Line("The Christian Year", "heading"),
+            Line("Poems by John Keble", "heading"),
             Line(poem["day"], "subheading"),
             Line(poem["epigraph"], "reader"),
         ]
@@ -1760,7 +1760,7 @@ class RuleOfBenedict(Module):
 
 def with_additional_readings(office, modules):
     """Add the readings from outside Scripture that the reader has chosen, if any."""
-    chosen = chosen_readings(office.settings)
+    chosen = readings_at(office.settings, office.name.lower().replace(" ", "_"))
     on_lessons = [
         cls for source, cls in (("fathers", PatristicReading), ("homilies", MatinsHomily)) if source in chosen
     ]
@@ -1771,10 +1771,9 @@ def with_additional_readings(office, modules):
             for module in modules
             for added in [module] + [cls(office, module) for cls in on_lessons if isinstance(module, lessons)]
         ]
-    # The Rule was read after Prime, so it ends the morning; the poem ends the evening.
-    if "rule" in chosen and isinstance(office, MorningPrayer):
+    if "rule" in chosen:
         modules = modules + [RuleOfBenedict(office)]
-    if "keble" in chosen and isinstance(office, EveningPrayer):
+    if "keble" in chosen:
         modules = modules + [ChristianYear(office)]
     return modules
 
@@ -5485,6 +5484,21 @@ SETTING_UI_METADATA = {
             "oblate",
             "monastic",
         ],
+    },
+    "matins_homilies_office": {
+        "ui_category": "Readings",
+        "ui_priority": 226,
+        "ui_keywords": ["homily", "matins", "breviary"],
+    },
+    "christian_year_office": {
+        "ui_category": "Readings",
+        "ui_priority": 227,
+        "ui_keywords": ["keble", "christian year", "poem"],
+    },
+    "rule_of_benedict_office": {
+        "ui_category": "Readings",
+        "ui_priority": 228,
+        "ui_keywords": ["benedict", "oblate", "monastic"],
     },
     "reading_audio": {
         "ui_category": "Audio",

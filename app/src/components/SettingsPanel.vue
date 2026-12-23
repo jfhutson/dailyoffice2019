@@ -49,6 +49,7 @@ import {
   NESTED_SETTINGS,
   SETTING_TABS,
   createNormalizedApiSetting,
+  isNestedSettingShown,
   isSettingShown,
   matchesSettingSearch,
   shownValue,
@@ -185,8 +186,8 @@ export default {
     // Those shown in the setting's open panel, given its current choice.
     nestedSettings(setting) {
       const value = this.getActiveSettingValue(setting);
-      return this.settingsWithin(setting).filter(
-        ({ name }) => NESTED_SETTINGS[name].when === value
+      return this.settingsWithin(setting).filter(({ name }) =>
+        isNestedSettingShown(name, value)
       );
     },
     // While searching, a handful of matches open themselves so the options

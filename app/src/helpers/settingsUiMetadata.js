@@ -61,6 +61,9 @@ export const SETTING_TABS = [
           'midday_prayer_lectionary',
           'midday_prayer_psalms',
           'additional_readings',
+          'matins_homilies_office',
+          'christian_year_office',
+          'rule_of_benedict_office',
           'reading_headings',
         ],
       },
@@ -138,6 +141,9 @@ export const SETTING_TABS = [
 */
 export const NESTED_SETTINGS = {
   aelfric_occasional_prayers: { within: 'saint_aelfric_customary', when: 'on' },
+  matins_homilies_office: { within: 'additional_readings', when: 'homilies' },
+  christian_year_office: { within: 'additional_readings', when: 'keble' },
+  rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
 };
 
 const GROUPS = SETTING_TABS.flatMap((tab) =>
@@ -314,6 +320,21 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'oblate',
       'monastic',
     ],
+  },
+  matins_homilies_office: {
+    category: 'Readings',
+    priority: 226,
+    keywords: ['homily', 'matins', 'breviary'],
+  },
+  christian_year_office: {
+    category: 'Readings',
+    priority: 227,
+    keywords: ['keble', 'christian year', 'poem'],
+  },
+  rule_of_benedict_office: {
+    category: 'Readings',
+    priority: 228,
+    keywords: ['benedict', 'oblate', 'monastic'],
   },
   reading_audio: {
     category: 'Audio',
@@ -611,6 +632,18 @@ const MULTI_CHOICE_SETTINGS = {
 
 export function isMultiChoice(setting) {
   return Boolean(MULTI_CHOICE_SETTINGS[setting.name]);
+}
+
+/*
+  Whether a nested setting shows, given the value of the setting it is within:
+  that value, or a box it checks, is the choice this one waits for.
+*/
+export function isNestedSettingShown(name, value) {
+  const { within, when } = NESTED_SETTINGS[name];
+  const boxesByValue = MULTI_CHOICE_SETTINGS[within];
+  return boxesByValue
+    ? (boxesByValue[value] || []).includes(when)
+    : value === when;
 }
 
 /*
