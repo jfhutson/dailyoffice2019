@@ -2,6 +2,7 @@ import axios from 'axios';
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import PsalmCycles from '../../src/components/PsalmCycles.vue';
+import Psalm from '../../src/views/Psalm.vue';
 import Psalms from '../../src/views/Psalms.vue';
 import {
   loadPsalmCycles,
@@ -100,6 +101,30 @@ describe('When a psalm is prayed, on its own page', () => {
       'Evening Prayer, verses 73–104: Day 25',
       'Midday Prayer, verses 105–112: Every day',
     ]);
+  });
+
+  it('comes after the text of the psalm', async () => {
+    const psalm = {
+      number: 1,
+      latin_title: 'Beatus vir',
+      topics: [],
+      chant_tone: null,
+      verses: [{ number: 1, first_half: 'Blessed', second_half: 'Nor sat' }],
+    };
+    const wrapper = mount(Psalm, {
+      global: {
+        plugins: [UiKit],
+        stubs: { RouterLink: RouterLinkStub, Ornament: true },
+        mocks: {
+          $route: { params: { number: '1' } },
+          $http: { get: vi.fn().mockResolvedValue({ data: psalm }) },
+        },
+      },
+    });
+    await flushPromises();
+    expect(
+      wrapper.find('.psalm-text + .psalm-cycles + .psalm-nav').exists()
+    ).toBe(true);
   });
 
   it('gives the days of the month on the closed row, each once', async () => {
