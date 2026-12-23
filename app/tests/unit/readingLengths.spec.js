@@ -115,10 +115,11 @@ describe('the Reading Length setting', () => {
   });
 
   it('leaves both settings as they are with a server that can’t do one office', () => {
-    const { wrapper } = mountPanel(
+    const { wrapper, row } = mountPanel(
       { reading_length: 'full', family_readings: 'brief' },
       { lengths: ['full', 'abbreviated'] }
     );
-    expect(wrapper.findAll('.setting-row')).toHaveLength(3); // with chant
+    expect(row().text()).toContain('full');
+    expect(wrapper.text()).toContain('family_readings');
   });
 });

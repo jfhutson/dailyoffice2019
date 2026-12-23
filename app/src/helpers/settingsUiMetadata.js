@@ -460,17 +460,17 @@ export function matchesSettingSearch(setting, query) {
   return buildSettingSearchText(setting).includes(normalizedQuery);
 }
 
-/*
-  Settings shown as a checkbox for each office rather than one choice from a
-  list. The setting still holds a single value; each is listed here with the
-  boxes it checks. The boxes are the options that check just one.
-*/
 // Every choice from a list, by its names joined ("a-c"), or "off".
 const everyChoice = (names) =>
   names
     .reduce((sets, name) => [...sets, ...sets.map((s) => [...s, name])], [[]])
     .reduce((all, set) => ({ ...all, [set.join('-') || 'off']: set }), {});
 
+/*
+  Settings shown as a checkbox for each office rather than one choice from a
+  list. The setting still holds a single value; each is listed here with the
+  boxes it checks. The boxes are the options that check just one.
+*/
 const MULTI_CHOICE_SETTINGS = {
   daily_examen: {
     off: [],
