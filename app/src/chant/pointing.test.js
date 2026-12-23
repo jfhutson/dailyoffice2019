@@ -1,6 +1,8 @@
-import { it, expect } from 'vitest';
+import { beforeAll, it, expect } from 'vitest';
 import { prepare } from './music';
-import { underlay, phrase } from './localSinger';
+import { loadLexicon, underlay, phrase } from './localSinger';
+
+beforeAll(loadLexicon);
 function pair(a, b, name = 'Preces') {
   return prepare(
     [

@@ -1,8 +1,10 @@
-import { it, expect } from 'vitest';
+import { beforeAll, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { phrase, render, sing, sampleRate } from './localSinger';
+import { loadLexicon, phrase, render, sing, sampleRate } from './localSinger';
 import { prepare } from './music';
 import { tunes } from './player';
+
+beforeAll(loadLexicon);
 
 it('sings one note per Kyrie vowel and changes pitch without changing duration', () => {
   const notes = tunes.kyrie.slice(0, 7);
