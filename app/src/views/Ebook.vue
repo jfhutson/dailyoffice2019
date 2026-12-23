@@ -137,6 +137,8 @@ import { pictureLoader } from '@/helpers/ebookPictures';
 import { loadReadingFace } from '@/helpers/ebookFonts';
 import { dayUrl, monthUrl, officeUrl } from '@/offline/urls';
 import { bookFeastChoice } from '@/helpers/feastChoiceFallback';
+import { withGloriaPatri } from '@/helpers/gloriaPatriFallback';
+import { withEucharistLessons } from '@/helpers/readingLengthFallback';
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 import { withHistoricLectionaries } from '@/helpers/historicLectionariesFallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
@@ -308,11 +310,13 @@ async function build() {
       // paragraphs the live server doesn't have yet, as the office page does.
       transform: async (item, live) => {
         const apiUrl = import.meta.env.VITE_API_URL;
-        const data = await keepFeasts(live, {
+        const context = {
           office: item.serviceType === 'office' ? item.office : null,
           date: item.date,
           settings,
           apiUrl,
+          available: store.state.availableSettings,
+          get: (url) => axios.get(url, { signal }),
           officeUrl: (date, changed = {}) =>
             officeUrl({
               serviceType: item.serviceType,
@@ -321,7 +325,12 @@ async function build() {
               settings: { ...settings, ...changed },
               extraCollects: collects,
             }),
-        });
+        };
+        // helpers/readingLengthFallback.js, helpers/feastChoiceFallback.js
+        const data = await keepFeasts(
+          await withEucharistLessons(live, context),
+          context
+        );
         const lectionaryContext = {
           office: item.serviceType === 'office' ? item.office : null,
           date: item.date,
@@ -351,12 +360,16 @@ async function build() {
             paragraphs || data?.modules,
             lectionaryContext
           )) || paragraphs;
+        // helpers/gloriaPatriFallback.js
+        const glorias =
+          withGloriaPatri(customary || data?.modules, lectionaryContext) ||
+          customary;
         // helpers/additionalReadingsFallback.js
         const additional =
           (await withAdditionalReadings(
-            customary || data?.modules,
+            glorias || data?.modules,
             lectionaryContext
-          )) || customary;
+          )) || glorias;
         // helpers/dailyExamenFallback.js
         const modules =
           withDailyExamen(additional || data?.modules, {

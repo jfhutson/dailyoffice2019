@@ -10,7 +10,6 @@ import {
   trimmed,
   withAelfricCustomary,
   withCustomarySettings,
-  withGloriaAfterEachPsalm,
 } from './aelfricCustomaryFallback';
 
 const option = (value, abbreviation) => ({ value, abbreviation });
@@ -165,32 +164,6 @@ describe('Saint Aelfric Customary stand-in: text', () => {
     );
     expect(plainText('-')).toBe('');
   });
-
-  it('puts the Gloria after each psalm and section of Psalm 119', () => {
-    const lines = [
-      l('The Psalms', 'heading'),
-      l('Psalm 119:1-16', 'heading'),
-      l('Aleph', 'subheading'),
-      l('verse'),
-      l('Beth', 'subheading'),
-      l('verse'),
-      l('Psalm 121', 'heading'),
-      l('verse'),
-    ];
-    expect(contents(withGloriaAfterEachPsalm(lines, [l('G')]))).toEqual([
-      'The Psalms',
-      'Psalm 119:1-16',
-      'Aleph',
-      'verse',
-      'G',
-      'Beth',
-      'verse',
-      'G',
-      'Psalm 121',
-      'verse',
-      'G',
-    ]);
-  });
 });
 
 describe('Saint Aelfric Customary stand-in: the offices', () => {
@@ -213,7 +186,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
     expect(await withAelfricCustomary(modules, live)).toBeNull();
   });
 
-  it('Morning Prayer: sentence, Glorias, Prayer for Mission, and Occasional Prayers only when chosen', async () => {
+  it('Morning Prayer: sentence, Prayer for Mission, and Occasional Prayers only when chosen', async () => {
     // Monday, December 7, 2026: Week II of the cycle that began on Advent Sunday.
     const day = calendarDay('2026-12-07', 'Advent');
     stubFetch([
@@ -298,7 +271,8 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
       'Grace to you and peace from God our Father and the Lord Jesus Christ.',
       'PHILIPPIANS 1:2',
     ]);
-    expect(by.Psalms.filter((c) => c.startsWith('Glory be')).length).toBe(2);
+    // The Gloria Patri is a setting of its own.
+    expect(by.Psalms.filter((c) => c.startsWith('Glory be')).length).toBe(1);
     const collects = [
       'A Collect for the Renewal of Life',
       'Monday',
@@ -574,7 +548,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
       })
     );
     const by = Object.fromEntries(out.map((m) => [m.name, contents(m.lines)]));
-    expect(by.Psalms.filter((c) => c.startsWith('Glory be')).length).toBe(4);
+    expect(by.Psalms.filter((c) => c.startsWith('Glory be')).length).toBe(1);
     expect(by.Scripture.slice(0, 3)).toEqual([
       'The Reading',
       'in quietness and in trust shall be your strength.”',

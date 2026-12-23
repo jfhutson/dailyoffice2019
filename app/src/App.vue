@@ -38,6 +38,8 @@ import {
   migratedReadingsSettings,
   withAdditionalReadingsSettings,
 } from '@/helpers/additionalReadingsFallback';
+import { withGloriaPatriSetting } from '@/helpers/gloriaPatriFallback';
+import { withReadingLengthOptions } from '@/helpers/readingLengthFallback';
 import { withBiographyLinksOption } from '@/helpers/biographyLinksFallback';
 import { defineAsyncComponent } from 'vue';
 import { useActiveMeta, useMeta } from 'vue-meta';
@@ -149,15 +151,20 @@ export default {
       // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
       // helpers/dailyExamenFallback.js, helpers/historicLectionariesFallback.js,
       // helpers/aelfricCustomaryFallback.js, helpers/biographyLinksFallback.js,
-      // helpers/additionalReadingsFallback.js).
+      // helpers/additionalReadingsFallback.js, helpers/gloriaPatriFallback.js,
+      // helpers/readingLengthFallback.js).
       await this.$store.commit(
         'saveAvailableSettings',
-        withAdditionalReadingsSettings(
-          withCustomarySettings(
-            withExamenSetting(
-              withHistoricLectionarySettings(
-                withLectionarySettings(
-                  withBiographyLinksOption(settingsData.data)
+        withGloriaPatriSetting(
+          withAdditionalReadingsSettings(
+            withCustomarySettings(
+              withExamenSetting(
+                withHistoricLectionarySettings(
+                  withLectionarySettings(
+                    withReadingLengthOptions(
+                      withBiographyLinksOption(settingsData.data)
+                    )
+                  )
                 )
               )
             )

@@ -12,6 +12,7 @@
 */
 import { readingsUrl } from '@/offline/urls';
 import { observedDay, plain } from './observanceFallback';
+import { withOfficeLength } from './readingLengthFallback';
 import { passageLines, psalmLines, psalmList } from './lectionary1979Fallback';
 
 const COLLECTS = 'Collect(s) of the Day';
@@ -148,7 +149,8 @@ async function eucharistModules(
   address on another day or with other settings.
 */
 export async function withFeastChoice(data, context) {
-  const { office, date, settings, get, officeUrl } = context;
+  const { office, date, get, officeUrl } = context;
+  const settings = withOfficeLength(context.settings, office);
   const live = data?.calendar_day;
   if (!live) return data;
   const { day, sources } = await observedDay(live, { date, get });
@@ -185,6 +187,7 @@ export async function withFeastChoice(data, context) {
     if (isFeast(kept)) {
       modules = await eucharistModules(modules, kept.name, {
         ...context,
+        settings,
         date: sources.get(kept.name),
       });
     } else {

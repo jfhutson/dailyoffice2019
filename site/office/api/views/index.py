@@ -41,6 +41,7 @@ from churchcal.models import Commemoration
 from office import (
     aelfric_customary,
     audio_builds,
+    gloria_patri,
     historic_lectionaries,
     lectionary_1979,
     midday_psalms,
@@ -1059,6 +1060,14 @@ class EPInvitatory(Module):
         return drop_cap(self._ftl(file))
 
 
+# The offices each choice of the reading_length setting shortens the lessons of.
+SHORTENED_OFFICES = {"abbreviated": ("mp", "ep"), "morning_prayer": ("mp",), "evening_prayer": ("ep",)}
+
+
+def shortens_readings(settings, office):
+    return office in SHORTENED_OFFICES.get(settings["reading_length"], ())
+
+
 class ReadingModule(Module):
     def remove_headings_if_needed(self, text):
         # The citation above the reading already names the chapter.
@@ -1092,18 +1101,10 @@ class ReadingModule(Module):
     def has_mass_reading(self):
         return self.office.date.primary.rank.precedence_rank <= 4
 
-    def get_mass_reading_lines(self, reading):
+    def get_mass_reading_lines(self, reading, abbreviated):
         translation = self.bible_translation
-        abbreviated = self.office.settings["reading_length"] == "abbreviated"
-        if abbreviated or not reading.short_text:
-            text = Scripture.objects.get(passage=reading.long_citation)
-            citation = reading.long_citation
-        else:
-            print(reading.long_citation, reading.short_citation)
-            text = Scripture.objects.get(passage=reading.short_citation)
-            citation = reading.short_citation
-
-        text = getattr(text, translation)
+        citation = reading.short_citation if abbreviated and reading.short_text else reading.long_citation
+        text = getattr(Scripture.objects.get(passage=citation), translation)
         text = self.remove_headings_if_needed(text)
         voice = GenericDailyOfficeSerializer.reading_voice(text)
         text = GenericDailyOfficeSerializer.handle_html(text, html=True, no_generate=True, voice=voice)
@@ -1174,37 +1175,23 @@ class ReadingModule(Module):
                 line["audio_voice"] = voice
         return [line for line in lines if line and (line["content"] or line["line_type"] == "spacer")]
 
-    def get_mass_reading(self, number):
+    def get_mass_reading(self, number, abbreviated=False):
         if not self.has_mass_reading:
             return []
+        # The psalm is the Eucharist's second reading.
         number = number + 1 if number > 1 else number
         for reading in self.office.date.mass_readings:
             if reading.reading_number == number:
-                return self.get_mass_reading_lines(reading)
-        return []
-
-    def abbreviated_mass_reading(self, number):
-        if not self.has_mass_reading:
-            return []
-
-        for reading in self.office.date.mass_readings:
-            if reading.reading_number == number:
-                if not reading.short_citation:
-                    return self.get_mass_reading(number)
-                return self.get_mass_reading_lines(reading)
+                return self.get_mass_reading_lines(reading, abbreviated)
         return []
 
     def get_lines_for_reading(self, office="mp", number=1):
         reading_cycle = self.office.settings["reading_cycle"]
-        reading_length = self.office.settings["reading_length"]
+        abbreviated = shortens_readings(self.office.settings, office)
         lectionary = self.office.settings["lectionary"]
         translation = self.bible_translation
         if lectionary == "mass-readings" and self.has_mass_reading:
-            return (
-                self.abbreviated_mass_reading(number)
-                if reading_length == "abbreviated"
-                else self.get_mass_reading(number)
-            )
+            return self.get_mass_reading(number, abbreviated)
 
         if lectionary_1979.uses(self.office.settings, office):
             return self.get_1979_reading(office, number)
@@ -1214,7 +1201,6 @@ class ReadingModule(Module):
         if number > 2:
             return None
 
-        abbreviated = reading_length == "abbreviated"
         selection = None
         if number == 1:
             selection = alternate_first_lesson(
@@ -1235,7 +1221,7 @@ class ReadingModule(Module):
         lessons = self.office.appointed_1979(office).lessons
         if number > len(lessons):
             return [] if number < 3 else None
-        passage = lessons[number - 1].passage(self.office.settings["reading_length"] == "abbreviated")
+        passage = lessons[number - 1].passage(shortens_readings(self.office.settings, office))
         testament = lectionary_1979.testament(passage)
         scripture = self.office.readings_1979.get(passage)
         text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
@@ -1559,9 +1545,7 @@ class MPPsalms(CanticleModule, ReadingModule):
         return [Line("", "spacer", audio_break=True)] + self._ftl(file)
 
     def get_lines(self):
-        if aelfric_customary.uses_customary(self.office.settings):
-            return aelfric_customary.with_gloria_after_each_psalm(self.get_psalm_lines(), self.gloria_patri())
-        return self.get_psalm_lines() + self.gloria_patri()
+        return gloria_patri.with_gloria(self.office.settings, self.get_psalm_lines(), self.gloria_patri())
 
 
 class EPPsalms(MPPsalms):
@@ -3029,12 +3013,12 @@ class MiddayPsalms(Module):
         language_style = self.office.settings["language_style"]
         file_name = "gloria_patri_traditional" if language_style == "traditional" else "gloria_patri"
         psalm_style = self.office.settings["psalm_style"]
-        lines = self._ftl(file_name)
+        gloria = [Line("", "spacer")] + self._ftl(file_name)
         psalms = get_psalms(
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
 
-        return [Line("The Psalms", "heading")] + psalms + lines
+        return gloria_patri.with_gloria(self.office.settings, [Line("The Psalms", "heading")] + psalms, gloria)
 
 
 class MiddayScripture(ReadingModule):
@@ -3393,14 +3377,11 @@ class ComplinePsalms(Module):
         )
 
     def get_lines(self):
+        citations = "4,31:1-6,91,134"
         if aelfric_customary.uses_customary(self.office.settings):
-            # The Saint Aelfric Customary: the psalms of the day, each with the Gloria Patri.
-            lines = [Line("The Psalms", "heading")]
-            for citation in aelfric_customary.compline_psalms(self.office.date.date).split(","):
-                lines += self.get_psalms(citation) + self.gloria_patri()
-            return lines
-
-        return [Line("The Psalms", "heading")] + self.get_psalms("4,31:1-6,91,134") + self.gloria_patri()
+            citations = aelfric_customary.compline_psalms(self.office.date.date)
+        lines = [Line("The Psalms", "heading")] + self.get_psalms(citations)
+        return gloria_patri.with_gloria(self.office.settings, lines, self.gloria_patri())
 
 
 class ComplineScripture(Module):
@@ -5426,6 +5407,11 @@ SETTING_UI_METADATA = {
         "ui_priority": 10,
         "ui_keywords": ["psalms", "cycle", "morning prayer", "evening prayer"],
     },
+    "gloria_patri": {
+        "ui_category": "Readings",
+        "ui_priority": 14,
+        "ui_keywords": ["psalms", "doxology", "glory be"],
+    },
     "reading_cycle": {
         "ui_category": "Readings",
         "ui_priority": 20,
@@ -5587,7 +5573,6 @@ SETTING_UI_METADATA = {
             "aelfric",
             "customary",
             "opening sentences",
-            "gloria patri",
             "prayer for mission",
             "midday",
             "compline",

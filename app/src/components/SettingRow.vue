@@ -185,7 +185,7 @@ const currentLabel = computed(() => {
   const match = (props.setting.options || []).find(
     (o) => o.value === props.value
   );
-  return match ? match.name : '';
+  return match?.summary || match?.name || '';
 });
 
 function isUnavailable(optionValue) {
@@ -207,7 +207,8 @@ const offlineLocked = computed(
 
 const isChanged = computed(() => {
   const first = (props.setting.options || [])[0];
-  return Boolean(first) && props.value !== first.value;
+  const standard = props.setting.defaultValue ?? first?.value;
+  return Boolean(first) && props.value !== standard;
 });
 </script>
 
