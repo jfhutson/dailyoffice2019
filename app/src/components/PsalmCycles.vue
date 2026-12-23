@@ -2,8 +2,6 @@
   <UiDisclosure
     v-if="appointed.length"
     title="When it is prayed"
-    :meta="monthDays"
-    meta-tone="neutral"
     class="psalm-cycles"
   >
     <section
@@ -33,22 +31,6 @@ const props = defineProps({
 
 const cycles = ref([]);
 const appointed = computed(() => cyclesOf(cycles.value, props.number));
-
-// The closed row shows the days of the month: "Day 1", "Days 27, 31" or
-// "Days 24–26".
-const monthDays = computed(() => {
-  const month = appointed.value.find((cycle) => cycle.key === '30');
-  const named = (month?.occasions || []).flatMap(({ days }) => days);
-  const days = [...new Set(named)].map((day) =>
-    Number(day.replace('Day ', ''))
-  );
-  if (!days.length) return '';
-  if (days.length === 1) return `Day ${days[0]}`;
-  const last = days[days.length - 1];
-  return last - days[0] === days.length - 1
-    ? `Days ${days[0]}–${last}`
-    : `Days ${days.join(', ')}`;
-});
 
 onMounted(async () => {
   try {

@@ -127,12 +127,9 @@ describe('When a psalm is prayed, on its own page', () => {
     ).toBe(true);
   });
 
-  it('gives the days of the month on the closed row, each once', async () => {
-    const wrapper = await mountCycles(119);
-    expect(wrapper.find('details').attributes('open')).toBeUndefined();
-    expect(wrapper.find('summary').text()).toMatch(/Days 24–25$/);
-    await wrapper.setProps({ number: 1 });
-    expect(wrapper.find('summary').text()).toMatch(/Day 1$/);
+  it('says only its title while closed', async () => {
+    const wrapper = await mountCycles(1);
+    expect(wrapper.find('summary').text()).toBe('When it is prayed');
   });
 
   it('follows the psalm shown', async () => {
