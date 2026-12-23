@@ -203,6 +203,7 @@ describe('office pages', () => {
     const verse = doc.querySelector('p.leader.hanging-indent');
     expect(verse.querySelector('sup').textContent).toBe('1');
     expect(verse.textContent).toContain('<of> the Lord *');
+    expect(verse.querySelector('.verse-asterisk').textContent).toBe('*');
     expect(
       doc.querySelector('p.congregation.space-before strong')
     ).not.toBeNull();
