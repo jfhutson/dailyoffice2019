@@ -3,14 +3,14 @@
   ===================
   Theme, text size, reading face, rubric style, the margin contents,
   whether audio controls show, whether psalms are pointed for chant, and
-  whether readings and psalms open with a drop cap, and whether verse
-  numbers show. One
+  whether readings and psalms open with a drop cap, whether verse numbers
+  show, and which argumenta show with the psalms. One
   reactive store shared by the header's Display panel, the Settings page, and
   the office page, so a change in one place shows everywhere at once.
   Values persist through DynamicStorage under the same keys the app has
   always used ('user-theme', 'fontSize', 'audioEnabled') plus 'readingFont',
-  'rubricStyle', 'showContents', 'chantMode', 'dropCaps', and
-  'verseNumbers'.
+  'rubricStyle', 'showContents', 'chantMode', 'dropCaps', 'verseNumbers', and
+  'psalmArgumenta'.
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
@@ -71,6 +71,19 @@ export const RUBRIC_STYLES = [
   { value: 'red', label: 'Red', note: 'As in older Prayer Books' },
 ];
 
+// Summaries shown beside each psalm's incipit (helpers/psalmArgumenta.js).
+export const ARGUMENTA_SETS = [
+  { value: 'none', label: 'None' },
+  { value: 'thomasius', label: 'Thomasius (early Latin manuscripts)' },
+  { value: 'bede', label: 'Venerable Bede (longer)' },
+  { value: 'eusebius', label: 'Eusebius of Cæsarea (most psalms)' },
+  { value: 'syriac', label: 'Syriac Psalter (most psalms)' },
+  { value: 'athanasius', label: 'St. Athanasius (about half)' },
+  { value: 'jerome', label: 'St. Jerome (a few psalms)' },
+  { value: 'arabic', label: 'Arabic Psalter (a few psalms)' },
+  { value: 'all', label: 'All of them' },
+];
+
 const MIRRORED_KEYS = ['user-theme', 'fontSize', 'readingFont', 'rubricStyle'];
 
 /*
@@ -95,6 +108,7 @@ async function save(key, value) {
 const THEME_VALUES = THEMES.map((t) => t.value);
 const RUBRIC_VALUES = RUBRIC_STYLES.map((r) => r.value);
 const FONT_VALUES = READING_FONTS.map((f) => f.value);
+const ARGUMENTA_VALUES = ARGUMENTA_SETS.map((a) => a.value);
 
 export const displayState = reactive({
   theme: 'auto',
@@ -113,6 +127,8 @@ export const displayState = reactive({
   verseNumbers: true,
   // Mark with ✠ where the sign of the cross is customarily made.
   signOfTheCross: false,
+  // The set of argumenta shown with the psalms (a value of ARGUMENTA_SETS).
+  psalmArgumenta: 'none',
   loaded: false,
 });
 
@@ -238,6 +254,7 @@ export async function loadDisplayPreferences() {
     dropCaps,
     verseNumbers,
     signOfTheCross,
+    psalmArgumenta,
   ] = await Promise.all([
     DynamicStorage.getItem('user-theme'),
     DynamicStorage.getItem('fontSize'),
@@ -249,6 +266,7 @@ export async function loadDisplayPreferences() {
     DynamicStorage.getItem('dropCaps'),
     DynamicStorage.getItem('verseNumbers'),
     DynamicStorage.getItem('signOfTheCross'),
+    DynamicStorage.getItem('psalmArgumenta'),
   ]);
   displayState.theme = THEME_VALUES.includes(theme) ? theme : 'auto';
   displayState.fontSize = parseFontSize(fontSize ?? DEFAULT_FONT_SIZE);
@@ -269,6 +287,9 @@ export async function loadDisplayPreferences() {
   );
   displayState.signOfTheCross =
     signOfTheCross === 'true' || signOfTheCross === true;
+  displayState.psalmArgumenta = ARGUMENTA_VALUES.includes(psalmArgumenta)
+    ? psalmArgumenta
+    : 'none';
   displayState.loaded = true;
   mirror('user-theme', displayState.theme);
   mirror('fontSize', displayState.fontSize);
@@ -376,6 +397,13 @@ export async function setSignOfTheCross(enabled) {
   );
 }
 
+/** Choose the argumenta shown with the psalms. */
+export async function setPsalmArgumenta(choice) {
+  if (!ARGUMENTA_VALUES.includes(choice)) return;
+  displayState.psalmArgumenta = choice;
+  await DynamicStorage.setItem('psalmArgumenta', choice);
+}
+
 export async function resetDisplayPreferences() {
   await Promise.all([
     setTheme('auto'),
@@ -388,5 +416,6 @@ export async function resetDisplayPreferences() {
     setDropCaps(false),
     setVerseNumbers(true),
     setSignOfTheCross(false),
+    setPsalmArgumenta('none'),
   ]);
 }
