@@ -7,12 +7,19 @@
   in the settings, one shows beside each psalm's incipit.
 
   The book gives several for most psalms; src/data/psalmArgumenta.json has the
-  one chosen for each, as { psalm: { source, text } }. Those from Thomasius
-  are only the opening statement of what the book prints. It has none for
-  Psalm 54.
+  one chosen for each, as { psalm: { source, text, page } }, where page is the
+  number of the web page that has all of that psalm's (pageUrl). Those from
+  Thomasius are only the opening statement of what the book prints. It has none
+  for Psalm 54.
 */
 import argumenta from '@/data/psalmArgumenta.json';
 import { displayState } from '@/helpers/displayPreferences';
+
+const pageUrl = (page) =>
+  `https://www.ecatholic2000.com/neale/untitled-${page}.shtml`;
+
+/** The book, at its table of contents. */
+export const ARGUMENTA_BOOK_URL = pageUrl('827');
 
 // "Arg. Thomas." in the book is Cardinal Thomasius (G. M. Tomasi), who printed
 // them from old manuscripts, and not Thomas Aquinas.
@@ -30,11 +37,15 @@ export const ARGUMENTA_SOURCES = {
 // argumentum of its own: the book refers the reader to the first half's.
 const JOINED_TO = { 10: 9, 115: 114 };
 
-/** A psalm's argumentum, { text, source }, or null if there is none to show. */
+/** A psalm's argumentum, { text, source, url }, or null if none is to show. */
 export function argumentumFor(psalm) {
   const entry = argumenta[JOINED_TO[psalm] ?? psalm];
   if (!displayState.psalmArgumenta || !entry) return null;
-  return { text: entry.text, source: ARGUMENTA_SOURCES[entry.source] };
+  return {
+    text: entry.text,
+    source: ARGUMENTA_SOURCES[entry.source],
+    url: pageUrl(entry.page),
+  };
 }
 
 // The names and titles the book prints in small capitals, which the data has
