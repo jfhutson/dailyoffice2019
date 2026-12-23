@@ -22,17 +22,17 @@
       <h3 class="sheet-block__title">Every day</h3>
       <div v-for="item in REMINDERS" :key="item.name" class="reminder">
         <UiIcon :name="item.icon" class="reminder__icon" />
-        <p :id="`reminder-${item.name}`" class="reminder__label">
-          {{ item[state.serviceType].title }}
-        </p>
-        <input
-          v-if="state.choices[item.name].on"
-          type="time"
-          class="ui-control reminder__time"
-          :value="state.choices[item.name].time"
-          :aria-label="`Time for ${item[state.serviceType].title}`"
-          @change="(event) => changeTime(item.name, event)"
-        />
+        <div class="reminder__copy">
+          <p class="reminder__label">{{ item[state.serviceType].title }}</p>
+          <input
+            v-if="state.choices[item.name].on"
+            type="time"
+            class="ui-control reminder__time"
+            :value="state.choices[item.name].time"
+            :aria-label="`Time for ${item[state.serviceType].title}`"
+            @change="(event) => changeTime(item.name, event)"
+          />
+        </div>
         <UiSwitch
           :model-value="state.choices[item.name].on"
           :label="`Remind me to pray ${item[state.serviceType].title}`"
@@ -128,9 +128,19 @@ function exactTimes() {
   color: var(--accent);
 }
 
-.reminder__label {
+/* The time goes under the name where they don't fit side by side. */
+.reminder__copy {
+  display: flex;
   flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
   min-width: 0;
+  padding: var(--space-1) 0;
+}
+
+.reminder__label {
   font-size: var(--text-md);
   line-height: 1.25;
   color: var(--ink);

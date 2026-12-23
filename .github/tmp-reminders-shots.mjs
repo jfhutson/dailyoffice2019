@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 const BASE = 'http://localhost:5190';
 const browser = await chromium.launch();
 
-async function open({ platform, display = 'granted', exact = 'granted', width = 390, height = 844, theme }) {
+async function open({ platform, display = 'granted', exact = 'granted', width = 390, height = 844, theme, family }) {
   const context = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: 2,
@@ -20,7 +20,8 @@ async function open({ platform, display = 'granted', exact = 'granted', width = 
     return allowed ? route.continue() : route.abort();
   });
   await context.addInitScript(
-    ({ platform, display, exact, theme }) => {
+    ({ platform, display, exact, theme, family }) => {
+      if (family) localStorage.setItem('CapacitorStorage.serviceType', 'family');
       if (theme) localStorage.setItem('CapacitorStorage.user-theme', theme);
       if (!platform) return;
       window.calls = [];
@@ -59,7 +60,7 @@ async function open({ platform, display = 'granted', exact = 'granted', width = 
         },
       };
     },
-    { platform, display, exact, theme }
+    { platform, display, exact, theme, family }
   );
   const page = await context.newPage();
   page.on('pageerror', (error) => console.log('page error:', error.message));
@@ -76,6 +77,19 @@ async function shot(page, name) {
   );
   console.log(name, 'sideways overflow:', overflow);
   assert.ok(overflow <= 0, `${name} scrolls sideways`);
+  // No name runs under the time or the switch beside it.
+  const covered = await page.evaluate(() =>
+    [...document.querySelectorAll('.reminder')].filter((row) => {
+      const range = document.createRange();
+      range.selectNodeContents(row.querySelector('.reminder__label'));
+      const text = range.getBoundingClientRect();
+      return [...row.querySelectorAll('input, button')].some((item) => {
+        const box = item.getBoundingClientRect();
+        return box.left < text.right && box.right > text.left && box.top < text.bottom && box.bottom > text.top;
+      });
+    }).length
+  );
+  assert.equal(covered, 0, `${name}: names under controls`);
 }
 
 const card = (page) => page.getByRole('button', { name: /Prayer reminders/ });
@@ -135,6 +149,16 @@ await check('notifications refused', async () => {
   await page.getByText('Notifications are off for The Daily Office').waitFor();
   await shot(page, 'android-refused');
 });
+
+for (const width of [320, 390])
+  await check(`Family Prayer at ${width}px`, async () => {
+    const page = await open({ platform: 'ios', width, family: true });
+    await card(page).click();
+    for (const time of [/Morning/, /Midday/, /Early Evening/, /Close of Day/])
+      await page.getByRole('switch', { name: time }).click();
+    await shot(page, `family-${width}`);
+    assert.equal((await lastSchedule(page)).notifications[3].extra.office, 'close_of_day_prayer');
+  });
 
 await check('tablet', async () => {
   const page = await open({ platform: 'ios', width: 1024, height: 768 });

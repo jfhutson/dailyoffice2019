@@ -16,7 +16,6 @@ concurrency:
 
 env:
   CYPRESS_INSTALL_BINARY: 0
-  PLUGIN: '@capacitor/local-notifications@^8.3.2'
 
 defaults:
   run:
@@ -31,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: app/.nvmrc
-      - run: npm install --no-audit --no-fund "$PLUGIN"
+      - run: npm ci
       - name: Format and lint the files this branch changes
         run: >
           npx eslint --fix src/App.vue src/main.js src/components/AppMenu.vue
@@ -93,7 +92,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: npm install --no-audit --no-fund "$PLUGIN"
+      - run: npm ci
       - run: npm run build
       - run: npx cap sync android
       - name: Did cap sync change what was registered by hand?
@@ -112,7 +111,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: app/.nvmrc
-      - run: npm install --no-audit --no-fund "$PLUGIN"
+      - run: npm ci
       - run: npm run build
       - run: npx cap sync ios
       - name: Did cap sync change what was registered by hand?
