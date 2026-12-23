@@ -59,6 +59,11 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 12,
     keywords: ['antiphonal', 'unison', 'half verse', 'whole verse'],
   },
+  gloria_patri: {
+    category: 'Readings',
+    priority: 14,
+    keywords: ['psalms', 'doxology', 'glory be'],
+  },
   commemoration_info: {
     category: 'Calendar',
     priority: 170,
@@ -152,7 +157,6 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'aelfric',
       'customary',
       'opening sentences',
-      'gloria patri',
       'prayer for mission',
       'midday',
       'compline',

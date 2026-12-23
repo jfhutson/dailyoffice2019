@@ -52,6 +52,7 @@ BASE_SETTINGS = {
     "reading_audio": "off",
     "canticle_rotation": "1979",
     "psalm_style": "whole_verse",
+    "gloria_patri": "last",
     "lectionary": "daily-office-readings",
     "confession": "long-on-fast",
     "absolution": "lay",
@@ -108,6 +109,7 @@ VARIATIONS = [
     {"apocrypha_readings": "alternate"},
     {"saint_aelfric_customary": "on"},
     {"saint_aelfric_customary": "on", "aelfric_occasional_prayers": "on"},
+    {"gloria_patri": "each"},
 ]
 
 
