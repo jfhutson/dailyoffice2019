@@ -9,11 +9,12 @@
   >
     <PsalmArgumentum v-if="argumentum" :argumentum="argumentum" />
   </PaintedTitle>
-  <h4
-    v-else
-    class="subheading"
-    :class="{ 'psalm-section': line.psalm_section }"
-  >
+  <PsalmSection
+    v-else-if="line.psalm_section"
+    :letter="line.content"
+    :section="line.section"
+  />
+  <h4 v-else class="subheading">
     {{ line.content }}
   </h4>
 </template>
@@ -22,11 +23,12 @@
 // @ is an alias to /src
 import PaintedTitle from '@/components/PaintedTitle.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
+import PsalmSection from '@/components/PsalmSection.vue';
 import { argumentumFor } from '@/helpers/psalmArgumenta';
 
 export default {
   name: 'Office SubHeading',
-  components: { PaintedTitle, PsalmArgumentum },
+  components: { PaintedTitle, PsalmArgumentum, PsalmSection },
   props: ['line'],
   computed: {
     // Only a psalm's incipit has a number (see markIncipits).

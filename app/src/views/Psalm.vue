@@ -174,12 +174,11 @@
       <div id="main" ref="psalmText" class="book psalm-text">
         <div v-if="!traditional">
           <span v-for="verse in psalm.verses" :key="verse.number">
-            <h4
+            <PsalmSection
               v-if="verse.section_heading && verse.first_half"
-              class="psalm-section"
-            >
-              {{ verse.section_heading }}
-            </h4>
+              :letter="verse.section_heading"
+              :section="sectionTitle(verse)"
+            />
             <span
               v-if="verse.first_half"
               :ref="(el) => setVerseRef(verse.number, el)"
@@ -228,12 +227,11 @@
         </div>
         <div v-if="traditional">
           <span v-for="verse in psalm.verses" :key="verse.number">
-            <h4
+            <PsalmSection
               v-if="verse.section_heading && verse.first_half_tle"
-              class="psalm-section"
-            >
-              {{ verse.section_heading }}
-            </h4>
+              :letter="verse.section_heading"
+              :section="sectionTitle(verse)"
+            />
             <span v-if="verse.first_half_tle">
               <p
                 class="hangingIndent extra-space-before"
@@ -302,9 +300,10 @@ import PaintedTitle from '@/components/PaintedTitle.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
 import PsalmCycles from '@/components/PsalmCycles.vue';
+import PsalmSection from '@/components/PsalmSection.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials } from '@/helpers/dropCap';
-import { paintedInitial } from '@/helpers/paintedInitials';
+import { paintedInitial, psalmSection } from '@/helpers/paintedInitials';
 import { argumentumFor } from '@/helpers/psalmArgumenta';
 import { DynamicStorage } from '@/helpers/storage';
 
@@ -318,6 +317,7 @@ export default {
     PointingEditor,
     PsalmArgumentum,
     PsalmCycles,
+    PsalmSection,
   },
   data() {
     return {
@@ -434,6 +434,10 @@ export default {
       this.initials?.stop();
       this.initials = text ? keepRoomBesideInitials(text) : null;
       this.initialsFor = text || null;
+    },
+    // The first section's title is the psalm's own, at the top of the page.
+    sectionTitle(verse) {
+      return verse.number === 1 ? null : psalmSection(verse.section_heading);
     },
     setVerseRef(number, el) {
       if (el) this.verseRefs[number] = el;
