@@ -26,3 +26,34 @@ test('a short paragraph holds its initial clear of the next one', async ({
   expect(heights[1]).toBeGreaterThan(1.4 * lineHeight);
   expect(heights[2]).toBeGreaterThan(1.4 * lineHeight);
 });
+
+test('the second line clears an initial that follows a cross', async ({
+  page,
+}) => {
+  await mockApi(page);
+  await page.goto('/office/morning_prayer/2026/12/1');
+  await expect(page.getByText('Grace to you and peace.')).toBeVisible();
+  const lefts = await page.evaluate(async () => {
+    const line = document.createElement('p');
+    line.className = 'drop-cap';
+    line.innerHTML =
+      '<span class="sign-of-the-cross sign-of-the-cross--leading" role="img">✠</span> ' +
+      'Therefore stay awake, for you do not know when '.repeat(6);
+    document.querySelector('.book, #main').append(line);
+    await document.fonts.ready;
+    const text = line.lastChild;
+    const boxes = [];
+    // From the second letter on: the first is the initial.
+    for (let i = text.data.indexOf('h'); i < text.data.length; i += 1) {
+      if (!text.data[i].trim()) continue;
+      const range = document.createRange();
+      range.setStart(text, i);
+      range.setEnd(text, i + 1);
+      boxes.push(range.getBoundingClientRect());
+    }
+    const lineHeight = parseFloat(getComputedStyle(line).lineHeight);
+    const second = boxes.find((b) => b.top > boxes[0].top + lineHeight * 0.6);
+    return { first: boxes[0].left, second: second.left };
+  });
+  expect(lefts.second).toBeGreaterThan(lefts.first - 2);
+});
