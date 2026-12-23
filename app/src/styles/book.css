@@ -100,9 +100,9 @@
   font-size: 0.86em;
 }
 
-/* Upright, like the rubrics, when those are red. */
+/* Upright, like the rubrics, when those are red: in the offices, and beside
+   the title on a psalm's own page, which is outside the book text. */
 :root:is([data-rubrics='red'], [data-reading-font='blackletter'])
-  :is(#main, .book)
   .argumentum
   em {
   font-style: normal;
