@@ -193,6 +193,12 @@ describe('a hymn', () => {
     );
   });
 
+  it('has a note under a tune that needs one', () => {
+    const text = (number) => show(number).findComponent(HymnTune).text();
+    expect(text(2)).toContain('no. 2. It is in free rhythm');
+    expect(text(1)).toContain('no. 259.');
+  });
+
   it('is words alone where there is no tune', () => {
     const wrapper = mount(OfficeHymn, {
       props: { hymn: { ...OFFICE_HYMNS[1], number: 999 } },

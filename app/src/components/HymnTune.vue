@@ -12,7 +12,7 @@
         >. {{ tune.source }};
         <a :href="tunePageUrl(tune)" target="_blank" rel="noopener noreferrer"
           >no. {{ tune.number }}</a
-        >.<template v-if="tune.note"> {{ tune.note }}</template>
+        >{{ tune.note ? `. ${tune.note}` : '.' }}
       </span>
       <UiButton
         :icon="playing ? 'pause' : 'play'"
