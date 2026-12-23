@@ -1,37 +1,15 @@
 import uuid
 
 from django.db import migrations
-from django.db.models import F, Max
+from django.db.models import Max
 
 NAMESPACE = uuid.UUID("9a3c5e21-7b4d-4c8f-b6e2-1f0d3a7c9e54")
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-NAME = "saint_aelfric_customary"
-TITLE = "Saint Aelfric Customary"
 LINK = (
     '<a href="https://saint-aelfric-customary.org/table-of-contents/" target="_blank" '
     'rel="noopener noreferrer">Saint Aelfric Customary</a>'
 )
-DESCRIPTION = (
-    "Follow the "
-    + LINK
-    + " where the Prayer Book leaves a choice and no other setting covers it. Its canticles, Venite and "
-    "antiphons, ending of the Great Litany, and Gloria Patri after each psalm are choices under those settings."
-)
-OPTIONS = [
-    ("Off", "off", "Each office as the Prayer Book and the other settings have it"),
-    (
-        "On",
-        "on",
-        "At Morning and Evening Prayer, opening sentences by the day and season, "
-        "and the Prayer for Mission by the day of the week; at Morning Prayer, the Athanasian Creed on the feasts "
-        "that keep it; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of "
-        "psalms, readings and collects",
-    ),
-]
-# Shown right below this setting.
-AFTER = "collects"
-
 # A choice for the Customary under settings that already cover a part of the office.
 CHOICE = "aelfric"
 CHOICES = {
@@ -64,41 +42,6 @@ def owned_id(key):
     return uuid.uuid5(NAMESPACE, key)
 
 
-def add_switch(settings, options):
-    if settings.filter(name=NAME).exists():
-        return
-    after = settings.filter(name=AFTER, site=1).first()
-    if after is not None:
-        site, setting_type, order = after.site, after.setting_type, after.order + 1
-        settings.filter(site=site, setting_type=setting_type, order__gte=order).update(order=F("order") + 1)
-    else:
-        site, setting_type = 1, 2
-        last_order = settings.filter(site=site, setting_type=setting_type).aggregate(value=Max("order"))["value"]
-        order = 0 if last_order is None else last_order + 1
-    last_string = settings.aggregate(value=Max("setting_string_order"))["value"]
-    setting = settings.create(
-        uuid=owned_id("setting:" + NAME),
-        name=NAME,
-        title=TITLE,
-        description=DESCRIPTION,
-        site=site,
-        setting_type=setting_type,
-        order=order,
-        # Appended, so share links made before keep their meaning.
-        setting_string_order=0 if last_string is None else last_string + 1,
-    )
-    for index, (option_name, value, option_description) in enumerate(OPTIONS):
-        options.create(
-            uuid=owned_id(f"option:{NAME}:{value}"),
-            setting=setting,
-            order=index,
-            name=option_name,
-            description=option_description,
-            value=value,
-            abbreviation=LETTERS[index],
-        )
-
-
 def add_choices(settings, options):
     for name, (option_name, option_description) in CHOICES.items():
         setting = settings.filter(name=name, site=1).first()
@@ -123,7 +66,6 @@ def forward(apps, schema_editor):
     database = schema_editor.connection.alias
     settings = apps.get_model("office", "Setting").objects.using(database)
     options = apps.get_model("office", "SettingOption").objects.using(database)
-    add_switch(settings, options)
     add_choices(settings, options)
 
 

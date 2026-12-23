@@ -366,7 +366,7 @@ class MPOpeningSentence(Module):
     }
 
     def get_sentence(self):
-        if aelfric_customary.uses_customary(self.office.settings):
+        if aelfric_customary.follows(self.office.settings, "office_opening_sentence"):
             return self.SENTENCES[aelfric_customary.mp_sentence(self.office.date)]
 
         if "Thanksgiving Day" in self.office.date.primary.name:
@@ -1433,7 +1433,7 @@ class Creed(Module):
     def get_lines(self):
         if (
             type(self.office) == MorningPrayer
-            and aelfric_customary.uses_customary(self.office.settings)
+            and aelfric_customary.follows(self.office.settings, "morning_prayer_creed")
             and aelfric_customary.athanasian_creed(self.office.date)
         ):
             return self._ftl("athanasian_creed")
@@ -1647,7 +1647,7 @@ class AdditionalCollects(Module):
     customary_office = None
 
     def pick_mission_collect(self):
-        if self.customary_mission and aelfric_customary.uses_customary(self.office.settings):
+        if self.customary_mission and aelfric_customary.follows(self.office.settings, "prayer_for_mission"):
             in_book_order = sorted(self.possible_mission_collects, key=lambda collect: collect["order"])
             return in_book_order[self.customary_mission[self.office.date.date.weekday()]]
         day_of_year = self.office.date.date.timetuple().tm_yday
@@ -1656,7 +1656,7 @@ class AdditionalCollects(Module):
 
     def get_occasional_prayers(self):
         """The Saint Aelfric Customary's Occasional Prayers for the day, in its two-week cycle."""
-        if not self.customary_office or not aelfric_customary.uses_occasional_prayers(self.office.settings):
+        if not self.customary_office or not aelfric_customary.follows(self.office.settings, "occasional_prayers"):
             return ()
         numbers = aelfric_customary.occasional_prayers(self.customary_office, self.office.date.date)
         prayers = {
@@ -2733,7 +2733,7 @@ class MiddayPrayers(Module):
     ]
 
     def get_collects(self):
-        if aelfric_customary.uses_customary(self.office.settings):
+        if aelfric_customary.follows(self.office.settings, "midday_collect"):
             # The Saint Aelfric Customary: one collect, by the day of the week.
             return (self.collects[aelfric_customary.MIDDAY_COLLECT[self.office.date.date.weekday()]],)
 
@@ -2977,7 +2977,7 @@ class ComplinePsalms(Module):
 
     def get_lines(self):
         citations = "4,31:1-6,91,134"
-        if aelfric_customary.uses_customary(self.office.settings):
+        if aelfric_customary.follows(self.office.settings, "compline_psalms"):
             citations = aelfric_customary.compline_psalms(self.office.date.date)
         lines = [Line("The Psalms", "heading")] + self.get_psalms(citations)
         return gloria_patri.with_gloria(self.office.settings, lines, self.gloria_patri())
@@ -3031,7 +3031,7 @@ class ComplineScripture(Module):
         }
 
     def get_scripture(self):
-        if aelfric_customary.uses_customary(self.office.settings):
+        if aelfric_customary.follows(self.office.settings, "compline_reading"):
             reading = aelfric_customary.compline_reading(self.office.date)
         else:
             reading = self.prayer_book_reading()
@@ -3099,7 +3099,7 @@ class ComplinePrayers(AdditionalCollects):
     ]
 
     def get_collects(self):
-        if aelfric_customary.uses_customary(self.office.settings):
+        if aelfric_customary.follows(self.office.settings, "compline_prayers"):
             # The Saint Aelfric Customary: the collect of the day and one prayer after it.
             return tuple(self.collects[index] for index in aelfric_customary.compline_collects(self.office.date.date))
 
@@ -5079,28 +5079,45 @@ SETTING_UI_METADATA = {
         "ui_priority": 260,
         "ui_keywords": ["additional collects", "fixed", "rotating"],
     },
-    "saint_aelfric_customary": {
+    "office_opening_sentence": {
         "ui_category": "Prayer",
-        "ui_priority": 265,
-        "ui_keywords": [
-            "aelfric",
-            "customary",
-            "opening sentences",
-            "prayer for mission",
-            "midday",
-            "compline",
-        ],
+        "ui_priority": 189,
+        "ui_keywords": ["aelfric", "customary", "opening sentences", "seasonal"],
     },
-    "aelfric_occasional_prayers": {
+    "morning_prayer_creed": {
         "ui_category": "Prayer",
-        "ui_priority": 266,
-        "ui_keywords": [
-            "aelfric",
-            "customary",
-            "occasional prayers",
-            "prayer cycle",
-            "two week",
-        ],
+        "ui_priority": 199,
+        "ui_keywords": ["aelfric", "customary", "apostles creed", "athanasian creed", "quicunque vult"],
+    },
+    "prayer_for_mission": {
+        "ui_category": "Prayer",
+        "ui_priority": 261,
+        "ui_keywords": ["aelfric", "customary", "mission", "collects"],
+    },
+    "occasional_prayers": {
+        "ui_category": "Prayer",
+        "ui_priority": 262,
+        "ui_keywords": ["aelfric", "customary", "prayer cycle", "two week", "thanksgivings"],
+    },
+    "midday_collect": {
+        "ui_category": "Prayer",
+        "ui_priority": 263,
+        "ui_keywords": ["aelfric", "customary", "midday prayer", "noon"],
+    },
+    "compline_psalms": {
+        "ui_category": "Readings",
+        "ui_priority": 15,
+        "ui_keywords": ["aelfric", "customary", "compline", "night"],
+    },
+    "compline_reading": {
+        "ui_category": "Readings",
+        "ui_priority": 36,
+        "ui_keywords": ["aelfric", "customary", "compline", "night", "scripture"],
+    },
+    "compline_prayers": {
+        "ui_category": "Prayer",
+        "ui_priority": 264,
+        "ui_keywords": ["aelfric", "customary", "compline", "night", "collects"],
     },
     "pandemic_prayers": {
         "ui_category": "Prayer",

@@ -194,7 +194,7 @@ class Command(BaseCommand):
                 if passage:
                     Scripture.objects.get_or_create(passage=passage)
 
-        # The readings the Saint Aelfric Customary adds at Compline (the saint_aelfric_customary setting)
+        # The readings the Saint Aelfric Customary adds at Compline (the compline_reading setting)
         for passage in aelfric_customary.BIBLE_PASSAGES:
             Scripture.objects.get_or_create(passage=passage)
 

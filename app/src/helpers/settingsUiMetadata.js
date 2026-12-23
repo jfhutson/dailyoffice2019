@@ -20,14 +20,6 @@ export const SETTING_CATEGORIES = [
   { key: 'Expert', label: 'Advanced' },
 ];
 
-/*
-  Settings that refine a choice of another setting: shown inside that
-  setting's open panel, once it has the value they wait for.
-*/
-export const NESTED_SETTINGS = {
-  aelfric_occasional_prayers: { within: 'saint_aelfric_customary', when: 'on' },
-};
-
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
     category: 'Language',
@@ -150,28 +142,57 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 260,
     keywords: ['additional collects', 'fixed', 'rotating'],
   },
-  saint_aelfric_customary: {
+  office_opening_sentence: {
     category: 'Prayer',
-    priority: 265,
+    priority: 189,
+    keywords: ['aelfric', 'customary', 'opening sentences', 'seasonal'],
+  },
+  morning_prayer_creed: {
+    category: 'Prayer',
+    priority: 199,
     keywords: [
       'aelfric',
       'customary',
-      'opening sentences',
-      'prayer for mission',
-      'midday',
-      'compline',
+      'apostles creed',
+      'athanasian creed',
+      'quicunque vult',
     ],
   },
-  aelfric_occasional_prayers: {
+  prayer_for_mission: {
     category: 'Prayer',
-    priority: 266,
+    priority: 261,
+    keywords: ['aelfric', 'customary', 'mission', 'collects'],
+  },
+  occasional_prayers: {
+    category: 'Prayer',
+    priority: 262,
     keywords: [
       'aelfric',
       'customary',
-      'occasional prayers',
       'prayer cycle',
       'two week',
+      'thanksgivings',
     ],
+  },
+  midday_collect: {
+    category: 'Prayer',
+    priority: 263,
+    keywords: ['aelfric', 'customary', 'midday prayer', 'noon'],
+  },
+  compline_psalms: {
+    category: 'Readings',
+    priority: 15,
+    keywords: ['aelfric', 'customary', 'compline', 'night'],
+  },
+  compline_reading: {
+    category: 'Readings',
+    priority: 36,
+    keywords: ['aelfric', 'customary', 'compline', 'night', 'scripture'],
+  },
+  compline_prayers: {
+    category: 'Prayer',
+    priority: 264,
+    keywords: ['aelfric', 'customary', 'compline', 'night', 'collects'],
   },
   pandemic_prayers: {
     category: 'Prayer',
