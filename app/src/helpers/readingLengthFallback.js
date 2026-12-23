@@ -1,70 +1,20 @@
 /*
-  TEST SITE ONLY. The live server shortens the lessons of Morning and Evening
-  Prayer together (reading_length "full" or "abbreviated"), not of one alone
-  (site/office/migrations/0041_reading_length_by_office.py). Until it does,
-  this adds the two choices to its settings and asks for each office with the
-  one of the server's own values that suits it.
-
-  It also puts right the lessons of the Eucharist on Sundays and holy days
-  (the "mass-readings" lectionary), where the live server gives the short ones
-  for "full" and the long ones for "abbreviated", and sometimes the psalm for
-  the second lesson. The audio, made by the live server, keeps its own.
+  TEST SITE ONLY. Puts right the lessons of the Eucharist on Sundays and holy
+  days (the "mass-readings" lectionary), where the live server gives the short
+  ones for reading_length "full" and the long ones for "abbreviated", and
+  sometimes the psalm for the second lesson. Fixed in get_mass_reading
+  (site/office/api/views/index.py); once the live server has that, this finds
+  nothing to change and can go. The audio, made by the live server, keeps the
+  lessons it had.
 */
 const NAME = 'reading_length';
-// As site/office/migrations/0041_reading_length_by_office.py.
-const DESCRIPTION =
-  'Read the lessons in full, or in the suggested abbreviations, where there are any, at Morning Prayer, Evening Prayer, or both.';
-const OPTIONS = [
-  ['Morning Prayer', 'morning_prayer'],
-  ['Evening Prayer', 'evening_prayer'],
-];
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const LESSON = /^(First|Second|Third) Reading$/;
 
-export function serverHasOfficeLengths(available) {
-  return (available || []).some(
-    ({ name, options }) =>
-      name === NAME &&
-      options.some(
-        ({ value, uuid }) =>
-          value === OPTIONS[0][1] && !uuid?.startsWith('test-site-')
-      )
-  );
-}
-
-export function withReadingLengthOptions(available) {
-  if (!Array.isArray(available)) return available;
-  return available.map((setting) => {
-    if (
-      setting.name !== NAME ||
-      setting.options.some(({ value }) => value === OPTIONS[0][1])
-    )
-      return setting;
-    const used = setting.options.map(({ abbreviation }) => abbreviation);
-    const free = [...LETTERS].filter((letter) => !used.includes(letter));
-    return {
-      ...setting,
-      description: DESCRIPTION,
-      options: [
-        ...setting.options,
-        ...OPTIONS.map(([title, value], i) => ({
-          uuid: `test-site-${NAME}-${value}`,
-          name: `Abbreviated at ${title}`,
-          description: `Suggested abbreviations, when available, at ${title} alone.`,
-          value,
-          order: setting.options.length + i,
-          abbreviation: free[i],
-        })),
-      ],
-    };
-  });
-}
-
-// The settings with the length for this office as the live server takes it.
-export function withOfficeLength(settings, office) {
-  const length = settings?.[NAME];
-  if (!OPTIONS.some(([, value]) => value === length)) return settings;
-  return { ...settings, [NAME]: length === office ? 'abbreviated' : 'full' };
+// Settings saved while the test site offered a length for one office alone.
+export function migratedReadingLength(settings) {
+  if (!['morning_prayer', 'evening_prayer'].includes(settings?.[NAME]))
+    return null;
+  return { ...settings, [NAME]: 'abbreviated' };
 }
 
 const citation = (module) =>
@@ -78,17 +28,15 @@ const size = (module) =>
 */
 export async function withEucharistLessons(
   data,
-  { office, date, settings: chosen, available, get, officeUrl }
+  { office, date, settings, get, officeUrl }
 ) {
-  const settings = withOfficeLength(chosen, office);
   const feast = data?.modules?.some(
     ({ name, lines }) => name === 'Third Reading' && lines?.length
   );
   if (
     !feast ||
     settings?.lectionary !== 'mass-readings' ||
-    !['morning_prayer', 'evening_prayer'].includes(office) ||
-    serverHasOfficeLengths(available)
+    !['morning_prayer', 'evening_prayer'].includes(office)
   )
     return data;
   const shorter = settings[NAME] === 'abbreviated';
