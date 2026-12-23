@@ -62,6 +62,13 @@ from office.models import (
     Scripture,
     SiteMessage,
 )
+from office.psalm_cycles import (
+    COMPLINE_PSALMS,
+    FAMILY_CLOSE_OF_DAY_PSALM,
+    FAMILY_MIDDAY_PSALM,
+    FAMILY_MORNING_PSALM,
+    MIDDAY_PSALMS,
+)
 from office.utils import passage_to_citation, get_client_ip, generate_uuid_from_string
 from psalter.utils import get_psalms
 
@@ -1990,7 +1997,7 @@ class FamilyMorningPsalm(Module):
         psalm_style = self.office.settings["psalm_style"]
         return (
             get_psalms(
-                "51:10-12",
+                FAMILY_MORNING_PSALM,
                 api=True,
                 language_style=language_style,
                 headings=psalm_style,
@@ -2010,7 +2017,7 @@ class FamilyMiddayPsalm(Module):
         psalm_style = self.office.settings["psalm_style"]
         return (
             get_psalms(
-                "113:1-4",
+                FAMILY_MIDDAY_PSALM,
                 api=True,
                 language_style=language_style,
                 headings=psalm_style,
@@ -2030,7 +2037,11 @@ class FamilyCloseOfDayPsalm(Module):
         psalm_style = self.office.settings["psalm_style"]
         return (
             get_psalms(
-                "134", api=True, language_style=language_style, headings=psalm_style, display_language=self.language
+                FAMILY_CLOSE_OF_DAY_PSALM,
+                api=True,
+                language_style=language_style,
+                headings=psalm_style,
+                display_language=self.language,
             )
             + [Line("", "spacer")]
             + self._ftl(gloria_patri)
@@ -2492,7 +2503,7 @@ class MiddayPsalms(Module):
     name = "Psalms"
 
     def get_lines(self):
-        psalms = "119:105-112,121,124,126"
+        psalms = MIDDAY_PSALMS
         language_style = self.office.settings["language_style"]
         file_name = "gloria_patri_traditional" if language_style == "traditional" else "gloria_patri"
         psalm_style = self.office.settings["psalm_style"]
@@ -2804,7 +2815,7 @@ class ComplinePsalms(Module):
         return [Line("", "spacer")] + self._ftl(file)
 
     def get_lines(self):
-        psalms = "4,31:1-6,91,134"
+        psalms = COMPLINE_PSALMS
         language_style = self.office.settings["language_style"]
         psalm_style = self.office.settings["psalm_style"]
         psalms = get_psalms(

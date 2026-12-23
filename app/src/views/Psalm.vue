@@ -30,6 +30,8 @@
           </router-link>
         </p>
 
+        <PsalmCycles :number="psalm.number" />
+
         <div class="psalm-tools">
           <UiSegmented
             :model-value="traditional"
@@ -267,11 +269,19 @@ import ChantScore from '@/components/ChantScore.vue';
 import ChantText from '@/components/ChantText.vue';
 import Loading from '@/components/Loading.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
+import PsalmCycles from '@/components/PsalmCycles.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { DynamicStorage } from '@/helpers/storage';
 
 export default {
-  components: { ChantPlayer, ChantScore, ChantText, Loading, PointingEditor },
+  components: {
+    ChantPlayer,
+    ChantScore,
+    ChantText,
+    Loading,
+    PointingEditor,
+    PsalmCycles,
+  },
   data() {
     return {
       display: displayState,
@@ -498,7 +508,7 @@ export default {
   align-items: center;
   justify-content: center;
   gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 /* Previous · All · Next */

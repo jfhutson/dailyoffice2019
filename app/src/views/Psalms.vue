@@ -34,6 +34,18 @@
               @change="selectTopic"
             />
           </UiField>
+          <UiField
+            v-if="cycles.length"
+            label="When Prayed"
+            for-id="psalter-cycle"
+            class="grow"
+          >
+            <UiSelect
+              id="psalter-cycle"
+              v-model="selectedCycle"
+              :options="cycleOptions"
+            />
+          </UiField>
           <UiField label="Language">
             <UiSegmented
               :model-value="traditional"
@@ -48,7 +60,7 @@
       <p class="psalter-count" aria-live="polite">
         {{ resultsLabel }}
         <button
-          v-if="selectedTopic !== 'all' || search"
+          v-if="selectedTopic !== 'all' || selectedCycle !== 'none' || search"
           type="button"
           class="psalter-count__reset"
           @click="resetFilters"
@@ -66,6 +78,11 @@
               <span class="psalm-entry__first">{{ firstLine(psalm) }}</span>
             </span>
           </router-link>
+          <PsalmOccasions
+            v-if="cycle"
+            :occasions="occasionsIn(cycle, psalm.number)"
+            class="psalm-entry__when"
+          />
           <p v-if="psalm.topics.length" class="psalm-entry__topics">
             <button
               v-for="topic in psalm.topics"
@@ -91,11 +108,13 @@
 
 <script>
 import Loading from '@/components/Loading.vue';
+import PsalmOccasions from '@/components/PsalmOccasions.vue';
+import { loadPsalmCycles, occasionsIn } from '@/helpers/psalmCycles';
 import { DynamicStorage } from '@/helpers/storage';
 import { SessionStore } from '@/helpers/sessionStore';
 
 export default {
-  components: { Loading },
+  components: { Loading, PsalmOccasions },
   data() {
     return {
       psalms: null,
@@ -107,6 +126,8 @@ export default {
       selectedTopicName: 'All Categories',
       traditional: false,
       search: '',
+      cycles: [],
+      selectedCycle: 'none',
       languageOptions: [
         { value: false, label: 'Contemporary' },
         { value: true, label: 'Traditional' },
@@ -123,8 +144,22 @@ export default {
         })),
       ];
     },
+    cycleOptions() {
+      return [
+        { value: 'none', label: 'Don’t show' },
+        ...this.cycles.map(({ key, name }) => ({ value: key, label: name })),
+      ];
+    },
+    cycle() {
+      return this.cycles.find(({ key }) => key === this.selectedCycle);
+    },
     filteredPsalms() {
-      const psalms = this.displayedPsalms || [];
+      let psalms = this.displayedPsalms || [];
+      if (this.cycle) {
+        psalms = psalms.filter(
+          (psalm) => occasionsIn(this.cycle, psalm.number).length
+        );
+      }
       const query = this.search.toLowerCase().trim();
       if (!query) return psalms;
       return psalms.filter((psalm) => {
@@ -141,6 +176,7 @@ export default {
     },
   },
   async created() {
+    this.loadCycles();
     const traditional = await DynamicStorage.getItem(
       'traditionalPsalms',
       false
@@ -202,6 +238,15 @@ export default {
     },
   },
   methods: {
+    occasionsIn,
+    // The list doesn't wait for these, and does without them if they fail.
+    async loadCycles() {
+      try {
+        this.cycles = await loadPsalmCycles();
+      } catch {
+        this.cycles = [];
+      }
+    },
     firstLine(psalm) {
       const verse = psalm.verses[0];
       if (!verse) return '';
@@ -222,6 +267,7 @@ export default {
     },
     resetFilters() {
       this.search = '';
+      this.selectedCycle = 'none';
       if (this.selectedTopic !== 'all') {
         this.selectedTopic = 'all';
         this.selectTopic('all');
@@ -366,6 +412,11 @@ export default {
   gap: 0 var(--space-3);
   margin: -0.6rem 0 var(--space-2);
   padding-left: calc(var(--space-1) + 2.25rem + var(--space-4));
+}
+
+.psalm-entry__when {
+  margin: -0.4rem 0 var(--space-3);
+  padding: 0 var(--space-1) 0 calc(var(--space-1) + 2.25rem + var(--space-4));
 }
 
 .psalm-entry__topic {
