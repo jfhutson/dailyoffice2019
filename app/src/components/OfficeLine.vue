@@ -1,0 +1,53 @@
+<template>
+  <OfficeHeading v-if="line.line_type === 'heading'" :line="line" />
+  <OfficeSubheading v-if="line.line_type === 'subheading'" :line="line" />
+  <OfficeCitation v-if="line.line_type === 'citation'" :line="line" />
+  <OfficeHTML
+    v-if="line.line_type === 'html' || line.line_type === 'audio'"
+    :line="line"
+  />
+  <OfficeLeader
+    v-if="line.line_type === 'leader' || line.line_type === 'reader'"
+    :line="line"
+    :drop-cap="dropCap"
+    :woodcut="woodcut"
+  />
+  <OfficeLeaderDialogue
+    v-if="line.line_type === 'leader_dialogue'"
+    :line="line"
+    :drop-cap="dropCap"
+  />
+  <OfficeCongregation
+    v-if="line.line_type === 'congregation'"
+    :line="line"
+    :drop-cap="dropCap"
+    :woodcut="woodcut"
+  />
+  <OfficeCongregationDialogue
+    v-if="line.line_type === 'congregation_dialogue'"
+    :line="line"
+    :drop-cap="dropCap"
+  />
+  <OfficeRubric v-if="line.line_type === 'rubric'" :line="line" />
+  <OfficeSpacer v-if="line.line_type === 'spacer'" />
+</template>
+
+<script setup>
+import OfficeCitation from '@/components/OfficeCitation.vue';
+import OfficeCongregation from '@/components/OfficeCongregation.vue';
+import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
+import OfficeHTML from '@/components/OfficeHTML.vue';
+import OfficeHeading from '@/components/OfficeHeading.vue';
+import OfficeLeader from '@/components/OfficeLeader.vue';
+import OfficeLeaderDialogue from '@/components/OfficeLeaderDialogue.vue';
+import OfficeRubric from '@/components/OfficeRubric.vue';
+import OfficeSpacer from '@/components/OfficeSpacer.vue';
+import OfficeSubheading from '@/components/OfficeSubheading.vue';
+
+defineProps({
+  line: { type: Object, required: true },
+  // The line opens with an initial, or a woodcut one (see OfficeLines.vue).
+  dropCap: { type: Boolean, default: false },
+  woodcut: { type: Boolean, default: false },
+});
+</script>

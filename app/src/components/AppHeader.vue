@@ -167,6 +167,20 @@ watch(
   }
 );
 
+// How far down the page the header reaches, for what is pinned below it (the
+// chant staves).
+watch(
+  hidden,
+  (away) =>
+    document.documentElement.style.setProperty(
+      '--header-offset',
+      away
+        ? 'env(safe-area-inset-top)'
+        : 'calc(var(--header-height) + env(safe-area-inset-top))'
+    ),
+  { immediate: true }
+);
+
 onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }));
 onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
 </script>

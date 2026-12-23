@@ -1,95 +1,71 @@
 <template>
   <div ref="root">
-    <div v-for="(module, moduleIndex) in shownModules" :key="module.name">
-      <div
-        v-for="(line, index) in module.lines"
-        :key="`${index}-${line.content}`"
-      >
-        <OfficeHeading v-if="line.line_type === 'heading'" :line="line" />
-        <OfficeSubheading v-if="line.line_type === 'subheading'" :line="line" />
-        <OfficeCitation v-if="line.line_type === 'citation'" :line="line" />
-        <OfficeHTML
-          v-if="line.line_type === 'html' || line.line_type === 'audio'"
-          :line="line"
-        />
-        <OfficeLeader
-          v-if="line.line_type === 'leader' || line.line_type === 'reader'"
-          :line="line"
-          :drop-cap="module.dropCaps.has(index)"
-          :woodcut="module.woodcuts.has(index)"
-        />
-        <OfficeLeaderDialogue
-          v-if="line.line_type === 'leader_dialogue'"
-          :line="line"
-          :drop-cap="module.dropCaps.has(index)"
-        />
-        <OfficeCongregation
-          v-if="line.line_type === 'congregation'"
-          :line="line"
-          :drop-cap="module.dropCaps.has(index)"
-          :woodcut="module.woodcuts.has(index)"
-        />
-        <OfficeCongregationDialogue
-          v-if="line.line_type === 'congregation_dialogue'"
-          :line="line"
-          :drop-cap="module.dropCaps.has(index)"
-        />
-        <OfficeRubric v-if="line.line_type === 'rubric'" :line="line" />
-        <OfficeSpacer v-if="line.line_type === 'spacer'" />
+    <!-- What the reader has added to the office, at its place in either view -->
+    <ChantedLines v-if="role !== 'off'" :modules="chantModules">
+      <template #after-line="{ module: moduleIndex, line: index }">
         <MyIntercessions
-          v-if="
-            intercessionsDate &&
-            moduleIndex === intercessionsAt &&
-            index === intercessionsLine
-          "
+          v-if="intercessionsFollow(moduleIndex, index)"
           :date="intercessionsDate"
           :office="intercessionsOffice"
         />
         <OfficeHymn
-          v-if="hymn && moduleIndex === hymnAt && index === hymnLine"
+          v-if="hymnFollows(moduleIndex, index)"
+          :hymn="hymn"
+          :rubric="hymnPlaceFor.rubric"
+        />
+      </template>
+    </ChantedLines>
+    <template v-else>
+      <div v-for="(module, moduleIndex) in shownModules" :key="module.name">
+        <div
+          v-for="(line, index) in module.lines"
+          :key="`${index}-${line.content}`"
+        >
+          <OfficeLine
+            :line="line"
+            :drop-cap="module.dropCaps.has(index)"
+            :woodcut="module.woodcuts.has(index)"
+          />
+          <MyIntercessions
+            v-if="intercessionsFollow(moduleIndex, index)"
+            :date="intercessionsDate"
+            :office="intercessionsOffice"
+          />
+          <OfficeHymn
+            v-if="hymnFollows(moduleIndex, index)"
+            :hymn="hymn"
+            :rubric="hymnPlaceFor.rubric"
+          />
+        </div>
+        <MyIntercessions
+          v-if="intercessionsFollow(moduleIndex, -1)"
+          :date="intercessionsDate"
+          :office="intercessionsOffice"
+        />
+        <OfficeHymn
+          v-if="hymnFollows(moduleIndex, -1)"
           :hymn="hymn"
           :rubric="hymnPlaceFor.rubric"
         />
       </div>
-      <MyIntercessions
-        v-if="
-          intercessionsDate &&
-          moduleIndex === intercessionsAt &&
-          intercessionsLine === -1
-        "
-        :date="intercessionsDate"
-        :office="intercessionsOffice"
-      />
-      <OfficeHymn
-        v-if="hymn && moduleIndex === hymnAt && hymnLine === -1"
-        :hymn="hymn"
-        :rubric="hymnPlaceFor.rubric"
-      />
-    </div>
+    </template>
   </div>
 </template>
 
 <script setup>
 import {
   computed,
+  defineAsyncComponent,
   nextTick,
   onBeforeUnmount,
   onMounted,
   onUpdated,
   ref,
 } from 'vue';
-import OfficeCitation from '@/components/OfficeCitation.vue';
-import OfficeCongregation from '@/components/OfficeCongregation.vue';
-import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
-import OfficeHTML from '@/components/OfficeHTML.vue';
-import OfficeHeading from '@/components/OfficeHeading.vue';
 import MyIntercessions from '@/components/MyIntercessions.vue';
 import OfficeHymn from '@/components/OfficeHymn.vue';
-import OfficeLeader from '@/components/OfficeLeader.vue';
-import OfficeLeaderDialogue from '@/components/OfficeLeaderDialogue.vue';
-import OfficeRubric from '@/components/OfficeRubric.vue';
-import OfficeSpacer from '@/components/OfficeSpacer.vue';
-import OfficeSubheading from '@/components/OfficeSubheading.vue';
+import OfficeLine from '@/components/OfficeLine.vue';
+import { role } from '@/chant/settings';
 import { displayState } from '@/helpers/displayPreferences';
 import { intercessionsPlace } from '@/helpers/intercessions';
 import {
@@ -103,6 +79,11 @@ import {
   serverMarksNoDropCaps,
 } from '@/helpers/dropCapFallback';
 import { hymnPlace, officeHymnFor, officeHymns } from '@/helpers/officeHymns';
+
+// Loads only when the reader turns chant on.
+const ChantedLines = defineAsyncComponent(
+  () => import('@/chant/ChantedLines.vue')
+);
 
 /*
   The lines of an office, drawn with the book styles. Used by the office
@@ -207,6 +188,29 @@ const hymnLine = computed(() => {
         String(line.content).trim().startsWith(rubric)
     );
 });
+
+// Whether the reader's intercessions, or the hymn, come after this line (-1
+// for the end of the section).
+const intercessionsFollow = (module, line) =>
+  Boolean(props.intercessionsDate) &&
+  module === intercessionsAt.value &&
+  line === intercessionsLine.value;
+const hymnFollows = (module, line) =>
+  Boolean(hymn.value) && module === hymnAt.value && line === hymnLine.value;
+
+// For chant, each line carries its place and its initial, since the chant
+// view regroups the lines around their staves.
+const chantModules = computed(() =>
+  shownModules.value.map(({ name, lines, dropCaps, woodcuts }) => ({
+    name,
+    lines: lines.map((line, index) => ({
+      ...line,
+      place: index,
+      dropCap: dropCaps.has(index),
+      woodcut: woodcuts.has(index),
+    })),
+  }))
+);
 
 // Lines beside an initial make room for it (see helpers/dropCap.js).
 const root = ref(null);
