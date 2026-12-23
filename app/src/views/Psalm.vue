@@ -36,8 +36,6 @@
           </router-link>
         </p>
 
-        <PsalmCycles :number="psalm.number" />
-
         <div class="psalm-tools">
           <UiSegmented
             :model-value="traditional"
@@ -259,6 +257,8 @@
           </span>
         </div>
       </div>
+
+      <PsalmCycles :number="psalm.number" />
 
       <nav class="psalm-nav psalm-nav--bottom" aria-label="Psalms">
         <router-link
