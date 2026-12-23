@@ -1,7 +1,7 @@
 <template>
   <UiDisclosure
     v-if="appointed.length"
-    title="When this psalm is prayed"
+    title="When it is prayed"
     :meta="monthDays"
     meta-tone="neutral"
     class="psalm-cycles"
