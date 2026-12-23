@@ -122,23 +122,23 @@ describe('the tabs of the Settings page', () => {
     await tab(wrapper, 'Readings').trigger('click');
     expect(titles(wrapper)).toEqual(['psalter', 'Pointed for Chant']);
     await tab(wrapper, 'Prayers').trigger('click');
-    expect(titles(wrapper)).toEqual(['family-creed']);
+    expect(titles(wrapper)).toEqual(['family-creed at Family Prayer']);
   });
 
-  it('names Family Prayer beside its own settings, and tells where each is used', async () => {
+  it('names Family Prayer in the titles of its own settings, and tells where each is used', async () => {
     const { wrapper } = await mountSettings();
     const row = wrapper.find('.setting-row');
-    expect(row.find('.ui-tag').exists()).toBe(false);
     await row.find('button').trigger('click');
     expect(row.text()).toContain('Used in: Daily Office and Family Prayer');
 
     await tab(wrapper, 'Prayers').trigger('click');
-    expect(wrapper.find('.setting-row .ui-tag').text()).toBe('Family Prayer');
+    expect(titles(wrapper)).toEqual(['family-creed at Family Prayer']);
+    expect(wrapper.find('.setting-row .ui-tag').exists()).toBe(false);
   });
 
   it('opens the tab last open, or the first for one there no longer is', async () => {
     expect(titles((await mountSettings('prayers')).wrapper)).toEqual([
-      'family-creed',
+      'family-creed at Family Prayer',
     ]);
     expect(titles((await mountSettings('office')).wrapper)).toContain(
       'language_style'
@@ -185,9 +185,14 @@ describe('the tabs of the Settings page', () => {
     expect(displayState.audioEnabled).toBe(true);
   });
 
-  it('can show and restore only what Family Prayer uses', async () => {
+  it('can show and restore only what one service uses', async () => {
     const { wrapper, store } = await mountSettings('readings');
-    await wrapper.find('.settings-family [role=switch]').trigger('click');
+    const show = (label) =>
+      wrapper
+        .findAll('.settings-service [role=radio]')
+        .find((button) => button.text() === label)
+        .trigger('click');
+    await show('Family Prayer');
     expect(titles(wrapper)).toEqual(['Pointed for Chant']);
     await wrapper.find('#settings-search').setValue('psalter');
     expect(titles(wrapper)).toEqual([]);
@@ -198,7 +203,14 @@ describe('the tabs of the Settings page', () => {
     expect(store.dispatch.mock.lastCall[1].psalter).toBe('30');
 
     await tab(wrapper, 'Prayers').trigger('click');
-    expect(titles(wrapper)).toEqual(['family-creed']);
+    expect(titles(wrapper)).toEqual(['family-creed at Family Prayer']);
+    await show('Daily Office');
+    expect(titles(wrapper)).toEqual([]);
+    await tab(wrapper, 'Readings').trigger('click');
+    expect(titles(wrapper)).toEqual(['psalter', 'Pointed for Chant']);
+    await show('All');
+    await tab(wrapper, 'Prayers').trigger('click');
+    expect(titles(wrapper)).toEqual(['family-creed at Family Prayer']);
   });
 
   it('points a search to the other tabs', async () => {

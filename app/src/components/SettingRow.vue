@@ -10,7 +10,6 @@
     >
       <span class="setting-row__title">
         {{ setting.title }}
-        <UiTag v-if="isFamilyOnly(setting)">Family Prayer</UiTag>
         <span
           v-if="isChanged"
           class="setting-row__changed"
@@ -121,7 +120,6 @@
 
 <script setup>
 import { computed, useId } from 'vue';
-import { isFamilyOnly } from '@/helpers/settingsUiMetadata';
 
 /*
   One setting on the Settings page. Closed, it shows the title and the

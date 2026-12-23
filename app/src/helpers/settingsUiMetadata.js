@@ -133,6 +133,7 @@ function placeSetting(name, category) {
 
 export const DAILY_OFFICE = 'Daily Office';
 export const FAMILY_PRAYER = 'Family Prayer';
+export const ALL_SERVICES = 'all';
 
 // The API files these under the Daily Office, but Family Prayer reads them too.
 const SHARED_SETTINGS = [
@@ -409,6 +410,8 @@ export function resolveSettingUiMetadata(setting) {
 
 export function createNormalizedApiSetting(setting, persist) {
   const metadata = resolveSettingUiMetadata(setting);
+  const services = settingServices(setting);
+  const familyOnly = services.length === 1 && services[0] === FAMILY_PRAYER;
   return {
     source: 'api',
     site: setting.site_name || 'global',
@@ -416,12 +419,14 @@ export function createNormalizedApiSetting(setting, persist) {
     ...metadata,
     ...placeSetting(setting.name, metadata.category),
     ...setting,
-    services: settingServices(setting),
+    title: familyOnly ? `${setting.title} at ${FAMILY_PRAYER}` : setting.title,
+    services,
   };
 }
 
-export function isFamilyOnly({ services }) {
-  return services?.length === 1 && services[0] === FAMILY_PRAYER;
+/** Whether a service uses the setting, or any does (ALL_SERVICES). */
+export function isUsedIn({ services }, service) {
+  return service === ALL_SERVICES || services.includes(service);
 }
 
 export function buildSettingSearchText(setting) {
@@ -429,8 +434,6 @@ export function buildSettingSearchText(setting) {
     setting.title,
     setting.description,
     setting.helpShort,
-    // Those of Family Prayer alone, which carry its name in the list.
-    isFamilyOnly(setting) ? FAMILY_PRAYER : '',
     ...(setting.keywords || []),
     ...(setting.options || []).flatMap((option) => [
       option.name,

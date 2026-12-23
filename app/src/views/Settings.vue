@@ -58,15 +58,13 @@
         />
       </div>
 
-      <div class="settings-family">
-        <span class="settings-family__label" aria-hidden="true">
-          Only what Family Prayer uses
-        </span>
-        <UiSwitch
-          v-model="familyOnly"
-          label="Show only the settings Family Prayer uses"
-        />
-      </div>
+      <UiSegmented
+        v-model="service"
+        class="settings-service"
+        :options="services"
+        block
+        aria-label="Show the settings for"
+      />
 
       <div class="settings-tabs">
         <UiSegmented
@@ -133,7 +131,7 @@
         <SettingsPanel
           :key="`${openTab}-${panelVersion}`"
           :available-settings="availableSettings"
-          :family-only="familyOnly"
+          :service="service"
           :search-query="searchQuery"
           :show-empty="!(isFiltering && displayMatches)"
           :tab="openTab"
@@ -168,9 +166,12 @@ import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
 import {
+  ALL_SERVICES,
+  DAILY_OFFICE,
   FAMILY_PRAYER,
   SETTING_TABS,
   createNormalizedApiSetting,
+  isUsedIn,
   matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
 import { DynamicStorage } from '@/helpers/storage';
@@ -187,8 +188,14 @@ const TABS = [
   },
 ];
 
+const SERVICES = [
+  { value: ALL_SERVICES, label: 'All' },
+  { value: DAILY_OFFICE, label: 'Daily Office' },
+  { value: FAMILY_PRAYER, label: 'Family Prayer' },
+];
+
 // Every setting shown under a tab but Display, whatever keeps it.
-function settingsOf(tab, availableSettings, familyOnly) {
+function settingsOf(tab, availableSettings, service) {
   return [...(availableSettings || []), ...DEVICE_SETTINGS]
     .map((setting) => ({
       setting,
@@ -196,8 +203,7 @@ function settingsOf(tab, availableSettings, familyOnly) {
     }))
     .filter(
       ({ normalized }) =>
-        normalized.tab === tab &&
-        (!familyOnly || normalized.services.includes(FAMILY_PRAYER))
+        normalized.tab === tab && isUsedIn(normalized, service)
     );
 }
 
@@ -241,8 +247,9 @@ export default {
       loading: true,
       openTab: TABS[0].value,
       searchQuery: '',
-      // Leaves out the settings that change nothing in Family Prayer.
-      familyOnly: false,
+      // Leaves out the settings that change nothing in the others.
+      service: ALL_SERVICES,
+      services: SERVICES,
       lastTrackedSearchTerm: '',
       // Bumped to redraw the settings list after restoring defaults.
       panelVersion: 0,
@@ -293,7 +300,7 @@ export default {
     // While searching, the other tabs that also have matches.
     otherTabMatches() {
       const countFor = (tab) =>
-        settingsOf(tab, this.availableSettings, this.familyOnly).filter(
+        settingsOf(tab, this.availableSettings, this.service).filter(
           ({ normalized }) => matchesSettingSearch(normalized, this.searchQuery)
         ).length;
       return (
@@ -377,9 +384,10 @@ export default {
       const label = this.openTabLabel;
       const ok = await confirm({
         title: `Restore ${label} defaults?`,
-        message: this.familyOnly
-          ? `The settings Family Prayer uses under ${label} go back to their defaults, also where the Daily Office shares them. The others are not affected.`
-          : `Every setting under ${label} goes back to its default, for the Daily Office and Family Prayer. The other tabs are not affected.`,
+        message:
+          this.service !== ALL_SERVICES
+            ? `The ${this.service} settings under ${label} go back to their defaults, including those that Family Prayer and the Daily Office share. The others are not affected.`
+            : `Every setting under ${label} goes back to its default, for the Daily Office and Family Prayer. The other tabs are not affected.`,
         confirmText: 'Restore defaults',
         tone: 'danger',
       });
@@ -388,7 +396,7 @@ export default {
       const settings = settingsOf(
         this.openTab,
         this.availableSettings,
-        this.familyOnly
+        this.service
       )
         .map(({ setting }) => setting)
         .filter((setting) => setting.options?.length);
@@ -564,18 +572,6 @@ export default {
   font-style: italic;
   text-align: center;
   color: var(--ink-faint);
-}
-
-.settings-family {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: 0 var(--space-1);
-}
-
-.settings-family__label {
-  color: var(--ink-soft);
 }
 
 .settings-tabs__note {
