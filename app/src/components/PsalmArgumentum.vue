@@ -9,7 +9,10 @@
         >{{ part.text }}</span
       ></em
     >
-    ({{ argumentum.source }})</span
+    (<a :href="argumentum.url" target="_blank" rel="noopener noreferrer">{{
+      argumentum.source
+    }}</a
+    >)</span
   >
 </template>
 
@@ -18,8 +21,8 @@ import { smallCapsParts } from '@/helpers/psalmArgumenta';
 
 /*
   The argumentum that follows a psalm's incipit on its own line: "Beatus vir |
-  That Christ is the Tree of Life. (Thomasius)". Spans, so it can sit inside a
-  paragraph.
+  That Christ is the Tree of Life. (Thomasius)". The name is a link to the
+  psalm's argumenta in the book. Spans, so it can sit inside a paragraph.
 */
 defineProps({
   // From argumentumFor() in helpers/psalmArgumenta.js

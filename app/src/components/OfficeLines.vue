@@ -24,7 +24,6 @@
         <div
           v-for="(line, index) in module.lines"
           :key="`${index}-${line.content}`"
-          :class="{ 'beside-initial': line.beside }"
         >
           <OfficeLine
             :line="line"

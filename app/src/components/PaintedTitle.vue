@@ -91,7 +91,8 @@ const source = computed(
 <style scoped>
 .painted-title {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: var(--space-3);
   margin-top: var(--space-3);
   text-align: start;
@@ -110,16 +111,17 @@ const source = computed(
 .painted-title__initial {
   display: block;
   width: auto;
-  height: clamp(7rem, 36vw, 11rem);
+  height: clamp(6rem, 30vw, 9.25rem);
   border-radius: var(--radius-sm);
 }
 
 .painted-title__initial--tall {
-  height: clamp(13rem, 58vw, 18rem);
+  height: clamp(11rem, 49vw, 15rem);
 }
 
 .painted-title__words {
   min-width: 0;
+  max-width: 18rem;
 }
 
 .painted-title__latin {
@@ -131,17 +133,36 @@ const source = computed(
   content: attr(data-rest);
 }
 
+/* With an argumentum: the title alone stands beside its initial, and the
+   argumentum has the line under them, centered too. */
 .painted-title--followed {
-  display: flow-root;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto fit-content(18rem) minmax(0, 1fr);
+  gap: var(--space-2) 0;
 }
 
 .painted-title--followed .painted-title__link {
-  float: left;
-  margin: 0.3rem var(--space-3) var(--space-1) 0;
+  grid-column: 2;
+  margin-inline-end: var(--space-3);
 }
 
-.painted-title--followed .painted-title__latin {
-  max-width: none;
-  font-size: var(--text-md);
+.painted-title--followed .painted-title__words,
+.painted-title--followed p.painted-title__latin {
+  display: contents;
+}
+
+.painted-title--followed :is(h1, h2, h4, [data-rest]) {
+  grid-column: 3;
+}
+
+.painted-title--followed :deep(.argumentum) {
+  grid-column: 1 / -1;
+  font-size: 0.86em;
+  text-align: center;
+}
+
+/* The bar parts it from a title on the same line. */
+.painted-title--followed :deep(.argumentum__bar) {
+  display: none;
 }
 </style>

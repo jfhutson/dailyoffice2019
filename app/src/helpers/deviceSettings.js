@@ -15,9 +15,13 @@ import {
 } from '@/helpers/displayPreferences';
 import {
   HYMN_BOOK_URL,
+  HYMN_MUSIC,
+  TUNE_BOOK_URL,
   officeHymns,
+  setHymnMusic,
   setShowOfficeHymns,
 } from '@/helpers/officeHymns';
+import { ARGUMENTA_BOOK_URL } from '@/helpers/psalmArgumenta';
 import { DAILY_OFFICE, FAMILY_PRAYER } from '@/helpers/settingsUiMetadata';
 
 const BOTH = [DAILY_OFFICE, FAMILY_PRAYER];
@@ -41,8 +45,7 @@ export const DEVICE_SETTINGS = [
   {
     name: 'psalm_argumenta',
     title: 'Psalm Argumenta',
-    description:
-      'An early or medieval summary of each psalm, beside its Latin title. From Neale and Littledale’s Commentary on the Psalms.',
+    description: `An early or medieval summary of each psalm, beside its Latin title. From <a href="${ARGUMENTA_BOOK_URL}" target="_blank" rel="noopener noreferrer">Neale and Littledale’s Commentary on the Psalms</a>.`,
     services: BOTH,
     keywords: ['argumentum', 'thomasius', 'incipit', 'latin'],
     options: [OFF, ON],
@@ -75,6 +78,18 @@ export const DEVICE_SETTINGS = [
       return officeHymns.show ? 'on' : 'off';
     },
     save: async (value) => setShowOfficeHymns(value === 'on'),
+  },
+  {
+    name: 'hymn_music',
+    title: 'Hymn Music',
+    description: `The melody printed with each hymn, from <a href="${TUNE_BOOK_URL}" target="_blank" rel="noopener noreferrer">the edition with music</a>.`,
+    services: [DAILY_OFFICE],
+    keywords: ['sarum', 'gregorian', 'melody'],
+    options: HYMN_MUSIC.map(({ value, label }) => ({ value, name: label })),
+    get active() {
+      return officeHymns.music;
+    },
+    save: async (value) => setHymnMusic(value),
   },
   {
     name: 'audio_player',

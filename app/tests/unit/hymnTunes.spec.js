@@ -2,7 +2,7 @@
 
 import { mount } from '@vue/test-utils';
 import abcjs from 'abcjs';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import HymnTune from '@/components/HymnTune.vue';
 import OfficeHymn from '@/components/OfficeHymn.vue';
@@ -18,7 +18,7 @@ import {
   tunePageUrl,
   tuneTimeline,
 } from '@/helpers/hymnTunes';
-import { officeHymnFor } from '@/helpers/officeHymns';
+import { officeHymnFor, setHymnMusic } from '@/helpers/officeHymns';
 
 // 124 is only sung from verse 4, which has its own melody.
 const numbers = Object.keys(TUNES_FOR_HYMNS).filter((n) => n !== '124');
@@ -201,7 +201,10 @@ describe('the tunes', () => {
   });
 });
 
-describe('a hymn', () => {
+describe('a hymn, for a reader who chose the modern tunes', () => {
+  beforeAll(() => setHymnMusic('tune'));
+  afterAll(() => setHymnMusic('chant'));
+
   const show = (number) =>
     mount(OfficeHymn, {
       props: { hymn: { number, ...OFFICE_HYMNS[number] } },
