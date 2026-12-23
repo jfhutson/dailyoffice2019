@@ -136,6 +136,17 @@
         @update:model-value="setShowOfficeHymns"
       />
     </section>
+
+    <section v-if="officeHymns.show" class="display-row">
+      <h3 class="display-row__label">Hymn music</h3>
+      <UiSegmented
+        :model-value="officeHymns.music"
+        :options="HYMN_MUSIC"
+        block
+        aria-label="Hymn music"
+        @update:model-value="setHymnMusic"
+      />
+    </section>
   </div>
 </template>
 
@@ -143,7 +154,9 @@
 import { computed } from 'vue';
 import {
   HYMN_BOOK_URL,
+  HYMN_MUSIC,
   officeHymns,
+  setHymnMusic,
   setShowOfficeHymns,
 } from '@/helpers/officeHymns';
 import TextSizeControl from '@/components/TextSizeControl.vue';

@@ -24,7 +24,10 @@
   is its eve, is what the app's calendar says at the top of the office, so that
   the two agree when a feast is moved or gives way to a Sunday.
 
-  The setting is kept on this device (localStorage), like My intercessions.
+  A hymn has its plainsong with it or, if the reader prefers, its modern tune
+  ("Hymn music"); see helpers/hymnTunes.js.
+
+  The settings are kept on this device (localStorage), like My intercessions.
 */
 import { reactive } from 'vue';
 
@@ -32,6 +35,13 @@ import { OFFICE_HYMNS } from '@/data/officeHymns';
 import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 
 export const STORAGE_KEY = 'officeHymns';
+export const MUSIC_KEY = 'officeHymnMusic';
+
+/** The music a reader can have with the hymns, the default first. */
+export const HYMN_MUSIC = [
+  { value: 'chant', label: 'Plainsong' },
+  { value: 'tune', label: 'Modern tune' },
+];
 
 /** The hymn book, scanned at archive.org: the words, and the edition with music. */
 export const HYMN_BOOK_URL = 'https://archive.org/details/englishhymnal00unse';
@@ -43,7 +53,7 @@ export function hymnPageUrl(hymn) {
   return `${HYMN_BOOK_URL}/page/n${hymn.leaf}/mode/1up`;
 }
 
-export const officeHymns = reactive({ show: false });
+export const officeHymns = reactive({ show: false, music: 'chant' });
 
 function readShow() {
   try {
@@ -53,8 +63,26 @@ function readShow() {
   }
 }
 
+function readMusic() {
+  try {
+    return window.localStorage.getItem(MUSIC_KEY) === 'tune' ? 'tune' : 'chant';
+  } catch {
+    return 'chant';
+  }
+}
+
 export function reloadOfficeHymns() {
   officeHymns.show = readShow();
+  officeHymns.music = readMusic();
+}
+
+export function setHymnMusic(music) {
+  officeHymns.music = music === 'tune' ? 'tune' : 'chant';
+  try {
+    window.localStorage.setItem(MUSIC_KEY, officeHymns.music);
+  } catch {
+    // As below, the choice lasts the visit.
+  }
 }
 
 export function setShowOfficeHymns(show) {
@@ -228,19 +256,35 @@ export function officeHymnNumber(office, date, feast) {
 }
 
 /**
+ * Whether a day is a feria, neither a Sunday nor a feast. The app's calendar
+ * names ferias, fasts, and Ember and Rogation days by their weekday ("Friday
+ * after the First Sunday of Christmas", "Ember Day (Spring Friday)"), and
+ * civil holidays by their country.
+ */
+export function isFeria(date, feast) {
+  if (!feast) return date.getDay() !== 0;
+  return /(Mon|Tues|Wednes|Thurs|Fri|Satur)day\b|\((Canada|United States)\)/.test(
+    feast
+  );
+}
+
+/**
  * The hymn itself: its number and its entry in OFFICE_HYMNS, or null. Where
  * the book appoints only some of its verses, verses has those alone,
  * verseNumbers their numbers in the book, and part the book's name for them.
+ * feria says whether the day is one, for a hymn with a chant for ferias.
  */
 export function officeHymnFor(office, date, feast) {
   const number = officeHymnNumber(office, date, feast);
   const hymn = number && OFFICE_HYMNS[number];
   if (!hymn) return null;
   const { verses: verseNumbers, part } = appointedHymn(office, date, feast);
-  if (!verseNumbers) return { number, ...hymn };
+  const feria = isFeria(date, feast);
+  if (!verseNumbers) return { number, ...hymn, feria };
   return {
     number,
     ...hymn,
+    feria,
     part,
     verseNumbers,
     verses: verseNumbers.map((n) => hymn.verses[n - 1]),
@@ -284,6 +328,6 @@ export function hymnPlace(office) {
 reloadOfficeHymns();
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (event) => {
-    if (event.key === STORAGE_KEY) reloadOfficeHymns();
+    if ([STORAGE_KEY, MUSIC_KEY].includes(event.key)) reloadOfficeHymns();
   });
 }

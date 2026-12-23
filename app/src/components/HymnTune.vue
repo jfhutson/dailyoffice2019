@@ -1,13 +1,23 @@
 <template>
-  <figure v-show="drawn" class="hymn-tune">
+  <figure
+    v-show="drawn"
+    class="hymn-tune"
+    :class="{ 'hymn-tune--chant': tune.isChant }"
+  >
     <div
       ref="staff"
       class="hymn-tune__staff"
       role="img"
-      :aria-label="`The tune ${tune.name}, with the first verse under the notes`"
+      :aria-label="`${tune.isChant ? 'The plainsong chant' : `The tune ${tune.name}`}, with the words under the notes`"
     />
     <figcaption class="hymn-tune__caption">
-      <span class="hymn-tune__source">
+      <span v-if="tune.isChant" class="hymn-tune__source">
+        Chant: mode {{ tune.mode }}, from {{ tune.source }};
+        <a :href="tunePageUrl(tune)" target="_blank" rel="noopener noreferrer"
+          >no. {{ tune.number }}</a
+        >.
+      </span>
+      <span v-else class="hymn-tune__source">
         Tune: <span class="hymn-tune__name">{{ tune.name }}</span
         >. {{ tune.source }};
         <a :href="tunePageUrl(tune)" target="_blank" rel="noopener noreferrer"
@@ -19,7 +29,9 @@
         size="sm"
         @click="playing ? player.stop() : play()"
       >
-        {{ playing ? 'Stop' : 'Play the tune' }}
+        {{
+          playing ? 'Stop' : tune.isChant ? 'Play the chant' : 'Play the tune'
+        }}
       </UiButton>
     </figcaption>
   </figure>
@@ -27,14 +39,15 @@
 
 <script setup>
 /*
-  The tune of an office hymn: the melody with the first verse under it, and a
-  button to hear it on the psalms' organ voice. abcjs draws the staff; it is
-  loaded only when a hymn with a tune is shown. If it can't be loaded, the
-  hymn is left as words alone.
+  The music of an office hymn, its plainsong or its modern tune: the melody
+  with the first verse under it, and a button to hear it on the psalms' organ
+  voice. abcjs draws the staff; it is loaded only when a hymn with a tune is
+  shown. If it can't be loaded, the hymn is left as words alone.
 */
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { createChantPlayer } from '@/helpers/chantPlayer';
 import {
+  chantTimeline,
   heardNotes,
   tuneAbc,
   tunePageUrl,
@@ -43,7 +56,7 @@ import {
 import { toast } from '@/ui/feedback';
 
 const props = defineProps({
-  // From hymnTuneFor() in helpers/hymnTunes.js.
+  // From hymnChantFor() or hymnTuneFor() in helpers/hymnTunes.js.
   tune: { type: Object, required: true },
 });
 
@@ -76,13 +89,17 @@ onMounted(async () => {
       add_classes: true,
       responsive: 'resize',
       staffwidth: 460,
+      // Room between the notes of a long syllable in a chant.
+      minPadding: props.tune.isChant ? 3 : 0,
       paddingtop: 0,
       paddingbottom: 0,
       paddingleft: 0,
       paddingright: 0,
       format: { vocalfont: '"Adobe Caslon Pro", serif 14' },
     });
-    timeline = tuneTimeline(visual.setUpAudio(), props.tune.tempo);
+    timeline = props.tune.isChant
+      ? chantTimeline(visual.setUpAudio(), props.tune.lines)
+      : tuneTimeline(visual.setUpAudio(), props.tune.tempo);
     noteElements = [...staff.value.querySelectorAll('.abcjs-note')];
     heard = heardNotes(props.tune.lines);
     drawn.value = true;
@@ -97,7 +114,7 @@ async function play() {
   playing.value = true;
   if (!(await player.play(timeline))) {
     playing.value = false;
-    toast('This device can’t play the tune.');
+    toast('This device can’t play the music.');
   }
 }
 </script>
@@ -114,6 +131,11 @@ async function play() {
 .hymn-tune__staff :deep(.is-sung) {
   color: var(--accent);
   fill: var(--accent);
+}
+
+/* Plainsong is in notes without stems. */
+.hymn-tune--chant .hymn-tune__staff :deep(.abcjs-stem) {
+  display: none;
 }
 
 .hymn-tune__caption {

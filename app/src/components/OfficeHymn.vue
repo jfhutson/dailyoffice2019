@@ -7,7 +7,7 @@
     <p class="office-hymn__source">
       <span class="office-hymn__latin">{{ hymn.latin }}</span>
     </p>
-    <HymnTune v-if="tune" :key="hymn.number" :tune="tune" />
+    <HymnTune v-if="tune" :key="`${tune.lines} ${tune.words}`" :tune="tune" />
     <p
       v-for="(verse, index) in hymn.verses"
       :key="index"
@@ -32,14 +32,13 @@
 <script setup>
 /*
   An office hymn from The English Hymnal (1906), set as the hymn book sets
-  it: its tune, where data/hymnTunes.js has it, then numbered verses, a line
-  to each line of the hymn. See
-  helpers/officeHymns.js for when it is shown.
+  it: its chant or tune, as the reader chooses, then numbered verses, a line
+  to each line of the hymn. See helpers/officeHymns.js for when it is shown.
 */
 import { computed } from 'vue';
 import HymnTune from '@/components/HymnTune.vue';
-import { hymnTuneFor } from '@/helpers/hymnTunes';
-import { hymnPageUrl } from '@/helpers/officeHymns';
+import { hymnChantFor, hymnTuneFor } from '@/helpers/hymnTunes';
+import { hymnPageUrl, officeHymns } from '@/helpers/officeHymns';
 
 const props = defineProps({
   hymn: { type: Object, required: true },
@@ -52,9 +51,13 @@ const firstLine = computed(() =>
   String(props.hymn.verses?.[0]?.[0] || '').replace(/[,;:.!?]+$/, '')
 );
 
-const tune = computed(() =>
-  hymnTuneFor(props.hymn.number, props.hymn.verseNumbers?.[0])
-);
+const tune = computed(() => {
+  const { number, verseNumbers, feria } = props.hymn;
+  const verse = verseNumbers?.[0];
+  return officeHymns.music === 'tune'
+    ? hymnTuneFor(number, verse)
+    : hymnChantFor(number, { verse, feria });
+});
 
 // Where the book appoints only some of the hymn: ", part 2", or its verses.
 const part = computed(() => {
