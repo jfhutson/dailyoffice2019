@@ -115,6 +115,12 @@
         </div>
       </section>
 
+      <SettingPresets
+        v-if="openTab === 'office' && !isFiltering"
+        :available-settings="availableSettings"
+        @changed="redrawSettings"
+      />
+
       <section
         v-if="!isDisplayTab"
         class="settings-offices"
@@ -152,6 +158,7 @@
 <script>
 import DisplaySettings from '@/components/DisplaySettings.vue';
 import Loading from '@/components/Loading.vue';
+import SettingPresets from '@/components/SettingPresets.vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
@@ -196,6 +203,7 @@ export default {
   components: {
     DisplaySettings,
     Loading,
+    SettingPresets,
     SettingsPanel,
   },
   data() {
@@ -207,7 +215,7 @@ export default {
       openTab: 'office',
       searchQuery: '',
       lastTrackedSearchTerm: '',
-      // Bumped to redraw the settings list after restoring defaults.
+      // Bumped to redraw the settings list when several change at once.
       panelVersion: 0,
       tabs: [
         { value: 'office', label: 'Daily Office' },
@@ -340,6 +348,13 @@ export default {
       }
 
       this.loading = false;
+    },
+    redrawSettings() {
+      const settings = this.$store.state.settings || {};
+      (this.availableSettings || []).forEach((setting) => {
+        setting.active = settings[setting.name];
+      });
+      this.panelVersion += 1;
     },
     async toggleOffice(value) {
       this.openTab = value;
