@@ -30,11 +30,13 @@ vi.mock('vue-router', () => ({
 
 import {
   buildAppointments,
+  describeAlways,
   describeAppointments,
   filterCanticles,
   resetCanticleLibrary,
   searchCanticle,
 } from '../../src/helpers/canticles';
+import Canticle from '../../src/views/Canticle.vue';
 import Canticles from '../../src/views/Canticles.vue';
 
 const appointments = buildAppointments(LIBRARY);
@@ -142,6 +144,18 @@ describe('appointment summaries', () => {
     );
     expect(line.when).toEqual(['Every day in Lent & Holy Week']);
   });
+
+  it('describes what is said whatever the rotation', () => {
+    const always = (slug) => describeAlways(LIBRARY, appointments[slug], slug);
+    expect(always('phos-hilaron')).toEqual([
+      { label: 'Evening Prayer, at the opening', when: ['Every day'] },
+    ]);
+    const [venite] = always('venite');
+    expect(venite.label).toBe('Morning Prayer, the invitatory');
+    expect(venite.when).toContain('All other days');
+    expect(new Set(venite.when).size).toBe(venite.when.length);
+    expect(always('ecce-deus')).toEqual([]);
+  });
 });
 
 describe('Canticles page', () => {
@@ -200,6 +214,32 @@ describe('Canticles page', () => {
     );
   });
 
+  it('says when each canticle is said once a rotation is chosen', async () => {
+    let wrapper = await mountPage();
+    expect(wrapper.find('.canticle-entry__when').exists()).toBe(false);
+
+    resetCanticleLibrary();
+    routeState.query = { rotation: '1979', q: 'ecce, deus' };
+    wrapper = await mountPage();
+    expect(
+      wrapper.findAll('.canticle-entry__when li').map((li) => li.text())
+    ).toEqual([
+      'Morning Prayer, first canticle: Monday',
+      'Evening Prayer, first canticle: Saturday',
+    ]);
+  });
+
+  it('gives the exceptions of the chosen rotation only', async () => {
+    const jubilate = async (rotation) => {
+      resetCanticleLibrary();
+      routeState.query = { rotation, q: 'jubilate' };
+      const wrapper = await mountPage();
+      return wrapper.find('.canticle-entry__when').text();
+    };
+    expect(await jubilate('2011')).toContain('On April 29');
+    expect(await jubilate('1979')).not.toContain('On April 29');
+  });
+
   it('shows the rotation table for the user’s own setting', async () => {
     routeState.query = { view: 'rotations' };
     const wrapper = await mountPage({ canticle_rotation: '2011' });
@@ -207,5 +247,44 @@ describe('Canticles page', () => {
     const days = wrapper.findAll('.rotation-row__day').map((d) => d.text());
     expect(days[0]).toContain('Sunday');
     expect(days[1]).toContain('Monday – Friday');
+  });
+});
+
+describe('Canticle page', () => {
+  async function mountCanticle(slug, settings) {
+    resetCanticleLibrary();
+    getMock.mockResolvedValue({ data: LIBRARY });
+    routeState.params = { slug };
+    const wrapper = mount(Canticle, {
+      global: {
+        plugins: [UiKit, createStore({ state: { settings } })],
+        stubs: {
+          RouterLink: RouterLinkStub,
+          Ornament: true,
+          OfficeLines: true,
+        },
+      },
+    });
+    await flushPromises();
+    return wrapper;
+  }
+
+  async function summary(slug, settings) {
+    const wrapper = await mountCanticle(slug, settings);
+    return wrapper.find('.canticle-uses summary').text();
+  }
+
+  it('says when it is said below the text', async () => {
+    const wrapper = await mountCanticle('te-deum', {});
+    expect(wrapper.find('.canticle-text + .canticle-uses').exists()).toBe(true);
+  });
+
+  it('answers for the reader’s own rotation on the closed row', async () => {
+    expect(await summary('ecce-deus', { canticle_rotation: '1979' })).toBe(
+      'When it is saidMonday; Saturday'
+    );
+    expect(await summary('phos-hilaron', {})).toBe('When it is saidEvery day');
+    // Not in the Traditional rotation, and said nowhere else.
+    expect(await summary('ecce-deus', {})).toBe('When it is said');
   });
 });

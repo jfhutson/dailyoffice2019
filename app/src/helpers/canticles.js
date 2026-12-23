@@ -291,3 +291,25 @@ export function describeAppointments(library, appointments, rotationKey) {
     return { label, when: [...new Set(parts)] };
   });
 }
+
+const ALWAYS_LABELS = {
+  invitatory: 'Morning Prayer, the invitatory',
+  evening_hymn: 'Evening Prayer, at the opening',
+  compline: 'Compline, the Song of Simeon',
+};
+
+// The same for the places a canticle is said whatever the rotation.
+export function describeAlways(library, appointments, slug) {
+  const invitatoryWhen = library.invitatory_rotations.flatMap((rotation) =>
+    rotation.appointments
+      .filter((a) => a.canticles.includes(slug))
+      .map((a) => a.when)
+  );
+  return appointments
+    .filter((a) => !a.rotation)
+    .map((a) => ({
+      label: ALWAYS_LABELS[a.slot] || a.slot,
+      when:
+        a.slot === 'invitatory' ? [...new Set(invitatoryWhen)] : ['Every day'],
+    }));
+}

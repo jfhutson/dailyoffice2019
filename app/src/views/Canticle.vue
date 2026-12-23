@@ -33,55 +33,6 @@
             @update:model-value="changeStyle"
           />
         </div>
-
-        <UiDisclosure
-          v-if="uses.length || canticle.suggested.length"
-          class="canticle-uses"
-          title="When it is said"
-        >
-          <p v-if="canticle.suggested.length" class="canticle-uses__suggested">
-            <span class="canticle-uses__label">Suggested</span>
-            {{ canticle.suggested.join(' · ') }}
-          </p>
-          <div
-            v-for="use in uses"
-            :key="use.key"
-            class="canticle-uses__rotation"
-          >
-            <h2 class="canticle-uses__name">
-              <router-link
-                v-if="use.rotation"
-                :to="{
-                  name: 'Canticles',
-                  query: { view: 'rotations', r: use.rotation, o: use.office },
-                }"
-                >{{ use.name }}</router-link
-              >
-              <template v-else>{{ use.name }}</template>
-              <UiTag v-if="use.yours" tone="accent">Your setting</UiTag>
-            </h2>
-            <ul>
-              <li v-for="line in use.lines" :key="line.label">
-                <span class="canticle-uses__slot">{{ line.label }}</span>
-                {{ line.when.join('; ') }}
-              </li>
-            </ul>
-          </div>
-          <p
-            v-for="note in canticle.notes"
-            :key="note"
-            class="canticle-uses__note"
-          >
-            {{ note }}
-          </p>
-          <p
-            v-for="note in rotationNotes"
-            :key="note"
-            class="canticle-uses__note"
-          >
-            {{ note }}
-          </p>
-        </UiDisclosure>
       </template>
     </header>
 
@@ -120,6 +71,53 @@
       <div id="main" class="book canticle-text">
         <OfficeLines :modules="modules" />
       </div>
+
+      <UiDisclosure
+        v-if="uses.length || canticle.suggested.length"
+        class="canticle-uses"
+        title="When it is said"
+        :meta="summary"
+        meta-tone="neutral"
+      >
+        <p v-if="canticle.suggested.length" class="canticle-uses__suggested">
+          <span class="canticle-uses__label">Suggested</span>
+          {{ canticle.suggested.join(' · ') }}
+        </p>
+        <div v-for="use in uses" :key="use.key" class="canticle-uses__rotation">
+          <h2 class="canticle-uses__name">
+            <router-link
+              v-if="use.rotation"
+              :to="{
+                name: 'Canticles',
+                query: { view: 'rotations', r: use.rotation, o: use.office },
+              }"
+              >{{ use.name }}</router-link
+            >
+            <template v-else>{{ use.name }}</template>
+            <UiTag v-if="use.yours" tone="accent">Your setting</UiTag>
+          </h2>
+          <ul>
+            <li v-for="line in use.lines" :key="line.label">
+              <span class="canticle-uses__slot">{{ line.label }}</span>
+              {{ line.when.join('; ') }}
+            </li>
+          </ul>
+        </div>
+        <p
+          v-for="note in canticle.notes"
+          :key="note"
+          class="canticle-uses__note"
+        >
+          {{ note }}
+        </p>
+        <p
+          v-for="note in rotationNotes"
+          :key="note"
+          class="canticle-uses__note"
+        >
+          {{ note }}
+        </p>
+      </UiDisclosure>
     </template>
   </div>
 </template>
@@ -133,6 +131,7 @@ import OfficeLines from '@/components/OfficeLines.vue';
 import PageNotFound from '@/views/PageNotFound.vue';
 import {
   buildAppointments,
+  describeAlways,
   describeAppointments,
   getCanticleStyle,
   loadCanticleLibrary,
@@ -205,33 +204,25 @@ const uses = computed(() => {
       lines,
     });
   }
-  const always = own.value.filter((a) => !a.rotation);
+  const always = describeAlways(library.value, own.value, canticle.value.slug);
   if (always.length) {
-    const labels = {
-      invitatory: 'Morning Prayer, the invitatory',
-      evening_hymn: 'Evening Prayer, at the opening',
-      compline: 'Compline, the Song of Simeon',
-    };
-    const invitatoryWhen = library.value.invitatory_rotations.flatMap((r) =>
-      r.appointments
-        .filter((a) => a.canticles.includes(canticle.value.slug))
-        .map((a) => a.when)
-    );
     result.push({
       key: 'always',
       rotation: null,
       name: 'Whatever the rotation',
       yours: false,
-      lines: always.map((a) => ({
-        label: labels[a.slot] || a.slot,
-        when:
-          a.slot === 'invitatory'
-            ? [...new Set(invitatoryWhen)]
-            : ['Every day'],
-      })),
+      lines: always,
     });
   }
   return result;
+});
+
+// The closed row answers for the reader's own rotation.
+const summary = computed(() => {
+  const use =
+    uses.value.find((u) => u.yours) || uses.value.find((u) => !u.rotation);
+  const when = (use?.lines || []).flatMap((line) => line.when);
+  return [...new Set(when)].join('; ');
 });
 
 const rotationNotes = computed(() =>
@@ -303,7 +294,9 @@ watch(() => route.params.slug, setTitle);
 }
 
 .canticle-uses {
-  margin-top: var(--space-4);
+  width: min(calc(100% - 2 * var(--gutter)), var(--content-width));
+  margin: 0 auto var(--space-7);
+  border-top: 1px solid var(--rule);
 }
 
 .canticle-uses__suggested,
@@ -413,6 +406,6 @@ watch(() => route.params.slug, setTitle);
 }
 
 .canticle-text {
-  margin-bottom: var(--space-7);
+  margin-bottom: var(--space-6);
 }
 </style>
