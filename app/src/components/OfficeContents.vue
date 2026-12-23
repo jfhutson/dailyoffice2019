@@ -25,11 +25,13 @@
 
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { officeHymns } from '@/helpers/officeHymns';
 
 /*
   A margin index of the office's headings for wide screens, like a ribbon in
   a printed book. It reads the headings from the rendered text, so it needs no
-  changes to how lines are drawn.
+  changes to how lines are drawn. The office hymn has no heading of its own in
+  the text, so it is listed as "Hymn", with its first line.
 */
 const props = defineProps({
   // Anything that changes when the text is re-rendered (e.g. the modules).
@@ -56,9 +58,13 @@ function collect() {
     sections.value = [];
     return;
   }
-  const headings = [...root.querySelectorAll('h2')];
+  const headings = [...root.querySelectorAll('h2, .office-hymn__title')];
   const list = headings.map((heading, index) => {
     if (!heading.id) heading.id = slug(heading.textContent || '', index);
+    if (heading.tagName !== 'H2') {
+      const firstLine = (heading.textContent || '').trim();
+      return { id: heading.id, title: 'Hymn', note: firstLine, hymn: true };
+    }
     // A subheading directly after the heading (e.g. which feast a collect
     // belongs to) tells repeated headings apart.
     const next = heading.parentElement?.nextElementSibling?.firstElementChild;
@@ -70,7 +76,7 @@ function collect() {
   list.forEach((s) => (counts[s.title] = (counts[s.title] || 0) + 1));
   sections.value = list.map((s) => ({
     ...s,
-    note: counts[s.title] > 1 ? s.note : '',
+    note: s.hymn || counts[s.title] > 1 ? s.note : '',
   }));
   if (typeof window.IntersectionObserver === 'undefined') return;
   observer = new window.IntersectionObserver(
@@ -93,7 +99,7 @@ function jump(id) {
 }
 
 watch(
-  () => props.source,
+  () => [props.source, officeHymns.show],
   async () => {
     await nextTick();
     collect();

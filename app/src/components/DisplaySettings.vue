@@ -170,9 +170,15 @@
       <div class="display-row__copy">
         <h3 class="display-row__label">Office hymns</h3>
         <p class="display-row__hint">
-          Print the words of the day's office hymn from The English Hymnal
-          (1906) where the Prayer Book allows a hymn, in English. Some have
-          their tune, to read and to hear.
+          Print the words of the day's office hymn from
+          <a :href="HYMN_BOOK_URL" target="_blank" rel="noopener noreferrer"
+            >The English Hymnal (1906)</a
+          >
+          where the Prayer Book allows a hymn, in English, with their tunes, to
+          read and to hear, from
+          <a :href="TUNE_BOOK_URL" target="_blank" rel="noopener noreferrer"
+            >the edition with music</a
+          >.
         </p>
       </div>
       <UiSwitch
@@ -186,7 +192,12 @@
 
 <script setup>
 import { computed } from 'vue';
-import { officeHymns, setShowOfficeHymns } from '@/helpers/officeHymns';
+import {
+  HYMN_BOOK_URL,
+  TUNE_BOOK_URL,
+  officeHymns,
+  setShowOfficeHymns,
+} from '@/helpers/officeHymns';
 import TextSizeControl from '@/components/TextSizeControl.vue';
 import {
   DEFAULT_FONT_SIZE,

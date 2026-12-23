@@ -9,7 +9,10 @@
     <figcaption class="hymn-tune__caption">
       <span class="hymn-tune__source">
         Tune: <span class="hymn-tune__name">{{ tune.name }}</span
-        >. {{ tune.source }}; no. {{ tune.number }}.
+        >. {{ tune.source }};
+        <a :href="tunePageUrl(tune)" target="_blank" rel="noopener noreferrer"
+          >no. {{ tune.number }}</a
+        >.<template v-if="tune.note"> {{ tune.note }}</template>
       </span>
       <UiButton
         :icon="playing ? 'pause' : 'play'"
@@ -31,7 +34,12 @@
 */
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { createChantPlayer } from '@/helpers/chantPlayer';
-import { tuneAbc, tuneTimeline } from '@/helpers/hymnTunes';
+import {
+  heardNotes,
+  tuneAbc,
+  tunePageUrl,
+  tuneTimeline,
+} from '@/helpers/hymnTunes';
 import { toast } from '@/ui/feedback';
 
 const props = defineProps({
@@ -44,12 +52,13 @@ const drawn = ref(false);
 const playing = ref(false);
 let timeline = null;
 let noteElements = [];
-let lit = null;
+let heard = [];
+let lit = [];
 
 function light(index) {
-  lit?.classList.remove('is-sung');
-  lit = noteElements[index] || null;
-  lit?.classList.add('is-sung');
+  lit.forEach((element) => element.classList.remove('is-sung'));
+  lit = noteElements.filter((_, i) => heard[i] === index);
+  lit.forEach((element) => element.classList.add('is-sung'));
 }
 
 const player = createChantPlayer({
@@ -75,6 +84,7 @@ onMounted(async () => {
     });
     timeline = tuneTimeline(visual.setUpAudio(), props.tune.tempo);
     noteElements = [...staff.value.querySelectorAll('.abcjs-note')];
+    heard = heardNotes(props.tune.lines);
     drawn.value = true;
   } catch {
     // The words are still there to sing or say.
