@@ -11,7 +11,8 @@
           {{ psalm ? `Psalm ${psalm.number}` : 'Psalm' }}
         </h1>
         <PaintedTitle
-          v-if="psalm && psalm.latin_title && !painted"
+          v-if="psalm && psalm.latin_title"
+          :picture="String(psalm.number)"
           :title="psalm.latin_title"
           title-class="page-lede"
           :followed="Boolean(argumentum)"
@@ -173,22 +174,7 @@
 
       <!-- The psalm, set like the printed book -->
       <div id="main" ref="psalmText" class="book psalm-text">
-        <!-- A painted initial opens the text, which runs up beside it (except
-             when pointed for chant). -->
-        <div v-if="painted" :class="{ 'beside-initial': !showChant }">
-          <PaintedTitle
-            :picture="String(psalm.number)"
-            :title="psalm.latin_title"
-            title-class="page-lede"
-            :followed="Boolean(argumentum)"
-          >
-            <PsalmArgumentum v-if="argumentum" :argumentum="argumentum" />
-          </PaintedTitle>
-        </div>
-        <div
-          v-if="!traditional"
-          :class="{ 'beside-initial': painted && !showChant }"
-        >
+        <div v-if="!traditional">
           <span v-for="verse in psalm.verses" :key="verse.number">
             <h4
               v-if="verse.section_heading && verse.first_half"
@@ -242,7 +228,7 @@
             </span>
           </span>
         </div>
-        <div v-if="traditional" :class="{ 'beside-initial': painted }">
+        <div v-if="traditional">
           <span v-for="verse in psalm.verses" :key="verse.number">
             <h4
               v-if="verse.section_heading && verse.first_half_tle"
