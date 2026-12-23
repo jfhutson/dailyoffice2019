@@ -388,6 +388,7 @@
               v-model="customizeSite"
               :options="siteTabs"
               variant="underline"
+              size="sm"
               block
               aria-label="Which settings to show"
             />
@@ -439,6 +440,7 @@ import {
   snapshotSettings,
   useMissingApp,
 } from '@/helpers/podcasts';
+import { ALL_SERVICES } from '@/helpers/settingsUiMetadata';
 import { toast } from '@/ui/feedback';
 
 /*
@@ -482,6 +484,7 @@ const createError = ref('');
 const created = ref(null);
 
 const siteTabs = [
+  { value: ALL_SERVICES, label: ALL_SERVICES },
   { value: 'Daily Office', label: 'Daily Office' },
   { value: 'Family Prayer', label: 'Family Prayer' },
 ];

@@ -1,7 +1,7 @@
 /*
   Office hymns
   ============
-  A reader's option ("Office hymns" in the Display panel, off to start) to
+  A reader's option ("Office Hymns" in Settings, off to start) to
   print the words of the day's office hymn from The English Hymnal (1906) at
   the place the 2019 Prayer Book allows a hymn:
 

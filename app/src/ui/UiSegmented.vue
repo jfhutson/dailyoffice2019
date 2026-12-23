@@ -239,4 +239,20 @@ function onKeydown(event, index) {
     font-size: var(--text-sm);
   }
 }
+
+/* Small tabs: room for four on a phone, on two lines where they must. */
+@media (max-width: 479px) {
+  .ui-segmented--underline.ui-segmented--sm .ui-segmented__option {
+    min-width: min-content;
+    padding-inline: 0.25rem;
+    font-size: var(--text-sm);
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .ui-segmented--underline.ui-segmented--sm .ui-segmented__option::after {
+    left: 0.25rem;
+    right: 0.25rem;
+  }
+}
 </style>

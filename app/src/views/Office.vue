@@ -269,7 +269,7 @@ export default {
     };
   },
   computed: {
-    // The office hymn (Display → Office hymns), for the Daily Office in
+    // The office hymn (Settings → Office Hymns), for the Daily Office in
     // English; see helpers/officeHymns.js.
     hymnFor() {
       if (this.serviceType !== 'office' || !this.isEnglish) return null;

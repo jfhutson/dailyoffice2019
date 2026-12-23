@@ -145,14 +145,17 @@ describe('turning argumenta on', () => {
   it('is set under Readings & psalms, without the API', async () => {
     const dispatch = vi.fn();
     const wrapper = mount(SettingsPanel, {
-      props: { site: 'Daily Office' },
+      props: { site: 'All services' },
       global: {
         plugins: [UiKit],
         mocks: { $store: { state: { settings: {} }, dispatch } },
       },
     });
     expect(wrapper.find('.section-title').text()).toBe('Readings & psalms');
-    await wrapper.find('.setting-row__summary').trigger('click');
+    await wrapper
+      .findAll('.setting-row__summary')
+      .find((button) => button.text().includes('Psalm Argumenta'))
+      .trigger('click');
     const [off, on] = wrapper.findAll('input[type="radio"]');
     expect(off.element.checked).toBe(true);
     await on.trigger('change');
@@ -162,7 +165,7 @@ describe('turning argumenta on', () => {
 
   it('is not offered for a copy of the settings, or Family Prayer', () => {
     for (const props of [
-      { site: 'Daily Office', values: {} },
+      { site: 'All services', values: {} },
       { site: 'Family Prayer' },
     ]) {
       const wrapper = mount(SettingsPanel, {
