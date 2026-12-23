@@ -703,9 +703,18 @@ export function appendLines(
             })
           );
           break;
-        case 'citation':
-          body.append(el(doc, 'p', { className: 'citation', text: content }));
+        case 'citation': {
+          const p = el(doc, 'p', { className: 'citation' });
+          if (line.source_url) {
+            const link = el(doc, 'a', { text: content });
+            link.setAttribute('href', line.source_url);
+            p.append(link);
+          } else {
+            p.textContent = content;
+          }
+          body.append(p);
           break;
+        }
         case 'rubric':
           body.append(el(doc, 'p', { className: 'rubric', text: content }));
           break;

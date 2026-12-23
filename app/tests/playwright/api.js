@@ -71,6 +71,16 @@ export const OFFICE = {
         },
       ],
     },
+    {
+      name: 'Reading from the Fathers',
+      lines: [
+        {
+          content: 'On Luke 6:12-16, from the Catena Aurea',
+          line_type: 'citation',
+          source_url: 'https://isidore.co/aquinas/english/CALuke.htm#6',
+        },
+      ],
+    },
   ],
 };
 
