@@ -13,7 +13,11 @@ const NOT_SAID = {
   asterisk: '<p><span class="verse-asterisk">*</span></p>',
   hymnCredit: '<p class="office-hymn__credit">The English Hymnal</p>',
 };
-const SAID = { words: '<p>O Lord, open our lips;</p>' };
+// The words, and the name of the office, stay black.
+const BLACK = {
+  words: '<p>O Lord, open our lips;</p>',
+  bookTitle: '<h1 class="reader-title__name">Daily Midday Prayer</h1>',
+};
 
 async function colors(page, setting) {
   await mockApi(page);
@@ -44,13 +48,17 @@ async function colors(page, setting) {
       ]);
       return Object.fromEntries(found);
     },
-    { ...NOT_SAID, ...SAID }
+    { ...NOT_SAID, ...BLACK }
   );
 }
 
 test('with red rubrics, all that is not said is red', async ({ page }) => {
-  const { words, ...rest } = await colors(page, 'red');
-  expect(words).toBe(false);
+  const { words, officeName, bookTitle, ...rest } = await colors(page, 'red');
+  expect({ words, officeName, bookTitle }).toEqual({
+    words: false,
+    officeName: false,
+    bookTitle: false,
+  });
   expect(Object.keys(rest).filter((name) => !rest[name])).toEqual([]);
 });
 
