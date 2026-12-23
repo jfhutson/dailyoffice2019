@@ -1,7 +1,7 @@
 <template>
   <UiDisclosure
     v-if="appointed.length"
-    title="When this psalm is prayed"
+    title="When it is prayed"
     :meta="monthDays"
     meta-tone="neutral"
     class="psalm-cycles"
@@ -60,8 +60,10 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+/* Its bottom rule lies on the top rule of the navigation below. */
 .psalm-cycles {
-  margin-top: var(--space-2);
+  width: min(calc(100% - 2 * var(--gutter)), var(--content-width));
+  margin: 0 auto -1px;
   border-top: 1px solid var(--rule);
 }
 
