@@ -421,6 +421,7 @@ class Office(object):
         self.settings = Settings(request)
 
         self.date = get_calendar_date("{}-{}-{}".format(year, month, day))
+        self.date.hide_national_days(self.settings.get("national_holidays"))
 
         try:
             self.office_readings = HolyDayOfficeDay.objects.get(commemoration=self.date.primary)
@@ -3059,6 +3060,7 @@ class Readings(Module):
         self.settings = Settings(request)
 
         self.date = get_calendar_date("{}-{}-{}".format(year, month, day))
+        self.date.hide_national_days(self.settings.get("national_holidays"))
         self.mass_year = get_church_year("{}-{}-{}".format(year, month, day)).mass_year
         self.translation = translation
         self.psalms = psalms

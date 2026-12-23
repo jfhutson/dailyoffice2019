@@ -14,6 +14,13 @@ from .utils import advent, week_days, easter
 
 logger = logging.getLogger(__name__)
 
+# The ranks each option of the National Holiday Collects setting leaves out.
+HIDDEN_NATIONAL_RANKS = {
+    "us": ("NATIONAL_DAY_CANADA",),
+    "canada": ("NATIONAL_DAY_UNITED_STATES",),
+    "national_none": ("NATIONAL_DAY_UNITED_STATES", "NATIONAL_DAY_CANADA"),
+}
+
 
 class CalendarDate(object):
     def __init__(self, date, calendar, year):
@@ -241,6 +248,19 @@ class CalendarDate(object):
         else:
             self.primary = self.optional[0]
         self.finalized = True
+
+    def hide_national_days(self, setting):
+        """Leave out the national days of the countries the reader did not choose, morning and evening."""
+        hidden = HIDDEN_NATIONAL_RANKS.get(setting, ())
+
+        def shown(commemorations):
+            return [commemoration for commemoration in commemorations if commemoration.rank.name not in hidden]
+
+        # National days are never required, so the day always keeps its feria, Sunday or feast.
+        self.optional = shown(self.optional)
+        if hasattr(self, "evening_optional"):
+            self.evening_optional = shown(self.evening_optional)
+        self.primary = self.all[0]
 
     def __repr__(self):
         return "{} {} - {}".format(
