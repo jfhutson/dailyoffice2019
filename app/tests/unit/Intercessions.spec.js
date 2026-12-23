@@ -6,6 +6,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MyIntercessions from '@/components/MyIntercessions.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import {
+  ACNA_CYCLE_PRAYER,
+  acnaCycleEnds,
+  acnaCycleFor,
+} from '@/helpers/acnaCycle';
+import {
   STORAGE_KEY,
   addIntercession,
   dayKey,
@@ -22,6 +27,7 @@ import {
   reloadIntercessions,
   removeIntercession,
   restoreIntercession,
+  setAcnaCycle,
   setShowInOffice,
   updateIntercession,
 } from '@/helpers/intercessions';
@@ -431,6 +437,72 @@ describe('in the office', () => {
     setShowInOffice(false);
     await flushPromises();
     expect(wrapper.html()).not.toContain('my-intercessions');
+  });
+});
+
+describe('the ACNA Cycle of Prayer', () => {
+  it('keeps each entry from its Sunday to the Saturday after', () => {
+    const sunday = acnaCycleFor(new Date(2026, 11, 13));
+    expect(sunday).toContain(
+      'Cycle of Prayer today, we pray for the Anglican Province of Papua New Guinea: for'
+    );
+    expect(acnaCycleFor(new Date(2026, 11, 19, 23, 59))).toBe(
+      sunday.replace('today', 'this week')
+    );
+    expect(acnaCycleFor(new Date(2026, 11, 20))).toContain(
+      'the Diocese of All Saints'
+    );
+    // A week that crosses into the new year.
+    expect(acnaCycleFor(new Date(2027, 0, 2))).toContain(
+      'Global Anglican Future Conference'
+    );
+  });
+
+  it('covers every day of the published cycle, and none outside it', () => {
+    expect(acnaCycleFor(new Date(2026, 7, 15))).toBeNull();
+    const end = acnaCycleEnds();
+    expect(dayKey(end)).toBe('2027-09-04');
+    for (
+      let day = new Date(2026, 7, 16);
+      day <= end;
+      day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1)
+    ) {
+      expect(acnaCycleFor(day), dayKey(day)).toBeTruthy();
+    }
+    expect(acnaCycleFor(new Date(2027, 8, 5))).toBeNull();
+  });
+
+  it('is off until chosen, then comes before the list and is remembered', async () => {
+    addIntercession({ name: 'Mom' });
+    const wrapper = mountWith(MyIntercessions, { date: MONDAY });
+    expect(wrapper.text()).not.toContain('ACNA');
+
+    setAcnaCycle(true);
+    reloadIntercessions();
+    await flushPromises();
+    const text = wrapper.text();
+    expect(text).toContain('Papua New Guinea');
+    expect(text.indexOf(ACNA_CYCLE_PRAYER)).toBeGreaterThan(-1);
+    expect(text.indexOf(ACNA_CYCLE_PRAYER)).toBeLessThan(
+      text.indexOf('My intercessions')
+    );
+  });
+
+  it('shows without the list when the list is turned off', () => {
+    setAcnaCycle(true);
+    setShowInOffice(false);
+    const wrapper = mountWith(MyIntercessions, { date: MONDAY });
+    expect(wrapper.text()).toContain('Papua New Guinea');
+    expect(wrapper.text()).not.toContain('My intercessions');
+  });
+
+  it('is turned on from the list page', async () => {
+    const wrapper = mountWith(IntercessionsPage);
+    expect(wrapper.text()).toContain('runs to September 4, 2027');
+    await wrapper
+      .get('[aria-label="Show the ACNA Cycle of Prayer before them"]')
+      .trigger('click');
+    expect(intercessions.acnaCycle).toBe(true);
   });
 });
 
