@@ -114,6 +114,7 @@ export const displayState = reactive({
   // Mark with ✠ where the sign of the cross is customarily made.
   signOfTheCross: false,
   // Show a summary beside each psalm's incipit (helpers/psalmArgumenta.js).
+  // Set among the office settings, not under Display (deviceSettings.js).
   psalmArgumenta: false,
   loaded: false,
 });
@@ -403,6 +404,5 @@ export async function resetDisplayPreferences() {
     setDropCaps(false),
     setVerseNumbers(true),
     setSignOfTheCross(false),
-    setPsalmArgumenta(false),
   ]);
 }

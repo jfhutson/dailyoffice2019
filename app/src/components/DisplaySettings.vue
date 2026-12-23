@@ -151,21 +151,6 @@
       />
     </section>
 
-    <section class="display-row display-row--inline">
-      <div class="display-row__copy">
-        <h3 class="display-row__label">Psalm argumenta</h3>
-        <p class="display-row__hint">
-          An early or medieval summary of each psalm, beside its Latin title.
-          From Neale and Littledale’s Commentary on the Psalms.
-        </p>
-      </div>
-      <UiSwitch
-        :model-value="state.psalmArgumenta"
-        label="Show psalm argumenta"
-        @update:model-value="setPsalmArgumenta"
-      />
-    </section>
-
     <section v-if="showAudio" class="display-row display-row--inline">
       <div class="display-row__copy">
         <h3 class="display-row__label">Audio player</h3>
@@ -215,7 +200,6 @@ import {
   setVerseNumbers,
   setSignOfTheCross,
   setFontSize,
-  setPsalmArgumenta,
   setReadingFont,
   setRubricStyle,
   setShowContents,
