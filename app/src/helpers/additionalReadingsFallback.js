@@ -44,7 +44,7 @@ const SETTINGS = [
       [
         'Morning Prayer',
         'morning_prayer',
-        "The day's portion at the end of Morning Prayer",
+        "The day's portion at the end of Morning Prayer, nearest its traditional place, after Prime",
       ],
       [
         'Midday Prayer',
