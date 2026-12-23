@@ -22,6 +22,9 @@ SPAN = re.compile(r"(?:(\d+):)?(\d+)[a-z]?(?:-(?:(\d+):)?(\d+)[a-z]?)?")
 END_OF_CHAPTER = 999
 # The portion for February 24 in leap years; in other years it is read with the one before it.
 LEAP_YEAR_PORTION = 54
+ROMAN = (
+    "i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx xxi xxii xxiii xxiv xxv xxvi xxvii xxviii"
+)
 
 
 @lru_cache(maxsize=None)
@@ -56,6 +59,20 @@ def gospel_spans(passage):
     return match[1], spans
 
 
+def gospel_source_url(book, chapter):
+    """Where the Catena Aurea's comments on a chapter of a Gospel can be read."""
+    if book in ("Matthew", "Mark"):
+        part = {"Matthew": "catena1/catena1.ii", "Mark": "catena2/catena2.iii"}[book]
+        return f"https://ccel.org/ccel/aquinas/{part}.{ROMAN.split()[chapter - 1]}.html"
+    return f"https://isidore.co/aquinas/english/CA{book}.htm#{chapter}"
+
+
+def rule_source_url(title):
+    """Where a chapter of the Rule can be read, from its title: "Prologue" or "Chapter 7: On Humility"."""
+    anchor = title.split(":")[0].lower().replace(" ", "-")
+    return f"https://www.gutenberg.org/cache/epub/50040/pg50040-images.html#{anchor}"
+
+
 def comment_on_lesson(passage, year):
     """A Father's comment on this lesson, or None when it is not from a Gospel or has no comment.
 
@@ -78,7 +95,11 @@ def comment_on_lesson(passage, year):
     comment = choices[year % len(choices)]
     first, last = comment["verses"]
     verses = str(first) if first == last else f"{first}-{last}"
-    return {**comment, "citation": f"{book} {comment['chapter']}:{verses}"}
+    return {
+        **comment,
+        "citation": f"{book} {comment['chapter']}:{verses}",
+        "source_url": gospel_source_url(book, comment["chapter"]),
+    }
 
 
 def rule_of_benedict_for(date):
