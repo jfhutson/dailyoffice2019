@@ -69,40 +69,39 @@
 
       <div
         class="setting-options"
-        role="radiogroup"
+        :role="multiple ? 'group' : 'radiogroup'"
         :aria-label="setting.title"
       >
         <label
-          v-for="(option, index) in setting.options"
+          v-for="({ option, selected, next }, index) in choices"
           :key="option.uuid || option.value"
           class="setting-option"
           :class="{
-            'is-selected': option.value === value,
-            'is-unavailable': isUnavailable(option.value),
+            'is-selected': selected,
+            'is-multiple': multiple,
+            'is-unavailable': isUnavailable(next),
           }"
         >
           <input
-            type="radio"
+            :type="multiple ? 'checkbox' : 'radio'"
             class="setting-option__input"
             :name="baseId"
             :value="option.value"
-            :checked="option.value === value"
-            :disabled="isUnavailable(option.value)"
-            @change="$emit('change', option.value)"
+            :checked="selected"
+            :disabled="isUnavailable(next)"
+            @change="$emit('change', next)"
           />
           <span class="setting-option__mark" aria-hidden="true" />
           <span class="setting-option__text">
             <span class="setting-option__name">
               {{ option.name }}
-              <span v-if="index === 0" class="setting-option__default"
+              <span
+                v-if="index === 0 && !multiple"
+                class="setting-option__default"
                 >default</span
               >
               <span
-                v-if="
-                  offline &&
-                  !isUnavailable(option.value) &&
-                  option.value !== value
-                "
+                v-if="offline && !isUnavailable(next) && !selected"
                 class="setting-option__default setting-option__ready"
                 >downloaded</span
               >
@@ -121,12 +120,17 @@
 
 <script setup>
 import { computed, useId } from 'vue';
-import { isFamilyOnly } from '@/helpers/settingsUiMetadata';
+import {
+  isFamilyOnly,
+  isMultiChoice,
+  settingChoices,
+} from '@/helpers/settingsUiMetadata';
 
 /*
   One setting on the Settings page. Closed, it shows the title and the
   current choice; open, it explains the setting and lists every option.
   The first option is the default (the store initializes settings that way).
+  A setting made office by office lists a checkbox for each office instead.
 */
 const props = defineProps({
   setting: { type: Object, required: true },
@@ -140,6 +144,9 @@ const props = defineProps({
 defineEmits(['update:open', 'change']);
 
 const baseId = `setting-${useId()}`;
+
+const multiple = computed(() => isMultiChoice(props.setting));
+const choices = computed(() => settingChoices(props.setting, props.value));
 
 const currentLabel = computed(() => {
   const match = (props.setting.options || []).find(
@@ -160,8 +167,8 @@ function isUnavailable(optionValue) {
 const offlineLocked = computed(
   () =>
     props.offline &&
-    (props.setting.options || []).every(
-      (o) => o.value === props.value || props.unavailable.includes(o.value)
+    choices.value.every(
+      ({ next }) => next === props.value || props.unavailable.includes(next)
     )
 );
 
@@ -365,7 +372,25 @@ const isChanged = computed(() => {
   box-shadow: inset 0 0 0 3px var(--paper-raised);
 }
 
-.setting-option__input:focus-visible + .setting-option__mark {
+.setting-option.is-multiple .setting-option__mark {
+  border-radius: var(--radius-sm);
+}
+
+.setting-option.is-multiple.is-selected .setting-option__mark {
+  box-shadow: none;
+}
+
+.setting-option.is-multiple.is-selected .setting-option__mark::after {
+  content: '';
+  width: 0.32rem;
+  height: 0.6rem;
+  margin-top: -0.12rem;
+  border: solid var(--on-accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.setting-option .setting-option__input:focus-visible + .setting-option__mark {
   box-shadow: var(--focus-ring);
 }
 
