@@ -2,12 +2,13 @@
   Display preferences
   ===================
   Theme, text size, reading face, rubric style, the margin contents,
-  whether audio controls show, and whether psalms are pointed for chant. One
-  reactive store shared by the header's Display panel, the Settings page, and
-  the office page, so a change in one place shows everywhere at once.
+  whether audio controls show, whether psalms are pointed for chant, and
+  which argumenta show with them. One reactive store shared by the header's
+  Display panel, the Settings page, and the office page, so a change in one
+  place shows everywhere at once.
   Values persist through DynamicStorage under the same keys the app has
   always used ('user-theme', 'fontSize', 'audioEnabled') plus 'readingFont',
-  'rubricStyle', 'showContents', and 'chantMode'.
+  'rubricStyle', 'showContents', 'chantMode', and 'psalmArgumenta'.
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
@@ -68,6 +69,19 @@ export const RUBRIC_STYLES = [
   { value: 'red', label: 'Red', note: 'As in older Prayer Books' },
 ];
 
+// Summaries shown beside each psalm's incipit (helpers/psalmArgumenta.js).
+export const ARGUMENTA_SETS = [
+  { value: 'none', label: 'None' },
+  { value: 'thomasius', label: 'Thomasius (early Latin manuscripts)' },
+  { value: 'bede', label: 'Venerable Bede (longer)' },
+  { value: 'eusebius', label: 'Eusebius of Cæsarea (most psalms)' },
+  { value: 'syriac', label: 'Syriac Psalter (most psalms)' },
+  { value: 'athanasius', label: 'St. Athanasius (about half)' },
+  { value: 'jerome', label: 'St. Jerome (a few psalms)' },
+  { value: 'arabic', label: 'Arabic Psalter (a few psalms)' },
+  { value: 'all', label: 'All of them' },
+];
+
 const MIRRORED_KEYS = ['user-theme', 'fontSize', 'readingFont', 'rubricStyle'];
 
 /*
@@ -92,6 +106,7 @@ async function save(key, value) {
 const THEME_VALUES = THEMES.map((t) => t.value);
 const RUBRIC_VALUES = RUBRIC_STYLES.map((r) => r.value);
 const FONT_VALUES = READING_FONTS.map((f) => f.value);
+const ARGUMENTA_VALUES = ARGUMENTA_SETS.map((a) => a.value);
 
 export const displayState = reactive({
   theme: 'auto',
@@ -103,6 +118,8 @@ export const displayState = reactive({
   audioEnabled: true,
   // Mark psalms for singing to plainsong tones (where they are pointed).
   chantMode: false,
+  // The set of argumenta shown with the psalms (a value of ARGUMENTA_SETS).
+  psalmArgumenta: 'none',
   loaded: false,
 });
 
@@ -212,6 +229,7 @@ export async function loadDisplayPreferences() {
     showContents,
     audioEnabled,
     chantMode,
+    psalmArgumenta,
   ] = await Promise.all([
     DynamicStorage.getItem('user-theme'),
     DynamicStorage.getItem('fontSize'),
@@ -220,6 +238,7 @@ export async function loadDisplayPreferences() {
     DynamicStorage.getItem('showContents'),
     DynamicStorage.getItem('audioEnabled'),
     DynamicStorage.getItem('chantMode'),
+    DynamicStorage.getItem('psalmArgumenta'),
   ]);
   displayState.theme = THEME_VALUES.includes(theme) ? theme : 'auto';
   displayState.fontSize = parseFontSize(fontSize ?? DEFAULT_FONT_SIZE);
@@ -234,6 +253,9 @@ export async function loadDisplayPreferences() {
     audioEnabled === 'false' || audioEnabled === false
   );
   displayState.chantMode = chantMode === 'true' || chantMode === true;
+  displayState.psalmArgumenta = ARGUMENTA_VALUES.includes(psalmArgumenta)
+    ? psalmArgumenta
+    : 'none';
   displayState.loaded = true;
   mirror('user-theme', displayState.theme);
   mirror('fontSize', displayState.fontSize);
@@ -313,6 +335,13 @@ export async function setChantMode(enabled) {
   );
 }
 
+/** Choose the argumenta shown with the psalms. */
+export async function setPsalmArgumenta(choice) {
+  if (!ARGUMENTA_VALUES.includes(choice)) return;
+  displayState.psalmArgumenta = choice;
+  await DynamicStorage.setItem('psalmArgumenta', choice);
+}
+
 export async function resetDisplayPreferences() {
   await Promise.all([
     setTheme('auto'),
@@ -322,5 +351,6 @@ export async function resetDisplayPreferences() {
     setShowContents(true),
     setAudioEnabled(true),
     setChantMode(false),
+    setPsalmArgumenta('none'),
   ]);
 }

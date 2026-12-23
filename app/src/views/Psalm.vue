@@ -12,6 +12,7 @@
         </h1>
         <p v-if="psalm && psalm.latin_title" class="page-lede">
           {{ psalm.latin_title }}
+          <PsalmArgumenta v-if="argumenta.length" :entries="argumenta" />
         </p>
       </div>
 
@@ -267,11 +268,20 @@ import ChantScore from '@/components/ChantScore.vue';
 import ChantText from '@/components/ChantText.vue';
 import Loading from '@/components/Loading.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
+import PsalmArgumenta from '@/components/PsalmArgumenta.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
+import { argumentaFor } from '@/helpers/psalmArgumenta';
 import { DynamicStorage } from '@/helpers/storage';
 
 export default {
-  components: { ChantPlayer, ChantScore, ChantText, Loading, PointingEditor },
+  components: {
+    ChantPlayer,
+    ChantScore,
+    ChantText,
+    Loading,
+    PointingEditor,
+    PsalmArgumenta,
+  },
   data() {
     return {
       display: displayState,
@@ -321,6 +331,9 @@ export default {
     this.loading = false;
   },
   computed: {
+    argumenta() {
+      return this.psalm ? argumentaFor(this.psalm.number) : [];
+    },
     hasChant() {
       return Boolean(this.psalm?.verses?.some((verse) => verse.chant));
     },

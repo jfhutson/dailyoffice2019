@@ -1,8 +1,8 @@
 <template>
   <div v-for="module in modules" :key="module.name">
     <div
-      v-for="(line, index) in module.lines.filter(
-        (l) => l.line_type !== 'speaker'
+      v-for="(line, index) in markIncipits(
+        module.lines.filter((l) => l.line_type !== 'speaker')
       )"
       :key="`${index}-${line.content}`"
     >
@@ -46,6 +46,7 @@ import OfficeLeaderDialogue from '@/components/OfficeLeaderDialogue.vue';
 import OfficeRubric from '@/components/OfficeRubric.vue';
 import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
+import { markIncipits } from '@/helpers/psalmArgumenta';
 
 /*
   The lines of an office, drawn with the book styles. Used by the office
