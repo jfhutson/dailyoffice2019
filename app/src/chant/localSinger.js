@@ -1,5 +1,20 @@
 // English source-filter voice. The pronunciation table contains no audio.
-import lexicon from './phones.json' with { type: 'json' };
+// It is large and only needed for playing, so it loads after the notation is
+// drawn (ChantedLines.vue); await loadLexicon() before phrase() or underlay().
+let lexicon = {};
+let loading = null;
+export function loadLexicon() {
+  loading ??= import('./phones.json').then(
+    (module) => {
+      lexicon = module.default;
+    },
+    (error) => {
+      loading = null; // Try again next time.
+      throw error;
+    }
+  );
+  return loading;
+}
 export const sampleRate = 16000;
 // First three resonances (Hz), following the movement of the vowel.
 const formants = {

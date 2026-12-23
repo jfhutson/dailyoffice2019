@@ -1,4 +1,4 @@
-import { it, expect } from 'vitest';
+import { beforeAll, expect, it, vi } from 'vitest';
 import { loadOrgan, mergeOrganNotes, strike } from './organ';
 import {
   activeNote,
@@ -12,6 +12,9 @@ import {
 import { mapLocalLinesToLayout } from './noteMap';
 import { responseScore, staffLayout } from './staffLayout';
 import { buildTimeline } from '../helpers/chantPlayer';
+import { loadLexicon } from './localSinger';
+
+beforeAll(loadLexicon);
 
 const line = (text, notes, id = 'line-1') => ({
   text,
@@ -44,7 +47,7 @@ it('merges consecutive equal pitches but keeps rests and changes separate', () =
 });
 
 it('synthesizes a soft sustained organ note with attack and release', async () => {
-  const calls = { start: [], stop: [], freq: [], ramps: [] };
+  const calls = { start: [], stop: [], freq: [], ramps: [], waves: [] };
   const gain = {
     gain: {
       setValueAtTime() {},
@@ -62,8 +65,11 @@ it('synthesizes a soft sustained organ note with attack and release', async () =
   const context = {
     currentTime: 0,
     createGain: () => gain,
+    createPeriodicWave: (real, imag) => imag,
     createOscillator: () => ({
-      type: 'sine',
+      setPeriodicWave(wave) {
+        calls.waves.push(wave);
+      },
       frequency: {
         setValueAtTime(value) {
           calls.freq.push(value);
@@ -82,8 +88,9 @@ it('synthesizes a soft sustained organ note with attack and release', async () =
   await loadOrgan(context, [67]);
   const voice = strike(context, null, 69, 1, 0.5);
   expect(calls.freq[0]).toBeCloseTo(440);
-  expect(calls.start.length).toBeGreaterThan(1);
-  expect(calls.start.every((t) => t === 1)).toBe(true);
+  // One oscillator sounds the note and its harmonics.
+  expect(calls.start).toEqual([1]);
+  expect(calls.waves[0].filter(Boolean)).toHaveLength(5);
   expect(
     calls.ramps.some(([kind, , t]) => kind === 'attack' && t > 1 && t < 1.1)
   ).toBe(true);
@@ -216,8 +223,12 @@ it('keeps highlighting when the AudioContext clock is already past the passage d
     createGain() {
       return { gain: param(), connect() {} };
     }
+    createPeriodicWave() {
+      return {};
+    }
     createOscillator() {
       return {
+        setPeriodicWave() {},
         frequency: param(),
         connect() {},
         start() {},
@@ -286,6 +297,52 @@ it('keeps highlighting when the AudioContext clock is already past the passage d
     window.AudioContext = previousContext;
     globalThis.requestAnimationFrame = previousRAF;
     globalThis.cancelAnimationFrame = previousCancel;
+  }
+});
+
+it('creates a few organ notes at a time and stops the rest', async () => {
+  vi.resetModules(); // A player with its own audio context.
+  const player = await import('./player');
+  const made = [];
+  const param = new Proxy({}, { get: () => () => {} });
+  class FakeAudioContext {
+    currentTime = 0;
+    destination = {};
+    resume = () => Promise.resolve();
+    createPeriodicWave = () => ({});
+    createGain = () => ({ gain: param, connect() {} });
+    createOscillator = () => {
+      const osc = {
+        frequency: param,
+        onended: null,
+        setPeriodicWave() {},
+        connect() {},
+        start() {},
+        stop() {},
+      };
+      made.push(osc);
+      return osc;
+    };
+  }
+  vi.stubGlobal('AudioContext', FakeAudioContext);
+  try {
+    const melody = Array.from({ length: 20 }, (_, i) => 60 + i);
+    const owner = Symbol('owner');
+    await player.preview('scale', owner, melody);
+    expect(made).toHaveLength(8);
+    for (let i = 0; i < 20; i++) {
+      expect(player.playing.value).toBe(owner);
+      made[i].onended();
+    }
+    expect(made).toHaveLength(20);
+    expect(player.playing.value).toBeNull();
+
+    await player.preview('scale', owner, melody);
+    player.stop();
+    expect(made).toHaveLength(28);
+    expect(made.slice(20).every((osc) => osc.onended === null)).toBe(true);
+  } finally {
+    vi.unstubAllGlobals();
   }
 });
 

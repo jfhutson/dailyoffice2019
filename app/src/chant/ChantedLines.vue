@@ -58,9 +58,14 @@
 */
 import ChantLine from './ChantLine.vue';
 import Staff from '@/chant/Staff.vue';
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import { prepare } from '@/chant/music';
+import { loadLexicon } from '@/chant/localSinger';
 import { role, musicPrefs } from '@/chant/settings';
+
+// Ready for the first tap on a staff, without delaying the notation. Playing
+// tries again if this fails.
+onMounted(() => loadLexicon().catch(() => {}));
 
 const props = defineProps({
   modules: { type: Array, default: () => [] },

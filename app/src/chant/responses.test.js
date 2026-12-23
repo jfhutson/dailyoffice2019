@@ -1,11 +1,13 @@
-import { expect, it } from 'vitest';
+import { beforeAll, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { prepare } from './music';
 import { pitches } from './repertoire';
 import { kyrieNotes, readResponses } from './responses';
 import { musicPrefs } from './settings';
 import MusicOptions from './MusicOptions.vue';
-import { phrase, underlay } from './localSinger';
+import { loadLexicon, phrase, underlay } from './localSinger';
+
+beforeAll(loadLexicon);
 
 const dialogue = (v, r) => [
   { line_type: 'leader_dialogue', content: v },

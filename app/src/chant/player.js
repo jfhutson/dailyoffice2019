@@ -57,7 +57,7 @@ pair('dismiss', [
   [-72, 69, 71],
   [72, 74, 71, 72],
 ]);
-import { phrase, sampleRate, sing } from './localSinger';
+import { loadLexicon, phrase, sampleRate, sing } from './localSinger';
 import { targetFor } from './noteMap';
 export function normaliseInstrument(value) {
   return value === 'local' ? 'local' : 'organ';
@@ -228,6 +228,27 @@ function startCues(cues, end, token, base, noteCues = [], owner = null) {
   };
   cueFrame = globalThis.requestAnimationFrame(tick);
 }
+// Play the notes in order, creating only a few ahead of the one sounding: a
+// long canticle has over a hundred.
+const NOTES_AHEAD = 8;
+function playNotes(notes, token) {
+  let next = 0;
+  const schedule = () => {
+    if (next >= notes.length) return;
+    const index = next++;
+    const { midi, start, end } = notes[index];
+    const node = strike(context, context.destination, midi, start, end - start);
+    nodes.push(node);
+    node.onended = () => {
+      if (token !== generation) return;
+      nodes.splice(nodes.indexOf(node), 1);
+      if (index < notes.length - 1) return schedule();
+      playing.value = null;
+      clearHighlight();
+    };
+  };
+  for (let i = 0; i < NOTES_AHEAD; i++) schedule();
+}
 export async function preview(id, owner, melody = tunes[id], localLines) {
   const wasPlaying = playing.value === owner;
   stop();
@@ -236,11 +257,20 @@ export async function preview(id, owner, melody = tunes[id], localLines) {
   playing.value = owner;
   try {
     context ||= new (window.AudioContext || window.webkitAudioContext)();
+    // Start the audio within the tap itself, as Safari requires.
+    const resumed = context.resume();
+    // Without the pronunciations, play the melody alone.
+    const pointed =
+      localLines?.length &&
+      (await loadLexicon().then(
+        () => true,
+        () => false
+      ));
+    await resumed;
+    if (token !== generation) return;
     const offset = transpose.value;
-    if (localLines?.length) {
+    if (pointed) {
       if (instrument.value === 'local') {
-        await context.resume();
-        if (token !== generation) return;
         const base = context.currentTime + 0.07;
         const plan = buildPlan(localLines, offset + 12, 1600);
         startCues(plan.cues, plan.end, token, base, plan.noteCues, owner);
@@ -262,39 +292,23 @@ export async function preview(id, owner, melody = tunes[id], localLines) {
       }
       // Organ: follow the pointed syllables, holding repeated pitches.
       const plan = buildPlan(localLines, offset + 12, 0);
-      if (plan.notes.length) {
-        await context.resume();
-        if (token !== generation) return;
+      const sounding = plan.notes.filter((note) => note.midi);
+      if (sounding.length) {
         const base = context.currentTime + 0.06;
-        for (const note of plan.notes) {
-          if (!note.midi) continue;
-          nodes.push(
-            strike(
-              context,
-              context.destination,
-              Math.abs(note.midi),
-              base + note.start,
-              note.end - note.start
-            )
-          );
-        }
-        if (nodes.length) {
-          nodes.at(-1).onended = () => {
-            if (token === generation) {
-              playing.value = null;
-              clearHighlight();
-              nodes = [];
-            }
-          };
-          startCues(plan.cues, plan.end, token, base, plan.noteCues, owner);
-          return;
-        }
+        playNotes(
+          sounding.map(({ midi, start, end }) => ({
+            midi: Math.abs(midi),
+            start: base + start,
+            end: base + end,
+          })),
+          token
+        );
+        startCues(plan.cues, plan.end, token, base, plan.noteCues, owner);
+        return;
       }
     }
     // Fallback for a melody without syllable data: play its notes in order.
     const notes = melody.map((n) => Math.sign(n) * (Math.abs(n) + offset));
-    await context.resume();
-    if (token !== generation) return;
     const base = context.currentTime + 0.08;
     let t = base;
     const raw = [];
@@ -308,27 +322,8 @@ export async function preview(id, owner, melody = tunes[id], localLines) {
       t += length;
     });
     const merged = mergeOrganNotes(raw);
-    for (const note of merged)
-      nodes.push(
-        strike(
-          context,
-          context.destination,
-          note.midi,
-          note.start,
-          note.end - note.start
-        )
-      );
-    if (!nodes.length) {
-      if (token === generation) playing.value = null;
-      return;
-    }
-    nodes.at(-1).onended = () => {
-      if (token === generation) {
-        playing.value = null;
-        clearHighlight();
-        nodes = [];
-      }
-    };
+    if (merged.length) playNotes(merged, token);
+    else playing.value = null;
   } catch (e) {
     if (token !== generation) return;
     stop();
