@@ -9,8 +9,8 @@
   the office page, so a change in one place shows everywhere at once.
   Values persist through DynamicStorage under the same keys the app has
   always used ('user-theme', 'fontSize', 'audioEnabled') plus 'readingFont',
-  'rubricStyle', 'showContents', 'chantMode', 'dropCaps', 'verseNumbers', and
-  'psalmArgumenta'.
+  'rubricStyle', 'showContents', 'chantMode', 'dropCaps', 'verseNumbers',
+  'signOfTheCross', 'signOfTheCrossPlaces', and 'psalmArgumenta'.
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
@@ -118,6 +118,9 @@ export const displayState = reactive({
   verseNumbers: true,
   // Mark with ✠ where the sign of the cross is customarily made.
   signOfTheCross: false,
+  // The places the reader has turned on or off, by key: { gloria_patri: true }.
+  // The rest stay as they start (helpers/signOfTheCross.js).
+  signOfTheCrossPlaces: {},
   // Show a summary beside each psalm's incipit (helpers/psalmArgumenta.js).
   // Set under Readings, not under Display (deviceSettings.js).
   psalmArgumenta: false,
@@ -234,6 +237,19 @@ function parseFontSize(raw) {
   return Math.min(48, Math.max(10, value));
 }
 
+// The saved { place: true or false }, without anything else.
+function parsePlaces(raw) {
+  try {
+    return Object.fromEntries(
+      Object.entries(JSON.parse(raw) || {}).filter(
+        ([, on]) => typeof on === 'boolean'
+      )
+    );
+  } catch {
+    return {};
+  }
+}
+
 export async function loadDisplayPreferences() {
   const [
     theme,
@@ -246,6 +262,7 @@ export async function loadDisplayPreferences() {
     dropCaps,
     verseNumbers,
     signOfTheCross,
+    signOfTheCrossPlaces,
     psalmArgumenta,
   ] = await Promise.all([
     DynamicStorage.getItem('user-theme'),
@@ -258,6 +275,7 @@ export async function loadDisplayPreferences() {
     DynamicStorage.getItem('dropCaps'),
     DynamicStorage.getItem('verseNumbers'),
     DynamicStorage.getItem('signOfTheCross'),
+    DynamicStorage.getItem('signOfTheCrossPlaces'),
     DynamicStorage.getItem('psalmArgumenta'),
   ]);
   displayState.theme = THEME_VALUES.includes(theme) ? theme : 'auto';
@@ -279,6 +297,7 @@ export async function loadDisplayPreferences() {
   );
   displayState.signOfTheCross =
     signOfTheCross === 'true' || signOfTheCross === true;
+  displayState.signOfTheCrossPlaces = parsePlaces(signOfTheCrossPlaces);
   displayState.psalmArgumenta =
     psalmArgumenta === 'true' || psalmArgumenta === true;
   displayState.loaded = true;
@@ -385,6 +404,15 @@ export async function setSignOfTheCross(enabled) {
   await DynamicStorage.setItem(
     'signOfTheCross',
     displayState.signOfTheCross ? 'true' : 'false'
+  );
+}
+
+/** The places turned on or off for it; {} for the usual ones. */
+export async function setSignOfTheCrossPlaces(places) {
+  displayState.signOfTheCrossPlaces = { ...places };
+  await DynamicStorage.setItem(
+    'signOfTheCrossPlaces',
+    JSON.stringify(displayState.signOfTheCrossPlaces)
   );
 }
 
