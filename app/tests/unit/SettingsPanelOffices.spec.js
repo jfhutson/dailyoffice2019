@@ -50,6 +50,22 @@ describe('the office for each of the Additional Readings', () => {
     expect(nested(wrapper)).toEqual([]);
   });
 
+  it('comes right after the readings it is for', async () => {
+    const wrapper = panel({ additional_readings: 'homilies-rule' });
+    await wrapper.find('.setting-row__summary').trigger('click');
+    const shown = wrapper
+      .findAll('.setting-row__nested-title, .is-multiple .setting-option__name')
+      .map((each) => each.text());
+    expect(shown).toEqual([
+      'fathers',
+      'homilies',
+      'Homilies office',
+      'keble',
+      'rule',
+      'Rule office',
+    ]);
+  });
+
   it('is Morning Prayer by default, and changes only its own setting', async () => {
     const wrapper = panel({ additional_readings: 'keble' });
     await wrapper.find('.setting-row__summary').trigger('click');

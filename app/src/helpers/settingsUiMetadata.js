@@ -22,7 +22,7 @@ export const SETTING_CATEGORIES = [
 
 /*
   Settings that refine a choice of another setting: shown inside that
-  setting's open panel, once it has the value they wait for.
+  setting's open panel, under the choice they wait for, once it is made.
 */
 export const NESTED_SETTINGS = {
   matins_homilies_office: { within: 'additional_readings', when: 'homilies' },
@@ -383,18 +383,6 @@ const MULTI_CHOICE_SETTINGS = {
 
 export function isMultiChoice(setting) {
   return Boolean(MULTI_CHOICE_SETTINGS[setting.name]);
-}
-
-/*
-  Whether a nested setting shows, given the value of the setting it is within:
-  that value, or a box it checks, is the choice this one waits for.
-*/
-export function isNestedSettingShown(name, value) {
-  const { within, when } = NESTED_SETTINGS[name];
-  const boxesByValue = MULTI_CHOICE_SETTINGS[within];
-  return boxesByValue
-    ? (boxesByValue[value] || []).includes(when)
-    : value === when;
 }
 
 /*

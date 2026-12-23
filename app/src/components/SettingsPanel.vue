@@ -25,17 +25,19 @@
           @update:open="(open) => toggleOpen(setting.name, open)"
           @change="(value) => onSettingChange(setting, value)"
         >
-          <SettingRow
-            v-for="inner in nestedSettings(setting)"
-            :key="inner.uuid || inner.name"
-            nested
-            :setting="inner"
-            :value="getActiveSettingValue(inner)"
-            :saved="savedSettingName === inner.name"
-            :offline="offlineEditing"
-            :unavailable="offlineUnavailable[inner.name] || []"
-            @change="(value) => onSettingChange(inner, value)"
-          />
+          <template #within="{ option }">
+            <SettingRow
+              v-for="inner in nestedSettings(setting, option)"
+              :key="inner.uuid || inner.name"
+              nested
+              :setting="inner"
+              :value="getActiveSettingValue(inner)"
+              :saved="savedSettingName === inner.name"
+              :offline="offlineEditing"
+              :unavailable="offlineUnavailable[inner.name] || []"
+              @change="(value) => onSettingChange(inner, value)"
+            />
+          </template>
         </SettingRow>
       </div>
     </section>
@@ -48,7 +50,6 @@ import {
   NESTED_SETTINGS,
   SETTING_CATEGORIES,
   createNormalizedApiSetting,
-  isNestedSettingShown,
   matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
 import { toast } from '@/ui/feedback';
@@ -174,11 +175,10 @@ export default {
         ({ name }) => NESTED_SETTINGS[name]?.within === setting.name
       );
     },
-    // Those shown in the setting's open panel, given its current choice.
-    nestedSettings(setting) {
-      const value = this.getActiveSettingValue(setting);
-      return this.settingsWithin(setting).filter(({ name }) =>
-        isNestedSettingShown(name, value)
+    // Those that refine this option of the setting.
+    nestedSettings(setting, option) {
+      return this.settingsWithin(setting).filter(
+        ({ name }) => NESTED_SETTINGS[name].when === option.value
       );
     },
     // While searching, a handful of matches open themselves so the options
