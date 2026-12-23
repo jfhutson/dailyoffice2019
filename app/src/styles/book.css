@@ -123,21 +123,12 @@
   margin-top: 2rem;
 }
 
-:is(#main, .book) .painted-title__source {
-  margin-top: 0.2em;
-  font-size: 0.72em;
-  line-height: 1.35;
-}
-
-:is(#main, .book) .painted-title__source a {
-  color: var(--ink-soft);
+/* A canticle's English name, on the line after, starts at the left too. */
+:is(#main, .book) div:has(> .painted-title h2) + div > h4.subheading {
+  text-align: start;
 }
 
 /* ...and with an argumentum after it, on the title's line */
-:is(#main, .book) .painted-title--followed {
-  margin-inline: auto;
-}
-
 :is(#main, .book) .painted-title--followed h4.subheading {
   display: inline;
 }

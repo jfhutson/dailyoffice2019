@@ -301,6 +301,7 @@ import PointingEditor from '@/components/PointingEditor.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials } from '@/helpers/dropCap';
+import { paintedInitial } from '@/helpers/paintedInitials';
 import { argumentumFor } from '@/helpers/psalmArgumenta';
 import { DynamicStorage } from '@/helpers/storage';
 
@@ -376,6 +377,9 @@ export default {
     // that verse's number is the chant player's "play from here" button.
     dropCapVerse() {
       if (!this.display.dropCaps) return null;
+      // A painted initial is the psalm's only one.
+      const { number, latin_title: title } = this.psalm || {};
+      if (paintedInitial(String(number), title)) return null;
       const first = (this.psalm?.verses || []).find((verse) =>
         this.traditional ? verse.first_half_tle : verse.first_half
       );
