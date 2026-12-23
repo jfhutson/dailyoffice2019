@@ -10,6 +10,7 @@
     >
       <span class="setting-row__title">
         {{ setting.title }}
+        <UiTag v-if="isFamilyOnly(setting)">Family Prayer</UiTag>
         <span
           v-if="isChanged"
           class="setting-row__changed"
@@ -49,6 +50,10 @@
       />
       <p v-if="setting.helpShort" class="setting-row__help">
         {{ setting.helpShort }}
+      </p>
+      <p v-if="setting.note" class="setting-row__help">{{ setting.note }}</p>
+      <p v-if="setting.services" class="setting-row__services">
+        Used in: {{ setting.services.join(' and ') }}
       </p>
 
       <p v-if="offline" class="setting-row__offline-note">
@@ -116,6 +121,7 @@
 
 <script setup>
 import { computed, useId } from 'vue';
+import { isFamilyOnly } from '@/helpers/settingsUiMetadata';
 
 /*
   One setting on the Settings page. Closed, it shows the title and the
@@ -295,6 +301,12 @@ const isChanged = computed(() => {
 .setting-row__help {
   margin-top: var(--space-2);
   font-style: italic;
+}
+
+.setting-row__services {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
 }
 
 /* Options */

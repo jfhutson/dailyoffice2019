@@ -313,7 +313,7 @@ export async function setChantMode(enabled) {
   );
 }
 
-// Audio and chant are reset with the settings for all services
+// Audio and chant are reset with the tabs they are under
 // (helpers/deviceSettings.js).
 export async function resetDisplayPreferences() {
   await Promise.all([

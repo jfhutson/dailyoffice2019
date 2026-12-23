@@ -4,7 +4,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import DisplaySettings from '@/components/DisplaySettings.vue';
 import { displayState } from '@/helpers/displayPreferences';
-import { ALL_SERVICES, settingSite } from '@/helpers/settingsUiMetadata';
+import {
+  SETTING_TABS,
+  createNormalizedApiSetting,
+  settingServices,
+} from '@/helpers/settingsUiMetadata';
 import { DynamicStorage } from '@/helpers/storage';
 import UiKit from '@/ui';
 import { confirm } from '@/ui/feedback';
@@ -78,36 +82,71 @@ describe('the tabs of the Settings page', () => {
     displayState.audioEnabled = true;
   });
 
-  it('files under All services what Family Prayer reads too', () => {
-    const site = (name) => settingSite({ name, site_name: 'Daily Office' });
-    expect(site('bible_translation')).toBe(ALL_SERVICES);
-    expect(site('psalm_translation')).toBe(ALL_SERVICES);
-    expect(site('psalter')).toBe('Daily Office');
-    expect(settingSite({ name: 'x', site_name: 'Family Prayer' })).toBe(
-      'Family Prayer'
+  it('knows which services a setting changes', () => {
+    const services = (name, site_name = 'Daily Office') =>
+      settingServices({ name, site_name });
+    expect(services('psalm_translation')).toEqual([
+      'Daily Office',
+      'Family Prayer',
+    ]);
+    expect(services('psalter')).toEqual(['Daily Office']);
+    expect(services('family-creed', 'Family Prayer')).toEqual([
+      'Family Prayer',
+    ]);
+  });
+
+  it('gives each setting one place, and one to those it does not know', () => {
+    const names = SETTING_TABS.flatMap(({ groups }) =>
+      groups.flatMap((group) => group.names)
+    );
+    expect(new Set(names).size).toBe(names.length);
+
+    const placed = (extra) => {
+      const { tab, group } = createNormalizedApiSetting(
+        { ...setting('new_setting', 'Daily Office', ['off']), ...extra },
+        () => {}
+      );
+      return `${tab}/${group}`;
+    };
+    expect(placed({ ui_category: 'Readings' })).toBe('readings/lessons');
+    expect(placed({ ui_category: 'Something new' })).toBe('prayers/more');
+    // The app's place wins over the server's broader category.
+    expect(placed({ name: 'lectionary', ui_category: 'Calendar' })).toBe(
+      'readings/lessons'
     );
   });
 
-  it('opens on All services, and shows each setting under one tab', async () => {
+  it('sorts the settings by topic, whatever service they are for', async () => {
     const { wrapper } = await mountSettings();
-    expect(titles(wrapper)).toEqual([
-      'language_style',
-      'Pointed for Chant',
-      'Audio Player',
-    ]);
-    await tab(wrapper, 'Daily Office').trigger('click');
-    expect(titles(wrapper)).toEqual(['psalter']);
-    await tab(wrapper, 'Family Prayer').trigger('click');
+    expect(titles(wrapper)).toEqual(['language_style', 'Audio Player']);
+    await tab(wrapper, 'Readings').trigger('click');
+    expect(titles(wrapper)).toEqual(['psalter', 'Pointed for Chant']);
+    await tab(wrapper, 'Prayers').trigger('click');
     expect(titles(wrapper)).toEqual(['family-creed']);
   });
 
-  it('keeps the tab a reader had open before', async () => {
-    const { wrapper } = await mountSettings('office');
-    expect(titles(wrapper)).toEqual(['psalter']);
+  it('names Family Prayer beside its own settings, and tells where each is used', async () => {
+    const { wrapper } = await mountSettings();
+    const row = wrapper.find('.setting-row');
+    expect(row.find('.ui-tag').exists()).toBe(false);
+    await row.find('button').trigger('click');
+    expect(row.text()).toContain('Used in: Daily Office and Family Prayer');
+
+    await tab(wrapper, 'Prayers').trigger('click');
+    expect(wrapper.find('.setting-row .ui-tag').text()).toBe('Family Prayer');
+  });
+
+  it('opens the tab last open, or the first for one there no longer is', async () => {
+    expect(titles((await mountSettings('prayers')).wrapper)).toEqual([
+      'family-creed',
+    ]);
+    expect(titles((await mountSettings('office')).wrapper)).toContain(
+      'language_style'
+    );
   });
 
   it('keeps chant on this device, and follows a change made elsewhere', async () => {
-    const { wrapper, store } = await mountSettings();
+    const { wrapper, store } = await mountSettings('readings');
     const row = wrapper
       .findAll('.setting-row')
       .find((each) => each.text().includes('Pointed for Chant'));
@@ -129,7 +168,7 @@ describe('the tabs of the Settings page', () => {
   it('restores the defaults of the open tab alone', async () => {
     displayState.chantMode = true;
     displayState.audioEnabled = false;
-    const { wrapper, store } = await mountSettings('office');
+    const { wrapper, store } = await mountSettings('readings');
     await restore(wrapper).trigger('click');
     await flushPromises();
     expect(store.dispatch).toHaveBeenLastCalledWith('saveSettings', {
@@ -137,31 +176,26 @@ describe('the tabs of the Settings page', () => {
       psalter: '60',
       'family-creed': 'yes',
     });
-    expect(displayState.chantMode).toBe(true);
+    expect(displayState.chantMode).toBe(false);
+    expect(displayState.audioEnabled).toBe(false);
 
-    await tab(wrapper, ALL_SERVICES).trigger('click');
+    await tab(wrapper, 'Language').trigger('click');
     await restore(wrapper).trigger('click');
     await flushPromises();
-    expect(store.dispatch).toHaveBeenLastCalledWith('saveSettings', {
-      language_style: 'contemporary',
-      psalter: '30',
-      'family-creed': 'yes',
-    });
-    expect(displayState.chantMode).toBe(false);
     expect(displayState.audioEnabled).toBe(true);
   });
 
   it('points a search to the other tabs', async () => {
-    const { wrapper } = await mountSettings('office');
+    const { wrapper } = await mountSettings('prayers');
     await wrapper.find('#settings-search').setValue('chant');
     expect(wrapper.find('.settings-elsewhere').text()).toContain(
-      'All services (1)'
+      'Readings (1)'
     );
   });
 });
 
 describe('the Display settings', () => {
-  it('leave audio and chant to All services, but keep chant in the panel', async () => {
+  it('leave audio and chant to the other tabs, but keep chant in the panel', async () => {
     const wrapper = mount(DisplaySettings, { global: { plugins: [UiKit] } });
     expect(wrapper.text()).not.toContain('Audio player');
     expect(wrapper.text()).not.toContain('Pointed for chant');

@@ -5,28 +5,136 @@ const SETTING_TYPE_DEFAULTS = {
 };
 
 /*
-  Settings are grouped on the Settings page by category, in this order.
-  Unknown categories from the API are shown after these, alphabetically.
+  The tabs of the Settings page (Display, the last, is its own component):
+  what a reader wants to change, not which service it is for. Within a tab,
+  settings follow the order of `names`; under Prayers, that of the service.
+  A setting not named here goes to the group that takes its category.
 */
-export const SETTING_CATEGORIES = [
-  { key: 'Language', label: 'Language & translation' },
-  { key: 'Readings', label: 'Readings & psalms' },
-  { key: 'Prayer', label: 'Prayers' },
-  { key: 'Calendar', label: 'Calendar & seasons' },
-  { key: 'Litany', label: 'The Great Litany' },
-  { key: 'Conclusion', label: 'Closing prayers' },
-  { key: 'Audio', label: 'Audio' },
-  { key: 'More Options', label: 'More options' },
-  { key: 'Expert', label: 'Advanced' },
+export const SETTING_TABS = [
+  {
+    value: 'language',
+    label: 'Language',
+    note: 'The language and translations, and what is read aloud.',
+    groups: [
+      {
+        key: 'language',
+        label: 'Language & translation',
+        categories: ['Language'],
+        names: [
+          'display_language',
+          'language_style',
+          'bible_translation',
+          'psalm_translation',
+          'language_style_for_our_father',
+        ],
+      },
+      {
+        key: 'audio',
+        label: 'Audio',
+        categories: ['Audio'],
+        names: ['audio_player', 'reading_audio', 'family_reading_audio'],
+      },
+    ],
+  },
+  {
+    value: 'readings',
+    label: 'Readings',
+    note: 'Which psalms and lessons are read, and how.',
+    groups: [
+      {
+        key: 'psalms',
+        label: 'Psalms',
+        names: ['psalter', 'psalm_style', 'chant_mode'],
+      },
+      {
+        key: 'lessons',
+        label: 'Lessons',
+        categories: ['Readings'],
+        names: [
+          'reading_cycle',
+          'reading_length',
+          'family_readings',
+          'lectionary',
+          'apocrypha_readings',
+          'reading_headings',
+        ],
+      },
+    ],
+  },
+  {
+    value: 'prayers',
+    label: 'Prayers',
+    note: 'The rest of each service, in the order it is prayed.',
+    groups: [
+      {
+        key: 'opening',
+        label: 'Opening & confession',
+        names: [
+          'family-opening-sentence',
+          'confession',
+          'absolution',
+          'morning_prayer_invitatory',
+        ],
+      },
+      {
+        key: 'prayers',
+        label: 'Canticles, creed & collects',
+        categories: ['Prayer'],
+        names: [
+          'canticle_rotation',
+          'family-creed',
+          'suffrages',
+          'collects',
+          'family_collect',
+          'pandemic_prayers',
+        ],
+      },
+      {
+        key: 'litany',
+        label: 'The Great Litany',
+        categories: ['Litany'],
+        names: ['mp_great_litany', 'ep_great_litany', 'great_litany_ending'],
+      },
+      {
+        key: 'closing',
+        label: 'Closing prayers',
+        categories: ['Conclusion'],
+        names: ['general_thanksgiving', 'chrysostom', 'grace'],
+      },
+      {
+        key: 'seasons',
+        label: 'Seasons & saints',
+        categories: ['Calendar'],
+        names: ['commemoration_info', 'o_antiphons', 'national_holidays'],
+      },
+      // The last group takes whatever no other does.
+      { key: 'more', label: 'More options', names: [] },
+    ],
+  },
 ];
 
-/*
-  The API files every setting under 'Daily Office' or 'Family Prayer'
-  (site_name). These it files under the Daily Office, but Family Prayer reads
-  them too, so the app shows them under a heading of their own.
-*/
-export const ALL_SERVICES = 'All services';
+const GROUPS = SETTING_TABS.flatMap((tab) =>
+  tab.groups.map((group) => ({ ...group, tab: tab.value }))
+);
 
+// Where a setting goes: its tab, its group, and its place in the group.
+function placeSetting(name, category) {
+  const group =
+    GROUPS.find(({ names }) => names.includes(name)) ||
+    GROUPS.find(({ categories }) => categories?.includes(category)) ||
+    GROUPS.at(-1);
+  const place = group.names.indexOf(name);
+  return {
+    tab: group.tab,
+    group: group.key,
+    place: place < 0 ? group.names.length : place,
+  };
+}
+
+export const DAILY_OFFICE = 'Daily Office';
+export const FAMILY_PRAYER = 'Family Prayer';
+
+// The API files these under the Daily Office, but Family Prayer reads them too.
 const SHARED_SETTINGS = [
   'display_language',
   'language_style',
@@ -39,11 +147,12 @@ const SHARED_SETTINGS = [
   'commemoration_info',
 ];
 
-// The services a setting belongs to: ALL_SERVICES, or its site_name.
-export function settingSite(setting) {
+/** The services a setting changes: Daily Office, Family Prayer or both. */
+export function settingServices(setting) {
+  if (setting.services) return setting.services;
   return SHARED_SETTINGS.includes(setting.name)
-    ? ALL_SERVICES
-    : setting.site_name;
+    ? [DAILY_OFFICE, FAMILY_PRAYER]
+    : [setting.site_name].filter(Boolean);
 }
 
 export const SETTINGS_UI_FALLBACK_METADATA = {
@@ -66,7 +175,6 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Language',
     priority: 4,
     keywords: ['psalter', 'coverdale', 'traditional', 'contemporary'],
-    helpShort: 'Family Prayer uses it for its psalms too.',
   },
   language_style_for_our_father: {
     category: 'Language',
@@ -203,7 +311,8 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Audio',
     priority: 40,
     keywords: ['family prayer audio', 'esv'],
-    helpShort: 'Needs Reading Audio, under All services, to be on as well.',
+    helpShort: 'Controls whether scripture content audio is included.',
+    note: 'Works only while Reading Audio is on as well.',
   },
   family_collect: {
     category: 'Prayer',
@@ -294,6 +403,7 @@ export function resolveSettingUiMetadata(setting) {
     priority,
     keywords,
     helpShort,
+    note: fallback.note || '',
   };
 }
 
@@ -304,8 +414,14 @@ export function createNormalizedApiSetting(setting, persist) {
     site: setting.site_name || 'global',
     persist,
     ...metadata,
+    ...placeSetting(setting.name, metadata.category),
     ...setting,
+    services: settingServices(setting),
   };
+}
+
+export function isFamilyOnly({ services }) {
+  return services?.length === 1 && services[0] === FAMILY_PRAYER;
 }
 
 export function buildSettingSearchText(setting) {
@@ -313,6 +429,8 @@ export function buildSettingSearchText(setting) {
     setting.title,
     setting.description,
     setting.helpShort,
+    // Those of Family Prayer alone, which carry its name in the list.
+    isFamilyOnly(setting) ? FAMILY_PRAYER : '',
     ...(setting.keywords || []),
     ...(setting.options || []).flatMap((option) => [
       option.name,
