@@ -8,6 +8,7 @@
     email     email updates sign-up
     feedback  send feedback
     offline   offline downloads and installing the app
+    reminders prayer reminders (the apps only)
     whatsNew  new features, gathered from the site messages
   Each is mounted once in App.vue. Call openPanel('share') to show one.
   A link can open one too: ?panel=offline on any page, or /offline and
@@ -22,6 +23,7 @@ export const panels = reactive({
   email: false,
   feedback: false,
   offline: false,
+  reminders: false,
   whatsNew: false,
 });
 

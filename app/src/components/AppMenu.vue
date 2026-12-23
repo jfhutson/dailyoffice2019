@@ -54,6 +54,7 @@ import { friendlyDate } from '@/offline/format';
 import { pwaState } from '@/offline/pwa';
 import { newWhatsNew, whatsNewState } from '@/helpers/whatsNew';
 import { APP_STORE_URLS } from '@/helpers/appStores';
+import { remindersAvailable } from '@/helpers/reminders';
 
 const route = useRoute();
 const router = useRouter();
@@ -203,6 +204,15 @@ const groups = computed(() => {
           icon: 'mic',
           to: '/voice',
         },
+        ...(remindersAvailable()
+          ? [
+              {
+                label: 'Prayer reminders',
+                icon: 'bell',
+                action: () => openPanel('reminders'),
+              },
+            ]
+          : []),
         {
           label: 'Add to your calendar app',
           icon: 'calendar-plus',
