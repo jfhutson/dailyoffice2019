@@ -10,6 +10,8 @@ import {
   trimmed,
   withAelfricCustomary,
   withCustomarySettings,
+  withMoreCustomarySettings,
+  migratedCustomarySettings,
 } from './aelfricCustomaryFallback';
 
 const option = (value, abbreviation) => ({ value, abbreviation });
@@ -86,25 +88,45 @@ const context = (office, day, settings) => ({
   apiUrl: 'https://api.example/',
 });
 
+// Every part but the Occasional Prayers.
+const CUSTOMARY = Object.fromEntries(
+  [
+    'office_opening_sentence',
+    'morning_prayer_creed',
+    'prayer_for_mission',
+    'midday_collect',
+    'compline_psalms',
+    'compline_reading',
+    'compline_prayers',
+  ].map((name) => [name, 'aelfric'])
+);
+
 describe('Saint Aelfric Customary stand-in: settings', () => {
-  it('adds the switches below Additional Collects, off first, appended to share links', () => {
-    const settings = withCustomarySettings(available);
-    expect(settings.map((s) => s.name)).toEqual([
-      'canticle_rotation',
-      'collects',
-      'saint_aelfric_customary',
-      'aelfric_occasional_prayers',
-      'great_litany_ending',
+  it('adds a setting for each part, off first, appended to share links', () => {
+    const early = withCustomarySettings(available);
+    const settings = withMoreCustomarySettings(early);
+    const added = settings.filter((s) => s.uuid?.startsWith('test-site-'));
+    const order = (name) =>
+      settings.find((s) => s.name === name).setting_string_order;
+    expect(added.map((s) => s.name).sort()).toEqual(
+      [...Object.keys(CUSTOMARY), 'occasional_prayers'].sort()
+    );
+    // Where the two settings before them stood.
+    expect([
+      order('office_opening_sentence'),
+      order('occasional_prayers'),
+    ]).toEqual([30, 31]);
+    expect(added.map((s) => s.setting_string_order).sort()).toEqual([
+      30, 31, 32, 33, 34, 35, 36, 37,
     ]);
-    const toggles = settings.slice(2, 4);
-    expect(toggles.map((s) => s.setting_string_order)).toEqual([30, 31]);
-    expect(toggles[0].order).toBeLessThan(toggles[1].order);
-    for (const toggle of toggles) {
-      expect(toggle.options.map((o) => [o.value, o.abbreviation])).toEqual([
-        ['off', 'A'],
-        ['on', 'B'],
-      ]);
+    for (const { options } of added) {
+      expect(options.map((o) => o.abbreviation)).toEqual(['A', 'B']);
+      expect(options[1].value).toBe('aelfric');
+      expect(options[1].description).toMatch(
+        /^From the <a href="https:\/\/saint-aelfric-customary\.org\/[a-z-]+\/"/
+      );
     }
+    expect(withMoreCustomarySettings(settings)).toHaveLength(settings.length);
   });
 
   it('adds the Customary as the last choice, with a letter not yet used', () => {
@@ -118,13 +140,30 @@ describe('Saint Aelfric Customary stand-in: settings', () => {
     expect(withCustomarySettings(settings)).toEqual(settings);
   });
 
-  it('steps aside once the server has the setting', () => {
+  it('steps aside once the server has the settings', () => {
     const live = [
       ...available,
-      { uuid: 'real', name: 'saint_aelfric_customary', options: [] },
+      { uuid: 'real', name: 'office_opening_sentence', options: [] },
     ];
     expect(serverHasCustomary(live)).toBe(true);
     expect(withCustomarySettings(live)).toBe(live);
+    expect(withMoreCustomarySettings(live)).toBe(live);
+  });
+
+  it('keeps what the one switch held, for those who had it on', () => {
+    const old = (customary, occasional) =>
+      migratedCustomarySettings({
+        psalter: '30',
+        occasional_prayers: 'off',
+        saint_aelfric_customary: customary,
+        aelfric_occasional_prayers: occasional,
+      });
+    const off = { psalter: '30', occasional_prayers: 'off' };
+    expect(old('on', 'off')).toEqual({ ...off, ...CUSTOMARY });
+    expect(old('on', 'on').occasional_prayers).toBe('aelfric');
+    // The second waited for the first.
+    expect(old('off', 'on')).toEqual(off);
+    expect(migratedCustomarySettings(off)).toBeNull();
   });
 });
 
@@ -176,13 +215,13 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
     expect(
       await withAelfricCustomary(
         modules,
-        context('morning_prayer', day, { aelfric_occasional_prayers: 'on' })
+        context('morning_prayer', day, { occasional_prayers: 'off' })
       )
     ).toBeNull();
     const live = {
-      ...context('morning_prayer', day, { saint_aelfric_customary: 'on' }),
+      ...context('morning_prayer', day, CUSTOMARY),
     };
-    live.available = [{ uuid: 'real', name: 'saint_aelfric_customary' }];
+    live.available = [{ uuid: 'real', name: 'office_opening_sentence' }];
     expect(await withAelfricCustomary(modules, live)).toBeNull();
   });
 
@@ -257,7 +296,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
           await withAelfricCustomary(
             modules,
             context('morning_prayer', day, {
-              saint_aelfric_customary: 'on',
+              ...CUSTOMARY,
               collects: 'rotating',
               ...settings,
             })
@@ -283,9 +322,9 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
       'Amen.',
     ];
     expect(by['Additional Collects']).toEqual(collects);
-    const off = await run({ aelfric_occasional_prayers: 'off' });
+    const off = await run({ occasional_prayers: 'off' });
     expect(off['Additional Collects']).toEqual(collects);
-    const on = await run({ aelfric_occasional_prayers: 'on' });
+    const on = await run({ occasional_prayers: 'aelfric' });
     expect(on['Additional Collects']).toEqual([
       ...collects,
       ...[6, 7, 8, 9, 10].flatMap((n) => [
@@ -479,7 +518,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
     ];
     const out = await withAelfricCustomary(
       [{ name: 'Prayers', lines }],
-      context('midday_prayer', day, { saint_aelfric_customary: 'on' })
+      context('midday_prayer', day, CUSTOMARY)
     );
     const result = contents(out[0].lines);
     expect(result.length).toBe(5);
@@ -543,7 +582,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
     const out = await withAelfricCustomary(
       modules,
       context('compline', day, {
-        saint_aelfric_customary: 'on',
+        ...CUSTOMARY,
         bible_translation: 'esv',
       })
     );
@@ -578,7 +617,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
     ];
     const out = await withAelfricCustomary(
       modules,
-      context('compline', day, { saint_aelfric_customary: 'on' })
+      context('compline', day, CUSTOMARY)
     );
     expect(
       contents(out[0].lines).filter((c) => c.startsWith('Psalm '))
@@ -613,7 +652,7 @@ describe('Saint Aelfric Customary stand-in: the Athanasian Creed and the Canticl
     commemoration('Andrew the Apostle', 'HOLY_DAY', 4)
   );
   const both = {
-    saint_aelfric_customary: 'on',
+    ...CUSTOMARY,
     morning_prayer_invitatory: 'aelfric',
   };
 
@@ -629,7 +668,7 @@ describe('Saint Aelfric Customary stand-in: the Athanasian Creed and the Canticl
   });
 
   it('each under its own setting', async () => {
-    const creedOnly = await run(andrew, { saint_aelfric_customary: 'on' });
+    const creedOnly = await run(andrew, { morning_prayer_creed: 'aelfric' });
     expect(creedOnly.Invitatory[0]).toBe('Venite');
     expect(creedOnly["The Apostle's Creed"][0]).toBe('The Athanasian Creed');
     const canticleOnly = await run(andrew, {

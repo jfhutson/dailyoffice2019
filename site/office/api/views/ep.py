@@ -101,7 +101,7 @@ class EPOpeningSentence(Module):
     }
 
     def get_sentence(self):
-        if aelfric_customary.uses_customary(self.office.settings):
+        if aelfric_customary.follows(self.office.settings, "office_opening_sentence"):
             return self.SENTENCES[aelfric_customary.ep_sentence(self.office.date)]
 
         if "Thanksgiving Day" in self.office.date.primary_evening.name:
