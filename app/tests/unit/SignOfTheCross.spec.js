@@ -405,6 +405,21 @@ describe('the places a reader can add', () => {
     }
   });
 
+  it('leaves the usual marks where they were when every place is on', async () => {
+    await setEveryPlace();
+    for (const [text, marked] of [
+      [
+        'The almighty and merciful Lord, Father, Son, and Holy Spirit, bless us and keep us, this night and evermore.',
+        '✠ The almighty and merciful Lord, Father, Son, and Holy Spirit, bless us and keep us, this night and evermore.',
+      ],
+      ['O Lord, open our lips;', 'O Lord, ✠ open our lips;'],
+      ['the resurrection of the body,', 'the resurrection ✠ of the body,'],
+      ['My soul magnifies the Lord, *', '✠ My soul magnifies the Lord, *'],
+    ]) {
+      expect(withCross(text)).toBe(marked);
+    }
+  });
+
   it('leaves a usual place unmarked once turned off', async () => {
     const magnificat = 'My soul magnifies the Lord, *';
     expect(withCross(magnificat)).toBe(`✠ ${magnificat}`);
