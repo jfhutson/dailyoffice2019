@@ -150,13 +150,16 @@ export function isExpired(item, date = new Date()) {
   return !!item.expires && item.expires < dayKey(date);
 }
 
-/** The list as stored: { show, acnaCycle, items }. */
+/** The list as stored: { show, acnaCycle, dioceseCycle, items }. */
 export function normalizeList(value) {
   const items = Array.isArray(value?.items) ? value.items : [];
   return {
     show: value?.show !== false,
     // The ACNA Cycle of Prayer above the list (helpers/acnaCycle.js).
     acnaCycle: value?.acnaCycle === true,
+    // The diocese whose cycle follows it, or '' (helpers/dioceseCycles.js).
+    dioceseCycle:
+      typeof value?.dioceseCycle === 'string' ? value.dioceseCycle : '',
     items: items.map(normalizeItem).filter((item) => item.name),
   };
 }
@@ -228,6 +231,7 @@ function save() {
   intercessions.available = write(STORAGE_KEY, {
     show: intercessions.show,
     acnaCycle: intercessions.acnaCycle,
+    dioceseCycle: intercessions.dioceseCycle,
     items: intercessions.items,
   });
 }
@@ -243,6 +247,12 @@ export function setShowInOffice(show) {
 
 export function setAcnaCycle(show) {
   intercessions.acnaCycle = !!show;
+  save();
+}
+
+/** Pray a diocese's cycle (a key from DIOCESES), or none (''). */
+export function setDioceseCycle(key) {
+  intercessions.dioceseCycle = key || '';
   save();
 }
 

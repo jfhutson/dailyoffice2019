@@ -40,6 +40,38 @@
           >Anglican Church in North America's Cycle of Prayer</a
         >. The current cycle runs to {{ cycleEnds }}.
       </p>
+      <template v-if="dioceseOptions.length > 1">
+        <div class="intercessions-show__row intercessions-show__diocese">
+          <label for="diocese-cycle">Show a diocesan cycle of prayer</label>
+          <UiSelect
+            id="diocese-cycle"
+            :model-value="diocese ? diocese.key : ''"
+            :options="dioceseOptions"
+            @update:model-value="setDioceseCycle"
+          />
+        </div>
+        <p class="intercessions-cycle">
+          <template v-if="!diocese">
+            Congregations, clergy and ministries to pray for in your diocese.
+            Dioceses of the Anglican Church in North America are listed while
+            their published cycles are current.
+          </template>
+          <template v-else>
+            From the
+            <a :href="diocese.source" target="_blank" rel="noopener"
+              >{{ diocese.name }}'s cycle of prayer</a
+            >, with an entry for each {{ diocese.every }}.
+            <template v-if="dioceseCycleOver(diocese)">
+              It ended on {{ longDate(dioceseCycleEnds(diocese)) }}, so nothing
+              is shown until the next one is added here.
+            </template>
+            <template v-else>
+              The current cycle runs to
+              {{ longDate(dioceseCycleEnds(diocese)) }}.
+            </template>
+          </template>
+        </p>
+      </template>
       <p class="intercessions-private">
         <UiIcon name="shield-check" /> Kept on this device only. Nothing is sent
         to the Daily Office.
@@ -398,6 +430,12 @@ import {
   acnaCycleOver,
 } from '@/helpers/acnaCycle';
 import {
+  DIOCESES,
+  dioceseCycleEnds,
+  dioceseCycleOver,
+  findDiocese,
+} from '@/helpers/dioceseCycles';
+import {
   OFFICES,
   WEEKDAYS,
   WEEKDAY_NAMES,
@@ -413,6 +451,7 @@ import {
   removeIntercession,
   restoreIntercession,
   setAcnaCycle,
+  setDioceseCycle,
   setShowInOffice,
   updateIntercession,
 } from '@/helpers/intercessions';
@@ -430,11 +469,16 @@ const dailyOffices = OFFICES.filter((office) => office.group === 'daily');
 const familyOffices = OFFICES.filter((office) => office.group === 'family');
 // Once the cycle is over and no new one has been added, it isn't offered.
 const showCycleSetting = !acnaCycleOver();
-const cycleEnds = acnaCycleEnds().toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
+const cycleEnds = longDate(acnaCycleEnds());
+// Likewise each diocese, except the one already chosen: that one stays, to say
+// why nothing is shown.
+const diocese = computed(() => findDiocese(intercessions.dioceseCycle));
+const dioceseOptions = computed(() => [
+  { value: '', label: 'None' },
+  ...DIOCESES.filter(
+    (d) => !dioceseCycleOver(d) || d.key === intercessions.dioceseCycle
+  ).map((d) => ({ value: d.key, label: d.name })),
+]);
 const editingId = ref(null);
 const importText = ref('');
 
@@ -538,7 +582,11 @@ async function remove(item) {
 function formatDay(key) {
   const [y, m, d] = String(key).split('-').map(Number);
   if (!y) return '';
-  return new Date(y, m - 1, d).toLocaleDateString('en-US', {
+  return longDate(new Date(y, m - 1, d));
+}
+
+function longDate(date) {
+  return date.toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
@@ -603,6 +651,16 @@ function importList() {
   display: flex;
   flex-direction: column;
   gap: var(--space-2, 0.5rem);
+}
+
+.intercessions-show__diocese {
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.intercessions-show__diocese .ui-control {
+  width: auto;
+  max-width: 100%;
 }
 
 .intercessions-cycle {
