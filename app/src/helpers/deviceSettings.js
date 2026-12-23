@@ -14,7 +14,6 @@ import {
 } from '@/helpers/displayPreferences';
 import {
   HYMN_BOOK_URL,
-  TUNE_BOOK_URL,
   officeHymns,
   setShowOfficeHymns,
 } from '@/helpers/officeHymns';
@@ -75,7 +74,7 @@ export const DEVICE_SETTINGS = [
   {
     name: 'office_hymns',
     title: 'Office Hymns',
-    description: `Print the words of the day’s office hymn from <a href="${HYMN_BOOK_URL}" target="_blank" rel="noopener noreferrer">The English Hymnal (1906)</a> where the Prayer Book allows a hymn, in English, with their tunes, to read and to hear, from <a href="${TUNE_BOOK_URL}" target="_blank" rel="noopener noreferrer">the edition with music</a>.`,
+    description: `Include the hymn assigned to each office by <a href="${HYMN_BOOK_URL}" target="_blank" rel="noopener noreferrer">The English Hymnal (1906)</a> where the Prayer Book allows a hymn.`,
     site_name: 'Daily Office',
     category: 'Prayer',
     setting_type: 2,

@@ -8,6 +8,7 @@ import HymnTune from '@/components/HymnTune.vue';
 import OfficeHymn from '@/components/OfficeHymn.vue';
 import { HYMN_TUNES, TUNES_FOR_HYMNS } from '@/data/hymnTunes';
 import { OFFICE_HYMNS } from '@/data/officeHymns';
+import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 import {
   heardNotes,
   hymnTuneFor,
@@ -17,25 +18,51 @@ import {
   tunePageUrl,
   tuneTimeline,
 } from '@/helpers/hymnTunes';
+import { officeHymnFor } from '@/helpers/officeHymns';
 
-const numbers = Object.keys(TUNES_FOR_HYMNS);
+// 124 is only sung from verse 4, which has its own melody.
+const numbers = Object.keys(TUNES_FOR_HYMNS).filter((n) => n !== '124');
 const read = (tune) => abcjs.parseOnly(tuneAbc(tune))[0];
 const tuneWithWords = (id) =>
-  hymnTuneFor(numbers.find((n) => TUNES_FOR_HYMNS[n].tune === id));
+  id === 'solemnisHaecPart2'
+    ? hymnTuneFor(124, 4)
+    : hymnTuneFor(numbers.find((n) => TUNES_FOR_HYMNS[n].tune === id));
 
 describe('the words under the notes', () => {
   it('are there for every office hymn', () => {
-    expect(numbers).toEqual(Object.keys(OFFICE_HYMNS));
+    expect(Object.keys(TUNES_FOR_HYMNS)).toEqual(Object.keys(OFFICE_HYMNS));
   });
+
+  const asPrinted = (words) =>
+    words.map((line) =>
+      line.replace(/-/g, '').replace(/=/g, '-').replace(/~/g, ' ')
+    );
 
   it.each(numbers)('are the first verse of hymn %s', (number) => {
     const { words } = TUNES_FOR_HYMNS[number];
     const verse = [...OFFICE_HYMNS[number].verses[0]];
+    // The tune of 22, a sequence, goes on through its second verse.
+    if (number === '22') verse.push(...OFFICE_HYMNS[number].verses[1]);
     // The tune of 160 repeats the last line.
     if (number === '160') verse[3] = `Light never waning, ${verse[3]}`;
-    expect(
-      words.map((line) => line.replace(/-/g, '').replace(/=/g, '-'))
-    ).toEqual(verse);
+    expect(asPrinted(words)).toEqual(verse);
+  });
+
+  it('are the first verse sung, where only part of a hymn is used', () => {
+    const inPart = SAINTS_DAY_HYMNS.flatMap((day) => [
+      ...Object.values(day),
+      ...Object.values(day.eastertide || {}),
+    ]).filter((hymn) => hymn.verses);
+    expect(inPart.length).toBeGreaterThan(0);
+    for (const { number, verses } of inPart) {
+      const { lines, words } = hymnTuneFor(number, verses[0]);
+      expect(asPrinted(words)).toEqual(
+        OFFICE_HYMNS[number].verses[verses[0] - 1]
+      );
+      expect(lines.map((line) => notesPerSyllable(line).length)).toEqual(
+        words.map((line) => syllablesOf(line).length)
+      );
+    }
   });
 
   it.each(numbers)('have a note for every syllable of hymn %s', (number) => {
@@ -96,8 +123,12 @@ describe('the tunes', () => {
         expect(bars[0].length, `line ${i + 1}`).toBeCloseTo(bars[0].full);
         return;
       }
-      // The book prints one bar of six half notes here.
-      const full = id === 'andernach' && i === 3 ? 6 : bars[0].full;
+      // The book prints bars of six half notes here, over the double bars.
+      const long =
+        id === 'whitehall' ||
+        id === 'rexGlorioseAndernach' ||
+        (id === 'andernach' && i === 3);
+      const full = long ? 6 : bars[0].full;
       const across = (before.length + bars[0].length) / full;
       expect(across, `into line ${i + 1}`).toBeCloseTo(Math.round(across));
     });
@@ -190,6 +221,25 @@ describe('a hymn', () => {
     expect(link.attributes('href')).toBe(tunePageUrl(hymnTuneFor(1)));
     expect(link.attributes('href')).toContain(
       'theenglishhymnal00milfuoft/page/n408/'
+    );
+  });
+
+  it('has the music of the verse it begins with, when used in part', () => {
+    expect(hymnTuneFor(123).lines[0]).toMatch(/^E/);
+    expect(hymnTuneFor(123, 4).lines[0]).toMatch(/^B/);
+    expect(hymnTuneFor(94, 3).name).toBe('Andernach');
+    const wrapper = mount(OfficeHymn, {
+      props: {
+        hymn: officeHymnFor(
+          'morning_prayer',
+          new Date(2026, 3, 25),
+          'Mark the Evangelist'
+        ),
+      },
+      global: { stubs: { UiButton: true } },
+    });
+    expect(wrapper.findComponent(HymnTune).props('tune').words[0]).toBe(
+      'On that fair day of Pas-chal joy'
     );
   });
 

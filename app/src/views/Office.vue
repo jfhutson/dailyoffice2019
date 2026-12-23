@@ -273,7 +273,11 @@ export default {
     // English; see helpers/officeHymns.js.
     hymnFor() {
       if (this.serviceType !== 'office' || !this.isEnglish) return null;
-      return { office: this.office, date: this.calendarDate };
+      const feast =
+        this.office === 'morning_prayer'
+          ? this.card?.primary_feast
+          : this.card?.primary_evening_feast;
+      return { office: this.office, date: this.calendarDate, feast };
     },
     // On a day with two feasts, both.
     feastChoices() {

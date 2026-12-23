@@ -11,10 +11,15 @@ export function tunePageUrl(tune) {
   return `${TUNE_BOOK_URL}/page/n${tune.leaf}/mode/1up`;
 }
 
-/** The tune of a hymn of The English Hymnal, with its first verse, or null. */
-export function hymnTuneFor(number) {
-  const setting = TUNES_FOR_HYMNS[number];
-  return setting ? { ...HYMN_TUNES[setting.tune], words: setting.words } : null;
+/**
+ * The tune of a hymn of The English Hymnal, with the words of a verse, or null.
+ * verse is the first verse sung, for a hymn used in part.
+ */
+export function hymnTuneFor(number, verse = 1) {
+  const setting = { ...TUNES_FOR_HYMNS[number] };
+  if (verse > 1) Object.assign(setting, setting.laterVerses?.[verse]);
+  const { tune, words } = setting;
+  return tune ? { ...HYMN_TUNES[tune], words } : null;
 }
 
 // A line without its marks: fermatas, changes of time, and triplet signs.
@@ -43,7 +48,10 @@ export function heardNotes(lines) {
     });
 }
 
-/** A line of words as syllables: "Be-fore the" → ["Be-", "fore", "the"]. */
+/**
+ * A line of words as syllables: "Be-fore the" → ["Be-", "fore", "the"]. "~"
+ * joins two words sung to one note: "The~e-ter-nal".
+ */
 export function syllablesOf(words) {
   return words.match(/[^\s=-]+[=-]?/g) || [];
 }

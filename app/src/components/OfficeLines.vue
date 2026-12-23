@@ -128,8 +128,9 @@ const props = defineProps({
   // The office's day. When given, the reader's own intercessions are shown
   // after the office's intercessions (see helpers/intercessions.js).
   intercessionsDate: { type: Date, default: null },
-  // The office and its day ({ office, date }), for the office hymn when the
-  // reader has turned hymns on. Left out where there is no office hymn.
+  // The office, its day, and the feast the calendar names for it ({ office,
+  // date, feast }), for the office hymn when the reader has turned hymns on.
+  // Left out where there is no office hymn.
   hymnFor: { type: Object, default: null },
   // The office, as a key from OFFICES in helpers/intercessions.js, so each
   // item shows only in the offices chosen for it.
@@ -151,7 +152,11 @@ const hymnPlaceFor = computed(() => {
 
 const hymn = computed(() =>
   officeHymns.show && props.hymnFor
-    ? officeHymnFor(props.hymnFor.office, props.hymnFor.date)
+    ? officeHymnFor(
+        props.hymnFor.office,
+        props.hymnFor.date,
+        props.hymnFor.feast
+      )
     : null
 );
 
