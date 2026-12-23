@@ -27,6 +27,16 @@ import { OFFICE_HYMNS } from '@/data/officeHymns';
 
 export const STORAGE_KEY = 'officeHymns';
 
+/** The hymn book, scanned at archive.org: the words, and the edition with music. */
+export const HYMN_BOOK_URL = 'https://archive.org/details/englishhymnal00unse';
+export const TUNE_BOOK_URL =
+  'https://archive.org/details/theenglishhymnal00milfuoft';
+
+/** The page of the hymn book where a hymn starts. */
+export function hymnPageUrl(hymn) {
+  return `${HYMN_BOOK_URL}/page/n${hymn.leaf}/mode/1up`;
+}
+
 export const officeHymns = reactive({ show: false });
 
 function readShow() {
@@ -182,7 +192,7 @@ export function officeHymnNumber(office, date) {
   return forWeekday(SEASONS[season].evening, date);
 }
 
-/** The hymn itself: { number, latin, author, translator, verses }, or null. */
+/** The hymn itself: its number and its entry in OFFICE_HYMNS, or null. */
 export function officeHymnFor(office, date) {
   const number = officeHymnNumber(office, date);
   const hymn = number && OFFICE_HYMNS[number];

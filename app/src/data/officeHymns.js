@@ -11,10 +11,13 @@
   Texts follow the 1906 book, verse for verse, with its spelling ("Jesu",
   "honour") and punctuation. Translators are named as the book's Index of
   Authors names them; the book itself prints initials for living translators.
+  leaf is where the hymn starts in the scan at archive.org, as its links count
+  pages (".../page/n20").
 */
 
 export const OFFICE_HYMNS = {
   1: {
+    leaf: 20,
     latin: 'Conditor alme siderum',
     author: '7th cent.',
     translator: 'J. M. Neale',
@@ -58,6 +61,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   2: {
+    leaf: 21,
     latin: 'Verbum supernum prodiens',
     author: 'c. 10th cent.',
     translator: 'Charles Bigg',
@@ -95,6 +99,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   14: {
+    leaf: 30,
     latin: 'Veni, Redemptor gentium',
     author: 'St. Ambrose, 340–97',
     translator: 'J. M. Neale and others',
@@ -150,6 +155,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   17: {
+    leaf: 33,
     latin: 'Christe Redemptor omnium',
     author: '6th cent.',
     translator: 'J. M. Neale',
@@ -199,6 +205,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   18: {
+    leaf: 34,
     latin: 'A solis ortus cardine',
     author: 'Coelius Sedulius, c. 450',
     translator: 'J. Ellerton',
@@ -248,6 +255,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   38: {
+    leaf: 52,
     latin: 'Hostis Herodes impie',
     author: 'C. Sedulius, c. 450',
     translator: 'Percy Dearmer',
@@ -285,6 +293,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   49: {
+    leaf: 62,
     latin: 'Deus Creator omnium',
     author: 'St. Ambrose, 340–97',
     translator: 'Charles Bigg',
@@ -340,6 +349,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   50: {
+    leaf: 63,
     latin: 'Primo dierum omnium',
     author: 'Ascribed to St. Gregory the Great, 6th cent.',
     translator: 'Robert Bridges (Yattendon Hymnal)',
@@ -389,6 +399,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   51: {
+    leaf: 63,
     latin: 'Lucis Creator optime',
     author: '6th cent.',
     translator: 'J. M. Neale',
@@ -426,6 +437,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   52: {
+    leaf: 64,
     latin: 'Splendor paternae gloriae',
     author: 'St. Ambrose, 340–97',
     translator: 'Robert Bridges (Yattendon Hymnal)',
@@ -487,6 +499,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   53: {
+    leaf: 65,
     latin: 'Ales diei nuntius',
     author: 'Prudentius, b. 348',
     translator: 'J. M. Neale',
@@ -524,6 +537,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   54: {
+    leaf: 66,
     latin: 'Nox et tenebrae et nubila',
     author: 'Prudentius, b. 348',
     translator: 'R. Martin Pope',
@@ -561,6 +575,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   55: {
+    leaf: 67,
     latin: 'Lux ecce surgit aurea',
     author: 'Prudentius, b. 348',
     translator: 'R. Martin Pope',
@@ -598,6 +613,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   56: {
+    leaf: 68,
     latin: 'Aeterna caeli gloria',
     author: '6th cent.',
     translator: 'J. M. Neale',
@@ -641,6 +657,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   57: {
+    leaf: 68,
     latin: 'Aurora jam spargit polum',
     author: 'Before 8th cent.',
     translator: 'E. Caswall',
@@ -672,6 +689,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   58: {
+    leaf: 69,
     latin: 'Immense caeli Conditor',
     author: 'c. 6th cent.',
     translator: 'G. Gillett',
@@ -709,6 +727,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   59: {
+    leaf: 70,
     latin: 'Telluris ingens Conditor',
     author: 'c. 6th cent.',
     translator: 'Anon. (1854)',
@@ -746,6 +765,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   60: {
+    leaf: 70,
     latin: 'Caeli Deus sanctissime',
     author: '5th or 6th cent.',
     translator: 'Maurice F. Bell',
@@ -783,6 +803,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   61: {
+    leaf: 71,
     latin: 'Magnae Deus potentiae',
     author: '5th or 6th cent.',
     translator: 'J. M. Neale',
@@ -820,6 +841,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   62: {
+    leaf: 72,
     latin: 'Plasmator hominis, Deus',
     author: 'c. 6th cent.',
     translator: 'J. D. Chambers',
@@ -857,6 +879,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   65: {
+    leaf: 74,
     latin: 'Ex more docti mystico',
     author: 'c. 6th cent.',
     translator: 'J. M. Neale',
@@ -912,6 +935,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   66: {
+    leaf: 75,
     latin: 'Audi benigne Conditor',
     author: 'Ascribed to St. Gregory the Great, 6th cent.',
     translator: 'T. A. Lacey',
@@ -949,6 +973,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   67: {
+    leaf: 76,
     latin: 'Ecce tempus idoneum',
     author: 'Before 12th cent.',
     translator: 'T. A. Lacey',
@@ -986,6 +1011,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   68: {
+    leaf: 76,
     latin: 'Clarum decus jejunii',
     author: 'Ascribed to St. Gregory the Great, 6th cent.',
     translator: 'Maurice F. Bell',
@@ -1023,6 +1049,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   94: {
+    leaf: 96,
     latin: 'Vexilla Regis prodeunt',
     author: 'Bishop Venantius Fortunatus, 530–609',
     translator: 'J. M. Neale',
@@ -1072,6 +1099,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   95: {
+    leaf: 97,
     latin: 'Pange lingua gloriosi proelium certaminis',
     author: 'Bishop Venantius Fortunatus, 530–609',
     translator: 'Percy Dearmer',
@@ -1119,6 +1147,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   123: {
+    leaf: 122,
     latin: 'Aurora lucis rutilat',
     author: '4th or 5th cent.',
     translator: 'T. A. Lacey',
@@ -1168,6 +1197,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   125: {
+    leaf: 124,
     latin: 'Ad cenam Agni providi',
     author: '7th cent.',
     translator: 'J. M. Neale',
@@ -1223,6 +1253,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   141: {
+    leaf: 137,
     latin: 'Aeterne Rex altissime',
     author: 'c. 5th cent.',
     translator: 'J. M. Neale',
@@ -1266,6 +1297,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   142: {
+    leaf: 138,
     latin: 'Tu Christe nostrum gaudium',
     author: 'c. 5th cent.',
     translator: 'Laurence Housman',
@@ -1303,6 +1335,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   150: {
+    leaf: 145,
     latin: 'Jam Christus astra ascenderat',
     author: 'c. 4th cent.',
     translator: 'Percy Dearmer',
@@ -1346,6 +1379,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   151: {
+    leaf: 146,
     latin: 'Beata nobis gaudia',
     author: 'c. 4th cent.',
     translator: 'R. Ellis Roberts',
@@ -1389,6 +1423,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   159: {
+    leaf: 153,
     latin: 'Adesto, sancta Trinitas',
     author: 'c. 10th cent.',
     translator: 'J. M. Neale',
@@ -1426,6 +1461,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   160: {
+    leaf: 153,
     latin: 'O Pater sancte',
     author: 'c. 10th cent.',
     translator: 'Percy Dearmer',
@@ -1457,6 +1493,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   164: {
+    leaf: 157,
     latin: 'O Lux beata Trinitas',
     author: 'St. Ambrose, 340–97',
     translator: 'J. M. Neale',
@@ -1482,6 +1519,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   165: {
+    leaf: 157,
     latin: 'Nocte surgentes',
     author: 'Ascribed to St. Gregory the Great, 6th cent.',
     translator: 'Percy Dearmer',
@@ -1507,6 +1545,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   261: {
+    leaf: 241,
     latin: 'Rector potens, verax Deus',
     author: 'Ascribed to St. Ambrose, 340–97',
     translator: 'J. M. Neale',
@@ -1532,6 +1571,7 @@ export const OFFICE_HYMNS = {
     ],
   },
   264: {
+    leaf: 242,
     latin: 'Te lucis ante terminum',
     author: 'Before 8th cent.',
     translator: 'J. M. Neale',
