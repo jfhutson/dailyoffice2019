@@ -94,6 +94,8 @@ async function play() {
 
 <style scoped>
 .hymn-tune {
+  /* Keep the staff and its button on one page of the book view. */
+  break-inside: avoid;
   max-width: 34rem;
   margin: var(--space-3) auto var(--space-4);
   color: var(--ink);
