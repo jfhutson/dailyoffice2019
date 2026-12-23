@@ -44,7 +44,13 @@ export const SETTING_TABS = [
       {
         key: 'psalms',
         label: 'Psalms',
-        names: ['psalter', 'psalm_style', 'chant_mode', 'psalm_argumenta'],
+        names: [
+          'psalter',
+          'psalm_style',
+          'gloria_patri',
+          'chant_mode',
+          'psalm_argumenta',
+        ],
       },
       {
         key: 'lessons',
@@ -628,7 +634,24 @@ const MULTI_CHOICE_SETTINGS = {
     both: ['evening_prayer', 'compline'],
   },
   additional_readings: everyChoice(['fathers', 'homilies', 'keble', 'rule']),
+  reading_length: {
+    full: [],
+    morning_prayer: ['morning_prayer'],
+    evening_prayer: ['evening_prayer'],
+    abbreviated: ['morning_prayer', 'evening_prayer'],
+  },
+  // reading_length with family_readings (helpers/readingLengths.js).
+  reading_lengths: everyChoice([
+    'morning_prayer',
+    'evening_prayer',
+    'family_prayer',
+  ]),
 };
+
+// The boxes a value of the setting checks.
+export function settingBoxes(settingName, value) {
+  return MULTI_CHOICE_SETTINGS[settingName]?.[value] || [];
+}
 
 export function isMultiChoice(setting) {
   return Boolean(MULTI_CHOICE_SETTINGS[setting.name]);
@@ -651,7 +674,9 @@ export function settingChoices(setting, value) {
   }
   const checked = boxesByValue[value] || [];
   return options
-    .filter(({ value: box }) => boxesByValue[box]?.length === 1)
+    .filter(
+      ({ value: box, hidden }) => !hidden && boxesByValue[box]?.length === 1
+    )
     .map((option) => {
       const selected = checked.includes(option.value);
       const after = selected
