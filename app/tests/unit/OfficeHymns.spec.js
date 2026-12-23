@@ -231,6 +231,37 @@ describe('in the office', () => {
     expect(text).toContain('The English Hymnal (1906), no. 2');
   });
 
+  it.each(['morning_prayer', 'evening_prayer'])(
+    'comes between the collects and the Great Litany at %s',
+    (office) => {
+      setShowOfficeHymns(true);
+      const module = (name, heading) => ({
+        name,
+        lines: [
+          { content: heading, line_type: 'heading' },
+          { content: `Text of ${name}.`, line_type: 'leader' },
+        ],
+      });
+      const text = mount(OfficeLines, {
+        props: {
+          modules: [
+            module('Additional Collects', 'A Collect for Grace'),
+            module('Great Litany', 'The Great Litany'),
+          ],
+          hymnFor: { office, date: d('2026-12-23') },
+        },
+      }).text();
+      const places = [
+        'Text of Additional Collects.',
+        'A hymn or anthem may be sung.',
+        office === 'morning_prayer' ? 'High Word of God' : 'Creator of the',
+        'The Great Litany',
+      ].map((words) => text.indexOf(words));
+      expect(places).not.toContain(-1);
+      expect(places).toEqual([...places].sort((a, b) => a - b));
+    }
+  );
+
   it('adds the Prayer Book rubric at Midday Prayer and Compline', () => {
     setShowOfficeHymns(true);
     const midday = officeText('midday_prayer', '2026-12-17');
