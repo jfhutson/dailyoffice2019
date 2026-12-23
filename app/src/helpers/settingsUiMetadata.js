@@ -106,8 +106,8 @@ export const SETTING_TABS = [
       },
       {
         key: 'prayers',
-        label: 'Creed & collects',
-        categories: ['Prayer'],
+        label: 'Creed, collects & litany',
+        categories: ['Prayer', 'Litany'],
         names: [
           'morning_prayer_creed',
           'family-creed',
@@ -118,14 +118,12 @@ export const SETTING_TABS = [
           'midday_collect',
           'compline_prayers',
           'family_collect',
+          'national_holidays',
           'pandemic_prayers',
+          'mp_great_litany',
+          'ep_great_litany',
+          'great_litany_ending',
         ],
-      },
-      {
-        key: 'litany',
-        label: 'The Great Litany',
-        categories: ['Litany'],
-        names: ['mp_great_litany', 'ep_great_litany', 'great_litany_ending'],
       },
       {
         key: 'closing',
@@ -137,7 +135,7 @@ export const SETTING_TABS = [
         key: 'seasons',
         label: 'Seasons & saints',
         categories: ['Calendar'],
-        names: ['commemoration_info', 'o_antiphons', 'national_holidays'],
+        names: ['commemoration_info', 'o_antiphons'],
       },
       // The last group takes whatever no other does.
       { key: 'more', label: 'More options', names: [] },
@@ -176,6 +174,7 @@ function placeSetting(name, category) {
 
 export const DAILY_OFFICE = 'Daily Office';
 export const FAMILY_PRAYER = 'Family Prayer';
+export const ALL_SERVICES = 'all';
 
 // The API files these under the Daily Office, but Family Prayer reads them too.
 const SHARED_SETTINGS = [
@@ -612,6 +611,8 @@ export function resolveSettingUiMetadata(setting) {
 
 export function createNormalizedApiSetting(setting, persist) {
   const metadata = resolveSettingUiMetadata(setting);
+  const services = settingServices(setting);
+  const familyOnly = services.length === 1 && services[0] === FAMILY_PRAYER;
   return {
     source: 'api',
     site: setting.site_name || 'global',
@@ -619,12 +620,14 @@ export function createNormalizedApiSetting(setting, persist) {
     ...metadata,
     ...placeSetting(setting.name, metadata.category),
     ...setting,
-    services: settingServices(setting),
+    title: familyOnly ? `${setting.title} at ${FAMILY_PRAYER}` : setting.title,
+    services,
   };
 }
 
-export function isFamilyOnly({ services }) {
-  return services?.length === 1 && services[0] === FAMILY_PRAYER;
+/** Whether a service uses the setting, or any does (ALL_SERVICES). */
+export function isUsedIn({ services }, service) {
+  return service === ALL_SERVICES || services.includes(service);
 }
 
 export function buildSettingSearchText(setting) {
@@ -632,8 +635,6 @@ export function buildSettingSearchText(setting) {
     setting.title,
     setting.description,
     setting.helpShort,
-    // Those of Family Prayer alone, which carry its name in the list.
-    isFamilyOnly(setting) ? FAMILY_PRAYER : '',
     ...(setting.keywords || []),
     ...(setting.options || []).flatMap((option) => [
       option.name,
@@ -644,12 +645,27 @@ export function buildSettingSearchText(setting) {
   return sanitizeHtml(pieces.join(' ')).toLowerCase();
 }
 
+// A row of several settings matches when any of them does.
 export function matchesSettingSearch(setting, query) {
   const normalizedQuery = asTrimmedString(query)?.toLowerCase();
   if (!normalizedQuery) {
     return true;
   }
-  return buildSettingSearchText(setting).includes(normalizedQuery);
+  return [setting, ...(setting.parts || [])].some((each) =>
+    buildSettingSearchText(each).includes(normalizedQuery)
+  );
+}
+
+/** The name of the choice the setting has now. */
+export function settingLabel(setting, value) {
+  const match = (setting.options || []).find((o) => o.value === value);
+  return match?.summary || match?.name || '';
+}
+
+export function isSettingChanged(setting, value) {
+  const first = (setting.options || [])[0];
+  const standard = setting.defaultValue ?? first?.value;
+  return Boolean(first) && value !== standard;
 }
 
 // Every choice from a list, by its names joined ("a-c"), or "off".
@@ -673,6 +689,8 @@ const MULTI_CHOICE_SETTINGS = {
   additional_readings: everyChoice(['fathers', 'homilies', 'keble', 'rule']),
   // reading_length with family_readings (helpers/readingLengths.js).
   reading_lengths: everyChoice(['daily_office', 'family_prayer']),
+  // mp_great_litany with ep_great_litany (helpers/combinedSettings.js).
+  great_litany_offices: everyChoice(['morning_prayer', 'evening_prayer']),
 };
 
 // The boxes a value of the setting checks.
