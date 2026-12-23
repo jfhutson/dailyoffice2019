@@ -123,6 +123,17 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 200,
     keywords: ['priest', 'lay', 'deacon'],
   },
+  daily_examen: {
+    category: 'Prayer',
+    priority: 205,
+    keywords: [
+      'examen',
+      'evening prayer',
+      'compline',
+      'confession',
+      'examination of conscience',
+    ],
+  },
   morning_prayer_invitatory: {
     category: 'Prayer',
     priority: 210,
@@ -318,6 +329,56 @@ export function matchesSettingSearch(setting, query) {
     return true;
   }
   return buildSettingSearchText(setting).includes(normalizedQuery);
+}
+
+/*
+  Settings shown as a checkbox for each office rather than one choice from a
+  list. The setting still holds a single value; each is listed here with the
+  boxes it checks. The boxes are the options that check just one.
+*/
+const MULTI_CHOICE_SETTINGS = {
+  daily_examen: {
+    off: [],
+    evening_prayer: ['evening_prayer'],
+    compline: ['compline'],
+    both: ['evening_prayer', 'compline'],
+  },
+};
+
+export function isMultiChoice(setting) {
+  return Boolean(MULTI_CHOICE_SETTINGS[setting.name]);
+}
+
+/*
+  What a reader can pick in a setting: each option, whether it is selected,
+  and the value the setting takes when it is picked (or, for a checkbox,
+  picked or cleared).
+*/
+export function settingChoices(setting, value) {
+  const options = setting.options || [];
+  const boxesByValue = MULTI_CHOICE_SETTINGS[setting.name];
+  if (!boxesByValue) {
+    return options.map((option) => ({
+      option,
+      selected: option.value === value,
+      next: option.value,
+    }));
+  }
+  const checked = boxesByValue[value] || [];
+  return options
+    .filter(({ value: box }) => boxesByValue[box]?.length === 1)
+    .map((option) => {
+      const selected = checked.includes(option.value);
+      const after = selected
+        ? checked.filter((box) => box !== option.value)
+        : [...checked, option.value];
+      const next = Object.keys(boxesByValue).find(
+        (each) =>
+          boxesByValue[each].length === after.length &&
+          boxesByValue[each].every((box) => after.includes(box))
+      );
+      return { option, selected, next };
+    });
 }
 
 export function slugifyLabel(value) {
