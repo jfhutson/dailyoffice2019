@@ -10,14 +10,15 @@
         <h1 class="page-title">
           {{ psalm ? `Psalm ${psalm.number}` : 'Psalm' }}
         </h1>
-        <PsalmTitle
+        <PaintedTitle
           v-if="psalm && psalm.latin_title"
-          :number="psalm.number"
+          :picture="String(psalm.number)"
           :title="psalm.latin_title"
+          title-class="page-lede"
           :followed="Boolean(argumentum)"
         >
           <PsalmArgumentum v-if="argumentum" :argumentum="argumentum" />
-        </PsalmTitle>
+        </PaintedTitle>
       </div>
 
       <Loading v-if="loading" />
@@ -295,9 +296,9 @@ import ChantPlayer from '@/components/ChantPlayer.vue';
 import ChantScore from '@/components/ChantScore.vue';
 import ChantText from '@/components/ChantText.vue';
 import Loading from '@/components/Loading.vue';
+import PaintedTitle from '@/components/PaintedTitle.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
-import PsalmTitle from '@/components/PsalmTitle.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials } from '@/helpers/dropCap';
 import { argumentumFor } from '@/helpers/psalmArgumenta';
@@ -309,9 +310,9 @@ export default {
     ChantScore,
     ChantText,
     Loading,
+    PaintedTitle,
     PointingEditor,
     PsalmArgumentum,
-    PsalmTitle,
   },
   data() {
     return {

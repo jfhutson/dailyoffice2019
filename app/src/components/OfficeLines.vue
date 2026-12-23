@@ -82,6 +82,7 @@ import {
   officeWoodcutLines,
 } from '@/helpers/dropCap';
 import { markCrossLines } from '@/helpers/signOfTheCross';
+import { markPaintedTitles } from '@/helpers/paintedInitials';
 import { markIncipits } from '@/helpers/psalmArgumenta';
 import {
   guessedDropCapLines,
@@ -183,10 +184,12 @@ function withGuesses(opening, lines, name) {
 // creed, confession and run of prayers, a Lombardic one for the rest.
 const shownModules = computed(() => {
   const shown = props.modules.map((module) => {
-    const lines = markIncipits(
-      markCrossLines(
-        module.lines.filter((l) => l.line_type !== 'speaker'),
-        module.name
+    const lines = markPaintedTitles(
+      markIncipits(
+        markCrossLines(
+          module.lines.filter((l) => l.line_type !== 'speaker'),
+          module.name
+        )
       )
     );
     return {

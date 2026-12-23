@@ -185,11 +185,11 @@ describe('showing argumenta', () => {
   it('follows the incipit with a bar, the argumentum and its source', async () => {
     await setPsalmArgumenta(true);
     const wrapper = mount(OfficeLines, { props: { modules: MODULES } });
-    const incipits = wrapper.findAll('.psalm-incipit');
+    const incipits = wrapper.findAll('.painted-title--followed');
     // Psalm 54 has none in the book, so its incipit stands alone.
     expect(incipits).toHaveLength(1);
     expect(incipits[0].text()).toMatch(
-      /^Beatus vir qui non abiit *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
+      /^Beatus vir qui non abiit *\| *That Christ is the Tree of Life\. \(Thomasius\) *Lewis Psalter/
     );
     expect(incipits[0].find('em').text()).toBe(
       'That Christ is the Tree of Life.'
@@ -220,10 +220,8 @@ describe('showing argumenta', () => {
       },
     });
     await flushPromises();
-    // The painted initial is the title's B, so the title is there twice: whole
-    // for screen readers, and without its B beside the picture.
     expect(wrapper.find('.page-lede').text()).toMatch(
-      /^Beatus vir *eatus vir *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
+      /^Beatus vir *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
     );
   });
 });
