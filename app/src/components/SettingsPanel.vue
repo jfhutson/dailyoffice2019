@@ -34,6 +34,7 @@
 import SettingRow from '@/components/SettingRow.vue';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import {
+  FAMILY_PRAYER,
   SETTING_TABS,
   createNormalizedApiSetting,
   matchesSettingSearch,
@@ -56,6 +57,11 @@ export default {
     tab: {
       type: String,
       required: true,
+    },
+    // Only the settings Family Prayer uses, its own and those it shares.
+    familyOnly: {
+      type: Boolean,
+      default: false,
     },
     searchQuery: {
       type: String,
@@ -104,8 +110,10 @@ export default {
         .filter((setting) => setting.tab === this.tab);
     },
     filteredSettings() {
-      return this.normalizedSettings.filter((setting) =>
-        matchesSettingSearch(setting, this.searchQuery)
+      return this.normalizedSettings.filter(
+        (setting) =>
+          (!this.familyOnly || setting.services.includes(FAMILY_PRAYER)) &&
+          matchesSettingSearch(setting, this.searchQuery)
       );
     },
     // The tab's groups that have settings to show, each in its own order;

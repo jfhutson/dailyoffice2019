@@ -58,6 +58,16 @@
         />
       </div>
 
+      <div class="settings-family">
+        <span class="settings-family__label" aria-hidden="true">
+          Only what Family Prayer uses
+        </span>
+        <UiSwitch
+          v-model="familyOnly"
+          label="Show only the settings Family Prayer uses"
+        />
+      </div>
+
       <div class="settings-tabs">
         <UiSegmented
           :model-value="openTab"
@@ -123,6 +133,7 @@
         <SettingsPanel
           :key="`${openTab}-${panelVersion}`"
           :available-settings="availableSettings"
+          :family-only="familyOnly"
           :search-query="searchQuery"
           :show-empty="!(isFiltering && displayMatches)"
           :tab="openTab"
@@ -157,6 +168,7 @@ import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
 import {
+  FAMILY_PRAYER,
   SETTING_TABS,
   createNormalizedApiSetting,
   matchesSettingSearch,
@@ -175,14 +187,18 @@ const TABS = [
   },
 ];
 
-// Every setting under the tabs but Display, whatever keeps it.
-function settingsOf(tab, availableSettings) {
+// Every setting shown under a tab but Display, whatever keeps it.
+function settingsOf(tab, availableSettings, familyOnly) {
   return [...(availableSettings || []), ...DEVICE_SETTINGS]
     .map((setting) => ({
       setting,
       normalized: createNormalizedApiSetting(setting, () => {}),
     }))
-    .filter(({ normalized }) => normalized.tab === tab);
+    .filter(
+      ({ normalized }) =>
+        normalized.tab === tab &&
+        (!familyOnly || normalized.services.includes(FAMILY_PRAYER))
+    );
 }
 
 const DISPLAY_TERMS = [
@@ -225,6 +241,8 @@ export default {
       loading: true,
       openTab: TABS[0].value,
       searchQuery: '',
+      // Leaves out the settings that change nothing in Family Prayer.
+      familyOnly: false,
       lastTrackedSearchTerm: '',
       // Bumped to redraw the settings list after restoring defaults.
       panelVersion: 0,
@@ -275,8 +293,8 @@ export default {
     // While searching, the other tabs that also have matches.
     otherTabMatches() {
       const countFor = (tab) =>
-        settingsOf(tab, this.availableSettings).filter(({ normalized }) =>
-          matchesSettingSearch(normalized, this.searchQuery)
+        settingsOf(tab, this.availableSettings, this.familyOnly).filter(
+          ({ normalized }) => matchesSettingSearch(normalized, this.searchQuery)
         ).length;
       return (
         TABS.map((tab) => ({
@@ -359,13 +377,19 @@ export default {
       const label = this.openTabLabel;
       const ok = await confirm({
         title: `Restore ${label} defaults?`,
-        message: `Every setting under ${label} goes back to its default, for the Daily Office and Family Prayer. The other tabs are not affected.`,
+        message: this.familyOnly
+          ? `The settings Family Prayer uses under ${label} go back to their defaults, also where the Daily Office shares them. The others are not affected.`
+          : `Every setting under ${label} goes back to its default, for the Daily Office and Family Prayer. The other tabs are not affected.`,
         confirmText: 'Restore defaults',
         tone: 'danger',
       });
       if (!ok) return;
       const updated = { ...(this.$store.state.settings || {}) };
-      const settings = settingsOf(this.openTab, this.availableSettings)
+      const settings = settingsOf(
+        this.openTab,
+        this.availableSettings,
+        this.familyOnly
+      )
         .map(({ setting }) => setting)
         .filter((setting) => setting.options?.length);
       for (const setting of settings.filter(({ save }) => !save)) {
@@ -540,6 +564,18 @@ export default {
   font-style: italic;
   text-align: center;
   color: var(--ink-faint);
+}
+
+.settings-family {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-1);
+}
+
+.settings-family__label {
+  color: var(--ink-soft);
 }
 
 .settings-tabs__note {
