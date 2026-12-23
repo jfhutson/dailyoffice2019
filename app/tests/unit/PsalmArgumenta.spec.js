@@ -7,15 +7,13 @@ import DisplaySettings from '@/components/DisplaySettings.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import argumenta from '@/data/psalmArgumenta.json';
 import {
-  ARGUMENTA_SETS,
   displayState,
   loadDisplayPreferences,
   setPsalmArgumenta,
 } from '@/helpers/displayPreferences';
 import {
   ARGUMENTA_SOURCES,
-  argumentaFor,
-  loadArgumenta,
+  argumentumFor,
   markIncipits,
   smallCapsParts,
 } from '@/helpers/psalmArgumenta';
@@ -50,8 +48,7 @@ const MODULES = [
 beforeEach(async () => {
   DynamicStorage.getItem.mockReset().mockResolvedValue(null);
   DynamicStorage.setItem.mockReset().mockResolvedValue();
-  await loadArgumenta();
-  await setPsalmArgumenta('none');
+  await setPsalmArgumenta(false);
 });
 
 describe('the argumenta themselves', () => {
@@ -63,21 +60,16 @@ describe('the argumenta themselves', () => {
     expect(missing).toEqual([10, 54, 115]);
   });
 
-  it('names every source, and offers only sources that exist', () => {
-    const used = new Set(Object.values(argumenta).flatMap(Object.keys));
+  it('gives each a known source, and uses every source', () => {
+    const used = new Set(Object.values(argumenta).map(({ source }) => source));
     expect([...used].sort()).toEqual(Object.keys(ARGUMENTA_SOURCES).sort());
-    for (const { value } of ARGUMENTA_SETS) {
-      if (value !== 'none' && value !== 'all') expect(used).toContain(value);
-    }
   });
 
-  it('is free of footnote marks and empty paragraphs', () => {
-    const text = Object.values(argumenta).flatMap((sources) =>
-      Object.values(sources).flat()
-    );
-    for (const paragraph of text) {
-      expect(paragraph).toMatch(/\S/);
-      expect(paragraph).not.toMatch(/\*|[a-z.,]\d/);
+  it('is a few lines at most, and free of footnote marks', () => {
+    for (const { text } of Object.values(argumenta)) {
+      expect(text).toMatch(/^[A-Z].*\.$/);
+      expect(text.length).toBeLessThanOrEqual(300);
+      expect(text).not.toMatch(/\*|[a-z.,]\d/);
     }
   });
 });
@@ -119,66 +111,60 @@ describe('marking incipits', () => {
   });
 });
 
-describe('choosing argumenta', () => {
-  it('gives none, one set, or all of them', async () => {
-    expect(argumentaFor(1)).toEqual([]);
-    await setPsalmArgumenta('bede');
-    expect(argumentaFor(1).map((entry) => entry.label)).toEqual([
-      'Venerable Bede',
-    ]);
-    await setPsalmArgumenta('all');
-    expect(argumentaFor(1).map((entry) => entry.source)).toEqual([
-      'thomasius',
-      'bede',
-      'arabic',
-    ]);
+describe('turning argumenta on', () => {
+  it('gives one with its source when on, and none when off', async () => {
+    expect(argumentumFor(1)).toBeNull();
+    await setPsalmArgumenta(true);
+    expect(argumentumFor(1)).toEqual({
+      text: 'That CHRIST is the Tree of Life.',
+      source: 'Thomasius',
+    });
+    expect(argumentumFor(54)).toBeNull();
   });
 
-  it('gives Psalm 10 the argumenta of Psalm 9, as the book says', async () => {
-    await setPsalmArgumenta('thomasius');
-    expect(argumentaFor(10)).toEqual(argumentaFor(9));
-    expect(argumentaFor(10)).toHaveLength(1);
+  it('gives the second half of a divided psalm the first half’s', async () => {
+    await setPsalmArgumenta(true);
+    expect(argumentumFor(10)).toEqual(argumentumFor(9));
+    expect(argumentumFor(115)).toEqual(argumentumFor(114));
+    expect(argumentumFor(10)).not.toBeNull();
   });
 
-  it('remembers the choice, and ignores one it does not know', async () => {
-    await setPsalmArgumenta('jerome');
+  it('is remembered, and off unless turned on', async () => {
+    await setPsalmArgumenta(true);
     expect(DynamicStorage.setItem).toHaveBeenCalledWith(
       'psalmArgumenta',
-      'jerome'
+      'true'
     );
-    await setPsalmArgumenta('nobody');
-    expect(displayState.psalmArgumenta).toBe('jerome');
-    DynamicStorage.getItem.mockResolvedValue('nobody');
     await loadDisplayPreferences();
-    expect(displayState.psalmArgumenta).toBe('none');
+    expect(displayState.psalmArgumenta).toBe(false);
+    DynamicStorage.getItem.mockResolvedValue('true');
+    await loadDisplayPreferences();
+    expect(displayState.psalmArgumenta).toBe(true);
   });
 
-  it('can be chosen in the display settings', async () => {
+  it('is a switch in the display settings', async () => {
     const wrapper = mount(DisplaySettings, { global: { plugins: [UiKit] } });
-    await wrapper
-      .find('select[aria-label="Psalm argumenta"]')
-      .setValue('syriac');
-    expect(displayState.psalmArgumenta).toBe('syriac');
+    await wrapper.find('[aria-label="Show psalm argumenta"]').trigger('click');
+    expect(displayState.psalmArgumenta).toBe(true);
   });
 });
 
 describe('showing argumenta', () => {
   it('leaves the office as it was when off', () => {
     const wrapper = mount(OfficeLines, { props: { modules: MODULES } });
-    expect(wrapper.find('.argumenta').exists()).toBe(false);
+    expect(wrapper.find('.argumentum').exists()).toBe(false);
     expect(wrapper.findAll('h4.subheading')).toHaveLength(3);
   });
 
-  it('follows the incipit with a bar and the chosen set', async () => {
-    await setPsalmArgumenta('thomasius');
+  it('follows the incipit with a bar, the argumentum and its source', async () => {
+    await setPsalmArgumenta(true);
     const wrapper = mount(OfficeLines, { props: { modules: MODULES } });
     const incipits = wrapper.findAll('.psalm-incipit');
     // Psalm 54 has none in the book, so its incipit stands alone.
     expect(incipits).toHaveLength(1);
     expect(incipits[0].text()).toMatch(
-      /^Beatus vir qui non abiit *\| *That Christ is the Tree of Life\./
+      /^Beatus vir qui non abiit *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
     );
-    expect(incipits[0].text()).not.toContain('Thomasius');
     expect(wrapper.text()).toContain('Deus, in nomine');
   });
 
@@ -191,16 +177,8 @@ describe('showing argumenta', () => {
     ]);
   });
 
-  it('names each source when showing all', async () => {
-    await setPsalmArgumenta('all');
-    const wrapper = mount(OfficeLines, { props: { modules: MODULES } });
-    expect(
-      wrapper.findAll('.argumenta__source').map((source) => source.text())
-    ).toEqual(['Thomasius.', 'Venerable Bede.', 'Arabic Psalter.']);
-  });
-
   it('shows them on the page of a single psalm', async () => {
-    await setPsalmArgumenta('thomasius');
+    await setPsalmArgumenta(true);
     const data = { number: 1, latin_title: 'Beatus vir', verses: [] };
     const wrapper = mount(Psalm, {
       global: {
@@ -214,7 +192,7 @@ describe('showing argumenta', () => {
     });
     await flushPromises();
     expect(wrapper.find('.page-lede').text()).toMatch(
-      /^Beatus vir *\| *That Christ is the Tree of Life\./
+      /^Beatus vir *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
     );
   });
 });

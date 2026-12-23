@@ -104,20 +104,19 @@
       />
     </section>
 
-    <section class="display-row">
-      <div class="display-row__head">
+    <section class="display-row display-row--inline">
+      <div class="display-row__copy">
         <h3 class="display-row__label">Psalm argumenta</h3>
+        <p class="display-row__hint">
+          An early or medieval summary of each psalm, beside its Latin title.
+          From Neale and Littledale’s Commentary on the Psalms.
+        </p>
       </div>
-      <UiSelect
+      <UiSwitch
         :model-value="state.psalmArgumenta"
-        :options="argumentaSets"
-        aria-label="Psalm argumenta"
+        label="Show psalm argumenta"
         @update:model-value="setPsalmArgumenta"
       />
-      <p class="display-row__hint">
-        Early and medieval summaries of each psalm, beside its Latin title. From
-        Neale and Littledale’s Commentary on the Psalms.
-      </p>
     </section>
 
     <section v-if="showAudio" class="display-row display-row--inline">
@@ -141,7 +140,6 @@
 import { computed } from 'vue';
 import TextSizeControl from '@/components/TextSizeControl.vue';
 import {
-  ARGUMENTA_SETS,
   DEFAULT_FONT_SIZE,
   READING_FONTS,
   RUBRIC_STYLES,
@@ -165,7 +163,6 @@ defineProps({
 
 const themes = THEMES;
 const fonts = READING_FONTS;
-const argumentaSets = ARGUMENTA_SETS;
 const defaultSize = DEFAULT_FONT_SIZE;
 
 const percent = computed(() => fontSizePercent(state.fontSize));
