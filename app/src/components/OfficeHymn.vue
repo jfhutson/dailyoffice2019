@@ -18,8 +18,10 @@
       >
     </p>
     <p class="office-hymn__credit">
-      {{ hymn.author }}; tr. {{ hymn.translator }}. The English Hymnal (1906),
-      no. {{ hymn.number }}.
+      {{ hymn.author }}; tr. {{ hymn.translator }}.
+      <a :href="hymnPageUrl(hymn)" target="_blank" rel="noopener noreferrer"
+        >The English Hymnal (1906), no. {{ hymn.number }}</a
+      >.
     </p>
   </section>
 </template>
@@ -31,6 +33,7 @@
   helpers/officeHymns.js for when it is shown.
 */
 import { computed } from 'vue';
+import { hymnPageUrl } from '@/helpers/officeHymns';
 
 const props = defineProps({
   hymn: { type: Object, required: true },

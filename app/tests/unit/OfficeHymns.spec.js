@@ -1,14 +1,17 @@
 // @vitest-environment jsdom
 
 import { mount } from '@vue/test-utils';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { nextTick } from 'vue';
 
+import OfficeContents from '@/components/OfficeContents.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import { OFFICE_HYMNS } from '@/data/officeHymns';
 import {
   STORAGE_KEY,
   adventSunday,
   easterDay,
+  hymnPageUrl,
   hymnSeason,
   officeHymnNumber,
   officeHymns,
@@ -292,5 +295,80 @@ describe('in the office', () => {
     officeHymns.show = false;
     reloadOfficeHymns();
     expect(officeHymns.show).toBe(true);
+  });
+});
+
+describe('the source of a hymn', () => {
+  it('is a page of the scanned hymn book, in the order of the book', () => {
+    const leaves = Object.values(OFFICE_HYMNS).map((hymn) => hymn.leaf);
+    expect(leaves.every(Number.isInteger)).toBe(true);
+    expect(leaves).toEqual([...leaves].sort((a, b) => a - b));
+  });
+
+  it('is linked from its credit', () => {
+    setShowOfficeHymns(true);
+    const link = mount(OfficeLines, {
+      props: {
+        modules: MODULES.morning_prayer,
+        hymnFor: { office: 'morning_prayer', date: d('2026-12-17') },
+      },
+    }).get('.office-hymn__credit a');
+    expect(link.text()).toBe('The English Hymnal (1906), no. 2');
+    expect(link.attributes('href')).toBe(hymnPageUrl(OFFICE_HYMNS[2]));
+    expect(link.attributes('href')).toContain('englishhymnal00unse/page/n21/');
+  });
+});
+
+describe('the contents in the margin', () => {
+  let page;
+  afterEach(() => page.unmount());
+
+  const entries = () =>
+    page.findAll('.office-contents__link').map((link) => link.text());
+
+  it('lists the hymn in its place while hymns are on', async () => {
+    const heading = (content) => ({ content, line_type: 'heading' });
+    const modules = [
+      { name: 'collects', lines: [heading('The Collects')] },
+      {
+        name: 'intercessions',
+        lines: [heading('Intercessions, Thanksgivings, and Praise')],
+      },
+      { name: 'dismissal', lines: [heading('The Dismissal')] },
+    ];
+    page = mount(
+      {
+        components: { OfficeContents, OfficeLines },
+        setup: () => ({
+          modules,
+          hymnFor: { office: 'morning_prayer', date: d('2026-12-17') },
+        }),
+        template: `<div>
+          <OfficeContents :source="modules" />
+          <div id="main"><OfficeLines :modules="modules" :hymn-for="hymnFor" /></div>
+        </div>`,
+      },
+      { attachTo: document.body }
+    );
+    await nextTick();
+    await nextTick();
+    expect(entries()).toHaveLength(3);
+
+    setShowOfficeHymns(true);
+    await nextTick();
+    await nextTick();
+    await nextTick();
+    expect(entries()).toEqual([
+      'The Collects',
+      'Intercessions, Thanksgivings, and Praise',
+      'HymnHigh Word of God, who once didst come',
+      'The Dismissal',
+    ]);
+    const id = page.get('.office-hymn__title').attributes('id');
+    const hrefs = page
+      .findAll('.office-contents__link')
+      .map((link) => link.attributes('href'));
+    expect(hrefs[2]).toBe(`#${id}`);
+    expect(new Set(hrefs).size).toBe(4);
   });
 });
