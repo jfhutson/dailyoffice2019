@@ -6,7 +6,8 @@
   the place the 2019 Prayer Book allows a hymn:
 
   - Morning and Evening Prayer: "A hymn or anthem may be sung" in
-    Intercessions, Thanksgivings, and Praise.
+    Intercessions, Thanksgivings, and Praise. When the Great Litany takes
+    the place of that section: after the collects, before the Litany.
   - Midday Prayer: "A suitable hymn may be sung" after the opening versicles.
   - Compline: "A suitable hymn may be sung" after the reading.
 
@@ -191,17 +192,25 @@ export function officeHymnFor(office, date) {
 // Where the hymn goes: the heading of its section; the rubric it follows
 // there, where the office text has the Prayer Book's rubric (afterRubric);
 // or, where the text lacks it, the rubric to print with the hymn at the end
-// of the section (rubric).
+// of the section (rubric). without says where it goes, with its rubric, when
+// that section is not in the office.
+const BEFORE_LITANY = {
+  before: 'The Great Litany',
+  rubric: 'A hymn or anthem may be sung.',
+};
+
 const PLACES = {
   morning_prayer: {
     after: 'Intercessions, Thanksgivings, and Praise',
     afterRubric: 'A hymn or anthem may be sung',
     rubric: null,
+    without: BEFORE_LITANY,
   },
   evening_prayer: {
     after: 'Intercessions, Thanksgivings, and Praise',
     afterRubric: 'A hymn or anthem may be sung',
     rubric: null,
+    without: BEFORE_LITANY,
   },
   midday_prayer: {
     after: 'Invitatory',

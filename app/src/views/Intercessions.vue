@@ -26,6 +26,20 @@
           @update:model-value="setShowInOffice"
         />
       </label>
+      <label v-if="showCycleSetting" class="intercessions-show__row">
+        <span>Show the ACNA Cycle of Prayer before them</span>
+        <UiSwitch
+          :model-value="intercessions.acnaCycle"
+          label="Show the ACNA Cycle of Prayer before them"
+          @update:model-value="setAcnaCycle"
+        />
+      </label>
+      <p v-if="showCycleSetting" class="intercessions-cycle">
+        A diocese, province or ministry to pray for each week, from the
+        <a :href="ACNA_CYCLE_URL" target="_blank" rel="noopener"
+          >Anglican Church in North America's Cycle of Prayer</a
+        >. The current cycle runs to {{ cycleEnds }}.
+      </p>
       <p class="intercessions-private">
         <UiIcon name="shield-check" /> Kept on this device only. Nothing is sent
         to the Daily Office.
@@ -379,6 +393,11 @@
 import { computed, nextTick, reactive, ref } from 'vue';
 
 import {
+  ACNA_CYCLE_URL,
+  acnaCycleEnds,
+  acnaCycleOver,
+} from '@/helpers/acnaCycle';
+import {
   OFFICES,
   WEEKDAYS,
   WEEKDAY_NAMES,
@@ -393,6 +412,7 @@ import {
   moveIntercession,
   removeIntercession,
   restoreIntercession,
+  setAcnaCycle,
   setShowInOffice,
   updateIntercession,
 } from '@/helpers/intercessions';
@@ -408,6 +428,13 @@ const form = reactive({
 });
 const dailyOffices = OFFICES.filter((office) => office.group === 'daily');
 const familyOffices = OFFICES.filter((office) => office.group === 'family');
+// Once the cycle is over and no new one has been added, it isn't offered.
+const showCycleSetting = !acnaCycleOver();
+const cycleEnds = acnaCycleEnds().toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
 const editingId = ref(null);
 const importText = ref('');
 
@@ -576,6 +603,12 @@ function importList() {
   display: flex;
   flex-direction: column;
   gap: var(--space-2, 0.5rem);
+}
+
+.intercessions-cycle {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
 }
 
 .intercessions-private {
