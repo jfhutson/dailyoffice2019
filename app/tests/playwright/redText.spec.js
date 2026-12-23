@@ -5,7 +5,7 @@ import { mockApi } from './api';
 const NOT_SAID = {
   heading: '<h2>Venite</h2>',
   incipit: '<h4 class="subheading">Beatus vir</h4>',
-  argumentum: '<span class="argumentum">Of Christ (Thomasius)</span>',
+  argumentum: '<span class="argumentum"><em>Of Christ</em></span>',
   citation: '<h5>Psalm 95:1-7</h5>',
   rubric: '<p class="rubric"><em>All stand.</em></p>',
   verseNumber: '<p><sup class="verse-number">1</sup></p>',
@@ -66,3 +66,16 @@ test('with italic rubrics, nothing is red', async ({ page }) => {
   const found = await colors(page, 'italic');
   expect(Object.keys(found).filter((name) => found[name])).toEqual([]);
 });
+
+for (const [setting, style] of [
+  ['red', 'normal'],
+  ['italic', 'italic'],
+]) {
+  test(`argumenta are ${style} with ${setting} rubrics`, async ({ page }) => {
+    await colors(page, setting);
+    await expect(page.locator('.book .argumentum em')).toHaveCSS(
+      'font-style',
+      style
+    );
+  });
+}
