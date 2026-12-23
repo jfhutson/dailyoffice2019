@@ -81,6 +81,22 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 35,
     keywords: ['apocrypha', 'alternate', 'deuterocanon', 'first lesson'],
   },
+  patristic_readings: {
+    category: 'Readings',
+    priority: 225,
+    keywords: [
+      'patristic',
+      'church fathers',
+      'catena aurea',
+      'commentary',
+      'gospel',
+    ],
+  },
+  rule_of_benedict: {
+    category: 'Readings',
+    priority: 226,
+    keywords: ['benedict', 'benedictine', 'oblate', 'monastic', 'rule'],
+  },
   reading_audio: {
     category: 'Audio',
     priority: 40,

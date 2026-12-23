@@ -50,6 +50,8 @@ BASE_SETTINGS = {
     "reading_length": "full",
     "apocrypha_readings": "appointed",
     "reading_audio": "off",
+    "patristic_readings": "off",
+    "rule_of_benedict": "off",
     "canticle_rotation": "1979",
     "psalm_style": "whole_verse",
     "lectionary": "daily-office-readings",

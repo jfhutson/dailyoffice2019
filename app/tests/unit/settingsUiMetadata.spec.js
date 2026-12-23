@@ -97,3 +97,15 @@ it('places alternate Apocrypha readings in Readings and supports discovery', () 
   expect(matchesSettingSearch(setting, 'deuterocanon')).toBe(true);
   expect(matchesSettingSearch(setting, 'alternate')).toBe(true);
 });
+
+it.each([
+  ['patristic_readings', 'church fathers'],
+  ['rule_of_benedict', 'oblate'],
+])('places %s in Readings and supports discovery', (name, keyword) => {
+  const setting = createNormalizedApiSetting(
+    { name, setting_type: 2, title: name, options: [] },
+    () => Promise.resolve()
+  );
+  expect(setting.category).toBe('Readings');
+  expect(matchesSettingSearch(setting, keyword)).toBe(true);
+});
