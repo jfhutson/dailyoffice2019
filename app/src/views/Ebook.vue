@@ -142,6 +142,7 @@ import { withHistoricLectionaries } from '@/helpers/historicLectionariesFallback
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
 import { withDailyExamen } from '@/helpers/dailyExamenFallback';
 import { withAelfricCustomary } from '@/helpers/aelfricCustomaryFallback';
+import { withAdditionalReadings } from '@/helpers/additionalReadingsFallback';
 import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
 import { keptAlternates } from '@/helpers/feastChoice';
@@ -348,13 +349,19 @@ async function build() {
             paragraphs || data?.modules,
             lectionaryContext
           )) || paragraphs;
+        // helpers/additionalReadingsFallback.js
+        const additional =
+          (await withAdditionalReadings(
+            customary || data?.modules,
+            lectionaryContext
+          )) || customary;
         // helpers/dailyExamenFallback.js
         const modules =
-          withDailyExamen(customary || data?.modules, {
+          withDailyExamen(additional || data?.modules, {
             office: item.serviceType === 'office' ? item.office : null,
             settings,
             available: store.state.availableSettings,
-          }) || customary;
+          }) || additional;
         return modules ? { ...data, modules } : data;
       },
       // Each day opens with its saints' pictures, embedded in the book.
