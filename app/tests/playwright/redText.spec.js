@@ -78,4 +78,23 @@ for (const [setting, style] of [
       style
     );
   });
+
+  test(`so is a psalm page's, with ${setting} rubrics`, async ({ page }) => {
+    await mockApi(page);
+    await page.route('**/psalms/1/', (route) =>
+      route.fulfill({
+        json: { number: 1, latin_title: 'Beatus vir', verses: [] },
+        headers: { 'access-control-allow-origin': '*' },
+      })
+    );
+    await page.addInitScript((value) => {
+      localStorage.setItem('CapacitorStorage.rubricStyle', value);
+      localStorage.setItem('CapacitorStorage.psalmArgumenta', 'true');
+    }, setting);
+    await page.goto('/psalm/1');
+    await expect(page.locator('.page-lede .argumentum em')).toHaveCSS(
+      'font-style',
+      style
+    );
+  });
 }

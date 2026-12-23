@@ -178,6 +178,7 @@ import { withAdditionalReadings } from '@/helpers/additionalReadingsFallback';
 import { withFeastChoice } from '@/helpers/feastChoiceFallback';
 import { withGloriaPatri } from '@/helpers/gloriaPatriFallback';
 import { withEucharistLessons } from '@/helpers/readingLengthFallback';
+import { withOtherIntercessions } from '@/helpers/otherIntercessionsFallback';
 // @ is an alias to /src
 import { defineAsyncComponent } from 'vue';
 import Loading from '@/components/Loading.vue';
@@ -514,7 +515,13 @@ export default {
       this.offlineMiss = false;
       this.networkError = false;
       this.setDocumentTitle();
-      this.modules = data.data.modules;
+      // TEST SITE ONLY (helpers/otherIntercessionsFallback.js).
+      const withRubric = (modules) =>
+        withOtherIntercessions(modules, {
+          office: this.serviceType === 'office' ? this.office : null,
+          settings,
+        });
+      this.modules = withRubric(data.data.modules);
       // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
       // helpers/kjvParagraphsFallback.js, helpers/dailyExamenFallback.js).
       const apiUrl = import.meta.env.VITE_API_URL;
@@ -573,12 +580,13 @@ export default {
         .then((modules) => {
           if (!modules || !current()) return;
           const office = this.serviceType === 'office' ? this.office : null;
-          this.modules =
+          this.modules = withRubric(
             withDailyExamen(modules, {
               office,
               settings,
               available: this.$store.state.availableSettings,
-            }) || modules;
+            }) || modules
+          );
         });
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);

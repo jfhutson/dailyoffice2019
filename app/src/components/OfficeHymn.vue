@@ -85,8 +85,12 @@ const part = computed(() => {
   margin: 0 0 var(--space-3);
   text-align: center;
   font-size: 0.85em;
-  font-style: italic;
   color: var(--ink-soft);
+}
+
+/* On the title itself: the book's paragraphs are set upright. */
+.office-hymn__latin {
+  font-style: italic;
 }
 
 .office-hymn__verse {
