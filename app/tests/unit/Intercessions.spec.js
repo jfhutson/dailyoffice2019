@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import MyIntercessions from '@/components/MyIntercessions.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
+import ShareSettings from '@/components/ShareSettings.vue';
 import {
   ACNA_CYCLE_PRAYER,
   ACNA_CYCLE_URL,
@@ -32,6 +33,7 @@ import {
   setShowInOffice,
   updateIntercession,
 } from '@/helpers/intercessions';
+import { panels } from '@/helpers/panels';
 import UiKit from '@/ui';
 import IntercessionsPage from '@/views/Intercessions.vue';
 
@@ -585,6 +587,38 @@ describe('the ACNA Cycle of Prayer', () => {
     // Turned on earlier, it leaves the office too.
     const office = mountWith(MyIntercessions, { date: new Date() });
     expect(office.text()).not.toContain('ACNA');
+  });
+});
+
+describe('sharing settings', () => {
+  const NOTE = 'Your intercessions are not included.';
+
+  it('leaves the list out of the link, and says so when there is one', async () => {
+    const wrapper = mount(ShareSettings, {
+      global: {
+        plugins: [UiKit],
+        mocks: {
+          $route: { path: '/office/morning_prayer' },
+          $store: {
+            dispatch: () => Promise.resolve(),
+            state: { settings: { psalter: '60' }, settingAbbreviations: [] },
+          },
+        },
+        stubs: {
+          RouterLink: RouterLinkStub,
+          UiSheet: { template: '<div><slot /></div>' },
+        },
+      },
+    });
+    expect(wrapper.text()).not.toContain(NOTE);
+    addIntercession({ name: 'Mom', note: 'surgery' });
+    panels.share = true;
+    await vi.waitFor(() =>
+      expect(wrapper.get('input').element.value).toContain('psalter=60')
+    );
+    expect(wrapper.text()).toContain(NOTE);
+    expect(wrapper.get('input').element.value).not.toMatch(/Mom|surgery/);
+    panels.share = false;
   });
 });
 

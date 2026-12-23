@@ -223,11 +223,12 @@ const groups = ['Daily Office', 'Family Prayer'].map((name) => ({
 const chosen = ref(['office/morning_prayer', 'office/evening_prayer']);
 
 // My intercessions (helpers/intercessions.js): offered when the list has an
-// item still prayed for, and ticked when the office shows the list.
+// item still prayed for, but only put in when the reader ticks it, since a
+// book may be passed on.
 const hasIntercessions = computed(() =>
   intercessions.items.some((item) => !item.answered && !isExpired(item))
 );
-const withIntercessions = ref(intercessions.show);
+const withIntercessions = ref(false);
 
 const plannedCount = computed(
   () => (season.value?.days.length || 0) * chosen.value.length

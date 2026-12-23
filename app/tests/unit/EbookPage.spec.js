@@ -3,6 +3,10 @@ import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it, vi } from 'vitest';
 import { createStore } from 'vuex';
 import Ebook from '../../src/views/Ebook.vue';
+import {
+  addIntercession,
+  removeIntercession,
+} from '../../src/helpers/intercessions';
 import UiKit from '../../src/ui';
 import { displayState } from '../../src/helpers/displayPreferences';
 import { calendarMonth } from './ebookCalendar';
@@ -163,6 +167,21 @@ describe('the e-book page', () => {
       /Couldn't download (Morning|Evening) Prayer for/
     );
     expect(wrapper.text()).toContain('Make the e-book');
+  });
+});
+
+describe('my intercessions', () => {
+  it('are left out unless the reader ticks the box', async () => {
+    getMock.mockReset();
+    getMock.mockImplementation(api);
+    const mom = addIntercession({ name: 'Mom' });
+    const wrapper = mountPage();
+    await flushPromises();
+    const include = wrapper
+      .findAll('fieldset')
+      .find((fieldset) => fieldset.text().includes('Include my list'));
+    expect(include.get('input').element.checked).toBe(false);
+    removeIntercession(mom.id);
   });
 });
 
