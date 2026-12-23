@@ -22,7 +22,7 @@ const OPTIONS = [
   [
     'After each psalm',
     'each',
-    'After every psalm, and after each section of Psalm 119',
+    'After every psalm, and after each section of Psalm 119, as in the <a href="https://saint-aelfric-customary.org/table-of-contents/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>',
   ],
 ];
 const GLORIA = /^(Glory be to the Father|Gloria al Padre|但願榮耀歸於聖父)/;
