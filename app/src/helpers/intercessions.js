@@ -20,6 +20,9 @@
 import { reactive } from 'vue';
 
 export const STORAGE_KEY = 'myIntercessions';
+export const NAME_LIMIT = 120;
+// Long enough for a whole prayer.
+export const NOTE_LIMIT = 4000;
 export const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 export const WEEKDAY_NAMES = [
   'Sunday',
@@ -124,10 +127,10 @@ export function normalizeItem(item) {
     id: typeof item?.id === 'string' && item.id ? item.id : newId(),
     name: String(item?.name || '')
       .trim()
-      .slice(0, 120),
+      .slice(0, NAME_LIMIT),
     note: String(item?.note || '')
       .trim()
-      .slice(0, 1000),
+      .slice(0, NOTE_LIMIT),
     days: days.length === 7 ? [] : days,
     offices: offices.length === OFFICE_KEYS.length ? [] : offices,
     answer: String(item?.answer || '')
@@ -256,8 +259,30 @@ export function updateIntercession(id, fields) {
   return item;
 }
 
+/**
+ * Add several items at once, skipping ones already here (same id). Returns
+ * the items added.
+ */
+export function addIntercessions(list) {
+  const have = new Set(intercessions.items.map((item) => item.id));
+  const added = list.map(normalizeItem).filter((item) => {
+    if (!item.name || have.has(item.id)) return false;
+    have.add(item.id);
+    return true;
+  });
+  intercessions.items = [...intercessions.items, ...added];
+  save();
+  return added;
+}
+
 export function removeIntercession(id) {
-  intercessions.items = intercessions.items.filter((item) => item.id !== id);
+  removeIntercessions([id]);
+}
+
+export function removeIntercessions(ids) {
+  intercessions.items = intercessions.items.filter(
+    (item) => !ids.includes(item.id)
+  );
   save();
 }
 
@@ -313,12 +338,7 @@ export function importIntercessions(text) {
   if (!parsed || !Array.isArray(parsed.items)) {
     throw new Error("That isn't a copied list.");
   }
-  const incoming = normalizeList(parsed).items;
-  const have = new Set(intercessions.items.map((item) => item.id));
-  const added = incoming.filter((item) => !have.has(item.id));
-  intercessions.items = [...intercessions.items, ...added];
-  save();
-  return added.length;
+  return addIntercessions(parsed.items).length;
 }
 
 // Keep other open tabs in step.
