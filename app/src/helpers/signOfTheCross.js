@@ -195,8 +195,9 @@ export const PLACE_GROUPS = [
         key: 'trinity',
         label: 'Other places that name the Trinity',
         hint: 'The Phos hilaron, some canticles, and the Great Litany.',
+        // Not Compline's blessing, a place of its own.
         rules: [
-          /(?:the )?Father, (?:the )?Son,? and (?:the )?Holy (?:Spirit|Ghost)/,
+          /(?<!merciful Lord, )(?:the )?Father, (?:the )?Son,? and (?:the )?Holy (?:Spirit|Ghost)/,
           /^O holy, blessed,? and glorious Trinity/,
         ],
       },
