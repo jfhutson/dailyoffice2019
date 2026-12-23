@@ -102,7 +102,7 @@ export const SETTING_TABS = [
       {
         key: 'canticles',
         label: 'Canticles & hymns',
-        names: ['canticle_rotation', 'office_hymns'],
+        names: ['canticle_rotation', 'office_hymns', 'hymn_music'],
       },
       {
         key: 'prayers',
@@ -150,6 +150,7 @@ export const SETTING_TABS = [
   setting's open panel, under the choice they wait for, once it is made.
 */
 export const NESTED_SETTINGS = {
+  hymn_music: { within: 'office_hymns', when: 'on' },
   matins_homilies_office: { within: 'additional_readings', when: 'homilies' },
   christian_year_office: { within: 'additional_readings', when: 'keble' },
   rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
