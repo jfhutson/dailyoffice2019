@@ -315,13 +315,13 @@ describe('1979 lectionary stand-in', () => {
   });
 
   it('appoints the supplementary Midday readings', () => {
-    expect(middayPassages(date(2026, 12, 17))).toEqual(['II Esdras 2:48-3:36']);
-    expect(middayPassages(date(2026, 12, 31))).toEqual([
-      'Luke 2:1-21',
-      'II Esdras 7:1-18',
-    ]);
+    expect(middayPassages(date(2026, 12, 17))).toEqual(['Isaiah 29:13-30:17']);
+    expect(middayPassages(date(2027, 3, 27))).toEqual([
+      'Zechariah 12:10-14',
+      'Deuteronomy 20',
+    ]); // Holy Saturday
     expect(middayPassages(date(2026, 12, 20))).toEqual([]); // Sunday
-    expect(middayPassages(date(2028, 2, 14))).toEqual([]); // 6 Epiphany
+    expect(middayPassages(date(2026, 12, 21))).toEqual([]); // 4 Advent
   });
 
   it('announces the Apocrypha read at Midday', () => {
@@ -358,6 +358,10 @@ describe('1979 lectionary stand-in', () => {
       'Song of Songs 1:1-2:3',
       'Song of Songs 2:5-7',
       'Song of Songs 3:1',
+    ]);
+    expect(citationParts('Amos 1:1-5, 13-2:8')).toEqual([
+      'Amos 1:1-5',
+      'Amos 1:13-2:8',
     ]);
     expect(citationParts('Philemon 1-7, 10')).toEqual([
       'Philemon 1-7',
@@ -402,17 +406,17 @@ describe('1979 lectionary stand-in', () => {
     };
     const swapped = await withLectionary1979(modules, {
       office: 'midday_prayer',
-      date: new Date(2026, 11, 17),
+      date: new Date(2027, 0, 18),
       settings: { ...settings, bible_translation: 'esv' },
       apiUrl: 'https://api.example/',
       available: [],
     });
     expect(fetch).toHaveBeenCalledWith(
-      'https://api.example/api/v1/bible/II%20Esdras%202%3A48-3%3A36/esv_xml'
+      'https://api.example/api/v1/bible/II%20Esdras%201%3A24-2%3A14/esv_xml'
     );
     const lines = swapped[1].lines.map((l) => l.content);
     expect(lines[0]).toBe('The Reading');
-    expect(lines[1]).toBe('II Esdras 2:48-3:36');
+    expect(lines[1]).toBe('II Esdras 1:24-2:14');
     expect(lines).toContain('<p>The second book of the prophet Ezra</p>');
     expect(lines).toContain('Here ends the Reading.');
     vi.unstubAllGlobals();
@@ -427,7 +431,7 @@ describe('1979 lectionary stand-in', () => {
     expect(
       await withLectionary1979(modules, {
         office: 'midday_prayer',
-        date: new Date(2026, 11, 17),
+        date: new Date(2027, 0, 18),
         settings: { ...settings, midday_prayer_lectionary: '2019' },
         available: [],
       })
@@ -506,10 +510,10 @@ describe('1979 lectionary stand-in', () => {
       options(new Date(2026, 11, 31), 'aelfric-supplement')
     );
     expect(blank[0].lines[2].content).toBe('MALACHI 1:11');
-    // So does the 1979 supplement without a reading (6 Epiphany 2028).
+    // So does the 1979 supplement without a reading (Monday of 4 Advent).
     const none1979 = await withLectionary1979(
       modules,
-      options(new Date(2028, 1, 14), '1979-supplement')
+      options(new Date(2026, 11, 21), '1979-supplement')
     );
     expect(none1979[0].lines[2].content).toBe('2 CORINTHIANS 5:17-18');
   });

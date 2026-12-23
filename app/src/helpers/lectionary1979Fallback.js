@@ -846,8 +846,9 @@ export function citationParts(passageText) {
   const [, book, rest] = passageText.match(/^(.*?[A-Za-z])\s+(\d.*)$/);
   let chapter = null;
   return rest.split(/,\s*/).map((piece) => {
+    // "13-2:8" after "1:1-5" begins in chapter 1.
     const text =
-      !piece.includes(':') && chapter ? `${chapter}:${piece}` : piece;
+      chapter && !/^\d+:/.test(piece) ? `${chapter}:${piece}` : piece;
     const chapters = [...piece.matchAll(/(\d+):/g)];
     if (chapters.length) chapter = chapters[chapters.length - 1][1];
     return `${book} ${text}`;
@@ -1136,7 +1137,7 @@ const MIDDAY = new Map(
 
 /*
   The supplementary Midday passages for the day (office/lectionary_1979.py
-  midday), or none: Sundays and the weeks some years skip have none.
+  midday), or none: Sundays and some days that not every year reaches have none.
 */
 export function middayPassages(date) {
   const [key] = temporalKeys(date);
