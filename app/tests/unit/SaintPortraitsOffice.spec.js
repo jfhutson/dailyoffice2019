@@ -53,22 +53,32 @@ describe('saint pictures on the office pages', () => {
   });
 });
 
-describe('wide saint pictures', () => {
-  it('gives a picture wider than it is tall a wider box', async () => {
+describe('the size of a saint picture', () => {
+  async function load(naturalWidth, naturalHeight) {
     const wrapper = card([thomas, monday]);
     const img = wrapper.find('.saint-portraits img');
-    Object.defineProperty(img.element, 'naturalWidth', { value: 960 });
-    Object.defineProperty(img.element, 'naturalHeight', { value: 600 });
+    Object.defineProperty(img.element, 'naturalWidth', { value: naturalWidth });
+    Object.defineProperty(img.element, 'naturalHeight', {
+      value: naturalHeight,
+    });
     await img.trigger('load');
-    expect(wrapper.find('.saint-portraits__figure--wide').exists()).toBe(true);
+    const figure = wrapper.find('.saint-portraits__figure').element;
+    return {
+      width: Number(figure.style.getPropertyValue('--picture-width')),
+      classes: wrapper.find('.saint-portraits').classes(),
+    };
+  }
+
+  it('gives a picture much wider than it is tall more room', async () => {
+    const { width, classes } = await load(960, 437);
+    expect(width).toBeGreaterThan(28);
+    expect(classes).toContain('saint-portraits--panorama');
   });
 
-  it('keeps a portrait in the narrow box', async () => {
-    const wrapper = card([thomas, monday]);
-    const img = wrapper.find('.saint-portraits img');
-    Object.defineProperty(img.element, 'naturalWidth', { value: 600 });
-    Object.defineProperty(img.element, 'naturalHeight', { value: 900 });
-    await img.trigger('load');
-    expect(wrapper.find('.saint-portraits__figure--wide').exists()).toBe(false);
+  it('keeps a portrait small, beside the text', async () => {
+    const { width, classes } = await load(600, 800);
+    expect(width).toBe(6.75);
+    expect(classes).not.toContain('saint-portraits--panorama');
+    expect(classes).not.toContain('saint-portraits--wide');
   });
 });

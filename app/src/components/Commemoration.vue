@@ -120,4 +120,21 @@ export default {
   max-width: 45%;
   margin: 0.3em 0 0.3em 0.9em;
 }
+
+/* A picture too wide to be made out in that space goes above the name. */
+.commemoration__portraits.saint-portraits--panorama {
+  float: none;
+  justify-content: center;
+  max-width: none;
+  margin: 0.3em 0 0.6em;
+}
+
+@media (max-width: 559px) {
+  .commemoration__portraits.saint-portraits--wide {
+    float: none;
+    justify-content: center;
+    max-width: none;
+    margin: 0.3em 0 0.6em;
+  }
+}
 </style>
