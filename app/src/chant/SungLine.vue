@@ -28,6 +28,7 @@
             passing: s.optional,
             reciting: s.recite,
             singing: s.singing,
+            'verse-asterisk': s.asterisk,
           }"
           >{{ withCross(s) }}</span
         >
@@ -60,11 +61,16 @@ const pieces = computed(() => {
     });
     pos = m.end;
   }
+  // The asterisk is not said, so it is a piece of its own (see VerseText.vue).
+  const end = content.length;
+  const words = content.slice(pos).replace(/ \*$/, '\u00a0*');
+  const asterisk = words.endsWith('*') ? 1 : 0;
   items.push({
-    text: content.slice(pos).replace(/ \*$/, '\u00a0*'),
+    text: asterisk ? words.slice(0, -1) : words,
     start: pos,
-    end: content.length,
+    end: end - asterisk,
   });
+  if (asterisk) items.push({ text: '*', start: end - 1, end, asterisk: true });
   return items;
 });
 const segments = computed(() => {

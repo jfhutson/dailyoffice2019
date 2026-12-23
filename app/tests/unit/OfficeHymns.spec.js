@@ -1,15 +1,20 @@
 // @vitest-environment jsdom
 
 import { mount } from '@vue/test-utils';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { nextTick } from 'vue';
 
+import OfficeContents from '@/components/OfficeContents.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import { OFFICE_HYMNS } from '@/data/officeHymns';
+import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 import {
   STORAGE_KEY,
   adventSunday,
   easterDay,
+  hymnPageUrl,
   hymnSeason,
+  officeHymnFor,
   officeHymnNumber,
   officeHymns,
   reloadOfficeHymns,
@@ -144,11 +149,161 @@ describe('the hymn for each office', () => {
   it('keeps each hymn whole: verses of even length, ending in a doxology', () => {
     for (const [number, hymn] of Object.entries(OFFICE_HYMNS)) {
       expect(hymn.verses.length, number).toBeGreaterThan(1);
+      expect(hymn.latin && hymn.author && hymn.translator, number).toBeTruthy();
+      // A sequence: its verses lengthen in pairs, with no doxology.
+      if (number === '22') continue;
       const lines = hymn.verses[0].length;
       for (const verse of hymn.verses) expect(verse.length, number).toBe(lines);
+      // The book prints no Amen after the hymns of Saint Mary Magdalene.
+      if (number === '230' || number === '231') continue;
       expect(hymn.verses.at(-1).at(-1), number).toMatch(/Amen\.$/);
-      expect(hymn.latin && hymn.author && hymn.translator, number).toBeTruthy();
     }
+  });
+});
+
+describe("the hymns of saints' days", () => {
+  const morning = (iso, feast) =>
+    officeHymnNumber('morning_prayer', d(iso), feast);
+  const evening = (iso, feast) =>
+    officeHymnNumber('evening_prayer', d(iso), feast);
+
+  // The holy days of 2026 as the app's calendar names them, with the hymns of
+  // the eve, the morning, and the evening.
+  it.each([
+    ['2026-01-19', 'Confession of Peter the Apostle', 174, 175, 176],
+    ['2026-01-26', 'Conversion of Paul the Apostle', 174, 175, 176],
+    [
+      '2026-02-02',
+      'The Presentation of Our Lord Jesus Christ in the Temple (Candlemas)',
+      208,
+      214,
+      22,
+    ],
+    ['2026-02-24', 'Matthias the Apostle', 174, 175, 176],
+    [
+      '2026-03-19',
+      'Joseph, Husband of the Virgin Mary and Guardian of Jesus',
+      188,
+      188,
+      189,
+    ],
+    [
+      '2026-03-25',
+      'The Annunciation of our Lord Jesus Christ to the Virgin Mary',
+      213,
+      214,
+      213,
+    ],
+    ['2026-04-25', 'Mark the Evangelist', 123, 124, 124],
+    ['2026-05-01', 'Philip and James, Apostles', 123, 124, 124],
+    [
+      '2026-06-01',
+      'The Visitation of the Virgin Mary to Elizabeth and Zechariah',
+      228,
+      229,
+      228,
+    ],
+    ['2026-06-11', 'Barnabas the Apostle', 174, 175, 176],
+    ['2026-06-24', 'The Nativity of John the Baptist', 223, 224, 223],
+    ['2026-06-29', 'Peter and Paul, Apostles', 226, 175, 226],
+    ['2026-07-22', 'Mary Magdalene', 230, 231, 231],
+    ['2026-07-25', 'James the Elder, Apostle', 174, 175, 176],
+    [
+      '2026-08-06',
+      'The Transfiguration of Our Lord Jesus Christ',
+      233,
+      234,
+      233,
+    ],
+    [
+      '2026-08-15',
+      'The Virgin Mary, Mother of our Lord Jesus Christ',
+      213,
+      214,
+      213,
+    ],
+    ['2026-08-24', 'Bartholomew the Apostle', 174, 175, 176],
+    ['2026-09-14', 'Holy Cross Day', 94, 95, 96],
+    ['2026-09-21', 'Matthew, Apostle and Evangelist', 174, 175, 176],
+    ['2026-09-29', 'Holy Michael and All Angels', 241, 242, 241],
+    ['2026-10-19', 'Luke the Evangelist and Companion of Paul', 174, 175, 176],
+    [
+      '2026-10-23',
+      'James of Jerusalem, Bishop and Martyr, Brother of our Lord',
+      180,
+      180,
+      181,
+    ],
+    ['2026-10-28', 'Simon and Jude, Apostles', 174, 175, 176],
+    ['2026-11-01', "All Saints' Day", 249, 249, 249],
+    ['2026-11-30', 'Andrew the Apostle', 174, 175, 176],
+    ['2026-12-21', 'Thomas the Apostle', 174, 175, 176],
+    ['2026-12-26', 'Stephen, Deacon and Martyr', 31, 180, 31],
+    ['2026-12-28', 'John, Apostle and Evangelist', 174, 175, 176],
+    ['2026-12-29', 'The Holy Innocents', 182, 182, 183],
+  ])('%s: %s', (iso, feast, eve, inMorning, inEvening) => {
+    const before = d(iso);
+    before.setDate(before.getDate() - 1);
+    expect(officeHymnNumber('evening_prayer', before, `Eve of ${feast}`)).toBe(
+      eve
+    );
+    expect(morning(iso, feast)).toBe(inMorning);
+    expect(evening(iso, feast)).toBe(inEvening);
+  });
+
+  it("give way to the season's on other days, and to a Sunday", () => {
+    expect(evening('2026-11-29', 'The First Sunday in Advent')).toBe(1);
+    expect(morning('2026-11-30', undefined)).toBe(2);
+    expect(
+      evening(
+        '2026-12-24',
+        'Eve of The Nativity of our Lord Jesus Christ: Christmas Day'
+      )
+    ).toBe(14);
+    expect(
+      morning(
+        '2026-02-15',
+        'The Last Sunday of Epiphany: Transfiguration, or Quinquagesima'
+      )
+    ).toBe(50);
+    expect(
+      morning('2027-01-01', 'The Circumcision and Holy Name of our Lord')
+    ).toBe(17);
+  });
+
+  it('leave Midday Prayer and Compline their own hymns', () => {
+    const day = [d('2026-11-30'), 'Andrew the Apostle'];
+    expect(officeHymnNumber('midday_prayer', ...day)).toBe(261);
+    expect(officeHymnNumber('compline', ...day)).toBe(264);
+  });
+
+  it('have words for every hymn and verse the table names', () => {
+    const hymns = SAINTS_DAY_HYMNS.flatMap((day) => [
+      day,
+      ...(day.eastertide ? [day.eastertide] : []),
+    ]).flatMap(({ eve, morning: m, evening: e }) => [eve, m, e]);
+    for (const hymn of hymns) {
+      const words = OFFICE_HYMNS[hymn.number ?? hymn];
+      expect(words, JSON.stringify(hymn)).toBeTruthy();
+      for (const n of hymn.verses || [])
+        expect(words.verses[n - 1]).toBeTruthy();
+    }
+  });
+
+  it('are cut to the verses the book appoints, with their numbers', () => {
+    const hymn = officeHymnFor(
+      'morning_prayer',
+      d('2026-12-29'),
+      'The Holy Innocents'
+    );
+    expect(hymn.verseNumbers).toEqual([1, 4, 5]);
+    expect(hymn.verses.map(([first]) => first)).toEqual([
+      'The merits of the Saints,',
+      'What tongue may here declare,',
+      'To thee, O Lord most high,',
+    ]);
+    // The hymn itself is left whole.
+    expect(OFFICE_HYMNS[182].verses).toHaveLength(5);
   });
 });
 
@@ -292,5 +447,113 @@ describe('in the office', () => {
     officeHymns.show = false;
     reloadOfficeHymns();
     expect(officeHymns.show).toBe(true);
+  });
+});
+
+describe('the source of a hymn', () => {
+  it('is a page of the scanned hymn book, in the order of the book', () => {
+    const leaves = Object.values(OFFICE_HYMNS).map((hymn) => hymn.leaf);
+    expect(leaves.every(Number.isInteger)).toBe(true);
+    expect(leaves).toEqual([...leaves].sort((a, b) => a - b));
+  });
+
+  it('is linked from its credit', () => {
+    setShowOfficeHymns(true);
+    const link = mount(OfficeLines, {
+      props: {
+        modules: MODULES.morning_prayer,
+        hymnFor: { office: 'morning_prayer', date: d('2026-12-17') },
+      },
+    }).get('.office-hymn__credit a');
+    expect(link.text()).toBe('The English Hymnal (1906), no. 2');
+    expect(link.attributes('href')).toBe(hymnPageUrl(OFFICE_HYMNS[2]));
+    expect(link.attributes('href')).toContain('englishhymnal00unse/page/n21/');
+  });
+});
+
+describe('a hymn used in part', () => {
+  const show = (office, date, feast) => {
+    setShowOfficeHymns(true);
+    return mount(OfficeLines, {
+      props: {
+        modules: MODULES.morning_prayer,
+        hymnFor: { office, date: d(date), feast },
+      },
+    });
+  };
+
+  it('keeps the numbers of its verses and says which part it is', () => {
+    const mark = show('morning_prayer', '2026-04-25', 'Mark the Evangelist');
+    expect(mark.get('.office-hymn__title').text()).toBe(
+      'On that fair day of Paschal joy'
+    );
+    expect(
+      mark.findAll('.office-hymn__number').map((number) => number.text())
+    ).toEqual(['4', '5', '6', '7', '8']);
+    expect(mark.get('.office-hymn__credit').text()).toContain(
+      'no. 124, part 2.'
+    );
+    const innocents = show(
+      'morning_prayer',
+      '2026-12-29',
+      'The Holy Innocents'
+    );
+    expect(innocents.get('.office-hymn__credit').text()).toContain(
+      'no. 182, verses 1, 4, and 5.'
+    );
+  });
+});
+
+describe('the contents in the margin', () => {
+  let page;
+  afterEach(() => page.unmount());
+
+  const entries = () =>
+    page.findAll('.office-contents__link').map((link) => link.text());
+
+  it('lists the hymn in its place while hymns are on', async () => {
+    const heading = (content) => ({ content, line_type: 'heading' });
+    const modules = [
+      { name: 'collects', lines: [heading('The Collects')] },
+      {
+        name: 'intercessions',
+        lines: [heading('Intercessions, Thanksgivings, and Praise')],
+      },
+      { name: 'dismissal', lines: [heading('The Dismissal')] },
+    ];
+    page = mount(
+      {
+        components: { OfficeContents, OfficeLines },
+        setup: () => ({
+          modules,
+          hymnFor: { office: 'morning_prayer', date: d('2026-12-17') },
+        }),
+        template: `<div>
+          <OfficeContents :source="modules" />
+          <div id="main"><OfficeLines :modules="modules" :hymn-for="hymnFor" /></div>
+        </div>`,
+      },
+      { attachTo: document.body }
+    );
+    await nextTick();
+    await nextTick();
+    expect(entries()).toHaveLength(3);
+
+    setShowOfficeHymns(true);
+    await nextTick();
+    await nextTick();
+    await nextTick();
+    expect(entries()).toEqual([
+      'The Collects',
+      'Intercessions, Thanksgivings, and Praise',
+      'HymnHigh Word of God, who once didst come',
+      'The Dismissal',
+    ]);
+    const id = page.get('.office-hymn__title').attributes('id');
+    const hrefs = page
+      .findAll('.office-contents__link')
+      .map((link) => link.attributes('href'));
+    expect(hrefs[2]).toBe(`#${id}`);
+    expect(new Set(hrefs).size).toBe(4);
   });
 });

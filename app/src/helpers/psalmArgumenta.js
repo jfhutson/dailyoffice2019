@@ -4,7 +4,7 @@
   Short summaries that early and medieval Christians set at the head of each
   psalm, as translated in J. M. Neale and R. F. Littledale, A Commentary on
   the Psalms from Primitive and Mediæval Writers. When the reader turns them on
-  in the display settings, one shows beside each psalm's incipit.
+  in the settings, one shows beside each psalm's incipit.
 
   The book gives several for most psalms; src/data/psalmArgumenta.json has the
   one chosen for each, as { psalm: { source, text } }. Those from Thomasius

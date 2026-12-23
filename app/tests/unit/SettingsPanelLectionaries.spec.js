@@ -33,7 +33,7 @@ function panel(values, searchQuery = '') {
           '1979-supplement',
         ]),
       ],
-      site: 'Daily Office',
+      tab: 'readings',
       values: { alternative_lectionaries: 'on', ...values },
       searchQuery,
     },

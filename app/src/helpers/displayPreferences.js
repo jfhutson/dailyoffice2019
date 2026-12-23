@@ -68,7 +68,12 @@ export const READING_FONTS = [
 
 export const RUBRIC_STYLES = [
   { value: 'italic', label: 'Italic', note: 'As in the 2019 Prayer Book' },
-  { value: 'red', label: 'Red', note: 'As in older Prayer Books' },
+  // Headings, citations and all else that is not said turn red too (book.css).
+  {
+    value: 'red',
+    label: 'Red',
+    note: 'With headings, as in older Prayer Books',
+  },
 ];
 
 const MIRRORED_KEYS = ['user-theme', 'fontSize', 'readingFont', 'rubricStyle'];
@@ -114,6 +119,7 @@ export const displayState = reactive({
   // Mark with ✠ where the sign of the cross is customarily made.
   signOfTheCross: false,
   // Show a summary beside each psalm's incipit (helpers/psalmArgumenta.js).
+  // Set under Readings, not under Display (deviceSettings.js).
   psalmArgumenta: false,
   loaded: false,
 });
@@ -391,6 +397,8 @@ export async function setPsalmArgumenta(enabled) {
   );
 }
 
+// Audio, chant, the sign of the cross and the argumenta are reset with the
+// tabs they are under (helpers/deviceSettings.js).
 export async function resetDisplayPreferences() {
   await Promise.all([
     setTheme('auto'),
@@ -398,11 +406,7 @@ export async function resetDisplayPreferences() {
     setReadingFont('caslon'),
     setRubricStyle('italic'),
     setShowContents(true),
-    setAudioEnabled(true),
-    setChantMode(false),
     setDropCaps(false),
     setVerseNumbers(true),
-    setSignOfTheCross(false),
-    setPsalmArgumenta(false),
   ]);
 }

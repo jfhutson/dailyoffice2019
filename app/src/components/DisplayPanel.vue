@@ -5,7 +5,7 @@
     title="Display"
     @update:open="(value) => (panels.display = value)"
   >
-    <DisplaySettings compact :show-audio="showAudio" />
+    <DisplaySettings compact />
     <p class="display-panel__more">
       <router-link to="/settings" @click="panels.display = false">
         More settings for the offices
@@ -27,10 +27,6 @@ watch(
     if (open) markDisplaySeen();
   }
 );
-
-defineProps({
-  showAudio: { type: Boolean, default: true },
-});
 </script>
 
 <style scoped>

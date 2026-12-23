@@ -1,0 +1,92 @@
+/*
+  Settings kept on this device (helpers/displayPreferences.js) that change how
+  the services are prayed or heard, so they belong beside the API's settings,
+  not under Display; SETTING_TABS (settingsUiMetadata.js) places them. In the
+  shape of the API's settings, with `save` to keep the reader's choice: they
+  never reach the API, so they need no connection. As with the API's settings,
+  the first option is the default.
+*/
+import {
+  displayState,
+  setAudioEnabled,
+  setChantMode,
+  setPsalmArgumenta,
+  setSignOfTheCross,
+} from '@/helpers/displayPreferences';
+import {
+  HYMN_BOOK_URL,
+  officeHymns,
+  setShowOfficeHymns,
+} from '@/helpers/officeHymns';
+import { DAILY_OFFICE, FAMILY_PRAYER } from '@/helpers/settingsUiMetadata';
+
+const BOTH = [DAILY_OFFICE, FAMILY_PRAYER];
+const OFF = { value: 'off', name: 'Off' };
+const ON = { value: 'on', name: 'On' };
+
+export const DEVICE_SETTINGS = [
+  {
+    name: 'chant_mode',
+    title: 'Pointed for Chant',
+    description:
+      'Mark psalms for singing to plainsong tones: a bar where the tone turns, accents underlined, preparatory notes dotted. Being tested on a few psalms.',
+    services: BOTH,
+    keywords: ['chant', 'plainsong', 'sing', 'psalm tone'],
+    options: [OFF, ON],
+    get active() {
+      return displayState.chantMode ? 'on' : 'off';
+    },
+    save: (value) => setChantMode(value === 'on'),
+  },
+  {
+    name: 'psalm_argumenta',
+    title: 'Psalm Argumenta',
+    description:
+      'An early or medieval summary of each psalm, beside its Latin title. From Neale and Littledale’s Commentary on the Psalms.',
+    services: BOTH,
+    keywords: ['argumentum', 'thomasius', 'incipit', 'latin'],
+    options: [OFF, ON],
+    get active() {
+      return displayState.psalmArgumenta ? 'on' : 'off';
+    },
+    save: (value) => setPsalmArgumenta(value === 'on'),
+  },
+  {
+    name: 'sign_of_the_cross',
+    title: 'Sign of the Cross',
+    description:
+      'Mark with a red ✠ the places where Anglicans customarily sign themselves with the cross: the opening sentence and versicles, the absolution, the Gospel canticles, the resurrection of the body in the Creed, and Compline’s blessing.',
+    services: BOTH,
+    keywords: ['cross', 'crossing', 'ceremonial'],
+    options: [OFF, ON],
+    get active() {
+      return displayState.signOfTheCross ? 'on' : 'off';
+    },
+    save: (value) => setSignOfTheCross(value === 'on'),
+  },
+  {
+    name: 'office_hymns',
+    title: 'Office Hymns',
+    description: `Include the hymn assigned to each office by <a href="${HYMN_BOOK_URL}" target="_blank" rel="noopener noreferrer">The English Hymnal (1906)</a> where the Prayer Book allows a hymn.`,
+    services: [DAILY_OFFICE],
+    keywords: ['hymnal', 'sing', 'tune'],
+    options: [OFF, ON],
+    get active() {
+      return officeHymns.show ? 'on' : 'off';
+    },
+    save: async (value) => setShowOfficeHymns(value === 'on'),
+  },
+  {
+    name: 'audio_player',
+    title: 'Audio Player',
+    description:
+      'Listen along with the office. Available for recent and upcoming days in English with the ESV or KJV.',
+    services: BOTH,
+    keywords: ['listen', 'headphones'],
+    options: [ON, OFF],
+    get active() {
+      return displayState.audioEnabled ? 'on' : 'off';
+    },
+    save: (value) => setAudioEnabled(value === 'on'),
+  },
+];

@@ -9,7 +9,8 @@
     - congregational text in semibold (not bold)
     - rubrics in italic, noticeably smaller
     - black ink only, unless the reader chooses red rubrics (black-letter
-      mode always uses them, as in the 1549–1662 books) or drop caps
+      mode always uses them, as in the 1549–1662 books), when all that
+      is not said is red, or drop caps
 
   Size and face come from the reader's display settings.
   `#main` is kept as an alias for older templates; prefer `.book`.
@@ -97,6 +98,14 @@
 
 :is(#main, .book) .psalm-incipit .argumentum {
   font-size: 0.86em;
+}
+
+/* Upright, like the rubrics, when those are red. */
+:root:is([data-rubrics='red'], [data-reading-font='blackletter'])
+  :is(#main, .book)
+  .argumentum
+  em {
+  font-style: normal;
 }
 
 /* The letters heading the sections of Psalm 119 (Aleph, Beth, ...) */
@@ -218,11 +227,38 @@
 
 /* Red rubrics, set upright, as in the older Prayer Books (a display
    setting; black-letter mode always uses them). */
-:root[data-rubrics='red'] :is(#main, .book) .rubric,
-:root[data-rubrics='red'] :is(#main, .book) .rubric em,
-:root[data-reading-font='blackletter'] :is(#main, .book) .rubric,
-:root[data-reading-font='blackletter'] :is(#main, .book) .rubric em {
+:root:is([data-rubrics='red'], [data-reading-font='blackletter'])
+  :is(#main, .book)
+  :is(.rubric, .rubric em) {
   font-style: normal;
+  color: var(--season-red);
+}
+
+/* With red rubrics, everything else that is not said is red too: headings,
+   psalm incipits, citations, verse numbers (the classes are those of the
+   Bible texts, as some are not <sup>) and the asterisk in a psalm verse,
+   a psalm's argumentum, and a hymn's source and credit.
+   The name of the office (h1) stays black, as a title. */
+:root:is([data-rubrics='red'], [data-reading-font='blackletter'])
+  :is(#main, .book)
+  :is(
+    h2,
+    h3,
+    h4,
+    h5,
+    :is(h2, h3, h4, h5) :is(a, .reading__source),
+    sup,
+    sup :is(a, button),
+    .versenum,
+    .chapternum,
+    .verse-num,
+    .vnumVis,
+    .verse-asterisk,
+    .argumentum,
+    .argumentum__bar,
+    .office-hymn__source,
+    .office-hymn__credit
+  ) {
   color: var(--season-red);
 }
 

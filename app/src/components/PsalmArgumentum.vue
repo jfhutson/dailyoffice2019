@@ -1,11 +1,13 @@
 <template>
   <span class="argumentum"
     ><span class="argumentum__bar" aria-hidden="true"> | </span
-    ><span
-      v-for="(part, index) in smallCapsParts(argumentum.text)"
-      :key="index"
-      :class="{ argumentum__name: part.smallCaps }"
-      >{{ part.text }}</span
+    ><em
+      ><span
+        v-for="(part, index) in smallCapsParts(argumentum.text)"
+        :key="index"
+        :class="{ argumentum__name: part.smallCaps }"
+        >{{ part.text }}</span
+      ></em
     >
     ({{ argumentum.source }})</span
   >

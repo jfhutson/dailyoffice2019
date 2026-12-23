@@ -1,0 +1,213 @@
+// @vitest-environment jsdom
+import { flushPromises, mount } from '@vue/test-utils';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import DisplaySettings from '@/components/DisplaySettings.vue';
+import { displayState } from '@/helpers/displayPreferences';
+import {
+  SETTING_TABS,
+  createNormalizedApiSetting,
+  settingServices,
+} from '@/helpers/settingsUiMetadata';
+import { DynamicStorage } from '@/helpers/storage';
+import UiKit from '@/ui';
+import { confirm } from '@/ui/feedback';
+import Settings from '@/views/Settings.vue';
+
+vi.mock('@/helpers/storage', () => ({
+  DynamicStorage: { getItem: vi.fn(), setItem: vi.fn() },
+}));
+vi.mock('@/ui/feedback', () => ({
+  confirm: vi.fn(),
+  toast: { success: vi.fn(), error: vi.fn() },
+}));
+
+const setting = (name, site_name, values) => ({
+  uuid: name,
+  name,
+  title: name,
+  site_name,
+  setting_type: 1,
+  order: 1,
+  options: values.map((value) => ({ value, name: value })),
+});
+
+async function mountSettings(pane = null) {
+  DynamicStorage.getItem.mockImplementation(async (key) =>
+    key === 'settingsPane' ? pane : null
+  );
+  const store = {
+    state: {
+      settings: {
+        language_style: 'traditional',
+        psalter: '30',
+        'family-creed': 'yes',
+      },
+      availableSettings: [
+        setting('language_style', 'Daily Office', [
+          'contemporary',
+          'traditional',
+        ]),
+        setting('psalter', 'Daily Office', ['60', '30']),
+        setting('family-creed', 'Family Prayer', ['no', 'yes']),
+      ],
+    },
+    dispatch: vi.fn().mockResolvedValue(),
+  };
+  const wrapper = mount(Settings, {
+    global: { plugins: [UiKit], mocks: { $store: store } },
+  });
+  await flushPromises();
+  return { wrapper, store };
+}
+
+const titles = (wrapper) =>
+  wrapper
+    .findAll('.setting-row__title')
+    .map((title) => title.element.firstChild.textContent.trim());
+const tab = (wrapper, label) =>
+  wrapper
+    .findAll('.settings-tabs [role=radio]')
+    .find((button) => button.text() === label);
+const restore = (wrapper) =>
+  wrapper
+    .findAll('button')
+    .find((button) => button.text() === 'Restore defaults');
+
+describe('the tabs of the Settings page', () => {
+  beforeEach(() => {
+    DynamicStorage.setItem.mockReset().mockResolvedValue();
+    confirm.mockReset().mockResolvedValue(true);
+    displayState.chantMode = false;
+    displayState.audioEnabled = true;
+  });
+
+  it('knows which services a setting changes', () => {
+    const services = (name, site_name = 'Daily Office') =>
+      settingServices({ name, site_name });
+    expect(services('psalm_translation')).toEqual([
+      'Daily Office',
+      'Family Prayer',
+    ]);
+    expect(services('psalter')).toEqual(['Daily Office']);
+    expect(services('family-creed', 'Family Prayer')).toEqual([
+      'Family Prayer',
+    ]);
+  });
+
+  it('gives each setting one place, and one to those it does not know', () => {
+    const names = SETTING_TABS.flatMap(({ groups }) =>
+      groups.flatMap((group) => group.names)
+    );
+    expect(new Set(names).size).toBe(names.length);
+
+    const placed = (extra) => {
+      const { tab, group } = createNormalizedApiSetting(
+        { ...setting('new_setting', 'Daily Office', ['off']), ...extra },
+        () => {}
+      );
+      return `${tab}/${group}`;
+    };
+    expect(placed({ ui_category: 'Readings' })).toBe('readings/lessons');
+    expect(placed({ ui_category: 'Something new' })).toBe('prayers/more');
+    // The app's place wins over the server's broader category.
+    expect(placed({ name: 'lectionary', ui_category: 'Calendar' })).toBe(
+      'readings/lessons'
+    );
+  });
+
+  it('sorts the settings by topic, whatever service they are for', async () => {
+    const { wrapper } = await mountSettings();
+    expect(titles(wrapper)).toEqual(['language_style', 'Audio Player']);
+    await tab(wrapper, 'Readings').trigger('click');
+    expect(titles(wrapper)).toEqual([
+      'psalter',
+      'Pointed for Chant',
+      'Psalm Argumenta',
+    ]);
+    await tab(wrapper, 'Prayers').trigger('click');
+    expect(titles(wrapper)).toEqual([
+      'Sign of the Cross',
+      'Office Hymns',
+      'family-creed',
+    ]);
+  });
+
+  it('names Family Prayer beside its own settings, and tells where each is used', async () => {
+    const { wrapper } = await mountSettings();
+    const row = wrapper.find('.setting-row');
+    expect(row.find('.ui-tag').exists()).toBe(false);
+    await row.find('button').trigger('click');
+    expect(row.text()).toContain('Used in: Daily Office and Family Prayer');
+
+    await tab(wrapper, 'Prayers').trigger('click');
+    expect(wrapper.find('.setting-row .ui-tag').text()).toBe('Family Prayer');
+  });
+
+  it('opens the tab last open, or the first for one there no longer is', async () => {
+    expect(titles((await mountSettings('prayers')).wrapper)).toContain(
+      'family-creed'
+    );
+    expect(titles((await mountSettings('office')).wrapper)).toContain(
+      'language_style'
+    );
+  });
+
+  it('keeps chant on this device, and follows a change made elsewhere', async () => {
+    const { wrapper, store } = await mountSettings('readings');
+    const row = wrapper
+      .findAll('.setting-row')
+      .find((each) => each.text().includes('Pointed for Chant'));
+    await row.find('button').trigger('click');
+    await row.find('input[value="on"]').trigger('change');
+    await flushPromises();
+    expect(displayState.chantMode).toBe(true);
+    expect(DynamicStorage.setItem).toHaveBeenCalledWith('chantMode', 'true');
+    expect(store.dispatch).not.toHaveBeenCalledWith(
+      'saveSettings',
+      expect.anything()
+    );
+
+    displayState.chantMode = false;
+    await flushPromises();
+    expect(row.find('input[value="off"]').element.checked).toBe(true);
+  });
+
+  it('restores the defaults of the open tab alone', async () => {
+    displayState.chantMode = true;
+    displayState.audioEnabled = false;
+    const { wrapper, store } = await mountSettings('readings');
+    await restore(wrapper).trigger('click');
+    await flushPromises();
+    expect(store.dispatch).toHaveBeenLastCalledWith('saveSettings', {
+      language_style: 'traditional',
+      psalter: '60',
+      'family-creed': 'yes',
+    });
+    expect(displayState.chantMode).toBe(false);
+    expect(displayState.audioEnabled).toBe(false);
+
+    await tab(wrapper, 'Language').trigger('click');
+    await restore(wrapper).trigger('click');
+    await flushPromises();
+    expect(displayState.audioEnabled).toBe(true);
+  });
+
+  it('points a search to the other tabs', async () => {
+    const { wrapper } = await mountSettings('prayers');
+    await wrapper.find('#settings-search').setValue('chant');
+    expect(wrapper.find('.settings-elsewhere').text()).toContain(
+      'Readings (1)'
+    );
+  });
+});
+
+describe('the Display settings', () => {
+  it('leave audio and chant to the other tabs, but keep chant in the panel', async () => {
+    const wrapper = mount(DisplaySettings, { global: { plugins: [UiKit] } });
+    expect(wrapper.text()).not.toContain('Audio player');
+    expect(wrapper.text()).not.toContain('Pointed for chant');
+    await wrapper.setProps({ compact: true });
+    expect(wrapper.text()).toContain('Pointed for chant');
+  });
+});

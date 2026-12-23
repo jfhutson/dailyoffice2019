@@ -3,8 +3,8 @@
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import DisplaySettings from '@/components/DisplaySettings.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
+import SettingsPanel from '@/components/SettingsPanel.vue';
 import argumenta from '@/data/psalmArgumenta.json';
 import {
   displayState,
@@ -142,10 +142,36 @@ describe('turning argumenta on', () => {
     expect(displayState.psalmArgumenta).toBe(true);
   });
 
-  it('is a switch in the display settings', async () => {
-    const wrapper = mount(DisplaySettings, { global: { plugins: [UiKit] } });
-    await wrapper.find('[aria-label="Show psalm argumenta"]').trigger('click');
+  it('is set with the psalms, without the API', async () => {
+    const dispatch = vi.fn();
+    const wrapper = mount(SettingsPanel, {
+      props: { tab: 'readings' },
+      global: {
+        plugins: [UiKit],
+        mocks: { $store: { state: { settings: {} }, dispatch } },
+      },
+    });
+    expect(wrapper.find('.section-title').text()).toBe('Psalms');
+    await wrapper
+      .findAll('.setting-row__summary')
+      .find((button) => button.text().includes('Psalm Argumenta'))
+      .trigger('click');
+    const [off, on] = wrapper.findAll('input[type="radio"]');
+    expect(off.element.checked).toBe(true);
+    await on.trigger('change');
     expect(displayState.psalmArgumenta).toBe(true);
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('is not offered for a copy of the settings', () => {
+    const wrapper = mount(SettingsPanel, {
+      props: { tab: 'readings', values: {} },
+      global: {
+        plugins: [UiKit],
+        mocks: { $store: { state: { settings: {} } } },
+      },
+    });
+    expect(wrapper.find('.setting-row').exists()).toBe(false);
   });
 });
 
@@ -164,6 +190,9 @@ describe('showing argumenta', () => {
     expect(incipits).toHaveLength(1);
     expect(incipits[0].text()).toMatch(
       /^Beatus vir qui non abiit *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
+    );
+    expect(incipits[0].find('em').text()).toBe(
+      'That Christ is the Tree of Life.'
     );
     expect(wrapper.text()).toContain('Deus, in nomine');
   });

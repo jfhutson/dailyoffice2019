@@ -147,8 +147,22 @@ describe('the e-book reading face', () => {
     );
   });
 
-  it('sets black-letter rubrics red and upright, as the app does', () => {
-    const css = readingFaceCss({ ...EBOOK_FACES.blackletter, fonts: [] });
-    expect(css).toContain('p.rubric, p.rubric em { font-style: normal');
+  it('sets all that is not said in red with red rubrics, after the face', () => {
+    const style = (redRubrics) =>
+      strFromU8(
+        unzipSync(
+          buildEpub({
+            title: 'T',
+            offices: [],
+            pages: [],
+            readingFace: { ...EBOOK_FACES.blackletter, fonts: [] },
+            redRubrics,
+          })
+        )['OEBPS/style.css']
+      );
+    expect(style(true)).toMatch(
+      /Grenze Gotisch'[^]*p\.rubric em[^}]*font-style: normal[^]*h2, h3, p\.citation[^}]*color: #a3201d/
+    );
+    expect(style(false)).not.toContain('Red rubrics');
   });
 });

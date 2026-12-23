@@ -4,22 +4,54 @@
   (helpers/chantPlayer.js) plays.
 */
 import { HYMN_TUNES, TUNES_FOR_HYMNS } from '@/data/hymnTunes';
+import { TUNE_BOOK_URL } from '@/helpers/officeHymns';
 
-/** The tune of a hymn of The English Hymnal, with its first verse, or null. */
-export function hymnTuneFor(number) {
-  const setting = TUNES_FOR_HYMNS[number];
-  return setting ? { ...HYMN_TUNES[setting.tune], words: setting.words } : null;
+/** The page of the edition with music where a tune is printed. */
+export function tunePageUrl(tune) {
+  return `${TUNE_BOOK_URL}/page/n${tune.leaf}/mode/1up`;
 }
 
-/** How many notes each syllable of a line of a tune has. */
+/**
+ * The tune of a hymn of The English Hymnal, with the words of a verse, or null.
+ * verse is the first verse sung, for a hymn used in part.
+ */
+export function hymnTuneFor(number, verse = 1) {
+  const setting = { ...TUNES_FOR_HYMNS[number] };
+  if (verse > 1) Object.assign(setting, setting.laterVerses?.[verse]);
+  const { tune, words } = setting;
+  return tune ? { ...HYMN_TUNES[tune], words } : null;
+}
+
+// A line without its marks: fermatas, changes of time, and triplet signs.
+const bare = (line) => line.replace(/![^!]*!|\[[^\]]*\]|\(3:2:2/g, '');
+
+/** How many notes each syllable of a line of a tune has, slurred or tied. */
 export function notesPerSyllable(line) {
-  return line
-    .replace(/![^!]*!/g, '')
-    .match(/\([^)]*\)|[A-Ga-g]/g)
+  return bare(line)
+    .match(/\([^)]*\)|[A-Ga-g][^A-Ga-g(]*-[^A-Ga-g]*[A-Ga-g]|[A-Ga-g]/g)
     .map((group) => group.match(/[A-Ga-g]/g).length);
 }
 
-/** A line of words as syllables: "Be-fore the" → ["Be-", "fore", "the"]. */
+/**
+  For each note on the staff, the index of the note heard: tied notes are
+  printed as two but heard as one.
+*/
+export function heardNotes(lines) {
+  let heard = -1;
+  let tied = false;
+  return bare(lines.join(' '))
+    .match(/[A-Ga-g][^A-Ga-g]*/g)
+    .map((note) => {
+      if (!tied) heard += 1;
+      tied = note.includes('-');
+      return heard;
+    });
+}
+
+/**
+ * A line of words as syllables: "Be-fore the" → ["Be-", "fore", "the"]. "~"
+ * joins two words sung to one note: "The~e-ter-nal".
+ */
 export function syllablesOf(words) {
   return words.match(/[^\s=-]+[=-]?/g) || [];
 }
@@ -47,7 +79,9 @@ export function tuneAbc(tune) {
     'L:1/2',
     `K:${tune.key}`,
     ...tune.lines.flatMap((line, i) => [
-      `${line} ${i === last ? '|]' : '||'}`,
+      // A change of time that opens a line needs a line of its own, or abcjs
+      // prints it only at the end of the staff before.
+      `${line.replace(/^\[(M:[^\]]*)\] /, '$1\n')} ${i === last ? '|]' : '||'}`,
       `w:${wordsLine(line, tune.words[i])}`,
     ]),
   ].join('\n');
