@@ -12,6 +12,7 @@ import {
   setPsalmArgumenta,
 } from '@/helpers/displayPreferences';
 import {
+  ARGUMENTA_BOOK_URL,
   ARGUMENTA_SOURCES,
   argumentumFor,
   markIncipits,
@@ -63,6 +64,12 @@ describe('the argumenta themselves', () => {
   it('gives each a known source, and uses every source', () => {
     const used = new Set(Object.values(argumenta).map(({ source }) => source));
     expect([...used].sort()).toEqual(Object.keys(ARGUMENTA_SOURCES).sort());
+  });
+
+  it('gives each its own page of the book', () => {
+    const pages = Object.values(argumenta).map(({ page }) => page);
+    for (const page of pages) expect(page).toMatch(/^\d{2,3}$/);
+    expect(new Set(pages).size).toBe(pages.length);
   });
 
   it('is a few lines at most, and free of footnote marks', () => {
@@ -118,6 +125,7 @@ describe('turning argumenta on', () => {
     expect(argumentumFor(1)).toEqual({
       text: 'That CHRIST is the Tree of Life.',
       source: 'Thomasius',
+      url: 'https://www.ecatholic2000.com/neale/untitled-09.shtml',
     });
     expect(argumentumFor(54)).toBeNull();
   });
@@ -153,6 +161,9 @@ describe('turning argumenta on', () => {
     });
     expect(wrapper.find('.section-title').text()).toBe('Readings & psalms');
     await wrapper.find('.setting-row__summary').trigger('click');
+    expect(wrapper.find('.setting-row__description a').attributes('href')).toBe(
+      ARGUMENTA_BOOK_URL
+    );
     const [off, on] = wrapper.findAll('input[type="radio"]');
     expect(off.element.checked).toBe(true);
     await on.trigger('change');
@@ -196,6 +207,9 @@ describe('showing argumenta', () => {
     expect(incipits[0].find('em').text()).toBe(
       'That Christ is the Tree of Life.'
     );
+    const link = incipits[0].find('a');
+    expect(link.text()).toBe('Thomasius');
+    expect(link.attributes('href')).toBe(argumentumFor(1).url);
     expect(wrapper.text()).toContain('Deus, in nomine');
   });
 

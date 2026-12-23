@@ -5,13 +5,13 @@
   so they need no connection.
 */
 import { displayState, setPsalmArgumenta } from '@/helpers/displayPreferences';
+import { ARGUMENTA_BOOK_URL } from '@/helpers/psalmArgumenta';
 
 export const DEVICE_SETTINGS = [
   {
     name: 'psalm_argumenta',
     title: 'Psalm Argumenta',
-    description:
-      'An early or medieval summary of each psalm, beside its Latin title. From Neale and Littledale’s Commentary on the Psalms.',
+    description: `An early or medieval summary of each psalm, beside its Latin title. From <a href="${ARGUMENTA_BOOK_URL}" target="_blank" rel="noopener noreferrer">Neale and Littledale’s Commentary on the Psalms</a>.`,
     site_name: 'Daily Office',
     category: 'Readings',
     setting_type: 2,

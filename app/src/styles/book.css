@@ -99,6 +99,12 @@
   font-size: 0.86em;
 }
 
+/* The link to its source keeps the color of the text around it. */
+:is(#main, .book) .argumentum a,
+.argumentum a {
+  color: inherit;
+}
+
 /* Upright, like the rubrics, when those are red: in the offices, and beside
    the title on a psalm's own page, which is outside the book text. */
 :root:is([data-rubrics='red'], [data-reading-font='blackletter'])
