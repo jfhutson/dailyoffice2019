@@ -19,11 +19,17 @@
   Office Hymns from Maundy Thursday till Low Sunday". Midday Prayer takes the
   hymn for Sext (261) and Compline the hymn for Compline (264).
 
+  On a saint's day or other holy day Morning and Evening Prayer take its hymns
+  (data/saintsDayHymns.js). Which feast is kept, and whether the evening before
+  is its eve, is what the app's calendar says at the top of the office, so that
+  the two agree when a feast is moved or gives way to a Sunday.
+
   The setting is kept on this device (localStorage), like My intercessions.
 */
 import { reactive } from 'vue';
 
 import { OFFICE_HYMNS } from '@/data/officeHymns';
+import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 
 export const STORAGE_KEY = 'officeHymns';
 
@@ -167,21 +173,39 @@ function forWeekday(hymns, date) {
   return Array.isArray(hymns) ? hymns[date.getDay()] : hymns;
 }
 
-/**
- * The number of the office hymn in The English Hymnal (1906) for an office on
- * a day, or null where the book has none. office is 'morning_prayer',
- * 'midday_prayer', 'evening_prayer' or 'compline'.
- */
-export function officeHymnNumber(office, date) {
+/** The hymn of a saint's day at Morning or Evening Prayer, or undefined. */
+function saintsDayHymn(office, season, feast) {
+  const [, eve, name] = String(feast || '')
+    .replace(/<[^>]*>/g, '')
+    .trim()
+    .match(/^(Eve of )?(.*)$/s);
+  const hymns = SAINTS_DAY_HYMNS.find(({ day }) => name.startsWith(day));
+  if (!hymns) return undefined;
+  const inEastertide = season === 'easter' || season === 'ascension';
+  const { morning, evening, ...rest } =
+    (inEastertide && hymns.eastertide) || hymns;
+  if (office === 'morning_prayer') return morning;
+  return eve ? rest.eve : evening;
+}
+
+/*
+  The hymn the book appoints for an office: its number, or its number and
+  verses, or null where the book has none. feast is the name of the day (or,
+  in the evening, of the evening) in the app's calendar.
+*/
+function appointedHymn(office, date, feast) {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) return null;
   if (office === 'midday_prayer') return 261;
   if (office === 'compline') return 264;
 
+  if (office !== 'morning_prayer' && office !== 'evening_prayer') return null;
+
   const season = hymnSeason(date);
+  const ofSaint = season !== 'triduum' && saintsDayHymn(office, season, feast);
+  if (ofSaint) return ofSaint;
   if (office === 'morning_prayer') {
     return forWeekday(SEASONS[season].morning, date);
   }
-  if (office !== 'evening_prayer') return null;
 
   // The evening before a season or feast with a first Evensong.
   const tomorrow = addDays(date, 1);
@@ -192,11 +216,35 @@ export function officeHymnNumber(office, date) {
   return forWeekday(SEASONS[season].evening, date);
 }
 
-/** The hymn itself: its number and its entry in OFFICE_HYMNS, or null. */
-export function officeHymnFor(office, date) {
-  const number = officeHymnNumber(office, date);
+/**
+ * The number of the office hymn in The English Hymnal (1906) for an office on
+ * a day, or null where the book has none. office is 'morning_prayer',
+ * 'midday_prayer', 'evening_prayer' or 'compline'; feast is the name the app's
+ * calendar gives the day, or the evening ("Eve of Andrew the Apostle").
+ */
+export function officeHymnNumber(office, date, feast) {
+  const appointed = appointedHymn(office, date, feast);
+  return appointed?.number ?? appointed;
+}
+
+/**
+ * The hymn itself: its number and its entry in OFFICE_HYMNS, or null. Where
+ * the book appoints only some of its verses, verses has those alone,
+ * verseNumbers their numbers in the book, and part the book's name for them.
+ */
+export function officeHymnFor(office, date, feast) {
+  const number = officeHymnNumber(office, date, feast);
   const hymn = number && OFFICE_HYMNS[number];
-  return hymn ? { number, ...hymn } : null;
+  if (!hymn) return null;
+  const { verses: verseNumbers, part } = appointedHymn(office, date, feast);
+  if (!verseNumbers) return { number, ...hymn };
+  return {
+    number,
+    ...hymn,
+    part,
+    verseNumbers,
+    verses: verseNumbers.map((n) => hymn.verses[n - 1]),
+  };
 }
 
 // Where the hymn goes: the heading of its section; the rubric it follows

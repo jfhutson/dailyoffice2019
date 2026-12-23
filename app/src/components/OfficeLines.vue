@@ -66,8 +66,9 @@ import { hymnPlace, officeHymnFor, officeHymns } from '@/helpers/officeHymns';
 */
 const props = defineProps({
   modules: { type: Array, default: () => [] },
-  // The office and its day ({ office, date }), for the office hymn when the
-  // reader has turned hymns on. Left out where there is no office hymn.
+  // The office, its day, and the feast the calendar names for it ({ office,
+  // date, feast }), for the office hymn when the reader has turned hymns on.
+  // Left out where there is no office hymn.
   hymnFor: { type: Object, default: null },
 });
 
@@ -81,7 +82,11 @@ const hymnPlaceFor = computed(() => {
 
 const hymn = computed(() =>
   officeHymns.show && props.hymnFor
-    ? officeHymnFor(props.hymnFor.office, props.hymnFor.date)
+    ? officeHymnFor(
+        props.hymnFor.office,
+        props.hymnFor.date,
+        props.hymnFor.feast
+      )
     : null
 );
 

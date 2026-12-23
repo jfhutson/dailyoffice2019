@@ -13,7 +13,9 @@
       :key="index"
       class="office-hymn__verse"
     >
-      <sup class="office-hymn__number">{{ index + 1 }}</sup>
+      <sup class="office-hymn__number">{{
+        hymn.verseNumbers?.[index] ?? index + 1
+      }}</sup>
       <template v-for="(line, lineIndex) in verse" :key="lineIndex"
         ><br v-if="lineIndex" />{{ line }}</template
       >
@@ -22,7 +24,7 @@
       {{ hymn.author }}; tr. {{ hymn.translator }}.
       <a :href="hymnPageUrl(hymn)" target="_blank" rel="noopener noreferrer"
         >The English Hymnal (1906), no. {{ hymn.number }}</a
-      >.
+      >{{ part }}.
     </p>
   </section>
 </template>
@@ -50,7 +52,18 @@ const firstLine = computed(() =>
   String(props.hymn.verses?.[0]?.[0] || '').replace(/[,;:.!?]+$/, '')
 );
 
-const tune = computed(() => hymnTuneFor(props.hymn.number));
+const tune = computed(() =>
+  hymnTuneFor(props.hymn.number, props.hymn.verseNumbers?.[0])
+);
+
+// Where the book appoints only some of the hymn: ", part 2", or its verses.
+const part = computed(() => {
+  const { part: name, verseNumbers } = props.hymn;
+  if (name) return `, part ${name}`;
+  if (!verseNumbers) return '';
+  const last = verseNumbers.at(-1);
+  return `, verses ${verseNumbers.slice(0, -1).join(', ')}, and ${last}`;
+});
 </script>
 
 <style scoped>

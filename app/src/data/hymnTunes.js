@@ -48,6 +48,22 @@ export const HYMN_TUNES = {
       'd/ | (A/B/) G/ | (c/B/) A/ | (B/A3/4) G/4 | G',
     ],
   },
+  aeternaChristiGuidetti: {
+    name: 'Aeterna Christi munera (Guidetti)',
+    source: 'Melody from Guidetti, 1582',
+    number: 175,
+    leaf: 286,
+    key: 'F',
+    meter: 'none',
+    tempo: 45,
+    lines: [
+      'F/ F/ G/ | A3/2 F/ | (G/A/B/A/G3/4) F/4 | F3/2',
+      'F/ A/ B/ | c/ (d/c/) A/ B/ | c3/2',
+      'c/ c/ c/ | d/ c/ B/ A/ | (G/A/B/A/G!fermata!F)',
+      'F/ F/ G/ | A3/2 F/ | (G/A/B/A/G3/4) F/4 | F3/2',
+    ],
+    note: 'It is in free rhythm: the bars are only a guide.',
+  },
   alfreton: {
     name: 'Alfreton',
     source: 'Supplement to the New Version, 1708',
@@ -91,6 +107,51 @@ export const HYMN_TUNES = {
       '[M:3/4] F/ A/ B/ | c G/ | c =B/ | c3/2',
       'A/ B/ c/ | d c/ | B A/ | G3/2',
       'c/ B/ A/ | G F/ | A/ G | F3/2',
+    ],
+  },
+  annueChriste: {
+    name: 'Annue Christe',
+    source: 'Melody from La Feillée, 1782',
+    number: 174,
+    leaf: 284,
+    key: 'G',
+    meter: '2/2',
+    tempo: 48,
+    lines: [
+      'G G/ A/ | B B | B/ A/ B/ c/ | B (A3/4G/4) | G2',
+      'B B/ c/ | d d | G/ E/ F/ G/ | F (E3/4D/4) | D2',
+      'G E/ F/ | G G | A/ G/ A/ B/ | c (B3/4A/4) | A2',
+      'd B/ G/ | c B | G/ A/ B/ c/ | B (A3/4G/4) | G2',
+    ],
+  },
+  auctoritateSaeculi: {
+    name: 'Auctoritate saeculi',
+    source: 'Angers church melody',
+    number: 176,
+    leaf: 288,
+    key: 'Fm',
+    meter: '3/4',
+    tempo: 72,
+    lines: [
+      'C/ | F A/ | G F/ | (G/F/) E/ | F',
+      'F/ | A B/ | c A/ | B B/ | c',
+      'A/ | c B/ | c A/ | (B/A/) G/ | F',
+      'C/ | F A/ | G F/ | (G/F/) E/ | F',
+    ],
+  },
+  aveMarisStella: {
+    name: 'Ave maris Stella',
+    source: '18th-century melody',
+    number: 213,
+    leaf: 342,
+    key: 'E',
+    meter: '4/2',
+    tempo: 58,
+    lines: [
+      'E E F G | F2 E2',
+      'G F (G/A/) B | c2 B2',
+      'B B c B | A2 G2',
+      'F G A G | F2 E2',
     ],
   },
   babylonsStreams: {
@@ -153,6 +214,73 @@ export const HYMN_TUNES = {
       'B E/ A/ | (G F) | E2',
     ],
   },
+  coelitesPlaudant: {
+    name: 'Coelites plaudant',
+    source: 'Rouen church melody',
+    number: 242,
+    leaf: 384,
+    key: 'C',
+    meter: '2/2',
+    tempo: 48,
+    lines: [
+      'c G/ A/ | (G3/4F/4) E | A3/4 B/4 G/ c/ | (c/B/) c',
+      'c d/ d/ | (e/c/) A | d3/4 A/4 B/ c/ | (B/A/) G',
+      'E F/ G/ | (F/E/) D | A3/4 B/4 c/ A/ | (d/c/) B',
+      '(G3/4F/4) E/ F/ | (E D) | C2',
+    ],
+  },
+  collaudemus: {
+    name: 'Collaudemus',
+    source: 'French carol',
+    number: 229,
+    leaf: 363,
+    key: 'F',
+    meter: '3/4',
+    // The page has a half note = 126, twice the speed of the like tunes around
+    // it: a slip for a quarter note.
+    tempo: 63,
+    lines: [
+      'F G/ | (F/E/) F/ | G G/ | A F/',
+      '(A/B/) c/ | (B/A/) G/ | F G/ | G3/2',
+      '(G/A/) B/ | c c/ | (F/E/) F/ | G G/',
+      '(A/B/) A/ | G G/ | (F/D/) E/ | F3/2',
+      '(G/A/) B/ | c c/ | (F/E/) F/ | G G/',
+      '(A/B/) A/ | G G/ | (F/D/) E/ | F3/2',
+    ],
+  },
+  dasHerrlichHoheFest: {
+    name: 'Das herrlich hohe Fest',
+    source: 'C. Peter, c. 1674',
+    number: 182,
+    leaf: 298,
+    key: 'C',
+    meter: '3/4',
+    tempo: 50,
+    lines: [
+      'C/ E/ G/ | A B/ | c3/2',
+      'c/ e/ c/ | B A/ | B3/2',
+      'd/ d/ d/ | e e/ | d3/2',
+      'e/ c/ c/ | B B/ | !fermata!A3/2',
+      'E/ E/ G/ | G ^F/ | G3/2',
+      'A/ A/ c/ | c B/ | c3/2',
+      'B/ d/ G/ | [M:3/2] (c3/4d/4e/) e/ d/ d/ | [M:3/4] c3/2',
+    ],
+  },
+  deoGracias: {
+    name: 'Deo gracias',
+    source: 'English melody, 15th cent.',
+    number: 249,
+    leaf: 392,
+    key: 'Dm',
+    meter: '3/2',
+    tempo: 92,
+    lines: [
+      'd | d2 c | d2 c | c =B2 | A2',
+      'd | (d c) A | (G A) (G/D/) | F E2 | D2',
+      'A | c2 c | (d c) B | A G2 | F2',
+      'F | A2 A | G2 F | F E2 | !fermata!D2',
+    ],
+  },
   deusTuorumMilitum: {
     name: 'Deus tuorum militum',
     source: 'Grenoble church melody',
@@ -166,6 +294,23 @@ export const HYMN_TUNES = {
       'c/ | e c/ | (A/B/) c/ | G ^F/ | G',
       'G/ | A B/ | c G/ | (F/E/) D/ | E',
       'G/ | (A/B/) c/ | (G/F/) E/ | D C/ | C',
+    ],
+  },
+  divaServatrix: {
+    name: 'Diva servatrix',
+    source: 'Bayeux church melody',
+    number: 208,
+    leaf: 330,
+    key: 'G',
+    meter: '2/2',
+    // The page has a half note = 96, twice the speed of the like tunes around
+    // it: a slip for a quarter note.
+    tempo: 48,
+    lines: [
+      'B B/ c/ | B G | A3/4 G/4 A/ B/ | A G',
+      'B B/ d/ | c B | A3/4 G/4 F/ G/ | E D',
+      'B A/ G/ | c B | G3/4 A/4 B/ c/ | d d',
+      'B A/ G/ | A G',
     ],
   },
   erhaltUns: {
@@ -198,6 +343,21 @@ export const HYMN_TUNES = {
       'G | (A/G/) F c G | A G !fermata!F',
     ],
   },
+  isteConfessor: {
+    name: 'Iste Confessor',
+    source: 'Angers church melody',
+    number: 188,
+    leaf: 308,
+    key: 'G',
+    meter: '2/2',
+    tempo: 48,
+    lines: [
+      'D G/ F/ | E D | G3/4 F/4 G/ A/ | B B',
+      'd d/ B/ | c B | G3/4 A/4 B/ c/ | d d',
+      'D E/ F/ | G G | B3/4 c/4 d/ c/ | B A',
+      'B c/ B/ | A G',
+    ],
+  },
   jesuCorona: {
     name: 'Jesu corona',
     source: 'Rouen church melody',
@@ -212,6 +372,24 @@ export const HYMN_TUNES = {
       'A/ | B G/ | (E/F/) G/ | (A/G3/4) F/4 | F',
       'c/ | (A/G/) E/ | (F/G/) A/ | (F/E3/4) D/4 | D',
     ],
+  },
+  laetabundus: {
+    name: 'Laetabundus',
+    source: 'Nicholas Gatty',
+    number: 22,
+    leaf: 70,
+    key: 'D',
+    meter: '4/2',
+    tempo: 76,
+    lines: [
+      'A3/2 A/ A A',
+      'A F B A | G F E F',
+      '(D2 E) F | (G/F/E) F2',
+      'B3/2 B/ B A',
+      'G A B c | d A B B',
+      '(A2 B) d | (d c) !fermata!d2',
+    ],
+    note: 'This is the music of verses 1 and 2. The book sets the later verses to the same strains, a little varied.',
   },
   lucisCreator: {
     name: 'Lucis Creator',
@@ -241,6 +419,40 @@ export const HYMN_TUNES = {
       'd | A3/2 B/ | c B | A3/2 G/ | G2',
       'G G/ G/ | F G | E3/2 D/ | !fermata!D',
       'd | A3/2 B/ | c B | A3/2 G/ | G2',
+    ],
+  },
+  neander: {
+    name: 'Neander',
+    source: 'J. Neander, 1640–80',
+    number: 241,
+    leaf: 382,
+    key: 'C',
+    meter: '4/2',
+    tempo: 66,
+    lines: [
+      'C3/2 D/ E C | E F G G',
+      'c (B/A/) G e | d d c2',
+      'C3/2 D/ E C | E F G G',
+      'c (B/A/) G e | d d c2',
+      'e3/2 e/ d d | c3/2 c/ B B',
+      'A3/2 A/ G c | d B !fermata!c2',
+    ],
+  },
+  oriel: {
+    name: 'Oriel',
+    source: 'C. Ett, Cantica Sacra, 1840',
+    number: 228,
+    leaf: 360,
+    key: 'A',
+    meter: '4/2',
+    tempo: 66,
+    lines: [
+      'A A A A | B c d c',
+      'c c B A | G F E2',
+      'A A A A | B c d c',
+      'c c B A | G F E2',
+      'G G c G | G A B A',
+      'd d c B | A G A2',
     ],
   },
   puerNobis: {
@@ -273,6 +485,21 @@ export const HYMN_TUNES = {
       'F/ | (B/A/) G/ | (A/G/) F/ | E D/ | D',
     ],
   },
+  rexGlorioseAndernach: {
+    name: 'Rex gloriose (Andernach)',
+    source: 'Andernach Gesangbuch, 1608',
+    number: 183,
+    leaf: 300,
+    key: 'D',
+    meter: '4/2',
+    tempo: 66,
+    lines: [
+      'D2 | F G A A | B c d2',
+      'A2 | d3/2 c/ B A | B G A2',
+      'A2 | B G A F | G E D2',
+      'd2 | c B A F | (G F) E2 | !fermata!D2',
+    ],
+  },
   solemnisHaec: {
     name: 'Solemnis haec festivitas',
     source: 'Angers church melody',
@@ -287,7 +514,39 @@ export const HYMN_TUNES = {
       'G/ | B A/ | F G/ | A/ G/ F/ | G',
       'B/ | E F/ | (G/E/) A/ | G F/ | !fermata!E',
     ],
-    note: 'The book also has melodies of their own for verses 2 to 7, but allows this one for the whole hymn.',
+    note: 'The book also has other melodies for the later verses, but allows this one for the whole hymn.',
+  },
+  // The melody of verse 4 of 123, where Part 2 begins, and of 124.
+  solemnisHaecPart2: {
+    name: 'Solemnis haec festivitas',
+    source: 'Angers church melody',
+    number: 123,
+    leaf: 201,
+    key: 'Eb',
+    meter: '3/4',
+    tempo: 75,
+    lines: [
+      'B/ | E G/ | B B/ | (c/d/) e/ | B',
+      'G/ | A B/ | G B/ | A G/ | F',
+      'B/ | c B/ | A F/ | G A/ | B',
+      'E/ | F G/ | A G/ | F E/ | !fermata!E',
+    ],
+    note: 'This is the melody of verse 4. The book also has others for the later verses, but allows this one for the whole hymn.',
+  },
+  stAmbrose: {
+    name: 'St. Ambrose',
+    source: 'From La Feillée, 1782',
+    number: 214,
+    leaf: 344,
+    key: 'F',
+    meter: '4/2',
+    tempo: 72,
+    lines: [
+      'F | F G A B | A G F',
+      'c | c d c A | c B !fermata!A',
+      'B | A G F E | F G A',
+      'c | B G A B | A G !fermata!F',
+    ],
   },
   stGregory: {
     name: 'St. Gregory (Zeuch meinen Geist)',
@@ -397,6 +656,21 @@ export const HYMN_TUNES = {
       '(B/c/) | (dc) B | (AG) A | (BA) G | A2',
     ],
   },
+  whitehall: {
+    name: 'Whitehall',
+    source: 'H. Lawes, 1596–1662',
+    number: 180,
+    leaf: 294,
+    key: 'A',
+    meter: '4/2',
+    tempo: 76,
+    lines: [
+      'A2 G F | A C D F | E2',
+      'E2 F G | A G F c | B2',
+      'B2 d c | F G A B | c2',
+      'c2 e B | d c B B | A2',
+    ],
+  },
 };
 
 /*
@@ -404,6 +678,11 @@ export const HYMN_TUNES = {
   divided into syllables to print under the notes: "-" divides a word, and
   "=" is a hyphen the verse itself has. The tune of 160 sings its last line
   twice.
+*/
+/*
+  The tune of each hymn with the words of its first verse. laterVerses has the
+  words of a verse that is sung first where only part of the hymn is used, with
+  its tune where the book gives it another.
 */
 export const TUNES_FOR_HYMNS = {
   1: {
@@ -449,6 +728,28 @@ export const TUNES_FOR_HYMNS = {
       'Let ev-ery heart a-wake and sing',
       'The ho-ly Child whom Ma-ry bore,',
       'The Christ, the ev-er-last-ing King.',
+    ],
+  },
+  22: {
+    tune: 'laetabundus',
+    words: [
+      'Come re-joic-ing,',
+      'Faith-ful men, with rap-ture sing-ing',
+      'Al-le-lu-ya!',
+      "Mon-arch's Mon-arch,",
+      'From a ho-ly maid-en spring-ing,',
+      'Might-y won-der!',
+    ],
+  },
+  31: {
+    tune: 'stThomas',
+    words: [
+      'Saint of God, e-lect and pre-cious,',
+      'Pro-to-mar-tyr Ste-phen, bright',
+      'With thy love of am-plest meas-ure,',
+      'Shin-ing round thee like a light;',
+      'Who to God com-mend-edst, dy-ing,',
+      'Them that did thee all de-spite:',
     ],
   },
   38: {
@@ -499,7 +800,7 @@ export const TUNES_FOR_HYMNS = {
   53: {
     tune: 'wareham',
     words: [
-      'The wing-ed her-ald of the day',
+      'The wing-èd her-ald of the day',
       "Pro-claims the morn's ap-proach-ing ray:",
       'And Christ the Lord our souls ex-cites,',
       'And so to end-less life in-vites.',
@@ -630,6 +931,16 @@ export const TUNES_FOR_HYMNS = {
       'Where he in flesh, our flesh who made,',
       'Our sen-tence bore, our ran-som paid:',
     ],
+    laterVerses: {
+      3: {
+        words: [
+          'Ful-filled is all that Da-vid told',
+          'In true pro-phet-ic song of old;',
+          'A-midst the na-tions, God, saith he,',
+          'Hath reigned and tri-umphed from the tree.',
+        ],
+      },
+    },
   },
   95: {
     tune: 'stThomas',
@@ -642,6 +953,29 @@ export const TUNES_FOR_HYMNS = {
       'As a Vic-tim won the day.',
     ],
   },
+  96: {
+    tune: 'stThomas',
+    words: [
+      'Thir-ty years a-mong us dwell-ing,',
+      'His ap-point-ed time ful-filled,',
+      'Born for this, he meets his Pas-sion,',
+      'For that this he free-ly willed,',
+      'On the Cross the Lamb is lift-ed',
+      'Where his life=blood shall be spilled.',
+    ],
+    laterVerses: {
+      3: {
+        words: [
+          'Faith-ful Cross! a-bove all oth-er,',
+          'One and on-ly no-ble tree!',
+          'None in fo-liage, none in blos-som,',
+          'None in fruit thy peer may be;',
+          'Sweet-est wood and sweet-est i-ron!',
+          'Sweet-est weight is hung on thee.',
+        ],
+      },
+    },
+  },
   123: {
     tune: 'solemnisHaec',
     words: [
@@ -650,6 +984,30 @@ export const TUNES_FOR_HYMNS = {
       'The broad earth lifts an an-swer-ing cheer,',
       'The deep makes moan with wail-ing fear.',
     ],
+    laterVerses: {
+      4: {
+        tune: 'solemnisHaecPart2',
+        words: [
+          'The sad A-pos-tles mourn him slain,',
+          'Nor hope to see their Lord a-gain;',
+          'Their Lord, whom reb-el thralls de-fy,',
+          'Ar-raign, ac-cuse, and doom to die.',
+        ],
+      },
+    },
+  },
+  124: {
+    laterVerses: {
+      4: {
+        tune: 'solemnisHaecPart2',
+        words: [
+          'On that fair day of Pas-chal joy',
+          'The sun-shine was with-out al-loy,',
+          'When to their ver-y eyes re-stored',
+          'They looked up-on the ris-en Lord.',
+        ],
+      },
+    },
   },
   125: {
     tune: 'rexGloriose',
@@ -691,7 +1049,7 @@ export const TUNES_FOR_HYMNS = {
     tune: 'aeternaChristi',
     words: [
       'Re-joice! the year up-on its way',
-      'Has brought a-gain that bless-ed day,',
+      'Has brought a-gain that bless-èd day,',
       'When on the cho-sen of the Lord',
       'The Ho-ly Spir-it was out-poured.',
     ],
@@ -717,7 +1075,7 @@ export const TUNES_FOR_HYMNS = {
   164: {
     tune: 'illsley',
     words: [
-      'O Trin-i-ty of bless-ed light,',
+      'O Trin-i-ty of bless-èd light,',
       'O U-ni-ty of prince-ly might,',
       'The fier-y sun now goes his way;',
       'Shed thou with-in our hearts thy ray.',
@@ -730,6 +1088,235 @@ export const TUNES_FOR_HYMNS = {
       'Ac-tive and watch-ful, stand we all be-fore thee;',
       'Sing-ing we of-fer prayer and med-i-ta-tion:',
       'Thus we a-dore thee.',
+    ],
+  },
+  174: {
+    tune: 'annueChriste',
+    words: [
+      'Lord of Cre-a-tion, bow thine ear, O Christ, to hear',
+      'The in-ter-ces-sion of thy ser-vant true and dear,',
+      'That we un-wor-thy, who have tres-passed in thy sight,',
+      'May live be-fore thee where he dwells in glo-rious light.',
+    ],
+  },
+  175: {
+    tune: 'aeternaChristiGuidetti',
+    words: [
+      'The~e-ter-nal gifts of Christ the King,',
+      "The~A-pos-tles' glo-rious deeds, we sing;",
+      'And while due hymns of praise we pay,',
+      'Our thank-ful hearts cast grief a-way.',
+    ],
+  },
+  176: {
+    tune: 'auctoritateSaeculi',
+    words: [
+      'Let the round world with songs re-joice;',
+      'Let heaven re-turn the joy-ful voice;',
+      "All mind-ful of the~A-pos-tles' fame,",
+      'Let heaven and earth their praise pro-claim.',
+    ],
+  },
+  180: {
+    tune: 'whitehall',
+    words: [
+      'Mar-tyr of God, whose strength was steeled',
+      "To fol-low close God's on-ly Son,",
+      'Well didst thou brave thy bat-tle-field,',
+      'And well thy heaven-ly bliss was won!',
+    ],
+  },
+  181: {
+    tune: 'deusTuorumMilitum',
+    words: [
+      "O God, thy sol-diers' crown and guard,",
+      'And their ex-ceed-ing great re-ward;',
+      'From all trans-gres-sions set us free,',
+      "Who sing thy Mar-tyr's vic-to-ry.",
+    ],
+  },
+  182: {
+    tune: 'dasHerrlichHoheFest',
+    words: [
+      'The mer-its of the Saints,',
+      'Bless-èd for ev-er-more,',
+      'Their love that nev-er faints,',
+      'The toils they brave-ly bore—',
+      'For these the Church to=day',
+      'Pours forth her joy-ous lay—',
+      'These vic-tors win the no-blest bay.',
+    ],
+  },
+  183: {
+    tune: 'rexGlorioseAndernach',
+    words: [
+      'O glo-rious King of Mar-tyr hosts,',
+      'Thou Crown that each Con-fes-sor boasts,',
+      'Who lead-est to ce-les-tial day',
+      "The Saints who cast earth's joys a-way:",
+    ],
+  },
+  188: {
+    tune: 'isteConfessor',
+    words: [
+      'He, whose con-fes-sion God of old ac-cept-ed,',
+      'Whom through the a-ges all now hold in hon-our,',
+      'Gain-ing his guer-don this day came to en-ter',
+      "Heav-en's high por-tal.",
+    ],
+  },
+  189: {
+    tune: 'auctoritateSaeculi',
+    words: [
+      'O thou whose all=re-deem-ing might',
+      "Crowns ev-ery chief in faith's true fight,",
+      'On this com-mem-o-ra-tion day',
+      'Hear us, good Je-su, while we pray.',
+    ],
+  },
+  208: {
+    tune: 'divaServatrix',
+    words: [
+      'All proph-ets hail thee, from of old an-nounc-ing,',
+      'By the in-breath-èd Spir-it of the Fa-ther,',
+      "God's Moth-er, bring-ing proph-e-cies to full-ness,",
+      'Ma-ry the maid-en.',
+    ],
+  },
+  213: {
+    tune: 'aveMarisStella',
+    words: [
+      'Hail, O Star that point-est',
+      'Towards the port of heav-en,',
+      'Thou to whom as maid-en',
+      'God for Son was giv-en.',
+    ],
+  },
+  214: {
+    tune: 'stAmbrose',
+    words: [
+      'The God whom earth, and sea, and sky,',
+      'A-dore, and laud, and mag-ni-fy,',
+      "Who o'er their three-fold fab-ric reigns,",
+      "The Vir-gin's spot-less womb con-tains.",
+    ],
+  },
+  223: {
+    tune: 'isteConfessor',
+    words: [
+      'Let thine ex-am-ple, ho-ly John, re-mind us,',
+      'Ere we can meet-ly sing thy deeds of won-der,',
+      'Hearts must be chast-ened, and the bonds that bind us',
+      'Bro-ken a-sun-der!',
+    ],
+  },
+  224: {
+    tune: 'isteConfessor',
+    words: [
+      "E'en in thy child-hood, 'mid the des-ert plac-es,",
+      'Thou hadst a ref-uge from the cit-y gain-èd,',
+      'Far from all slan-der and its bit-ter trac-es',
+      'Liv-ing un-stain-èd.',
+    ],
+  },
+  226: {
+    tune: 'annueChriste',
+    words: [
+      'With gold most pre-cious, and with san-guine hues of morn,',
+      'O Sav-iour gra-cious, Light of light, this day a-dorn,',
+      'To sin-ners grant-ing par-don, peace, and wel-come home,',
+      'Where heaven is chant-ing praise of splen-did mar-tyr-dom.',
+    ],
+  },
+  228: {
+    tune: 'oriel',
+    words: [
+      'Now in ho-ly cel-e-bra-tion',
+      'Sing we of that Moth-er blest,',
+      "In whose flesh for men's sal-va-tion",
+      'God in-car-nate deigned to rest,',
+      'When a kin-dred sal-u-ta-tion',
+      'Named in faith the mys-tic Guest.',
+    ],
+  },
+  229: {
+    tune: 'collaudemus',
+    words: [
+      "Por-tal of the world's sal-va-tion,",
+      'Lo, a vir-gin pure and mild,',
+      'Hum-ble=heart-ed, high in sta-tion,',
+      'Form of beau-ty un-de-filed,',
+      "Crown of earth's an-tic-i-pa-tion,",
+      'Comes the Moth-er=maid with child.',
+    ],
+  },
+  230: {
+    tune: 'collaudemus',
+    words: [
+      'Sing we all the joys and sor-rows',
+      "Which in Ma-ry's heart were found;",
+      'To her fame our voic-es rais-ing',
+      'Let con-sent-ing praise a-bound:',
+      'So do birds of night and morn-ing',
+      'Make their min-gled songs re-sound.',
+    ],
+  },
+  231: {
+    tune: 'collaudemus',
+    words: [
+      'Ma-ry, weep not, weep no long-er,',
+      'Now thy heart hath gained its goal;',
+      'Here, in truth, the Gar-dener stand-eth,',
+      'But the Gar-dener of thy soul,',
+      "Who with-in thy spir-it's gar-den",
+      'By his love hath made thee whole.',
+    ],
+  },
+  233: {
+    tune: 'vomHimmelHoch',
+    words: [
+      'An im-age of that heaven-ly light,',
+      'The goal the Church keeps ay in sight,',
+      'Christ on the ho-ly mount dis-plays',
+      "Where he out-shines the sun's bright rays.",
+    ],
+  },
+  234: {
+    tune: 'whitehall',
+    words: [
+      'O Light of light, by love in-clined,',
+      'Je-su, Re-deem-er of man-kind,',
+      'With lov-ing=kind-ness deign to hear',
+      'From sup-pliant voic-es praise and prayer.',
+    ],
+  },
+  241: {
+    tune: 'neander',
+    words: [
+      "Thee, O Christ, the Fa-ther's splen-dour,",
+      'Life and vir-tue of the heart,',
+      'In the pres-ence of the An-gels',
+      'Sing we now with tune-ful art,',
+      'Meet-ly in al-ter-nate cho-rus',
+      'Bear-ing our re-spon-sive part.',
+    ],
+  },
+  242: {
+    tune: 'coelitesPlaudant',
+    words: [
+      'Christ, the fair glo-ry of the ho-ly An-gels,',
+      "Thou who hast made us, thou who o'er us rul-est,",
+      'Grant of thy mer-cy un-to us thy ser-vants',
+      'Steps up to heav-en.',
+    ],
+  },
+  249: {
+    tune: 'deoGracias',
+    words: [
+      'O Sav-iour Je-su, not a-lone',
+      'We plead for help be-fore thy throne;',
+      "Thy Moth-er's love shall aid our prayer",
+      'To win for us that heal-ing care.',
     ],
   },
   261: {
