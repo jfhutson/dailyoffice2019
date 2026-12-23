@@ -141,9 +141,13 @@ const intercessionsWhere = computed(() => intercessionsPlace(props.modules));
 const intercessionsAt = computed(() => intercessionsWhere.value.module);
 const intercessionsLine = computed(() => intercessionsWhere.value.line);
 
-const hymnPlaceFor = computed(
-  () => (props.hymnFor && hymnPlace(props.hymnFor.office)) || {}
-);
+const moduleHeaded = (heading) =>
+  props.modules.findIndex((module) => headingOf(module) === heading);
+
+const hymnPlaceFor = computed(() => {
+  const place = (props.hymnFor && hymnPlace(props.hymnFor.office)) || {};
+  return place.without && moduleHeaded(place.after) < 0 ? place.without : place;
+});
 
 const hymn = computed(() =>
   officeHymns.show && props.hymnFor
@@ -203,14 +207,13 @@ const shownModules = computed(() => {
 
 // The office hymn goes in the section where the Prayer Book allows a hymn:
 // right after its rubric where the office text has one ("A hymn or anthem
-// may be sung"), otherwise at the end of the section.
-const hymnAt = computed(() =>
-  hymnPlaceFor.value.after
-    ? props.modules.findIndex(
-        (module) => headingOf(module) === hymnPlaceFor.value.after
-      )
-    : -1
-);
+// may be sung"), otherwise at the end of the section. Without that section
+// it ends the one before the Great Litany.
+const hymnAt = computed(() => {
+  const { after, before } = hymnPlaceFor.value;
+  if (before) return moduleHeaded(before) - 1;
+  return after ? moduleHeaded(after) : -1;
+});
 
 const hymnLine = computed(() => {
   const module = props.modules[hymnAt.value];
