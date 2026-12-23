@@ -81,7 +81,7 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 35,
     keywords: ['apocrypha', 'alternate', 'deuterocanon', 'first lesson'],
   },
-  patristic_readings: {
+  additional_readings: {
     category: 'Readings',
     priority: 225,
     keywords: [
@@ -89,13 +89,17 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'church fathers',
       'catena aurea',
       'commentary',
+      'homily',
       'gospel',
+      'matins',
+      'breviary',
+      'keble',
+      'christian year',
+      'poem',
+      'benedict',
+      'oblate',
+      'monastic',
     ],
-  },
-  rule_of_benedict: {
-    category: 'Readings',
-    priority: 226,
-    keywords: ['benedict', 'benedictine', 'oblate', 'monastic', 'rule'],
   },
   reading_audio: {
     category: 'Audio',
@@ -331,9 +335,15 @@ export function matchesSettingSearch(setting, query) {
   return buildSettingSearchText(setting).includes(normalizedQuery);
 }
 
+// Every choice from a list, by the name the server gives it ("a-c").
+const everyChoice = (names) =>
+  names
+    .reduce((sets, name) => [...sets, ...sets.map((s) => [...s, name])], [[]])
+    .reduce((all, set) => ({ ...all, [set.join('-') || 'off']: set }), {});
+
 /*
-  Settings shown as a checkbox for each office rather than one choice from a
-  list. The setting still holds a single value; each is listed here with the
+  Settings shown as checkboxes, such as one for each office, rather than one
+  choice from a list. The setting still holds a single value; each is listed here with the
   boxes it checks. The boxes are the options that check just one.
 */
 const MULTI_CHOICE_SETTINGS = {
@@ -343,6 +353,7 @@ const MULTI_CHOICE_SETTINGS = {
     compline: ['compline'],
     both: ['evening_prayer', 'compline'],
   },
+  additional_readings: everyChoice(['fathers', 'homilies', 'keble', 'rule']),
 };
 
 export function isMultiChoice(setting) {

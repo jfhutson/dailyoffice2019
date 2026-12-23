@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import SettingRow from '@/components/SettingRow.vue';
+import { settingChoices } from '@/helpers/settingsUiMetadata';
 
 const examen = {
   name: 'daily_examen',
@@ -60,6 +61,58 @@ describe('the Daily Examen setting', () => {
       false,
       true,
     ]);
+  });
+});
+
+describe('the Additional Readings setting', () => {
+  const values = [
+    'off',
+    'fathers',
+    'homilies',
+    'keble',
+    'rule',
+    'fathers-homilies',
+    'fathers-keble',
+    'fathers-rule',
+    'homilies-keble',
+    'homilies-rule',
+    'keble-rule',
+    'fathers-homilies-keble',
+    'fathers-homilies-rule',
+    'fathers-keble-rule',
+    'homilies-keble-rule',
+    'fathers-homilies-keble-rule',
+  ];
+  const setting = {
+    name: 'additional_readings',
+    title: 'Additional Readings',
+    options: values.map((value) => ({ value, name: value })),
+  };
+
+  it('has a checkbox for each source, in any combination', async () => {
+    const wrapper = row('fathers-rule', { setting });
+    expect(names(wrapper)).toEqual(['fathers', 'homilies', 'keble', 'rule']);
+    expect(boxes(wrapper).map((box) => box.element.checked)).toEqual([
+      true,
+      false,
+      false,
+      true,
+    ]);
+    for (const box of boxes(wrapper)) await box.trigger('change');
+    expect(wrapper.emitted('change')).toEqual([
+      ['rule'],
+      ['fathers-homilies-rule'],
+      ['fathers-keble-rule'],
+      ['fathers'],
+    ]);
+  });
+
+  it('can be cleared and filled from any value', () => {
+    for (const value of values) {
+      for (const { next } of settingChoices(setting, value)) {
+        expect(values).toContain(next);
+      }
+    }
   });
 });
 

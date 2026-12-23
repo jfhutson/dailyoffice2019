@@ -98,14 +98,19 @@ it('places alternate Apocrypha readings in Readings and supports discovery', () 
   expect(matchesSettingSearch(setting, 'alternate')).toBe(true);
 });
 
-it.each([
-  ['patristic_readings', 'church fathers'],
-  ['rule_of_benedict', 'oblate'],
-])('places %s in Readings and supports discovery', (name, keyword) => {
-  const setting = createNormalizedApiSetting(
-    { name, setting_type: 2, title: name, options: [] },
-    () => Promise.resolve()
-  );
-  expect(setting.category).toBe('Readings');
-  expect(matchesSettingSearch(setting, keyword)).toBe(true);
-});
+it.each(['church fathers', 'homily', 'keble', 'oblate'])(
+  'places Additional Readings in Readings and finds it by "%s"',
+  (keyword) => {
+    const setting = createNormalizedApiSetting(
+      {
+        name: 'additional_readings',
+        setting_type: 2,
+        title: 'Additional Readings',
+        options: [],
+      },
+      () => Promise.resolve()
+    );
+    expect(setting.category).toBe('Readings');
+    expect(matchesSettingSearch(setting, keyword)).toBe(true);
+  }
+);

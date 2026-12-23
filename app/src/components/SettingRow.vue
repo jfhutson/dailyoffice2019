@@ -121,7 +121,7 @@ import { isMultiChoice, settingChoices } from '@/helpers/settingsUiMetadata';
   One setting on the Settings page. Closed, it shows the title and the
   current choice; open, it explains the setting and lists every option.
   The first option is the default (the store initializes settings that way).
-  A setting made office by office lists a checkbox for each office instead.
+  A setting that takes several choices lists a checkbox for each instead.
 */
 const props = defineProps({
   setting: { type: Object, required: true },
