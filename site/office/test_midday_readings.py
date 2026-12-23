@@ -97,7 +97,7 @@ class MiddayScriptureTests(TestCase):
         self.assertEqual(contents[2], "MALACHI 1:11")
 
     def test_1979_supplement_without_a_reading_keeps_the_customarys_division(self, *mocks):
-        contents = self.midday(D(2028, 2, 14))  # Monday of 6 Epiphany, which some years skip
+        contents = self.midday(D(2026, 12, 21))  # Monday of 4 Advent, which some years skip
         self.assertEqual(contents[2], "2 CORINTHIANS 5:17-18")
 
 

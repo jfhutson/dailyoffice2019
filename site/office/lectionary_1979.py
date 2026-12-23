@@ -582,13 +582,18 @@ def all_passages():
 # "Midday supplement to the 1979 Daily Office Lectionary", chosen with the
 # midday_prayer_lectionary setting. Read at Midday Prayer beside the 1979
 # lectionary at Morning and Evening Prayer, these complete the Bible and
-# the Apocrypha of Article VI over the two years: every verse that the table
-# never appoints, or appoints only in weeks that some years skip (Epiphany 5-8,
-# Propers 1-6). They are appointed Monday to Saturday in the weeks that every
-# year reaches, keyed like the table, so they move with Easter as it does. A
-# few verses that the table skips beside an appointed lesson are read in one
-# continuous passage with that lesson's verses. Other days have none, and the
-# usual Midday reading is read.
+# the Apocrypha of Article VI over any two years in a row: every verse that the
+# app never reads from the table, or reads only in weeks that some years skip.
+# (The Psalms are left to the psalter. A holy day's own lessons are not counted
+# on, nor are the lessons it displaces made up.)
+#
+# They are appointed Monday to Saturday, and on December 24 and 25 and January 1
+# and 6, keyed like the table, so they move with Easter as it does. Where the
+# table skips part of a book, Midday reads it as soon after the table leaves off
+# as the length of the days allows; the books the table never reads fill the
+# quieter weeks. Epiphany 4-8 share their readings with Propers 1-5: every year
+# keeps the week of Epiphany n, of Proper n - 3, or both. Other days have none,
+# and the usual Midday reading is read.
 
 
 @lru_cache(maxsize=1)
