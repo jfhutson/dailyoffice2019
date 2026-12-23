@@ -825,14 +825,6 @@ class EPInvitatory(Module):
         return self._ftl(file)
 
 
-# The offices each choice of the reading_length setting shortens the lessons of.
-SHORTENED_OFFICES = {"abbreviated": ("mp", "ep"), "morning_prayer": ("mp",), "evening_prayer": ("ep",)}
-
-
-def shortens_readings(settings, office):
-    return office in SHORTENED_OFFICES.get(settings["reading_length"], ())
-
-
 class ReadingModule(Module):
     def remove_headings_if_needed(self, text):
         reading_headings = self.office.settings["reading_headings"] == "on"
@@ -950,7 +942,7 @@ class ReadingModule(Module):
 
     def get_lines_for_reading(self, office="mp", number=1):
         reading_cycle = self.office.settings["reading_cycle"]
-        abbreviated = shortens_readings(self.office.settings, office)
+        abbreviated = self.office.settings["reading_length"] == "abbreviated"
         lectionary = self.office.settings["lectionary"]
         translation = self.bible_translation
         if lectionary == "mass-readings" and self.has_mass_reading:

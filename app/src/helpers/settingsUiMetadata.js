@@ -478,18 +478,8 @@ const MULTI_CHOICE_SETTINGS = {
     compline: ['compline'],
     both: ['evening_prayer', 'compline'],
   },
-  reading_length: {
-    full: [],
-    morning_prayer: ['morning_prayer'],
-    evening_prayer: ['evening_prayer'],
-    abbreviated: ['morning_prayer', 'evening_prayer'],
-  },
   // reading_length with family_readings (helpers/readingLengths.js).
-  reading_lengths: everyChoice([
-    'morning_prayer',
-    'evening_prayer',
-    'family_prayer',
-  ]),
+  reading_lengths: everyChoice(['daily_office', 'family_prayer']),
 };
 
 // The boxes a value of the setting checks.
