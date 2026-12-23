@@ -161,7 +161,7 @@ describe('the tabs of the Settings page', () => {
       .findAll('.cross-places button')
       .find((button) => button.text() === 'Mark all')
       .trigger('click');
-    expect(displayState.signOfTheCrossPlaces.gloria_patri).toBe(true);
+    expect(displayState.signOfTheCrossPlaces.trinity).toBe(true);
 
     await restore(wrapper).trigger('click');
     await flushPromises();
