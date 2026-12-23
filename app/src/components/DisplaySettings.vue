@@ -92,10 +92,8 @@
       <div class="display-row__copy">
         <h3 class="display-row__label">Sign of the cross</h3>
         <p class="display-row__hint">
-          Mark with a red ✠ the places where Anglicans customarily sign
-          themselves with the cross: the opening sentence and versicles, the
-          absolution, the Gospel canticles, the resurrection of the body in the
-          Creed, and Compline's blessing.
+          Mark with a red ✠ the places where it is customary to sign oneself
+          with the cross. Turn it on to choose them.
         </p>
       </div>
       <UiSwitch
@@ -104,6 +102,10 @@
         @update:model-value="setSignOfTheCross"
       />
     </section>
+    <SignOfTheCrossPlaces
+      v-if="state.signOfTheCross"
+      class="display-row__more"
+    />
 
     <section class="display-row display-row--inline">
       <div class="display-row__copy">
@@ -140,6 +142,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import SignOfTheCrossPlaces from '@/components/SignOfTheCrossPlaces.vue';
 import TextSizeControl from '@/components/TextSizeControl.vue';
 import {
   DEFAULT_FONT_SIZE,
@@ -249,6 +252,11 @@ const fontLabel = computed(
   font-size: var(--text-sm);
   color: var(--ink-soft);
   line-height: 1.35;
+}
+
+/* What a switch opens, close under it */
+.display-row__more {
+  margin-top: calc(-1 * var(--space-3));
 }
 
 /* Typeface tiles */

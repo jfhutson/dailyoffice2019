@@ -8,7 +8,8 @@
   in one place shows everywhere at once.
   Values persist through DynamicStorage under the same keys the app has
   always used ('user-theme', 'fontSize', 'audioEnabled') plus 'readingFont',
-  'rubricStyle', 'showContents', 'chantMode', and 'signOfTheCross'.
+  'rubricStyle', 'showContents', 'chantMode', 'signOfTheCross', and
+  'signOfTheCrossPlaces'.
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
@@ -106,6 +107,9 @@ export const displayState = reactive({
   chantMode: false,
   // Mark with ✠ where the sign of the cross is customarily made.
   signOfTheCross: false,
+  // The places the reader has turned on or off, by key: { gloria_patri: true }.
+  // The rest stay as they start (helpers/signOfTheCross.js).
+  signOfTheCrossPlaces: {},
   loaded: false,
 });
 
@@ -206,6 +210,19 @@ function parseFontSize(raw) {
   return Math.min(48, Math.max(10, value));
 }
 
+// The saved { place: true or false }, without anything else.
+function parsePlaces(raw) {
+  try {
+    return Object.fromEntries(
+      Object.entries(JSON.parse(raw) || {}).filter(
+        ([, on]) => typeof on === 'boolean'
+      )
+    );
+  } catch {
+    return {};
+  }
+}
+
 export async function loadDisplayPreferences() {
   const [
     theme,
@@ -216,6 +233,7 @@ export async function loadDisplayPreferences() {
     audioEnabled,
     chantMode,
     signOfTheCross,
+    signOfTheCrossPlaces,
   ] = await Promise.all([
     DynamicStorage.getItem('user-theme'),
     DynamicStorage.getItem('fontSize'),
@@ -225,6 +243,7 @@ export async function loadDisplayPreferences() {
     DynamicStorage.getItem('audioEnabled'),
     DynamicStorage.getItem('chantMode'),
     DynamicStorage.getItem('signOfTheCross'),
+    DynamicStorage.getItem('signOfTheCrossPlaces'),
   ]);
   displayState.theme = THEME_VALUES.includes(theme) ? theme : 'auto';
   displayState.fontSize = parseFontSize(fontSize ?? DEFAULT_FONT_SIZE);
@@ -241,6 +260,7 @@ export async function loadDisplayPreferences() {
   displayState.chantMode = chantMode === 'true' || chantMode === true;
   displayState.signOfTheCross =
     signOfTheCross === 'true' || signOfTheCross === true;
+  displayState.signOfTheCrossPlaces = parsePlaces(signOfTheCrossPlaces);
   displayState.loaded = true;
   mirror('user-theme', displayState.theme);
   mirror('fontSize', displayState.fontSize);
@@ -329,6 +349,15 @@ export async function setSignOfTheCross(enabled) {
   );
 }
 
+/** The places turned on or off for it; {} for the usual ones. */
+export async function setSignOfTheCrossPlaces(places) {
+  displayState.signOfTheCrossPlaces = { ...places };
+  await DynamicStorage.setItem(
+    'signOfTheCrossPlaces',
+    JSON.stringify(displayState.signOfTheCrossPlaces)
+  );
+}
+
 export async function resetDisplayPreferences() {
   await Promise.all([
     setTheme('auto'),
@@ -339,5 +368,6 @@ export async function resetDisplayPreferences() {
     setAudioEnabled(true),
     setChantMode(false),
     setSignOfTheCross(false),
+    setSignOfTheCrossPlaces({}),
   ]);
 }
