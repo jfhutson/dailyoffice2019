@@ -1072,7 +1072,7 @@ p.drop-cap span.cross.leading { float: left; margin: 0.3em 0.25em 0 0; }
 .day-saints { margin: 0 0 1.4em; padding-bottom: 0.8em; border-bottom: 1px solid #999; }
 .day-saints .saint { margin: 0 0 1em; text-align: center; page-break-inside: avoid; }
 .saint-pictures { text-align: center; }
-.saint-pictures figure { display: inline-block; margin: 0 0.4em 0.4em; max-width: 70%; vertical-align: top; }
+.saint-pictures figure { display: inline-block; margin: 0 0.4em 0.4em; max-width: 95%; vertical-align: top; }
 .saint-pictures.group figure { max-width: 45%; }
 .saint-pictures img { max-width: 100%; max-height: 14em; }
 .saint-pictures.group img { max-height: 10em; }
