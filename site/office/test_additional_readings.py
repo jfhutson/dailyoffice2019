@@ -141,26 +141,44 @@ class OfficeTests(SimpleTestCase):
         self.assertIn("Homily on the Gospel", self.names(office(additional_readings="homilies")))
         self.assertNotIn("Homily on the Gospel", self.names(office(additional_readings="fathers")))
 
-    def test_the_rule_ends_the_morning_and_the_poem_the_evening(self):
+    def test_each_is_read_at_the_office_chosen_for_it(self):
         sunday = datetime.date(2026, 12, 20)
-        for cls, ending in (
-            (index.MorningPrayer, ["The Rule of St. Benedict"]),
-            (index.MiddayPrayer, []),
-            (index.EveningPrayer, ["The Christian Year"]),
-            (index.Compline, []),
-        ):
-            with self.subTest(office=cls.__name__):
-                instance = office(cls, date=sunday, additional_readings="keble-rule")
-                self.assertEqual(self.names(instance), ["Second Reading", "Other"] + ending)
+        classes = {
+            "morning_prayer": index.MorningPrayer,
+            "midday_prayer": index.MiddayPrayer,
+            "evening_prayer": index.EveningPrayer,
+            "compline": index.Compline,
+        }
+        for source, name in (("keble", "Poems by John Keble"), ("rule", "The Rule of St. Benedict")):
+            for chosen in (None, *classes):
+                settings = {"additional_readings": source}
+                if chosen:
+                    settings[readings.OFFICE_SETTINGS[source]] = chosen
+                found = [each for each, cls in classes.items() if name in self.names(office(cls, sunday, **settings))]
+                with self.subTest(source=source, chosen=chosen):
+                    self.assertEqual(found, [chosen or "morning_prayer"])
+
+    def test_the_homilies_follow_the_lessons_of_the_office_chosen(self):
+        for chosen, expected in {
+            None: [True, False],
+            "morning_prayer": [True, False],
+            "evening_prayer": [False, True],
+            "both": [True, True],
+        }.items():
+            settings = {"additional_readings": "fathers-homilies", "matins_homilies_office": chosen}
+            names = [self.names(office(cls, **settings)) for cls in (index.MorningPrayer, index.EveningPrayer)]
+            with self.subTest(chosen=chosen):
+                self.assertEqual(["Homily on the Gospel" in each for each in names], expected)
+                self.assertTrue(all("Reading from the Fathers" in each for each in names))
 
     def test_there_is_a_poem_on_sundays_and_holy_days_only(self):
-        instance = office(index.EveningPrayer, date=datetime.date(2026, 12, 22), additional_readings="keble")
+        instance = office(date=datetime.date(2026, 12, 22), additional_readings="keble")
         self.assertEqual(self.names(instance), ["Second Reading", "Other"])
 
     def test_a_poem_keeps_its_stanzas_and_indents(self):
         poem = readings.christian_year_poem(datetime.date(2026, 12, 25))
         lines = index.ChristianYear(office(date=datetime.date(2026, 12, 25))).json["lines"]
-        self.assertEqual([line["content"] for line in lines[:2]], ["The Christian Year", "Christmas Day"])
+        self.assertEqual([line["content"] for line in lines[:2]], ["Poems by John Keble", "Christmas Day"])
         verses = lines[3:-1]
         self.assertEqual(sum(line["extra_space_before"] for line in verses), len(poem["stanzas"]))
         self.assertIn("indent", [line["indented"] for line in verses])
@@ -264,3 +282,13 @@ class SettingTests(TestCase):
             with self.subTest(option=option.value):
                 self.assertEqual(option.description.count('<a href="https://'), count)
                 self.assertEqual(option.description.count("</a>"), count)
+
+    def test_each_office_setting_follows_it_and_starts_with_morning_prayer(self):
+        for position, name in enumerate(readings.OFFICE_SETTINGS.values(), 1):
+            with self.subTest(name=name):
+                setting = Setting.objects.get(name=name)
+                self.assertEqual(setting.order, self.setting.order + position)
+                self.assertEqual(setting.setting_string_order, self.setting.setting_string_order + position)
+                options = setting.settingoption_set.order_by("order")
+                self.assertEqual(options[0].value, "morning_prayer")
+                self.assertEqual(len({option.abbreviation for option in options}), len(options))

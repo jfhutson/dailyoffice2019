@@ -20,6 +20,16 @@ export const SETTING_CATEGORIES = [
   { key: 'Expert', label: 'Advanced' },
 ];
 
+/*
+  Settings that refine a choice of another setting: shown inside that
+  setting's open panel, once it has the value they wait for.
+*/
+export const NESTED_SETTINGS = {
+  matins_homilies_office: { within: 'additional_readings', when: 'homilies' },
+  christian_year_office: { within: 'additional_readings', when: 'keble' },
+  rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
+};
+
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
     category: 'Language',
@@ -100,6 +110,21 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'oblate',
       'monastic',
     ],
+  },
+  matins_homilies_office: {
+    category: 'Readings',
+    priority: 226,
+    keywords: ['homily', 'matins', 'breviary'],
+  },
+  christian_year_office: {
+    category: 'Readings',
+    priority: 227,
+    keywords: ['keble', 'christian year', 'poem'],
+  },
+  rule_of_benedict_office: {
+    category: 'Readings',
+    priority: 228,
+    keywords: ['benedict', 'oblate', 'monastic'],
   },
   reading_audio: {
     category: 'Audio',
@@ -358,6 +383,18 @@ const MULTI_CHOICE_SETTINGS = {
 
 export function isMultiChoice(setting) {
   return Boolean(MULTI_CHOICE_SETTINGS[setting.name]);
+}
+
+/*
+  Whether a nested setting shows, given the value of the setting it is within:
+  that value, or a box it checks, is the choice this one waits for.
+*/
+export function isNestedSettingShown(name, value) {
+  const { within, when } = NESTED_SETTINGS[name];
+  const boxesByValue = MULTI_CHOICE_SETTINGS[within];
+  return boxesByValue
+    ? (boxesByValue[value] || []).includes(when)
+    : value === when;
 }
 
 /*
