@@ -285,23 +285,15 @@ describe('Canticle page', () => {
     return wrapper;
   }
 
-  async function summary(slug, settings) {
-    const wrapper = await mountCanticle(slug, settings);
-    return wrapper.find('.canticle-uses summary').text();
-  }
-
   it('says when it is said below the text', async () => {
     const wrapper = await mountCanticle('te-deum', {});
     expect(wrapper.find('.canticle-text + .canticle-uses').exists()).toBe(true);
   });
 
-  it('answers for the reader’s own rotation on the closed row', async () => {
-    expect(await summary('ecce-deus', { canticle_rotation: '1979' })).toBe(
-      'When it is saidMonday; Saturday'
+  it('says only its title while closed', async () => {
+    const wrapper = await mountCanticle('magnificat', {});
+    expect(wrapper.find('.canticle-uses summary').text()).toBe(
+      'When it is said'
     );
-    expect(await summary('phos-hilaron', {})).toBe('When it is saidEvery day');
-    expect(await summary('venite', {})).toBe('When it is saidMost days');
-    // Not in the Traditional rotation, and said nowhere else.
-    expect(await summary('ecce-deus', {})).toBe('When it is said');
   });
 });
