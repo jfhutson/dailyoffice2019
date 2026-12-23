@@ -1,0 +1,1 @@
+import{v as e}from"./reactivity.esm-bundler-y2vzhtRz.js";var t=e(0);try{let e=Number(window.localStorage.getItem(`chantSemitones`));Number.isInteger(e)&&Math.abs(e)<=12&&(t.value=e)}catch{}function n(e){if(!(!Number.isInteger(e)||Math.abs(e)>12)){t.value=e;try{window.localStorage.setItem(`chantSemitones`,String(e))}catch{}}}export{t as n,n as t};
