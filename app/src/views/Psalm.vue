@@ -36,6 +36,8 @@
           </router-link>
         </p>
 
+        <PsalmCycles :number="psalm.number" />
+
         <div class="psalm-tools">
           <UiSegmented
             :model-value="traditional"
@@ -299,6 +301,7 @@ import Loading from '@/components/Loading.vue';
 import PaintedTitle from '@/components/PaintedTitle.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
+import PsalmCycles from '@/components/PsalmCycles.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials } from '@/helpers/dropCap';
 import { paintedInitial } from '@/helpers/paintedInitials';
@@ -314,6 +317,7 @@ export default {
     PaintedTitle,
     PointingEditor,
     PsalmArgumentum,
+    PsalmCycles,
   },
   data() {
     return {
@@ -579,7 +583,7 @@ export default {
   align-items: center;
   justify-content: center;
   gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 /* Previous · All · Next */
