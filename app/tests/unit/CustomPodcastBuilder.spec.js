@@ -291,17 +291,21 @@ describe('custom podcast builder', () => {
 
     const sheet = document.body.querySelector('.ui-sheet');
     expect(sheet.textContent).toContain('Settings for Compline');
-    const titles = [...sheet.querySelectorAll('.setting-row__title')].map(
-      (node) => node.firstChild.textContent.trim()
+    const titles = () =>
+      [...sheet.querySelectorAll('.setting-row__title')].map((node) =>
+        node.firstChild.textContent.trim()
+      );
+    const openTab = async (label) => {
+      [...sheet.querySelectorAll('.ui-segmented__option')]
+        .find((node) => node.textContent.trim() === label)
+        .click();
+      await flushPromises();
+    };
+    expect(titles()).toEqual(['psalter']); // theme is not a key the server takes
+    await openTab('All services');
+    expect(titles()).toEqual(
+      expect.arrayContaining(['bible_translation', 'display_language'])
     );
-    expect(titles).toEqual(
-      expect.arrayContaining([
-        'bible_translation',
-        'display_language',
-        'psalter',
-      ])
-    );
-    expect(titles).not.toContain('theme'); // not a key the server takes
 
     // Only the translations and language the audio is read in.
     const row = (name) =>
@@ -315,6 +319,7 @@ describe('custom podcast builder', () => {
     ].map((input) => input.value);
     expect(values).toEqual(['esv', 'kjv']);
 
+    await openTab('Daily Office');
     row('psalter').querySelector('button').click();
     await flushPromises();
     const thirty = row('psalter').querySelector('input[value="30"]');

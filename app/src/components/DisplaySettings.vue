@@ -88,7 +88,8 @@
       />
     </section>
 
-    <section class="display-row display-row--inline">
+    <!-- Under All services on the Settings page; kept at hand here -->
+    <section v-if="compact" class="display-row display-row--inline">
       <div class="display-row__copy">
         <h3 class="display-row__label">Pointed for chant</h3>
         <p class="display-row__hint">
@@ -101,21 +102,6 @@
         :model-value="state.chantMode"
         label="Point psalms for chant"
         @update:model-value="setChantMode"
-      />
-    </section>
-
-    <section v-if="showAudio" class="display-row display-row--inline">
-      <div class="display-row__copy">
-        <h3 class="display-row__label">Audio player</h3>
-        <p class="display-row__hint">
-          Listen along with the office. Available for recent and upcoming days
-          in English with the ESV or KJV.
-        </p>
-      </div>
-      <UiSwitch
-        :model-value="state.audioEnabled"
-        label="Show audio player"
-        @update:model-value="setAudioEnabled"
       />
     </section>
   </div>
@@ -131,7 +117,6 @@ import {
   THEMES,
   displayState as state,
   fontSizePercent,
-  setAudioEnabled,
   setChantMode,
   setFontSize,
   setReadingFont,
@@ -141,7 +126,7 @@ import {
 } from '@/helpers/displayPreferences';
 
 defineProps({
-  showAudio: { type: Boolean, default: true },
+  // In the Display panel, beside the office.
   compact: { type: Boolean, default: false },
 });
 

@@ -313,6 +313,8 @@ export async function setChantMode(enabled) {
   );
 }
 
+// Audio and chant are reset with the settings for all services
+// (helpers/deviceSettings.js).
 export async function resetDisplayPreferences() {
   await Promise.all([
     setTheme('auto'),
@@ -320,7 +322,5 @@ export async function resetDisplayPreferences() {
     setReadingFont('caslon'),
     setRubricStyle('italic'),
     setShowContents(true),
-    setAudioEnabled(true),
-    setChantMode(false),
   ]);
 }

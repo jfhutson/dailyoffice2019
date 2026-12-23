@@ -20,6 +20,32 @@ export const SETTING_CATEGORIES = [
   { key: 'Expert', label: 'Advanced' },
 ];
 
+/*
+  The API files every setting under 'Daily Office' or 'Family Prayer'
+  (site_name). These it files under the Daily Office, but Family Prayer reads
+  them too, so the app shows them under a heading of their own.
+*/
+export const ALL_SERVICES = 'All services';
+
+const SHARED_SETTINGS = [
+  'display_language',
+  'language_style',
+  'language_style_for_our_father',
+  'bible_translation',
+  'psalm_translation',
+  'psalm_style',
+  'reading_headings',
+  'reading_audio',
+  'commemoration_info',
+];
+
+// The services a setting belongs to: ALL_SERVICES, or its site_name.
+export function settingSite(setting) {
+  return SHARED_SETTINGS.includes(setting.name)
+    ? ALL_SERVICES
+    : setting.site_name;
+}
+
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
     category: 'Language',
@@ -40,6 +66,7 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Language',
     priority: 4,
     keywords: ['psalter', 'coverdale', 'traditional', 'contemporary'],
+    helpShort: 'Family Prayer uses it for its psalms too.',
   },
   language_style_for_our_father: {
     category: 'Language',
@@ -176,7 +203,7 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Audio',
     priority: 40,
     keywords: ['family prayer audio', 'esv'],
-    helpShort: 'Controls whether scripture content audio is included.',
+    helpShort: 'Needs Reading Audio, under All services, to be on as well.',
   },
   family_collect: {
     category: 'Prayer',
