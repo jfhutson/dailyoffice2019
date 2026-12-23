@@ -1,11 +1,14 @@
 import datetime
 import importlib
+import re
+from functools import lru_cache
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.apps import apps
 from django.test import SimpleTestCase, TestCase
 
+from churchcal.utils import advent
 from office import lectionary_1979 as lectionary
 from office.api.views.index import (
     SETTING_UI_METADATA,
@@ -338,17 +341,63 @@ class OnceADayTests(SimpleTestCase):
 
 class MiddaySupplementTests(SimpleTestCase):
     def test_weekdays_of_the_weeks_every_year_reaches(self):
-        self.assertEqual(lectionary.midday(D(2026, 12, 17)), ["II Esdras 2:48-3:36"])  # 3 Advent, Year One
-        self.assertEqual(lectionary.midday(D(2027, 10, 6)), ["I Esdras 8:81-9:28"])  # Proper 22
+        self.assertEqual(lectionary.midday(D(2026, 12, 17)), ["Isaiah 29:13-30:17"])  # 3 Advent, Year One
+        self.assertEqual(lectionary.midday(D(2027, 6, 14)), ["Ezekiel 14-15"])  # Proper 6
 
     def test_feasts_keep_their_gospels(self):
-        self.assertEqual(lectionary.midday(D(2026, 12, 31))[0], "Luke 2:1-21")
-        self.assertEqual(lectionary.midday(D(2027, 3, 26))[0], "John 19:1-22")  # Good Friday
+        self.assertEqual(lectionary.midday(D(2026, 12, 25)), ["Luke 2:1-21"])
+        self.assertEqual(lectionary.midday(D(2027, 3, 26)), ["John 19"])  # Good Friday
 
-    def test_sundays_and_weeks_some_years_skip_have_none(self):
+    def test_days_without_one(self):
         self.assertEqual(lectionary.midday(D(2026, 12, 20)), [])  # Sunday
         self.assertEqual(lectionary.midday(D(2027, 3, 28)), [])  # Easter Day
-        self.assertEqual(lectionary.midday(D(2028, 2, 14)), [])  # 6 Epiphany
+        self.assertEqual(lectionary.midday(D(2026, 12, 29)), [])  # may be a Sunday in another year
+
+    def test_epiphany_4_to_8_share_readings_with_propers_1_to_5(self):
+        table = lectionary._midday_table()
+        for number in (1, 2):
+            for week in range(4, 9):
+                for day in lectionary.DAY_NAMES[:6]:
+                    self.assertEqual(
+                        table[(number, f"Week of {week} Epiphany", day)], table[(number, f"Proper {week - 3}", day)]
+                    )
+
+    def test_completes_the_bible_in_any_two_years(self):
+        """Every verse of the Old and New Testaments but the Psalms, with two lessons an Office or three."""
+        from scriptures.texts.protestant import ProtestantCanon
+
+        chapters = {name: counts for name, _, _, counts, *_ in ProtestantCanon().books.values() if name != "Psalms"}
+        everything = {
+            (b, c, v) for b, counts in chapters.items() for c, n in enumerate(counts, 1) for v in range(1, n + 1)
+        }
+
+        @lru_cache(maxsize=None)
+        def verses(passage):
+            book, body = re.match(r"((?:I{1,3} )?[A-Za-z ]+?) (\d.*)$", passage).groups()
+            found = set()
+            if book in chapters:
+                for start, end, _ in lectionary._pieces(body, book in lectionary.ONE_CHAPTER_BOOKS):
+                    for c in range(start[0], end[0] + 1):
+                        first = (start[1] or 1) if c == start[0] else 1
+                        last = (end[1] if c == end[0] else None) or chapters[book][c - 1]
+                        found.update((book, c, v) for v in range(first, last + 1))
+            return found
+
+        def unread(year, once):
+            missing, date = set(everything), advent(year)
+            while date < advent(year + 1):
+                passages = lectionary.midday(date)
+                for office in ("mp", "ep"):
+                    passages += [lesson.passage() for lesson in lectionary.appointed(date, office, once=once).lessons]
+                for passage in passages:
+                    missing -= verses(passage)
+                date += datetime.timedelta(days=1)
+            return missing
+
+        # Easter early and late: 2008 (March 23), 2038 (April 25), and the years beside them.
+        for once in (False, True):
+            for year in (2006, 2007, 2026, 2036, 2037):
+                self.assertEqual(sorted(unread(year, once) & unread(year + 1, once))[:5], [], year)
 
     def test_keyed_to_days_of_the_table(self):
         table = {
@@ -357,7 +406,7 @@ class MiddaySupplementTests(SimpleTestCase):
             for entry in lectionary.data()[key]
         }
         keys = set(lectionary._midday_table())
-        self.assertEqual(len(keys), 539)
+        self.assertEqual(len(keys), 656)
         self.assertEqual(keys - table, set())
 
     def test_every_passage_reads(self):
@@ -411,13 +460,13 @@ class MiddayOfficeTests(TestCase):
         return [line["content"] for line in MiddayScripture(office).get_lines()]
 
     def test_supplementary_readings_with_the_1979_lectionary(self, *mocks):
-        Scripture.objects.create(passage="Luke 2:1-21", esv="<p>In those days a decree went out</p>")
-        contents = self.midday(D(2026, 12, 31))
+        Scripture.objects.create(passage="Zechariah 12:10-14", esv="<p>they shall mourn for him</p>")
+        contents = self.midday(D(2027, 3, 27))  # Holy Saturday
         self.assertEqual(contents[0], "The Reading")
-        self.assertEqual(contents[1], "Luke 2:1-21")
-        self.assertTrue(any("a decree went out" in str(content) for content in contents))
+        self.assertEqual(contents[1], "Zechariah 12:10-14")
+        self.assertTrue(any("they shall mourn" in str(content) for content in contents))
         self.assertIn("The Word of the Lord.", contents)
-        self.assertIn("II Esdras 7:1-18", contents)  # the second passage, its text not yet imported
+        self.assertIn("Deuteronomy 20", contents)  # the second passage, its text not yet imported
         self.assertIn("The text of this reading is not yet available here.", contents)
         self.assertEqual(contents[-1], "A meditation, silent or spoken, may follow.")
 
