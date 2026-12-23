@@ -1421,6 +1421,13 @@ class MPCollectOfTheDay(Module):
         text = adapt_christmas_collect(text, commemoration)
         return text
 
+    def is_said(self, commemoration):
+        """Whether the reader says its collect: with "major", not those of the lesser (black-letter) commemorations."""
+        if not getattr(commemoration, self.attribute):
+            return False
+        lesser = commemoration.rank.name.startswith("COMMEMORATION_")
+        return not (lesser and self.office.settings.get("commemoration_collects") == "major")
+
     def get_lines(self):
         collects = [
             [
@@ -1430,7 +1437,7 @@ class MPCollectOfTheDay(Module):
                 Line("Amen.", "congregation"),
             ]
             for commemoration in getattr(self.office.date, self.commemoration_attribute)
-            if getattr(commemoration, self.attribute)
+            if self.is_said(commemoration)
         ]
         lines = [line for collect in collects for line in collect]
         return lines
@@ -4864,6 +4871,11 @@ SETTING_UI_METADATA = {
         "ui_category": "Prayer",
         "ui_priority": 250,
         "ui_keywords": ["evening prayer", "set a", "set b"],
+    },
+    "commemoration_collects": {
+        "ui_category": "Prayer",
+        "ui_priority": 255,
+        "ui_keywords": ["collect of the day", "saints", "black letter", "red letter", "lesser feasts"],
     },
     "collects": {
         "ui_category": "Prayer",

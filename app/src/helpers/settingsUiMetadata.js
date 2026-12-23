@@ -127,6 +127,17 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 250,
     keywords: ['evening prayer', 'set a', 'set b'],
   },
+  commemoration_collects: {
+    category: 'Prayer',
+    priority: 255,
+    keywords: [
+      'collect of the day',
+      'saints',
+      'black letter',
+      'red letter',
+      'lesser feasts',
+    ],
+  },
   collects: {
     category: 'Prayer',
     priority: 260,
