@@ -54,7 +54,7 @@ const SPOKEN_LINE_TYPES = [
 */
 export const PLACE_GROUPS = [
   {
-    label: 'Opening',
+    label: 'Opening and confession',
     places: [
       {
         // St. Bernard. Not Compline's, which opens with a versicle.
@@ -64,20 +64,17 @@ export const PLACE_GROUPS = [
         byPlace: true,
       },
       {
-        // Roman, Alford, Kemper, Matins. St. Bernard sets it before "open".
-        key: 'open_lips',
-        label: '“O Lord, open our lips”',
-        hint: 'A small cross on the lips.',
+        // Roman; Alford, Kemper and Matins for the first two, Advent for the
+        // third. St. Bernard sets the first before "open".
+        key: 'opening_versicles',
+        label: 'The opening versicles',
+        hint: '“O Lord, open our lips” (a small cross on the lips), “O God, make speed to save us” where it opens the office, and Compline’s “Our help is in the Name of the Lord”.',
         usual: true,
-        rules: [/(?<=^O Lord, )open (?:thou )?our lips/],
-      },
-      {
-        // Roman, Alford, Kemper.
-        key: 'make_speed',
-        label: '“O God, make speed to save us”, where it opens the office',
-        hint: 'Midday Prayer, Compline and Family Prayer.',
-        usual: true,
-        rules: [/^O God, make speed to save us/],
+        rules: [
+          /(?<=^O Lord, )open (?:thou )?our lips/,
+          /^O God, make speed to save us/,
+          /^Our help is in the Name of the Lord/,
+        ],
       },
       {
         // Roman, Alford, Matins; Kemper at Evening Prayer. Not St. Bernard.
@@ -86,11 +83,6 @@ export const PLACE_GROUPS = [
         hint: 'Morning and Evening Prayer.',
         byPlace: true,
       },
-    ],
-  },
-  {
-    label: 'Confession',
-    places: [
       {
         // Roman (Compline), Manual, Compass, Lang.
         key: 'absolution',
@@ -113,14 +105,20 @@ export const PLACE_GROUPS = [
     ],
   },
   {
-    label: 'Psalms, lessons and canticles',
+    label: 'Lessons and canticles',
     places: [
       {
-        // Alford: many sign themselves here, though bowing is customary.
-        key: 'gloria_patri',
-        label: '“Glory be to the Father…”',
-        hint: 'After psalms, canticles and versicles. Many bow instead.',
-        rules: [/^Glory be to the Father, and to the Son/],
+        // Alford: many sign themselves at the Gloria Patri, though bowing is
+        // customary. Orthodox: wherever the three Persons are named.
+        key: 'trinity',
+        label: '“Glory be to the Father…”, and wherever the Trinity is named',
+        hint: 'Many bow instead.',
+        rules: [
+          /^Glory be to the Father, and to the Son/,
+          // Not Compline's blessing, a place of its own.
+          /(?<!merciful Lord, )(?:the )?Father, (?:the )?Son,? and (?:the )?Holy (?:Spirit|Ghost)/,
+          /^O holy, blessed,? and glorious Trinity/,
+        ],
       },
       {
         // Manual, Compass, Lang, all of the Gospel at the Eucharist.
@@ -141,15 +139,9 @@ export const PLACE_GROUPS = [
         ],
       },
       {
-        // Matins.
-        key: 'te_deum',
-        label: 'The Te Deum',
-        rules: [/^We praise (?:you|thee), O God/],
-      },
-      {
-        // Kemper.
+        // Kemper; Matins for the Te Deum.
         key: 'canticles',
-        label: 'Every canticle after the lessons',
+        label: 'The Te Deum and every other canticle',
         byPlace: true,
       },
     ],
@@ -160,73 +152,32 @@ export const PLACE_GROUPS = [
       {
         // St. Bernard, Kemper, Compass.
         key: 'creed_body',
-        label: 'The Creed: “the resurrection of the body”',
+        label: 'The Creed, at “the resurrection of the body”',
         usual: true,
         rules: [/(?<=^the resurrection )of the body/],
       },
       {
         // Manual, Alford, Advent, Lang.
         key: 'creed_life',
-        label: 'The Creed: “and the life everlasting”',
+        label: 'The Creed, at “the life everlasting”',
         rules: [/(?<=^and )the life everlasting/],
       },
       {
         // Manual, Alford, Advent.
         key: 'lords_prayer',
-        label: 'The Lord’s Prayer: “deliver us from evil”',
+        label: 'The Lord’s Prayer, at “deliver us from evil”',
         rules: [/(?<=^(?:and|but) )deliver us from evil/],
       },
       {
-        // Manual and Advent, at "Rest eternal"; not in the Roman books.
-        key: 'departed',
-        label: 'The prayer for the faithful departed',
-        hint: 'In the Great Litany.',
-        rules: [/(?<=the faithful departed )eternal life and peace/],
-      },
-      {
-        // Advent, at the Angelus, whose collect Midday Prayer has.
-        key: 'cross_and_passion',
-        label: '“By his Cross and passion”',
-        hint: 'A collect at Midday Prayer, and the Great Litany.',
-        rules: [/by (?:his|thy|your) cross and passion/i],
-      },
-      {
-        // Orthodox: wherever the three Persons are named.
-        key: 'trinity',
-        label: 'Other places that name the Trinity',
-        hint: 'The Phos hilaron, some canticles, and the Great Litany.',
-        // Not Compline's blessing, a place of its own.
+        // The departed: Manual and Advent, at "Rest eternal"; not in the Roman
+        // books. The Passion: Advent, at the Angelus, whose collect Midday
+        // Prayer has.
+        key: 'departed_and_passion',
+        label: 'The faithful departed, and “by his Cross and passion”',
+        hint: 'In the Great Litany, and a collect at Midday Prayer.',
         rules: [
-          /(?<!merciful Lord, )(?:the )?Father, (?:the )?Son,? and (?:the )?Holy (?:Spirit|Ghost)/,
-          /^O holy, blessed,? and glorious Trinity/,
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Compline',
-    places: [
-      {
-        // Lang: the beginning of all services.
-        key: 'peaceful_night',
-        label: '“The Lord Almighty grant us a peaceful night”',
-        rules: [/^The Lord Almighty grant us a peaceful night/],
-      },
-      {
-        // Roman, Advent.
-        key: 'our_help',
-        label: '“Our help is in the Name of the Lord”',
-        usual: true,
-        rules: [/^Our help is in the Name of the Lord/],
-      },
-      {
-        // Roman, Kemper.
-        key: 'compline_blessing',
-        label: 'The closing blessing',
-        hint: 'Also at Family Prayer’s Close of Day.',
-        usual: true,
-        rules: [
-          /^The almighty and merciful Lord, Father, Son, and Holy Spirit, bless us/,
+          /(?<=the faithful departed )eternal life and peace/,
+          /by (?:his|thy|your) cross and passion/i,
         ],
       },
     ],
@@ -235,20 +186,28 @@ export const PLACE_GROUPS = [
     label: 'Closing',
     places: [
       {
-        // Lang: the end of all services. The breviaries sign a later versicle
-        // ("Divinum auxilium"), which these offices do not have.
-        key: 'bless_the_lord',
-        label: '“Let us bless the Lord”',
-        rules: [/^(?:Alleluia, alleluia\. )?Let us bless the Lord\./],
+        // Roman, Kemper.
+        key: 'compline_blessing',
+        label: 'Compline’s closing blessing',
+        hint: 'Also at Family Prayer’s Close of Day.',
+        usual: true,
+        rules: [
+          /^The almighty and merciful Lord, Father, Son, and Holy Spirit, bless us/,
+        ],
       },
       {
-        // Kemper, Matins.
-        key: 'grace',
-        label: 'The Grace, or the sentence said in its place',
+        // Lang: the beginning and end of all services; Kemper and Matins for
+        // the Grace. The breviaries sign a later versicle than "Let us bless
+        // the Lord" ("Divinum auxilium"), which these offices do not have.
+        key: 'first_and_last',
+        label: 'The Grace, and the other first and last words of an office',
+        hint: '“Let us bless the Lord”, and at Compline “The Lord Almighty grant us a peaceful night”.',
         rules: [
           /^The grace of our Lord Jesus Christ, and the love of God/,
           /^May the God of hope fill us/,
           /^Glory to God whose power, working in us/,
+          /^(?:Alleluia, alleluia\. )?Let us bless the Lord\./,
+          /^The Lord Almighty grant us a peaceful night/,
         ],
       },
     ],

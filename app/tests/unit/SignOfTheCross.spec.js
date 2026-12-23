@@ -326,7 +326,7 @@ describe('the places a reader can add', () => {
   it('start off, and each marks its own words when turned on', () => {
     const cases = [
       [
-        'gloria_patri',
+        'trinity',
         'Glory be to the Father, and to the Son, and to the Holy Spirit; *',
         '✠ Glory be to the Father, and to the Son, and to the Holy Spirit; *',
       ],
@@ -339,11 +339,6 @@ describe('the places a reader can add', () => {
         'gospel',
         'The Holy Gospel of our Lord Jesus Christ according to St. Mark',
         '✠ The Holy Gospel of our Lord Jesus Christ according to St. Mark',
-      ],
-      [
-        'te_deum',
-        'We praise thee, O God; we acknowledge thee to be the Lord. *',
-        '✠ We praise thee, O God; we acknowledge thee to be the Lord. *',
       ],
       [
         'creed_life',
@@ -361,12 +356,12 @@ describe('the places a reader can add', () => {
         'but ✠ deliver us from evil.',
       ],
       [
-        'departed',
+        'departed_and_passion',
         'To grant to all the faithful departed eternal life and peace,',
         'To grant to all the faithful departed ✠ eternal life and peace,',
       ],
       [
-        'cross_and_passion',
+        'departed_and_passion',
         'may by his Cross and passion be brought to the glory of his resurrection;',
         'may ✠ by his Cross and passion be brought to the glory of his resurrection;',
       ],
@@ -381,18 +376,18 @@ describe('the places a reader can add', () => {
         'Let us bless the Lord: ✠ the Father, the Son, and the Holy Ghost; *',
       ],
       [
-        'peaceful_night',
+        'first_and_last',
         'The Lord Almighty grant us a peaceful night and a perfect end.',
         '✠ The Lord Almighty grant us a peaceful night and a perfect end.',
       ],
-      ['bless_the_lord', 'Let us bless the Lord.', '✠ Let us bless the Lord.'],
+      ['first_and_last', 'Let us bless the Lord.', '✠ Let us bless the Lord.'],
       [
-        'bless_the_lord',
+        'first_and_last',
         'Alleluia, alleluia. Let us bless the Lord.',
         '✠ Alleluia, alleluia. Let us bless the Lord.',
       ],
       [
-        'grace',
+        'first_and_last',
         'May the God of hope fill us with all joy and peace in believing through the power of the Holy Spirit. ',
         '✠ May the God of hope fill us with all joy and peace in believing through the power of the Holy Spirit. ',
       ],
@@ -432,7 +427,7 @@ describe('the places a reader can add', () => {
   });
 
   it('takes the opening sentence’s mark from its own place alone', () => {
-    only('make_speed');
+    only('opening_versicles');
     const lines = [line('The Lord is in his holy temple.')];
     expect(shown(lines, 'Opening Sentence')).toEqual([
       'The Lord is in his holy temple.',
@@ -484,6 +479,9 @@ describe('the places a reader can add', () => {
     );
     expect(withAntiphon[0]).not.toContain('✠');
     expect(withAntiphon[3]).toMatch(/^✠ I will sing/);
+    expect(shown([said('We praise you, O God; *')], 'First Canticle')).toEqual([
+      '✠ We praise you, O God; *',
+    ]);
     // Off, the Gospel canticles keep their own mark.
     only('gospel_canticles');
     expect(
@@ -493,19 +491,19 @@ describe('the places a reader can add', () => {
 
   it('are kept on the device, and reset with the display settings', async () => {
     await setPlace(
-      PLACES.find(({ key }) => key === 'grace'),
+      PLACES.find(({ key }) => key === 'first_and_last'),
       true
     );
     expect(JSON.parse(saved.get('signOfTheCrossPlaces'))).toEqual({
-      grace: true,
+      first_and_last: true,
     });
     displayState.signOfTheCrossPlaces = {};
     await loadDisplayPreferences();
-    expect(displayState.signOfTheCrossPlaces).toEqual({ grace: true });
+    expect(displayState.signOfTheCrossPlaces).toEqual({ first_and_last: true });
     await resetDisplayPreferences();
     expect(displayState.signOfTheCrossPlaces).toEqual({});
     // Anything unreadable is as good as nothing.
-    for (const bad of ['{', 'null', '{"grace":"yes"}']) {
+    for (const bad of ['{', 'null', '{"trinity":"yes"}']) {
       await DynamicStorage.setItem('signOfTheCrossPlaces', bad);
       await loadDisplayPreferences();
       expect(displayState.signOfTheCrossPlaces, bad).toEqual({});
@@ -534,15 +532,15 @@ describe('the checkboxes under the switch', () => {
 
   it('turn a place on, mark all, and go back to the usual ones', async () => {
     const wrapper = mountPlaces();
-    const grace = PLACES.find(({ key }) => key === 'grace');
+    const last = PLACES.find(({ key }) => key === 'first_and_last');
     const boxes = wrapper.findAll('input[type="checkbox"]');
-    await boxes[PLACES.indexOf(grace)].setValue(true);
-    expect(isPlaceOn(grace)).toBe(true);
+    await boxes[PLACES.indexOf(last)].setValue(true);
+    expect(isPlaceOn(last)).toBe(true);
     const [all, usual] = wrapper.findAll('button');
     await all.trigger('click');
     expect(PLACES.every(isPlaceOn)).toBe(true);
     await usual.trigger('click');
-    expect(isPlaceOn(grace)).toBe(false);
+    expect(isPlaceOn(last)).toBe(false);
     await setEveryPlace();
     expect(PLACES.every(isPlaceOn)).toBe(true);
   });
