@@ -3,95 +3,53 @@
   ===============
   Short summaries that early and medieval Christians set at the head of each
   psalm, as translated in J. M. Neale and R. F. Littledale, A Commentary on
-  the Psalms from Primitive and Mediæval Writers. The reader chooses one set,
-  or all of them, in the display settings; they show beside the incipit.
+  the Psalms from Primitive and Mediæval Writers. When the reader turns them on
+  in the display settings, one shows beside each psalm's incipit.
 
-  The text (src/data/psalmArgumenta.json) is { psalm: { source: [paragraph] } },
-  with the sources in the order the book prints them. It is large, so it loads
-  only once a reader turns argumenta on.
+  The book gives several for most psalms; src/data/psalmArgumenta.json has the
+  one chosen for each, as { psalm: { source, text } }. Those from Thomasius
+  are only the opening statement of what the book prints. It has none for
+  Psalm 54.
 */
-import { shallowRef, watch } from 'vue';
+import argumenta from '@/data/psalmArgumenta.json';
 import { displayState } from '@/helpers/displayPreferences';
-import { toast } from '@/ui/feedback';
 
-// Every source in the book. Those with only a psalm or two are not offered as
-// sets (ARGUMENTA_SETS in displayPreferences.js), and show only with "all".
 // "Arg. Thomas." in the book is Cardinal Thomasius (G. M. Tomasi), who printed
 // them from old manuscripts, and not Thomas Aquinas.
 export const ARGUMENTA_SOURCES = {
   thomasius: 'Thomasius',
-  bede: 'Venerable Bede',
-  eusebius: 'Eusebius of Cæsarea',
-  athanasius: 'St. Athanasius',
-  jerome: 'St. Jerome',
+  bede: 'Bede',
+  eusebius: 'Eusebius',
+  athanasius: 'Athanasius',
+  jerome: 'Jerome',
   syriac: 'Syriac Psalter',
   arabic: 'Arabic Psalter',
-  ethiopic: 'Ethiopic Psalter',
-  targum: 'Chaldee Targum',
-  arnobius: 'Arnobius',
-  augustine: 'St. Augustine',
-  cassiodorus: 'Cassiodorus',
-  anonymous: 'Anonymous',
 };
 
 // The second half of a psalm that is a single one in the Vulgate has no
-// argumenta of its own: the book refers the reader to the first half's.
+// argumentum of its own: the book refers the reader to the first half's.
 const JOINED_TO = { 10: 9, 115: 114 };
 
-const argumenta = shallowRef(null);
-let loading = null;
-
-export function loadArgumenta() {
-  loading ??= import('@/data/psalmArgumenta.json')
-    .then((module) => {
-      argumenta.value = module.default;
-    })
-    .catch(() => {
-      loading = null; // choosing a set again tries again
-      toast.error({
-        title: 'Argumenta could not be loaded',
-        message: 'Please try again when you are online.',
-      });
-    });
-  return loading;
-}
-
-watch(
-  () => displayState.psalmArgumenta,
-  (choice) => {
-    if (choice !== 'none') loadArgumenta();
-  },
-  { immediate: true }
-);
-
-/** The chosen argumenta of a psalm: [{ source, label, paragraphs }]. */
-export function argumentaFor(psalm) {
-  const choice = displayState.psalmArgumenta;
-  if (choice === 'none' || !argumenta.value) return [];
-  const sources = argumenta.value[JOINED_TO[psalm] ?? psalm] || {};
-  return Object.entries(sources)
-    .filter(([source]) => choice === 'all' || source === choice)
-    .map(([source, paragraphs]) => ({
-      source,
-      label: ARGUMENTA_SOURCES[source],
-      paragraphs,
-    }));
+/** A psalm's argumentum, { text, source }, or null if there is none to show. */
+export function argumentumFor(psalm) {
+  const entry = argumenta[JOINED_TO[psalm] ?? psalm];
+  if (!displayState.psalmArgumenta || !entry) return null;
+  return { text: entry.text, source: ARGUMENTA_SOURCES[entry.source] };
 }
 
 // The names and titles the book prints in small capitals, which the data has
-// in capitals. (Not every word in capitals: there are Roman numerals too.)
-const SMALL_CAPS =
-  /\b(CHRIST|LORD|GOD|FATHER|SON|HOLY|GHOST|SPIRIT|JESUS|SAVIOUR|WORD|CHURCH|POOR|MAN)\b/;
+// in capitals.
+const SMALL_CAPS = /\b(CHRIST|LORD|GOD|FATHER|HOLY|GHOST|WORD)\b/;
 
-/** Split a paragraph into [{ text, smallCaps }], "LORD" becoming "Lord". */
-export function smallCapsParts(paragraph) {
+/** Split an argumentum into [{ text, smallCaps }], "LORD" becoming "Lord". */
+export function smallCapsParts(text) {
   // split() with a group puts the matches at the odd places
-  return paragraph
+  return text
     .split(SMALL_CAPS)
-    .map((text, index) =>
+    .map((part, index) =>
       index % 2
-        ? { text: text[0] + text.slice(1).toLowerCase(), smallCaps: true }
-        : { text, smallCaps: false }
+        ? { text: part[0] + part.slice(1).toLowerCase(), smallCaps: true }
+        : { text: part, smallCaps: false }
     )
     .filter((part) => part.text);
 }

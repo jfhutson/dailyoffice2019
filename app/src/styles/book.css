@@ -82,7 +82,7 @@
   padding: 0.5rem 0;
 }
 
-/* A psalm's incipit with its argumenta: "Beatus vir | That Christ is..." */
+/* A psalm's incipit with its argumentum: "Beatus vir | That Christ is..." */
 :is(#main, .book) .psalm-incipit {
   margin: 0.5rem 0;
   padding: 0.5rem 0;
@@ -95,7 +95,7 @@
   font-size: 1em;
 }
 
-:is(#main, .book) .psalm-incipit .argumenta {
+:is(#main, .book) .psalm-incipit .argumentum {
   font-size: 0.86em;
 }
 

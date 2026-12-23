@@ -1,7 +1,7 @@
 <template>
-  <div v-if="argumenta.length" class="psalm-incipit">
+  <div v-if="argumentum" class="psalm-incipit">
     <h4 class="subheading">{{ line.content }}</h4>
-    <PsalmArgumenta :entries="argumenta" />
+    <PsalmArgumentum :argumentum="argumentum" />
   </div>
   <h4
     v-else
@@ -14,17 +14,17 @@
 
 <script>
 // @ is an alias to /src
-import PsalmArgumenta from '@/components/PsalmArgumenta.vue';
-import { argumentaFor } from '@/helpers/psalmArgumenta';
+import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
+import { argumentumFor } from '@/helpers/psalmArgumenta';
 
 export default {
   name: 'Office SubHeading',
-  components: { PsalmArgumenta },
+  components: { PsalmArgumentum },
   props: ['line'],
   computed: {
     // Only a psalm's incipit has a number (see markIncipits).
-    argumenta() {
-      return this.line.psalm ? argumentaFor(this.line.psalm) : [];
+    argumentum() {
+      return this.line.psalm ? argumentumFor(this.line.psalm) : null;
     },
   },
 };
