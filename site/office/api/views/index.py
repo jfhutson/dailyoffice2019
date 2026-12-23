@@ -447,6 +447,12 @@ class Office(object):
         raise NotImplementedError("You must implement this method.")
 
 
+def said_at(office, setting):
+    """Whether a part that may be said at Morning Prayer, Evening Prayer or both is said at this office."""
+    time = "evening" if isinstance(office, EveningPrayer) else "morning"
+    return office.settings.get(setting, "both") in ("both", time)
+
+
 class Confession(Module):
     name = "Confession of Sin"
 
@@ -498,6 +504,8 @@ class Confession(Module):
         )
 
     def get_lines(self):
+        if not said_at(self.office, "confession_offices"):
+            return None
         return (
             [Line("Confession of Sin", "heading")]
             + [Line("The Officiant says to the People", "rubric")]
@@ -1325,6 +1333,8 @@ class Creed(Module):
     name = "The Apostle's Creed"
 
     def get_lines(self):
+        if not said_at(self.office, "creed_offices"):
+            return None
         language_style = self.office.settings["language_style"]
         file = "creed_traditional" if language_style == "traditional" else "creed"
         return [
@@ -4818,6 +4828,11 @@ SETTING_UI_METADATA = {
         "ui_priority": 180,
         "ui_keywords": ["sunday", "holy day", "eucharistic readings"],
     },
+    "confession_offices": {
+        "ui_category": "Prayer",
+        "ui_priority": 185,
+        "ui_keywords": ["absolution", "omit", "morning prayer", "evening prayer"],
+    },
     "confession": {
         "ui_category": "Prayer",
         "ui_priority": 190,
@@ -4859,6 +4874,11 @@ SETTING_UI_METADATA = {
         "ui_category": "Calendar",
         "ui_priority": 240,
         "ui_keywords": ["us", "canada", "holiday collects"],
+    },
+    "creed_offices": {
+        "ui_category": "Prayer",
+        "ui_priority": 245,
+        "ui_keywords": ["apostles creed", "omit", "morning prayer", "evening prayer"],
     },
     "suffrages": {
         "ui_category": "Prayer",

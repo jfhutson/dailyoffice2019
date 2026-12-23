@@ -97,6 +97,11 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 180,
     keywords: ['sunday', 'holy day', 'eucharistic readings'],
   },
+  confession_offices: {
+    category: 'Prayer',
+    priority: 185,
+    keywords: ['absolution', 'omit', 'morning prayer', 'evening prayer'],
+  },
   confession: {
     category: 'Prayer',
     priority: 190,
@@ -121,6 +126,11 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Calendar',
     priority: 240,
     keywords: ['us', 'canada', 'holiday collects'],
+  },
+  creed_offices: {
+    category: 'Prayer',
+    priority: 245,
+    keywords: ['apostles creed', 'omit', 'morning prayer', 'evening prayer'],
   },
   suffrages: {
     category: 'Prayer',
