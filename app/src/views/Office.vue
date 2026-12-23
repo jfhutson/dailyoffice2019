@@ -174,6 +174,7 @@ import { withHistoricLectionaries } from '@/helpers/historicLectionariesFallback
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
 import { withDailyExamen } from '@/helpers/dailyExamenFallback';
 import { withAelfricCustomary } from '@/helpers/aelfricCustomaryFallback';
+import { withAdditionalReadings } from '@/helpers/additionalReadingsFallback';
 import { withFeastChoice } from '@/helpers/feastChoiceFallback';
 // @ is an alias to /src
 import { defineAsyncComponent } from 'vue';
@@ -539,6 +540,14 @@ export default {
         .then(
           async (modules) =>
             (await withAelfricCustomary(
+              modules || data.data.modules,
+              lectionaryContext
+            )) || modules
+        )
+        // helpers/additionalReadingsFallback.js
+        .then(
+          async (modules) =>
+            (await withAdditionalReadings(
               modules || data.data.modules,
               lectionaryContext
             )) || modules
