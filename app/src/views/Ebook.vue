@@ -123,6 +123,7 @@ import {
 import { coverImage } from '@/helpers/ebookCover';
 import { monthUrl } from '@/offline/urls';
 import { saveFile } from '@/helpers/saveFile';
+import { displayState } from '@/helpers/displayPreferences';
 import { DynamicStorage } from '@/helpers/storage';
 
 const store = useStore();
@@ -260,6 +261,10 @@ async function build() {
       pages,
       language,
       cover,
+      // Black-letter mode always has them, as in the app.
+      redRubrics:
+        displayState.rubricStyle === 'red' ||
+        displayState.readingFont === 'blackletter',
     });
     book.value = {
       bytes,

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createStore } from 'vuex';
 import Ebook from '../../src/views/Ebook.vue';
 import UiKit from '../../src/ui';
+import { displayState } from '../../src/helpers/displayPreferences';
 import { calendarMonth } from './ebookCalendar';
 
 const { getMock, saveMock } = vi.hoisted(() => ({
@@ -107,6 +108,41 @@ describe('the e-book page', () => {
     );
     vi.useRealTimers();
   });
+
+  it.each([
+    ['italic', 'caslon', false],
+    ['red', 'caslon', true],
+    ['italic', 'blackletter', true],
+  ])(
+    'follows the rubrics chosen under Display (%s, %s)',
+    async (rubricStyle, readingFont, red) => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 11, 16, 12));
+      getMock.mockImplementation(api);
+      saveMock.mockClear();
+      Object.assign(displayState, { rubricStyle, readingFont });
+      const wrapper = mountPage();
+      await flushPromises();
+      await wrapper.find('form').trigger('submit');
+      await vi.waitFor(() => expect(wrapper.text()).toContain('is ready'), {
+        timeout: 20000,
+      });
+      const save = wrapper
+        .findAll('button')
+        .find((button) => button.text().includes('Save e-book'));
+      await save.trigger('click');
+      const css = strFromU8(
+        unzipSync(saveMock.mock.calls[0][0])['OEBPS/style.css']
+      );
+      expect(css.includes('/* Red rubrics */')).toBe(red);
+      Object.assign(displayState, {
+        rubricStyle: 'italic',
+        readingFont: 'caslon',
+      });
+      vi.useRealTimers();
+    },
+    30000
+  );
 
   it('says which office could not be downloaded', async () => {
     getMock.mockReset();
