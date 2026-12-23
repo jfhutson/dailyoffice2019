@@ -1,6 +1,13 @@
 import { beforeAll, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { loadLexicon, phrase, render, sing, sampleRate } from './localSinger';
+import { readdirSync, readFileSync } from 'node:fs';
+import {
+  loadLexicon,
+  phrase,
+  render,
+  sampleRate,
+  sing,
+  underlay,
+} from './localSinger';
 import { prepare } from './music';
 import { tunes } from './player';
 
@@ -80,5 +87,25 @@ it.runIf(process.env.PSALMS)(
           if (field.includes('half') && s?.trim())
             phrase(s, [-65, field.startsWith('first') ? 67 : 62]);
         }
+  }
+);
+it.runIf(process.env.OFFICE_DIR)(
+  'sings every staff of the real offices exactly as drawn',
+  () => {
+    const changes = (pitches) =>
+      pitches.map(Math.abs).filter((p, i, all) => p && p !== all[i - 1]);
+    for (const file of readdirSync(process.env.OFFICE_DIR)) {
+      const { modules } = JSON.parse(
+        readFileSync(process.env.OFFICE_DIR + '/' + file, 'utf8')
+      );
+      for (const options of [{}, { gregorian: true }])
+        for (const line of prepare(modules, 'leader', options)
+          .flatMap((module) => module.lines)
+          .flatMap((row) => row.localLines || []))
+          expect(
+            changes(underlay(line).groups.flat()),
+            file + ': ' + line.text
+          ).toEqual(changes(line.notes.flat()));
+    }
   }
 );

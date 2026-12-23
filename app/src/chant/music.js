@@ -68,9 +68,11 @@ function simple(line) {
 }
 const pairs = [
   ['olordopenourlips', 'pre1', '', 'claim your praise'],
+  ['olordopenthouourlips', 'pre1', '', 'forth thy praise'],
   ['ogodmakespeedtosaveus', 'pre2', 'speed to save us', 'haste to help us'],
   ['glorybetothefather', 'pre3', '', 'shall be world without end amen'],
   ['praisethelord', 'pre4', 'lord', 'name be praised'],
+  ['praiseyethelord', 'pre4', 'lord', 'name be praised'],
   ['thelordbewithyou', 'sal', 'lord be with you', ''],
   ['letusblessthelord', 'dismiss', 'the lord', 'thanks be to god'],
 ];
@@ -166,6 +168,14 @@ for (const w of `ac-claim ac-claims ac-cord-ance a-dor-a-ble ad-vo-cate an-a-ni-
   ' '
 ))
   syllables.set(w.replaceAll('-', ''), w.split('-'));
+// Words that end clauses in the collects, and psalm verses.
+for (const w of `af-flic-tions af-fec-tions arch-bish-op bap-tism bar-na-bas bish-op bish-ops boun-ty break-ing char-i-ty chris-tian com-mis-sion con-tin-u-al coun-try crea-ture dark-ens dis-ci-plines earth-ly el-e-ments em-ploy-ment en-deav-ors e-van-ge-list fa-ther-ly gar-den glis-ten-ing glis-ter-ing gos-pel gov-erned hal-low ha-tred heal-ing her-e-sy his-to-ry hu-mil-i-ty im-mor-tal im-mor-tal-i-ty im-part in-car-nate jew-ish jus-ti-fi-ca-tion kin-dled laud-a-ble learn-ing lib-er-ties mar-tyr-dom mar-vels min-is-try mis-sion mys-ter-y na-ture pas-sion pas-tors pov-er-ty preach-ing prep-a-ra-tion pre-serv-ing priv-i-leg-es pro-ceed pro-ceeds prov-i-dence pur-pos-es qui-et-ness re-ceives rec-on-cil-i-a-tion re-mem-ber-est re-pents sanc-ti-fied sa-tan sin-ful sin-ner spit-ting ste-phen stum-bled suf-fer-ers temp-ta-tions trou-blous un-feign-ed-ly un-ion vir-tues weak-ness wher-ev-er wick-ed work-est`.split(
+  ' '
+)) {
+  const parts = w.split('-');
+  syllables.set(parts.join(''), parts);
+  dict.set(parts.join(''), parts.at(-1));
+}
 function units(rows) {
   return rows.flatMap((row) =>
     [...row.content.matchAll(/[a-zᴏʀᴅ]+(?:[’']s)?/gi)].flatMap((m) => {
@@ -544,7 +554,8 @@ function complete(lines, options) {
         delete row.pointing;
         entry(row);
       } else if (row.score === 'sal-book') {
-        mark(row, ['with', 'your', 'spir', 'it']);
+        const your = /\bthy\b/i.test(row.content) ? 'thy' : 'your';
+        mark(row, ['with', your, 'spir', 'it']);
       }
     }
     if (!melody) continue;
@@ -645,7 +656,9 @@ export function prepare(modules, role, options = {}) {
       // The short prayers at Midday and Compline, BCP 2019 pp. 37 and 63.
       if (
         key === 'olordhearourprayer' &&
-        normalize(next?.content || '') === 'andletourcrycometoyou'
+        /^andletourcrycome(toyou|untothee)$/.test(
+          normalize(next?.content || '')
+        )
       ) {
         const invitation = lines[i + 2];
 
@@ -656,7 +669,7 @@ export function prepare(modules, role, options = {}) {
           mark(l, ['our', 'prayer']);
         }
         next.score = 'hear-book';
-        mark(next, ['to', 'you']);
+        mark(next, ['to', /thee\W*$/i.test(next.content) ? 'thee' : 'you']);
         if (normalize(invitation?.content || '') === 'letuspray') {
           invitation.chantPart = 'hear';
           invitation.sung = true;

@@ -317,3 +317,40 @@ it('condenses the flex and metrum while preserving held syllables', () => {
   expect(row.content.slice(row.marks[1].start, row.marks[1].end)).toBe('mer');
   expect(pitches(row.formula)).toEqual([-70, 69, 67, 70, 0, -70, 69, 0, -70]);
 });
+it('gives the traditional wording the same settings and notes', () => {
+  const both = [
+    [
+      ['O Lord, open our lips;', 'And our mouth shall proclaim your praise.'],
+      [
+        'O Lord, open thou our lips;',
+        'And our mouth shall show forth thy praise.',
+      ],
+    ],
+    [
+      ['Praise the Lord.', 'The Lord’s Name be praised.'],
+      ['Praise ye the Lord.', 'The Lord’s Name be praised.'],
+    ],
+    [
+      ['The Lord be with you.', 'And with your spirit.'],
+      ['The Lord be with you.', 'And with thy spirit.'],
+    ],
+    [
+      ['O Lord, hear our prayer;', 'And let our cry come to you.'],
+      ['O Lord, hear our prayer;', 'And let our cry come unto thee.'],
+    ],
+  ];
+  const last = (line) => {
+    const { groups } = underlay(line);
+    return groups.flat().filter((p, i, all) => p !== all[i - 1]);
+  };
+  for (const [modern, traditional] of both)
+    for (const responses of [{}, { preces: 'centred' }]) {
+      const a = render(responses, 'leader', dialogue(...modern));
+      const b = render(responses, 'leader', dialogue(...traditional));
+      expect(b.map((l) => l.score)).toEqual(a.map((l) => l.score));
+      expect(b.map((l) => l.formula)).toEqual(a.map((l) => l.formula));
+      expect(b.map((l) => last(l.localLines[0]))).toEqual(
+        a.map((l) => last(l.localLines[0]))
+      );
+    }
+});

@@ -57,7 +57,7 @@ pair('dismiss', [
   [-72, 69, 71],
   [72, 74, 71, 72],
 ]);
-import { loadLexicon, phrase, sampleRate, sing } from './localSinger';
+import { loadLexicon, phrase, render, sampleRate, sing } from './localSinger';
 import { targetFor } from './noteMap';
 export function normaliseInstrument(value) {
   return value === 'local' ? 'local' : 'organ';
@@ -91,17 +91,26 @@ export const activeWord = shallowRef(null);
 export const activeNote = shallowRef(null);
 let context,
   nodes = [],
-  cueFrame = 0;
+  cueFrame = 0,
+  restTimer = 0;
 function clearHighlight() {
   if (cueFrame) globalThis.cancelAnimationFrame(cueFrame);
   cueFrame = 0;
   activeWord.value = null;
   activeNote.value = null;
 }
-export function stop() {
-  generation++;
+// A running audio context keeps the sound hardware awake, so let it sleep once
+// the last note has faded. preview() wakes it.
+function finish() {
   playing.value = null;
   clearHighlight();
+  globalThis.clearTimeout(restTimer);
+  if (context)
+    restTimer = globalThis.setTimeout(() => context.suspend?.(), 500);
+}
+export function stop() {
+  generation++;
+  finish();
   for (const osc of nodes) {
     osc.onended = null;
     osc.stop();
@@ -243,8 +252,7 @@ function playNotes(notes, token) {
       if (token !== generation) return;
       nodes.splice(nodes.indexOf(node), 1);
       if (index < notes.length - 1) return schedule();
-      playing.value = null;
-      clearHighlight();
+      finish();
     };
   };
   for (let i = 0; i < NOTES_AHEAD; i++) schedule();
@@ -256,6 +264,7 @@ export async function preview(id, owner, melody = tunes[id], localLines) {
   const token = generation;
   playing.value = owner;
   try {
+    globalThis.clearTimeout(restTimer);
     context ||= new (window.AudioContext || window.webkitAudioContext)();
     // Start the audio within the tap itself, as Safari requires.
     const resumed = context.resume();
@@ -271,6 +280,12 @@ export async function preview(id, owner, melody = tunes[id], localLines) {
     const offset = transpose.value;
     if (pointed) {
       if (instrument.value === 'local') {
+        // Making the first line's sound can take a while on a slow device. Do
+        // it before choosing when to start, so the highlighting keeps time.
+        const [line] = localLines;
+        const first = render(phrase(line.text, line.notes, offset, line));
+        await new Promise((resolve) => globalThis.setTimeout(resolve));
+        if (token !== generation) return;
         const base = context.currentTime + 0.07;
         const plan = buildPlan(localLines, offset + 12, 1600);
         startCues(plan.cues, plan.end, token, base, plan.noteCues, owner);
@@ -281,12 +296,10 @@ export async function preview(id, owner, melody = tunes[id], localLines) {
           nodes,
           () => token === generation,
           () => {
-            if (token === generation) {
-              playing.value = null;
-              clearHighlight();
-            }
+            if (token === generation) finish();
           },
-          base
+          base,
+          first
         );
         return;
       }
@@ -323,7 +336,7 @@ export async function preview(id, owner, melody = tunes[id], localLines) {
     });
     const merged = mergeOrganNotes(raw);
     if (merged.length) playNotes(merged, token);
-    else playing.value = null;
+    else finish();
   } catch (e) {
     if (token !== generation) return;
     stop();

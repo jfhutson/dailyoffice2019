@@ -197,10 +197,10 @@ These are melody reductions with fresh 2019 pointing. Octave placement is for a 
 
 ### Testing
 
-From `app/`, run `npm run test:unit -- --run`. For the additional text coverage tests, save the API responses from `/api/v1/canticles` and `/api/v1/psalms` outside the checkout and run
+From `app/`, run `npm run test:unit -- --run`. For the additional text coverage tests, save the API responses from `/api/v1/canticles` and `/api/v1/psalms` outside the checkout, and the four daily offices of a day (`/api/v1/office/morning_prayer/2026-6-10` and so on, outside Eastertide) in a folder as `morning_prayer`, `midday_prayer`, `evening_prayer` and `compline`, and run
 
 ```sh
-CANTICLE_FIXTURE=/path/to/canticles.json PSALMS=/path/to/psalms.json npm run test:unit -- --run src/chant
+CANTICLE_FIXTURE=/path/to/canticles.json PSALMS=/path/to/psalms.json OFFICE_DIR=/path/to/offices npm run test:unit -- --run src/chant
 ```
 
 Check both roles, stop and replay, changing pitch, and narrow screens. The automated tests check the alignment structure. Musical stress and pronunciation still need human review.

@@ -449,3 +449,83 @@ it('selects alternating staff halves and ignores skipped optional notes', () => 
   expect(second[0][0]).toMatchObject({ group: 3, note: 0 });
   expect(second[1][0]).toMatchObject({ group: 4, note: 0 });
 });
+it('stops a fading note from the loudness it has reached, without a click', () => {
+  const held = [];
+  const gain = new Proxy(
+    {},
+    {
+      get: (_, name) => (value, time) =>
+        name === 'setValueAtTime' && held.push([value, time]),
+    }
+  );
+  const context = {
+    currentTime: 0,
+    createGain: () => ({ gain, connect() {} }),
+    createPeriodicWave: () => ({}),
+    createOscillator: () => ({
+      setPeriodicWave() {},
+      frequency: { setValueAtTime() {} },
+      connect() {},
+      start() {},
+      stop() {},
+    }),
+  };
+  const levelWhenStopped = (when) => {
+    strike(context, null, 69, 0, 1).stop(when);
+    expect(held.at(-1)[1]).toBe(when);
+    return held.at(-1)[0];
+  };
+  const full = levelWhenStopped(0.5);
+  expect(levelWhenStopped(0.03)).toBeCloseTo(full / 2);
+  expect(levelWhenStopped(1.08)).toBeLessThan(full / 10);
+  expect(levelWhenStopped(5)).toBeCloseTo(0.0001);
+});
+
+it('lets the audio hardware sleep after playing, and starts the voice once its sound is made', async () => {
+  vi.resetModules();
+  const player = await import('./player');
+  await (await import('./localSinger')).loadLexicon();
+  const starts = [];
+  let now = 0;
+  const suspend = vi.fn();
+  class FakeAudioContext {
+    destination = {};
+    get currentTime() {
+      return now;
+    }
+    resume = () => Promise.resolve();
+    suspend = suspend;
+    createBuffer = (_, length, rate) => ({
+      duration: length / rate,
+      copyToChannel() {},
+    });
+    createBufferSource = () => ({
+      connect() {},
+      start: (time) => starts.push(time),
+      stop() {},
+    });
+  }
+  vi.stubGlobal('AudioContext', FakeAudioContext);
+  vi.useFakeTimers();
+  try {
+    player.changeInstrument('local');
+    const playing = player.preview('amen', Symbol('owner'), undefined, [
+      line('Amen', [-67]),
+    ]);
+    // The clock moves on while the first line is made.
+    globalThis.setTimeout(() => (now = 5));
+    await vi.advanceTimersByTimeAsync(1);
+    await playing;
+    expect(starts).toHaveLength(1);
+    expect(starts[0]).toBeGreaterThan(5);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(suspend).not.toHaveBeenCalled();
+    player.stop();
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(suspend).toHaveBeenCalledOnce();
+  } finally {
+    player.changeInstrument('organ');
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  }
+});
