@@ -4,6 +4,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'vuex';
 import { displayState } from '../../src/helpers/displayPreferences';
 import Ebook from '../../src/views/Ebook.vue';
+import {
+  addIntercession,
+  removeIntercession,
+} from '../../src/helpers/intercessions';
 import UiKit from '../../src/ui';
 import { calendarMonth } from './ebookCalendar';
 
@@ -207,6 +211,21 @@ describe('the initials of the e-book', () => {
     expect(strFromU8(files['OEBPS/style.css']).includes(black)).toBe(
       initialStyle === 'black'
     );
+  });
+});
+
+describe('my intercessions', () => {
+  it('are left out unless the reader ticks the box', async () => {
+    getMock.mockReset();
+    getMock.mockImplementation(api);
+    const mom = addIntercession({ name: 'Mom' });
+    const wrapper = mountPage();
+    await flushPromises();
+    const include = wrapper
+      .findAll('fieldset')
+      .find((fieldset) => fieldset.text().includes('Include my list'));
+    expect(include.get('input').element.checked).toBe(false);
+    removeIntercession(mom.id);
   });
 });
 
