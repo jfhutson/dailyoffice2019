@@ -173,16 +173,15 @@
 /* With red rubrics, everything else that is not said is red too: headings,
    psalm incipits, citations, verse numbers (the classes are those of the
    Bible texts, as some are not <sup>) and the asterisk in a psalm verse.
-   The name of the office stands above the text, in CalendarCard.vue. */
+   The name of the office (h1) stays black, as a title. */
 :root:is([data-rubrics='red'], [data-reading-font='blackletter'])
   :is(#main, .book)
   :is(
-    h1,
     h2,
     h3,
     h4,
     h5,
-    :is(h1, h2, h3, h4, h5) :is(a, .reading__source),
+    :is(h2, h3, h4, h5) :is(a, .reading__source),
     sup,
     sup :is(a, button),
     .versenum,
@@ -190,9 +189,7 @@
     .verse-num,
     .vnumVis,
     .verse-asterisk
-  ),
-:root:is([data-rubrics='red'], [data-reading-font='blackletter'])
-  .office-title__name {
+  ) {
   color: var(--season-red);
 }
 
