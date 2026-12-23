@@ -386,7 +386,7 @@ export default {
         const ok = await confirm({
           title: 'Restore display defaults?',
           message:
-            'Theme, text size, typeface, rubrics, margin contents, verse numbers, and drop caps go back to their defaults.',
+            'Theme, text size, typeface, rubrics, margin contents, verse numbers, and initials go back to their defaults.',
           confirmText: 'Restore defaults',
           tone: 'danger',
         });

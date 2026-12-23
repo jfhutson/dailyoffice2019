@@ -1,6 +1,6 @@
 <template>
   <PaintedTitle
-    v-if="line.picture"
+    v-if="line.picture || argumentum"
     :picture="line.picture"
     :title="line.content"
     tag="h4"

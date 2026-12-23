@@ -50,6 +50,7 @@ beforeEach(async () => {
   DynamicStorage.getItem.mockReset().mockResolvedValue(null);
   DynamicStorage.setItem.mockReset().mockResolvedValue();
   await setPsalmArgumenta(false);
+  displayState.dropCaps = false;
 });
 
 describe('the argumenta themselves', () => {
@@ -193,10 +194,15 @@ describe('showing argumenta', () => {
     expect(wrapper.findAll('h4.subheading')).toHaveLength(3);
   });
 
-  it('follows the incipit with a bar, the argumentum and its source', async () => {
+  it.each([
+    ['on', '.painted-title--followed'],
+    ['off', '.psalm-incipit'],
+  ])('follows the incipit, with initials %s', async (initials, incipit) => {
+    displayState.dropCaps = initials === 'on';
     await setPsalmArgumenta(true);
     const wrapper = mount(OfficeLines, { props: { modules: MODULES } });
-    const incipits = wrapper.findAll('.painted-title--followed');
+    // A bar, the argumentum and its source
+    const incipits = wrapper.findAll(incipit);
     // Psalm 54 has none in the book, so its incipit stands alone.
     expect(incipits).toHaveLength(1);
     expect(incipits[0].text()).toMatch(
