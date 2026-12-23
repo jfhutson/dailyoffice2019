@@ -546,7 +546,7 @@ describe('the contents in the margin', () => {
     expect(entries()).toEqual([
       'The Collects',
       'Intercessions, Thanksgivings, and Praise',
-      'HymnHigh Word of God, who once didst come',
+      'Hymn',
       'The Dismissal',
     ]);
     const id = page.get('.office-hymn__title').attributes('id');
