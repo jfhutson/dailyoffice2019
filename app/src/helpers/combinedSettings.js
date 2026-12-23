@@ -44,11 +44,10 @@ const COMBINED_SETTINGS = [
   },
 ];
 
-function summaryOf({ summary }, parts, valueOf) {
+function summaryOf({ summary }, parts, changed, valueOf) {
   const labels = parts.map((part) => settingLabel(part, valueOf(part)));
   if (summary) return summary(labels);
   if (parts.length === 2) return labels.join(' · ');
-  const changed = parts.filter((part) => isSettingChanged(part, valueOf(part)));
   return changed.length ? `${changed.length} changed` : 'Default';
 }
 
@@ -61,6 +60,10 @@ export function withCombinedSettings(settings, valueOf) {
       .map(([name, partTitle]) => ({ ...rows.get(name), partTitle }));
     if (parts.length < 2) continue;
     parts.forEach(({ name }) => rows.delete(name));
+    // A part that is hidden changes nothing.
+    const changed = parts.filter(
+      (part) => !part.hidden && isSettingChanged(part, valueOf(part))
+    );
     const { tab, group, place, order, priority } = parts[0];
     rows.set(combined.name, {
       name: combined.name,
@@ -68,8 +71,8 @@ export function withCombinedSettings(settings, valueOf) {
       ...{ tab, group, place, order, priority },
       services: [...new Set(parts.flatMap(({ services }) => services))],
       parts,
-      summary: summaryOf(combined, parts, valueOf),
-      changed: parts.some((part) => isSettingChanged(part, valueOf(part))),
+      summary: summaryOf(combined, parts, changed, valueOf),
+      changed: changed.length > 0,
     });
   }
   return [...rows.values()];

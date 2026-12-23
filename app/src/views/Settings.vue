@@ -589,6 +589,11 @@ export default {
   color: var(--ink-faint);
 }
 
+/* As wide as their words, so all three fit on a phone */
+.settings-service :deep(.ui-segmented__option) {
+  flex: 1 1 auto;
+}
+
 .settings-tabs__note {
   margin-top: var(--space-2);
   font-size: var(--text-sm);

@@ -136,12 +136,16 @@ describe('the Great Litany, in one row', () => {
       state.settings.mp_great_litany,
       state.settings.ep_great_litany,
     ];
+    const isMarked = () =>
+      row('Great Litany').find('.setting-row__changed').exists();
     expect(row('Great Litany').text()).toContain('Off');
+    expect(isMarked()).toBe(false);
     await open('Great Litany');
     expect(sections(row('Great Litany'))).toEqual(['Where to Pray It']);
 
     await pick('morning_prayer');
     expect(saved()).toEqual(['mp_litany_w_f_s', 'ep_litany_off']);
+    expect(isMarked()).toBe(true);
     expect(sections(row('Great Litany'))).toEqual([
       'Where to Pray It',
       'On Which Days',
