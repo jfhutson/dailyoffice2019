@@ -589,7 +589,7 @@ export default {
 }
 
 /* As wide as their words, so all three fit on a phone */
-.settings-service :deep(.ui-segmented__option) {
+.settings-service.ui-segmented--block :deep(.ui-segmented__option) {
   flex: 1 1 auto;
 }
 
