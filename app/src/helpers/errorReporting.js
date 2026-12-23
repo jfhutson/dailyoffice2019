@@ -24,7 +24,7 @@ const appVersion = import.meta.env.VITE_APP_VERSION || packageVersion;
 const REPORTING_STAGES = ['production', 'staging'];
 
 // The app already reloads when a page chunk from an older build is missing
-// (see `vite:preloadError` in main.js), so these aren't worth reporting.
+// (see helpers/newBuild.js), so these aren't worth reporting.
 const STALE_CHUNK =
   /ChunkLoadError|Loading chunk \S+ failed|Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload CSS/i;
 // When a route's chunk fails to load, the `vite:preloadError` handler cancels
