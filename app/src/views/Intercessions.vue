@@ -26,7 +26,7 @@
           @update:model-value="setShowInOffice"
         />
       </label>
-      <label class="intercessions-show__row">
+      <label v-if="showCycleSetting" class="intercessions-show__row">
         <span>Show the ACNA Cycle of Prayer before them</span>
         <UiSwitch
           :model-value="intercessions.acnaCycle"
@@ -34,9 +34,11 @@
           @update:model-value="setAcnaCycle"
         />
       </label>
-      <p class="intercessions-cycle">
-        A diocese, province or ministry to pray for each week, from the Anglican
-        Church in North America. The current cycle runs to {{ cycleEnds }}.
+      <p v-if="showCycleSetting" class="intercessions-cycle">
+        A diocese, province or ministry to pray for each week, from the
+        <a :href="ACNA_CYCLE_URL" target="_blank" rel="noopener"
+          >Anglican Church in North America's Cycle of Prayer</a
+        >. The current cycle runs to {{ cycleEnds }}.
       </p>
       <p class="intercessions-private">
         <UiIcon name="shield-check" /> Kept on this device only. Nothing is sent
@@ -390,7 +392,11 @@
 */
 import { computed, nextTick, reactive, ref } from 'vue';
 
-import { acnaCycleEnds } from '@/helpers/acnaCycle';
+import {
+  ACNA_CYCLE_URL,
+  acnaCycleEnds,
+  acnaCycleOver,
+} from '@/helpers/acnaCycle';
 import {
   OFFICES,
   WEEKDAYS,
@@ -422,6 +428,8 @@ const form = reactive({
 });
 const dailyOffices = OFFICES.filter((office) => office.group === 'daily');
 const familyOffices = OFFICES.filter((office) => office.group === 'family');
+// Once the cycle is over and no new one has been added, it isn't offered.
+const showCycleSetting = !acnaCycleOver();
 const cycleEnds = acnaCycleEnds().toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',

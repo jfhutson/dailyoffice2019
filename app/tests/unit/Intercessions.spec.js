@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import MyIntercessions from '@/components/MyIntercessions.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import {
   ACNA_CYCLE_PRAYER,
+  ACNA_CYCLE_URL,
   acnaCycleEnds,
   acnaCycleFor,
 } from '@/helpers/acnaCycle';
@@ -441,6 +442,15 @@ describe('in the office', () => {
 });
 
 describe('the ACNA Cycle of Prayer', () => {
+  // The setting is offered only until the cycle ends, so fix today's date.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(MONDAY);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('keeps each entry from its Sunday to the Saturday after', () => {
     const sunday = acnaCycleFor(new Date(2026, 11, 13));
     expect(sunday).toContain(
@@ -503,6 +513,22 @@ describe('the ACNA Cycle of Prayer', () => {
       .get('[aria-label="Show the ACNA Cycle of Prayer before them"]')
       .trigger('click');
     expect(intercessions.acnaCycle).toBe(true);
+    expect(wrapper.find(`a[href="${ACNA_CYCLE_URL}"]`).exists()).toBe(true);
+  });
+
+  it('is offered through its last day, and not after', () => {
+    vi.setSystemTime(new Date(2027, 8, 4, 23, 59));
+    expect(mountWith(IntercessionsPage).text()).toContain('ACNA');
+
+    vi.setSystemTime(new Date(2027, 8, 5));
+    setAcnaCycle(true);
+    const page = mountWith(IntercessionsPage);
+    expect(page.text()).not.toContain('ACNA');
+    expect(page.text()).not.toContain('Cycle of Prayer');
+    expect(page.text()).toContain('Show my intercessions in the offices');
+    // Turned on earlier, it leaves the office too.
+    const office = mountWith(MyIntercessions, { date: new Date() });
+    expect(office.text()).not.toContain('ACNA');
   });
 });
 
