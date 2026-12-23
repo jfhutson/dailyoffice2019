@@ -1092,11 +1092,12 @@ p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
 /*
   Red rubrics (a Display option), set upright, with everything else that is
   not said: headings, psalm incipits, citations, verse numbers and the
-  asterisk in a psalm verse, as in the app's book.css.
+  asterisk in a psalm verse, as in the app's book.css. The name of the office
+  (h1) stays black.
 */
 const RED_RUBRICS = `/* Red rubrics */
 p.rubric, p.rubric em, p.versicle .who { font-style: normal; }
-.office-title h1, h2, h3, p.citation, p.rubric, p.versicle .who, .verse-asterisk,
+h2, h3, p.citation, p.rubric, p.versicle .who, .verse-asterisk,
 sup, .versenum, .chapternum, .verse-num, .vnumVis { color: #a3201d; }
 `;
 
