@@ -297,7 +297,9 @@ describe('the EPUB', () => {
   it('keeps hanging indents on versicles with drop caps', () => {
     const { bytes } = book();
     const css = strFromU8(unzipSync(bytes)['OEBPS/style.css']);
-    expect(css).toContain('p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }');
+    expect(css).toContain(
+      'p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }'
+    );
   });
 
   it('lists every page in the package, spine and contents', () => {
@@ -528,6 +530,54 @@ describe('drop caps in the e-book', () => {
     expect(keeps[0].textContent).toContain('therefore can I lack nothing');
     expect(doc.body.textContent).not.toContain('59');
     expect(doc.querySelector('parsererror')).toBeNull();
+  });
+
+  it('leaves out a quotation mark before an initial', () => {
+    const page = officePage(
+      { ...MP, date: new Date(2026, 11, 21) },
+      {
+        modules: [
+          {
+            name: 'First Reading',
+            lines: [
+              {
+                content:
+                  '<p>“<span class="woc">Let not your hearts be troubled.”</span></p>' +
+                  '<p><sup class="versenum">2 </sup>"In my Father\'s house"</p>',
+                line_type: 'html',
+              },
+            ],
+          },
+          {
+            name: 'Dismissal',
+            lines: [
+              {
+                content: '“Peace be with you”',
+                line_type: 'leader',
+                drop_cap: true,
+              },
+            ],
+          },
+        ],
+      },
+      'en',
+      { dropCaps: true }
+    );
+    const doc = new DOMParser().parseFromString(
+      page.xhtml,
+      'application/xhtml+xml'
+    );
+    const texts = [...doc.querySelectorAll('p.drop-cap')].map((p) => [
+      p.querySelector('span.initial').textContent,
+      p.textContent,
+    ]);
+    // Only the opening mark goes; the closing one stays.
+    expect(texts).toEqual([
+      ['L', 'Let not your hearts be troubled.”'],
+      ['I', 'In my Father\'s house"'],
+      ['P', 'Peace be with you”'],
+    ]);
+    expect(page.xhtml).not.toContain('drop-cap-quote');
   });
 
   it('leaves the pages plain with drop caps off', () => {

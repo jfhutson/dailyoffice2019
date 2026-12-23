@@ -20,6 +20,7 @@
   e-reader, and the contents list goes month, then day, then office.
 */
 import {
+  OPENING_MARKS,
   markDropCap,
   officeDropCapLines,
   officeWoodcutLines,
@@ -491,13 +492,18 @@ function appendHtml(doc, parent, html, { dropCaps = false } = {}) {
   Drop caps (the Display option): the e-book sets the initial as its own
   span, floated, since e-readers handle ::first-letter and initial-letter
   unevenly. A verse or chapter number before it is left out, as in the app.
+  So is a quotation mark, as printed books often do: the initial floats to
+  the margin, which would leave the mark after it ("G“od").
   A psalm's initial (drop-cap--woodcut) is a woodcut one.
 */
 export function setInitial(doc, p) {
-  p.querySelectorAll('.drop-cap-number').forEach((number) => number.remove());
+  p.querySelectorAll('.drop-cap-number, .drop-cap-quote').forEach((hidden) =>
+    hidden.remove()
+  );
   const walker = doc.createTreeWalker(p, 4 /* NodeFilter.SHOW_TEXT */);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node.parentElement?.closest('.who, sup')) continue;
+    node.data = node.data.replace(OPENING_MARKS, '');
     const at = node.data.search(/[\p{L}\p{N}]/u);
     if (at === -1) continue;
     const rest = node.splitText(at);
