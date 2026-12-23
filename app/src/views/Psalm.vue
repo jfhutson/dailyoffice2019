@@ -258,6 +258,8 @@
         </div>
       </div>
 
+      <PsalmCycles :number="psalm.number" />
+
       <nav class="psalm-nav psalm-nav--bottom" aria-label="Psalms">
         <router-link
           v-if="psalm.number > 1"
@@ -299,8 +301,10 @@ import Loading from '@/components/Loading.vue';
 import PaintedTitle from '@/components/PaintedTitle.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
+import PsalmCycles from '@/components/PsalmCycles.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials } from '@/helpers/dropCap';
+import { paintedInitial } from '@/helpers/paintedInitials';
 import { argumentumFor } from '@/helpers/psalmArgumenta';
 import { DynamicStorage } from '@/helpers/storage';
 
@@ -313,6 +317,7 @@ export default {
     PaintedTitle,
     PointingEditor,
     PsalmArgumentum,
+    PsalmCycles,
   },
   data() {
     return {
@@ -363,6 +368,10 @@ export default {
     this.loading = false;
   },
   computed: {
+    painted() {
+      const { number, latin_title: title } = this.psalm || {};
+      return Boolean(paintedInitial(number, title));
+    },
     argumentum() {
       return this.psalm ? argumentumFor(this.psalm.number) : null;
     },
@@ -376,6 +385,8 @@ export default {
     // that verse's number is the chant player's "play from here" button.
     dropCapVerse() {
       if (!this.display.dropCaps) return null;
+      // A painted initial is the psalm's only one.
+      if (this.painted) return null;
       const first = (this.psalm?.verses || []).find((verse) =>
         this.traditional ? verse.first_half_tle : verse.first_half
       );
@@ -575,7 +586,7 @@ export default {
   align-items: center;
   justify-content: center;
   gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 /* Previous · All · Next */

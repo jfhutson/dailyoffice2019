@@ -6,30 +6,29 @@ one of its choices: the Canticle Rotation (AelfricCanticleTable in
 office/canticles.py), the Morning Prayer Invitatory and the Great Litany Ending.
 The Gloria Patri after each psalm, which it also directs, is a choice of the
 ``gloria_patri`` setting (office/gloria_patri.py).
-Everything else it directs is under one switch, the ``saint_aelfric_customary``
-setting, for all the offices:
+The other parts it directs each have a setting, named here beside them
+(migrations/0041_saint_aelfric_settings.py).
 
 Under the Morning Prayer Invitatory's choice, the Canticle of the Martyred (the Customary's rendering of the hymn
 in the 1662 Prayer Book's form for January 30) is the invitatory, without an antiphon, on the holy days of martyrs (MARTYRS_FEASTS).
 
 Morning Prayer
-- The Athanasian Creed in place of the Apostles' Creed on the feasts of ATHANASIAN_FEASTS.
+- ``morning_prayer_creed``: the Athanasian Creed in place of the Apostles' Creed on the feasts of ATHANASIAN_FEASTS.
 
 Morning and Evening Prayer
-- Opening sentences: the season's sentence on Sundays and holy days, three
+- ``office_opening_sentence``: the season's sentence on Sundays and holy days, three
   sentences by the day of the week otherwise, with their own on Ember and
   Rogation Days, in Holy Week and in Whitsun week.
-- The Prayer for Mission by the day of the week.
-- The Occasional Prayers in a two-week cycle after the collects, only with
-  the ``aelfric_occasional_prayers`` setting on too.
+- ``prayer_for_mission``: by the day of the week.
+- ``occasional_prayers``: a two-week cycle after the collects.
 
 Midday Prayer
-- One collect, by the day of the week.
+- ``midday_collect``: one collect, by the day of the week.
 
 Compline (https://saint-aelfric-customary.org/customary-compline/)
-- Psalms: a weekly rotation of Psalms 4, 31:1-6, 91 and 134, all four on
+- ``compline_psalms``: a weekly rotation of Psalms 4, 31:1-6, 91 and 134, all four on
   Sunday and two on each weekday.
-- Reading: one for each weekday, and on Sunday one for the season: 2
+- ``compline_reading``: one for each weekday, and on Sunday one for the season: 2
   Corinthians 4:6 from Advent to Epiphanytide, Matthew 11:28-30 from Pre-Lent
   through Lent (and Holy Week), Hebrews 13:20-21 from Easter to Trinity Sunday,
   Isaiah 26:3-4 through Proper 16 and Isaiah 30:15 from Proper 17 to Proper 29.
@@ -37,7 +36,7 @@ Compline (https://saint-aelfric-customary.org/customary-compline/)
   (ComplineScripture.PRAYER_BOOK_READINGS). The others are read from the
   Scripture table in the reader's Bible translation; the import_scripture
   command fetches them.
-- Collects: one of the five collects of Compline, by the day (the last on
+- ``compline_prayers``: one of the five collects of Compline, by the day (the last on
   Saturday), and one of the two prayers that follow them.
 """
 
@@ -48,10 +47,7 @@ from bs4 import BeautifulSoup
 
 from churchcal.utils import easter
 
-SETTING = "saint_aelfric_customary"
-ON = "on"
-OCCASIONAL_SETTING = "aelfric_occasional_prayers"
-# The choice under the Canticle Rotation, Morning Prayer Invitatory and Great Litany Ending settings.
+# The Customary's choice, under each setting that has one.
 AELFRIC = "aelfric"
 
 # Ranks of the holy days (both calendars) that take the season's sentence and antiphon like a Sunday.
@@ -68,13 +64,9 @@ EASTER = {"Eastertide", "Easter Season"}
 EASTER_FEASTS = {"The Day of Pentecost", "Trinity Sunday"}
 
 
-def uses_customary(settings):
-    return settings.get(SETTING, "off") == ON
-
-
-def uses_occasional_prayers(settings):
-    """Use the two-week Occasional Prayer cycle only when both its option and the Customary are enabled."""
-    return uses_customary(settings) and settings.get(OCCASIONAL_SETTING, "off") == ON
+def follows(settings, name):
+    """Whether the reader chose the Customary for this setting."""
+    return settings.get(name) == AELFRIC
 
 
 def season_name(calendar_date, evening=False):

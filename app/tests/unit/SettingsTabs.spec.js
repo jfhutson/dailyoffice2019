@@ -5,6 +5,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import DisplaySettings from '@/components/DisplaySettings.vue';
 import { displayState } from '@/helpers/displayPreferences';
 import {
+  officeHymns,
+  setHymnMusic,
+  setShowOfficeHymns,
+} from '@/helpers/officeHymns';
+import {
   SETTING_TABS,
   createNormalizedApiSetting,
   settingServices,
@@ -227,6 +232,27 @@ describe('the tabs of the Settings page', () => {
 
     await tab(wrapper, 'Prayers').trigger('click');
     expect(titles(wrapper)).toEqual(['Sign of the Cross', 'family-creed']);
+  });
+
+  it('offers the hymn music once hymns are on, plainsong first', async () => {
+    setShowOfficeHymns(false);
+    const { wrapper } = await mountSettings('prayers');
+    await wrapper
+      .findAll('.setting-row__summary')
+      .find((button) => button.text().includes('Office Hymns'))
+      .trigger('click');
+    expect(wrapper.text()).not.toContain('Hymn Music');
+    setShowOfficeHymns(true);
+    await flushPromises();
+    expect(wrapper.find('.is-nested').text()).toContain('Hymn Music');
+    const [chant, tune] = wrapper.findAll('.is-nested input');
+    expect(chant.element.value).toBe('chant');
+    expect(chant.element.checked).toBe(true);
+    await tune.trigger('change');
+    await flushPromises();
+    expect(officeHymns.music).toBe('tune');
+    setHymnMusic('chant');
+    setShowOfficeHymns(false);
   });
 
   it('points a search to the other tabs', async () => {

@@ -6,13 +6,15 @@
       'saint-portraits--group': portraits.length > 1,
       'saint-portraits--centered': centered,
       'saint-portraits--small': small,
+      'saint-portraits--wide': kinds.includes('wide'),
+      'saint-portraits--panorama': kinds.includes('panorama'),
     }"
   >
     <figure
       v-for="portrait in portraits"
       :key="portrait.url"
       class="saint-portraits__figure"
-      :class="{ 'saint-portraits__figure--wide': wide.includes(portrait.url) }"
+      :style="{ '--picture-width': width(portrait.url) }"
     >
       <router-link :to="link">
         <img
@@ -44,7 +46,11 @@
 </template>
 
 <script>
-import { saintPortraits } from '@/helpers/saintPortrait';
+import {
+  pictureKind,
+  pictureWidth,
+  saintPortraits,
+} from '@/helpers/saintPortrait';
 
 // A saint's picture on the office pages (one each for a pair or group), with
 // its credit, linking to the saint's own page. Any that fail to load are
@@ -58,15 +64,17 @@ export default {
     small: { type: Boolean, default: false },
   },
   data() {
-    return { failed: [], wide: [] };
+    // Each loaded picture's shape (width / height), by url.
+    return { failed: [], shapes: {} };
   },
   methods: {
-    // A picture wider than it is tall gets a wider box, so it isn't shown
-    // much shorter than a portrait.
     measure(event, url) {
       const { naturalWidth, naturalHeight } = event.target;
-      if (naturalWidth > naturalHeight * 1.1 && !this.wide.includes(url))
-        this.wide.push(url);
+      if (naturalWidth && naturalHeight)
+        this.shapes[url] = naturalWidth / naturalHeight;
+    },
+    width(url) {
+      return pictureWidth(this.shapes[url]).toFixed(2);
     },
   },
   computed: {
@@ -75,6 +83,9 @@ export default {
       return saintPortraits(this.commemoration).filter(
         (portrait) => !this.failed.includes(portrait.url)
       );
+    },
+    kinds() {
+      return this.portraits.map(({ url }) => pictureKind(this.shapes[url]));
     },
     link() {
       return `/commemorations/${this.commemoration?.uuid}`;
@@ -101,30 +112,27 @@ export default {
 
 .saint-portraits__figure {
   margin: 0;
-  max-width: min(14em, 100%);
+  max-width: min(
+    calc(var(--picture-width) * var(--picture-scale, 1.75) * 1em),
+    100%
+  );
 }
 
 /* A pair or group: smaller pictures side by side. */
-.saint-portraits--group .saint-portraits__figure {
-  flex: 0 1 9em;
+.saint-portraits--group {
+  --picture-scale: 1.25;
 }
 
 .saint-portraits__figure img {
   display: block;
   max-width: 100%;
-  max-height: 16em;
-  width: auto;
-  object-fit: contain;
+  height: auto;
   border-radius: var(--radius-sm);
   box-shadow: 0 0 0 1px var(--rule);
 }
 
 .saint-portraits--centered .saint-portraits__figure img {
   margin: 0 auto;
-}
-
-.saint-portraits--group .saint-portraits__figure img {
-  max-height: 11em;
 }
 
 .saint-portraits__figure figcaption {
@@ -147,31 +155,12 @@ export default {
 
 /* The office pages: a small picture beside the saint's short life. */
 .saint-portraits--small {
+  --picture-scale: 1;
   gap: 0.5em;
 }
 
-.saint-portraits--small .saint-portraits__figure {
-  max-width: 7.5em;
-}
-
-.saint-portraits--small .saint-portraits__figure img {
-  max-height: 9em;
-}
-
-.saint-portraits--small.saint-portraits--group .saint-portraits__figure {
-  flex: 0 1 5em;
-}
-
-.saint-portraits--small.saint-portraits--group .saint-portraits__figure img {
-  max-height: 6.5em;
-}
-
-.saint-portraits--small .saint-portraits__figure--wide {
-  max-width: 12.5em;
-}
-
-.saint-portraits--small.saint-portraits--group .saint-portraits__figure--wide {
-  flex-basis: 8.5em;
+.saint-portraits--small.saint-portraits--group {
+  --picture-scale: 0.72;
 }
 
 .saint-portraits--small .saint-portraits__figure figcaption {

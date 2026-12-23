@@ -33,7 +33,7 @@
               :setting="inner"
               :value="getActiveSettingValue(inner)"
               :saved="savedSettingName === inner.name"
-              :offline="offlineEditing"
+              :offline="offlineEditing && !inner.save"
               :unavailable="offlineUnavailable[inner.name] || []"
               @change="(value) => onSettingChange(inner, value)"
             />

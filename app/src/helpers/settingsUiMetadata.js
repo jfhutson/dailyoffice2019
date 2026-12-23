@@ -49,6 +49,7 @@ export const SETTING_TABS = [
           'psalm_style',
           'gloria_patri',
           'chant_mode',
+          'compline_psalms',
           'psalm_argumenta',
         ],
       },
@@ -70,6 +71,7 @@ export const SETTING_TABS = [
           'matins_homilies_office',
           'christian_year_office',
           'rule_of_benedict_office',
+          'compline_reading',
           'reading_headings',
         ],
       },
@@ -83,16 +85,13 @@ export const SETTING_TABS = [
       {
         key: 'throughout',
         label: 'Throughout the service',
-        names: [
-          'sign_of_the_cross',
-          'saint_aelfric_customary',
-          'aelfric_occasional_prayers',
-        ],
+        names: ['sign_of_the_cross'],
       },
       {
         key: 'opening',
         label: 'Opening & confession',
         names: [
+          'office_opening_sentence',
           'family-opening-sentence',
           'confession',
           'absolution',
@@ -103,16 +102,21 @@ export const SETTING_TABS = [
       {
         key: 'canticles',
         label: 'Canticles & hymns',
-        names: ['canticle_rotation', 'office_hymns'],
+        names: ['canticle_rotation', 'office_hymns', 'hymn_music'],
       },
       {
         key: 'prayers',
         label: 'Creed & collects',
         categories: ['Prayer'],
         names: [
+          'morning_prayer_creed',
           'family-creed',
           'suffrages',
           'collects',
+          'prayer_for_mission',
+          'occasional_prayers',
+          'midday_collect',
+          'compline_prayers',
           'family_collect',
           'pandemic_prayers',
         ],
@@ -146,7 +150,7 @@ export const SETTING_TABS = [
   setting's open panel, under the choice they wait for, once it is made.
 */
 export const NESTED_SETTINGS = {
-  aelfric_occasional_prayers: { within: 'saint_aelfric_customary', when: 'on' },
+  hymn_music: { within: 'office_hymns', when: 'on' },
   matins_homilies_office: { within: 'additional_readings', when: 'homilies' },
   christian_year_office: { within: 'additional_readings', when: 'keble' },
   rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
@@ -414,28 +418,57 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 260,
     keywords: ['additional collects', 'fixed', 'rotating'],
   },
-  saint_aelfric_customary: {
+  office_opening_sentence: {
     category: 'Prayer',
-    priority: 265,
+    priority: 189,
+    keywords: ['aelfric', 'customary', 'opening sentences', 'seasonal'],
+  },
+  morning_prayer_creed: {
+    category: 'Prayer',
+    priority: 199,
     keywords: [
       'aelfric',
       'customary',
-      'opening sentences',
-      'prayer for mission',
-      'midday',
-      'compline',
+      'apostles creed',
+      'athanasian creed',
+      'quicunque vult',
     ],
   },
-  aelfric_occasional_prayers: {
+  prayer_for_mission: {
     category: 'Prayer',
-    priority: 266,
+    priority: 261,
+    keywords: ['aelfric', 'customary', 'mission', 'collects'],
+  },
+  occasional_prayers: {
+    category: 'Prayer',
+    priority: 262,
     keywords: [
       'aelfric',
       'customary',
-      'occasional prayers',
       'prayer cycle',
       'two week',
+      'thanksgivings',
     ],
+  },
+  midday_collect: {
+    category: 'Prayer',
+    priority: 263,
+    keywords: ['aelfric', 'customary', 'midday prayer', 'noon'],
+  },
+  compline_psalms: {
+    category: 'Readings',
+    priority: 15,
+    keywords: ['aelfric', 'customary', 'compline', 'night'],
+  },
+  compline_reading: {
+    category: 'Readings',
+    priority: 36,
+    keywords: ['aelfric', 'customary', 'compline', 'night', 'scripture'],
+  },
+  compline_prayers: {
+    category: 'Prayer',
+    priority: 264,
+    keywords: ['aelfric', 'customary', 'compline', 'night', 'collects'],
   },
   pandemic_prayers: {
     category: 'Prayer',
@@ -619,7 +652,7 @@ export function matchesSettingSearch(setting, query) {
   return buildSettingSearchText(setting).includes(normalizedQuery);
 }
 
-// Every choice from a list, by the name the server gives it ("a-c").
+// Every choice from a list, by its names joined ("a-c"), or "off".
 const everyChoice = (names) =>
   names
     .reduce((sets, name) => [...sets, ...sets.map((s) => [...s, name])], [[]])
@@ -638,18 +671,8 @@ const MULTI_CHOICE_SETTINGS = {
     both: ['evening_prayer', 'compline'],
   },
   additional_readings: everyChoice(['fathers', 'homilies', 'keble', 'rule']),
-  reading_length: {
-    full: [],
-    morning_prayer: ['morning_prayer'],
-    evening_prayer: ['evening_prayer'],
-    abbreviated: ['morning_prayer', 'evening_prayer'],
-  },
   // reading_length with family_readings (helpers/readingLengths.js).
-  reading_lengths: everyChoice([
-    'morning_prayer',
-    'evening_prayer',
-    'family_prayer',
-  ]),
+  reading_lengths: everyChoice(['daily_office', 'family_prayer']),
 };
 
 // The boxes a value of the setting checks.

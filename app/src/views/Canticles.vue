@@ -149,6 +149,15 @@
                     >
                   </span>
                 </router-link>
+                <ul v-if="filters.rotation" class="canticle-entry__when">
+                  <li v-for="line in whenSaid(canticle)" :key="line.label">
+                    <span class="canticle-entry__slot">{{ line.label }}:</span>
+                    {{ line.when.join('; ') }}
+                  </li>
+                  <li v-for="note in notesOn(canticle)" :key="note">
+                    {{ note }}
+                  </li>
+                </ul>
               </li>
             </ol>
           </section>
@@ -353,6 +362,8 @@ import { SessionStore } from '@/helpers/sessionStore';
 import {
   buildAppointments,
   dayKey,
+  describeAlways,
+  describeAppointments,
   filterCanticles,
   getCanticleStyle,
   hasFilters,
@@ -464,6 +475,21 @@ const resultsLabel = computed(() => {
   const count = results.value.length;
   return `${count} ${count === 1 ? 'canticle' : 'canticles'}`;
 });
+
+// When a canticle is said in the rotation chosen in the filters.
+function whenSaid({ slug }) {
+  const own = appointments.value[slug] || [];
+  return [
+    ...describeAppointments(library.value, own, filters.rotation),
+    ...describeAlways(library.value, own, slug, userInvitatory.value),
+  ];
+}
+
+function notesOn({ slug }) {
+  return (appointments.value[slug] || [])
+    .filter((a) => a.note && a.rotation === filters.rotation)
+    .map((a) => a.note);
+}
 
 // Rotations view
 const scheduleRotationOptions = computed(() =>
@@ -773,6 +799,21 @@ onMounted(async () => {
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
   color: var(--ink-faint);
+}
+
+.canticle-entry__when {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: -0.4rem;
+  padding: 0 var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.canticle-entry__slot {
+  color: var(--ink);
 }
 
 .canticle-filters__language {

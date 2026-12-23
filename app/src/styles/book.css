@@ -100,6 +100,12 @@
   font-size: 0.86em;
 }
 
+/* The link to its source keeps the color of the text around it. */
+:is(#main, .book) .argumentum a,
+.argumentum a {
+  color: inherit;
+}
+
 /* Upright, like the rubrics, when those are red: in the offices, and beside
    the title on a psalm's own page, which is outside the book text. */
 :root:is([data-rubrics='red'], [data-reading-font='blackletter'])
@@ -121,29 +127,6 @@
 
 :is(#main, .book) .painted-title:has(h2) {
   margin-top: 2rem;
-}
-
-:is(#main, .book) .painted-title__source {
-  margin-top: 0.2em;
-  font-size: 0.72em;
-  line-height: 1.35;
-}
-
-:is(#main, .book) .painted-title__source a {
-  color: var(--ink-soft);
-}
-
-/* ...and with an argumentum after it, on the title's line */
-:is(#main, .book) .painted-title--followed {
-  margin-inline: auto;
-}
-
-:is(#main, .book) .painted-title--followed h4.subheading {
-  display: inline;
-}
-
-:is(#main, .book) .painted-title--followed .argumentum {
-  font-size: 0.86em;
 }
 
 /* The letters heading the sections of Psalm 119 (Aleph, Beth, ...) */
@@ -335,8 +318,27 @@
   letter-spacing: 0.04em;
 }
 
-:is(#main, .book) .drop-cap-number {
+:is(#main, .book) :is(.drop-cap-number, .drop-cap-quote) {
   display: none;
+}
+
+/* A quotation mark before the initial hangs in the margin at the size of the
+   text; ::first-letter would enlarge it with the letter. It is drawn after
+   the text, not placed before it, because Safari finds no first letter when
+   the words that follow a positioned element are wrapped for the audio
+   player. */
+:is(#main, .book) :is(p, .poetry).drop-cap[data-opening-quote] {
+  position: relative;
+}
+
+:is(#main, .book) :is(p, .poetry).drop-cap[data-opening-quote]::after {
+  content: attr(data-opening-quote);
+  position: absolute;
+  top: 0;
+  right: 100%;
+  margin-right: 0.1em;
+  text-indent: 0;
+  white-space: nowrap;
 }
 
 /* Versicles sit one to a row beside "Officiant" and "People", so the

@@ -30,63 +30,126 @@ import data from './aelfricCustomaryData.json';
 import { dayUrl, officeUrl } from '@/offline/urls';
 import { bibleSources, easter, line } from './lectionary1979Fallback';
 
-export const SETTING = 'saint_aelfric_customary';
-export const OCCASIONAL_SETTING = 'aelfric_occasional_prayers';
 const CHOICE = 'aelfric';
-const LINK =
-  '<a href="https://saint-aelfric-customary.org/table-of-contents/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>';
+const linkTo = (page) =>
+  `<a href="https://saint-aelfric-customary.org/${page}/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>`;
+const LINK = linkTo('table-of-contents');
 
-// As office/migrations/0040_saint_aelfric_customary.py.
-const SWITCH = {
-  name: SETTING,
-  priority: 265,
-  keywords: [
-    'saint aelfric customary',
-    'customary',
-    'opening sentences',
-    'prayer for mission',
-    'compline',
-    'midday prayer',
-  ],
-  title: 'Saint Aelfric Customary',
-  description: `Follow the ${LINK} where the Prayer Book leaves a choice and no other setting covers it. Its canticles, Venite and antiphons, ending of the Great Litany, and Gloria Patri after each psalm are choices under those settings.`,
-  options: [
-    [
-      'Off',
-      'off',
-      'Each office as the Prayer Book and the other settings have it',
+// As office/migrations/0041_saint_aelfric_settings.py. The first two stand
+// where the two settings they replace did in share links.
+const SETTINGS = [
+  {
+    name: 'office_opening_sentence',
+    title: 'Opening Sentence at Morning & Evening Prayer',
+    category: 'Prayer',
+    priority: 189,
+    keywords: ['opening sentences', 'seasonal'],
+    description:
+      'Choose the sentence of Scripture that begins Morning and Evening Prayer.',
+    first: [
+      'Prayer Book',
+      'prayer_book',
+      'By the season, and by the day of the week outside the seasons',
     ],
-    [
-      'On',
-      'on',
-      'At Morning and Evening Prayer, opening sentences by the day and season, and the Prayer for Mission by the day of the week; at Morning Prayer, the Athanasian Creed on the feasts that keep it; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of psalms, readings and collects',
+    page: 'table-of-contents',
+    customary:
+      'the season’s sentence on Sundays and holy days, and one by the day of the week on other days',
+  },
+  {
+    name: 'occasional_prayers',
+    title: 'Occasional Prayers',
+    category: 'Prayer',
+    priority: 262,
+    keywords: ['prayer cycle', 'two week', 'thanksgivings'],
+    description:
+      'Add some of the Prayer Book’s Occasional Prayers after the collects at Morning and Evening Prayer.',
+    first: ['Off', 'off', 'No added prayers'],
+    page: 'table-of-contents',
+    customary:
+      'a few at each office, going through them all in two weeks; none at Morning Prayer on Wednesday and Friday, the days of the Great Litany',
+  },
+  {
+    name: 'morning_prayer_creed',
+    title: 'Creed at Morning Prayer',
+    category: 'Prayer',
+    priority: 199,
+    keywords: ['apostles creed', 'athanasian creed', 'quicunque vult'],
+    description: 'Choose the creed said after the lessons at Morning Prayer.',
+    first: ['Apostles’ Creed', 'apostles', 'Every day'],
+    page: 'customary-morning-prayer',
+    customary:
+      'the Athanasian Creed in place of the Apostles’ Creed on thirteen feasts, among them Christmas Day, Easter Day and Trinity Sunday',
+  },
+  {
+    name: 'prayer_for_mission',
+    title: 'Prayer for Mission',
+    category: 'Prayer',
+    priority: 261,
+    keywords: ['mission', 'collects'],
+    description:
+      'Choose which of the three Prayers for Mission is said at Morning and Evening Prayer.',
+    first: ['Rotating', 'rotating', 'Each in turn, a different one every day'],
+    page: 'table-of-contents',
+    customary: 'each on its own days of the week',
+  },
+  {
+    name: 'midday_collect',
+    title: 'Midday Prayer Collects',
+    category: 'Prayer',
+    priority: 263,
+    keywords: ['midday prayer', 'noon'],
+    description: 'Choose the collects said at Midday Prayer.',
+    first: [
+      'Two collects',
+      'prayer_book',
+      'The first and one of the others in turn, with their own on some feasts',
     ],
-  ],
-};
-// As office/migrations/0041_aelfric_occasional_prayers_setting.py.
-const OCCASIONAL_SWITCH = {
-  name: OCCASIONAL_SETTING,
-  priority: 266,
-  keywords: [
-    'aelfric',
-    'customary',
-    'occasional prayers',
-    'prayer cycle',
-    'two week',
-  ],
-  title: 'Occasional Prayer Cycle',
-  description:
-    'After selecting the Saint Aelfric Customary, optionally use its two-week cycle of Occasional Prayers at Morning and Evening Prayer.',
-  options: [
-    ['Off', 'off', "Do not use the Customary's Occasional Prayer cycle"],
-    [
-      'On',
-      'on',
-      "Use the Customary's two-week Occasional Prayer cycle at Morning and Evening Prayer",
+    page: 'customary-midday-prayer',
+    customary: 'one collect, by the day of the week',
+  },
+  {
+    name: 'compline_psalms',
+    title: 'Compline Psalms',
+    category: 'Readings',
+    priority: 15,
+    keywords: ['compline', 'night'],
+    description: 'Choose the psalms said at Compline.',
+    first: ['All four', 'all', 'Psalms 4, 31:1-6, 91 and 134 every night'],
+    page: 'customary-compline',
+    customary: 'all four on Sunday, and two of them on each other night',
+  },
+  {
+    name: 'compline_reading',
+    title: 'Compline Reading',
+    category: 'Readings',
+    priority: 36,
+    keywords: ['compline', 'night', 'scripture'],
+    description: 'Choose the short reading at Compline.',
+    first: [
+      'Prayer Book',
+      'prayer_book',
+      'The four readings printed in Compline, by the day of the week',
     ],
-  ],
-};
-const SWITCHES = [SWITCH, OCCASIONAL_SWITCH];
+    page: 'customary-compline',
+    customary: 'a reading for each weekday, and on Sunday one for the season',
+  },
+  {
+    name: 'compline_prayers',
+    title: 'Compline Collects',
+    category: 'Prayer',
+    priority: 264,
+    keywords: ['compline', 'night', 'collects'],
+    description: 'Choose the collects said at Compline.',
+    first: [
+      'Three collects',
+      'prayer_book',
+      'Three each night, by the day of the week',
+    ],
+    page: 'customary-compline',
+    customary:
+      'two each night: the collect of the day, and one of the two prayers that follow the collects',
+  },
+];
 const CHOICES = {
   canticle_rotation: `The Seasonal Rotation as the ${LINK} keeps it: the Te Deum on Sundays, feasts, Christmastide and Maundy Thursday, and the Nunc dimittis at Evening Prayer except on weekdays of Advent, Lent, Epiphany and after Trinity`,
   morning_prayer_invitatory: `As the ${LINK} directs: the Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, the Jubilate when Psalm 95 is appointed, the Pascha nostrum in Easter Week, the Canticle of the Martyred on the holy days of martyrs, and an antiphon only on Sundays and holy days`,
@@ -96,71 +159,109 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 export function serverHasCustomary(available) {
   return (available || []).some(
-    (s) => s.name === SETTING && !s.uuid?.startsWith('test-site-')
+    (s) => s.name === SETTINGS[0].name && !s.uuid?.startsWith('test-site-')
+  );
+}
+
+// The available settings with these below Additional Collects.
+function withSettings(available, added) {
+  const settings = available.filter(
+    (s) => !added.some(({ name }) => s.uuid === `test-site-${name}`)
+  );
+  const index = settings.findIndex((s) => s.name === 'collects');
+  if (index < 0) return settings;
+  const after = settings[index];
+  const stringOrder = Math.max(
+    ...settings.map((s) => s.setting_string_order || 0)
+  );
+  return settings.toSpliced(
+    index + 1,
+    0,
+    ...added.map((setting, position) => ({
+      ...after,
+      uuid: `test-site-${setting.name}`,
+      name: setting.name,
+      title: setting.title,
+      description: setting.description,
+      order: (after.order ?? 0) + 0.5 + position / 100,
+      // Appended, so older share links still read.
+      setting_string_order: stringOrder + 1 + position,
+      ui_category: setting.category,
+      ui_priority: setting.priority,
+      ui_keywords: ['aelfric', 'customary', ...setting.keywords],
+      ui_help_short: null,
+      options: [
+        setting.first,
+        [
+          'Saint Aelfric Customary',
+          CHOICE,
+          `From the ${linkTo(setting.page)}: ${setting.customary}`,
+        ],
+      ].map(([name, value, description], i) => ({
+        uuid: `test-site-${setting.name}-${value}`,
+        name,
+        description,
+        value,
+        order: i,
+        abbreviation: LETTERS[i],
+      })),
+    }))
   );
 }
 
 /*
-  The available settings with the switches below Additional Collects, and the
-  Customary as the last choice of the three settings that cover part of it.
+  The available settings with the Customary as the last choice of the three
+  that cover part of it, and the first two of its own.
 */
 export function withCustomarySettings(available) {
   if (!Array.isArray(available) || serverHasCustomary(available))
     return available;
-  const settings = available
-    .filter((s) => !SWITCHES.some(({ name }) => s.uuid === `test-site-${name}`))
-    .map((s) => {
-      if (!CHOICES[s.name]) return s;
-      const options = s.options.filter((o) => o.value !== CHOICE);
-      const used = new Set(options.map((o) => o.abbreviation));
-      return {
-        ...s,
-        options: [
-          ...options,
-          {
-            uuid: `test-site-${s.name}-${CHOICE}`,
-            name: 'Saint Aelfric Customary',
-            description: CHOICES[s.name],
-            value: CHOICE,
-            order: options.length,
-            abbreviation: [...LETTERS].find((letter) => !used.has(letter)),
-          },
-        ],
-      };
-    });
-  const after = settings.find((s) => s.name === 'collects');
-  if (!after) return settings;
-  const stringOrder = Math.max(
-    ...settings.map((s) => s.setting_string_order || 0)
-  );
-  const toggles = SWITCHES.map((toggle, position) => ({
-    ...after,
-    uuid: `test-site-${toggle.name}`,
-    name: toggle.name,
-    title: toggle.title,
-    description: toggle.description,
-    order: (after.order ?? 0) + 0.5 + position / 10,
-    // Appended, so older share links still read.
-    setting_string_order: stringOrder + 1 + position,
-    ui_category: 'Prayer',
-    ui_priority: toggle.priority,
-    ui_keywords: toggle.keywords,
-    ui_help_short: null,
-    options: toggle.options.map(([name, value, description], i) => ({
-      uuid: `test-site-${toggle.name}-${value}`,
-      name,
-      description,
-      value,
-      order: i,
-      abbreviation: LETTERS[i],
-    })),
-  }));
-  const index = settings.indexOf(after);
-  return [
-    ...settings.slice(0, index + 1),
-    ...toggles,
-    ...settings.slice(index + 1),
-  ];
+  const settings = available.map((s) => {
+    if (!CHOICES[s.name]) return s;
+    const options = s.options.filter((o) => o.value !== CHOICE);
+    const used = new Set(options.map((o) => o.abbreviation));
+    return {
+      ...s,
+      options: [
+        ...options,
+        {
+          uuid: `test-site-${s.name}-${CHOICE}`,
+          name: 'Saint Aelfric Customary',
+          description: CHOICES[s.name],
+          value: CHOICE,
+          order: options.length,
+          abbreviation: [...LETTERS].find((letter) => !used.has(letter)),
+        },
+      ],
+    };
+  });
+  return withSettings(settings, SETTINGS.slice(0, 2));
+}
+
+// The others. Call it after every other stand-in, so their share link order
+// stays as it was.
+export function withMoreCustomarySettings(available) {
+  if (!Array.isArray(available) || serverHasCustomary(available))
+    return available;
+  return withSettings(available, SETTINGS.slice(2));
+}
+
+// Settings saved while one switch, and another inside it, held all of these.
+export function migratedCustomarySettings(settings) {
+  if (!settings) return null;
+  const {
+    saint_aelfric_customary: customary,
+    aelfric_occasional_prayers: occasional,
+    ...next
+  } = settings;
+  if (customary === undefined && occasional === undefined) return null;
+  if (customary === 'on') {
+    for (const { name } of SETTINGS) {
+      if (name !== 'occasional_prayers' || occasional === 'on')
+        next[name] = CHOICE;
+    }
+  }
+  return next;
 }
 
 // The calendar -------------------------------------------------------------
@@ -741,6 +842,9 @@ const OFFICE_TAG = {
 };
 
 async function additionalCollectLines(lines, office, cal, settings, apiUrl) {
+  const mission = settings.prayer_for_mission === CHOICE;
+  const occasional = settings.occasional_prayers === CHOICE;
+  if (!mission && !occasional) return lines;
   let collects;
   try {
     collects = await liveCollects(apiUrl);
@@ -754,10 +858,10 @@ async function additionalCollectLines(lines, office, cal, settings, apiUrl) {
         : collect.text
     );
   const out = [...lines];
-  const mission = out.findIndex(
+  const missionAt = out.findIndex(
     (l) => type(l) === 'heading' && l.content === 'A Prayer for Mission'
   );
-  if (mission >= 0) {
+  if (mission && missionAt >= 0) {
     const inBookOrder = collects
       .filter(
         (c) =>
@@ -767,11 +871,11 @@ async function additionalCollectLines(lines, office, cal, settings, apiUrl) {
       .sort((a, b) => a.order - b.order);
     const table = office === 'morning_prayer' ? MP_MISSION : EP_MISSION;
     const chosen = inBookOrder[table[cal.weekday]];
-    if (chosen && type(out[mission + 1]) === 'leader') {
-      out[mission + 1] = { ...out[mission + 1], content: text(chosen) };
+    if (chosen && type(out[missionAt + 1]) === 'leader') {
+      out[missionAt + 1] = { ...out[missionAt + 1], content: text(chosen) };
     }
   }
-  if (settings[OCCASIONAL_SETTING] !== 'on') return out;
+  if (!occasional) return out;
   const numbers = occasionalPrayers(office, cal.date);
   const byNumber = new Map(
     collects.filter((c) => c.number).map((c) => [c.number, c])
@@ -792,7 +896,7 @@ async function additionalCollectLines(lines, office, cal, settings, apiUrl) {
     )
     .filter((i) => i >= 0);
   let at;
-  if (mission >= 0) at = amens.find((i) => i > mission);
+  if (missionAt >= 0) at = amens.find((i) => i > missionAt);
   else at = amens[settings.collects === 'fixed' ? 1 : 0];
   if (at === undefined) return out;
   return [...out.slice(0, at + 1), ...prayers, ...out.slice(at + 1)];
@@ -916,7 +1020,8 @@ export async function withAelfricCustomary(modules, ctx) {
   if (!Array.isArray(modules) || !calendarDay || !OFFICES.includes(office))
     return null;
   if (serverHasCustomary(available)) return null;
-  const on = settings[SETTING] === 'on';
+  const chose = (name) => settings[name] === CHOICE;
+  const on = SETTINGS.some(({ name }) => chose(name));
   const daily = ['morning_prayer', 'evening_prayer'].includes(office);
   const canticles = daily && settings.canticle_rotation === CHOICE;
   const invitatory =
@@ -985,7 +1090,11 @@ export async function withAelfricCustomary(modules, ctx) {
       lines = invitatoryLines(lines, cal, settings);
     }
     if (on) {
-      if (daily && module.name === 'Opening Sentence') {
+      if (
+        daily &&
+        module.name === 'Opening Sentence' &&
+        chose('office_opening_sentence')
+      ) {
         const key =
           office === 'morning_prayer' ? mpSentence(cal) : epSentence(cal);
         const table =
@@ -994,6 +1103,7 @@ export async function withAelfricCustomary(modules, ctx) {
       } else if (
         office === 'morning_prayer' &&
         module.name === "The Apostle's Creed" &&
+        chose('morning_prayer_creed') &&
         athanasianCreed(cal)
       ) {
         lines = exported(data.athanasianCreed);
@@ -1005,13 +1115,29 @@ export async function withAelfricCustomary(modules, ctx) {
           settings,
           apiUrl
         );
-      } else if (office === 'midday_prayer' && module.name === 'Prayers') {
+      } else if (
+        office === 'midday_prayer' &&
+        module.name === 'Prayers' &&
+        chose('midday_collect')
+      ) {
         lines = middayLines(lines, cal, settings);
-      } else if (office === 'compline' && module.name === 'Psalms') {
+      } else if (
+        office === 'compline' &&
+        module.name === 'Psalms' &&
+        chose('compline_psalms')
+      ) {
         lines = complinePsalmLines(lines, cal);
-      } else if (office === 'compline' && module.name === 'Scripture') {
+      } else if (
+        office === 'compline' &&
+        module.name === 'Scripture' &&
+        chose('compline_reading')
+      ) {
         lines = await complineScriptureLines(lines, cal, settings, apiUrl);
-      } else if (office === 'compline' && module.name === 'Prayers') {
+      } else if (
+        office === 'compline' &&
+        module.name === 'Prayers' &&
+        chose('compline_prayers')
+      ) {
         lines = complinePrayerLines(lines, cal, settings);
       }
     }
