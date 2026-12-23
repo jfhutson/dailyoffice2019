@@ -1,7 +1,11 @@
 <template>
   <div ref="root">
     <!-- What the reader has added to the office, at its place in either view -->
-    <ChantedLines v-if="role !== 'off'" :modules="chantModules">
+    <component
+      :is="ChantedLines"
+      v-if="ChantedLines && role !== 'off'"
+      :modules="chantModules"
+    >
       <template #after-line="{ module: moduleIndex, line: index }">
         <MyIntercessions
           v-if="intercessionsFollow(moduleIndex, index)"
@@ -14,7 +18,7 @@
           :rubric="hymnPlaceFor.rubric"
         />
       </template>
-    </ChantedLines>
+    </component>
     <template v-else>
       <div v-for="(module, moduleIndex) in shownModules" :key="module.name">
         <div
@@ -55,17 +59,21 @@
 <script setup>
 import {
   computed,
-  defineAsyncComponent,
   nextTick,
   onBeforeUnmount,
+  onErrorCaptured,
   onMounted,
   onUpdated,
   ref,
+  shallowRef,
+  watch,
 } from 'vue';
 import MyIntercessions from '@/components/MyIntercessions.vue';
 import OfficeHymn from '@/components/OfficeHymn.vue';
 import OfficeLine from '@/components/OfficeLine.vue';
 import { role } from '@/chant/settings';
+import { toast } from '@/ui/feedback';
+import { notifyOnce } from '@/helpers/errorReporting';
 import { displayState } from '@/helpers/displayPreferences';
 import { intercessionsPlace } from '@/helpers/intercessions';
 import {
@@ -80,10 +88,35 @@ import {
 } from '@/helpers/dropCapFallback';
 import { hymnPlace, officeHymnFor, officeHymns } from '@/helpers/officeHymns';
 
-// Loads only when the reader turns chant on.
-const ChantedLines = defineAsyncComponent(
-  () => import('@/chant/ChantedLines.vue')
+// Loads only when the reader turns chant on. Until it is ready, and if it
+// can't be loaded or drawn, the ordinary office stays on the page.
+const ChantedLines = shallowRef(null);
+function chantFailed() {
+  ChantedLines.value = null;
+  toast.error({
+    title: 'Chant could not be shown',
+    message: 'Here is the office without it. Please try again later.',
+  });
+}
+watch(
+  role,
+  async (chosen) => {
+    if (chosen === 'off' || ChantedLines.value) return;
+    try {
+      const { default: component } = await import('@/chant/ChantedLines.vue');
+      ChantedLines.value = component;
+    } catch {
+      chantFailed();
+    }
+  },
+  { immediate: true }
 );
+onErrorCaptured((error) => {
+  if (!ChantedLines.value || role.value === 'off') return;
+  notifyOnce('chant-render', error, {}, { context: 'Chant' });
+  chantFailed();
+  return false;
+});
 
 /*
   The lines of an office, drawn with the book styles. Used by the office

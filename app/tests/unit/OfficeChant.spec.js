@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { role } from '@/chant/settings';
 import OfficeLines from '@/components/OfficeLines.vue';
 import UiKit from '@/ui';
+import { feedbackState } from '@/ui/feedback';
 import { displayState } from '@/helpers/displayPreferences';
 import { officeHymns } from '@/helpers/officeHymns';
 
@@ -83,6 +84,28 @@ describe('the office with chant on', () => {
     await flushPromises();
     expect(wrapper.findAll('.staff')).toHaveLength(0);
     expect(wrapper.text()).toContain('O Lord, open our lips;');
+  });
+
+  it('keeps the ordinary office until chant has loaded', () => {
+    const wrapper = mount(OfficeLines, {
+      props: { modules: MODULES },
+      global: { plugins: [UiKit] },
+    });
+    expect(wrapper.findAll('.staff')).toHaveLength(0);
+    expect(wrapper.text()).toContain('O Lord, open our lips;');
+  });
+
+  it('goes back to the ordinary office when chant can’t be drawn', async () => {
+    // A line the chant code can't read: its words are not text.
+    const wrapper = await office({
+      modules: [
+        ...MODULES,
+        { name: 'Broken', lines: [{ content: 7, line_type: 'spacer' }] },
+      ],
+    });
+    expect(wrapper.findAll('.staff')).toHaveLength(0);
+    expect(wrapper.text()).toContain('O Lord, open our lips;');
+    expect(feedbackState.toasts.at(-1).title).toBe('Chant could not be shown');
   });
 
   it.each(['off', 'book', 'leader'])(
