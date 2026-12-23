@@ -33,7 +33,11 @@ import {
 } from '@/helpers/lectionary1979Fallback';
 import { withExamenSetting } from '@/helpers/dailyExamenFallback';
 import { withHistoricLectionarySettings } from '@/helpers/historicLectionariesFallback';
-import { withCustomarySettings } from '@/helpers/aelfricCustomaryFallback';
+import {
+  migratedCustomarySettings,
+  withCustomarySettings,
+  withMoreCustomarySettings,
+} from '@/helpers/aelfricCustomaryFallback';
 import {
   migratedReadingsSettings,
   withAdditionalReadingsSettings,
@@ -154,13 +158,15 @@ export default {
       // helpers/additionalReadingsFallback.js, helpers/gloriaPatriFallback.js).
       await this.$store.commit(
         'saveAvailableSettings',
-        withGloriaPatriSetting(
-          withAdditionalReadingsSettings(
-            withCustomarySettings(
-              withExamenSetting(
-                withHistoricLectionarySettings(
-                  withLectionarySettings(
-                    withBiographyLinksOption(settingsData.data)
+        withMoreCustomarySettings(
+          withGloriaPatriSetting(
+            withAdditionalReadingsSettings(
+              withCustomarySettings(
+                withExamenSetting(
+                  withHistoricLectionarySettings(
+                    withLectionarySettings(
+                      withBiographyLinksOption(settingsData.data)
+                    )
                   )
                 )
               )
@@ -172,6 +178,8 @@ export default {
       // TEST SITE ONLY: settings saved by the stand-in's first version.
       const migrated = migratedLectionarySettings(this.$store.state.settings);
       if (migrated) await this.$store.dispatch('saveSettings', migrated);
+      const customary = migratedCustomarySettings(this.$store.state.settings);
+      if (customary) await this.$store.dispatch('saveSettings', customary);
       const length = migratedReadingLength(this.$store.state.settings);
       if (length) await this.$store.dispatch('saveSettings', length);
       const readings = migratedReadingsSettings(this.$store.state.settings);

@@ -543,48 +543,6 @@ minor_settings_dict = [
         ],
     },
     {
-        "title": "Saint Aelfric Customary",
-        "name": "saint_aelfric_customary",
-        "help_text": "Follow the Saint Aelfric Customary where the Prayer Book leaves a choice and no other setting covers it.",
-        "options": [
-            {
-                "value": "off",
-                "hide": [],
-                "show": [],
-                "heading": "Off",
-                "text": "Each office as the Prayer Book and the other settings have it",
-            },
-            {
-                "value": "on",
-                "hide": [],
-                "show": [],
-                "heading": "On",
-                "text": "Opening sentences by the day and season and the Prayer for Mission by the day of the week at Morning and Evening Prayer; the Athanasian Creed on the feasts that keep it at Morning Prayer; one collect by the day at Midday Prayer; and the Customary's psalms, readings and collects at Compline",
-            },
-        ],
-    },
-    {
-        "title": "Occasional Prayer Cycle",
-        "name": "aelfric_occasional_prayers",
-        "help_text": "After selecting the Saint Aelfric Customary, optionally use its two-week cycle of Occasional Prayers at Morning and Evening Prayer.",
-        "options": [
-            {
-                "value": "off",
-                "hide": [],
-                "show": [],
-                "heading": "Off",
-                "text": "Do not use the Customary's Occasional Prayer cycle",
-            },
-            {
-                "value": "on",
-                "hide": [],
-                "show": [],
-                "heading": "On",
-                "text": "Use the Customary's two-week Occasional Prayer cycle at Morning and Evening Prayer",
-            },
-        ],
-    },
-    {
         "title": "Prayers in the Time of Pandemic",
         "name": "pandemic_prayers",
         "help_text": "Include a rotating set of collects for the duration of this pandemic",

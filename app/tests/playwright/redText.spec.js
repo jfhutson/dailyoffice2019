@@ -96,5 +96,14 @@ for (const [setting, style] of [
       'font-style',
       style
     );
+    // The link to its source is no other color than the words beside it.
+    const link = page.locator('.page-lede .argumentum a');
+    await expect(link).toBeVisible();
+    expect(
+      await link.evaluate(
+        (a) =>
+          getComputedStyle(a).color === getComputedStyle(a.parentElement).color
+      )
+    ).toBe(true);
   });
 }

@@ -1,11 +1,15 @@
 from datetime import date
+from importlib import import_module
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from django.test import SimpleTestCase
+from django.apps import apps
+from django.db import connection
+from django.test import SimpleTestCase, TestCase
 
 from office import aelfric_customary
 from office.api.views.index import ComplinePrayers, ComplinePsalms, ComplineScripture
+from office.models import Setting, SettingOption
 
 
 def calendar_date(day, season="Season After Pentecost", primary="Sunday"):
@@ -16,10 +20,8 @@ def calendar_date(day, season="Season After Pentecost", primary="Sunday"):
     )
 
 
-def office(choice, day, **kwargs):
-    settings = {"language_style": "contemporary", "psalm_style": "whole_verse"}
-    if choice:
-        settings[aelfric_customary.SETTING] = choice
+def office(settings, day, **kwargs):
+    settings = {"language_style": "contemporary", "psalm_style": "whole_verse", **settings}
     return SimpleNamespace(settings=settings, date=calendar_date(day, **kwargs))
 
 
@@ -29,29 +31,12 @@ WEEK = {
 }
 
 
-class ComplineCustomaryChoiceTests(SimpleTestCase):
-    def test_the_prayer_book_is_the_default(self):
-        self.assertFalse(aelfric_customary.uses_customary({}))
-        self.assertFalse(aelfric_customary.uses_customary({"saint_aelfric_customary": "off"}))
-        self.assertTrue(aelfric_customary.uses_customary({"saint_aelfric_customary": "on"}))
-
-    def test_the_occasional_prayer_cycle_is_secondary_and_defaults_off(self):
-        self.assertFalse(aelfric_customary.uses_occasional_prayers({}))
-        self.assertFalse(
-            aelfric_customary.uses_occasional_prayers(
-                {"saint_aelfric_customary": "on", "aelfric_occasional_prayers": "off"}
-            )
-        )
-        self.assertFalse(
-            aelfric_customary.uses_occasional_prayers(
-                {"saint_aelfric_customary": "off", "aelfric_occasional_prayers": "on"}
-            )
-        )
-        self.assertTrue(
-            aelfric_customary.uses_occasional_prayers(
-                {"saint_aelfric_customary": "on", "aelfric_occasional_prayers": "on"}
-            )
-        )
+class CustomaryChoiceTests(SimpleTestCase):
+    def test_each_part_is_chosen_alone(self):
+        self.assertFalse(aelfric_customary.follows({}, "compline_psalms"))
+        self.assertFalse(aelfric_customary.follows({"compline_psalms": "all"}, "compline_psalms"))
+        self.assertFalse(aelfric_customary.follows({"compline_reading": "aelfric"}, "compline_psalms"))
+        self.assertTrue(aelfric_customary.follows({"compline_psalms": "aelfric"}, "compline_psalms"))
 
 
 class ComplineCustomaryPsalmTests(SimpleTestCase):
@@ -73,9 +58,9 @@ class ComplineCustomaryPsalmTests(SimpleTestCase):
         pairs = {aelfric_customary.compline_psalms(WEEK[name]) for name in ["mon", "tue", "wed", "thu", "fri", "sat"]}
         self.assertEqual(len(pairs), 6)
 
-    def module_lines(self, choice, day):
+    def module_lines(self, settings, day):
         module = object.__new__(ComplinePsalms)
-        module.office = office(choice, day)
+        module.office = office(settings, day)
         asked = []
 
         def fake_psalms(citations):
@@ -90,12 +75,12 @@ class ComplineCustomaryPsalmTests(SimpleTestCase):
         return asked, lines[1:]
 
     def test_the_customary_reads_the_psalms_of_the_day(self):
-        asked, lines = self.module_lines("on", WEEK["fri"])
+        asked, lines = self.module_lines({"compline_psalms": "aelfric"}, WEEK["fri"])
         self.assertEqual(asked, ["4,91"])
         self.assertEqual(lines, ["psalm 4,91", "gloria"])
 
     def test_the_prayer_book_says_all_four_with_one_gloria(self):
-        asked, lines = self.module_lines("off", WEEK["fri"])
+        asked, lines = self.module_lines({"compline_prayers": "aelfric"}, WEEK["fri"])
         self.assertEqual(asked, ["4,31:1-6,91,134"])
         self.assertEqual(lines, ["psalm 4,31:1-6,91,134", "gloria"])
 
@@ -147,9 +132,9 @@ class ComplineCustomaryReadingTests(SimpleTestCase):
         self.assertEqual(self.citation(date(2027, 4, 4), season="Easter Season"), "HEBREWS 13:20-21")
         self.assertEqual(self.citation(date(2027, 9, 5), season="The Season After Pentecost"), "ISAIAH 30:15")
 
-    def module(self, choice, day, stored=None):
+    def module(self, settings, day, stored=None):
         module = object.__new__(ComplineScripture)
-        module.office = office(choice, day)
+        module.office = office(settings, day)
         query = SimpleNamespace(first=lambda: stored)
         with (
             patch("office.api.views.index.Scripture.objects.filter", return_value=query),
@@ -165,23 +150,23 @@ class ComplineCustomaryReadingTests(SimpleTestCase):
             '<sup class="versenum">10\xa0</sup>who died for us so that whether we are awake or asleep we might live '
             "with him.</span></p>",
         )
-        scripture, lines = self.module("on", WEEK["mon"], stored)
+        scripture, lines = self.module({"compline_reading": "aelfric"}, WEEK["mon"], stored)
         self.assertEqual(scripture["citation"], "1 THESSALONIANS 5:9-10")
         self.assertEqual(
             lines[1]["content"] if isinstance(lines[1], dict) else lines[1].content,
             "For God has not destined us for wrath, but to obtain salvation through our Lord Jesus Christ, who died "
             "for us so that whether we are awake or asleep we might live with him.",
         )
-        for choice in ("off", None):
+        for choice in ({"compline_reading": "prayer_book"}, {}):
             with self.subTest(choice=choice):
                 self.assertEqual(self.module(choice, WEEK["mon"])[0]["citation"], "JEREMIAH 14:9")
 
     def test_the_printed_readings_keep_the_prayer_book_text(self):
-        scripture, _ = self.module("on", WEEK["tue"])
+        scripture, _ = self.module({"compline_reading": "aelfric"}, WEEK["tue"])
         self.assertTrue(scripture["sentence"].endswith("Resist him, firm in your faith."))
 
     def test_a_reading_not_yet_imported_says_so(self):
-        _, lines = self.module("on", WEEK["wed"])
+        _, lines = self.module({"compline_reading": "aelfric"}, WEEK["wed"])
         contents = [line["content"] if isinstance(line, dict) else line.content for line in lines]
         self.assertIn("EPHESIANS 4:26-27", contents)
         self.assertIn("The text of this reading is not yet available here.", contents)
@@ -234,9 +219,9 @@ class ComplineCustomaryTextTests(SimpleTestCase):
 
 
 class ComplineCustomaryCollectTests(SimpleTestCase):
-    def titles(self, choice, day):
+    def titles(self, settings, day):
         module = object.__new__(ComplinePrayers)
-        module.office = office(choice, day)
+        module.office = office(settings, day)
         return [collect[1].split(",")[0] for collect in module.get_collects()]
 
     def test_the_collect_of_the_day_and_one_prayer(self):
@@ -251,10 +236,10 @@ class ComplineCustomaryCollectTests(SimpleTestCase):
         }
         for name, titles in expected.items():
             with self.subTest(day=name):
-                self.assertEqual(self.titles("on", WEEK[name]), titles)
+                self.assertEqual(self.titles({"compline_prayers": "aelfric"}, WEEK[name]), titles)
 
     def test_the_prayer_book_keeps_three_collects(self):
-        self.assertEqual(self.titles("off", WEEK["sun"]), ["Visit this place", "Lighten our darkness", "Keep watch"])
+        self.assertEqual(self.titles({}, WEEK["sun"]), ["Visit this place", "Lighten our darkness", "Keep watch"])
 
 
 def day(when, season, name="A Weekday", rank="FERIA", others=(), evening_name=None, evening_rank=None):
@@ -418,7 +403,7 @@ class PrayerTests(SimpleTestCase):
                 with self.subTest(office=cls.__name__, day=name):
                     module = object.__new__(cls)
                     module.office = SimpleNamespace(
-                        settings={"saint_aelfric_customary": "on"}, date=day(WEEK[name], "Epiphanytide")
+                        settings={"prayer_for_mission": "aelfric"}, date=day(WEEK[name], "Epiphanytide")
                     )
                     module.__dict__["all_possible_collects"] = ({}, collects)
                     self.assertEqual(module.pick_mission_collect()["contemporary"], chosen)
@@ -430,7 +415,7 @@ class PrayerTests(SimpleTestCase):
         for name, index in {"sun": 0, "fri": 0, "mon": 1, "wed": 1, "tue": 2, "thu": 2, "sat": 3}.items():
             with self.subTest(day=name):
                 module.office = SimpleNamespace(
-                    settings={"saint_aelfric_customary": "on"}, date=day(WEEK[name], "Epiphanytide")
+                    settings={"midday_collect": "aelfric"}, date=day(WEEK[name], "Epiphanytide")
                 )
                 self.assertEqual(module.get_collects(), (MiddayPrayers.collects[index],))
 
@@ -682,18 +667,18 @@ class AthanasianCreedModuleTests(SimpleTestCase):
     def heading(self, office_class, choice, calendar_day=CHRISTMAS):
         from office.api.views.index import Creed
 
-        return module(Creed, office_class, {aelfric_customary.SETTING: choice}, calendar_day).get_lines()[0]["content"]
+        return module(Creed, office_class, {"morning_prayer_creed": choice}, calendar_day).get_lines()[0]["content"]
 
     def test_in_place_of_the_apostles_creed_at_morning_prayer(self):
-        self.assertEqual(self.heading("MorningPrayer", "on"), "The Athanasian Creed")
+        self.assertEqual(self.heading("MorningPrayer", "aelfric"), "The Athanasian Creed")
 
     def test_not_at_evening_prayer_or_without_the_customary(self):
-        self.assertEqual(self.heading("EveningPrayer", "on"), "The Apostles' Creed")
-        self.assertEqual(self.heading("MorningPrayer", "off"), "The Apostles' Creed")
+        self.assertEqual(self.heading("EveningPrayer", "aelfric"), "The Apostles' Creed")
+        self.assertEqual(self.heading("MorningPrayer", "apostles"), "The Apostles' Creed")
 
     def test_not_on_other_days(self):
         weekday = day(date(2027, 12, 29), "Christmastide")
-        self.assertEqual(self.heading("MorningPrayer", "on", weekday), "The Apostles' Creed")
+        self.assertEqual(self.heading("MorningPrayer", "aelfric", weekday), "The Apostles' Creed")
 
 
 class CanticleOfTheMartyredTests(SimpleTestCase):
@@ -732,3 +717,26 @@ class CanticleOfTheMartyredTests(SimpleTestCase):
         self.assertEqual(entry["category"], "invitatory")
         self.assertTrue(entry["citation"].startswith("Ps. 119:137"))
         self.assertEqual(entry["texts"]["traditional"][-1]["content"], "world without end. Amen.")
+
+
+class CustomarySettingsMigrationTests(TestCase):
+    migration = import_module("office.migrations.0041_saint_aelfric_settings")
+
+    def test_each_part_is_a_setting_that_links_to_the_customary(self):
+        for name, title, _, default, page, _ in self.migration.SETTINGS:
+            with self.subTest(setting=name):
+                setting = Setting.objects.get(name=name)
+                self.assertEqual(setting.title, title)
+                first, second = SettingOption.objects.filter(setting=setting).order_by("order")
+                self.assertEqual((first.value, first.abbreviation), (default[1], "A"))
+                self.assertEqual((second.value, second.abbreviation), ("aelfric", "B"))
+                self.assertIn(f'href="https://saint-aelfric-customary.org/{page}/"', second.description)
+
+    def test_they_replace_the_one_switch(self):
+        Setting.objects.filter(name__in=[row[0] for row in self.migration.SETTINGS]).delete()
+        Setting.objects.create(name="saint_aelfric_customary", title="Old", site=1, setting_type=2, order=1)
+        editor = SimpleNamespace(connection=connection)
+        self.migration.forward(apps, editor)
+        self.migration.forward(apps, editor)
+        self.assertFalse(Setting.objects.filter(name="saint_aelfric_customary").exists())
+        self.assertEqual(Setting.objects.filter(name="compline_psalms").count(), 1)

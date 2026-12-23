@@ -18,6 +18,7 @@ import {
   officeHymns,
   setShowOfficeHymns,
 } from '@/helpers/officeHymns';
+import { ARGUMENTA_BOOK_URL } from '@/helpers/psalmArgumenta';
 import { DAILY_OFFICE, FAMILY_PRAYER } from '@/helpers/settingsUiMetadata';
 
 const BOTH = [DAILY_OFFICE, FAMILY_PRAYER];
@@ -41,8 +42,7 @@ export const DEVICE_SETTINGS = [
   {
     name: 'psalm_argumenta',
     title: 'Psalm Argumenta',
-    description:
-      'An early or medieval summary of each psalm, beside its Latin title. From Neale and Littledale’s Commentary on the Psalms.',
+    description: `An early or medieval summary of each psalm, beside its Latin title. From <a href="${ARGUMENTA_BOOK_URL}" target="_blank" rel="noopener noreferrer">Neale and Littledale’s Commentary on the Psalms</a>.`,
     services: BOTH,
     keywords: ['argumentum', 'thomasius', 'incipit', 'latin'],
     options: [OFF, ON],
