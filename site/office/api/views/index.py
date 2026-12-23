@@ -1060,14 +1060,6 @@ class EPInvitatory(Module):
         return drop_cap(self._ftl(file))
 
 
-# The offices each choice of the reading_length setting shortens the lessons of.
-SHORTENED_OFFICES = {"abbreviated": ("mp", "ep"), "morning_prayer": ("mp",), "evening_prayer": ("ep",)}
-
-
-def shortens_readings(settings, office):
-    return office in SHORTENED_OFFICES.get(settings["reading_length"], ())
-
-
 class ReadingModule(Module):
     def remove_headings_if_needed(self, text):
         # The citation above the reading already names the chapter.
@@ -1187,7 +1179,7 @@ class ReadingModule(Module):
 
     def get_lines_for_reading(self, office="mp", number=1):
         reading_cycle = self.office.settings["reading_cycle"]
-        abbreviated = shortens_readings(self.office.settings, office)
+        abbreviated = self.office.settings["reading_length"] == "abbreviated"
         lectionary = self.office.settings["lectionary"]
         translation = self.bible_translation
         if lectionary == "mass-readings" and self.has_mass_reading:
@@ -1221,7 +1213,7 @@ class ReadingModule(Module):
         lessons = self.office.appointed_1979(office).lessons
         if number > len(lessons):
             return [] if number < 3 else None
-        passage = lessons[number - 1].passage(shortens_readings(self.office.settings, office))
+        passage = lessons[number - 1].passage(self.office.settings["reading_length"] == "abbreviated")
         testament = lectionary_1979.testament(passage)
         scripture = self.office.readings_1979.get(passage)
         text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)

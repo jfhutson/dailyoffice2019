@@ -445,7 +445,6 @@ import {
   SETTING_TABS,
   settingServices,
 } from '@/helpers/settingsUiMetadata';
-import { withOfficeLength } from '@/helpers/readingLengthFallback';
 import { toast } from '@/ui/feedback';
 
 /*
@@ -627,16 +626,7 @@ async function create() {
   try {
     const response = await axios.post(
       `${import.meta.env.VITE_API_URL}api/v1/podcasts/custom`,
-      {
-        service: service.value,
-        // TEST SITE ONLY (helpers/readingLengthFallback.js).
-        settings: {
-          ...withOfficeLength(
-            chosenSettings.value,
-            service.value.split('/').pop()
-          ),
-        },
-      }
+      { service: service.value, settings: { ...chosenSettings.value } }
     );
     created.value = response.data;
   } catch (error) {

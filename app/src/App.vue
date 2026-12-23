@@ -39,7 +39,7 @@ import {
   withAdditionalReadingsSettings,
 } from '@/helpers/additionalReadingsFallback';
 import { withGloriaPatriSetting } from '@/helpers/gloriaPatriFallback';
-import { withReadingLengthOptions } from '@/helpers/readingLengthFallback';
+import { migratedReadingLength } from '@/helpers/readingLengthFallback';
 import { withBiographyLinksOption } from '@/helpers/biographyLinksFallback';
 import { defineAsyncComponent } from 'vue';
 import { useActiveMeta, useMeta } from 'vue-meta';
@@ -151,8 +151,7 @@ export default {
       // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
       // helpers/dailyExamenFallback.js, helpers/historicLectionariesFallback.js,
       // helpers/aelfricCustomaryFallback.js, helpers/biographyLinksFallback.js,
-      // helpers/additionalReadingsFallback.js, helpers/gloriaPatriFallback.js,
-      // helpers/readingLengthFallback.js).
+      // helpers/additionalReadingsFallback.js, helpers/gloriaPatriFallback.js).
       await this.$store.commit(
         'saveAvailableSettings',
         withGloriaPatriSetting(
@@ -161,9 +160,7 @@ export default {
               withExamenSetting(
                 withHistoricLectionarySettings(
                   withLectionarySettings(
-                    withReadingLengthOptions(
-                      withBiographyLinksOption(settingsData.data)
-                    )
+                    withBiographyLinksOption(settingsData.data)
                   )
                 )
               )
@@ -175,6 +172,8 @@ export default {
       // TEST SITE ONLY: settings saved by the stand-in's first version.
       const migrated = migratedLectionarySettings(this.$store.state.settings);
       if (migrated) await this.$store.dispatch('saveSettings', migrated);
+      const length = migratedReadingLength(this.$store.state.settings);
+      if (length) await this.$store.dispatch('saveSettings', length);
       const readings = migratedReadingsSettings(this.$store.state.settings);
       if (readings) await this.$store.dispatch('saveSettings', readings);
     } catch {

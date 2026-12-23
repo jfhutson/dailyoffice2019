@@ -619,7 +619,7 @@ export function matchesSettingSearch(setting, query) {
   return buildSettingSearchText(setting).includes(normalizedQuery);
 }
 
-// Every choice from a list, by the name the server gives it ("a-c").
+// Every choice from a list, by its names joined ("a-c"), or "off".
 const everyChoice = (names) =>
   names
     .reduce((sets, name) => [...sets, ...sets.map((s) => [...s, name])], [[]])
@@ -638,18 +638,8 @@ const MULTI_CHOICE_SETTINGS = {
     both: ['evening_prayer', 'compline'],
   },
   additional_readings: everyChoice(['fathers', 'homilies', 'keble', 'rule']),
-  reading_length: {
-    full: [],
-    morning_prayer: ['morning_prayer'],
-    evening_prayer: ['evening_prayer'],
-    abbreviated: ['morning_prayer', 'evening_prayer'],
-  },
   // reading_length with family_readings (helpers/readingLengths.js).
-  reading_lengths: everyChoice([
-    'morning_prayer',
-    'evening_prayer',
-    'family_prayer',
-  ]),
+  reading_lengths: everyChoice(['daily_office', 'family_prayer']),
 };
 
 // The boxes a value of the setting checks.

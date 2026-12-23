@@ -15,7 +15,6 @@
 */
 import data from '../../../site/office/data/lectionary_1979.json';
 import middayData from '../../../site/office/data/midday_1979.json';
-import { withOfficeLength } from './readingLengthFallback';
 import { middayPsalms } from './middayPsalmsFallback';
 import {
   aelfricPassage,
@@ -1261,10 +1260,9 @@ function isoDate(date) {
 */
 export async function withLectionary1979(
   modules,
-  { office, date, settings: chosenSettings, apiUrl, available, calendarDay }
+  { office, date, settings, apiUrl, available, calendarDay }
 ) {
   if (serverHasLectionary(available)) return null;
-  const settings = withOfficeLength(chosenSettings, office);
   if (office === 'midday_prayer' && Array.isArray(modules)) {
     const withPsalms = await withMiddayPsalms(
       modules,
