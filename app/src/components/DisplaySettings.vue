@@ -123,11 +123,11 @@
       <div class="display-row__copy">
         <h3 class="display-row__label">Office hymns</h3>
         <p class="display-row__hint">
-          Print the words of the day's office hymn from
+          Include the hymn assigned to each office by
           <a :href="HYMN_BOOK_URL" target="_blank" rel="noopener noreferrer"
             >The English Hymnal (1906)</a
           >
-          where the Prayer Book allows a hymn, in English.
+          where the Prayer Book allows a hymn.
         </p>
       </div>
       <UiSwitch
