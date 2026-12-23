@@ -100,6 +100,14 @@
   font-size: 0.86em;
 }
 
+/* Upright, like the rubrics, when those are red. */
+:root:is([data-rubrics='red'], [data-reading-font='blackletter'])
+  :is(#main, .book)
+  .argumentum
+  em {
+  font-style: normal;
+}
+
 /* The letters heading the sections of Psalm 119 (Aleph, Beth, ...) */
 :is(#main, .book) h4.psalm-section {
   margin: 1.4em 0 0;
