@@ -80,8 +80,6 @@
         v-if="uses.length || canticle.suggested.length"
         class="canticle-uses"
         title="When it is said"
-        :meta="summary"
-        meta-tone="neutral"
       >
         <p v-if="canticle.suggested.length" class="canticle-uses__suggested">
           <span class="canticle-uses__label">Suggested</span>
@@ -225,20 +223,6 @@ const uses = computed(() => {
     });
   }
   return result;
-});
-
-// The closed row answers for the reader's own settings.
-const summary = computed(() => {
-  const lines =
-    uses.value.find((use) => use.yours)?.lines ||
-    describeAlways(
-      library.value,
-      own.value,
-      canticle.value.slug,
-      store.state.settings?.morning_prayer_invitatory ||
-        'invitatory_traditional'
-    );
-  return [...new Set(lines.flatMap((line) => line.when))].join('; ');
 });
 
 const rotationNotes = computed(() =>
