@@ -30,15 +30,13 @@ describe('PaintedTitle', () => {
       'e profundis'
     );
     expect(wrapper.get('.page-lede').text()).toBe('De profundis');
-    // What it shows is told to screen readers only.
-    expect(wrapper.get('img').attributes('alt')).toBe(
-      'Jonah climbs out of the whale'
-    );
-    expect(wrapper.text()).not.toContain('Jonah');
-    expect(wrapper.get('a').text()).toBe('Lewis Psalter, fol. 159r');
-    expect(wrapper.get('a').attributes('href')).toMatch(
-      /lewis_e_185\.html#a159r$/
-    );
+    // The picture is the link; what it is stands only in the tooltip.
+    const about = 'Jonah climbs out of the whale. Lewis Psalter, fol. 159r';
+    const link = wrapper.get('a:has(img)');
+    expect(wrapper.text()).toBe('De profundis');
+    expect(link.attributes('title')).toBe(about);
+    expect(link.get('img').attributes('alt')).toBe(about);
+    expect(link.attributes('href')).toMatch(/lewis_e_185\.html#a159r$/);
   });
 
   it('sets the letter I, a tall strip, taller than the others', () => {
@@ -85,6 +83,29 @@ describe('the psalms of an office', () => {
     ]);
     expect(wrapper.findAll('h4.subheading')).toHaveLength(3);
     expect(wrapper.findAll('h4')[0].text()).toBe('Sixty Day Cycle');
+  });
+
+  it('run their text up beside the initial, as far as the Gloria', () => {
+    const verse = { line_type: 'leader', content: 'Out of the deep *' };
+    const spacer = { line_type: 'spacer', content: '' };
+    const beside = (...lines) =>
+      markPaintedTitles(lines).map((line) => Boolean(line.beside));
+    expect(
+      beside(heading('Psalm 130'), subheading('De profundis'), verse, spacer, {
+        ...verse,
+        content: 'Glory be to the Father *',
+      })
+    ).toEqual([false, true, true, false, false]);
+    // Psalm 100 has no initial, so nothing stands beside one.
+    expect(
+      beside(heading('Psalm 100'), subheading('Jubilate Deo'), verse)
+    ).toEqual([false, false, false]);
+    const wrapper = mountLines(
+      heading('Psalm 130'),
+      subheading('De profundis'),
+      verse
+    );
+    expect(wrapper.findAll('.beside-initial')).toHaveLength(2);
   });
 
   it('keep a title that the picture is not the first letter of', () => {

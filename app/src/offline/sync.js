@@ -99,6 +99,8 @@ const REFERENCE_PATHS = [
   'grouped_collects',
   'psalms',
   'psalms/topics/',
+  // TEST SITE ONLY: 'psalms/cycles/' is left out until the live server has it
+  // (helpers/psalmCyclesFallback.js), or every sync would report a failure.
   'canticles',
   'about',
 ];

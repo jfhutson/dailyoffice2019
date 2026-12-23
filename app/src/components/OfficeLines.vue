@@ -24,6 +24,7 @@
         <div
           v-for="(line, index) in module.lines"
           :key="`${index}-${line.content}`"
+          :class="{ 'beside-initial': line.beside }"
         >
           <OfficeLine
             :line="line"
@@ -80,6 +81,7 @@ import {
   keepRoomBesideInitials,
   officeDropCapLines,
   officeWoodcutLines,
+  withoutPaintedOpenings,
 } from '@/helpers/dropCap';
 import { markCrossLines } from '@/helpers/signOfTheCross';
 import { markPaintedTitles } from '@/helpers/paintedInitials';
@@ -196,7 +198,11 @@ const shownModules = computed(() => {
       name: module.name,
       lines,
       dropCaps: displayState.dropCaps
-        ? withGuesses(officeDropCapLines(lines), lines, module.name)
+        ? withoutPaintedOpenings(
+            withGuesses(officeDropCapLines(lines), lines, module.name),
+            lines,
+            module.painted
+          )
         : NO_DROP_CAPS,
     };
   });

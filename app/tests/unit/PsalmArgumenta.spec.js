@@ -189,7 +189,7 @@ describe('showing argumenta', () => {
     // Psalm 54 has none in the book, so its incipit stands alone.
     expect(incipits).toHaveLength(1);
     expect(incipits[0].text()).toMatch(
-      /^Beatus vir qui non abiit *\| *That Christ is the Tree of Life\. \(Thomasius\) *Lewis Psalter/
+      /^Beatus vir qui non abiit *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
     );
     expect(incipits[0].find('em').text()).toBe(
       'That Christ is the Tree of Life.'

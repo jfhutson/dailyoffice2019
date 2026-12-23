@@ -136,7 +136,7 @@ import { useStore } from 'vuex';
 import PaintedTitle from '@/components/PaintedTitle.vue';
 import Loading from '@/components/Loading.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
-import { canticlePicture } from '@/helpers/paintedInitials';
+import { canticlePicture, paintedInitial } from '@/helpers/paintedInitials';
 import PageNotFound from '@/views/PageNotFound.vue';
 import {
   buildAppointments,
@@ -191,7 +191,10 @@ const modules = computed(() => {
   if (canticle.value.citation) {
     lines.push({ content: canticle.value.citation, line_type: 'citation' });
   }
-  return [{ name: canticle.value.slug, lines }];
+  // Under a painted initial the text starts without one of its own.
+  const { slug, latin_name: title } = canticle.value;
+  const painted = Boolean(paintedInitial(canticlePicture(title), title));
+  return [{ name: slug, lines, painted }];
 });
 
 const own = computed(() => appointments.value[canticle.value?.slug] || []);
@@ -275,6 +278,12 @@ watch(() => route.params.slug, setTitle);
 </script>
 
 <style scoped>
+/* The English name starts at the left under a painted title. */
+.painted-title + .page-lede {
+  margin-inline: 0;
+  text-align: start;
+}
+
 .canticle-head {
   padding-bottom: 0;
 }

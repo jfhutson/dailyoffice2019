@@ -19,6 +19,7 @@ from office.api.serializers import (
 )
 from office.canticle_library import canticle_library
 from office.models import Collect, AboutItem, CollectTagCategory, CollectTag, Scripture
+from office.psalm_cycles import psalm_cycles
 from psalter.models import Psalm, PsalmTopicPsalm, PsalmVerse, PsalmTopic
 
 
@@ -165,6 +166,11 @@ class PsalmsViewSet(ViewSet):
         topics = PsalmTopic.objects.order_by("order").all()
         serializer = PsalmTopicSerializer(topics, many=True)
         return Response(serializer.data)
+
+    @action(detail=False)
+    def cycles(self, request):
+        """When each psalm is prayed, in every cycle of psalms the offices use."""
+        return Response(psalm_cycles())
 
 
 class ScriptureViewSet(ViewSet):

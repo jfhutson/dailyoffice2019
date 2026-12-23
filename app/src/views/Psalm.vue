@@ -11,8 +11,7 @@
           {{ psalm ? `Psalm ${psalm.number}` : 'Psalm' }}
         </h1>
         <PaintedTitle
-          v-if="psalm && psalm.latin_title"
-          :picture="String(psalm.number)"
+          v-if="psalm && psalm.latin_title && !painted"
           :title="psalm.latin_title"
           title-class="page-lede"
           :followed="Boolean(argumentum)"
@@ -35,6 +34,8 @@
             {{ topic.topic_name }}
           </router-link>
         </p>
+
+        <PsalmCycles :number="psalm.number" />
 
         <div class="psalm-tools">
           <UiSegmented
@@ -172,7 +173,22 @@
 
       <!-- The psalm, set like the printed book -->
       <div id="main" ref="psalmText" class="book psalm-text">
-        <div v-if="!traditional">
+        <!-- A painted initial opens the text, which runs up beside it (except
+             when pointed for chant). -->
+        <div v-if="painted" :class="{ 'beside-initial': !showChant }">
+          <PaintedTitle
+            :picture="String(psalm.number)"
+            :title="psalm.latin_title"
+            title-class="page-lede"
+            :followed="Boolean(argumentum)"
+          >
+            <PsalmArgumentum v-if="argumentum" :argumentum="argumentum" />
+          </PaintedTitle>
+        </div>
+        <div
+          v-if="!traditional"
+          :class="{ 'beside-initial': painted && !showChant }"
+        >
           <span v-for="verse in psalm.verses" :key="verse.number">
             <h4
               v-if="verse.section_heading && verse.first_half"
@@ -226,7 +242,7 @@
             </span>
           </span>
         </div>
-        <div v-if="traditional">
+        <div v-if="traditional" :class="{ 'beside-initial': painted }">
           <span v-for="verse in psalm.verses" :key="verse.number">
             <h4
               v-if="verse.section_heading && verse.first_half_tle"
@@ -299,8 +315,10 @@ import Loading from '@/components/Loading.vue';
 import PaintedTitle from '@/components/PaintedTitle.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
+import PsalmCycles from '@/components/PsalmCycles.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials } from '@/helpers/dropCap';
+import { paintedInitial } from '@/helpers/paintedInitials';
 import { argumentumFor } from '@/helpers/psalmArgumenta';
 import { DynamicStorage } from '@/helpers/storage';
 
@@ -313,6 +331,7 @@ export default {
     PaintedTitle,
     PointingEditor,
     PsalmArgumentum,
+    PsalmCycles,
   },
   data() {
     return {
@@ -363,6 +382,10 @@ export default {
     this.loading = false;
   },
   computed: {
+    painted() {
+      const { number, latin_title: title } = this.psalm || {};
+      return Boolean(paintedInitial(number, title));
+    },
     argumentum() {
       return this.psalm ? argumentumFor(this.psalm.number) : null;
     },
@@ -376,6 +399,8 @@ export default {
     // that verse's number is the chant player's "play from here" button.
     dropCapVerse() {
       if (!this.display.dropCaps) return null;
+      // A painted initial is the psalm's only one.
+      if (this.painted) return null;
       const first = (this.psalm?.verses || []).find((verse) =>
         this.traditional ? verse.first_half_tle : verse.first_half
       );
@@ -575,7 +600,7 @@ export default {
   align-items: center;
   justify-content: center;
   gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 /* Previous · All · Next */

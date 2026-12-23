@@ -123,27 +123,80 @@
   margin-top: 2rem;
 }
 
-:is(#main, .book) .painted-title__source {
-  margin-top: 0.2em;
-  font-size: 0.72em;
-  line-height: 1.35;
-}
-
-:is(#main, .book) .painted-title__source a {
-  color: var(--ink-soft);
+/* A canticle's English name, on the line after, starts at the left too. */
+:is(#main, .book) div:has(> .painted-title h2) + div > h4.subheading {
+  text-align: start;
 }
 
 /* ...and with an argumentum after it, on the title's line */
-:is(#main, .book) .painted-title--followed {
-  margin-inline: auto;
-}
-
 :is(#main, .book) .painted-title--followed h4.subheading {
   display: inline;
 }
 
 :is(#main, .book) .painted-title--followed .argumentum {
   font-size: 0.86em;
+}
+
+/* The title on a psalm's own page is italic, as it is in the offices. */
+:is(#main, .book) .painted-title .page-lede {
+  font-style: italic;
+}
+
+/* The text under a painted initial runs up beside it, as in the manuscript.
+   #main is the page; the book view's narrow columns keep the title on its
+   own. A verse is a block of its own, to keep its indents beside the picture
+   and not to drop under it partway. */
+#main .beside-initial .painted-title {
+  display: block;
+  margin-bottom: 0;
+}
+
+#main .beside-initial .painted-title__link {
+  float: left;
+  margin: 0.2rem var(--space-3) 0 0;
+}
+
+#main .beside-initial p:is(.hangingIndent, .hanging-indent, .indent) {
+  display: flow-root;
+  margin-left: 0;
+  padding-left: 1em;
+}
+
+#main .beside-initial + :not(.beside-initial) {
+  clear: left;
+}
+
+#main :has(> .beside-initial:last-child)::after {
+  content: '';
+  display: block;
+  clear: left;
+}
+
+/* On a phone only the letter I, a narrow strip, leaves room for the text. */
+@media (max-width: 40rem) {
+  #main
+    .beside-initial
+    .painted-title:not(:has(.painted-title__initial--tall)) {
+    display: flow-root;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (min-width: 40.01rem) {
+  /* As tall as the title and two verses of two lines each, at any text size, so
+     that the third verse starts under it. A canticle's title takes more room. */
+  #main
+    .beside-initial
+    .painted-title__initial:not(.painted-title__initial--tall) {
+    height: calc(5em * var(--leading-prose) - 1rem);
+  }
+
+  #main
+    .beside-initial
+    .painted-title:has(h2)
+    .painted-title__initial:not(.painted-title__initial--tall) {
+    height: calc(5em * var(--leading-prose) - 0.5rem);
+  }
 }
 
 /* The letters heading the sections of Psalm 119 (Aleph, Beth, ...) */
@@ -335,8 +388,27 @@
   letter-spacing: 0.04em;
 }
 
-:is(#main, .book) .drop-cap-number {
+:is(#main, .book) :is(.drop-cap-number, .drop-cap-quote) {
   display: none;
+}
+
+/* A quotation mark before the initial hangs in the margin at the size of the
+   text; ::first-letter would enlarge it with the letter. It is drawn after
+   the text, not placed before it, because Safari finds no first letter when
+   the words that follow a positioned element are wrapped for the audio
+   player. */
+:is(#main, .book) :is(p, .poetry).drop-cap[data-opening-quote] {
+  position: relative;
+}
+
+:is(#main, .book) :is(p, .poetry).drop-cap[data-opening-quote]::after {
+  content: attr(data-opening-quote);
+  position: absolute;
+  top: 0;
+  right: 100%;
+  margin-right: 0.1em;
+  text-indent: 0;
+  white-space: nowrap;
 }
 
 /* Versicles sit one to a row beside "Officiant" and "People", so the

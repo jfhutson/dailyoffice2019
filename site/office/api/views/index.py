@@ -88,6 +88,12 @@ from office.models import (
     Scripture,
     SiteMessage,
 )
+from office.psalm_cycles import (
+    COMPLINE_PSALMS,
+    FAMILY_CLOSE_OF_DAY_PSALM,
+    FAMILY_MIDDAY_PSALM,
+    FAMILY_MORNING_PSALM,
+)
 from office.utils import passage_to_citation, get_client_ip, generate_uuid_from_string
 from psalter.utils import get_psalms
 
@@ -2488,7 +2494,7 @@ class FamilyMorningPsalm(Module):
         psalm_style = self.office.settings["psalm_style"]
         return (
             get_psalms(
-                "51:10-12",
+                FAMILY_MORNING_PSALM,
                 api=True,
                 language_style=psalm_translation,
                 headings=psalm_style,
@@ -2509,7 +2515,7 @@ class FamilyMiddayPsalm(Module):
         psalm_style = self.office.settings["psalm_style"]
         return (
             get_psalms(
-                "113:1-4",
+                FAMILY_MIDDAY_PSALM,
                 api=True,
                 language_style=psalm_translation,
                 headings=psalm_style,
@@ -2530,7 +2536,11 @@ class FamilyCloseOfDayPsalm(Module):
         psalm_style = self.office.settings["psalm_style"]
         return (
             get_psalms(
-                "134", api=True, language_style=psalm_translation, headings=psalm_style, display_language=self.language
+                FAMILY_CLOSE_OF_DAY_PSALM,
+                api=True,
+                language_style=psalm_translation,
+                headings=psalm_style,
+                display_language=self.language,
             )
             + [Line("", "spacer")]
             + self._ftl(gloria_patri)
@@ -3369,7 +3379,7 @@ class ComplinePsalms(Module):
         )
 
     def get_lines(self):
-        citations = "4,31:1-6,91,134"
+        citations = COMPLINE_PSALMS
         if aelfric_customary.follows(self.office.settings, "compline_psalms"):
             citations = aelfric_customary.compline_psalms(self.office.date.date)
         lines = [Line("The Psalms", "heading")] + self.get_psalms(citations)

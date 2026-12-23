@@ -3,6 +3,7 @@
   the Lewis Psalter (scripts/make-psalm-initials.py), which has most of the
   canticles after the psalms.
 */
+import initials from '@/data/psalmInitials.json';
 
 // By the canticle's Latin name, in small letters and without its commas. A
 // canticle that is a psalm has the psalm's picture.
@@ -40,13 +41,28 @@ export function canticlePicture(latinName) {
   return CANTICLES[name] || null;
 }
 
+/**
+ * A picture's details, or null if it can't open this title: the picture
+ * stands for the title's first letter, so it must be that one.
+ */
+export function paintedInitial(picture, title) {
+  const found = initials[picture];
+  return found && found.letter === title?.[0] ? found : null;
+}
+
 const PSALM_HEADING = /^(?:Psalm|Salmo|詩篇) (\d+)(?::|$)/;
+
+// What ends the text that may stand beside a painted initial: the blank line
+// before the Gloria Patri, a citation, the next title, or a block of HTML.
+const ENDS_TEXT = ['heading', 'spacer', 'citation', 'html', 'audio'];
 
 /**
  * Name the picture for each Latin title among an office's lines: a canticle's
- * heading, and the subheading right after "Psalm 23".
+ * heading, and the subheading right after "Psalm 23". Such a title and the
+ * text under it are marked `beside`, since they stand beside the picture.
  */
 export function markPaintedTitles(lines) {
+  let beside = false;
   return lines.map((line, index) => {
     let picture = null;
     if (line.line_type === 'heading') {
@@ -58,6 +74,12 @@ export function markPaintedTitles(lines) {
     ) {
       picture = PSALM_HEADING.exec(lines[index - 1].content)?.[1];
     }
-    return picture ? { ...line, picture } : line;
+    if (paintedInitial(picture, line.content)) beside = true;
+    else if (ENDS_TEXT.includes(line.line_type)) beside = false;
+    return {
+      ...line,
+      ...(picture && { picture }),
+      ...(beside && { beside }),
+    };
   });
 }
