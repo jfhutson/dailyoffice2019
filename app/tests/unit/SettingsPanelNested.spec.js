@@ -25,7 +25,7 @@ function panel(values, searchQuery = '') {
         setting('saint_aelfric_customary', CUSTOMARY, 2),
         setting('aelfric_occasional_prayers', CYCLE, 3),
       ],
-      site: 'Daily Office',
+      tab: 'prayers',
       values,
       searchQuery,
     },

@@ -385,10 +385,9 @@
           </p>
           <template v-else>
             <UiSegmented
-              v-model="customizeSite"
-              :options="siteTabs"
+              v-model="customizeTab"
+              :options="SETTING_TABS"
               variant="underline"
-              size="sm"
               block
               aria-label="Which settings to show"
             />
@@ -403,9 +402,9 @@
               placeholder="Search settings"
             />
             <SettingsPanel
-              :key="customizeSite"
+              :key="customizeTab"
               :available-settings="customizable"
-              :site="customizeSite"
+              :tab="customizeTab"
               :search-query="customizeSearch"
               :values="draft"
               @update:values="(values) => (draft = values)"
@@ -440,7 +439,12 @@ import {
   snapshotSettings,
   useMissingApp,
 } from '@/helpers/podcasts';
-import { ALL_SERVICES } from '@/helpers/settingsUiMetadata';
+import {
+  DAILY_OFFICE,
+  FAMILY_PRAYER,
+  SETTING_TABS,
+  settingServices,
+} from '@/helpers/settingsUiMetadata';
 import { toast } from '@/ui/feedback';
 
 /*
@@ -475,19 +479,13 @@ const service = ref('');
 const settingsMode = ref('current');
 const draft = ref(null);
 const customizing = ref(false);
-const customizeSite = ref('Daily Office');
+const customizeTab = ref(SETTING_TABS[0].value);
 const customizeSearch = ref('');
 const openRow = ref('');
 const appId = ref('');
 const creating = ref(false);
 const createError = ref('');
 const created = ref(null);
-
-const siteTabs = [
-  { value: ALL_SERVICES, label: ALL_SERVICES },
-  { value: 'Daily Office', label: 'Daily Office' },
-  { value: 'Family Prayer', label: 'Family Prayer' },
-];
 
 const selectedType = computed(() =>
   props.options.types.find((type) => type.slug === typeSlug.value)
@@ -514,9 +512,14 @@ const changedCount = computed(() => {
   ).length;
 });
 
-const customizable = computed(() =>
-  customizableSettings(store.state.availableSettings, props.options)
-);
+// Only what changes the kind of service chosen.
+const customizable = computed(() => {
+  const site = typeSlug.value === 'family' ? FAMILY_PRAYER : DAILY_OFFICE;
+  return customizableSettings(
+    store.state.availableSettings,
+    props.options
+  ).filter((setting) => settingServices(setting).includes(site));
+});
 const readingsRows = computed(() => readingsSettingRows(props.options));
 
 const appChoices = computed(() => [...podcastApps(''), COPY_ONLY]);
@@ -567,7 +570,7 @@ function chooseType(slug) {
     settingsMode.value = 'current';
   }
   typeSlug.value = slug;
-  customizeSite.value = slug === 'family' ? 'Family Prayer' : 'Daily Office';
+  customizeTab.value = SETTING_TABS[0].value;
   step.value = 2;
 }
 
