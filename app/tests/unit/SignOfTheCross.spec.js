@@ -3,19 +3,51 @@
 import { mount } from '@vue/test-utils';
 import fs from 'node:fs';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import OfficeCongregation from '@/components/OfficeCongregation.vue';
 import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
 import OfficeLeader from '@/components/OfficeLeader.vue';
 import OfficeLeaderDialogue from '@/components/OfficeLeaderDialogue.vue';
-import { displayState } from '@/helpers/displayPreferences';
+import SignOfTheCrossPlaces from '@/components/SignOfTheCrossPlaces.vue';
 import {
+  displayState,
+  loadDisplayPreferences,
+} from '@/helpers/displayPreferences';
+import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
+import {
+  isPlaceOn,
   markCrossLines,
-  RULES,
+  PLACES,
+  setEveryPlace,
+  setPlace,
   shownContent,
   withCross,
 } from '@/helpers/signOfTheCross';
+import { DynamicStorage } from '@/helpers/storage';
+import UiButton from '@/ui/UiButton.vue';
+import UiCheckbox from '@/ui/UiCheckbox.vue';
+import UiDisclosure from '@/ui/UiDisclosure.vue';
+
+const { saved } = vi.hoisted(() => ({ saved: new Map() }));
+vi.mock('@/helpers/storage', () => ({
+  DynamicStorage: {
+    getItem: vi.fn(async (key) => saved.get(key) ?? null),
+    setItem: vi.fn(async (key, value) => saved.set(key, value)),
+  },
+}));
+
+afterEach(() => {
+  displayState.signOfTheCrossPlaces = {};
+  saved.clear();
+});
+
+// Only this place marked.
+const only = (key) => {
+  displayState.signOfTheCrossPlaces = Object.fromEntries(
+    PLACES.map((place) => [place.key, place.key === key])
+  );
+};
 
 const line = (content, extra = {}) => ({
   id: 'x',
@@ -104,7 +136,7 @@ describe('the sign of the cross by a line’s place', () => {
     const lines = [line('A sentence.')];
     const marked = markCrossLines(lines, 'Opening Sentence');
     expect(marked[0]).not.toBe(lines[0]);
-    expect(lines[0].cross_first).toBeUndefined();
+    expect(lines[0].cross_place).toBeUndefined();
   });
 });
 
@@ -186,7 +218,11 @@ describe('the places for the sign of the cross', () => {
     const lines = texts.flatMap((text) =>
       [...text.matchAll(/"([^"\n]+)"/g)].map((match) => match[1].trim())
     );
-    for (const rule of RULES) {
+    // The reading's announcement is put together in office/utils.py.
+    lines.push(
+      'A reading from the Gospel of our Lord Jesus Christ according to St. John, beginning with the first chapter, the first verse'
+    );
+    for (const rule of PLACES.flatMap(({ rules }) => rules || [])) {
       expect(
         lines.some((text) => rule.test(text)),
         String(rule)
@@ -274,5 +310,228 @@ describe('Display → Sign of the cross', () => {
     });
     expect(wrapper.find('.sign-of-the-cross').exists()).toBe(false);
     expect(wrapper.text()).toBe('Let us bless the Lord.');
+  });
+});
+
+describe('the places a reader can add', () => {
+  beforeEach(() => {
+    displayState.signOfTheCross = true;
+  });
+  afterEach(() => {
+    displayState.signOfTheCross = false;
+  });
+  const shown = (lines, name) =>
+    markCrossLines(lines, name).map((l) => shownContent(l));
+
+  it('start off, and each marks its own words when turned on', () => {
+    const cases = [
+      [
+        'gloria_patri',
+        'Glory be to the Father, and to the Son, and to the Holy Spirit; *',
+        '✠ Glory be to the Father, and to the Son, and to the Holy Spirit; *',
+      ],
+      [
+        'gospel',
+        'A reading from the Gospel of our Lord Jesus Christ according to St. John, beginning with the first chapter, the first verse',
+        '✠ A reading from the Gospel of our Lord Jesus Christ according to St. John, beginning with the first chapter, the first verse',
+      ],
+      [
+        'gospel',
+        'The Holy Gospel of our Lord Jesus Christ according to St. Mark',
+        '✠ The Holy Gospel of our Lord Jesus Christ according to St. Mark',
+      ],
+      [
+        'te_deum',
+        'We praise thee, O God; we acknowledge thee to be the Lord. *',
+        '✠ We praise thee, O God; we acknowledge thee to be the Lord. *',
+      ],
+      [
+        'creed_life',
+        'and the life everlasting. Amen.',
+        'and ✠ the life everlasting. Amen.',
+      ],
+      [
+        'lords_prayer',
+        'and deliver us from evil.',
+        'and ✠ deliver us from evil.',
+      ],
+      [
+        'lords_prayer',
+        'but deliver us from evil.',
+        'but ✠ deliver us from evil.',
+      ],
+      [
+        'departed',
+        'To grant to all the faithful departed eternal life and peace,',
+        'To grant to all the faithful departed ✠ eternal life and peace,',
+      ],
+      [
+        'cross_and_passion',
+        'may by his Cross and passion be brought to the glory of his resurrection;',
+        'may ✠ by his Cross and passion be brought to the glory of his resurrection;',
+      ],
+      [
+        'trinity',
+        'we sing your praises, O God: Father, Son, and Holy Spirit.',
+        'we sing your praises, O God: ✠ Father, Son, and Holy Spirit.',
+      ],
+      [
+        'trinity',
+        'Let us bless the Lord: the Father, the Son, and the Holy Ghost; *',
+        'Let us bless the Lord: ✠ the Father, the Son, and the Holy Ghost; *',
+      ],
+      [
+        'peaceful_night',
+        'The Lord Almighty grant us a peaceful night and a perfect end.',
+        '✠ The Lord Almighty grant us a peaceful night and a perfect end.',
+      ],
+      ['bless_the_lord', 'Let us bless the Lord.', '✠ Let us bless the Lord.'],
+      [
+        'bless_the_lord',
+        'Alleluia, alleluia. Let us bless the Lord.',
+        '✠ Alleluia, alleluia. Let us bless the Lord.',
+      ],
+      [
+        'grace',
+        'May the God of hope fill us with all joy and peace in believing through the power of the Holy Spirit. ',
+        '✠ May the God of hope fill us with all joy and peace in believing through the power of the Holy Spirit. ',
+      ],
+    ];
+    for (const [key, text, marked] of cases) {
+      displayState.signOfTheCrossPlaces = {};
+      expect(withCross(text), `${key}, to start`).toBeNull();
+      only(key);
+      expect(withCross(text), key).toBe(marked);
+    }
+  });
+
+  it('leaves a usual place unmarked once turned off', async () => {
+    const magnificat = 'My soul magnifies the Lord, *';
+    expect(withCross(magnificat)).toBe(`✠ ${magnificat}`);
+    await setPlace(
+      PLACES.find(({ key }) => key === 'gospel_canticles'),
+      false
+    );
+    expect(withCross(magnificat)).toBeNull();
+    expect(withCross('Our help is in the Name of the Lord;')).toMatch(/^✠/);
+  });
+
+  it('takes the opening sentence’s mark from its own place alone', () => {
+    only('make_speed');
+    const lines = [line('The Lord is in his holy temple.')];
+    expect(shown(lines, 'Opening Sentence')).toEqual([
+      'The Lord is in his holy temple.',
+    ]);
+  });
+
+  it('marks “O God, make speed” after “open our lips” for its own place', () => {
+    const preces = [
+      line('O Lord, open our lips;', { line_type: 'leader_dialogue' }),
+      line('O God, make speed to save us;', { line_type: 'leader_dialogue' }),
+    ];
+    only('make_speed_preces');
+    expect(shown(preces, 'Preces')).toEqual([
+      'O Lord, open our lips;',
+      '✠ O God, make speed to save us;',
+    ]);
+  });
+
+  it('marks the lay prayer for pardon in the confession, not as a collect', () => {
+    const prayers = [
+      'Grant to your faithful people, merciful Lord, pardon and peace; that we may be cleansed from all our sins.',
+      'Grant, we beseech thee, merciful Lord, to thy faithful people pardon and peace, that we may be cleansed from all our sins.',
+    ];
+    only('lay_absolution');
+    for (const prayer of prayers) {
+      expect(shown([line(prayer)], 'Confession of Sin')).toEqual([
+        prayer.replace('pardon and peace', '✠ pardon and peace'),
+      ]);
+      expect(shown([line(prayer)], 'Collect(s) of the Day')).toEqual([prayer]);
+    }
+  });
+
+  it('marks every canticle at its first words, after any antiphon', () => {
+    const said = (content) => line(content, { line_type: 'congregation' });
+    const canticle = [
+      line('Cantemus Domino', { line_type: 'heading' }),
+      said(''),
+      said('I will sing to the Lord, for he is lofty and uplifted; *'),
+      said('the horse and its rider has he hurled into the sea.'),
+    ];
+    only('canticles');
+    expect(shown(canticle, 'First Canticle')[2]).toMatch(/^✠ I will sing/);
+    expect(shown(canticle, 'First Canticle')[3]).not.toContain('✠');
+    expect(shown(canticle, 'Psalms')[2]).not.toContain('✠');
+    const antiphon = said('O come, thou Wisdom from on high.');
+    const withAntiphon = shown(
+      [antiphon, ...canticle, antiphon],
+      'First Canticle'
+    );
+    expect(withAntiphon[0]).not.toContain('✠');
+    expect(withAntiphon[3]).toMatch(/^✠ I will sing/);
+    // Off, the Gospel canticles keep their own mark.
+    only('gospel_canticles');
+    expect(
+      shown([said('My soul magnifies the Lord, *')], 'First Canticle')
+    ).toEqual(['✠ My soul magnifies the Lord, *']);
+  });
+
+  it('are kept on the device, and reset with the setting', async () => {
+    await setPlace(
+      PLACES.find(({ key }) => key === 'grace'),
+      true
+    );
+    expect(JSON.parse(saved.get('signOfTheCrossPlaces'))).toEqual({
+      grace: true,
+    });
+    displayState.signOfTheCrossPlaces = {};
+    await loadDisplayPreferences();
+    expect(displayState.signOfTheCrossPlaces).toEqual({ grace: true });
+    await DEVICE_SETTINGS.find(
+      ({ name }) => name === 'sign_of_the_cross'
+    ).restore();
+    expect(displayState.signOfTheCross).toBe(false);
+    expect(displayState.signOfTheCrossPlaces).toEqual({});
+    // Anything unreadable is as good as nothing.
+    for (const bad of ['{', 'null', '{"grace":"yes"}']) {
+      await DynamicStorage.setItem('signOfTheCrossPlaces', bad);
+      await loadDisplayPreferences();
+      expect(displayState.signOfTheCrossPlaces, bad).toEqual({});
+    }
+  });
+});
+
+describe('the checkboxes under the switch', () => {
+  const mountPlaces = () =>
+    mount(SignOfTheCrossPlaces, {
+      global: {
+        components: { UiButton, UiCheckbox, UiDisclosure },
+      },
+    });
+
+  it('list every place, with the usual ones checked', () => {
+    const wrapper = mountPlaces();
+    const boxes = wrapper.findAll('input[type="checkbox"]');
+    expect(boxes).toHaveLength(PLACES.length);
+    expect(boxes.map((box) => box.element.checked)).toEqual(
+      PLACES.map((place) => Boolean(place.usual))
+    );
+    const usual = PLACES.filter((place) => place.usual).length;
+    expect(wrapper.text()).toContain(`${usual} of ${PLACES.length}`);
+  });
+
+  it('turn a place on, mark all, and go back to the usual ones', async () => {
+    const wrapper = mountPlaces();
+    const grace = PLACES.find(({ key }) => key === 'grace');
+    const boxes = wrapper.findAll('input[type="checkbox"]');
+    await boxes[PLACES.indexOf(grace)].setValue(true);
+    expect(isPlaceOn(grace)).toBe(true);
+    const [all, usual] = wrapper.findAll('button');
+    await all.trigger('click');
+    expect(PLACES.every(isPlaceOn)).toBe(true);
+    await usual.trigger('click');
+    expect(isPlaceOn(grace)).toBe(false);
+    await setEveryPlace();
+    expect(PLACES.every(isPlaceOn)).toBe(true);
   });
 });

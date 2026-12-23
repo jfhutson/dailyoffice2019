@@ -403,7 +403,8 @@ export default {
       }
       await this.$store.dispatch('saveSettings', updated);
       for (const setting of settings.filter(({ save }) => save)) {
-        await setting.save(setting.options[0].value);
+        if (setting.restore) await setting.restore();
+        else await setting.save(setting.options[0].value);
       }
       this.panelVersion += 1;
       toast.success(`${label} settings restored to their defaults.`);

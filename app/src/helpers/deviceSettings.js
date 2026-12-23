@@ -3,7 +3,8 @@
   the services are prayed or heard, so they belong beside the API's settings,
   not under Display; SETTING_TABS (settingsUiMetadata.js) places them. In the
   shape of the API's settings, with `save` to keep the reader's choice: they
-  never reach the API, so they need no connection. As with the API's settings,
+  never reach the API, so they need no connection. `restore` is for a setting
+  with more to put back than its default. As with the API's settings,
   the first option is the default.
 */
 import {
@@ -12,6 +13,7 @@ import {
   setChantMode,
   setPsalmArgumenta,
   setSignOfTheCross,
+  setSignOfTheCrossPlaces,
 } from '@/helpers/displayPreferences';
 import {
   HYMN_BOOK_URL,
@@ -55,7 +57,7 @@ export const DEVICE_SETTINGS = [
     name: 'sign_of_the_cross',
     title: 'Sign of the Cross',
     description:
-      'Mark with a red ✠ the places where Anglicans customarily sign themselves with the cross: the opening sentence and versicles, the absolution, the Gospel canticles, the resurrection of the body in the Creed, and Compline’s blessing.',
+      'Mark with a red ✠ the places where it is customary to sign oneself with the cross. Turn it on to choose them.',
     services: BOTH,
     keywords: ['cross', 'crossing', 'ceremonial'],
     options: [OFF, ON],
@@ -63,6 +65,11 @@ export const DEVICE_SETTINGS = [
       return displayState.signOfTheCross ? 'on' : 'off';
     },
     save: (value) => setSignOfTheCross(value === 'on'),
+    // The places chosen under it too (components/SignOfTheCrossPlaces.vue).
+    restore: async () => {
+      await setSignOfTheCross(false);
+      await setSignOfTheCrossPlaces({});
+    },
   },
   {
     name: 'office_hymns',

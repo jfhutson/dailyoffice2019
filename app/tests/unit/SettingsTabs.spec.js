@@ -144,6 +144,26 @@ describe('the tabs of the Settings page', () => {
     expect(wrapper.find('.setting-row .ui-tag').text()).toBe('Family Prayer');
   });
 
+  it('offers the places for the sign of the cross once it is on', async () => {
+    const { wrapper } = await mountSettings('prayers');
+    const row = wrapper.find('.setting-row');
+    await row.find('button').trigger('click');
+    expect(row.find('.cross-places').exists()).toBe(false);
+    await row.find('input[value="on"]').trigger('change');
+    await flushPromises();
+    expect(displayState.signOfTheCross).toBe(true);
+    await row
+      .findAll('.cross-places button')
+      .find((button) => button.text() === 'Mark all')
+      .trigger('click');
+    expect(displayState.signOfTheCrossPlaces.gloria_patri).toBe(true);
+
+    await restore(wrapper).trigger('click');
+    await flushPromises();
+    expect(displayState.signOfTheCross).toBe(false);
+    expect(displayState.signOfTheCrossPlaces).toEqual({});
+  });
+
   it('opens the tab last open, or the first for one there no longer is', async () => {
     expect(titles((await mountSettings('prayers')).wrapper)).toContain(
       'family-creed'

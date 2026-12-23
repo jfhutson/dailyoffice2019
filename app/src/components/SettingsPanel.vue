@@ -37,6 +37,11 @@
               :unavailable="offlineUnavailable[inner.name] || []"
               @change="(value) => onSettingChange(inner, value)"
             />
+            <SignOfTheCrossPlaces
+              v-if="
+                setting.name === 'sign_of_the_cross' && option.value === 'on'
+              "
+            />
           </template>
         </SettingRow>
       </div>
@@ -46,6 +51,7 @@
 
 <script>
 import SettingRow from '@/components/SettingRow.vue';
+import SignOfTheCrossPlaces from '@/components/SignOfTheCrossPlaces.vue';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import {
   FAMILY_PRAYER,
@@ -67,6 +73,7 @@ export default {
   name: 'SettingsPanel',
   components: {
     SettingRow,
+    SignOfTheCrossPlaces,
   },
   props: {
     availableSettings: {
