@@ -1,67 +1,77 @@
 /*
-  TEST SITE ONLY. The readings from the Church Fathers and the Rule of
-  St. Benedict are a server feature (site/office/additional_readings.py,
-  office/migrations/0040_additional_readings.py), but the test site talks to
-  the live server, which doesn't have them yet. Until it does, this adds the
-  two settings in the app and, after an office loads, puts a Father's comment
-  after a Gospel lesson and the day's portion of the Rule at the end of the
-  office chosen, from the same data files the server reads. The office audio,
-  made by the live server, has neither. Each setting's part stops once the
-  server sends that setting itself.
+  TEST SITE ONLY. The Additional Readings setting (the Church Fathers, the
+  homilies of Matins, John Keble's poems and the Rule of St. Benedict) is a
+  server feature (site/office/additional_readings.py,
+  office/migrations/0041_additional_readings.py), but the test site talks to
+  the live server, which doesn't have it yet. Until it does, this adds the
+  setting in the app and, after an office loads, the readings chosen, from the
+  same data files the server reads. The office audio, made by the live server,
+  has none of them. Once the server sends the setting itself, none of this
+  runs.
 */
-const FATHERS = 'patristic_readings';
-const RULE = 'rule_of_benedict';
+import { advent, easter } from './lectionary1979Fallback';
 
-// As in office/migrations/0040_additional_readings.py.
-const SETTINGS = [
-  {
-    name: FATHERS,
-    title: 'Readings from the Church Fathers',
-    description:
-      'Follow a Gospel lesson at Morning or Evening Prayer with a short comment on it by one of the Church Fathers, from the Catena Aurea of St. Thomas Aquinas (<a href="https://ccel.org/ccel/aquinas/catena1" target="_blank" rel="noopener noreferrer">Matthew</a>, <a href="https://ccel.org/ccel/aquinas/catena2" target="_blank" rel="noopener noreferrer">Mark</a>, <a href="https://isidore.co/aquinas/english/CALuke.htm" target="_blank" rel="noopener noreferrer">Luke</a>, <a href="https://isidore.co/aquinas/english/CAJohn.htm" target="_blank" rel="noopener noreferrer">John</a>). The comments are in English.',
-    priority: 225,
-    keywords: [
-      'patristic',
-      'church fathers',
-      'catena aurea',
-      'commentary',
-      'gospel',
-    ],
-    options: [
-      ['Off', 'off', 'Only the appointed lessons'],
-      ['On', 'on', 'A comment by a Church Father after a lesson from a Gospel'],
-    ],
-  },
-  {
-    name: RULE,
-    title: 'Rule of St. Benedict',
-    description:
-      'Read the day\'s portion of the Rule of St. Benedict at the end of one of the offices. The whole Rule is read three times a year, by the traditional monastic calendar. The text is in English, in <a href="https://www.gutenberg.org/ebooks/50040" target="_blank" rel="noopener noreferrer">Leonard J. Doyle’s translation</a>.',
-    priority: 226,
-    keywords: ['benedict', 'benedictine', 'oblate', 'monastic', 'rule'],
-    options: [
-      ['Off', 'off', 'The Rule is not read'],
-      [
-        'Morning Prayer',
-        'morning_prayer',
-        "The day's portion at the end of Morning Prayer, nearest its traditional place, after Prime",
-      ],
-      [
-        'Midday Prayer',
-        'midday_prayer',
-        "The day's portion at the end of Midday Prayer",
-      ],
-      [
-        'Evening Prayer',
-        'evening_prayer',
-        "The day's portion at the end of Evening Prayer",
-      ],
-      ['Compline', 'compline', "The day's portion at the end of Compline"],
-    ],
-  },
-];
+const NAME = 'additional_readings';
 // Shown right below this setting.
 const AFTER = 'reading_headings';
+
+const link = (url, text) =>
+  `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+const CATENA = [
+  ['https://ccel.org/ccel/aquinas/catena1', 'Matthew'],
+  ['https://ccel.org/ccel/aquinas/catena2', 'Mark'],
+  ['https://isidore.co/aquinas/english/CALuke.htm', 'Luke'],
+  ['https://isidore.co/aquinas/english/CAJohn.htm', 'John'],
+]
+  .map(([url, book]) => link(url, book))
+  .join(', ');
+// As in office/migrations/0041_additional_readings.py: each source's value,
+// its name, its name in a list of several, and its description.
+const SOURCES = [
+  [
+    'fathers',
+    'Church Fathers on the Gospels',
+    'Church Fathers',
+    `After a Gospel lesson, a short comment on it by one of the Church Fathers, from the Catena Aurea of St. Thomas Aquinas (${CATENA})`,
+  ],
+  [
+    'homilies',
+    'Homilies from Matins',
+    'Homilies',
+    `After a Gospel lesson, the homily by one of the Church Fathers that was read with it at Matins, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, where there is one`,
+  ],
+  [
+    'keble',
+    'The Christian Year',
+    'Christian Year',
+    `On Sundays and holy days, John Keble’s poem for the day at the end of Evening Prayer, from ${link('https://www.gutenberg.org/ebooks/4272', 'The Christian Year')}`,
+  ],
+  [
+    'rule',
+    'Rule of St. Benedict',
+    'Rule of St. Benedict',
+    `The day’s portion at the end of Morning Prayer, nearest its traditional place, after Prime. The whole Rule is read three times a year, in ${link('https://www.gutenberg.org/ebooks/50040', 'Leonard J. Doyle’s translation')}`,
+  ],
+];
+
+// Every choice of this many sources, in order.
+function choices(count, from = SOURCES) {
+  if (count === 0) return [[]];
+  return from.flatMap((source, i) =>
+    choices(count - 1, from.slice(i + 1)).map((rest) => [source, ...rest])
+  );
+}
+
+export const OPTIONS = [
+  ['Off', 'off', 'Only the appointed lessons'],
+  ...[1, 2, 3, 4].flatMap((count) =>
+    choices(count).map((chosen) => [
+      count === 1 ? chosen[0][1] : chosen.map((source) => source[2]).join(', '),
+      chosen.map((source) => source[0]).join('-'),
+      count === 1 ? chosen[0][3] : '',
+    ])
+  ),
+];
 
 const LESSONS = ['First Reading', 'Second Reading', 'Third Reading'];
 const END_OF_CHAPTER = 999;
@@ -73,52 +83,81 @@ const ROMAN =
     ' '
   );
 
-export function serverHasSetting(available, name) {
+export function serverHasReadings(available) {
   return (available || []).some(
-    (s) => s.name === name && !s.uuid?.startsWith('test-site-')
+    (s) => s.name === NAME && !s.uuid?.startsWith('test-site-')
   );
 }
 
 /*
-  The available settings with these two added below Reading Headings. Call it
+  The available settings with this one added below Reading Headings. Call it
   after the other stand-ins, so their share link order stays as it was.
 */
 export function withAdditionalReadingsSettings(available) {
   if (!Array.isArray(available)) return available;
-  const settings = [...available];
-  let previous = settings.findIndex((s) => s.name === AFTER && s.site === 1);
-  if (previous === -1) return available;
-  for (const spec of SETTINGS) {
-    const existing = settings.findIndex((s) => s.name === spec.name);
-    if (existing !== -1) {
-      previous = existing;
-      continue;
-    }
-    settings.splice(previous + 1, 0, {
-      ...settings[previous],
-      uuid: `test-site-${spec.name}`,
-      name: spec.name,
-      title: spec.title,
-      description: spec.description,
-      // Appended, so older share links still read.
-      setting_string_order:
-        Math.max(...settings.map((s) => s.setting_string_order || 0)) + 1,
-      ui_category: 'Readings',
-      ui_priority: spec.priority,
-      ui_keywords: spec.keywords,
-      ui_help_short: null,
-      options: spec.options.map(([name, value, description], i) => ({
-        uuid: `test-site-${spec.name}-${value}`,
-        name,
-        description,
-        value,
-        order: i,
-        abbreviation: 'ABCDE'[i],
-      })),
-    });
-    previous += 1;
+  const after = available.findIndex((s) => s.name === AFTER && s.site === 1);
+  if (after === -1 || available.some((s) => s.name === NAME)) return available;
+  const setting = {
+    ...available[after],
+    uuid: `test-site-${NAME}`,
+    name: NAME,
+    title: 'Additional Readings',
+    description:
+      'Add readings from outside Scripture to Morning and Evening Prayer. Choose any of them. They are in English.',
+    // Appended, so older share links still read.
+    setting_string_order:
+      Math.max(...available.map((s) => s.setting_string_order || 0)) + 1,
+    ui_category: 'Readings',
+    ui_priority: 225,
+    ui_keywords: [
+      'patristic',
+      'church fathers',
+      'catena aurea',
+      'commentary',
+      'homily',
+      'gospel',
+      'matins',
+      'breviary',
+      'keble',
+      'christian year',
+      'poem',
+      'benedict',
+      'oblate',
+      'monastic',
+    ],
+    ui_help_short: null,
+    options: OPTIONS.map(([name, value, description], i) => ({
+      uuid: `test-site-${NAME}-${value}`,
+      name,
+      description,
+      value,
+      order: i,
+      abbreviation: 'ABCDEFGHIJKLMNOP'[i],
+    })),
+  };
+  return [
+    ...available.slice(0, after + 1),
+    setting,
+    ...available.slice(after + 1),
+  ];
+}
+
+// Settings saved when this was two settings, or null if there are none.
+export function migratedReadingsSettings(settings) {
+  if (!settings) return null;
+  const { patristic_readings: fathers, rule_of_benedict: rule } = settings;
+  if (fathers === undefined && rule === undefined) return null;
+  const next = { ...settings };
+  delete next.patristic_readings;
+  delete next.rule_of_benedict;
+  const chosen = [
+    fathers === 'on' && 'fathers',
+    rule && rule !== 'off' && 'rule',
+  ].filter(Boolean);
+  if (chosen.length && (next[NAME] || 'off') === 'off') {
+    next[NAME] = chosen.join('-');
   }
-  return settings;
+  return next;
 }
 
 const compare = (a, b) => a[0] - b[0] || a[1] - b[1];
@@ -209,6 +248,142 @@ export function commentOnLesson(comments, passage, year) {
   };
 }
 
+// As homily_on_lesson in office/additional_readings.py.
+export function homilyOnLesson(homilies, passage, year) {
+  const lesson = gospelSpans(passage);
+  if (!lesson) return null;
+  const within = [];
+  const starting = [];
+  for (const homily of homilies) {
+    if (homily.book !== lesson.book) continue;
+    const parts = gospelSpans(`${homily.book} ${homily.passage}`).spans;
+    const first = parts[0][0];
+    const last = parts.at(-1)[1];
+    if (
+      lesson.spans.some(
+        ([start, end]) => compare(start, first) <= 0 && compare(last, end) <= 0
+      )
+    ) {
+      within.push(homily);
+    } else if (
+      lesson.spans.some(
+        ([start, end]) => compare(start, first) <= 0 && compare(first, end) <= 0
+      )
+    ) {
+      starting.push(homily);
+    }
+  }
+  const found = within.length ? within : starting;
+  if (!found.length) return null;
+  const homily = found[year % found.length];
+  return {
+    ...homily,
+    citation: `${homily.book} ${homily.passage}`,
+    source_url: `https://archive.org/details/romanbreviaryref0${homily.volume}cathuoft/page/n${homily.page}`,
+  };
+}
+
+const ORDINALS =
+  'First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Eleventh Twelfth Thirteenth Fourteenth Fifteenth Sixteenth Seventeenth Eighteenth Nineteenth Twentieth Twenty-first Twenty-second Twenty-third Twenty-fourth Twenty-fifth'.split(
+    ' '
+  );
+// Days counted from Easter which take the place of a holy day, Sundays which
+// give place to one, and holy days by month and day.
+const GREAT_DAYS = {
+  '-46': 'Ash Wednesday',
+  '-42': 'First Sunday in Lent',
+  '-35': 'Second Sunday in Lent',
+  '-28': 'Third Sunday in Lent',
+  '-21': 'Fourth Sunday in Lent',
+  '-14': 'Fifth Sunday in Lent',
+  '-7': 'Palm Sunday',
+  '-6': 'Monday before Easter',
+  '-5': 'Tuesday before Easter',
+  '-4': 'Wednesday before Easter',
+  '-3': 'Thursday before Easter',
+  '-2': 'Good Friday',
+  '-1': 'Easter Eve',
+  0: 'Easter Day',
+  1: 'Monday in Easter Week',
+  2: 'Tuesday in Easter Week',
+  39: 'Ascension Day',
+  49: 'Whitsunday',
+  50: 'Monday in Whitsun-week',
+  51: 'Tuesday in Whitsun-week',
+  56: 'Trinity Sunday',
+};
+const SUNDAYS = {
+  '-63': 'Septuagesima Sunday',
+  '-56': 'Sexagesima Sunday',
+  '-49': 'Quinquagesima Sunday',
+  7: 'First Sunday after Easter',
+  14: 'Second Sunday after Easter',
+  21: 'Third Sunday after Easter',
+  28: 'Fourth Sunday after Easter',
+  35: 'Fifth Sunday after Easter',
+  42: 'Sunday after Ascension',
+};
+const HOLY_DAYS = {
+  101: 'The Circumcision of Christ',
+  106: 'The Epiphany',
+  125: 'The Conversion of St. Paul',
+  202: 'The Purification',
+  224: 'St. Matthias’s Day',
+  325: 'The Annunciation of the Blessed Virgin Mary',
+  425: 'St. Mark’s Day',
+  501: 'St. Philip and St. James’s Day',
+  611: 'St. Barnabas’s Day',
+  624: 'St. John Baptist’s Day',
+  629: 'St. Peter’s Day',
+  725: 'St. James’s Day',
+  824: 'St. Bartholomew’s Day',
+  921: 'St. Matthew’s Day',
+  929: 'St. Michael and All Angels',
+  1018: 'St. Luke’s Day',
+  1028: 'St. Simon and St. Jude’s Day',
+  1101: 'All Saints’ Day',
+  1130: 'St. Andrew’s Day',
+  1221: 'St. Thomas’s Day',
+  1225: 'Christmas Day',
+  1226: 'St. Stephen’s Day',
+  1227: 'St. John’s Day',
+  1228: 'The Holy Innocents’ Day',
+};
+
+// As christian_year_day in office/additional_readings.py.
+export function christianYearDay(localDate) {
+  const year = localDate.getFullYear();
+  const month = localDate.getMonth() + 1;
+  const day = localDate.getDate();
+  const date = Date.UTC(year, month - 1, day);
+  const daysSince = (other) => Math.round((date - other) / 86400000);
+  const fromEaster = daysSince(easter(year).getTime());
+  const toAdvent = -daysSince(advent(year).getTime());
+  const sunday = localDate.getDay() === 0;
+  const monthDay = month * 100 + day;
+  if (GREAT_DAYS[fromEaster]) return GREAT_DAYS[fromEaster];
+  if (sunday && toAdvent <= 0 && monthDay < 1225) {
+    return toAdvent === 0
+      ? 'Advent Sunday'
+      : `${ORDINALS[-toAdvent / 7]} Sunday in Advent`;
+  }
+  if (HOLY_DAYS[monthDay]) return HOLY_DAYS[monthDay];
+  if (!sunday) return null;
+  if (SUNDAYS[fromEaster]) return SUNDAYS[fromEaster];
+  if (month === 12) return 'First Sunday after Christmas';
+  if (fromEaster < 0) {
+    const afterEpiphany = daysSince(Date.UTC(year, 0, 6));
+    return afterEpiphany < 0
+      ? 'Second Sunday after Christmas'
+      : `${ORDINALS[Math.floor((afterEpiphany - 1) / 7)]} Sunday after Epiphany`;
+  }
+  if (toAdvent === 7) return 'Sunday next before Advent';
+  const afterTrinity = (fromEaster - 56) / 7;
+  return afterTrinity > 25
+    ? 'Sixth Sunday after Epiphany'
+    : `${ORDINALS[afterTrinity - 1]} Sunday after Trinity`;
+}
+
 // As rule_of_benedict_for in office/additional_readings.py.
 export function rulePortions(portions, date) {
   const year = date.getFullYear();
@@ -236,12 +411,12 @@ function module(name, lines) {
   const safeName = name.toLowerCase().replace(/[^a-z]/g, '');
   return {
     name,
-    lines: lines.map(([content, lineType, sourceUrl], index) => ({
+    lines: lines.map(([content, lineType, sourceUrl, layout], index) => ({
       content,
       line_type: lineType,
-      indented: false,
+      indented: layout?.indented || false,
       preface: null,
-      extra_space_before: false,
+      extra_space_before: layout?.extra_space_before || false,
       audio_heading_content: null,
       silence_before: null,
       silence_after: null,
@@ -260,6 +435,39 @@ export function fathersModule(comment) {
       `On ${comment.citation}, from the Catena Aurea`,
       'citation',
       gospelSourceUrl(comment.book, comment.chapter),
+    ],
+  ]);
+}
+
+export function homilyModule(homily) {
+  return module('Homily on the Gospel', [
+    [`A Homily of ${homily.father}`, 'subheading'],
+    [`A homily of ${homily.father}.`, 'speaker'],
+    ...homily.paragraphs.map((text) => [text, 'reader']),
+    [`On ${homily.citation}, from the Breviary`, 'citation', homily.source_url],
+  ]);
+}
+
+export function poemModule(poem) {
+  return module('The Christian Year', [
+    ['The Christian Year', 'heading'],
+    [poem.day, 'subheading'],
+    [poem.epigraph, 'reader'],
+    ...poem.stanzas.flatMap((stanza) =>
+      stanza.map((verse, index) => [
+        verse.trim(),
+        'reader',
+        null,
+        {
+          indented: verse.startsWith(' ') && 'indent',
+          extra_space_before: index === 0,
+        },
+      ])
+    ),
+    [
+      'John Keble, The Christian Year',
+      'citation',
+      `https://ccel.org/ccel/keble/year/year.${poem.page}.html`,
     ],
   ]);
 }
@@ -295,30 +503,51 @@ export async function withAdditionalReadings(
   modules,
   { office, date, settings, available }
 ) {
-  if (!office || !Array.isArray(modules)) return null;
-  const wantsFathers =
-    settings?.[FATHERS] === 'on' && !serverHasSetting(available, FATHERS);
-  const wantsRule =
-    settings?.[RULE] === office && !serverHasSetting(available, RULE);
-  if (!wantsFathers && !wantsRule) return null;
+  if (!office || !Array.isArray(modules) || serverHasReadings(available)) {
+    return null;
+  }
+  const chosen = (settings?.[NAME] || 'off').split('-');
+  const wants = (source) => chosen.includes(source);
+  const wantsRule = wants('rule') && office === 'morning_prayer';
+  const poemDay =
+    wants('keble') && office === 'evening_prayer' && christianYearDay(date);
+  if (!wants('fathers') && !wants('homilies') && !wantsRule && !poemDay) {
+    return null;
+  }
   try {
     let result = modules;
-    if (wantsFathers) {
-      const { default: comments } =
-        await import('../../../site/office/data/patristic_readings.json');
+    if (wants('fathers') || wants('homilies')) {
+      const comments = wants('fathers')
+        ? (await import('../../../site/office/data/patristic_readings.json'))
+            .default
+        : [];
+      const homilies = wants('homilies')
+        ? (await import('../../../site/office/data/matins_homilies.json'))
+            .default
+        : [];
       result = result.flatMap((lesson) => {
         if (!LESSONS.includes(lesson?.name)) return [lesson];
         const passage = lesson.lines?.find(
           (line) => line.line_type === 'subheading'
         )?.content;
         const comment = commentOnLesson(comments, passage, date.getFullYear());
-        return comment ? [lesson, fathersModule(comment)] : [lesson];
+        const homily = homilyOnLesson(homilies, passage, date.getFullYear());
+        return [
+          lesson,
+          ...(comment ? [fathersModule(comment)] : []),
+          ...(homily ? [homilyModule(homily)] : []),
+        ];
       });
     }
     if (wantsRule) {
       const { default: portions } =
         await import('../../../site/office/data/rule_of_benedict.json');
       result = [...result, ruleModule(rulePortions(portions, date))];
+    }
+    if (poemDay) {
+      const { default: poems } =
+        await import('../../../site/office/data/christian_year.json');
+      result = [...result, poemModule(poems.find((p) => p.day === poemDay))];
     }
     return result;
   } catch {

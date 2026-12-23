@@ -34,7 +34,10 @@ import {
 import { withExamenSetting } from '@/helpers/dailyExamenFallback';
 import { withHistoricLectionarySettings } from '@/helpers/historicLectionariesFallback';
 import { withCustomarySettings } from '@/helpers/aelfricCustomaryFallback';
-import { withAdditionalReadingsSettings } from '@/helpers/additionalReadingsFallback';
+import {
+  migratedReadingsSettings,
+  withAdditionalReadingsSettings,
+} from '@/helpers/additionalReadingsFallback';
 import { withBiographyLinksOption } from '@/helpers/biographyLinksFallback';
 import { defineAsyncComponent } from 'vue';
 import { useActiveMeta, useMeta } from 'vue-meta';
@@ -165,6 +168,8 @@ export default {
       // TEST SITE ONLY: settings saved by the stand-in's first version.
       const migrated = migratedLectionarySettings(this.$store.state.settings);
       if (migrated) await this.$store.dispatch('saveSettings', migrated);
+      const readings = migratedReadingsSettings(this.$store.state.settings);
+      if (readings) await this.$store.dispatch('saveSettings', readings);
     } catch {
       this.error = network.online
         ? 'There was an error loading the settings. Please try refreshing the page.'
