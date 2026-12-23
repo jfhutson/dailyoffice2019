@@ -1229,19 +1229,22 @@ export async function psalmLines(citations, settings, apiUrl) {
       line(data.latin_title, 'subheading')
     );
     for (const v of verses) {
+      const first = traditional ? v.first_half_tle : v.first_half;
+      const second = traditional ? v.second_half_tle : v.second_half;
+      // The translations number some psalms differently, so a last verse can
+      // have words in only one (66:19). The server leaves it out too.
+      if (!first) continue;
       if (v.section_heading) {
         lines.push(
           line(v.section_heading, 'subheading', { psalm_section: true })
         );
       }
-      const first = traditional ? v.first_half_tle : v.first_half;
-      const second = traditional ? v.second_half_tle : v.second_half;
       lines.push(
         line(`${first} *`, 'leader', {
           indented: 'hangingIndent',
           preface: v.number,
         }),
-        line(second, 'leader', { indented: 'indent' })
+        line(second || '', 'leader', { indented: 'indent' })
       );
     }
   }

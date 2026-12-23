@@ -1,6 +1,7 @@
 // TEST SITE ONLY (see lectionary1979Fallback.js).
 import { describe, expect, it, vi } from 'vitest';
 import {
+  psalmLines,
   chosen,
   announcement,
   appointed,
@@ -516,6 +517,39 @@ describe('1979 lectionary stand-in', () => {
       options(new Date(2026, 11, 21), '1979-supplement')
     );
     expect(none1979[0].lines[2].content).toBe('2 CORINTHIANS 5:17-18');
+  });
+
+  it('leaves out a verse with no words in the chosen translation', async () => {
+    window.fetch = vi.fn(async () => ({
+      json: async () => ({
+        latin_title: 'Jubilate Deo',
+        verses: [
+          {
+            number: 18,
+            first_half: 'But in truth',
+            second_half: 'he has attended',
+            first_half_tle: 'Praised be God',
+            second_half_tle: 'nor turned his mercy',
+          },
+          {
+            number: 19,
+            first_half: 'Blessed be God',
+            second_half: 'nor withheld his love',
+            first_half_tle: null,
+            second_half_tle: null,
+          },
+        ],
+      }),
+    }));
+    const verses = async (psalm_translation) =>
+      (await psalmLines([{ number: 66 }], { psalm_translation }, ''))
+        .filter((l) => l.preface)
+        .map((l) => l.content);
+    expect(await verses('traditional')).toEqual(['Praised be God *']);
+    expect(await verses('contemporary')).toEqual([
+      'But in truth *',
+      'Blessed be God *',
+    ]);
   });
 
   it('swaps the Midday psalms for the Saint Aelfric Customary', async () => {
