@@ -650,7 +650,9 @@ export default {
 
 .saint-portrait {
   margin: 0;
-  max-width: min(17rem, 100%);
+  /* The height limit below sizes a portrait; a wide picture may fill the
+     column. */
+  max-width: 100%;
 }
 
 /* A pair or group: smaller pictures side by side, wrapping on a phone. */

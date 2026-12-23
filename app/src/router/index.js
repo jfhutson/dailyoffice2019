@@ -169,6 +169,15 @@ const routes = [
     },
     component: () => import('../views/MiddaySupplement1979.vue'),
   },
+  // TEST SITE ONLY: all the saints' pictures on one page.
+  {
+    path: '/saint-pictures',
+    name: 'SaintPicturesGallery',
+    meta: {
+      title: 'The Saints’ Pictures | The Daily Office',
+    },
+    component: () => import('../views/SaintPicturesGallery.vue'),
+  },
   {
     path: '/about',
     name: 'About',
