@@ -58,6 +58,16 @@ describe('settings', () => {
     expect(settings[3].options[0].value).toBe('off');
   });
 
+  it('links the sources, as the server does', () => {
+    const [, , fathers, rule] = withAdditionalReadingsSettings(available);
+    expect(
+      fathers.description.match(/<a href="https:[^>]*>[^<]+<\/a>/g)
+    ).toHaveLength(4);
+    expect(
+      rule.description.match(/<a href="https:[^>]*>[^<]+<\/a>/g)
+    ).toHaveLength(1);
+  });
+
   it("leaves the server's own settings alone", () => {
     const server = [
       ...available,

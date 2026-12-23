@@ -152,3 +152,9 @@ class SettingTests(TestCase):
                 Setting.objects.get(name=name).settingoption_set.order_by("order").values_list("value", flat=True)
             )
             self.assertEqual((values[0], len(values)), ("off", count))
+
+    def test_each_setting_links_its_sources(self):
+        for name, count in (("patristic_readings", 4), ("rule_of_benedict", 1)):
+            description = Setting.objects.get(name=name).description
+            self.assertEqual(description.count('<a href="https://'), count)
+            self.assertEqual(description.count("</a>"), count)
