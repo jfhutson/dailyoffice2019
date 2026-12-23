@@ -13,7 +13,13 @@ DESCRIPTION = (
 )
 OPTIONS = [
     ("After the last psalm", "last", "Once, when all the psalms have been read"),
-    ("After each psalm", "each", "After every psalm, and after each section of Psalm 119"),
+    (
+        "After each psalm",
+        "each",
+        "After every psalm, and after each section of Psalm 119, as in the "
+        '<a href="https://saint-aelfric-customary.org/table-of-contents/" target="_blank" '
+        'rel="noopener noreferrer">Saint Aelfric Customary</a>',
+    ),
 ]
 # Shown right below this setting.
 AFTER = "psalm_style"
