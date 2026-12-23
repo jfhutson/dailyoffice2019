@@ -37,7 +37,7 @@ from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
 from churchcal.calculations import get_calendar_date, get_church_year
 from churchcal.models import Commemoration
-from office import audio_builds, response_cache
+from office import audio_builds, gloria_patri, response_cache
 from office.alternate_readings import alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
@@ -1215,7 +1215,7 @@ class MPPsalms(CanticleModule, ReadingModule):
         return [Line("", "spacer", audio_break=True)] + self._ftl(file)
 
     def get_lines(self):
-        return self.get_psalm_lines() + self.gloria_patri()
+        return gloria_patri.with_gloria(self.office.settings, self.get_psalm_lines(), self.gloria_patri())
 
 
 class EPPsalms(MPPsalms):
@@ -2496,12 +2496,12 @@ class MiddayPsalms(Module):
         language_style = self.office.settings["language_style"]
         file_name = "gloria_patri_traditional" if language_style == "traditional" else "gloria_patri"
         psalm_style = self.office.settings["psalm_style"]
-        lines = self._ftl(file_name)
+        gloria = [Line("", "spacer")] + self._ftl(file_name)
         psalms = get_psalms(
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
 
-        return [Line("The Psalms", "heading")] + psalms + lines
+        return gloria_patri.with_gloria(self.office.settings, [Line("The Psalms", "heading")] + psalms, gloria)
 
 
 class MiddayScripture(Module):
@@ -2811,7 +2811,8 @@ class ComplinePsalms(Module):
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
 
-        return [Line("The Psalms", "heading")] + psalms + self.gloria_patri()
+        lines = [Line("The Psalms", "heading")] + psalms
+        return gloria_patri.with_gloria(self.office.settings, lines, self.gloria_patri())
 
 
 class ComplineScripture(Module):
@@ -4786,6 +4787,11 @@ SETTING_UI_METADATA = {
         "ui_category": "Readings",
         "ui_priority": 10,
         "ui_keywords": ["psalms", "cycle", "morning prayer", "evening prayer"],
+    },
+    "gloria_patri": {
+        "ui_category": "Readings",
+        "ui_priority": 14,
+        "ui_keywords": ["psalms", "doxology", "glory be"],
     },
     "reading_cycle": {
         "ui_category": "Readings",

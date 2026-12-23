@@ -52,6 +52,7 @@ BASE_SETTINGS = {
     "reading_audio": "off",
     "canticle_rotation": "1979",
     "psalm_style": "whole_verse",
+    "gloria_patri": "last",
     "lectionary": "daily-office-readings",
     "confession": "long-on-fast",
     "absolution": "lay",
@@ -104,6 +105,7 @@ VARIATIONS = [
     {"morning_prayer_invitatory": "invitatory_rotating"},
     {"reading_length": "abbreviated"},
     {"apocrypha_readings": "alternate"},
+    {"gloria_patri": "each"},
 ]
 
 
