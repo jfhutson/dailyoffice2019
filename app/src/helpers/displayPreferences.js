@@ -105,6 +105,7 @@ export const displayState = reactive({
   // Mark psalms for singing to plainsong tones (where they are pointed).
   chantMode: false,
   // Show a summary beside each psalm's incipit (helpers/psalmArgumenta.js).
+  // Set among the office settings, not under Display (deviceSettings.js).
   psalmArgumenta: false,
   loaded: false,
 });
@@ -338,6 +339,5 @@ export async function resetDisplayPreferences() {
     setShowContents(true),
     setAudioEnabled(true),
     setChantMode(false),
-    setPsalmArgumenta(false),
   ]);
 }

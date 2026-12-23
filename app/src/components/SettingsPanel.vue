@@ -20,7 +20,7 @@
           :value="getActiveSettingValue(setting)"
           :open="isOpen(setting)"
           :saved="savedSettingName === setting.name"
-          :offline="offlineEditing"
+          :offline="offlineEditing && !setting.save"
           :unavailable="offlineUnavailable[setting.name] || []"
           @update:open="(open) => toggleOpen(setting.name, open)"
           @change="(value) => onSettingChange(setting, value)"
@@ -32,6 +32,7 @@
 
 <script>
 import SettingRow from '@/components/SettingRow.vue';
+import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import {
   SETTING_CATEGORIES,
   createNormalizedApiSetting,
@@ -89,11 +90,15 @@ export default {
       return !network.online && !this.values;
     },
     normalizedSettings() {
-      return (this.availableSettings || [])
+      // Those kept on this device are the reader's own, not part of a copy.
+      const deviceSettings = this.values ? [] : DEVICE_SETTINGS;
+      return [...(this.availableSettings || []), ...deviceSettings]
         .filter((setting) => setting.site_name === this.site)
         .map((setting) =>
-          createNormalizedApiSetting(setting, (value) =>
-            this.persistSettingChange(setting.name, value)
+          createNormalizedApiSetting(
+            setting,
+            setting.save ??
+              ((value) => this.persistSettingChange(setting.name, value))
           )
         );
     },
@@ -173,6 +178,7 @@ export default {
       // A newer measure (after another save) wins.
       const run = (this.offlineMeasureRun = (this.offlineMeasureRun || 0) + 1);
       const current = { ...(this.$store.state.settings || {}) };
+      const apiSettings = this.normalizedSettings.filter(({ save }) => !save);
       let extraCollects;
       try {
         extraCollects = JSON.parse(
@@ -184,14 +190,14 @@ export default {
       // Until measured, nothing but the current choices (the last measure
       // was for other settings).
       const locked = {};
-      for (const setting of this.normalizedSettings) {
+      for (const setting of apiSettings) {
         locked[setting.name] = (setting.options || [])
           .map((option) => option.value)
           .filter((value) => value !== current[setting.name]);
       }
       this.offlineUnavailable = locked;
       const result = {};
-      for (const setting of this.normalizedSettings) {
+      for (const setting of apiSettings) {
         const unavailable = [];
         for (const option of setting.options || []) {
           if (option.value === current[setting.name]) continue;
