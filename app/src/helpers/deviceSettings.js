@@ -15,7 +15,10 @@ import {
 } from '@/helpers/displayPreferences';
 import {
   HYMN_BOOK_URL,
+  HYMN_MUSIC,
+  TUNE_BOOK_URL,
   officeHymns,
+  setHymnMusic,
   setShowOfficeHymns,
 } from '@/helpers/officeHymns';
 import { DAILY_OFFICE, FAMILY_PRAYER } from '@/helpers/settingsUiMetadata';
@@ -75,6 +78,18 @@ export const DEVICE_SETTINGS = [
       return officeHymns.show ? 'on' : 'off';
     },
     save: async (value) => setShowOfficeHymns(value === 'on'),
+  },
+  {
+    name: 'hymn_music',
+    title: 'Hymn Music',
+    description: `The melody printed with each hymn, from <a href="${TUNE_BOOK_URL}" target="_blank" rel="noopener noreferrer">the edition with music</a>.`,
+    services: [DAILY_OFFICE],
+    keywords: ['sarum', 'gregorian', 'melody'],
+    options: HYMN_MUSIC.map(({ value, label }) => ({ value, name: label })),
+    get active() {
+      return officeHymns.music;
+    },
+    save: async (value) => setHymnMusic(value),
   },
   {
     name: 'audio_player',
