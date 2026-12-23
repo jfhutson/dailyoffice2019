@@ -24,6 +24,7 @@ defaults:
 
 jobs:
   web:
+    if: false # passed on caee34694
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -82,6 +83,7 @@ jobs:
           path: ${{ runner.temp }}/shots/*.png
 
   android:
+    if: false # passed on caee34694
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -105,7 +107,7 @@ jobs:
             xargs grep -n -A1 -E 'uses-permission|localnotifications'
 
   ios:
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -119,11 +121,10 @@ jobs:
       - name: Compile
         if: always()
         run: |
-          newest=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
-          export DEVELOPER_DIR="$newest/Contents/Developer"
+          export DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer
           xcodebuild -version
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO \
             build > "$RUNNER_TEMP/xcode.log" 2>&1 || status=$?
-          grep -E 'error:|BUILD (SUCCEEDED|FAILED)|LocalNotifications.*(swiftmodule|Compil)' "$RUNNER_TEMP/xcode.log" | sort -u | head -60
+          grep -E 'error:|BUILD (SUCCEEDED|FAILED)' "$RUNNER_TEMP/xcode.log" | sort -u | head -60
           exit "${status:-0}"
