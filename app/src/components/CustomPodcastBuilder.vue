@@ -388,6 +388,7 @@
               v-model="customizeSite"
               :options="siteTabs"
               variant="underline"
+              size="sm"
               block
               aria-label="Which settings to show"
             />

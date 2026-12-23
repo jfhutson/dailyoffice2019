@@ -63,6 +63,7 @@
           :model-value="openTab"
           :options="tabs"
           variant="underline"
+          size="sm"
           block
           aria-label="Which settings to show"
           @update:model-value="toggleOffice"
