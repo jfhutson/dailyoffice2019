@@ -343,7 +343,8 @@ if (typeof window !== 'undefined') {
   Intercessions, Thanksgivings, and Praise (Morning and Evening Prayer), right
   after "The Officiant may invite the People to offer intercessions and
   thanksgivings"; at the end of the Intercessions of Family Prayer; and after
-  the Great Litany when it is said in their place. Midday Prayer and Compline
+  the Great Litany when it is said in their place, but before the Prayer of
+  St. John Chrysostom and the Grace that may end it. Midday Prayer and Compline
   have no such section; there the list goes after the collects, where the
   Prayer Book allows free intercessions, that is at the end of the section
   before the Nunc Dimittis (Compline) or the Dismissal (Midday Prayer).
@@ -357,6 +358,9 @@ const LITANY_HEADINGS = ['The Great Litany', 'The Supplication'];
 const AFTER_COLLECTS_BEFORE = ['Nunc Dimittis', 'Conclusion'];
 const INVITATION =
   /^The Officiant may invite the People to offer intercessions/;
+// The rubrics that open the closing prayers of the Litany and Supplication.
+const LITANY_ENDING =
+  /^The Officiant may add other prayers, and may end the Litany|^The Supplication may end here/;
 
 function headingOf(module) {
   const heading = (module?.lines || []).find(
@@ -388,11 +392,13 @@ export function intercessionsPlace(modules) {
     }
   }
   if (at === -1) return { module: -1, line: -1 };
-  const line = (list[at].lines || [])
-    .filter((l) => l.line_type !== 'speaker')
-    .findIndex(
-      (l) =>
-        l.line_type === 'rubric' && INVITATION.test(String(l.content).trim())
+  const lines = (list[at].lines || []).filter((l) => l.line_type !== 'speaker');
+  const rubricAt = (pattern) =>
+    lines.findIndex(
+      (l) => l.line_type === 'rubric' && pattern.test(String(l.content).trim())
     );
-  return { module: at, line };
+  const invitation = rubricAt(INVITATION);
+  if (invitation !== -1) return { module: at, line: invitation };
+  const ending = rubricAt(LITANY_ENDING);
+  return { module: at, line: ending > 0 ? ending - 1 : -1 };
 }
