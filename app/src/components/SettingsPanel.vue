@@ -24,7 +24,21 @@
           :unavailable="offlineUnavailable[setting.name] || []"
           @update:open="(open) => toggleOpen(setting.name, open)"
           @change="(value) => onSettingChange(setting, value)"
-        />
+        >
+          <template #parts>
+            <SettingRow
+              v-for="each in setting.parts.filter(({ hidden }) => !hidden)"
+              :key="each.name"
+              part
+              :setting="each"
+              :value="getActiveSettingValue(each)"
+              :saved="savedSettingName === each.name"
+              :offline="offlineEditing && !each.save"
+              :unavailable="offlineUnavailable[each.name] || []"
+              @change="(value) => onSettingChange(each, value)"
+            />
+          </template>
+        </SettingRow>
       </div>
     </section>
   </div>
@@ -40,6 +54,10 @@ import {
   isUsedIn,
   matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
+import {
+  withCombinedSettings,
+  withGreatLitany,
+} from '@/helpers/combinedSettings';
 import { withReadingLengths } from '@/helpers/readingLengths';
 import { toast } from '@/ui/feedback';
 import { DynamicStorage } from '@/helpers/storage';
@@ -110,19 +128,24 @@ export default {
           )
         )
         .filter((setting) => setting.tab === this.tab);
-      if (this.values) return settings;
-      return withReadingLengths(settings, {
+      const joined = withGreatLitany(settings, {
+        values: this.values || this.$store.state.settings,
+        save: (changes) => this.persistSettings(changes),
+      });
+      if (this.values) return joined;
+      return withReadingLengths(joined, {
         values: this.$store.state.settings,
         save: (changes) => this.persistSettings(changes),
         service: this.service,
       });
     },
     filteredSettings() {
-      return this.normalizedSettings.filter(
-        (setting) =>
-          isUsedIn(setting, this.service) &&
-          matchesSettingSearch(setting, this.searchQuery)
-      );
+      return withCombinedSettings(
+        this.normalizedSettings.filter((setting) =>
+          isUsedIn(setting, this.service)
+        ),
+        this.getActiveSettingValue
+      ).filter((setting) => matchesSettingSearch(setting, this.searchQuery));
     },
     // The tab's groups that have settings to show, each in its own order;
     // settings without a place there follow, in the order set in the admin.
@@ -226,6 +249,8 @@ export default {
       });
     },
     getActiveSettingValue(setting) {
+      // Made of other settings, and worked out from them.
+      if (setting.joins) return setting.active;
       if (this.values) {
         return this.values[setting.name] ?? setting.options?.[0]?.value;
       }
@@ -267,7 +292,10 @@ export default {
         return;
       }
       if (this.values) {
-        this.$emit('update:values', { ...this.values, [setting.name]: value });
+        this.$emit('update:values', {
+          ...this.values,
+          ...(setting.joins?.(value) ?? { [setting.name]: value }),
+        });
         return;
       }
       const previousValue = this.getActiveSettingValue(setting);

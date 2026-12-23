@@ -165,6 +165,10 @@ import SettingsPanel from '@/components/SettingsPanel.vue';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
+import {
+  withCombinedSettings,
+  withGreatLitany,
+} from '@/helpers/combinedSettings';
 import { withReadingLengths } from '@/helpers/readingLengths';
 import {
   ALL_SERVICES,
@@ -301,11 +305,16 @@ export default {
     // While searching, the other tabs that also have matches.
     otherTabMatches() {
       const countFor = (tab) =>
-        withReadingLengths(
-          settingsOf(tab, this.availableSettings, this.service).map(
-            ({ normalized }) => normalized
+        withCombinedSettings(
+          withReadingLengths(
+            withGreatLitany(
+              settingsOf(tab, this.availableSettings, this.service).map(
+                ({ normalized }) => normalized
+              )
+            ),
+            { service: this.service }
           ),
-          { service: this.service }
+          ({ active }) => active
         ).filter((setting) => matchesSettingSearch(setting, this.searchQuery))
           .length;
       return (

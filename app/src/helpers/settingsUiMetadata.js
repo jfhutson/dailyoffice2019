@@ -79,21 +79,19 @@ export const SETTING_TABS = [
       {
         key: 'prayers',
         label: 'Canticles, creed & collects',
-        categories: ['Prayer'],
+        categories: ['Prayer', 'Litany'],
         names: [
           'canticle_rotation',
           'family-creed',
           'suffrages',
           'collects',
           'family_collect',
+          'national_holidays',
           'pandemic_prayers',
+          'mp_great_litany',
+          'ep_great_litany',
+          'great_litany_ending',
         ],
-      },
-      {
-        key: 'litany',
-        label: 'The Great Litany',
-        categories: ['Litany'],
-        names: ['mp_great_litany', 'ep_great_litany', 'great_litany_ending'],
       },
       {
         key: 'closing',
@@ -105,7 +103,7 @@ export const SETTING_TABS = [
         key: 'seasons',
         label: 'Seasons & saints',
         categories: ['Calendar'],
-        names: ['commemoration_info', 'o_antiphons', 'national_holidays'],
+        names: ['commemoration_info', 'o_antiphons'],
       },
       // The last group takes whatever no other does.
       { key: 'more', label: 'More options', names: [] },
@@ -455,12 +453,27 @@ export function buildSettingSearchText(setting) {
   return sanitizeHtml(pieces.join(' ')).toLowerCase();
 }
 
+// A row of several settings matches when any of them does.
 export function matchesSettingSearch(setting, query) {
   const normalizedQuery = asTrimmedString(query)?.toLowerCase();
   if (!normalizedQuery) {
     return true;
   }
-  return buildSettingSearchText(setting).includes(normalizedQuery);
+  return [setting, ...(setting.parts || [])].some((each) =>
+    buildSettingSearchText(each).includes(normalizedQuery)
+  );
+}
+
+/** The name of the choice the setting has now. */
+export function settingLabel(setting, value) {
+  const match = (setting.options || []).find((o) => o.value === value);
+  return match?.summary || match?.name || '';
+}
+
+export function isSettingChanged(setting, value) {
+  const first = (setting.options || [])[0];
+  const standard = setting.defaultValue ?? first?.value;
+  return Boolean(first) && value !== standard;
 }
 
 // Every choice from a list, by its names joined ("a-c"), or "off".
@@ -483,6 +496,8 @@ const MULTI_CHOICE_SETTINGS = {
   },
   // reading_length with family_readings (helpers/readingLengths.js).
   reading_lengths: everyChoice(['daily_office', 'family_prayer']),
+  // mp_great_litany with ep_great_litany (helpers/combinedSettings.js).
+  great_litany_offices: everyChoice(['morning_prayer', 'evening_prayer']),
 };
 
 // The boxes a value of the setting checks.

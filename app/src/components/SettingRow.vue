@@ -1,6 +1,13 @@
 <template>
-  <div class="setting-row" :class="{ 'is-open': open }">
+  <div class="setting-row" :class="{ 'is-open': open, 'is-part': part }">
+    <h3 v-if="part" :id="`${baseId}-toggle`" class="setting-row__part-title">
+      {{ setting.partTitle }}
+      <span v-if="saved" class="setting-row__saved">
+        <UiIcon name="check" /> Saved
+      </span>
+    </h3>
     <button
+      v-else
       :id="`${baseId}-toggle`"
       type="button"
       class="setting-row__summary"
@@ -36,7 +43,7 @@
     </button>
 
     <div
-      v-if="open"
+      v-if="open || part"
       :id="`${baseId}-panel`"
       class="setting-row__panel"
       role="region"
@@ -51,7 +58,7 @@
         {{ setting.helpShort }}
       </p>
       <p v-if="setting.note" class="setting-row__help">{{ setting.note }}</p>
-      <p v-if="setting.services" class="setting-row__services">
+      <p v-if="setting.services && !part" class="setting-row__services">
         Used in: {{ setting.services.join(' and ') }}
       </p>
 
@@ -66,7 +73,9 @@
         >
       </p>
 
+      <slot v-if="setting.parts" name="parts" />
       <div
+        v-else
         class="setting-options"
         :role="multiple ? 'group' : 'radiogroup'"
         :aria-label="setting.title"
@@ -119,7 +128,12 @@
 
 <script setup>
 import { computed, useId } from 'vue';
-import { isMultiChoice, settingChoices } from '@/helpers/settingsUiMetadata';
+import {
+  isMultiChoice,
+  isSettingChanged,
+  settingChoices,
+  settingLabel,
+} from '@/helpers/settingsUiMetadata';
 
 /*
   One setting on the Settings page. Closed, it shows the title and the
@@ -131,6 +145,9 @@ const props = defineProps({
   setting: { type: Object, required: true },
   value: { type: [String, Number, Boolean], default: null },
   open: { type: Boolean, default: false },
+  // A section of a row that shows several settings (its "parts" slot): always
+  // open, under a plain title.
+  part: { type: Boolean, default: false },
   saved: { type: Boolean, default: false },
   // Offline: the choices that would leave nothing downloaded to pray.
   offline: { type: Boolean, default: false },
@@ -143,12 +160,9 @@ const baseId = `setting-${useId()}`;
 const multiple = computed(() => isMultiChoice(props.setting));
 const choices = computed(() => settingChoices(props.setting, props.value));
 
-const currentLabel = computed(() => {
-  const match = (props.setting.options || []).find(
-    (o) => o.value === props.value
-  );
-  return match?.summary || match?.name || '';
-});
+const currentLabel = computed(
+  () => props.setting.summary ?? settingLabel(props.setting, props.value)
+);
 
 function isUnavailable(optionValue) {
   return (
@@ -167,11 +181,9 @@ const offlineLocked = computed(
     )
 );
 
-const isChanged = computed(() => {
-  const first = (props.setting.options || [])[0];
-  const standard = props.setting.defaultValue ?? first?.value;
-  return Boolean(first) && props.value !== standard;
-});
+const isChanged = computed(
+  () => props.setting.changed ?? isSettingChanged(props.setting, props.value)
+);
 </script>
 
 <style scoped>
@@ -280,6 +292,34 @@ const isChanged = computed(() => {
 .setting-row__panel {
   padding: var(--space-2) var(--space-4) var(--space-4);
   background-color: var(--paper-sunken);
+}
+
+/* A section of a row that shows several settings */
+.setting-row.is-part {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.setting-row.is-part > .setting-row__panel {
+  padding: 0;
+}
+
+.setting-row__part-title {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-md);
+  font-weight: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.setting-row__part-title .setting-row__saved {
+  font-size: var(--text-sm);
+  font-variant-caps: normal;
+  letter-spacing: normal;
 }
 
 .setting-row__description,
