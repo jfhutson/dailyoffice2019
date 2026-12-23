@@ -38,7 +38,11 @@ SETTINGS = [
         ),
         "options": [
             ("Off", "off", "The Rule is not read"),
-            ("Morning Prayer", "morning_prayer", "The day's portion at the end of Morning Prayer"),
+            (
+                "Morning Prayer",
+                "morning_prayer",
+                "The day's portion at the end of Morning Prayer, nearest its traditional place, after Prime",
+            ),
             ("Midday Prayer", "midday_prayer", "The day's portion at the end of Midday Prayer"),
             ("Evening Prayer", "evening_prayer", "The day's portion at the end of Evening Prayer"),
             ("Compline", "compline", "The day's portion at the end of Compline"),
