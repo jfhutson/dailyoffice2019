@@ -414,6 +414,10 @@ async function build() {
       woodcutFont,
       cover,
       readingFace,
+      // Black-letter mode always has them, as in the app.
+      redRubrics:
+        displayState.rubricStyle === 'red' ||
+        displayState.readingFont === 'blackletter',
     });
     book.value = {
       bytes,

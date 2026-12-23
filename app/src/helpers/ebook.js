@@ -506,6 +506,18 @@ function verseText(content) {
     .replace('*', ' *');
 }
 
+// The asterisk is not said, so it has a class of its own, for red rubrics.
+function verseNodes(doc, content) {
+  const text = verseText(content);
+  const at = text.indexOf('*');
+  if (at === -1) return signedText(doc, text);
+  return [
+    ...signedText(doc, text.slice(0, at)),
+    el(doc, 'span', { className: 'verse-asterisk', text: '*' }),
+    ...signedText(doc, text.slice(at + 1)),
+  ];
+}
+
 const INDENTS = {
   hangingIndent: 'hanging-indent',
   'hanging-indent': 'hanging-indent',
@@ -703,9 +715,18 @@ export function appendLines(
             })
           );
           break;
-        case 'citation':
-          body.append(el(doc, 'p', { className: 'citation', text: content }));
+        case 'citation': {
+          const p = el(doc, 'p', { className: 'citation' });
+          if (line.source_url) {
+            const link = el(doc, 'a', { text: content });
+            link.setAttribute('href', line.source_url);
+            p.append(link);
+          } else {
+            p.textContent = content;
+          }
+          body.append(p);
           break;
+        }
         case 'rubric':
           body.append(el(doc, 'p', { className: 'rubric', text: content }));
           break;
@@ -746,7 +767,7 @@ export function appendLines(
               ' '
             );
           }
-          const words = signedText(doc, verseText(content));
+          const words = verseNodes(doc, content);
           if (people) {
             const strong = el(doc, 'strong');
             strong.append(...words);
@@ -1068,6 +1089,17 @@ p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
 .my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
 `;
 
+/*
+  Red rubrics (a Display option), set upright, with everything else that is
+  not said: headings, psalm incipits, citations, verse numbers and the
+  asterisk in a psalm verse, as in the app's book.css.
+*/
+const RED_RUBRICS = `/* Red rubrics */
+p.rubric, p.rubric em, p.versicle .who { font-style: normal; }
+.office-title h1, h2, h3, p.citation, p.rubric, p.versicle .who, .verse-asterisk,
+sup, .versenum, .chapternum, .verse-num, .vnumVis { color: #a3201d; }
+`;
+
 function escapeXml(text) {
   return String(text)
     .replace(/&/g, '&amp;')
@@ -1320,6 +1352,8 @@ export function buildEpub({
   cover = null,
   // The reader's typeface (see loadReadingFace in ebookFonts.js), if any.
   readingFace = null,
+  // All that is not said in red, when the reader has red rubrics.
+  redRubrics = false,
 }) {
   const lang = LANGUAGE_CODES[language] || 'en';
   const id = uuid();
@@ -1356,6 +1390,7 @@ export function buildEpub({
       (initialsFont ? INITIALS_FONT_FACE : '') +
         STYLE +
         readingFaceCss(readingFace) +
+        (redRubrics ? RED_RUBRICS : '') +
         (woodcutFont ? WOODCUT_FONT_FACE : '')
     ),
     'OEBPS/title.xhtml': strToU8(

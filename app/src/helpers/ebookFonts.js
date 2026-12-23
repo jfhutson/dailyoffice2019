@@ -22,8 +22,8 @@
                  Adobe Caslon Pro installed uses it.
     garamond     EB Garamond (OFL).
     baskerville  Libre Baskerville (OFL).
-    blackletter  Grenze Gotisch (OFL), with red upright rubrics, as in the
-                 app's black-letter mode.
+    blackletter  Grenze Gotisch (OFL), always with red rubrics, as in the
+                 app (see RED_RUBRICS in ebook.js).
     sans         Source Sans 3 (OFL), after Gill Sans where the device has it.
     legible      Atkinson Hyperlegible Next (OFL).
 */
@@ -90,9 +90,6 @@ export const EBOOK_FACES = {
     credit: `Grenze Gotisch by Omnibus-Type, ${OFL}`,
     stack: "'Grenze Gotisch', Georgia, serif",
     variants: variants(gotisch400, null, gotisch700),
-    // As in the app's black-letter mode, which has no italic: rubrics red
-    // and upright.
-    css: 'p.rubric, p.rubric em { font-style: normal; color: #a3201d; }\n',
   },
   sans: {
     family: 'Source Sans 3',
@@ -161,7 +158,7 @@ export function woffToSfnt(woff) {
 }
 
 /*
-  The reader's face, ready for buildEpub: { family, stack, credit, css,
+  The reader's face, ready for buildEpub: { family, stack, credit,
   fonts: [{ href, weight, style, bytes, mediaType }] }. Fonts that don't load
   are left out (the book then names the face for devices that have it), and
   an unknown face gives null: the e-reader's own.
@@ -194,7 +191,6 @@ export async function loadReadingFace(value, fetch = window.fetch) {
     family: face.family,
     stack: face.stack,
     credit: face.credit,
-    css: face.css || '',
     fonts: fonts.filter(Boolean),
   };
 }
@@ -210,7 +206,6 @@ export function readingFaceCss(face) {
   return (
     (face.fonts.length ? `/* ${face.credit}. */\n` : '') +
     fontFaces.join('') +
-    `body, p.versicle span.who { font-family: ${face.stack}; }\n` +
-    face.css
+    `body, p.versicle span.who { font-family: ${face.stack}; }\n`
   );
 }

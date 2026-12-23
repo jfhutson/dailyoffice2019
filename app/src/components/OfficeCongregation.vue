@@ -14,26 +14,23 @@
     >
     <strong v-if="chant"
       ><ChantText :segments="chant" /><template v-if="asterisk"
-        >&nbsp;*</template
+        >&nbsp;<span class="verse-asterisk">*</span></template
       ></strong
     >
-    <strong v-else-if="signed"><SignedText :text="spoken" /></strong>
-    <strong v-else>{{
-      line.content.replace(' *', '*').replace('*', '&nbsp;*')
-    }}</strong>
+    <strong v-else><VerseText :content="shown" /></strong>
   </p>
 </template>
 
 <script>
 // @ is an alias to /src
 import ChantText from '@/components/ChantText.vue';
-import SignedText from '@/components/SignedText.vue';
+import VerseText from '@/components/VerseText.vue';
 import { displayState } from '@/helpers/displayPreferences';
 import { shownContent } from '@/helpers/signOfTheCross';
 
 export default {
   name: 'Office Congregation',
-  components: { ChantText, SignedText },
+  components: { ChantText, VerseText },
   // dropCap: this line opens a psalm, canticle, prayer… (see OfficeLines.vue);
   // woodcut: it opens a psalm, with a woodcut initial.
   props: ['line', 'dropCap', 'woodcut'],
@@ -46,12 +43,6 @@ export default {
     // has "Sign of the cross" on (helpers/signOfTheCross.js).
     shown() {
       return shownContent(this.line);
-    },
-    signed() {
-      return this.shown.includes('✠');
-    },
-    spoken() {
-      return this.shown.replace(' *', '*').replace('*', '\u00a0*');
     },
     asterisk() {
       return this.line.content.includes('*');

@@ -207,7 +207,8 @@
                   :segments="verse.chant.first_half"
                   :active="activeIndex(verse.number, 0)"
                 />
-                <template v-else>{{ verse.first_half }}</template> *
+                <template v-else>{{ verse.first_half }}</template
+                >&nbsp;<span class="verse-asterisk">*</span>
               </p>
               <p class="indent">
                 <ChantText
@@ -240,7 +241,9 @@
                   :class="{ 'drop-cap-number': verse.number === dropCapVerse }"
                   >{{ verse.number }}</sup
                 >
-                {{ verse.first_half_tle }} *
+                {{ verse.first_half_tle }}&nbsp;<span class="verse-asterisk"
+                  >*</span
+                >
               </p>
               <p class="indent">
                 {{ verse.second_half_tle }}

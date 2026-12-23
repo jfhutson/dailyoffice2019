@@ -8,6 +8,7 @@ import re
 import subprocess
 from collections import defaultdict
 from contextvars import ContextVar
+from itertools import groupby
 from urllib.parse import quote
 
 import mailchimp_marketing as MailchimpMarketing
@@ -46,7 +47,7 @@ from office import (
     midday_readings,
     response_cache,
 )
-from office.additional_readings import comment_on_lesson, rule_of_benedict_for
+from office.additional_readings import comment_on_lesson, rule_of_benedict_for, rule_source_url
 from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
@@ -1686,7 +1687,7 @@ class PatristicReading(Module):
             Line(f"A Reading from {comment['father']}", "subheading"),
             Line(f"A reading from {comment['father']}.", "speaker"),
             Line(comment["text"], "reader"),
-            Line(f"On {comment['citation']}", "citation"),
+            Line(f"On {comment['citation']}, from the Catena Aurea", "citation", source_url=comment["source_url"]),
         ]
 
 
@@ -1695,12 +1696,10 @@ class RuleOfBenedict(Module):
 
     def get_lines(self):
         lines = [Line("The Rule of St. Benedict", "heading")]
-        title = None
-        for portion in rule_of_benedict_for(self.office.date.date):
-            if portion["title"] != title:
-                title = portion["title"]
-                lines.append(Line(title, "subheading"))
-            lines.extend(Line(paragraph, "reader") for paragraph in portion["paragraphs"])
+        for title, portions in groupby(rule_of_benedict_for(self.office.date.date), key=lambda p: p["title"]):
+            lines.append(Line(title, "subheading"))
+            lines.extend(Line(paragraph, "reader") for portion in portions for paragraph in portion["paragraphs"])
+            lines.append(Line("Translated by Leonard J. Doyle", "citation", source_url=rule_source_url(title)))
         return lines
 
 

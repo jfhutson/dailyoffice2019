@@ -68,6 +68,10 @@ const END_OF_CHAPTER = 999;
 // The portion for February 24 in leap years; in other years it is read with
 // the one before it.
 const LEAP_YEAR_PORTION = 54;
+const ROMAN =
+  'i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx xxi xxii xxiii xxiv xxv xxvi xxvii xxviii'.split(
+    ' '
+  );
 
 export function serverHasSetting(available, name) {
   return (available || []).some(
@@ -154,6 +158,23 @@ export function gospelSpans(passage) {
   return { book: match[1], spans };
 }
 
+// As gospel_source_url in office/additional_readings.py.
+export function gospelSourceUrl(book, chapter) {
+  const part = {
+    Matthew: 'catena1/catena1.ii',
+    Mark: 'catena2/catena2.iii',
+  }[book];
+  return part
+    ? `https://ccel.org/ccel/aquinas/${part}.${ROMAN[chapter - 1]}.html`
+    : `https://isidore.co/aquinas/english/CA${book}.htm#${chapter}`;
+}
+
+// As rule_source_url in office/additional_readings.py.
+export function ruleSourceUrl(title) {
+  const anchor = title.split(':')[0].toLowerCase().replace(' ', '-');
+  return `https://www.gutenberg.org/cache/epub/50040/pg50040-images.html#${anchor}`;
+}
+
 // As comment_on_lesson in office/additional_readings.py.
 export function commentOnLesson(comments, passage, year) {
   const lesson = gospelSpans(passage);
@@ -215,7 +236,7 @@ function module(name, lines) {
   const safeName = name.toLowerCase().replace(/[^a-z]/g, '');
   return {
     name,
-    lines: lines.map(([content, lineType], index) => ({
+    lines: lines.map(([content, lineType, sourceUrl], index) => ({
       content,
       line_type: lineType,
       indented: false,
@@ -224,6 +245,7 @@ function module(name, lines) {
       audio_heading_content: null,
       silence_before: null,
       silence_after: null,
+      ...(sourceUrl && { source_url: sourceUrl }),
       id: `${safeName}_${index}_test-site`,
     })),
   };
@@ -234,20 +256,32 @@ export function fathersModule(comment) {
     [`A Reading from ${comment.father}`, 'subheading'],
     [`A reading from ${comment.father}.`, 'speaker'],
     [comment.text, 'reader'],
-    [`On ${comment.citation}`, 'citation'],
+    [
+      `On ${comment.citation}, from the Catena Aurea`,
+      'citation',
+      gospelSourceUrl(comment.book, comment.chapter),
+    ],
   ]);
 }
 
 export function ruleModule(portions) {
   const lines = [['The Rule of St. Benedict', 'heading']];
   let title = null;
+  const addSource = () =>
+    lines.push([
+      'Translated by Leonard J. Doyle',
+      'citation',
+      ruleSourceUrl(title),
+    ]);
   for (const portion of portions) {
     if (portion.title !== title) {
+      if (title) addSource();
       title = portion.title;
       lines.push([title, 'subheading']);
     }
     lines.push(...portion.paragraphs.map((text) => [text, 'reader']));
   }
+  addSource();
   return module('The Rule of St. Benedict', lines);
 }
 

@@ -27,6 +27,7 @@ test('makes and downloads a valid e-book', async ({ page }, testInfo) => {
   await page.addInitScript(() => {
     window.localStorage.setItem('CapacitorStorage.dropCaps', 'true');
     window.localStorage.setItem('CapacitorStorage.signOfTheCross', 'true');
+    window.localStorage.setItem('CapacitorStorage.rubricStyle', 'red');
   });
   await page.goto('/ebook');
   await page.getByRole('button', { name: 'Make the e-book' }).click();

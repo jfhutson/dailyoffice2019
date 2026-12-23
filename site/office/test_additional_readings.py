@@ -78,6 +78,22 @@ class CommentTests(SimpleTestCase):
                 self.assertEqual(comment["text"].count("“"), comment["text"].count("”"))
 
 
+class SourceTests(SimpleTestCase):
+    def test_each_gospel_links_to_the_chapter(self):
+        for book, chapter, end in (
+            ("Matthew", 28, "catena1/catena1.ii.xxviii.html"),
+            ("Mark", 9, "catena2/catena2.iii.ix.html"),
+            ("Luke", 24, "CALuke.htm#24"),
+            ("John", 1, "CAJohn.htm#1"),
+        ):
+            with self.subTest(book=book):
+                self.assertTrue(readings.gospel_source_url(book, chapter).endswith(end))
+
+    def test_the_rule_links_to_the_prologue_or_the_chapter(self):
+        self.assertTrue(readings.rule_source_url("Prologue").endswith("#prologue"))
+        self.assertTrue(readings.rule_source_url("Chapter 7: On Humility").endswith("#chapter-7"))
+
+
 class RuleTests(SimpleTestCase):
     def portions(self, *date):
         return readings.rule_of_benedict_for(datetime.date(*date))
@@ -142,7 +158,13 @@ class OfficeTests(SimpleTestCase):
         lines = index.PatristicReading(instance, Lesson(instance, "Luke 6:12-16")).json["lines"]
         self.assertEqual([line["line_type"] for line in lines], ["subheading", "speaker", "reader", "citation"])
         self.assertEqual(lines[0]["content"], "A Reading from St. John Chrysostom")
-        self.assertEqual(lines[-1]["content"], "On Luke 6:12-16")
+        self.assertEqual(lines[-1]["content"], "On Luke 6:12-16, from the Catena Aurea")
+        self.assertEqual(lines[-1]["source_url"], "https://isidore.co/aquinas/english/CALuke.htm#6")
+
+    def test_the_rule_ends_with_a_link_to_its_chapter(self):
+        lines = index.RuleOfBenedict(office(date=datetime.date(2026, 2, 23))).json["lines"]
+        self.assertEqual([line["line_type"] for line in lines].count("citation"), 1)
+        self.assertRegex(lines[-1]["source_url"], r"pg50040-images\.html#chapter-\d+$")
 
 
 class SettingTests(TestCase):
