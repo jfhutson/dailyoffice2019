@@ -216,6 +216,27 @@ describe('office pages', () => {
     expect(doc.body.textContent).not.toContain('audio only');
   });
 
+  it('links a citation that has a source', () => {
+    const source_url = 'https://isidore.co/aquinas/english/CALuke.htm#6';
+    const lines = [
+      { content: 'On Luke 6:12-16', line_type: 'citation', source_url },
+      { content: 'MATTHEW 3:2', line_type: 'citation' },
+    ];
+    const page = officePage(
+      { ...MP, date: new Date(2026, 11, 21) },
+      {
+        ...OFFICE,
+        modules: [{ name: 'Reading from the Fathers', lines }],
+      }
+    );
+    const [linked, plain] = parseXhtml(page.xhtml).querySelectorAll(
+      'p.citation'
+    );
+    expect(linked.querySelector('a').getAttribute('href')).toBe(source_url);
+    expect(linked.textContent).toBe('On Luke 6:12-16');
+    expect(plain.innerHTML).toBe('MATTHEW 3:2');
+  });
+
   it('names the evening feast in the evening offices', () => {
     const page = officePage(
       {

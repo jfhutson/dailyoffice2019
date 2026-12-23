@@ -202,8 +202,11 @@ describe('the office', () => {
       'A Reading from St. John Chrysostom',
       'A reading from St. John Chrysostom.',
       expect.stringContaining('Rise then you also at night time.'),
-      'On Luke 6:12-16',
+      'On Luke 6:12-16, from the Catena Aurea',
     ]);
+    expect(gospel[2].lines.at(-1).source_url).toBe(
+      'https://isidore.co/aquinas/english/CALuke.htm#6'
+    );
     const epistle = await withAdditionalReadings(office('Romans 8'), settings);
     expect(names(epistle)).toEqual(names(office('Romans 8')));
   });
@@ -218,6 +221,11 @@ describe('the office', () => {
     expect(chosen.at(-1).lines[1].content).toBe(
       'Chapter 65: On the Prior of the Monastery'
     );
+    expect(chosen.at(-1).lines.at(-1)).toMatchObject({
+      line_type: 'citation',
+      source_url:
+        'https://www.gutenberg.org/cache/epub/50040/pg50040-images.html#chapter-65',
+    });
     expect(
       await withAdditionalReadings(office('Romans 8'), context(settings))
     ).toBeNull();
