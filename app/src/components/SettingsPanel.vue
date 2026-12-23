@@ -34,9 +34,10 @@
 import SettingRow from '@/components/SettingRow.vue';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import {
-  FAMILY_PRAYER,
+  ALL_SERVICES,
   SETTING_TABS,
   createNormalizedApiSetting,
+  isUsedIn,
   matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
 import { withReadingLengths } from '@/helpers/readingLengths';
@@ -59,10 +60,10 @@ export default {
       type: String,
       required: true,
     },
-    // Only the settings Family Prayer uses, its own and those it shares.
-    familyOnly: {
-      type: Boolean,
-      default: false,
+    // Only the settings this service uses, its own and those it shares.
+    service: {
+      type: String,
+      default: ALL_SERVICES,
     },
     searchQuery: {
       type: String,
@@ -113,13 +114,13 @@ export default {
       return withReadingLengths(settings, {
         values: this.$store.state.settings,
         save: (changes) => this.persistSettings(changes),
-        familyOnly: this.familyOnly,
+        service: this.service,
       });
     },
     filteredSettings() {
       return this.normalizedSettings.filter(
         (setting) =>
-          (!this.familyOnly || setting.services.includes(FAMILY_PRAYER)) &&
+          isUsedIn(setting, this.service) &&
           matchesSettingSearch(setting, this.searchQuery)
       );
     },

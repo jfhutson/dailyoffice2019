@@ -7,18 +7,26 @@
   The value of the joined setting is the services checked ("daily_office-
   family_prayer"), or "off" (MULTI_CHOICE_SETTINGS in settingsUiMetadata.js).
 */
-import { settingBoxes } from '@/helpers/settingsUiMetadata';
+import {
+  ALL_SERVICES,
+  DAILY_OFFICE,
+  FAMILY_PRAYER,
+  isUsedIn,
+  settingBoxes,
+} from '@/helpers/settingsUiMetadata';
 
 const SERVICES = [
   [
     'daily_office',
     'Morning & Evening Prayer',
     'The suggested abbreviations of the lessons, where there are any.',
+    DAILY_OFFICE,
   ],
   [
     'family_prayer',
     'Family Prayer',
     'A verse or two for the time of day, in place of one of the day’s lessons.',
+    FAMILY_PRAYER,
   ],
 ];
 
@@ -43,7 +51,7 @@ function summary(names) {
 }
 
 // A choice for each set of services: those of one service are the checkboxes.
-function options(familyOnly) {
+function options(shownFor) {
   return SERVICES.reduce(
     (sets, service) => [...sets, ...sets.map((set) => [...set, service])],
     [[]]
@@ -52,16 +60,21 @@ function options(familyOnly) {
     name: set.length === 1 ? set[0][1] : '',
     description: set.length === 1 ? set[0][2] : '',
     summary: summary(set.map(([, name]) => name)),
-    hidden: familyOnly && set[0]?.[0] !== 'family_prayer',
+    hidden: set.some(
+      ([, , , service]) => !isUsedIn({ services: [service] }, shownFor)
+    ),
   }));
 }
 
 /*
   The settings with those two joined, when both are there. `values` are the
-  reader's; `save` takes the new values of the two settings. With familyOnly,
-  only that checkbox shows.
+  reader's; `save` takes the new values of the two settings. With a
+  service, only its checkbox shows.
 */
-export function withReadingLengths(settings, { values, save, familyOnly }) {
+export function withReadingLengths(
+  settings,
+  { values, save, service = ALL_SERVICES }
+) {
   const length = settings.find(({ name }) => name === 'reading_length');
   const family = settings.find(({ name }) => name === 'family_readings');
   if (!length || !family) return settings;
@@ -75,7 +88,7 @@ export function withReadingLengths(settings, { values, save, familyOnly }) {
     description:
       'Choose where you want shorter readings; the others are read in full. The readings the Prayer Book prints in Midday Prayer and Compline are short already.',
     keywords: [...length.keywords, ...family.keywords, 'brief', 'shorter'],
-    options: options(familyOnly),
+    options: options(service),
     active: joinedValue(valueOf(length), valueOf(family)),
     defaultValue: joinedValue(length.options[0].value, family.options[0].value),
     joins: savedValues,
