@@ -39,6 +39,7 @@ import {
   createNormalizedApiSetting,
   matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
+import { withReadingLengths } from '@/helpers/readingLengths';
 import { toast } from '@/ui/feedback';
 import { DynamicStorage } from '@/helpers/storage';
 import { canPrayOfflineWith, network } from '@/offline';
@@ -99,15 +100,21 @@ export default {
     normalizedSettings() {
       // Those kept on this device are the reader's own, not part of a copy.
       const deviceSettings = this.values ? [] : DEVICE_SETTINGS;
-      return [...(this.availableSettings || []), ...deviceSettings]
+      const settings = [...(this.availableSettings || []), ...deviceSettings]
         .map((setting) =>
           createNormalizedApiSetting(
             setting,
             setting.save ??
-              ((value) => this.persistSettingChange(setting.name, value))
+              ((value) => this.persistSettings({ [setting.name]: value }))
           )
         )
         .filter((setting) => setting.tab === this.tab);
+      if (this.values) return settings;
+      return withReadingLengths(settings, {
+        values: this.$store.state.settings,
+        save: (changes) => this.persistSettings(changes),
+        familyOnly: this.familyOnly,
+      });
     },
     filteredSettings() {
       return this.normalizedSettings.filter(
@@ -188,16 +195,19 @@ export default {
       for (const setting of apiSettings) {
         locked[setting.name] = (setting.options || [])
           .map((option) => option.value)
-          .filter((value) => value !== current[setting.name]);
+          .filter((value) => value !== this.getActiveSettingValue(setting));
       }
       this.offlineUnavailable = locked;
       const result = {};
       for (const setting of apiSettings) {
         const unavailable = [];
         for (const option of setting.options || []) {
-          if (option.value === current[setting.name]) continue;
+          if (option.value === this.getActiveSettingValue(setting)) continue;
+          const changes = setting.joins?.(option.value) ?? {
+            [setting.name]: option.value,
+          };
           const ok = await canPrayOfflineWith(
-            { ...current, [setting.name]: option.value },
+            { ...current, ...changes },
             extraCollects
           );
           if (!ok) unavailable.push(option.value);
@@ -207,13 +217,12 @@ export default {
       if (run !== this.offlineMeasureRun || !this.offlineEditing) return;
       this.offlineUnavailable = result;
     },
-    async persistSettingChange(settingName, value) {
+    async persistSettings(changes) {
       const currentSettings = this.$store.state.settings || {};
-      const updatedSettings = {
+      await this.$store.dispatch('saveSettings', {
         ...currentSettings,
-        [settingName]: value,
-      };
-      await this.$store.dispatch('saveSettings', updatedSettings);
+        ...changes,
+      });
     },
     getActiveSettingValue(setting) {
       if (this.values) {

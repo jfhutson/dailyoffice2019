@@ -167,6 +167,7 @@ import SettingsPanel from '@/components/SettingsPanel.vue';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
+import { withReadingLengths } from '@/helpers/readingLengths';
 import {
   FAMILY_PRAYER,
   SETTING_TABS,
@@ -293,9 +294,13 @@ export default {
     // While searching, the other tabs that also have matches.
     otherTabMatches() {
       const countFor = (tab) =>
-        settingsOf(tab, this.availableSettings, this.familyOnly).filter(
-          ({ normalized }) => matchesSettingSearch(normalized, this.searchQuery)
-        ).length;
+        withReadingLengths(
+          settingsOf(tab, this.availableSettings, this.familyOnly).map(
+            ({ normalized }) => normalized
+          ),
+          { familyOnly: this.familyOnly }
+        ).filter((setting) => matchesSettingSearch(setting, this.searchQuery))
+          .length;
       return (
         TABS.map((tab) => ({
           ...tab,

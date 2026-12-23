@@ -465,6 +465,12 @@ export function matchesSettingSearch(setting, query) {
   list. The setting still holds a single value; each is listed here with the
   boxes it checks. The boxes are the options that check just one.
 */
+// Every choice from a list, by its names joined ("a-c"), or "off".
+const everyChoice = (names) =>
+  names
+    .reduce((sets, name) => [...sets, ...sets.map((s) => [...s, name])], [[]])
+    .reduce((all, set) => ({ ...all, [set.join('-') || 'off']: set }), {});
+
 const MULTI_CHOICE_SETTINGS = {
   daily_examen: {
     off: [],
@@ -472,7 +478,24 @@ const MULTI_CHOICE_SETTINGS = {
     compline: ['compline'],
     both: ['evening_prayer', 'compline'],
   },
+  reading_length: {
+    full: [],
+    morning_prayer: ['morning_prayer'],
+    evening_prayer: ['evening_prayer'],
+    abbreviated: ['morning_prayer', 'evening_prayer'],
+  },
+  // reading_length with family_readings (helpers/readingLengths.js).
+  reading_lengths: everyChoice([
+    'morning_prayer',
+    'evening_prayer',
+    'family_prayer',
+  ]),
 };
+
+// The boxes a value of the setting checks.
+export function settingBoxes(settingName, value) {
+  return MULTI_CHOICE_SETTINGS[settingName]?.[value] || [];
+}
 
 export function isMultiChoice(setting) {
   return Boolean(MULTI_CHOICE_SETTINGS[setting.name]);
@@ -495,7 +518,9 @@ export function settingChoices(setting, value) {
   }
   const checked = boxesByValue[value] || [];
   return options
-    .filter(({ value: box }) => boxesByValue[box]?.length === 1)
+    .filter(
+      ({ value: box, hidden }) => !hidden && boxesByValue[box]?.length === 1
+    )
     .map((option) => {
       const selected = checked.includes(option.value);
       const after = selected
