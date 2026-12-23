@@ -18,7 +18,7 @@ const SETTINGS = [
     name: FATHERS,
     title: 'Readings from the Church Fathers',
     description:
-      'Follow a Gospel lesson at Morning or Evening Prayer with a short comment on it by one of the Church Fathers, from the Catena Aurea. The comments are in English.',
+      'Follow a Gospel lesson at Morning or Evening Prayer with a short comment on it by one of the Church Fathers, from the Catena Aurea of St. Thomas Aquinas (<a href="https://ccel.org/ccel/aquinas/catena1" target="_blank" rel="noopener noreferrer">Matthew</a>, <a href="https://ccel.org/ccel/aquinas/catena2" target="_blank" rel="noopener noreferrer">Mark</a>, <a href="https://isidore.co/aquinas/english/CALuke.htm" target="_blank" rel="noopener noreferrer">Luke</a>, <a href="https://isidore.co/aquinas/english/CAJohn.htm" target="_blank" rel="noopener noreferrer">John</a>). The comments are in English.',
     priority: 225,
     keywords: [
       'patristic',
@@ -36,7 +36,7 @@ const SETTINGS = [
     name: RULE,
     title: 'Rule of St. Benedict',
     description:
-      "Read the day's portion of the Rule of St. Benedict at the end of one of the offices. The whole Rule is read three times a year, by the traditional monastic calendar. The text is in English.",
+      'Read the day\'s portion of the Rule of St. Benedict at the end of one of the offices. The whole Rule is read three times a year, by the traditional monastic calendar. The text is in English, in <a href="https://www.gutenberg.org/ebooks/50040" target="_blank" rel="noopener noreferrer">Leonard J. Doyle’s translation</a>.',
     priority: 226,
     keywords: ['benedict', 'benedictine', 'oblate', 'monastic', 'rule'],
     options: [
