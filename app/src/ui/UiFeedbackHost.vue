@@ -35,6 +35,14 @@
           >
             {{ item.link.label }}
           </button>
+          <button
+            v-if="item.undo"
+            type="button"
+            class="ui-toast__link ui-toast__action"
+            @click="runUndo(item)"
+          >
+            Undo
+          </button>
         </div>
         <button
           type="button"
@@ -87,6 +95,11 @@ const ICONS = {
 function runAction(item) {
   dismissToast(item.id);
   item.link.action();
+}
+
+function runUndo(item) {
+  dismissToast(item.id);
+  item.undo();
 }
 
 function iconFor(tone) {
@@ -161,6 +174,10 @@ function answer(value) {
 .ui-toast__link {
   display: inline-block;
   margin-top: var(--space-1);
+}
+
+.ui-toast__link + .ui-toast__link {
+  margin-left: var(--space-4);
 }
 
 .ui-toast__action {

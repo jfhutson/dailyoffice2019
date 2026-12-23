@@ -11,7 +11,8 @@
       <h3 class="sheet-block__title"><UiIcon name="link" /> Share link</h3>
       <p class="sheet-block__text">
         Anyone who opens this link — in a text, an email, or a chat — has their
-        settings matched to yours. Adjust what it carries on the
+        settings matched to yours, and can undo it. Adjust what it carries on
+        the
         <router-link to="/settings" @click="panels.share = false"
           >Settings</router-link
         >

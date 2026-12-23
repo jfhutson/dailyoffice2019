@@ -8,6 +8,7 @@
     toast.success('Saved')
     toast.warning({ title: 'Heads up', message: '…', link: { to: '/settings', label: 'Review' } })
     toast.info({ title: 'Update ready', link: { label: 'Reload', action: () => location.reload() } })
+    toast.success({ title: 'Settings applied', undo: () => restore() })
     if (await confirm({ title: 'Hide audio?', message: '…', confirmText: 'Hide' })) { … }
 */
 import { reactive } from 'vue';
@@ -27,6 +28,8 @@ function normalize(input, tone) {
     title: options.title || '',
     message: options.message || '',
     link: options.link || null,
+    // Called by an Undo button beside the link
+    undo: options.undo || null,
     // 0 keeps the toast until it is dismissed
     duration: options.duration ?? (tone === 'error' ? 7000 : 4500),
   };

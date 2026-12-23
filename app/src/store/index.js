@@ -25,7 +25,11 @@ export default createStore({
         )
         .catch(() => {});
     },
-    async initializeSettings({ state, commit }) {
+    async initializeSettings({ state, commit, dispatch }) {
+      // What a share link replaces, so that the reader can undo it.
+      const own = {};
+      let ownCollects = null;
+      let collectsReplaced = false;
       const initializeAdditionalCollects = async () => {
         let isSetting = false;
         const offices = {
@@ -42,7 +46,11 @@ export default createStore({
           }
         }
         if (isSetting) {
-          await DynamicStorage.setItem('extraCollects', JSON.stringify(result));
+          const linked = JSON.stringify(result);
+          ownCollects = await DynamicStorage.getItem('extraCollects');
+          collectsReplaced = ownCollects !== linked;
+          applied = true;
+          await DynamicStorage.setItem('extraCollects', linked);
         }
       };
       const availableSettings = state.availableSettings;
@@ -59,6 +67,7 @@ export default createStore({
           const value = availableSetting['options'][0]['value'];
           const setting_string_order = availableSetting['setting_string_order'];
           const options = availableSetting['options'];
+          own[key] = settings[key] ?? value;
           if (router.currentRoute._value.query[key]) {
             applied = true;
             settings[key] = router.currentRoute._value.query[key];
@@ -129,9 +138,26 @@ export default createStore({
         });
       }
       if (applied) {
+        const replaced = Object.keys(own).filter(
+          (key) => settings[key] !== own[key]
+        );
+        const undo = async () => {
+          // Only what the link replaced: a setting changed since is kept.
+          const restored = { ...state.settings };
+          replaced.forEach((key) => (restored[key] = own[key]));
+          await dispatch('saveSettings', restored);
+          if (collectsReplaced && ownCollects) {
+            await DynamicStorage.setItem('extraCollects', ownCollects);
+          } else if (collectsReplaced) {
+            await DynamicStorage.deleteItem('extraCollects');
+          }
+          // The page was built with the link's settings.
+          window.location.reload();
+        };
         toast.success({
           title: 'Settings applied from the share link',
           link: { to: '/settings', label: 'Review your settings' },
+          undo: replaced.length || collectsReplaced ? undo : null,
           duration: 0,
         });
       }
