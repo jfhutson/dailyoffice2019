@@ -48,6 +48,7 @@
 import SettingRow from '@/components/SettingRow.vue';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import {
+  FAMILY_PRAYER,
   NESTED_SETTINGS,
   SETTING_TABS,
   createNormalizedApiSetting,
@@ -56,6 +57,7 @@ import {
   shownValue,
   withShownOptions,
 } from '@/helpers/settingsUiMetadata';
+import { withReadingLengths } from '@/helpers/readingLengths';
 import { toast } from '@/ui/feedback';
 import { DynamicStorage } from '@/helpers/storage';
 import { canPrayOfflineWith, network } from '@/offline';
@@ -75,6 +77,11 @@ export default {
     tab: {
       type: String,
       required: true,
+    },
+    // Only the settings Family Prayer uses, its own and those it shares.
+    familyOnly: {
+      type: Boolean,
+      default: false,
     },
     searchQuery: {
       type: String,
@@ -112,15 +119,21 @@ export default {
     normalizedSettings() {
       // Those kept on this device are the reader's own, not part of a copy.
       const deviceSettings = this.values ? [] : DEVICE_SETTINGS;
-      return [...(this.availableSettings || []), ...deviceSettings]
+      const settings = [...(this.availableSettings || []), ...deviceSettings]
         .map((setting) =>
           createNormalizedApiSetting(
             setting,
             setting.save ??
-              ((value) => this.persistSettingChange(setting.name, value))
+              ((value) => this.persistSettings({ [setting.name]: value }))
           )
         )
         .filter((setting) => setting.tab === this.tab);
+      if (this.values) return settings;
+      return withReadingLengths(settings, {
+        values: this.$store.state.settings,
+        save: (changes) => this.persistSettings(changes),
+        familyOnly: this.familyOnly,
+      });
     },
     // The value of every setting as chosen now, for the settings that only
     // show after another choice (isSettingShown).
@@ -139,6 +152,7 @@ export default {
         .filter(
           (setting) =>
             !NESTED_SETTINGS[setting.name] &&
+            (!this.familyOnly || setting.services.includes(FAMILY_PRAYER)) &&
             isSettingShown(setting, this.activeValues) &&
             [setting, ...this.settingsWithin(setting)].some((each) =>
               matchesSettingSearch(each, this.searchQuery)
@@ -228,7 +242,7 @@ export default {
       for (const setting of apiSettings) {
         locked[setting.name] = (setting.options || [])
           .map((option) => option.value)
-          .filter((value) => value !== current[setting.name]);
+          .filter((value) => value !== this.getActiveSettingValue(setting));
       }
       this.offlineUnavailable = locked;
       const alternates = await keptAlternates();
@@ -236,9 +250,12 @@ export default {
       for (const setting of apiSettings) {
         const unavailable = [];
         for (const option of setting.options || []) {
-          if (option.value === current[setting.name]) continue;
+          if (option.value === this.getActiveSettingValue(setting)) continue;
+          const changes = setting.joins?.(option.value) ?? {
+            [setting.name]: option.value,
+          };
           const ok = await canPrayOfflineWith(
-            { ...current, [setting.name]: option.value },
+            { ...current, ...changes },
             extraCollects,
             alternates
           );
@@ -249,13 +266,12 @@ export default {
       if (run !== this.offlineMeasureRun || !this.offlineEditing) return;
       this.offlineUnavailable = result;
     },
-    async persistSettingChange(settingName, value) {
+    async persistSettings(changes) {
       const currentSettings = this.$store.state.settings || {};
-      const updatedSettings = {
+      await this.$store.dispatch('saveSettings', {
         ...currentSettings,
-        [settingName]: value,
-      };
-      await this.$store.dispatch('saveSettings', updatedSettings);
+        ...changes,
+      });
     },
     getActiveSettingValue(setting) {
       if (this.values) {

@@ -5,6 +5,7 @@
   their addresses here.
 */
 
+import { withOfficeLength } from '@/helpers/readingLengthFallback';
 import { isoDate } from './keys';
 
 export function apiUrl(path) {
@@ -70,7 +71,8 @@ export function officeUrl({
     apiUrl(`${serviceType}/${office}/`) +
     apiDate(date) +
     '?' +
-    settingsQuery(withDefaultTranslation(settings)) +
+    // TEST SITE ONLY: withOfficeLength (helpers/readingLengthFallback.js).
+    settingsQuery(withOfficeLength(withDefaultTranslation(settings), office)) +
     '&extra_collects=' +
     extraCollectsFor(serviceType, office, extraCollects) +
     alternatesQuery('&', alternates, date)

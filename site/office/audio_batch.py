@@ -56,6 +56,7 @@ BASE_SETTINGS = {
     "rule_of_benedict_office": "morning_prayer",
     "canticle_rotation": "1979",
     "psalm_style": "whole_verse",
+    "gloria_patri": "last",
     "lectionary": "daily-office-readings",
     "confession": "long-on-fast",
     "absolution": "lay",
@@ -114,6 +115,7 @@ VARIATIONS = [
     {"daily_examen": "both"},
     {"saint_aelfric_customary": "on"},
     {"saint_aelfric_customary": "on", "aelfric_occasional_prayers": "on"},
+    {"gloria_patri": "each"},
 ]
 
 

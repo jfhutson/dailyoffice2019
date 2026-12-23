@@ -16,14 +16,14 @@ DESCRIPTION = (
     "Follow the "
     + LINK
     + " where the Prayer Book leaves a choice and no other setting covers it. Its canticles, Venite and "
-    "antiphons, and ending of the Great Litany are choices under those settings."
+    "antiphons, ending of the Great Litany, and Gloria Patri after each psalm are choices under those settings."
 )
 OPTIONS = [
     ("Off", "off", "Each office as the Prayer Book and the other settings have it"),
     (
         "On",
         "on",
-        "At Morning and Evening Prayer, opening sentences by the day and season, the Gloria Patri after each psalm, "
+        "At Morning and Evening Prayer, opening sentences by the day and season, "
         "and the Prayer for Mission by the day of the week; at Morning Prayer, the Athanasian Creed on the feasts "
         "that keep it; at Midday Prayer, one collect by the day of the week; at Compline, its weekly rotation of "
         "psalms, readings and collects",

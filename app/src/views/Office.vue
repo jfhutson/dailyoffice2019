@@ -176,6 +176,8 @@ import { withDailyExamen } from '@/helpers/dailyExamenFallback';
 import { withAelfricCustomary } from '@/helpers/aelfricCustomaryFallback';
 import { withAdditionalReadings } from '@/helpers/additionalReadingsFallback';
 import { withFeastChoice } from '@/helpers/feastChoiceFallback';
+import { withGloriaPatri } from '@/helpers/gloriaPatriFallback';
+import { withEucharistLessons } from '@/helpers/readingLengthFallback';
 import { withOtherIntercessions } from '@/helpers/otherIntercessionsFallback';
 // @ is an alias to /src
 import { defineAsyncComponent } from 'vue';
@@ -471,23 +473,29 @@ export default {
         const kept = await getKept(this.$http, (alternates) =>
           this.officeUrlKeeping(alternates)
         );
-        // TEST SITE ONLY (helpers/feastChoiceFallback.js).
+        // TEST SITE ONLY (helpers/feastChoiceFallback.js,
+        // helpers/readingLengthFallback.js).
+        const context = {
+          office: this.serviceType === 'office' ? this.office : null,
+          date: this.calendarDate,
+          settings,
+          apiUrl: import.meta.env.VITE_API_URL,
+          available: this.$store.state.availableSettings,
+          get: (url) => this.$http.get(url),
+          officeUrl: (date, changed = {}) =>
+            officeUrl({
+              serviceType: this.serviceType,
+              office: this.office,
+              date,
+              settings: { ...settings, ...changed },
+              extraCollects: this.extraCollects,
+            }),
+        };
         data = {
-          data: await withFeastChoice(kept.response.data, {
-            office: this.serviceType === 'office' ? this.office : null,
-            date: this.calendarDate,
-            settings,
-            apiUrl: import.meta.env.VITE_API_URL,
-            get: (url) => this.$http.get(url),
-            officeUrl: (date, changed = {}) =>
-              officeUrl({
-                serviceType: this.serviceType,
-                office: this.office,
-                date,
-                settings: { ...settings, ...changed },
-                extraCollects: this.extraCollects,
-              }),
-          }),
+          data: await withFeastChoice(
+            await withEucharistLessons(kept.response.data, context),
+            context
+          ),
         };
         office_url = kept.url;
       } catch (error) {
@@ -554,6 +562,12 @@ export default {
               modules || data.data.modules,
               lectionaryContext
             )) || modules
+        )
+        // helpers/gloriaPatriFallback.js
+        .then(
+          (modules) =>
+            withGloriaPatri(modules || data.data.modules, lectionaryContext) ||
+            modules
         )
         // helpers/additionalReadingsFallback.js
         .then(
