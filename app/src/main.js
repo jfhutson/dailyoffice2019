@@ -16,6 +16,7 @@ import { loadDisplayPreferences } from './helpers/displayPreferences';
 import { loadDiscovery } from './helpers/discovery';
 import { watchFold } from './helpers/fold';
 import { takeBookViewQuery, takePanelQuery } from './helpers/panels';
+import { installReminders } from './helpers/reminders';
 import { installVoiceLaunch, takeAutoplayQuery } from './helpers/voice';
 import { createGtag, event } from 'vue-gtag';
 import { FirebaseAnalytics } from '@capacitor-firebase/analytics';
@@ -237,6 +238,8 @@ const bootstrap = async () => {
   app.mount('#app');
   // Pages that voice assistants and shortcuts open the app at.
   installVoiceLaunch(router);
+  // The office a tapped prayer reminder is for.
+  installReminders(router);
 };
 
 // The native apps keep the cover-art splash up until the first page renders

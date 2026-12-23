@@ -15,6 +15,11 @@ const config: CapacitorConfig = {
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,
     },
+    // Prayer reminders (src/helpers/reminders.js): Android's status bar icon.
+    LocalNotifications: {
+      smallIcon: 'ic_stat_reminder',
+      iconColor: '#8c1d22',
+    },
   },
 };
 

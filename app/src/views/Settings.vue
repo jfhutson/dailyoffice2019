@@ -45,6 +45,20 @@
         <UiIcon name="chevron-right" class="settings-offline-card__chevron" />
       </button>
 
+      <button
+        v-if="hasReminders"
+        type="button"
+        class="settings-offline-card"
+        @click="openPanel('reminders')"
+      >
+        <UiIcon name="bell" class="settings-offline-card__icon" />
+        <span class="settings-offline-card__copy">
+          <span class="settings-offline-card__title">Prayer reminders</span>
+          <span class="settings-offline-card__text">{{ reminderSummary }}</span>
+        </span>
+        <UiIcon name="chevron-right" class="settings-offline-card__chevron" />
+      </button>
+
       <div class="settings-search">
         <label for="settings-search" class="visually-hidden">
           Search settings
@@ -155,6 +169,7 @@ import Loading from '@/components/Loading.vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
+import { reminderSummary, remindersAvailable } from '@/helpers/reminders';
 import {
   createNormalizedApiSetting,
   matchesSettingSearch,
@@ -201,6 +216,7 @@ export default {
   data() {
     return {
       network,
+      hasReminders: remindersAvailable(),
       now: Date.now(),
       availableSettings: null,
       loading: true,
@@ -239,6 +255,7 @@ export default {
       }
       return `Keeps ${days} days ahead on this device.`;
     },
+    reminderSummary,
     openTabLabel() {
       if (this.openTab === 'display') return 'Display';
       return this.openTab === 'family' ? 'Family Prayer' : 'Daily Office';
@@ -441,7 +458,7 @@ export default {
   opacity: 0;
 }
 
-/* The Offline panel, from Settings */
+/* The Offline and Prayer reminders panels, from Settings */
 .settings-offline-card {
   display: flex;
   align-items: center;

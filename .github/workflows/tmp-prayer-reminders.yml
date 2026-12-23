@@ -1,0 +1,130 @@
+# TEMPORARY: checks the prayer-reminders branch on GitHub's machines. Lives only on
+# tmp-prayer-reminders-ci, never on the feature branch.
+name: Check prayer reminders (temporary)
+
+on:
+  push:
+    branches:
+      - tmp-prayer-reminders-ci
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tmp-prayer-reminders
+  cancel-in-progress: true
+
+env:
+  CYPRESS_INSTALL_BINARY: 0
+  PLUGIN: '@capacitor/local-notifications@^8.3.2'
+
+defaults:
+  run:
+    shell: bash
+    working-directory: app
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: app/.nvmrc
+      - run: npm install --no-audit --no-fund "$PLUGIN"
+      - name: Format and lint the files this branch changes
+        run: >
+          npx eslint --fix src/App.vue src/main.js src/components/AppMenu.vue
+          src/components/RemindersPanel.vue src/helpers/panels.js src/helpers/reminders.js
+          src/ui/iconData.js src/views/Settings.vue tests/unit/reminders.spec.js
+      - name: Keep the lock file and formatting changes
+        if: always()
+        run: |
+          git diff > "$RUNNER_TEMP/changes.patch"
+          git diff --stat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: changes
+          path: ${{ runner.temp }}/changes.patch
+      - name: New tests
+        if: always()
+        run: npx vitest run tests/unit/reminders.spec.js
+      - name: All unit tests
+        if: always()
+        run: npx vitest run
+      - name: Lint everything
+        if: always()
+        run: npm run lint
+      - name: Typecheck
+        if: always()
+        run: npm run typecheck
+      - name: Capacitor configuration
+        if: always()
+        run: npm run test:config
+      - name: Build
+        if: always()
+        run: npm run build
+      - name: Screenshots
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/shots"
+          cp ../.github/tmp-reminders-shots.mjs "$RUNNER_TEMP/shots/"
+          (npx vite preview --port 5190 --strictPort > "$RUNNER_TEMP/preview.log" 2>&1 &)
+          cd "$RUNNER_TEMP/shots"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium
+          node tmp-reminders-shots.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/shots/*.png
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: app/.nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm install --no-audit --no-fund "$PLUGIN"
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Did cap sync change what was registered by hand?
+        run: git diff --exit-code -- android
+      - name: Compile
+        run: cd android && ./gradlew :app:assembleDebug --no-daemon --console=plain
+      - name: Permissions and receivers in the merged manifest
+        run: |
+          find android/app/build/intermediates -name AndroidManifest.xml -path '*merged_manifest*' -print -quit |
+            xargs grep -n -A1 -E 'uses-permission|localnotifications'
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: app/.nvmrc
+      - run: npm install --no-audit --no-fund "$PLUGIN"
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Did cap sync change what was registered by hand?
+        run: git diff --exit-code -- ios
+      - name: Compile
+        if: always()
+        run: |
+          newest=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          export DEVELOPER_DIR="$newest/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO \
+            build > "$RUNNER_TEMP/xcode.log" 2>&1 || status=$?
+          grep -E 'error:|BUILD (SUCCEEDED|FAILED)|LocalNotifications.*(swiftmodule|Compil)' "$RUNNER_TEMP/xcode.log" | sort -u | head -60
+          exit "${status:-0}"
