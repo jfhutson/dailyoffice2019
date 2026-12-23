@@ -8,8 +8,8 @@
 
   From the Anglican Prayer Cycle, August 16, 2026 to August 29, 2027:
   https://anglicanchurch.net/wp-content/uploads/2026/08/2026-2027-ACNA-Cycle-of-Prayer.docx.pdf
-  When the next cycle is published, add its Sundays here. Outside the weeks
-  listed, nothing is shown.
+  When the next cycle is published, add its Sundays here. After the last week
+  listed, nothing is shown in the office and the setting disappears.
 */
 import { dayKey } from '@/helpers/intercessions';
 
@@ -125,6 +125,9 @@ const CYCLE = {
     'the Missionary Diocese of Cuba (REC), and Suffragan Bishop John Boonzaaijer and his wife, Christine',
 };
 
+// The ACNA's page that offers the current cycle.
+export const ACNA_CYCLE_URL = 'https://anglicanchurch.net/resources/';
+
 export const ACNA_CYCLE_PRAYER =
   'Almighty Father, we pray that they may be faithful witnesses for Jesus Christ and empowered by your Holy Spirit to serve you in the world.';
 
@@ -132,6 +135,11 @@ export const ACNA_CYCLE_PRAYER =
 export function acnaCycleEnds() {
   const [year, month, day] = Object.keys(CYCLE).sort().at(-1).split('-');
   return new Date(Number(year), Number(month) - 1, Number(day) + 6);
+}
+
+/** Whether the published cycle is over on `date`, so there is nothing to offer. */
+export function acnaCycleOver(date = new Date()) {
+  return dayKey(date) > dayKey(acnaCycleEnds());
 }
 
 /** The cycle's bidding for the week of `date`, or null outside the cycle. */
