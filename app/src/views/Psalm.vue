@@ -10,10 +10,14 @@
         <h1 class="page-title">
           {{ psalm ? `Psalm ${psalm.number}` : 'Psalm' }}
         </h1>
-        <p v-if="psalm && psalm.latin_title" class="page-lede">
-          {{ psalm.latin_title }}
+        <PsalmTitle
+          v-if="psalm && psalm.latin_title"
+          :number="psalm.number"
+          :title="psalm.latin_title"
+          :followed="Boolean(argumentum)"
+        >
           <PsalmArgumentum v-if="argumentum" :argumentum="argumentum" />
-        </p>
+        </PsalmTitle>
       </div>
 
       <Loading v-if="loading" />
@@ -293,6 +297,7 @@ import ChantText from '@/components/ChantText.vue';
 import Loading from '@/components/Loading.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
+import PsalmTitle from '@/components/PsalmTitle.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials } from '@/helpers/dropCap';
 import { argumentumFor } from '@/helpers/psalmArgumenta';
@@ -306,6 +311,7 @@ export default {
     Loading,
     PointingEditor,
     PsalmArgumentum,
+    PsalmTitle,
   },
   data() {
     return {

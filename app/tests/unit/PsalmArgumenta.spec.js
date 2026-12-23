@@ -220,8 +220,10 @@ describe('showing argumenta', () => {
       },
     });
     await flushPromises();
+    // The painted initial is the title's B, so the title is there twice: whole
+    // for screen readers, and without its B beside the picture.
     expect(wrapper.find('.page-lede').text()).toMatch(
-      /^Beatus vir *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
+      /^Beatus vir *eatus vir *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
     );
   });
 });
