@@ -150,11 +150,13 @@ export function isExpired(item, date = new Date()) {
   return !!item.expires && item.expires < dayKey(date);
 }
 
-/** The list as stored: { show, items }. */
+/** The list as stored: { show, acnaCycle, items }. */
 export function normalizeList(value) {
   const items = Array.isArray(value?.items) ? value.items : [];
   return {
     show: value?.show !== false,
+    // The ACNA Cycle of Prayer above the list (helpers/acnaCycle.js).
+    acnaCycle: value?.acnaCycle === true,
     items: items.map(normalizeItem).filter((item) => item.name),
   };
 }
@@ -225,6 +227,7 @@ export const intercessions = reactive({
 function save() {
   intercessions.available = write(STORAGE_KEY, {
     show: intercessions.show,
+    acnaCycle: intercessions.acnaCycle,
     items: intercessions.items,
   });
 }
@@ -235,6 +238,11 @@ export function reloadIntercessions() {
 
 export function setShowInOffice(show) {
   intercessions.show = !!show;
+  save();
+}
+
+export function setAcnaCycle(show) {
+  intercessions.acnaCycle = !!show;
   save();
 }
 
