@@ -142,16 +142,16 @@ describe('turning argumenta on', () => {
     expect(displayState.psalmArgumenta).toBe(true);
   });
 
-  it('is set under Readings & psalms, without the API', async () => {
+  it('is set with the psalms, without the API', async () => {
     const dispatch = vi.fn();
     const wrapper = mount(SettingsPanel, {
-      props: { site: 'All services' },
+      props: { tab: 'readings' },
       global: {
         plugins: [UiKit],
         mocks: { $store: { state: { settings: {} }, dispatch } },
       },
     });
-    expect(wrapper.find('.section-title').text()).toBe('Readings & psalms');
+    expect(wrapper.find('.section-title').text()).toBe('Psalms');
     await wrapper
       .findAll('.setting-row__summary')
       .find((button) => button.text().includes('Psalm Argumenta'))
@@ -163,20 +163,15 @@ describe('turning argumenta on', () => {
     expect(dispatch).not.toHaveBeenCalled();
   });
 
-  it('is not offered for a copy of the settings, or Family Prayer', () => {
-    for (const props of [
-      { site: 'All services', values: {} },
-      { site: 'Family Prayer' },
-    ]) {
-      const wrapper = mount(SettingsPanel, {
-        props,
-        global: {
-          plugins: [UiKit],
-          mocks: { $store: { state: { settings: {} } } },
-        },
-      });
-      expect(wrapper.find('.setting-row').exists()).toBe(false);
-    }
+  it('is not offered for a copy of the settings', () => {
+    const wrapper = mount(SettingsPanel, {
+      props: { tab: 'readings', values: {} },
+      global: {
+        plugins: [UiKit],
+        mocks: { $store: { state: { settings: {} } } },
+      },
+    });
+    expect(wrapper.find('.setting-row').exists()).toBe(false);
   });
 });
 

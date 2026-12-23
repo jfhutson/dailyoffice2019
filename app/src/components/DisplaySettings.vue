@@ -103,7 +103,7 @@
       />
     </section>
 
-    <!-- Under All services on the Settings page; kept at hand here -->
+    <!-- Under Readings on the Settings page; kept at hand here -->
     <section v-if="compact" class="display-row display-row--inline">
       <div class="display-row__copy">
         <h3 class="display-row__label">Pointed for chant</h3>

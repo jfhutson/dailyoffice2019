@@ -63,12 +63,11 @@
           :model-value="openTab"
           :options="tabs"
           variant="underline"
-          size="sm"
           block
           aria-label="Which settings to show"
           @update:model-value="toggleOffice"
         />
-        <p class="settings-tabs__note">{{ tabNote }}</p>
+        <p class="settings-tabs__note">{{ currentTab.note }}</p>
       </div>
 
       <p
@@ -126,7 +125,7 @@
           :available-settings="availableSettings"
           :search-query="searchQuery"
           :show-empty="!(isFiltering && displayMatches)"
-          :site="openTabLabel"
+          :tab="openTab"
         />
       </section>
 
@@ -158,10 +157,9 @@ import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
 import {
-  ALL_SERVICES,
+  SETTING_TABS,
   createNormalizedApiSetting,
   matchesSettingSearch,
-  settingSite,
 } from '@/helpers/settingsUiMetadata';
 import { DynamicStorage } from '@/helpers/storage';
 import { confirm, toast } from '@/ui/feedback';
@@ -169,11 +167,23 @@ import { effectiveDays, network, syncState } from '@/offline';
 import { friendlyDate } from '@/offline/format';
 
 const TABS = [
-  { value: 'shared', label: ALL_SERVICES },
-  { value: 'office', label: 'Daily Office' },
-  { value: 'family', label: 'Family Prayer' },
-  { value: 'display', label: 'Display' },
+  ...SETTING_TABS,
+  {
+    value: 'display',
+    label: 'Display',
+    note: 'How the prayers look on this device. Also under Aa at the top of every page.',
+  },
 ];
+
+// Every setting under the tabs but Display, whatever keeps it.
+function settingsOf(tab, availableSettings) {
+  return [...(availableSettings || []), ...DEVICE_SETTINGS]
+    .map((setting) => ({
+      setting,
+      normalized: createNormalizedApiSetting(setting, () => {}),
+    }))
+    .filter(({ normalized }) => normalized.tab === tab);
+}
 
 const DISPLAY_TERMS = [
   'display',
@@ -213,7 +223,7 @@ export default {
       now: Date.now(),
       availableSettings: null,
       loading: true,
-      openTab: 'shared',
+      openTab: TABS[0].value,
       searchQuery: '',
       lastTrackedSearchTerm: '',
       // Bumped to redraw the settings list after restoring defaults.
@@ -244,8 +254,11 @@ export default {
       }
       return `Keeps ${days} days ahead on this device.`;
     },
+    currentTab() {
+      return TABS.find((tab) => tab.value === this.openTab);
+    },
     openTabLabel() {
-      return TABS.find((tab) => tab.value === this.openTab).label;
+      return this.currentTab.label;
     },
     isDisplayTab() {
       return this.openTab === 'display';
@@ -261,36 +274,23 @@ export default {
     },
     // While searching, the other tabs that also have matches.
     otherTabMatches() {
-      const countFor = (site) =>
-        [...(this.availableSettings || []), ...DEVICE_SETTINGS]
-          .filter((setting) => settingSite(setting) === site)
-          .map((setting) => createNormalizedApiSetting(setting, () => {}))
-          .filter((setting) => matchesSettingSearch(setting, this.searchQuery))
-          .length;
+      const countFor = (tab) =>
+        settingsOf(tab, this.availableSettings).filter(({ normalized }) =>
+          matchesSettingSearch(normalized, this.searchQuery)
+        ).length;
       return (
         TABS.map((tab) => ({
           ...tab,
           count:
             tab.value === 'display'
               ? Number(this.displayMatches)
-              : countFor(tab.label),
+              : countFor(tab.value),
         }))
           .filter((tab) => tab.value !== this.openTab && tab.count)
           // Display shows alongside the other tabs' results already.
           .filter((tab) => tab.value !== 'display' || this.isDisplayTab)
           .map((tab) => (tab.value === 'display' ? { ...tab, count: 0 } : tab))
       );
-    },
-    tabNote() {
-      return {
-        shared: 'For the Daily Office and Family Prayer alike.',
-        office:
-          'Morning, Midday, and Evening Prayer and Compline. Language, translations, and audio are under All services.',
-        family:
-          'Short services for households and for children, from the Prayer Book’s Family Prayer. Language, translations, and audio are under All services.',
-        display:
-          'How the prayers look on this device. Also under Aa at the top of every page.',
-      }[this.openTab];
     },
   },
   watch: {
@@ -356,32 +356,28 @@ export default {
         toast.success('Display settings restored to their defaults.');
         return;
       }
-      const site = this.openTabLabel;
+      const label = this.openTabLabel;
       const ok = await confirm({
-        title: `Restore ${site} defaults?`,
-        message: `Every setting under ${site} goes back to its default. The other tabs are not affected.`,
+        title: `Restore ${label} defaults?`,
+        message: `Every setting under ${label} goes back to its default, for the Daily Office and Family Prayer. The other tabs are not affected.`,
         confirmText: 'Restore defaults',
         tone: 'danger',
       });
       if (!ok) return;
       const updated = { ...(this.$store.state.settings || {}) };
-      (this.availableSettings || [])
-        .filter((setting) => settingSite(setting) === site)
-        .forEach((setting) => {
-          const first = setting.options?.[0];
-          if (first) {
-            updated[setting.name] = first.value;
-            setting.active = first.value;
-          }
-        });
+      const settings = settingsOf(this.openTab, this.availableSettings)
+        .map(({ setting }) => setting)
+        .filter((setting) => setting.options?.length);
+      for (const setting of settings.filter(({ save }) => !save)) {
+        updated[setting.name] = setting.options[0].value;
+        setting.active = setting.options[0].value;
+      }
       await this.$store.dispatch('saveSettings', updated);
-      for (const setting of DEVICE_SETTINGS) {
-        if (settingSite(setting) === site) {
-          await setting.save(setting.options[0].value);
-        }
+      for (const setting of settings.filter(({ save }) => save)) {
+        await setting.save(setting.options[0].value);
       }
       this.panelVersion += 1;
-      toast.success(`${site} settings restored to their defaults.`);
+      toast.success(`${label} settings restored to their defaults.`);
     },
     trackSearch(query) {
       if (!this.$gtag?.event) {

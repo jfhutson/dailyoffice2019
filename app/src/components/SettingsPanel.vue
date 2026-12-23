@@ -47,11 +47,10 @@ import SettingRow from '@/components/SettingRow.vue';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import {
   NESTED_SETTINGS,
-  SETTING_CATEGORIES,
+  SETTING_TABS,
   createNormalizedApiSetting,
   isSettingShown,
   matchesSettingSearch,
-  settingSite,
   shownValue,
   withShownOptions,
 } from '@/helpers/settingsUiMetadata';
@@ -70,7 +69,8 @@ export default {
       type: Array,
       default: () => [],
     },
-    site: {
+    // One of SETTING_TABS, by its value.
+    tab: {
       type: String,
       required: true,
     },
@@ -111,14 +111,14 @@ export default {
       // Those kept on this device are the reader's own, not part of a copy.
       const deviceSettings = this.values ? [] : DEVICE_SETTINGS;
       return [...(this.availableSettings || []), ...deviceSettings]
-        .filter((setting) => settingSite(setting) === this.site)
         .map((setting) =>
           createNormalizedApiSetting(
             setting,
             setting.save ??
               ((value) => this.persistSettingChange(setting.name, value))
           )
-        );
+        )
+        .filter((setting) => setting.tab === this.tab);
     },
     // The value of every setting as chosen now, for the settings that only
     // show after another choice (isSettingShown).
@@ -143,36 +143,22 @@ export default {
             )
         );
     },
-    // Settings grouped by category, in the order the Settings page shows
-    // them. Core (setting_type 1) settings lead within each group, then the
-    // order set in the admin.
+    // The tab's groups that have settings to show, each in its own order;
+    // settings without a place there follow, in the order set in the admin.
     groups() {
-      const byCategory = new Map();
-      for (const setting of this.filteredSettings) {
-        if (!byCategory.has(setting.category)) {
-          byCategory.set(setting.category, []);
-        }
-        byCategory.get(setting.category).push(setting);
-      }
-      const known = SETTING_CATEGORIES.map((c) => c.key);
-      const unknown = [...byCategory.keys()]
-        .filter((key) => !known.includes(key))
-        .sort();
-      return [...known, ...unknown]
-        .filter((key) => byCategory.has(key))
-        .map((key) => ({
+      return SETTING_TABS.find(({ value }) => value === this.tab)
+        .groups.map(({ key, label }) => ({
           key,
-          label: SETTING_CATEGORIES.find((c) => c.key === key)?.label || key,
-          settings: byCategory
-            .get(key)
-            .slice()
+          label,
+          settings: this.filteredSettings
+            .filter((setting) => setting.group === key)
             .sort(
               (a, b) =>
-                (a.setting_type === 1 ? 0 : 1) -
-                  (b.setting_type === 1 ? 0 : 1) ||
+                a.place - b.place ||
                 (a.order ?? a.priority) - (b.order ?? b.priority)
             ),
-        }));
+        }))
+        .filter(({ settings }) => settings.length);
     },
   },
   watch: {
@@ -374,7 +360,7 @@ export default {
         return;
       }
       this.$gtag.event('settings_setting_changed', {
-        site: this.site,
+        site: setting.services.join(', '),
         setting_name: setting.name,
         setting_type: setting.setting_type,
       });

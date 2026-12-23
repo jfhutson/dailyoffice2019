@@ -4,7 +4,7 @@
   Where it is customary among Anglicans to sign oneself with the cross, the
   offices can mark the place with ✠, as many breviaries and office books do.
   The mark is shown only when the reader turns on "Sign of the Cross" in
-  Settings, under All services; it is off to start. It applies
+  Settings, under Prayers; it is off to start. It applies
   wherever these texts are said: the Daily Office, Family Prayer, and the
   book view.
 

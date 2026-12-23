@@ -119,7 +119,7 @@ export const displayState = reactive({
   // Mark with ✠ where the sign of the cross is customarily made.
   signOfTheCross: false,
   // Show a summary beside each psalm's incipit (helpers/psalmArgumenta.js).
-  // Set under All services, not under Display (deviceSettings.js).
+  // Set under Readings, not under Display (deviceSettings.js).
   psalmArgumenta: false,
   loaded: false,
 });
@@ -398,7 +398,7 @@ export async function setPsalmArgumenta(enabled) {
 }
 
 // Audio, chant, the sign of the cross and the argumenta are reset with the
-// settings for all services (helpers/deviceSettings.js).
+// tabs they are under (helpers/deviceSettings.js).
 export async function resetDisplayPreferences() {
   await Promise.all([
     setTheme('auto'),
