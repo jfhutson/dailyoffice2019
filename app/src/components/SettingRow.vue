@@ -1,7 +1,7 @@
 <template>
   <div
     class="setting-row"
-    :class="{ 'is-open': open, 'is-nested': nested }"
+    :class="{ 'is-open': open, 'is-nested': nested, 'is-part': part }"
     @click="followInternalLink"
   >
     <p v-if="nested" :id="`${baseId}-toggle`" class="setting-row__nested-title">
@@ -10,6 +10,16 @@
         <UiIcon name="check" /> Saved
       </span>
     </p>
+    <h3
+      v-else-if="part"
+      :id="`${baseId}-toggle`"
+      class="setting-row__part-title"
+    >
+      {{ setting.partTitle }}
+      <span v-if="saved" class="setting-row__saved">
+        <UiIcon name="check" /> Saved
+      </span>
+    </h3>
     <button
       v-else
       :id="`${baseId}-toggle`"
@@ -21,7 +31,6 @@
     >
       <span class="setting-row__title">
         {{ setting.title }}
-        <UiTag v-if="isFamilyOnly(setting)">Family Prayer</UiTag>
         <span
           v-if="isChanged"
           class="setting-row__changed"
@@ -48,7 +57,7 @@
     </button>
 
     <div
-      v-if="open || nested"
+      v-if="open || nested || part"
       :id="`${baseId}-panel`"
       class="setting-row__panel"
       role="region"
@@ -63,7 +72,7 @@
         {{ setting.helpShort }}
       </p>
       <p v-if="setting.note" class="setting-row__help">{{ setting.note }}</p>
-      <p v-if="setting.services" class="setting-row__services">
+      <p v-if="setting.services && !part" class="setting-row__services">
         Used in: {{ setting.services.join(' and ') }}
       </p>
 
@@ -78,7 +87,9 @@
         >
       </p>
 
+      <slot v-if="setting.parts" name="parts" />
       <div
+        v-else
         class="setting-options"
         :role="multiple ? 'group' : 'radiogroup'"
         :aria-label="setting.title"
@@ -137,9 +148,10 @@
 import { computed, useId } from 'vue';
 import { useRouter } from 'vue-router';
 import {
-  isFamilyOnly,
   isMultiChoice,
+  isSettingChanged,
   settingChoices,
+  settingLabel,
 } from '@/helpers/settingsUiMetadata';
 
 /*
@@ -155,6 +167,9 @@ const props = defineProps({
   value: { type: [String, Number, Boolean], default: null },
   open: { type: Boolean, default: false },
   nested: { type: Boolean, default: false },
+  // A section of a row that shows several settings (its "parts" slot): always
+  // open, under a plain title.
+  part: { type: Boolean, default: false },
   saved: { type: Boolean, default: false },
   // Offline: the choices that would leave nothing downloaded to pray.
   offline: { type: Boolean, default: false },
@@ -181,12 +196,9 @@ function followInternalLink(event) {
 const multiple = computed(() => isMultiChoice(props.setting));
 const choices = computed(() => settingChoices(props.setting, props.value));
 
-const currentLabel = computed(() => {
-  const match = (props.setting.options || []).find(
-    (o) => o.value === props.value
-  );
-  return match?.summary || match?.name || '';
-});
+const currentLabel = computed(
+  () => props.setting.summary ?? settingLabel(props.setting, props.value)
+);
 
 function isUnavailable(optionValue) {
   return (
@@ -205,11 +217,9 @@ const offlineLocked = computed(
     )
 );
 
-const isChanged = computed(() => {
-  const first = (props.setting.options || [])[0];
-  const standard = props.setting.defaultValue ?? first?.value;
-  return Boolean(first) && props.value !== standard;
-});
+const isChanged = computed(
+  () => props.setting.changed ?? isSettingChanged(props.setting, props.value)
+);
 </script>
 
 <style scoped>
@@ -341,6 +351,34 @@ const isChanged = computed(() => {
 
 .setting-row__nested-title .setting-row__saved {
   font-size: var(--text-sm);
+}
+
+/* A section of a row that shows several settings */
+.setting-row.is-part {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.setting-row.is-part > .setting-row__panel {
+  padding: 0;
+}
+
+.setting-row__part-title {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-md);
+  font-weight: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.setting-row__part-title .setting-row__saved {
+  font-size: var(--text-sm);
+  font-variant-caps: normal;
+  letter-spacing: normal;
 }
 
 .setting-row__description,

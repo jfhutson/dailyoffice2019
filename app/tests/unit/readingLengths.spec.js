@@ -96,7 +96,7 @@ describe('the Reading Length setting', () => {
   it('shows Family Prayer’s alone among its settings, and keeps the others', async () => {
     const { row, state } = mountPanel(
       { reading_length: 'abbreviated', family_readings: 'brief' },
-      { familyOnly: true }
+      { service: 'Family Prayer' }
     );
     await row().find('button').trigger('click');
     expect(boxes(row())).toEqual({ 'Family Prayer': true });
