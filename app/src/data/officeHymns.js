@@ -258,7 +258,7 @@ export const OFFICE_HYMNS = {
     leaf: 37,
     latin: 'Laetabundus',
     author: 'c. 11th cent.',
-    translator: 'cento',
+    translator: 'several hands',
     verses: [
       ['Come rejoicing,', 'Faithful men, with rapture singing', 'Alleluya!'],
       ["Monarch's Monarch,", 'From a holy maiden springing,', 'Mighty wonder!'],
