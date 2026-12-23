@@ -23,6 +23,10 @@ class ReadingSelection:
         return self.scripture.passage
 
 
+def is_two_year_cycle(settings):
+    return str(settings.get("reading_cycle", "1")) in ("2", "split")
+
+
 def scripture_translation(scripture, translation):
     translation = Scripture.normalize_bible_translation(translation)
     for candidate in dict.fromkeys(
@@ -60,7 +64,7 @@ def alternate_first_lesson(day, office, settings, year, translation, abbreviated
     ):
         logger.warning("Stale alternate first-lesson mapping for %s", day.pk)
         return None
-    if int(settings.get("reading_cycle", 1)) == 2:
+    if is_two_year_cycle(settings):
         selected_office = "ep" if year % 2 == 0 else "mp"
         if selected_office == donor:
             return None

@@ -69,7 +69,7 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
   reading_cycle: {
     category: 'Readings',
     priority: 20,
-    keywords: ['lectionary', 'one year', 'two year'],
+    keywords: ['lectionary', 'one year', 'two year', 'one lesson', 'divided'],
   },
   reading_length: {
     category: 'Readings',

@@ -69,6 +69,15 @@ settings_dict = [
                     "Read through most of the Bible in two years. (Use if you pray <strong>either</strong> Morning <strong>or</strong> Evening prayer)"
                 ),
             },
+            {
+                "value": "split",
+                "hide": [],
+                "show": [],
+                "heading": "Two Year, Divided",
+                "text": mark_safe(
+                    "Read through most of the Bible in two years, one lesson at a time: the first lesson at Morning Prayer and the second at Evening Prayer. (Use if you pray <strong>both</strong> and want shorter readings)"
+                ),
+            },
         ],
     },
     {

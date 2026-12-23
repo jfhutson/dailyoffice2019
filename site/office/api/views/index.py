@@ -38,7 +38,7 @@ from churchcal.api.serializer import DaySerializer, CommemorationSerializer
 from churchcal.calculations import get_calendar_date, get_church_year
 from churchcal.models import Commemoration
 from office import audio_builds, response_cache
-from office.alternate_readings import alternate_first_lesson, scripture_translation
+from office.alternate_readings import alternate_first_lesson, is_two_year_cycle, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
 from office.audio_ceremony import INTERCESSION_INVITATION, INTERCESSION_MODULE, frame_tracks
@@ -937,7 +937,6 @@ class ReadingModule(Module):
         return []
 
     def get_lines_for_reading(self, office="mp", number=1):
-        reading_cycle = self.office.settings["reading_cycle"]
         reading_length = self.office.settings["reading_length"]
         lectionary = self.office.settings["lectionary"]
         translation = self.bible_translation
@@ -962,7 +961,7 @@ class ReadingModule(Module):
                 translation,
                 abbreviated,
             )
-        if int(reading_cycle) == 2:
+        if is_two_year_cycle(self.office.settings):
             office = "ep" if self.office.date.date.year % 2 == 0 else "mp"
 
         reading_field = "{}_reading_{}".format(office, number)
@@ -1815,21 +1814,39 @@ class EPGreatLitany(GreatLitany):
     office_name = "evening_prayer"
 
 
+def lessons_and_canticles(office, modules, lesson):
+    """The two lessons, each with its canticle, or only the given lesson when the reader divides them.
+
+    "The two lessons each day may be divided across the two Offices": the first at Morning Prayer and the second at
+    Evening Prayer. One canticle follows, the office's first and second on alternate days. The Eucharistic lessons
+    of Sundays and holy days, for a reader who chose them, are not divided.
+    """
+    if office.settings.get("reading_cycle") != "split":
+        return modules
+    if office.settings["lectionary"] == "mass-readings" and office.date.primary.rank.precedence_rank <= 4:
+        return modules
+    _, first_canticle, _, second_canticle = modules
+    return [lesson, first_canticle if office.date.date.timetuple().tm_yday % 2 else second_canticle]
+
+
 class MorningPrayer(Office):
     name = "Morning Prayer"
 
     def get_modules(self):
         litany = MPGreatLitany(self)
+        lessons = [
+            MPFirstReading(self),
+            MPFirstCanticle(self),
+            MPSecondReading(self),
+            MPSecondCanticle(self),
+        ]
         modules = [
             MPOpeningSentence(self),
             Confession(self),
             Preces(self),
             MPInvitatory(self),
             MPPsalms(self),
-            MPFirstReading(self),
-            MPFirstCanticle(self),
-            MPSecondReading(self),
-            MPSecondCanticle(self),
+            *lessons_and_canticles(self, lessons, lesson=lessons[0]),
             MPThirdReading(self),
             Creed(self),
             Prayers(self),
@@ -2440,16 +2457,19 @@ class EveningPrayer(Office):
 
     def get_modules(self):
         litany = EPGreatLitany(self)
+        lessons = [
+            EPFirstReading(self),
+            EPFirstCanticle(self),
+            EPSecondReading(self),
+            EPSecondCanticle(self),
+        ]
         modules = [
             EPOpeningSentence(self),
             Confession(self),
             Preces(self),
             EPInvitatory(self),
             EPPsalms(self),
-            EPFirstReading(self),
-            EPFirstCanticle(self),
-            EPSecondReading(self),
-            EPSecondCanticle(self),
+            *lessons_and_canticles(self, lessons, lesson=lessons[2]),
             EPThirdReading(self),
             Creed(self),
             Prayers(self),
@@ -4317,7 +4337,7 @@ def holy_day_evening_prayer_60_day_psalms(obj):
 def office_lesson_formats(obj, day, office, number):
     """Readings overview uses the same first-lesson resolver as the Offices."""
     selected_office = office
-    if obj.settings.get("apocrypha_readings") == "alternate" and int(obj.settings.get("reading_cycle", 1)) == 2:
+    if obj.settings.get("apocrypha_readings") == "alternate" and is_two_year_cycle(obj.settings):
         selected_office = "ep" if obj.date.date.year % 2 == 0 else "mp"
     field = f"{selected_office}_reading_{number}"
     result = {}
@@ -4790,7 +4810,7 @@ SETTING_UI_METADATA = {
     "reading_cycle": {
         "ui_category": "Readings",
         "ui_priority": 20,
-        "ui_keywords": ["lectionary", "one year", "two year"],
+        "ui_keywords": ["lectionary", "one year", "two year", "one lesson", "divided"],
     },
     "reading_length": {
         "ui_category": "Readings",
