@@ -2543,6 +2543,11 @@ class MiddayScripture(Module):
         ]
 
 
+def other_intercessions_rubric():
+    """The rubric after the collects of Midday Prayer and Compline (BCP 2019, pp. 38 and 64)."""
+    return Line("Silence may be kept, and other intercessions and thanksgivings may be offered.", "rubric")
+
+
 class MiddayPrayers(Module):
     name = "Prayers"
 
@@ -2661,6 +2666,7 @@ class MiddayAdditonalCollects(AdditionalCollects):
             lines.append(Line(collect[0], "subheading"))
             lines.append(Line(leader_part, "leader"))
             lines.append(Line("Amen.", "congregation"))
+        lines.append(other_intercessions_rubric())
         return lines
 
 
@@ -2981,6 +2987,7 @@ class ComplinePrayers(AdditionalCollects):
             + pater
             + (traditional_dialogue_2 if style == "traditional" else dialogue_2)
             + self.get_collect_lines()
+            + [other_intercessions_rubric()]
         )
 
 
