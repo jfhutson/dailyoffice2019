@@ -1,4 +1,7 @@
 <template>
+  <p class="occasional-prayers-link">
+    <router-link :to="OCCASIONAL_PRAYERS_PATH">Occasional Prayers</router-link>
+  </p>
   <section
     v-if="intercessions.show"
     class="my-intercessions"
@@ -34,11 +37,13 @@
 /*
   The reader's own intercessions, under the office's Intercessions,
   Thanksgivings, and Praise: those due on the office's day and chosen for
-  this office. See helpers/intercessions.js.
+  this office. See helpers/intercessions.js. Above them, a link to the Prayer
+  Book's Occasional Prayers, whether or not there is a list.
 */
 import { computed } from 'vue';
 
 import { dueOn, intercessions } from '@/helpers/intercessions';
+import { OCCASIONAL_PRAYERS_PATH } from '@/helpers/occasionalPrayers';
 
 const props = defineProps({
   // The office's day: decides which weekday's names are shown.
@@ -52,6 +57,14 @@ const due = computed(() => dueOn(intercessions.items, day.value, props.office));
 </script>
 
 <style scoped>
+:is(#main, .book) .occasional-prayers-link {
+  margin: 0.75em 0;
+}
+
+.occasional-prayers-link a {
+  color: var(--accent);
+}
+
 .my-intercessions {
   margin: 0.75em 0 1.25em;
   padding: 0.9em 1.1em;

@@ -210,6 +210,14 @@ const routes = [
     component: () => import('../views/Intercessions.vue'),
   },
   {
+    path: '/occasional-prayers',
+    name: 'Occasional Prayers',
+    meta: {
+      title: 'Occasional Prayers | The Daily Office',
+    },
+    component: () => import('../views/OccasionalPrayers.vue'),
+  },
+  {
     path: '/psalms',
     name: 'Psalms',
     meta: {
