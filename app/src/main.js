@@ -182,6 +182,7 @@ router.afterEach(async (to, from) => {
   }
 });
 
+window['ga-disable-G-NPCDSDW90W'] = true; // The test app is not counted.
 const app = createApp(App)
   .use(router)
   .use(

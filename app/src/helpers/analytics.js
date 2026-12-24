@@ -14,6 +14,7 @@ export async function trackEvent(
   payload = {},
   { toBackend = false, toGA = true } = {}
 ) {
+  if (Capacitor.isNativePlatform()) return; // The test app is not counted.
   let clientId;
   try {
     clientId = await getClientId();
