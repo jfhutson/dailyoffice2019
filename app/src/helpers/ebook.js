@@ -17,7 +17,8 @@
   the app, 200 MB on the web).
 
   Each office of each day is its own file, so no file is too large for an
-  e-reader, and the contents list goes month, then day, then office.
+  e-reader, and the contents list goes month, then day, then office. The
+  Occasional Prayers come last, linked from every office.
 */
 import {
   markDropCap,
@@ -111,6 +112,10 @@ const EVENING_OFFICES = [
   'early_evening_prayer',
   'close_of_day_prayer',
 ];
+
+// The Prayer Book's Occasional Prayers, at the back of the book.
+const OCCASIONAL_PRAYERS = 'Occasional Prayers';
+const OCCASIONAL_PRAYERS_FILE = 'occasional-prayers.xhtml';
 
 const LANGUAGE_CODES = {
   english: 'en',
@@ -771,13 +776,16 @@ export function appendLines(
     myIntercessions = [],
     // The cycles of prayer to pray above them (cyclesFor).
     cycles = [],
+    // Link to the Occasional Prayers at the back of the book, above them.
+    occasionalPrayers = false,
   } = {}
 ) {
   const place =
-    cycles.length || myIntercessions.length
+    occasionalPrayers || cycles.length || myIntercessions.length
       ? intercessionsPlace(modules)
       : { module: -1, line: -1 };
   const appendIntercessions = () => {
+    if (occasionalPrayers) appendOccasionalPrayersLink(doc, body);
     cycles.forEach((cycle) => appendCycle(doc, body, cycle));
     if (myIntercessions.length) {
       appendMyIntercessions(doc, body, myIntercessions);
@@ -961,6 +969,15 @@ function appendCycle(doc, body, { title, bidding, prayer }) {
   body.append(section);
 }
 
+// The offices and the Occasional Prayers are in the same folder.
+function appendOccasionalPrayersLink(doc, body) {
+  const p = el(doc, 'p', { className: 'occasional-prayers-link' });
+  const link = el(doc, 'a', { text: OCCASIONAL_PRAYERS });
+  link.setAttribute('href', OCCASIONAL_PRAYERS_FILE);
+  p.append(link);
+  body.append(p);
+}
+
 // The reader's own intercessions, as MyIntercessions.vue shows them.
 function appendMyIntercessions(doc, body, items) {
   const section = el(doc, 'section', { className: 'my-intercessions' });
@@ -1113,6 +1130,8 @@ export function officePage(
     // The cycles of prayer that are on: { acnaCycle, dioceseCycle }, as in the
     // reader's list.
     cycles = {},
+    // Whether the book ends with the Occasional Prayers, to link to them.
+    occasionalPrayers = false,
   } = {}
 ) {
   const card = data?.calendar_day || {};
@@ -1139,6 +1158,7 @@ export function officePage(
       ? dueOn(intercessions, item.date, item.key)
       : [],
     cycles: cyclesFor(cycles, item.date),
+    occasionalPrayers,
   });
   return {
     id: `${isoDate(item.date)}-${item.serviceType}-${item.office}`.replace(
@@ -1150,6 +1170,60 @@ export function officePage(
     date: item.date,
     feast,
     images,
+    xhtml: serialize(doc),
+  };
+}
+
+/*
+  The Occasional Prayers (`sections`, from helpers/occasionalPrayers.js), as
+  the last page of the book: a list of the sections, then each with its
+  prayers, numbered as in the Prayer Book.
+*/
+export function occasionalPrayersPage(
+  sections,
+  lang = 'en',
+  { traditional = false } = {}
+) {
+  const { doc, body } = newDocument(OCCASIONAL_PRAYERS, lang);
+  const header = el(doc, 'header', { className: 'office-title' });
+  header.append(el(doc, 'h1', { text: OCCASIONAL_PRAYERS }));
+  const list = el(doc, 'ul', { className: 'prayer-sections' });
+  body.append(header, list);
+  const links = sections.map((section, index) => {
+    const id = `section-${index + 1}`;
+    const item = el(doc, 'li');
+    const link = el(doc, 'a', { text: section.name });
+    link.setAttribute('href', `#${id}`);
+    item.append(link);
+    list.append(item);
+
+    const part = el(doc, 'section');
+    part.setAttribute('id', id);
+    part.append(el(doc, 'h2', { text: section.name }));
+    for (const prayer of section.collects) {
+      part.append(el(doc, 'h3', { text: `${prayer.number}. ${prayer.title}` }));
+      appendHtml(
+        doc,
+        part,
+        (traditional && prayer.traditional_text) || prayer.text
+      );
+      if (prayer.attribution) {
+        part.append(
+          el(doc, 'p', { className: 'attribution', text: prayer.attribution })
+        );
+      }
+    }
+    body.append(part);
+    return {
+      title: section.name,
+      href: `text/${OCCASIONAL_PRAYERS_FILE}#${id}`,
+    };
+  });
+  return {
+    id: 'occasional-prayers',
+    href: `text/${OCCASIONAL_PRAYERS_FILE}`,
+    title: OCCASIONAL_PRAYERS,
+    sections: links,
     xhtml: serialize(doc),
   };
 }
@@ -1263,6 +1337,10 @@ span.level.painted { font-size: 2.5em; }
 .my-intercessions .start, .my-intercessions li { page-break-inside: avoid; }
 .my-intercessions .name { font-weight: bold; }
 .my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
+p.occasional-prayers-link { margin: 0.6em 0; }
+.prayer-sections { list-style-type: none; margin: 0 0 1.5em; padding: 0; }
+.prayer-sections li { margin: 0 0 0.4em; }
+p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; }
 `;
 
 /* The Display option "Initials", in black and white: the woodcuts and capitals
@@ -1333,7 +1411,8 @@ function groupPages(pages) {
   return months;
 }
 
-function navDocument(title, pages, lang) {
+// `backMatter` is what follows the offices (occasionalPrayersPage).
+function navDocument(title, pages, lang, backMatter) {
   const months = groupPages(pages);
   const items = months
     .map(
@@ -1355,21 +1434,38 @@ function navDocument(title, pages, lang) {
         '</ol></li>'
     )
     .join('');
+  const backItems = backMatter
+    .map(
+      (page) =>
+        `<li><a href="${page.href}">${escapeXml(page.title)}</a><ol>` +
+        page.sections
+          .map(
+            (section) =>
+              `<li><a href="${section.href}">${escapeXml(section.title)}</a></li>`
+          )
+          .join('') +
+        '</ol></li>'
+    )
+    .join('');
   return (
     '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n' +
     `<html xmlns="${XHTML}" xmlns:epub="${EPUB_NS}" lang="${lang}" xml:lang="${lang}">` +
     `<head><meta charset="utf-8"/><title>${escapeXml(title)}</title>` +
     '<link rel="stylesheet" type="text/css" href="style.css"/></head><body>' +
-    `<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>${items}</ol></nav>` +
+    `<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>${items}${backItems}</ol></nav>` +
     '</body></html>'
   );
 }
 
-function ncxDocument(id, title, pages) {
+function ncxDocument(id, title, pages, backMatter) {
   const months = groupPages(pages);
   // Each page has one play order, in reading order; a month and a day point
   // to their first page and share its number, as the NCX format requires.
-  const orders = new Map(pages.map((page, index) => [page.href, index + 1]));
+  const targets = [
+    ...pages,
+    ...backMatter.flatMap((page) => [page, ...page.sections]),
+  ];
+  const orders = new Map(targets.map(({ href }, index) => [href, index + 1]));
   let count = 0;
   const point = (label, src, children = '') => {
     count += 1;
@@ -1396,6 +1492,17 @@ function ncxDocument(id, title, pages) {
       )
     )
     .join('');
+  const backPoints = backMatter
+    .map((page) =>
+      point(
+        page.title,
+        page.href,
+        page.sections
+          .map((section) => point(section.title, section.href))
+          .join('')
+      )
+    )
+    .join('');
   return (
     '<?xml version="1.0" encoding="utf-8"?>\n' +
     '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">' +
@@ -1404,7 +1511,7 @@ function ncxDocument(id, title, pages) {
     '<meta name="dtb:totalPageCount" content="0"/>' +
     '<meta name="dtb:maxPageNumber" content="0"/></head>' +
     `<docTitle><text>${escapeXml(title)}</text></docTitle>` +
-    `<navMap>${navMap}</navMap></ncx>`
+    `<navMap>${navMap}${backPoints}</navMap></ncx>`
   );
 }
 
@@ -1507,6 +1614,8 @@ export function buildEpub({
   offices,
   note,
   pages,
+  // Pages after the offices (occasionalPrayersPage), if any.
+  backMatter = [],
   language = 'english',
   now = new Date(),
   // The cover (a JPEG file's bytes; see ebookCover.js), if there is one.
@@ -1538,7 +1647,7 @@ export function buildEpub({
         id,
         title,
         lang,
-        pages,
+        pages: [...pages, ...backMatter],
         modified,
         font: !!initialsFont,
         cover: !!cover,
@@ -1546,8 +1655,8 @@ export function buildEpub({
         images,
       })
     ),
-    'OEBPS/nav.xhtml': strToU8(navDocument(title, pages, lang)),
-    'OEBPS/toc.ncx': strToU8(ncxDocument(id, title, pages)),
+    'OEBPS/nav.xhtml': strToU8(navDocument(title, pages, lang, backMatter)),
+    'OEBPS/toc.ncx': strToU8(ncxDocument(id, title, pages, backMatter)),
     'OEBPS/style.css': strToU8(
       (initialsFont ? INITIALS_FONT_FACE : '') +
         STYLE +
@@ -1558,7 +1667,7 @@ export function buildEpub({
       titlePage({ title, subtitle, offices, note, lang })
     ),
   };
-  for (const page of pages) {
+  for (const page of [...pages, ...backMatter]) {
     files[`OEBPS/${page.href}`] = strToU8(page.xhtml);
   }
   if (cover) {
