@@ -1,11 +1,13 @@
 import datetime
 import importlib
+import re
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.apps import apps
 from django.test import SimpleTestCase, TestCase
 
+from bible.esv_xml_adapter import ESV_CANON
 from office import lectionary_1979 as lectionary
 from office.api.views.index import (
     SETTING_UI_METADATA,
@@ -89,6 +91,15 @@ class CitationTests(SimpleTestCase):
         self.assertGreater(len(passages), 1500)
         for passage in passages:
             self.assertIn(lectionary.testament(passage), ("OT", "NT", "DC"))
+
+    def test_every_passage_is_within_the_chapters_of_the_esv(self):
+        for passage in (*lectionary.all_passages(), *lectionary.all_midday_passages()):
+            book, body = re.match(r"(.+?) (\d.*)$", passage).groups()
+            if book == "Additions to Esther":  # placed within Esther in the ESV
+                continue
+            one_chapter = len(ESV_CANON.get_book(book)[3]) == 1
+            for start, end, _ in lectionary._pieces(body, one_chapter):
+                self.assertTrue(ESV_CANON.is_valid_reference(book, *start, *end), passage)
 
 
 class ChurchYearTests(SimpleTestCase):
@@ -193,6 +204,12 @@ class AppointedTests(SimpleTestCase):
         }
         for (date, office, index), passage in cases.items():
             self.assertEqual(lessons(date, office)[index], passage, date)
+
+    def test_sirach_34_to_36_by_the_numbers_of_modern_versions(self):
+        """Printed by the RSV's numbers: 34:1-8, 18-22; 35:1-17; 36:1-17."""
+        self.assertEqual(lessons(D(2028, 11, 3), "mp")[0], "Sirach 34:1-8, 21-27")
+        self.assertEqual(lessons(D(2028, 11, 4), "mp")[0], "Sirach 35:1-22")
+        self.assertEqual(lessons(D(2028, 11, 5), "mp")[0], "Sirach 36:1-22")
 
     def test_independence_day(self):
         date = D(2028, 7, 4)
