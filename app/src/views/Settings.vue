@@ -58,13 +58,15 @@
         />
       </div>
 
-      <UiSegmented
-        v-model="service"
-        class="settings-service"
-        :options="services"
-        block
-        aria-label="Show the settings for"
-      />
+      <UiField label="Show only settings relevant to:">
+        <UiSegmented
+          v-model="service"
+          class="settings-service"
+          :options="services"
+          block
+          aria-label="Show only settings relevant to"
+        />
+      </UiField>
 
       <div class="settings-tabs">
         <UiSegmented
@@ -189,9 +191,9 @@ const TABS = [
 ];
 
 const SERVICES = [
-  { value: ALL_SERVICES, label: 'All' },
   { value: DAILY_OFFICE, label: 'Daily Office' },
   { value: FAMILY_PRAYER, label: 'Family Prayer' },
+  { value: ALL_SERVICES, label: 'Show all' },
 ];
 
 // Every setting shown under a tab but Display, whatever keeps it.
@@ -574,9 +576,10 @@ export default {
   color: var(--ink-faint);
 }
 
-/* As wide as their words, so all three fit on a phone */
+/* As wide as their words, so all three fit on a phone; enlarged text wraps */
 .settings-service.ui-segmented--block :deep(.ui-segmented__option) {
   flex: 1 1 auto;
+  white-space: normal;
 }
 
 .settings-tabs__note {

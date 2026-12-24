@@ -185,6 +185,18 @@ describe('the tabs of the Settings page', () => {
     expect(displayState.audioEnabled).toBe(true);
   });
 
+  it('says what choosing a service does, and shows all until one is chosen', async () => {
+    const { wrapper } = await mountSettings();
+    expect(wrapper.text()).toContain('Show only settings relevant to:');
+    const choices = wrapper.findAll('.settings-service [role=radio]');
+    expect(choices.map((button) => button.text())).toEqual([
+      'Daily Office',
+      'Family Prayer',
+      'Show all',
+    ]);
+    expect(choices.at(-1).attributes('aria-checked')).toBe('true');
+  });
+
   it('can show and restore only what one service uses', async () => {
     const { wrapper, store } = await mountSettings('readings');
     const show = (label) =>
@@ -208,7 +220,7 @@ describe('the tabs of the Settings page', () => {
     expect(titles(wrapper)).toEqual([]);
     await tab(wrapper, 'Readings').trigger('click');
     expect(titles(wrapper)).toEqual(['psalter', 'Pointed for Chant']);
-    await show('All');
+    await show('Show all');
     await tab(wrapper, 'Prayers').trigger('click');
     expect(titles(wrapper)).toEqual(['family-creed at Family Prayer']);
   });
