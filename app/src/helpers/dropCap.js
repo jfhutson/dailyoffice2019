@@ -332,6 +332,16 @@ export function withoutPaintedOpenings(openings, lines, painted = false) {
 */
 const ROOM = 'data-initial-room';
 
+/*
+  Mark a line whose room is about to change. With the device's "reduce motion"
+  setting every element has a tiny transition (base.css), so a padding just
+  removed would still be measured, and added to again each time.
+*/
+function adjust(line) {
+  line.setAttribute(ROOM, '');
+  line.style.setProperty('transition-property', 'none');
+}
+
 function firstCharacter(paragraph, after = 0) {
   const walker = paragraph.ownerDocument.createTreeWalker(
     paragraph,
@@ -377,20 +387,29 @@ function initialLines(paragraph) {
 /*
   Beside a painted initial (.beside-initial, book.css) each half of a verse is
   a block of its own. Where the picture ends between the halves, the second
-  one would go back to the margin: keep it under the first.
+  one would go back to the margin: keep it under the first. In the book view
+  that can make it too long for the page: it then opens the next one, where
+  there is no picture, from the margin.
 */
 function keepVersesTogether(root) {
   let edge = 0;
+  let above = 0;
   for (const half of root.querySelectorAll('.beside-initial p')) {
-    const { left } = half.getBoundingClientRect();
+    const { left, top } = half.getBoundingClientRect();
     if (!half.classList.contains('indent')) {
       edge = left;
+      above = top;
     } else if (edge > left + 0.5) {
       const padding = parseFloat(
         window.getComputedStyle(half).paddingInlineStart
       );
-      half.setAttribute(ROOM, '');
+      adjust(half);
       half.style.paddingInlineStart = `${edge - left + (padding || 0)}px`;
+      // On the next page, or partly so
+      if (half.getBoundingClientRect().top < above) {
+        half.style.removeProperty('padding-inline-start');
+        half.style.setProperty('break-before', 'column');
+      }
     }
   }
 }
@@ -400,6 +419,7 @@ export function makeRoomBesideInitials(root) {
   for (const line of root.querySelectorAll(`[${ROOM}]`)) {
     line.style.removeProperty('text-indent');
     line.style.removeProperty('padding-inline-start');
+    line.style.removeProperty('break-before');
     line.removeAttribute(ROOM);
   }
   keepVersesTogether(root);
@@ -424,7 +444,7 @@ export function makeRoomBesideInitials(root) {
       if (box.top >= bottom - lineHeight / 2) break;
       let start = firstCharacter(line);
       if (!start || start.left >= beside.left - 0.5) continue;
-      line.setAttribute(ROOM, '');
+      adjust(line);
       line.style.textIndent = '0px';
       start = firstCharacter(line);
       if (!start || start.left >= beside.left - 0.5) continue;

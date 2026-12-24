@@ -627,6 +627,29 @@ describe('makeRoomBesideInitials', () => {
       (half) => half.style.paddingInlineStart
     );
     expect(paddings).toEqual(['', '100px', '']);
+    // Measured again, it must not still be moving from the old padding.
+    const [, moved] = root.querySelectorAll('.indent');
+    expect(moved.style.getPropertyValue('transition-property')).toBe('none');
+  });
+
+  it('starts the next page from the margin with a half that no longer fits', () => {
+    const root = parse(
+      '<div class="beside-initial"><p class="hangingIndent">Blessed be *</p>' +
+        '<p class="indent">from this time forth</p></div>'
+    );
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+      function () {
+        if (!this.classList.contains('indent')) return { left: 100, top: 600 };
+        // Indented, it takes a line more: too much for this page.
+        return this.style.paddingInlineStart
+          ? { left: 400, top: 50 }
+          : { left: 0, top: 640 };
+      }
+    );
+    makeRoomBesideInitials(root);
+    const { style } = root.querySelector('.indent');
+    expect(style.paddingInlineStart).toBe('');
+    expect(style.getPropertyValue('break-before')).toBe('column');
   });
 
   it("loads the initials' typefaces only for those who use them", () => {
