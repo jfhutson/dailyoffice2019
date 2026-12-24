@@ -88,6 +88,7 @@ import {
 } from '@/helpers/dropCap';
 import { markCrossLines } from '@/helpers/signOfTheCross';
 import { markPaintedTitles } from '@/helpers/paintedInitials';
+import { markPrayerInitials } from '@/helpers/prayerInitials';
 import { markIncipits } from '@/helpers/psalmArgumenta';
 import {
   guessedDropCapLines,
@@ -187,7 +188,8 @@ function withGuesses(opening, lines, name) {
 // canticle, prayer and set of versicles opens with one (see
 // helpers/dropCap.js): a woodcut initial for each psalm, reading, canticle,
 // creed, confession and run of prayers, a Lombardic one for the rest. Psalms
-// and canticles that have a painted initial open with that instead.
+// and canticles that have a painted initial open with that instead, and so do
+// the prayers that have a letter in Owen Jones's Prayer Book.
 const shownModules = computed(() => {
   const shown = props.modules.map((module) => {
     const spoken = markIncipits(
@@ -217,7 +219,7 @@ const shownModules = computed(() => {
     }))
   );
   return shown.map((module, index) => ({
-    ...module,
+    ...markPrayerInitials(module),
     woodcuts: displayState.dropCaps ? woodcuts[index] : NO_DROP_CAPS,
   }));
 });

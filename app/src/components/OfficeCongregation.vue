@@ -1,4 +1,5 @@
 <template>
+  <PrayerInitial v-if="line.initial" :line="line" />
   <span :data-line-id="line.id"></span>
   <p
     :class="[
@@ -24,13 +25,14 @@
 <script>
 // @ is an alias to /src
 import ChantText from '@/components/ChantText.vue';
+import PrayerInitial from '@/components/PrayerInitial.vue';
 import VerseText from '@/components/VerseText.vue';
 import { displayState } from '@/helpers/displayPreferences';
 import { shownContent } from '@/helpers/signOfTheCross';
 
 export default {
   name: 'Office Congregation',
-  components: { ChantText, VerseText },
+  components: { ChantText, PrayerInitial, VerseText },
   // dropCap: this line opens a psalm, canticle, prayer… (see OfficeLines.vue);
   // woodcut: it opens a psalm, with a woodcut initial.
   props: ['line', 'dropCap', 'woodcut'],
@@ -42,7 +44,8 @@ export default {
     // The words, with ✠ where the sign of the cross is made, when the reader
     // has "Sign of the cross" on (helpers/signOfTheCross.js).
     shown() {
-      return shownContent(this.line);
+      // Before a prayer's letter, PrayerInitial draws the ✠.
+      return shownContent(this.line, { opening: !this.line.initial });
     },
     asterisk() {
       return this.line.content.includes('*');

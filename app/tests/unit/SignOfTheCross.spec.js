@@ -297,6 +297,33 @@ describe('Display → Sign of the cross', () => {
     ).toBe(false);
   });
 
+  it('stands before a prayer’s letter, not before its hidden first word', () => {
+    only('first_and_last');
+    const words = 'The grace of our Lord Jesus Christ, and the love of God, be';
+    const wrapper = mount(OfficeLeader, {
+      props: { line: line(words, { initial: 'the-grace' }) },
+    });
+    expect(wrapper.findAll('.sign-of-the-cross')).toHaveLength(1);
+    const cross = wrapper.get('.prayer-initial-cross');
+    expect(cross.attributes('aria-label')).toBe('sign of the cross');
+    expect(cross.element.nextElementSibling).toBe(
+      wrapper.get('a.prayer-initial').element
+    );
+    expect(wrapper.get('p').text()).toBe(words);
+    // A cross within a prayer stays there.
+    only('absolution');
+    const absolution = mount(OfficeLeader, {
+      props: {
+        line: line(
+          'Almighty God, the Father of our Lord ... He pardons and absolves all',
+          { initial: 'absolution' }
+        ),
+      },
+    });
+    expect(absolution.find('.prayer-initial-cross').exists()).toBe(false);
+    expect(absolution.get('p').text()).toContain('✠ He pardons and absolves');
+  });
+
   it('keeps the space before a canticle asterisk', () => {
     const wrapper = mount(OfficeCongregation, {
       props: {

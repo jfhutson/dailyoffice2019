@@ -337,9 +337,17 @@ export function lineWithCross(line) {
   return place.key === 'canticles' ? withCross(content) : null;
 }
 
-/** A line's words as shown: with ✠ where it belongs, when the reader wants it. */
-export function shownContent(line) {
+/**
+  A line's words as shown: with ✠ where it belongs, when the reader wants it.
+  With `opening` false, not one that stands before the first word.
+*/
+export function shownContent(line, { opening = true } = {}) {
   const content = line?.content ?? '';
   if (!displayState.signOfTheCross) return content;
-  return lineWithCross(line) ?? content;
+  const shown = lineWithCross(line) ?? content;
+  return opening || !shown.startsWith(CROSS) ? shown : content;
 }
+
+/** Whether ✠ stands before a line's first word, when the reader wants it. */
+export const opensWithCross = (line) =>
+  String(shownContent(line)).startsWith(CROSS);

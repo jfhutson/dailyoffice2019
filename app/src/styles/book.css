@@ -492,6 +492,60 @@
   }
 }
 
+/* A prayer's letter from Owen Jones's Prayer Book (PrayerInitial.vue). A
+   square one is as tall as four lines of text, from the top of the first
+   line's letters to the foot of the fourth's; on a phone, a little less. */
+:is(#main, .book) .prayer-initial {
+  float: left;
+  margin: 0.4em 0.6em 0.25em 0;
+  border-radius: var(--radius-sm);
+}
+
+/* Beside a prayer in short lines there is room for their hanging indent. */
+:is(#main, .book) .prayer-initial--lines {
+  margin-right: 1.6em;
+}
+
+:is(#main, .book) .prayer-initial:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+:is(#main, .book) .prayer-initial__picture {
+  display: block;
+  width: auto;
+  height: calc(var(--size) * min(5.3em, 30vw));
+}
+
+/* The paragraph has its first letter still, but the picture stands for it.
+   (With a size of 0, Safari fills the book view with blank pages.) */
+:is(#main, .book) .prayer-initial + span + p::first-letter {
+  font-size: 0.1px;
+  color: transparent;
+}
+
+:is(#main, .book) .prayer-initial + span + p::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* The Amen of a short prayer may stand beside the letter too, but not what
+   comes after it, nor the litany's second petition. */
+:is(#main, .book)
+  div:has(> .prayer-initial:not(.prayer-initial--lines))
+  + div
+  + div,
+:is(#main, .book)
+  div:has(> .prayer-initial)
+  + div
+  + div:has(> .extra-space-before) {
+  clear: left;
+}
+
+:is(#main, .book) div:has(> div > .prayer-initial) {
+  display: flow-root;
+}
+
 /* Officiant / People call and response */
 :is(#main, .book) .row {
   display: flex;
@@ -588,6 +642,17 @@
     )::first-letter {
     margin-left: 1.1em;
   }
+}
+
+/* Before a prayer's letter from Owen Jones's Prayer Book (PrayerInitial.vue):
+   halfway down its four lines, or on the first if the letter isn't there. */
+:is(#main, .book) .prayer-initial-cross {
+  float: left;
+  margin-right: 0.25em;
+}
+
+:is(#main, .book) .prayer-initial-cross:has(+ .prayer-initial) {
+  margin-top: 1.5lh;
 }
 
 /* Safari finds no first letter in a line whose words are wrapped for the
