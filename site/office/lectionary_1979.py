@@ -34,6 +34,12 @@ Saturday (Philemon 1-25); Year Two, January 9 (Col 1:24-2:7); and added
 Independence Day (p. 998). Where that text itself is misprinted, the page images
 were followed: Year One, 1 Advent Sunday (Matt 25:1-13), Proper 20 Sunday (Acts
 9:10-31).
+
+The book numbers verses as the RSV does (p. 14). Only its readings from Sirach 34
+to 36 have other numbers in the ESV, the NRSV and the NAB, and are given here by
+those: Year Two, Proper 25 Friday (Sir 34:1-8, 21-27; printed 34:1-8, 18-22) and
+Saturday (Sir 35:1-22; printed 35:1-17), Proper 26 Sunday (Sir 36:1-22; printed
+36:1-17).
 """
 
 import datetime
