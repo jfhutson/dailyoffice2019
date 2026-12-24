@@ -456,7 +456,8 @@ class Office(object):
         return self._appointed_1979[office]
 
     def appointed_1979_psalms(self, office):
-        return lectionary_1979.psalms(self.appointed_1979(office).psalms).split(",")
+        translation = self.settings["psalm_translation"]
+        return lectionary_1979.psalms(self.appointed_1979(office).psalms, translation).split(",")
 
     @cached_property
     def readings_1979(self):
@@ -1286,9 +1287,9 @@ class MPPsalms(CanticleModule, ReadingModule):
         if office == "mp" and citations[:1] == ["95"]:
             # Said as the Invitatory instead (see MPInvitatory).
             citations = citations[1:]
-        psalms = lectionary_1979.psalms(citations)
-        heading = self.heading(psalms.split(","))
         language_style = self.office.settings["psalm_translation"]
+        psalms = lectionary_1979.psalms(citations, language_style)
+        heading = self.heading(psalms.split(","))
         psalm_style = self.office.settings["psalm_style"]
         psalms = get_psalms(
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
