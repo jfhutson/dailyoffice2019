@@ -676,7 +676,7 @@ export function plainText(html) {
   let text = pieces.join(' ').replace(/\s+/g, ' ').trim();
   text = text.replace(/\s+([,.;:!?\u2019\u201d)\]])/g, '$1');
   text = text.replace(/([\u2018\u201c([])\s+/g, '$1');
-  text = text.replace(new RegExp(`(?<=[${CJK}]) (?=[${CJK}])`, 'g'), '');
+  text = text.replace(new RegExp(`([${CJK}]) (?=[${CJK}])`, 'g'), '$1');
   return text ? ending(text) : '';
 }
 
