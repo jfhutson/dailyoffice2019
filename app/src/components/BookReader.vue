@@ -2080,4 +2080,63 @@ html.has-reader,
 html.has-reader body {
   overflow: hidden;
 }
+
+/* A prayer stays on one page with its painted letter (PrayerInitial.vue) and
+   the heading and rubric above it. Each of these lines begins with a block
+   that takes no room but can't be parted: when it doesn't fit at the foot of
+   a page, they all start the next one. It is as tall as the letter and what
+   stands above that. */
+.reader__flow div:has(> .prayer-initial)::before,
+.reader__flow
+  div:has(> :is(h2, h3, h4, .rubric)):has(+ div > .prayer-initial)::before,
+.reader__flow
+  div:has(> :is(h2, h3, h4)):has(+ div + div > .prayer-initial)::before {
+  --room: calc(min(var(--letter), var(--most) + 0.7em) + var(--above));
+  content: '';
+  display: block;
+  height: min(var(--room), var(--page-h));
+  margin-bottom: calc(-1 * min(var(--room), var(--page-h)));
+  break-inside: avoid;
+  break-after: avoid;
+  contain: var(--contain);
+}
+
+.reader__flow {
+  /* Chrome would part the block all the same on a page too short for it, and
+     lose the letter. */
+  --contain: size;
+  --letter: min(7em, 41vw);
+  --above: 0em;
+  /* A letter leaves room on a short page for what stands above it. */
+  --most: max(2.8em, var(--page-h) - 11em);
+}
+
+.reader__flow .prayer-initial__picture {
+  max-height: var(--most);
+}
+
+.reader__flow div:has(> .prayer-initial--tall),
+.reader__flow div:has(+ div > .prayer-initial--tall),
+.reader__flow div:has(+ div + div > .prayer-initial--tall) {
+  --letter: min(18.2em, 104vw);
+}
+
+.reader__flow div:has(> .rubric):has(+ div > .prayer-initial) {
+  --above: 3.2em;
+}
+
+.reader__flow div:has(> :is(h2, h3, h4)):has(+ div > .prayer-initial) {
+  --above: 5.4em;
+}
+
+.reader__flow div:has(> :is(h2, h3, h4)):has(+ div + div > .prayer-initial) {
+  --above: 10em;
+}
+
+/* Firefox never parts the block, but would leave a contained one behind. */
+@supports (-moz-appearance: none) {
+  .reader__flow {
+    --contain: none;
+  }
+}
 </style>

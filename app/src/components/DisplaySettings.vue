@@ -109,8 +109,8 @@
         <h3 class="display-row__label">Initials</h3>
         <p class="display-row__hint">
           Open each psalm, canticle, reading and prayer with a large initial, as
-          in old prayer books: letters painted in a medieval psalter, woodcuts,
-          and red capitals.
+          in old prayer books: letters painted in a medieval psalter, letters
+          from a Prayer Book of 1845, woodcuts, and red capitals.
         </p>
       </div>
       <UiSwitch

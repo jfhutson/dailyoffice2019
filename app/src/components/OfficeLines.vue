@@ -72,6 +72,7 @@ import {
   withoutPaintedOpenings,
 } from '@/helpers/dropCap';
 import { markPaintedTitles } from '@/helpers/paintedInitials';
+import { markPrayerInitials } from '@/helpers/prayerInitials';
 
 /*
   The lines of an office, drawn with the book styles. Used by the office
@@ -87,7 +88,8 @@ const NO_DROP_CAPS = new Set();
 // canticle, prayer and set of versicles opens with one (see
 // helpers/dropCap.js): a woodcut initial for each psalm, reading, canticle,
 // creed, confession and run of prayers, a Lombardic one for the rest. Psalms
-// and canticles that have a painted initial open with that instead.
+// and canticles that have a painted initial open with that instead, and so do
+// the prayers that have a letter in Owen Jones's Prayer Book.
 const shownModules = computed(() => {
   const shown = props.modules.map((module) => {
     const spoken = module.lines.filter((l) => l.line_type !== 'speaker');
@@ -112,7 +114,7 @@ const shownModules = computed(() => {
     }))
   );
   return shown.map((module, index) => ({
-    ...module,
+    ...markPrayerInitials(module),
     woodcuts: displayState.dropCaps ? woodcuts[index] : NO_DROP_CAPS,
   }));
 });

@@ -1,0 +1,17 @@
+{
+  "exhortation": {"letter": "D", "opens": "the Exhortation at Morning Prayer", "page": 3, "leaf": 52, "width": 376, "height": 376},
+  "confession": {"letter": "A", "opens": "the General Confession", "page": 20, "leaf": 71, "width": 391, "height": 320},
+  "absolution": {"letter": "A", "opens": "the Absolution", "page": 20, "leaf": 71, "width": 367, "height": 324},
+  "pardon": {"letter": "G", "opens": "the Collect for the Twenty-first Sunday after Trinity", "page": 203, "leaf": 260, "width": 309, "height": 306},
+  "creed": {"letter": "I", "opens": "the Apostles’ Creed", "page": 25, "leaf": 76, "width": 146, "height": 785, "size": 3.3},
+  "our-father": {"letter": "O", "opens": "the Lord’s Prayer", "page": 13, "leaf": 62, "width": 321, "height": 315},
+  "peace": {"letter": "O", "opens": "the Collect for Peace", "page": 14, "leaf": 63, "width": 294, "height": 330},
+  "grace": {"letter": "O", "opens": "the Collect for Grace", "page": 14, "leaf": 63, "width": 315, "height": 367},
+  "holy-desires": {"letter": "O", "opens": "the Second Collect at Evening Prayer", "page": 27, "leaf": 78, "width": 309, "height": 317},
+  "perils": {"letter": "L", "opens": "the Collect for Aid against all Perils", "page": 27, "leaf": 78, "width": 361, "height": 380},
+  "clergy": {"letter": "A", "opens": "the Prayer for the Clergy and People", "page": 28, "leaf": 79, "width": 340, "height": 361},
+  "thanksgiving": {"letter": "A", "opens": "the General Thanksgiving", "page": 46, "leaf": 101, "width": 378, "height": 373},
+  "chrysostom": {"letter": "A", "opens": "the Prayer of Saint Chrysostom", "page": 29, "leaf": 80, "width": 348, "height": 346},
+  "the-grace": {"letter": "T", "opens": "the Grace", "page": 29, "leaf": 80, "width": 351, "height": 377},
+  "litany": {"letter": "O", "opens": "the Litany", "page": 33, "leaf": 86, "width": 207, "height": 203}
+}
