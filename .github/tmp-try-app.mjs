@@ -17,8 +17,34 @@ const note = (name, ok, detail = '') => {
   results.push({ name, ok, detail });
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `: ${detail}` : ''}`);
 };
-const shot = (name) =>
-  fs.writeFileSync(`${out}/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28 }));
+// The emulator's own home screen often hangs at first. Its message covers the
+// app and takes the Back key, so it is closed; the same about our app is a failure.
+async function uncover() {
+  for (let i = 0; i < 6; i += 1) {
+    const message = (sh('dumpsys window windows').match(/Application (?:Not Responding|Error): [\w.]+/) || [])[0];
+    if (!message) return;
+    if (message.includes(PKG)) throw new Error(message);
+    console.log(`      (closed the emulator's own message: ${message})`);
+    sh(`am force-stop ${message.split(': ')[1]}`);
+    await sleep(3000);
+  }
+  throw new Error('the emulator keeps covering the app');
+}
+let last = null;
+async function shot(name) {
+  await uncover();
+  let picture;
+  // The emulator draws slowly: wait for a picture that is not the last one.
+  for (let i = 0; i < 6; i += 1) {
+    picture = execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28 });
+    if (!last || !picture.equals(last)) break;
+    await sleep(2000);
+  }
+  last = picture;
+  fs.writeFileSync(`${out}/${name}.png`, picture);
+}
+const front = () =>
+  sh('dumpsys activity activities').split('\n').filter((l) => /topResumedActivity/.test(l)).join(' ').trim();
 // One feature failing must not hide the others.
 async function step(name, run) {
   try {
@@ -26,7 +52,7 @@ async function step(name, run) {
   } catch (error) {
     note(name, false, String(error?.message || error).slice(0, 300));
     try {
-      shot(`failed-${name.replace(/\W+/g, '-').toLowerCase()}`);
+      await shot(`failed-${name.replace(/\W+/g, '-').toLowerCase()}`);
     } catch {
       // The emulator itself is gone.
     }
@@ -133,10 +159,15 @@ async function photograph(name, selector) {
     const el = document.querySelector(s);
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 180);
   }, selector);
-  await sleep(1500);
-  shot(name);
+  await sleep(4000);
+  await shot(name);
 }
 
+sh('settings put global hide_error_dialogs 1');
+sh('cmd uimode night yes'); // A change of any kind makes that setting count.
+sh('cmd uimode night no');
+await uncover();
+await sleep(8000);
 adb('install', '-r', apk);
 sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
 adb('logcat', '-c');
@@ -151,7 +182,7 @@ await step('Opens', async () => {
     engine: (navigator.userAgent.match(/Chrome\/\S+/) || ['?'])[0],
   }));
   await sleep(1500);
-  shot('01-first-start');
+  await shot('01-first-start');
   note('Opens', about.platform === 'android', JSON.stringify(about));
 });
 
@@ -202,10 +233,16 @@ await step('Reminder can be set', async () => {
     when.setSeconds(0, 0);
     return when.getTime();
   });
-  await sleep(1500);
-  shot('02-reminders');
+  await sleep(5000);
+  await shot('02-reminders');
   const { notifications } = await evaluate(() => window.Capacitor.Plugins.LocalNotifications.getPending());
-  note('Reminder can be set', notifications.length === 1, JSON.stringify(notifications).slice(0, 200));
+  const screen = await evaluate(() => {
+    const row = [...document.querySelectorAll('.reminder')].find((r) => /Evening/.test(r.textContent));
+    return { on: row.querySelector('[role=switch]').getAttribute('aria-checked'), time: row.querySelector('.reminder__time').value };
+  });
+  const { hour, minute } = notifications[0]?.schedule?.on || {};
+  const set = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+  note('Reminder can be set', notifications.length === 1 && screen.on === 'true' && screen.time === set, `switch on: ${screen.on}, shows ${screen.time}, phone has ${set}`);
 });
 
 await step('Offices show every feature', async () => {
@@ -249,6 +286,19 @@ await step('Chant plays', async () => {
   note('Chant plays', !unavailable, `${players} sound playing on the phone, and it stopped by itself`);
 });
 
+await step('Office audio plays', async () => {
+  await press('Play audio', '.audio-player button');
+  const playing = () => {
+    const text = sh('dumpsys media_session');
+    const at = text.indexOf(`package=${PKG}`);
+    return at >= 0 && /state=PLAYING|state=3/.test(text.slice(at, at + 1500));
+  };
+  for (let i = 0; i < 20 && !playing(); i += 1) await sleep(1000);
+  const heard = playing();
+  await press('Pause audio', '.audio-player button').catch(() => {});
+  note('Office audio plays', heard, heard ? 'the phone says it is playing' : 'the phone never said it was playing');
+});
+
 await step('Hymn tune plays', async () => {
   await press('Play the (chant|tune)', '.hymn-tune button');
   await until('the tune to start', 25, () => /Stop/.test(document.querySelector('.hymn-tune').textContent));
@@ -265,8 +315,13 @@ await step('Copying the intercessions', async () => {
   await sleep(700);
   await press('Copy my list');
   const said = await until('its answer', 10, () => (document.body.innerText.match(/Copied\. Paste it[^\n]*|Copying was blocked[^\n]*/) || [])[0]);
-  shot('09-copy');
-  note('Copying the intercessions', /^Copied/.test(said), said);
+  await shot('09-copy');
+  await evaluate(() => document.querySelector('#intercession-import').focus());
+  await sleep(1500);
+  sh('input keyevent 279');
+  await sleep(2000);
+  const pasted = await evaluate(() => document.querySelector('#intercession-import').value);
+  note('Copying the intercessions', /^Copied/.test(said) && pasted.includes('A test name'), `${said} Pasted back: ${JSON.stringify(pasted).slice(0, 90)}`);
 });
 
 await step('E-book', async () => {
@@ -287,14 +342,23 @@ await step('E-book', async () => {
   const ready = await until('the book', 120, () => document.querySelector('.ebook-ready')?.innerText.split('\n').slice(0, 2).join(' '));
   await press('Save e-book');
   await sleep(5000);
-  shot('10-ebook-share');
-  const front = sh('dumpsys activity activities').split('\n').filter((l) => /topResumedActivity|mResumedActivity/.test(l)).join(' ').trim();
+  await shot('10-ebook-share');
+  const menu = front();
   const file = sh(`run-as ${PKG} ls -l cache`).split('\n').find((l) => /\.epub/.test(l)) || 'no file';
-  note('E-book', /Chooser|Resolver/i.test(front) && /\.epub/.test(file), `${ready} | in front: ${front.slice(0, 120)} | ${file.trim()}`);
+  note('E-book', /Chooser|Resolver/i.test(menu) && /\.epub/.test(file), `${ready} | in front: ${menu.slice(0, 120)} | ${file.trim()}`);
   sh('input keyevent 4');
-  await sleep(2500);
+  for (let i = 0; i < 10 && !front().includes(`${PKG}/`); i += 1) await sleep(1000);
+  await sleep(1500);
+  await shot('10b-share-cancelled');
   const complaint = await evaluate(() => document.querySelector('.ebook .ui-alert--error')?.textContent.trim() || '');
-  note('E-book, sharing cancelled', !complaint, complaint || 'no error shown');
+  note('E-book, sharing cancelled', !complaint && front().includes(`${PKG}/`), complaint || 'back in the app, no error shown');
+});
+
+await step('Icon shortcuts', async () => {
+  const theirs = [...new Set(sh(`dumpsys shortcut ${PKG}`).match(/cmp=[\w.]+\/[\w.]+/g) || [])];
+  sh(`am start -W -a android.intent.action.VIEW -d dailyoffice2019://open/family -n ${PKG}/com.dailyoffice2019.app.MainActivity`);
+  const path = await until('Family Prayer', 30, () => window.location.pathname.startsWith('/family') && window.location.pathname);
+  note('Icon shortcuts', theirs.length > 0 && theirs.every((c) => c.startsWith(`cmp=${PKG}/`)), `${theirs.join(', ')}; the link opened ${path}`);
 });
 
 await step('Offline', async () => {
@@ -334,7 +398,7 @@ await step('Reminder arrives', async () => {
   const late = Math.round((arrived - reminderAt) / 1000);
   sh('cmd statusbar expand-notifications');
   await sleep(2500);
-  shot('12-reminder');
+  await shot('12-reminder');
   sh('uiautomator dump /sdcard/window.xml');
   const spot = sh('cat /sdcard/window.xml').match(/text="Tap to open the office\."[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
   if (spot) {
@@ -343,14 +407,25 @@ await step('Reminder arrives', async () => {
     await sleep(5000);
   }
   const opened = await evaluate(() => window.location.pathname);
-  shot('13-reminder-opened');
+  await shot('13-reminder-opened');
   note('Reminder arrives', /evening_prayer/.test(opened) && Boolean(spot), `shown ${late} s after its time; tapping it opened ${opened}`);
+});
+
+await step('Reminder is set for tomorrow', async () => {
+  const wanted = await evaluate((ms) => {
+    const d = new Date(ms + 86400000);
+    const two = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
+  }, reminderAt);
+  const alarms = sh('dumpsys alarm').split(/\n(?=\s+\w+ #\d+: )/).filter((a) => a.includes(PKG) && a.includes('TimedNotificationPublisher'));
+  const times = [...new Set(alarms.map((a) => (a.match(/origWhen=([\d-]+ [\d:]+)/) || [])[1]).filter(Boolean))];
+  note('Reminder is set for tomorrow', times.some((t) => t.startsWith(wanted)), `wanted ${wanted}, the phone has ${times.join(', ') || 'none'}`);
 });
 
 await step('No crashes', async () => {
   const log = adb('logcat', '-d');
   fs.writeFileSync(`${out}/log.txt`, log.split('\n').filter((l) => l.includes('dailyoffice') || / (E|F) /.test(l) || /Capacitor|chromium/.test(l)).join('\n'));
-  const crashes = log.split('\n').filter((l) => /FATAL EXCEPTION|ANR in/.test(l) || (/Process: /.test(l) && l.includes(PKG)));
+  const crashes = log.split('\n').filter((l) => (l.includes(PKG) && /ANR in |Process: /.test(l)) || /[Rr]enderer.*crash/.test(l));
   note('No crashes', !crashes.length, crashes.slice(0, 3).join(' | '));
 });
 
