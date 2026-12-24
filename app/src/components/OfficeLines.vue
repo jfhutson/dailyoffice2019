@@ -1,8 +1,9 @@
 <template>
   <div v-for="(module, moduleIndex) in modules" :key="module.name">
     <div
-      v-for="(line, index) in module.lines.filter(
-        (l) => l.line_type !== 'speaker'
+      v-for="(line, index) in markCrossLines(
+        module.lines.filter((l) => l.line_type !== 'speaker'),
+        module.name
       )"
       :key="`${index}-${line.content}`"
     >
@@ -55,6 +56,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { markCrossLines } from '@/helpers/signOfTheCross';
 import OfficeCitation from '@/components/OfficeCitation.vue';
 import OfficeCongregation from '@/components/OfficeCongregation.vue';
 import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
