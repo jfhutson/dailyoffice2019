@@ -24,6 +24,10 @@
         <div
           v-for="(line, index) in module.lines"
           :key="`${index}-${line.content}`"
+          :class="{
+            'beside-initial': line.beside === 'text',
+            'beside-initial-gloria': line.beside === 'gloria',
+          }"
         >
           <OfficeLine
             :line="line"
