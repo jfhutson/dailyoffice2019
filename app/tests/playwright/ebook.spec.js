@@ -48,6 +48,7 @@ test('makes and downloads a valid e-book', async ({ page }, testInfo) => {
       'OEBPS/fonts/JunicodeLombardic.ttf',
       'OEBPS/fonts/ShawWoodcut.ttf',
       'OEBPS/images/picture-1.jpg',
+      'OEBPS/text/occasional-prayers.xhtml',
     ])
   );
 
