@@ -147,7 +147,7 @@ settings_dict = [
     {
         "title": "Alternative Lectionaries",
         "name": "alternative_lectionaries",
-        "help_text": "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning and Evening Prayer, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, and the readings and psalms for Midday Prayer.",
+        "help_text": "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning and Evening Prayer, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), and the readings and psalms for Midday Prayer.",
         "options": [
             {
                 "value": "off",
@@ -182,14 +182,14 @@ settings_dict = [
                 "hide": [],
                 "show": [],
                 "heading": "1979 Lectionary, Two Readings",
-                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with two of the day’s three readings, as its rubric directs when both Morning and Evening Prayer are said",
+                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), with two of the day’s three readings, as its rubric directs when both Morning and Evening Prayer are said",
             },
             {
                 "value": "1979-3",
                 "hide": [],
                 "show": [],
                 "heading": "1979 Lectionary, Three Readings",
-                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
+                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
             },
             {
                 "value": "rec-2005",
@@ -202,15 +202,15 @@ settings_dict = [
                 "value": "1945",
                 "hide": [],
                 "show": [],
-                "heading": "1928 Prayer Book, 1945 Lectionary",
-                "text": "The psalms and lessons for the Christian Year authorized in 1943 for the 1928 Book of Common Prayer and printed in it from 1945",
+                "heading": "1928 Prayer Book (TEC), 1945 Lectionary",
+                "text": "The psalms and lessons for the Christian Year authorized in 1943 for the 1928 Book of Common Prayer (TEC) and printed in it from 1945",
             },
             {
                 "value": "1928",
                 "hide": [],
                 "show": [],
-                "heading": "1928 Prayer Book, Original Table",
-                "text": "The 1928 Book of Common Prayer’s own Table of Lessons, used until 1944, with its Proper Psalms and Psalms for the Sundays, and the 30-day Psalter on other days",
+                "heading": "1928 Prayer Book (TEC), Original Table",
+                "text": "The original Table of Lessons of the 1928 Book of Common Prayer (TEC), used until 1944, with its Proper Psalms and Psalms for the Sundays, and the 30-day Psalter on other days",
             },
         ],
     },

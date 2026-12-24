@@ -14,12 +14,12 @@ OFFICE_OPTIONS = [
     (
         "1979 Lectionary, Two Readings",
         "1979-2",
-        "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with two of the day’s three readings, as its rubric directs when both Morning and Evening Prayer are said",
+        "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), with two of the day’s three readings, as its rubric directs when both Morning and Evening Prayer are said",
     ),
     (
         "1979 Lectionary, Three Readings",
         "1979-3",
-        "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer, with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
+        "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
     ),
 ]
 
@@ -28,7 +28,7 @@ SETTINGS = [
     (
         "alternative_lectionaries",
         "Alternative Lectionaries",
-        "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning, Midday and Evening Prayer, each on its own, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer.",
+        "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning, Midday and Evening Prayer, each on its own, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC).",
         [
             (
                 "Off",
