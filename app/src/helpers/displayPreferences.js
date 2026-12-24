@@ -37,7 +37,7 @@ export const READING_FONTS = [
   {
     value: 'garamond',
     label: 'Garamond',
-    note: 'Old style, as in the 1979 book',
+    note: 'Old style, as in the 1979 book (TEC)',
     family: "'EB Garamond', Georgia, serif",
   },
   {
