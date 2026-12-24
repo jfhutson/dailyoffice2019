@@ -11,22 +11,22 @@ Evening Prayer, and its psalms come with it.
   Prayer Book (1978). Psalms for every Office.
 - ``1945``: "Psalms and Lessons for the Christian Year", authorized in 1943
   for the 1928 Book of Common Prayer and printed in it from 1945. Psalms for
-  every Office. Transcribed from 1928commonprayer.org's table and checked
-  against the printed table (justus.anglican.org); Lent 5 Saturday has Psalm
-  147 and Trinity 22 Friday 2 Kings 23:1-4, 11-14, 21-23, as printed.
+  every Office. From 1928commonprayer.org's transcription, corrected from
+  facsimiles of the printed table (justus.anglican.org).
 - ``1928``: the 1928 Book of Common Prayer's own "Table of Lessons for the
   Christian Year" and "Table of Lessons for the Fixed Holy Days", in use until
-  1944, from the justus.anglican.org transcription checked against its page
-  images. It has lessons only: the Psalter is read through each month (the
-  30-day Psalter), with Proper Psalms on the days they are appointed and the
-  "Table of Psalms for the Sundays of the Church Year".
+  1944, from the justus.anglican.org transcription, corrected from page images
+  of the original printing. It has lessons only: the Psalter is read through
+  each month (the 30-day Psalter), with Proper Psalms on the days they are
+  appointed and the "Table of Psalms for the Sundays of the Church Year".
 
 All three follow the church year of the older prayer books (Sundays after
 the Epiphany, Septuagesima, Sundays after Trinity) rather than the calendar
-date. Where a table prints more than one set for a day (the Sundays of the
-1945 and REC tables; the optional Ember Day lessons of 1928), the first is
-read. Corrections of the printed tables' misprints are listed in
-office/data/historic_lectionaries.md. All three tables are in the public domain.
+date. Where a table prints more than one set for a day (as on the Sundays of
+the 1945 and REC tables), the first is read. Some holy days have another lesson
+"After Septuagesima" and the like (``when`` in the tables; see CONDITIONS).
+Corrections of the tables are listed in office/data/historic_lectionaries.md.
+All three tables are in the public domain.
 """
 
 import datetime
@@ -52,6 +52,29 @@ SUBHEADINGS = {
 
 DAY_NAMES = lectionary_1979.DAY_NAMES
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+# A holy day has another lesson where its usual one is read in course that week. The days meant by the
+# tables' notes, counted from Easter Day (Septuagesima is day -63, Trinity Sunday 56, Trinity III 77).
+CONDITIONS = {
+    "after Septuagesima": range(-62, 0),
+    "after Easter": range(1, 250),
+    "in the week after Trinity": range(57, 63),
+    "in the week of Trinity I": range(63, 70),
+    "before Trinity III": range(1, 77),
+    "after Trinity III": range(78, 250),
+}
+
+# The tables number the psalms as the 1928 Prayer Book does, and so does the app's traditional psalter. These
+# portions have other numbers in its contemporary psalter, the 2019 Prayer Book's.
+PSALTER_2019 = {
+    "74:1-11": "74:1-10",
+    "74:12-24": "74:11-23",
+    "89:1-18": "89:1-17",
+    "89:1-19": "89:1-18",
+    "89:1-30": "89:1-29",
+    "89:19-37": "89:18-37",
+    "89:19-38": "89:18-38",
+}
 
 
 def chosen(settings, office):
@@ -182,8 +205,22 @@ class Appointed:
     psalms_from: str = ""  # the table, or what of it, the psalms come from
 
 
-def _lessons(item):
-    return [Lesson(tuple(lesson) if isinstance(lesson, list) else (lesson,)) for lesson in item.get("lessons", [])]
+def _lessons(texts):
+    return [Lesson(tuple(lesson) if isinstance(lesson, list) else (lesson,)) for lesson in texts]
+
+
+def _applies(condition, date):
+    """True if the lessons that a table appoints ``when`` this is so are read on ``date``."""
+    if condition == "on January 13":
+        return (date.month, date.day) == (1, 13)
+    return (date - easter(date.year)).days in CONDITIONS[condition]
+
+
+def psalms(portions, translation):
+    """A table's psalms ("74:1-11,75") by the verse numbers of the app's psalter in ``translation``."""
+    if translation == "traditional":
+        return portions
+    return ",".join(PSALTER_2019.get(portion, portion) for portion in portions.split(","))
 
 
 def holy_day(table, month=None, day=None, special=None):
@@ -233,8 +270,12 @@ def appointed(table, date, office, feast=None, evening_feast=None):
         sets = other[office]
 
     first = (sets or [{}])[0]
+    texts = first.get("lessons", [])
+    for condition, others in first.get("when", {}).items():
+        if _applies(condition, date):
+            texts = others
     result = Appointed(
-        title=title, lessons=_lessons(first), psalms=first.get("psalms"), psalms_from=SUBHEADINGS[table]
+        title=title, lessons=_lessons(texts), psalms=first.get("psalms"), psalms_from=SUBHEADINGS[table]
     )
     if table == "1928":
         proper = None if source == "eve" else _proper_psalms_1928(date, week, day, feast)
@@ -253,8 +294,9 @@ def all_passages():
         for entry in tables["seasonal"] + tables["holy_days"]:
             for office in ("eve", "mp", "ep"):
                 for item in entry.get(office, []):
-                    for lesson in _lessons(item):
-                        for text in lesson.passages:
-                            if text not in seen:
-                                seen.add(text)
-                                yield text
+                    for texts in (item["lessons"], *item.get("when", {}).values()):
+                        for lesson in _lessons(texts):
+                            for text in lesson.passages:
+                                if text not in seen:
+                                    seen.add(text)
+                                    yield text

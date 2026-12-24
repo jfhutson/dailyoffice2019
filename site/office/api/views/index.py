@@ -488,8 +488,7 @@ class Office(object):
         psalms = self.appointed_historic(office).psalms
         if not psalms:
             return None
-        psalms = psalms.split(",")
-        return psalms
+        return historic_lectionaries.psalms(psalms, self.settings["psalm_translation"]).split(",")
 
     @cached_property
     def readings_historic(self):
