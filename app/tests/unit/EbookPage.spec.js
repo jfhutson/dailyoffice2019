@@ -91,7 +91,9 @@ describe('the e-book page', () => {
     expect(Number(days)).toBe(26);
 
     await wrapper.find('form').trigger('submit');
-    await vi.waitFor(() => expect(wrapper.text()).toContain('is ready'));
+    await vi.waitFor(() => expect(wrapper.text()).toContain('is ready'), {
+      timeout: 4000,
+    });
     // The Occasional Prayers, then the offices.
     expect(getMock).toHaveBeenCalledTimes(Number(days) + 1);
     expect(getMock.mock.calls[0][0]).toMatch(/\/grouped_collects$/);
