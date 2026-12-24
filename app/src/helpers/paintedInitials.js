@@ -87,6 +87,14 @@ export function paintedInitial(picture, title) {
   return found && found.letter === title?.[0] ? found : null;
 }
 
+/**
+ * How much taller than a square initial: a letter with a long stem or tail
+ * has its own size, and the letter I is a strip beside several lines.
+ */
+export function initialSize({ size, width, height }) {
+  return size || (height > 2 * width ? 1.62 : 1);
+}
+
 const PSALM_HEADING = /^(?:Psalm|Salmo|詩篇) (\d+)(?::|$)/;
 
 const psalmNumber = (line) =>

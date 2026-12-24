@@ -1,11 +1,11 @@
 /*
   E-book pictures
   ===============
-  The saints' pictures at the head of each day of an e-book, fetched once each
-  and made into small JPEGs (no wider or taller than MAX_SIDE), so the book
-  stays small and every e-reader, Kindle included, can show them. A picture
-  that can't be fetched or decoded is left out (null), and the book is made
-  without it.
+  The saints' pictures at the head of each day of an e-book, and the painted
+  initials of its psalms and canticles, fetched once each and made into small
+  JPEGs on white (no wider or taller than MAX_SIDE), so the book stays small
+  and every e-reader, Kindle included, can show them. A picture that can't be
+  fetched or decoded is left out (null), and the book is made without it.
 */
 
 const MAX_SIDE = 600;

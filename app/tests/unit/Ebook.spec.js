@@ -1018,6 +1018,145 @@ describe('the saints at the head of each day', () => {
   });
 });
 
+describe('painted initials in the e-book', () => {
+  const date = new Date(2026, 11, 21);
+  const verse = (content, preface, indented) => ({
+    content,
+    preface,
+    indented,
+    line_type: 'leader',
+  });
+  const GLORIA = {
+    content: 'Glory be to the Father, and to the Son, *',
+    line_type: 'congregation',
+    indented: 'hangingIndent',
+  };
+  const DAY = {
+    modules: [
+      {
+        name: 'Psalms',
+        lines: [
+          { content: 'Psalm 121', line_type: 'heading' },
+          { content: 'Levavi oculos', line_type: 'subheading' },
+          verse('I will lift up my eyes unto the hills; *', 1, 'hangingIndent'),
+          verse('from whence comes my help?', null, 'indent'),
+          GLORIA,
+          { content: 'Psalm 119:89-104', line_type: 'heading' },
+          { content: 'Lucerna', line_type: 'subheading' },
+          { content: 'Lamedh', line_type: 'subheading', psalm_section: true },
+          verse('O Lord, your word *', 89, 'hangingIndent'),
+          { content: 'Mem', line_type: 'subheading', psalm_section: true },
+          verse('Lord, what love have I *', 97, 'hangingIndent'),
+        ],
+      },
+      {
+        name: 'Canticle 1',
+        lines: [
+          { content: 'Magnificat', line_type: 'heading' },
+          { content: 'The Song of Mary', line_type: 'subheading' },
+          {
+            ...verse('My soul magnifies the Lord, *', null, 'hangingIndent'),
+            drop_cap: true,
+          },
+        ],
+      },
+    ],
+  };
+  const picture = (name) => ({
+    href: `images/${name}.jpg`,
+    bytes: new Uint8Array([0xff, 0xd8, 0xff, 0xd9]),
+    mediaType: 'image/jpeg',
+  });
+  const download = async (load) => {
+    const [data] = await downloadOffices({
+      plan: planBook([date], ['office/morning_prayer']),
+      http: { get: vi.fn().mockResolvedValue({ data: DAY }) },
+      settings: {},
+      initials: load,
+      render: (item, answer) => answer,
+    });
+    return data;
+  };
+  const draw = (data, options = { dropCaps: true }) => {
+    const page = officePage({ ...MP, date }, data, 'en', options);
+    return { page, doc: parseXhtml(page.xhtml) };
+  };
+
+  it('opens each psalm, section and canticle with its picture', async () => {
+    const load = vi.fn(async (name) => picture(name));
+    const { page, doc } = draw(await download(load));
+    expect(load.mock.calls.flat()).toEqual([
+      '121',
+      'lamedh',
+      'mem',
+      'magnificat',
+    ]);
+    const blocks = [...doc.querySelectorAll('div.painted')];
+    expect(
+      blocks.map((block) => [
+        block.querySelector('img').getAttribute('src'),
+        block.querySelector('img').getAttribute('alt'),
+        block.querySelector('h2, h3').textContent,
+      ])
+    ).toEqual([
+      ['../images/121.jpg', 'L', 'evavi oculos'],
+      ['../images/lamedh.jpg', 'I', 'n æternum, Domine'],
+      ['../images/mem.jpg', 'Q', 'uomodo dilexi!'],
+      ['../images/magnificat.jpg', 'M', 'agnificat'],
+    ]);
+    expect(page.images.map((image) => image.href)).toEqual([
+      'images/121.jpg',
+      'images/lamedh.jpg',
+      'images/mem.jpg',
+      'images/magnificat.jpg',
+    ]);
+    // Each title once, and the section's letter after its title.
+    expect(page.xhtml).not.toContain('Lucerna');
+    expect(blocks[1].textContent).toMatch(/Domine\s*Lamedh\s*89/);
+  });
+
+  it('sets the text beside the picture, without an initial of its own', async () => {
+    const { doc } = draw(await download(async (name) => picture(name)));
+    const [psalm] = doc.querySelectorAll('div.painted');
+    expect(psalm.querySelector('p').textContent).toMatch(/^1\s+I will lift/);
+    expect(psalm.querySelector('.initial')).toBeNull();
+    // The Gloria Patri goes below, with its own initial.
+    const gloria = psalm.nextElementSibling;
+    expect(gloria.classList).toContain('after-painted');
+    expect(gloria.querySelector('.initial').textContent).toBe('G');
+    // As tall as its size, by its own proportions; and kept with its text.
+    expect(
+      psalm.querySelector('.painted-initial').getAttribute('style')
+    ).toMatch(/^width: 7\.0\dem$/);
+    expect(psalm.querySelector('.painted-keep').textContent).toContain(
+      'from whence'
+    );
+    expect(doc.querySelector('[data-lines]')).toBeNull();
+  });
+
+  it('keeps the woodcut where a picture could not be fetched', async () => {
+    const { page, doc } = draw(
+      await download(async (name) =>
+        name === 'magnificat' ? picture(name) : null
+      )
+    );
+    expect(page.images).toHaveLength(1);
+    expect(doc.querySelectorAll('div.painted')).toHaveLength(1);
+    const psalm = doc.querySelector('p.drop-cap--woodcut');
+    expect(psalm.textContent).toContain('I will lift up my eyes');
+    expect(page.xhtml).toContain('Levavi oculos');
+    expect(page.xhtml).toContain('Lucerna');
+  });
+
+  it('has none with drop caps off', async () => {
+    const data = await download(async (name) => picture(name));
+    const { page, doc } = draw(data, {});
+    expect(page.images).toEqual([]);
+    expect(doc.querySelector('img')).toBeNull();
+    expect(page.xhtml).toContain('Levavi oculos');
+  });
+});
+
 describe('my intercessions in the e-book', () => {
   const PRAYERS = {
     calendar_day: { primary_feast: 'Thomas the Apostle' },

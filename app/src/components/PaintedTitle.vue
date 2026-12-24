@@ -51,7 +51,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { displayState } from '@/helpers/displayPreferences';
-import { paintedInitial } from '@/helpers/paintedInitials';
+import { initialSize, paintedInitial } from '@/helpers/paintedInitials';
 
 const SCANS = 'https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html';
 
@@ -87,12 +87,7 @@ const about = computed(() => {
   const name = `Historiated initial ${letter === 'J' ? 'I' : letter}`;
   return `${name}: ${scene}. Lewis Psalter, fol. ${folio}`;
 });
-// How much taller than a square initial: a letter with a long stem or tail
-// has its own size, and the letter I is a strip beside several lines.
-const size = computed(() => {
-  const { size: own, width, height } = initial.value;
-  return own || (height > 2 * width ? 1.62 : 1);
-});
+const size = computed(() => initialSize(initial.value));
 const source = computed(
   () => `${import.meta.env.BASE_URL}psalm-initials/${props.picture}.webp`
 );
