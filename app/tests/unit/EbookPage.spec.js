@@ -9,6 +9,7 @@ import {
 } from '../../src/helpers/intercessions';
 import UiKit from '../../src/ui';
 import { calendarMonth } from './ebookCalendar';
+import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
 
 const { getMock, saveMock } = vi.hoisted(() => ({
   getMock: vi.fn(),
@@ -50,11 +51,12 @@ function mountPage() {
   });
 }
 
-// The calendar for its months, the office for anything else.
+// The calendar for its months, the collects, the office for anything else.
 async function api(url) {
   const month = url.match(/calendar\/(\d+)-(\d+)/);
   if (month)
     return { data: await calendarMonth(Number(month[1]), Number(month[2])) };
+  if (url.endsWith('/grouped_collects')) return { data: GROUPED_COLLECTS };
   return { data: OFFICE };
 }
 
@@ -89,9 +91,11 @@ describe('the e-book page', () => {
 
     await wrapper.find('form').trigger('submit');
     await vi.waitFor(() => expect(wrapper.text()).toContain('is ready'));
-    expect(getMock).toHaveBeenCalledTimes(Number(days));
-    expect(getMock.mock.calls[0][0]).toContain('/office/compline/');
-    expect(getMock.mock.calls[0][0]).toContain('bible_translation=kjv');
+    // The Occasional Prayers, then the offices.
+    expect(getMock).toHaveBeenCalledTimes(Number(days) + 1);
+    expect(getMock.mock.calls[0][0]).toMatch(/\/grouped_collects$/);
+    expect(getMock.mock.calls[1][0]).toContain('/office/compline/');
+    expect(getMock.mock.calls[1][0]).toContain('bible_translation=kjv');
 
     const save = wrapper
       .findAll('button')
@@ -105,7 +109,10 @@ describe('the e-book page', () => {
     expect(strFromU8(files.mimetype)).toBe('application/epub+zip');
     expect(
       Object.keys(files).filter((name) => name.startsWith('OEBPS/text/'))
-    ).toHaveLength(Number(days));
+    ).toHaveLength(Number(days) + 1);
+    expect(strFromU8(files['OEBPS/text/occasional-prayers.xhtml'])).toContain(
+      'Look favorably on your whole Church'
+    );
     expect(strFromU8(files['OEBPS/content.opf'])).toContain(
       '<dc:title>The Daily Office: Advent 2026</dc:title>'
     );
@@ -115,7 +122,7 @@ describe('the e-book page', () => {
   it('says which office could not be downloaded', async () => {
     getMock.mockReset();
     getMock.mockImplementation(async (url) => {
-      if (url.includes('/calendar/')) return api(url);
+      if (/\/calendar\/|grouped_collects/.test(url)) return api(url);
       throw new Error('Network Error');
     });
     vi.useFakeTimers();

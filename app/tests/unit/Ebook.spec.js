@@ -5,12 +5,15 @@ import {
   downloadOffices,
   ebookFileName,
   loadSeasons,
+  occasionalPrayersPage,
   officePage,
   planBook,
   seasonDates,
   seasonsFromDays,
 } from '@/helpers/ebook';
+import { occasionalPrayers } from '@/helpers/occasionalPrayers';
 import { calendarMonth } from './ebookCalendar';
+import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
 
 function daysOf(year, month, count) {
   return Array.from(
@@ -746,5 +749,125 @@ describe('my intercessions in the e-book', () => {
     expect(
       parseXhtml(nothingDue.xhtml).querySelector('.my-intercessions')
     ).toBeNull();
+  });
+});
+
+describe('the Occasional Prayers in the e-book', () => {
+  const FAMILY_MIDDAY = {
+    calendar_day: { primary_feast: 'Thomas the Apostle' },
+    modules: [
+      {
+        name: 'Intercessions',
+        lines: [
+          { line_type: 'heading', content: 'Intercessions' },
+          {
+            line_type: 'rubric',
+            content: 'Prayers may be offered for ourselves and others.',
+          },
+        ],
+      },
+      {
+        name: 'Conclusion',
+        lines: [{ line_type: 'leader', content: 'Let us bless the Lord.' }],
+      },
+    ],
+  };
+  const monday = { ...MP, date: new Date(2026, 11, 21) };
+  const sections = occasionalPrayers(GROUPED_COLLECTS);
+
+  it('are linked where prayers are offered, above my intercessions', () => {
+    const page = officePage(monday, FAMILY_MIDDAY, 'en', {
+      occasionalPrayers: true,
+      intercessions: [{ id: 'a', name: 'Anna', days: [], offices: [] }],
+    });
+    const link = parseXhtml(page.xhtml).querySelector(
+      '.occasional-prayers-link'
+    );
+    expect(link.querySelector('a').getAttribute('href')).toBe(
+      'occasional-prayers.xhtml'
+    );
+    expect(link.previousElementSibling.textContent).toBe(
+      'Prayers may be offered for ourselves and others.'
+    );
+    expect(link.nextElementSibling.getAttribute('class')).toBe(
+      'my-intercessions'
+    );
+  });
+
+  it('are linked with no intercessions, and not when the book lacks them', () => {
+    const links = (options) =>
+      parseXhtml(
+        officePage(monday, FAMILY_MIDDAY, 'en', options).xhtml
+      ).querySelectorAll('.occasional-prayers-link, .my-intercessions');
+    expect(links({ occasionalPrayers: true })).toHaveLength(1);
+    expect(links({})).toHaveLength(0);
+  });
+
+  it('are set by section, with their numbers and authors', () => {
+    const page = occasionalPrayersPage(sections);
+    const doc = parseXhtml(page.xhtml);
+    const headings = (name) =>
+      [...doc.querySelectorAll(name)].map((node) => node.textContent);
+    expect(headings('h2')).toEqual(['The Church', 'Thanksgivings']);
+    expect(headings('h3')).toEqual([
+      '1. For the Universal Church',
+      '2. For the Universal Church',
+      '116. A Litany of Thanksgiving',
+    ]);
+    expect(headings('.attribution')).toEqual(['William Laud']);
+    for (const link of doc.querySelectorAll('.prayer-sections a')) {
+      const id = link.getAttribute('href').slice(1);
+      expect(doc.getElementById(id).querySelector('h2').textContent).toBe(
+        link.textContent
+      );
+    }
+  });
+
+  it('follow the language of the offices, where there is a version in it', () => {
+    const text = (traditional) =>
+      parseXhtml(occasionalPrayersPage(sections, 'en', { traditional }).xhtml)
+        .documentElement.textContent;
+    expect(text(false)).toContain('Look favorably on your whole Church');
+    expect(text(true)).toContain('Look favorably upon thy whole Church');
+    expect(text(true)).toContain('We thank you, Lord.');
+  });
+
+  it('come last in the book and its contents', () => {
+    const files = unzipSync(
+      buildEpub({
+        title: 'The Daily Office',
+        subtitle: '',
+        offices: ['Morning Prayer'],
+        note: '',
+        pages: [
+          officePage(monday, FAMILY_MIDDAY, 'en', { occasionalPrayers: true }),
+        ],
+        backMatter: [occasionalPrayersPage(sections)],
+      })
+    );
+    expect(files['OEBPS/text/occasional-prayers.xhtml']).toBeDefined();
+    const xml = (name) =>
+      new window.DOMParser().parseFromString(
+        strFromU8(files[`OEBPS/${name}`]),
+        'application/xml'
+      );
+    const spine = [...xml('content.opf').getElementsByTagName('itemref')];
+    expect(spine.at(-1).getAttribute('idref')).toBe('p-occasional-prayers');
+
+    const nav = parseXhtml(strFromU8(files['OEBPS/nav.xhtml']));
+    const last = [...nav.querySelectorAll('nav > ol > li')].at(-1);
+    expect(
+      [...last.querySelectorAll('a')].map((a) => a.getAttribute('href'))
+    ).toEqual([
+      'text/occasional-prayers.xhtml',
+      'text/occasional-prayers.xhtml#section-1',
+      'text/occasional-prayers.xhtml#section-2',
+    ]);
+
+    const points = [...xml('toc.ncx').getElementsByTagName('navPoint')];
+    expect(points.map((point) => point.getAttribute('playOrder'))).toEqual([
+      ...['1', '1', '1'], // the month, day and office
+      ...['2', '3', '4'], // the Occasional Prayers and their sections
+    ]);
   });
 });

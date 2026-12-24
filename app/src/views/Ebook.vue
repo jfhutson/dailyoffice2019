@@ -55,7 +55,8 @@
         Uses your settings
         <span v-if="translation">(the {{ translation }} for the readings)</span
         >. To change them, go to
-        <router-link to="/settings">Settings</router-link> first.
+        <router-link to="/settings">Settings</router-link> first. The Occasional
+        Prayers are at the back of the book, linked from each office.
       </p>
 
       <UiAlert v-if="error" tone="error" :title="error">
@@ -126,6 +127,7 @@ import {
   downloadOffices,
   ebookFileName,
   loadSeasons,
+  occasionalPrayersPage,
   officePage,
   planBook,
   seasonDates,
@@ -135,6 +137,7 @@ import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
 import { displayState } from '@/helpers/displayPreferences';
 import { intercessions, isExpired } from '@/helpers/intercessions';
+import { loadOccasionalPrayers } from '@/helpers/occasionalPrayers';
 
 // With drop caps on, the book embeds the Lombardic capitals and the psalms'
 // woodcut initials the app uses, as TrueType, the one format Kindle takes.
@@ -244,6 +247,20 @@ async function extraCollects() {
   }
 }
 
+// First, so that every office can link to them.
+async function occasionalPrayers(signal) {
+  try {
+    return await loadOccasionalPrayers(axios, { signal });
+  } catch (cause) {
+    if (signal.aborted) {
+      throw new window.DOMException('Cancelled', 'AbortError');
+    }
+    const failure = new Error("Couldn't download the Occasional Prayers.");
+    failure.cause = cause;
+    throw failure;
+  }
+}
+
 async function build() {
   if (!chosen.value.length || busy.value || !season.value) return;
   error.value = '';
@@ -264,6 +281,7 @@ async function build() {
     progress.done = 0;
     progress.total = plan.length;
     progress.stage = 'download';
+    const prayers = await occasionalPrayers(controller.signal);
     const pages = await downloadOffices({
       plan,
       http: axios,
@@ -274,6 +292,7 @@ async function build() {
           dropCaps: displayState.dropCaps,
           verseNumbers: displayState.verseNumbers,
           intercessions: bookIntercessions,
+          occasionalPrayers: true,
         }),
       onProgress: (done) => {
         progress.done = done;
@@ -303,6 +322,11 @@ async function build() {
       offices,
       note: `Made ${made} at dailyoffice2019.com with the reader's own settings (${translation.value}).`,
       pages,
+      backMatter: [
+        occasionalPrayersPage(prayers, undefined, {
+          traditional: settings.language_style === 'traditional',
+        }),
+      ],
       language,
       initialsFont,
       woodcutFont,
