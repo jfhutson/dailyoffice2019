@@ -317,6 +317,7 @@ async function build() {
       calendarDays
     );
     const prayers = await occasionalPrayers(signal);
+    const loadPicture = pictureLoader();
     const pages = await downloadOffices({
       plan,
       http: axios,
@@ -403,7 +404,14 @@ async function build() {
         return shown ? { ...data, modules: shown } : data;
       },
       // Each day opens with its saints' pictures, embedded in the book.
-      pictures: pictureLoader(),
+      pictures: loadPicture,
+      // The painted initials of the psalms and canticles, with Initials on.
+      initials: displayState.dropCaps
+        ? (name) =>
+            loadPicture(
+              `${import.meta.env.BASE_URL}psalm-initials/${name}.webp`
+            )
+        : null,
       render: (item, data) =>
         officePage(item, data, undefined, {
           dropCaps: displayState.dropCaps,
