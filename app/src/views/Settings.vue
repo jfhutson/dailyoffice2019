@@ -45,6 +45,20 @@
         <UiIcon name="chevron-right" class="settings-offline-card__chevron" />
       </button>
 
+      <button
+        v-if="hasReminders"
+        type="button"
+        class="settings-offline-card"
+        @click="openPanel('reminders')"
+      >
+        <UiIcon name="bell" class="settings-offline-card__icon" />
+        <span class="settings-offline-card__copy">
+          <span class="settings-offline-card__title">Prayer reminders</span>
+          <span class="settings-offline-card__text">{{ reminderSummary }}</span>
+        </span>
+        <UiIcon name="chevron-right" class="settings-offline-card__chevron" />
+      </button>
+
       <div class="settings-search">
         <label for="settings-search" class="visually-hidden">
           Search settings
@@ -167,6 +181,7 @@ import SettingsPanel from '@/components/SettingsPanel.vue';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
+import { reminderSummary, remindersAvailable } from '@/helpers/reminders';
 import {
   withCombinedSettings,
   withGreatLitany,
@@ -249,6 +264,7 @@ export default {
   data() {
     return {
       network,
+      hasReminders: remindersAvailable(),
       now: Date.now(),
       availableSettings: null,
       loading: true,
@@ -289,6 +305,7 @@ export default {
     currentTab() {
       return TABS.find((tab) => tab.value === this.openTab);
     },
+    reminderSummary,
     openTabLabel() {
       return this.currentTab.label;
     },
@@ -488,7 +505,7 @@ export default {
   opacity: 0;
 }
 
-/* The Offline panel, from Settings */
+/* The Offline and Prayer reminders panels, from Settings */
 .settings-offline-card {
   display: flex;
   align-items: center;

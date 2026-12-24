@@ -22,6 +22,7 @@
   <EmailSignup />
   <SubmitFeedback />
   <OfflinePanel />
+  <RemindersPanel />
   <WhatsNewPanel />
   <UiFeedbackHost />
 </template>
@@ -56,6 +57,7 @@ import DisplayPanel from '@/components/DisplayPanel.vue';
 import EmailSignup from '@/components/EmailSignup.vue';
 import Loading from '@/components/Loading.vue';
 import OfflinePanel from '@/components/OfflinePanel.vue';
+import RemindersPanel from '@/components/RemindersPanel.vue';
 import SiteMessages from '@/components/SiteMessages.vue';
 import SubmitFeedback from '@/components/SubmitFeedback.vue';
 import WhatsNewPanel from '@/components/WhatsNewPanel.vue';
@@ -78,6 +80,7 @@ export default {
     EmailSignup,
     Loading,
     OfflinePanel,
+    RemindersPanel,
     ShareSettings,
     SiteMessages,
     SubmitFeedback,
