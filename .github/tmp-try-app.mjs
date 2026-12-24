@@ -355,7 +355,8 @@ await step('E-book', async () => {
 });
 
 await step('Icon shortcuts', async () => {
-  const theirs = [...new Set(sh(`dumpsys shortcut ${PKG}`).match(/cmp=[\w.]+\/[\w.]+/g) || [])];
+  // The phone lists every app's; ours and the real app's are the ones that matter.
+  const theirs = [...new Set(sh('dumpsys shortcut').match(/cmp=com\.dailyoffice2019\.[\w.]+\/[\w.]+/g) || [])];
   sh(`am start -W -a android.intent.action.VIEW -d dailyoffice2019://open/family -n ${PKG}/com.dailyoffice2019.app.MainActivity`);
   const path = await until('Family Prayer', 30, () => window.location.pathname.startsWith('/family') && window.location.pathname);
   note('Icon shortcuts', theirs.length > 0 && theirs.every((c) => c.startsWith(`cmp=${PKG}/`)), `${theirs.join(', ')}; the link opened ${path}`);
