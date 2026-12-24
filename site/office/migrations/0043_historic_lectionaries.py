@@ -14,14 +14,14 @@ OFFICE_OPTIONS = [
         "The psalms and lessons for the Christian Year of the Reformed Episcopal Church’s Book of Common Prayer (2005), each day of the church year",
     ),
     (
-        "1928 Prayer Book, 1945 Lectionary",
+        "1928 Prayer Book (TEC), 1945 Lectionary",
         "1945",
-        "The psalms and lessons for the Christian Year authorized in 1943 for the 1928 Book of Common Prayer and printed in it from 1945",
+        "The psalms and lessons for the Christian Year authorized in 1943 for the 1928 Book of Common Prayer (TEC) and printed in it from 1945",
     ),
     (
-        "1928 Prayer Book, Original Table",
+        "1928 Prayer Book (TEC), Original Table",
         "1928",
-        "The 1928 Book of Common Prayer’s own Table of Lessons, used until 1944, with its Proper Psalms and Psalms for the Sundays, and the 30-day Psalter on other days",
+        "The original Table of Lessons of the 1928 Book of Common Prayer (TEC), used until 1944, with its Proper Psalms and Psalms for the Sundays, and the 30-day Psalter on other days",
     ),
 ]
 
