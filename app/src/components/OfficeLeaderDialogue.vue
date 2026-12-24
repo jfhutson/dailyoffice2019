@@ -7,7 +7,9 @@
     </div>
     <div class="column right">
       <span :data-line-id="line.id"></span>
-      <p><SignedText :text="shown" /></p>
+      <p :class="{ 'drop-cap': dropCap, 'drop-cap--dialogue': dropCap }">
+        <SignedText :text="shown" />
+      </p>
     </div>
   </div>
 </template>
@@ -20,7 +22,8 @@ import { shownContent } from '@/helpers/signOfTheCross';
 export default {
   name: 'Office Leader Dialogue',
   components: { SignedText },
-  props: ['line'],
+  // dropCap: this versicle opens the preces, suffrages… (see OfficeLines.vue).
+  props: ['line', 'dropCap'],
   computed: {
     // With ✠ where the sign of the cross is made, when the reader wants it.
     shown() {

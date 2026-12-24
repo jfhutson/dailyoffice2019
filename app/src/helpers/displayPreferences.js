@@ -3,13 +3,14 @@
   ===================
   Theme, text size, reading face, rubric style, the margin contents,
   whether audio controls show, whether psalms are pointed for chant, and
-  whether verse numbers show and the sign of the cross is marked. One reactive
-  store shared by the header's Display panel, the Settings page, and the office
-  page, so a change in one place shows everywhere at once.
+  whether verse numbers show, the sign of the cross is marked, and texts open
+  with initials (dropCaps). One reactive store shared by the header's Display
+  panel, the Settings page, and the office page, so a change in one place shows
+  everywhere at once.
   Values persist through DynamicStorage under the same keys the app has
   always used ('user-theme', 'fontSize', 'audioEnabled') plus 'readingFont',
-  'rubricStyle', 'showContents', 'chantMode', 'verseNumbers', and
-  'signOfTheCross'.
+  'rubricStyle', 'showContents', 'chantMode', 'verseNumbers', 'signOfTheCross',
+  and 'dropCaps'.
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
@@ -109,6 +110,9 @@ export const displayState = reactive({
   verseNumbers: true,
   // Mark with ✠ where the sign of the cross is customarily made.
   signOfTheCross: false,
+  // Open each scripture reading with a red Lombardic initial, each psalm with
+  // a woodcut one.
+  dropCaps: false,
   loaded: false,
 });
 
@@ -233,6 +237,7 @@ export async function loadDisplayPreferences() {
     chantMode,
     verseNumbers,
     signOfTheCross,
+    dropCaps,
   ] = await Promise.all([
     DynamicStorage.getItem('user-theme'),
     DynamicStorage.getItem('fontSize'),
@@ -243,6 +248,7 @@ export async function loadDisplayPreferences() {
     DynamicStorage.getItem('chantMode'),
     DynamicStorage.getItem('verseNumbers'),
     DynamicStorage.getItem('signOfTheCross'),
+    DynamicStorage.getItem('dropCaps'),
   ]);
   displayState.theme = THEME_VALUES.includes(theme) ? theme : 'auto';
   displayState.fontSize = parseFontSize(fontSize ?? DEFAULT_FONT_SIZE);
@@ -262,6 +268,7 @@ export async function loadDisplayPreferences() {
   );
   displayState.signOfTheCross =
     signOfTheCross === 'true' || signOfTheCross === true;
+  displayState.dropCaps = dropCaps === 'true' || dropCaps === true;
   displayState.loaded = true;
   mirror('user-theme', displayState.theme);
   mirror('fontSize', displayState.fontSize);
@@ -360,6 +367,15 @@ export async function setSignOfTheCross(enabled) {
   );
 }
 
+/** Open psalms, readings and prayers with initials: the Initials setting. */
+export async function setDropCaps(enabled) {
+  displayState.dropCaps = Boolean(enabled);
+  await DynamicStorage.setItem(
+    'dropCaps',
+    displayState.dropCaps ? 'true' : 'false'
+  );
+}
+
 export async function resetDisplayPreferences() {
   await Promise.all([
     setTheme('auto'),
@@ -371,5 +387,6 @@ export async function resetDisplayPreferences() {
     setChantMode(false),
     setVerseNumbers(true),
     setSignOfTheCross(false),
+    setDropCaps(false),
   ]);
 }
