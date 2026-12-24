@@ -25,6 +25,21 @@ Year One, 4 Advent Thursday (Luke 1:39-48a(48b-56)), 7 Epiphany Wednesday
 19:1-17(18-23)24-29, Heb 11:1-12), 7 Epiphany Sunday (2 Cor 5:11-21), Proper 14
 Saturday (John 5:1-18); Psalm 68:1-20(21-23)24-36 and 119:145-176 in both years.
 Thanksgiving Day comes from Lillie's table.
+
+Every reading and psalm was then compared with the Episcopal Church's own text
+of the book (episcopalchurch.org) and page images of it, which corrected Year
+One, January 2 (John 6:35-42, 48-51), 7 Epiphany Saturday (Matt 6:1-6), 8
+Epiphany Wednesday (Deut 4:25-31), Proper 9 Wednesday (Luke 24:12-35), Proper 24
+Saturday (Philemon 1-25); Year Two, January 9 (Col 1:24-2:7); and added
+Independence Day (p. 998). Where that text itself is misprinted, the page images
+were followed: Year One, 1 Advent Sunday (Matt 25:1-13), Proper 20 Sunday (Acts
+9:10-31).
+
+The book numbers verses as the RSV does (p. 14). Only its readings from Sirach 34
+to 36 have other numbers in the ESV, the NRSV and the NAB, and are given here by
+those: Year Two, Proper 25 Friday (Sir 34:1-8, 21-27; printed 34:1-8, 18-22) and
+Saturday (Sir 35:1-22; printed 35:1-17), Proper 26 Sunday (Sir 36:1-22; printed
+36:1-17).
 """
 
 import datetime
@@ -67,6 +82,7 @@ def uses(settings, office):
 DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 CHRISTMAS = "Christmas Day and Following"
 EPIPHANY = "The Epiphany and Following"
+CHRISTMAS_EVE = ("Week of 4 Advent", "Dec 24")
 
 BOOKS = {
     "Gen": "Genesis",
@@ -321,12 +337,42 @@ def testament(passage_text):
     return "NT" if book in NEW_TESTAMENT else "OT"
 
 
-def psalms(citations):
-    """The day's psalms in the style of the psalter tables ("21:1-14,110").
+# The table cites the 1979 Psalter. The app's (BCP 2019) divides the verses of these psalms otherwise: the same words
+# in its numbers.
+PSALTER_2019 = {
+    "18:21-50": "18:21-52",
+    "21:1-14": "21:1-13",
+    "37:1-18": "37:1-17",
+    "37:19-42": "37:18-41",
+    "40:1-19": "40:1-21",
+    "51:1-20": "51:1-19",
+    "63:1-11": "63:1-12",
+    "69:1-23": "69:1-22",
+    "69:1-38": "69:1-37",
+    "78:1-39": "78:1-40",
+    "78:40-72": "78:41-73",
+    "89:19-52": "89:19-51",
+    "105:23-45": "105:23-44",
+    "106:19-48": "106:19-46",
+    "139:1-23": "139:1-24",
+}
+
+# The app's traditional psalter begins Psalm 89 otherwise, as the 1662 and 1928 Prayer Books do.
+PSALTER_TRADITIONAL = {
+    **PSALTER_2019,
+    "89:1-18": "89:1-19",
+    "89:1-29": "89:1-30",
+    "89:19-52": "89:20-51",
+}
+
+
+def psalms(citations, translation="contemporary"):
+    """The day's psalms in the style and the verse numbers of the app's psalter tables ("21:1-13,110").
 
     Bracketed psalms are optional and left out unless nothing else is
     appointed; optional verses in parentheses are kept.
     """
+    numbering = PSALTER_TRADITIONAL if translation == "traditional" else PSALTER_2019
     required = [c for c in citations if not c.strip().startswith("[")] or citations
     result = []
     for citation in required:
@@ -336,7 +382,8 @@ def psalms(citations):
             continue
         number, verses = citation.split(":", 1)
         numbers = [int(n) for n in re.findall(r"\d+", verses)]
-        result.append(f"{number}:{min(numbers)}-{max(numbers)}")
+        portion = f"{number}:{min(numbers)}-{max(numbers)}"
+        result.append(numbering.get(portion, portion))
     return ",".join(result)
 
 
@@ -359,7 +406,8 @@ def temporal_keys(date):
     """(morning key, evening key): each (week, day) in the year tables.
 
     The evening key differs on the eves the table gives their own evening
-    readings (Eve of 1 Epiphany, Eve of Trinity Sunday); otherwise None.
+    readings (Eve of 1 Epiphany, Eve of Trinity Sunday, and Christmas Eve on
+    the Fourth Sunday of Advent); otherwise None.
     """
     day = DAY_NAMES[date.weekday()]
     first_advent = advent(date.year)
@@ -367,7 +415,9 @@ def temporal_keys(date):
         week = (date - first_advent).days // 7 + 1
         return (f"Week of {week} Advent", day), None
     if (date.month, date.day) == (12, 24):
-        return ("Week of 4 Advent", "Dec 24"), None
+        if day == "Sunday":
+            return ("Week of 4 Advent", day), CHRISTMAS_EVE
+        return CHRISTMAS_EVE, None
     if date.month == 12 and date.day >= 25 or (date.month, date.day) <= (1, 5):
         dated = (CHRISTMAS, date.strftime("%b ") + str(date.day))
         if date.weekday() == 6 and (date.month, date.day) not in ((12, 25), (1, 1)):
@@ -476,9 +526,15 @@ def _split(lessons):
 def _three_readings(number, entry, other, office, once=False):
     lessons = entry["lessons"]
     gospel = lessons.get("gospel") or lessons.get("third")
+    if office == "ep":
+        # Good Friday marks one Gospel for the morning and another for the evening.
+        gospel = lessons.get("eveningGospel") or gospel
     if once:
         # The Office said once a day may have all three readings (p. 934).
         return [c for c in (lessons.get("first"), lessons.get("second"), gospel) if c]
+    if lessons.get("third"):
+        # Holy Saturday marks its second reading for the morning and its third for the evening, in both years.
+        number = 1
     if office == "mp":
         second = lessons.get("second") if number == 1 or not gospel else gospel
         return [c for c in (lessons.get("first"), second) if c]
@@ -547,6 +603,9 @@ def appointed(date, office, feast=None, evening_feast=None, once=False):
         if not entry:
             raise
         return _from_entry(number, entry, None, office, once)
+    if DAY_NAMES[date.weekday()] == "Saturday" and "saturday" in entry["psalms"]:
+        # "If today is Saturday, use Psalm 136 at Evening Prayer" (pp. 940-941).
+        entry = dict(entry, psalms=dict(entry["psalms"], evening=entry["psalms"]["saturday"]))
     try:
         other = find(other_number, morning_key)
     except KeyError:
@@ -583,7 +642,7 @@ def all_passages():
 # midday_prayer_lectionary setting. Read at Midday Prayer beside the 1979
 # lectionary at Morning and Evening Prayer, these complete the Bible and
 # the Apocrypha of Article VI over any two years in a row: every verse that the
-# app never reads from the table, or reads only in weeks that some years skip.
+# app never reads from the table, or reads only on days that some years skip.
 # (The Psalms are left to the psalter. A holy day's own lessons are not counted
 # on, nor are the lessons it displaces made up.)
 #
@@ -611,7 +670,9 @@ def _midday_table():
 
 def midday(date):
     """The supplementary Midday passages for ``date`` ("I Chronicles 1:1-27"), or []."""
-    key, _ = temporal_keys(date)
+    key, evening_key = temporal_keys(date)
+    if evening_key == CHRISTMAS_EVE:
+        key = evening_key
     return list(_midday_table().get((year_number(date), key[0], key[1]), ()))
 
 

@@ -56,6 +56,9 @@ describe('Midday supplement to the 1979 lectionary page', () => {
     expect(row('Proper 20', 'Thursday', 1)[0]).toContain(
       'Esth 7:1–10 or Jdt 12:1–20'
     );
+    expect(row('Holy Week', 'Friday')[0]).toContain(
+      '1 Pet 1:10–20; John 13:36–38 (morning), John 19:38–42 (evening)'
+    );
     expect(row('Trinity Sunday', 'Sunday')[0]).toContain('Eph 4:1–16');
     // Weeks that take each other's place have the same readings.
     expect(row('Week of 4 Epiphany', 'Monday')[1]).toBe(

@@ -1,5 +1,5 @@
 {
- "source": "Supplementary Midday lectionary for the 1979 BCP Daily Office Lectionary: every verse of Scripture (the Psalms aside) and of the Apocrypha listed in Article VI that the Daily Office table omits, or appoints only in weeks some years skip, read at Midday over the two years. A reading that the table would cut off within a paragraph takes in verses beside it, which the table also reads, to begin and end at a natural break. Epiphany 4-8 and Propers 1-5 share their readings: every year reaches one or the other.",
+ "source": "Supplementary Midday lectionary for the 1979 BCP Daily Office Lectionary: every verse of Scripture (the Psalms aside) and of the Apocrypha listed in Article VI that the Daily Office table omits, or appoints only on days that some years skip, read at Midday over the two years. A reading that the table would cut off within a paragraph takes in verses beside it, which the table also reads, to begin and end at a natural break. Epiphany 4-8 and Propers 1-5 share their readings: every year reaches one or the other.",
  "year_one": [
   {
    "week": "Week of 1 Advent",
@@ -162,7 +162,7 @@
    "week": "Week of 1 Epiphany",
    "day": "Monday",
    "passages": [
-    "Isaiah 33:17-34:17"
+    "Isaiah 33:17-35:10"
    ]
   },
   {
@@ -1063,7 +1063,7 @@
    "week": "Week of 6 Easter",
    "day": "Thursday",
    "passages": [
-    "Baruch 4:1-35"
+    "Baruch 4-5"
    ]
   },
   {
@@ -2251,8 +2251,7 @@
    "week": "Proper 26",
    "day": "Saturday",
    "passages": [
-    "Ezra 4:1-16",
-    "Philemon 17-25"
+    "Ezra 4:1-16"
    ]
   },
   {
@@ -4648,7 +4647,8 @@
    "day": "Monday",
    "passages": [
     "Sirach 34:9-31",
-    "Sirach 35:14-36:31"
+    "Sirach 35:14-26",
+    "Sirach 36:23-31"
    ]
   },
   {

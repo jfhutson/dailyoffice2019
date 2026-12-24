@@ -18,9 +18,9 @@
           reads most, but not all, of Scripture. This supplement appoints at
           Midday Prayer every verse of the Old and New Testaments, and of the
           Apocrypha listed in Article VI of the Articles of Religion, that the
-          lectionary never appoints, or appoints only in the weeks that some
-          years skip. Read beside the 1979 lectionary and its psalms at Morning
-          and Evening Prayer, it brings you through the entire Bible in any two
+          lectionary never appoints, or appoints only on days that some years
+          skip. Read beside the 1979 lectionary and its psalms at Morning and
+          Evening Prayer, it brings you through the entire Bible in any two
           years in a row, apart from lessons that a holy day displaces.
         </p>
       </section>
@@ -153,12 +153,13 @@ function lessonLine({
   third,
   gospel,
   altGospel,
+  eveningGospel,
 }) {
-  return [
-    [first, altFirst],
-    [second, altSecond],
-    [gospel || third, altGospel],
-  ]
+  // Good Friday has a Gospel for the morning and another for the evening.
+  const gospels = eveningGospel
+    ? [`${gospel} (morning), ${eveningGospel} (evening)`]
+    : [gospel || third, altGospel];
+  return [[first, altFirst], [second, altSecond], gospels]
     .map((choices) => choices.filter(Boolean).map(printed).join(' or '))
     .filter(Boolean)
     .join('; ');
