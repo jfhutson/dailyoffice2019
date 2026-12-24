@@ -386,20 +386,29 @@ function initialLines(paragraph) {
 /*
   Beside a painted initial (.beside-initial, book.css) each half of a verse is
   a block of its own. Where the picture ends between the halves, the second
-  one would go back to the margin: keep it under the first.
+  one would go back to the margin: keep it under the first. In the book view
+  that can make it too long for the page: it then opens the next one, where
+  there is no picture, from the margin.
 */
 function keepVersesTogether(root) {
   let edge = 0;
+  let above = 0;
   for (const half of root.querySelectorAll('.beside-initial p')) {
-    const { left } = half.getBoundingClientRect();
+    const { left, top } = half.getBoundingClientRect();
     if (!half.classList.contains('indent')) {
       edge = left;
+      above = top;
     } else if (edge > left + 0.5) {
       const padding = parseFloat(
         window.getComputedStyle(half).paddingInlineStart
       );
       adjust(half);
       half.style.paddingInlineStart = `${edge - left + (padding || 0)}px`;
+      // On the next page, or partly so
+      if (half.getBoundingClientRect().top < above) {
+        half.style.removeProperty('padding-inline-start');
+        half.style.setProperty('break-before', 'column');
+      }
     }
   }
 }
@@ -409,6 +418,7 @@ export function makeRoomBesideInitials(root) {
   for (const line of root.querySelectorAll(`[${ROOM}]`)) {
     line.style.removeProperty('text-indent');
     line.style.removeProperty('padding-inline-start');
+    line.style.removeProperty('break-before');
     line.removeAttribute(ROOM);
   }
   keepVersesTogether(root);
