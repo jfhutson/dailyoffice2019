@@ -50,8 +50,10 @@
             lectionary.
           </li>
           <li>
-            A few verses that the lectionary skips beside one of its lessons are
-            read with that lesson's verses as one continuous passage.
+            Readings begin and end at natural breaks in the text. To allow this,
+            there is sometimes a little overlap: where a lesson of the
+            lectionary stops or starts in the middle of a paragraph, Midday
+            Prayer repeats some of that lesson's verses.
           </li>
           <li>
             The lessons for Morning and Evening Prayer are listed as the Prayer

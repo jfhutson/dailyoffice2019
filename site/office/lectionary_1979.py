@@ -591,9 +591,12 @@ def all_passages():
 # and 6, keyed like the table, so they move with Easter as it does. Where the
 # table skips part of a book, Midday reads it as soon after the table leaves off
 # as the length of the days allows; the books the table never reads fill the
-# quieter weeks. Epiphany 4-8 share their readings with Propers 1-5: every year
-# keeps the week of Epiphany n, of Proper n - 3, or both. Other days have none,
-# and the usual Midday reading is read.
+# quieter weeks. Readings begin and end where the ESV begins a chapter, section or
+# paragraph, even if that repeats a few verses of the table's own lessons (in
+# three places the paragraph begins within the last verse). Epiphany 4-8 share
+# their readings with Propers 1-5: every year keeps the week of Epiphany n, of
+# Proper n - 3, or both. Other days have none, and the usual Midday reading is
+# read.
 
 
 @lru_cache(maxsize=1)
