@@ -440,11 +440,15 @@
 }
 
 /* The Amen of a short prayer may stand beside the letter too, but not what
-   comes after it. */
+   comes after it, nor the litany's second petition. */
 :is(#main, .book)
   div:has(> .prayer-initial:not(.prayer-initial--lines))
   + div
-  + div {
+  + div,
+:is(#main, .book)
+  div:has(> .prayer-initial)
+  + div
+  + div:has(> .extra-space-before) {
   clear: left;
 }
 
