@@ -46,8 +46,11 @@ const SPOKEN_LINE_TYPES = [
 
 /*
   The places, in the groups the reader sees. Each has:
-  - `rules`: the mark goes before the start of the match. A line takes one
-    mark, from the first place that is on and matches.
+  - `rules`: the mark goes before the start of the match or, where the rule
+    opens with a group, after that group (the words before the mark). Not a
+    lookbehind: iPhones before iOS 16.4 can't read one, and the whole app
+    would fail to start there. A line takes one mark, from the first place
+    that is on and matches.
   - `byPlace`: found by where the line stands (markCrossLines), not by its
     words alone. Without `rules`, the mark goes before the first word.
   - `usual`: on until the reader turns it off.
@@ -71,7 +74,7 @@ export const PLACE_GROUPS = [
         hint: '“O Lord, open our lips” (a small cross on the lips), “O God, make speed to save us” where it opens the office, and Compline’s “Our help is in the Name of the Lord”.',
         usual: true,
         rules: [
-          /(?<=^O Lord, )open (?:thou )?our lips/,
+          /^(O Lord, )open (?:thou )?our lips/,
           /^O God, make speed to save us/,
           /^Our help is in the Name of the Lord/,
         ],
@@ -116,7 +119,7 @@ export const PLACE_GROUPS = [
         rules: [
           /^Glory be to the Father, and to the Son/,
           // Not Compline's blessing, a place of its own.
-          /(?<!merciful Lord, )(?:the )?Father, (?:the )?Son,? and (?:the )?Holy (?:Spirit|Ghost)/,
+          /^(?!.*merciful Lord, Father)(.*?)(?:the )?Father, (?:the )?Son,? and (?:the )?Holy (?:Spirit|Ghost)/s,
           /^O holy, blessed,? and glorious Trinity/,
         ],
       },
@@ -154,19 +157,19 @@ export const PLACE_GROUPS = [
         key: 'creed_body',
         label: 'The Creed, at “the resurrection of the body”',
         usual: true,
-        rules: [/(?<=^the resurrection )of the body/],
+        rules: [/^(the resurrection )of the body/],
       },
       {
         // Manual, Alford, Advent, Lang.
         key: 'creed_life',
         label: 'The Creed, at “the life everlasting”',
-        rules: [/(?<=^and )the life everlasting/],
+        rules: [/^(and )the life everlasting/],
       },
       {
         // Manual, Alford, Advent.
         key: 'lords_prayer',
         label: 'The Lord’s Prayer, at “deliver us from evil”',
-        rules: [/(?<=^(?:and|but) )deliver us from evil/],
+        rules: [/^((?:and|but) )deliver us from evil/],
       },
       {
         // The departed: Manual and Advent, at "Rest eternal"; not in the Roman
@@ -176,7 +179,7 @@ export const PLACE_GROUPS = [
         label: 'The faithful departed, and “by his Cross and passion”',
         hint: 'In the Great Litany, and a collect at Midday Prayer.',
         rules: [
-          /(?<=the faithful departed )eternal life and peace/,
+          /(the faithful departed )eternal life and peace/,
           /by (?:his|thy|your) cross and passion/i,
         ],
       },
@@ -244,7 +247,7 @@ const insertAt = (text, index) =>
 function markedAt(place, text) {
   for (const rule of place.rules || []) {
     const match = rule.exec(text);
-    if (match) return insertAt(text, match.index);
+    if (match) return insertAt(text, match.index + (match[1] || '').length);
   }
   return null;
 }
