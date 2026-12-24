@@ -15,11 +15,14 @@ const FOLDER = 'public/prayer-initials';
 
 // How each prayer begins, in every wording that the office has of it
 const OPENINGS = {
-  exhortation: ['Dearly beloved, the Scriptures teach us to acknowledge our'],
+  exhortation: [
+    'Dearly beloved, the Scriptures teach us to acknowledge our many sins',
+    'Dearly beloved, the Scripture teacheth us to acknowledge our many sins',
+  ],
   confession: ['Almighty and most merciful Father,'],
   absolution: [
     'Almighty God, the Father of our Lord Jesus Christ, desires not the',
-    'Almighty God, the Father of our Lord Jesus Christ, who desireth not',
+    'Almighty God, the Father of our Lord Jesus Christ, desireth not the',
   ],
   pardon: [
     'Grant to your faithful people, merciful Lord, pardon and peace;',
@@ -39,7 +42,10 @@ const OPENINGS = {
     'O God, the source of all holy desires, all good counsels, and all',
     'O God, from whom all holy desires, all good counsels, and all just',
   ],
-  perils: ['Lighten our darkness, we beseech you, O Lord; and by your great'],
+  perils: [
+    'Lighten our darkness, we beseech you, O Lord; and by your great mercy',
+    'Lighten our darkness, we beseech thee, O Lord; and by thy great mercy',
+  ],
   clergy: [
     'Almighty and everlasting God, who alone works great marvels: Send down',
     'Almighty and everlasting God, who alone workest great marvels: Send',
@@ -47,7 +53,7 @@ const OPENINGS = {
   thanksgiving: ['Almighty God, Father of all mercies,'],
   chrysostom: [
     'Almighty God, you have given us grace at this time, with one accord',
-    'Almighty God, who hast given us grace at this time with one accord',
+    'Almighty God, who hast given us grace at this time, with one accord',
   ],
   'the-grace': ['The grace of our Lord Jesus Christ, and the love of God, and'],
   litany: ['O God the Father, Creator of heaven and earth,'],
@@ -158,6 +164,8 @@ describe('the prayers of an office', () => {
 describe('PrayerInitial', () => {
   const mountInitial = (initial, more) =>
     mount(PrayerInitial, { props: { line: { initial, ...more } } });
+  const classes = (initial, more) =>
+    mountInitial(initial, more).get('a').classes();
   const size = (wrapper) =>
     Number(wrapper.get('img').element.style.getPropertyValue('--size'));
 
@@ -165,14 +173,13 @@ describe('PrayerInitial', () => {
     expect(size(mountInitial('confession'))).toBe(1);
     expect(size(mountInitial('grace'))).toBeCloseTo(1.15, 1);
     expect(size(mountInitial('creed'))).toBeGreaterThan(2);
-    expect(mountInitial('creed').classes()).toContain('prayer-initial--tall');
+    expect(classes('creed')).toContain('prayer-initial--tall');
   });
 
   it('leaves room for the hanging indent of a prayer in short lines', () => {
     const lines = 'prayer-initial--lines';
-    expect(mountInitial('grace').classes()).not.toContain(lines);
-    const creed = mountInitial('creed', { indented: 'hanging-indent' });
-    expect(creed.classes()).toContain(lines);
+    expect(classes('grace')).not.toContain(lines);
+    expect(classes('creed', { indented: 'hanging-indent' })).toContain(lines);
   });
 
   it('leaves the text its own first letter when it cannot be loaded', async () => {
