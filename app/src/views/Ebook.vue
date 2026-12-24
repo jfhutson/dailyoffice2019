@@ -57,7 +57,8 @@
         >. To change them, go to
         <router-link to="/settings">Settings</router-link> first. On a day with
         a choice of feasts, the book keeps the one you chose in the app, or else
-        the calendar's own.
+        the calendar's own. The Occasional Prayers are at the back of the book,
+        linked from each office.
       </p>
 
       <UiAlert v-if="error" tone="error" :title="error">
@@ -128,6 +129,7 @@ import {
   downloadOffices,
   ebookFileName,
   loadSeasons,
+  occasionalPrayersPage,
   officePage,
   planBook,
   seasonDates,
@@ -151,6 +153,7 @@ import { DynamicStorage } from '@/helpers/storage';
 import { keptAlternates } from '@/helpers/feastChoice';
 import { displayState } from '@/helpers/displayPreferences';
 import { intercessions, isExpired } from '@/helpers/intercessions';
+import { loadOccasionalPrayers } from '@/helpers/occasionalPrayers';
 
 // With drop caps or the sign of the cross on, the book embeds the Lombardic
 // capitals and cross the app uses, and with drop caps the psalms' woodcut
@@ -273,6 +276,20 @@ async function extraCollects() {
   }
 }
 
+// First, so that every office can link to them.
+async function occasionalPrayers(signal) {
+  try {
+    return await loadOccasionalPrayers(axios, { signal });
+  } catch (cause) {
+    if (signal.aborted) {
+      throw new window.DOMException('Cancelled', 'AbortError');
+    }
+    const failure = new Error("Couldn't download the Occasional Prayers.");
+    failure.cause = cause;
+    throw failure;
+  }
+}
+
 async function build() {
   if (!chosen.value.length || busy.value || !season.value) return;
   error.value = '';
@@ -299,6 +316,7 @@ async function build() {
       (url) => axios.get(url, { signal }),
       calendarDays
     );
+    const prayers = await occasionalPrayers(signal);
     const pages = await downloadOffices({
       plan,
       http: axios,
@@ -392,6 +410,7 @@ async function build() {
           verseNumbers: displayState.verseNumbers,
           signOfTheCross: displayState.signOfTheCross,
           intercessions: bookIntercessions,
+          occasionalPrayers: true,
         }),
       onProgress: (done) => {
         progress.done = done;
@@ -429,6 +448,11 @@ async function build() {
       offices,
       note: `Made ${made} at dailyoffice2019.com with the reader's own settings (${translation.value}).`,
       pages,
+      backMatter: [
+        occasionalPrayersPage(prayers, undefined, {
+          traditional: settings.language_style === 'traditional',
+        }),
+      ],
       language,
       initialsFont,
       woodcutFont,

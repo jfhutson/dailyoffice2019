@@ -1,4 +1,7 @@
 <template>
+  <p class="occasional-prayers-link">
+    <router-link :to="OCCASIONAL_PRAYERS_PATH">Occasional Prayers</router-link>
+  </p>
   <section
     v-if="cycle"
     class="my-intercessions"
@@ -58,13 +61,15 @@
   Thanksgivings, and Praise: those due on the office's day and chosen for
   this office. See helpers/intercessions.js. The ACNA Cycle of Prayer
   (helpers/acnaCycle.js) and then a diocese's (helpers/dioceseCycles.js) come
-  before them when they are turned on.
+  before them when they are turned on. Above them all is a link to the Prayer
+  Book's Occasional Prayers, whether or not there is a list.
 */
 import { computed } from 'vue';
 
 import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
 import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessions } from '@/helpers/intercessions';
+import { OCCASIONAL_PRAYERS_PATH } from '@/helpers/occasionalPrayers';
 
 const props = defineProps({
   // The office's day: decides which weekday's names are shown.
@@ -84,6 +89,14 @@ const diocese = computed(() =>
 </script>
 
 <style scoped>
+:is(#main, .book) .occasional-prayers-link {
+  margin: 0.75em 0;
+}
+
+.occasional-prayers-link a {
+  color: var(--accent);
+}
+
 .my-intercessions {
   margin: 0.75em 0 1.25em;
   padding: 0.9em 1.1em;

@@ -1,5 +1,6 @@
 import { Buffer } from 'node:buffer';
 import { calendarMonth } from '../unit/ebookCalendar';
+import { GROUPED_COLLECTS } from '../unit/occasionalPrayers.fixture';
 
 // A one-pixel PNG.
 const PICTURE = Buffer.from(
@@ -81,6 +82,16 @@ export const OFFICE = {
         },
       ],
     },
+    {
+      name: 'Intercessions',
+      lines: [
+        { content: 'Intercessions', line_type: 'heading' },
+        {
+          content: 'Prayers may be offered for ourselves and others.',
+          line_type: 'rubric',
+        },
+      ],
+    },
   ],
 };
 
@@ -103,6 +114,9 @@ export async function mockApi(page) {
           contentType: 'image/png',
           headers,
         });
+      }
+      if (url.pathname.endsWith('/grouped_collects')) {
+        return route.fulfill({ json: GROUPED_COLLECTS, headers });
       }
       if (/\/(office|family)\//.test(url.pathname)) {
         return route.fulfill({ json: OFFICE, headers });
