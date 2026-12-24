@@ -12,10 +12,48 @@ from pathlib import Path
 from typing import Optional, Tuple
 from xml.etree import ElementTree as ET
 
-import scriptures
 from html2text import html2text
+from scriptures.bible_re import canon
+from scriptures.texts.base import Text
 
 from bible.sources import BibleSource, PassageNotFoundException
+
+# The chapters with more verses in the ESV than python-scriptures counts: {book: {chapter: last verse}}.
+ESV_CHAPTER_LENGTHS = {
+    "III John": {1: 15},
+    "Tobit": {6: 18, 10: 13},
+    "Judith": {8: 36, 15: 14},
+    "Wisdom": {8: 21},
+    "Sirach": {
+        **{1: 30, 3: 31, 10: 31, 13: 26, 16: 30, 17: 32, 19: 30, 20: 31},
+        **{24: 34, 25: 26, 26: 29, 34: 31, 35: 26, 36: 31, 37: 31},
+    },
+    "Baruch": {1: 22},
+    "II Esdras": {7: 140},
+}
+
+
+class ESVCanon(Text):
+    """
+    python-scriptures' books with the chapter lengths of the ESV.
+
+    With its own counts it ended a whole chapter too soon (Sirach 17 at verse 27 of 32),
+    and read a passage that runs past them as the whole book.
+    """
+
+    books = {
+        key: (
+            name,
+            abbreviation,
+            pattern,
+            [ESV_CHAPTER_LENGTHS.get(name, {}).get(chapter, verses) for chapter, verses in enumerate(lengths, 1)],
+            testament,
+        )
+        for key, (name, abbreviation, pattern, lengths, testament) in canon.books.items()
+    }
+
+
+ESV_CANON = ESVCanon()
 
 
 class ESVXMLAdapter(BibleSource):
@@ -166,7 +204,7 @@ class ESVXMLAdapter(BibleSource):
 
         # Normalize the passage using scriptures library
         try:
-            self.references = scriptures.extract(passage)
+            self.references = ESV_CANON.extract(passage)
             if not self.references:
                 raise IndexError()
 
@@ -470,6 +508,17 @@ class ESVXMLAdapter(BibleSource):
 
         return "".join(parts)
 
+    def _verse_label(self, verse_elem: ET.Element) -> str:
+        """
+        Get the number a citation gives a verse, with its letter suffix if it has one.
+
+        The ESV prints II Esdras 7:106-140 as verses 36-70 over again, the older
+        numbers, with these beside them.
+        """
+        if self.book == "2 Esdras" and verse_elem.get("altnum"):
+            return verse_elem.get("altnum")
+        return verse_elem.get("num", "0")
+
     def _extract_verse_number(self, verse_num_str: str) -> int:
         """
         Extract the numeric part from a verse number string.
@@ -540,7 +589,7 @@ class ESVXMLAdapter(BibleSource):
                     pending_opening_tags = []
                     html_parts.append(self._format_subheading(elem))
             elif tag == "verse":
-                verse_num_str = elem.get("num", "0")
+                verse_num_str = self._verse_label(elem)
                 verse_num = self._extract_verse_number(verse_num_str)
                 if verse_num in include_verses:
                     # We have a verse to include, flush any pending opening tags
@@ -611,7 +660,7 @@ class ESVXMLAdapter(BibleSource):
                 # Stop checking if we hit another heading
                 return False
             if tag == "verse":
-                verse_num_str = current.get("num", "0")
+                verse_num_str = self._verse_label(current)
                 verse_num = self._extract_verse_number(verse_num_str)
                 if verse_num in include_verses:
                     return True
@@ -846,7 +895,7 @@ class ESVXMLAdapter(BibleSource):
                             next_verse = heading.getnext()
                             while next_verse is not None:
                                 if next_verse.tag.endswith("verse"):
-                                    verse_num = next_verse.get("num")
+                                    verse_num = self._verse_label(next_verse)
                                     # Check if verse is in our range
                                     v_num_int = self._extract_verse_number(verse_num)
                                     in_range = False
