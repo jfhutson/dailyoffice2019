@@ -52,11 +52,7 @@ describe('PaintedTitle', () => {
 
   it('sets the letter I, a tall strip, taller than the others', () => {
     const size = (...title) =>
-      Number(
-        mountTitle(...title)
-          .get('img')
-          .element.style.getPropertyValue('--size')
-      );
+      Number(mountTitle(...title).element.style.getPropertyValue('--size'));
     expect(size(130, 'De profundis')).toBe(1);
     expect(size(43, 'Judica me, Deus')).toBeGreaterThan(1.5);
     // So is a letter with a long stem.

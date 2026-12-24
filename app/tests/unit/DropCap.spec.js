@@ -625,6 +625,9 @@ describe('makeRoomBesideInitials', () => {
       (half) => half.style.paddingInlineStart
     );
     expect(paddings).toEqual(['', '100px', '']);
+    // Measured again, it must not still be moving from the old padding.
+    const [, moved] = root.querySelectorAll('.indent');
+    expect(moved.style.getPropertyValue('transition-property')).toBe('none');
   });
 
   it('undoes its room when the initial is floated instead', () => {

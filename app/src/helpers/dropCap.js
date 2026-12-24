@@ -331,6 +331,16 @@ export function withoutPaintedOpenings(openings, lines, painted = false) {
 */
 const ROOM = 'data-initial-room';
 
+/*
+  Mark a line whose room is about to change. With the device's "reduce motion"
+  setting every element has a tiny transition (base.css), so a padding just
+  removed would still be measured, and added to again each time.
+*/
+function adjust(line) {
+  line.setAttribute(ROOM, '');
+  line.style.setProperty('transition-property', 'none');
+}
+
 function firstCharacter(paragraph, after = 0) {
   const walker = paragraph.ownerDocument.createTreeWalker(
     paragraph,
@@ -388,7 +398,7 @@ function keepVersesTogether(root) {
       const padding = parseFloat(
         window.getComputedStyle(half).paddingInlineStart
       );
-      half.setAttribute(ROOM, '');
+      adjust(half);
       half.style.paddingInlineStart = `${edge - left + (padding || 0)}px`;
     }
   }
@@ -423,7 +433,7 @@ export function makeRoomBesideInitials(root) {
       if (box.top >= bottom - lineHeight / 2) break;
       let start = firstCharacter(line);
       if (!start || start.left >= beside.left - 0.5) continue;
-      line.setAttribute(ROOM, '');
+      adjust(line);
       line.style.textIndent = '0px';
       start = firstCharacter(line);
       if (!start || start.left >= beside.left - 0.5) continue;

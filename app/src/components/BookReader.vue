@@ -1372,13 +1372,23 @@ async function onOpen() {
     resizeObserver = new window.ResizeObserver(queueRelayout);
     resizeObserver.observe(stage.value);
   }
-  // Content can change while open (e.g. a reading's length toggle).
+  // Content can change while open (e.g. a reading's length toggle), and lines
+  // move to make room for an initial, by their style (helpers/dropCap.js). The
+  // strip's own style changes with every page turned.
   if (typeof window.MutationObserver !== 'undefined' && flow.value) {
-    contentObserver = new window.MutationObserver(queueRelayout);
+    contentObserver = new window.MutationObserver((changes) => {
+      if (
+        changes.some((c) => c.type !== 'attributes' || c.target !== flow.value)
+      ) {
+        queueRelayout();
+      }
+    });
     contentObserver.observe(flow.value, {
       childList: true,
       subtree: true,
       characterData: true,
+      attributes: true,
+      attributeFilter: ['style'],
     });
   }
 }

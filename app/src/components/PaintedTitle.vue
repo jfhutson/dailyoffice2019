@@ -7,7 +7,7 @@
   the Initials setting off, the title stands alone.
 -->
 <template>
-  <div v-if="initial" class="painted-title">
+  <div v-if="initial" class="painted-title" :style="{ '--size': size }">
     <a
       class="painted-title__link"
       :href="`${SCANS}#a${initial.folio}`"
@@ -16,7 +16,6 @@
       rel="noopener"
       ><img
         class="painted-title__initial"
-        :style="{ '--size': size }"
         :src="source"
         :width="initial.width"
         :height="initial.height"
@@ -84,6 +83,7 @@ const source = computed(
 
 <style scoped>
 .painted-title {
+  --initial-height: calc(var(--size) * clamp(6rem, 30vw, 9.25rem));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -105,7 +105,7 @@ const source = computed(
 .painted-title__initial {
   display: block;
   width: auto;
-  height: calc(var(--size) * clamp(6rem, 30vw, 9.25rem));
+  height: var(--initial-height);
   border-radius: var(--radius-sm);
 }
 
