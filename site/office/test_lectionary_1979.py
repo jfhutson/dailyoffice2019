@@ -76,6 +76,12 @@ class CitationTests(SimpleTestCase):
         self.assertEqual(lectionary.psalms(["37:19–42"]), "37:18-41")
         self.assertEqual(lectionary.psalms(["69:1–23(24–30)31–38"]), "69:1-37")
         self.assertEqual(lectionary.psalms(["40:1–14(15–19)", "54"]), "40:1-21,54")
+        for translation, morning, evening in (
+            ("contemporary", "89:1-18", "89:19-51"),
+            ("traditional", "89:1-19", "89:20-51"),
+        ):
+            self.assertEqual(lectionary.psalms(["89:1–18"], translation), morning)
+            self.assertEqual(lectionary.psalms(["89:19–52"], translation), evening)
         portions = {
             portion
             for table in ("year_one", "year_two", "holy_days")

@@ -357,13 +357,22 @@ PSALTER_2019 = {
     "139:1-23": "139:1-24",
 }
 
+# The app's traditional psalter begins Psalm 89 otherwise, as the 1662 and 1928 Prayer Books do.
+PSALTER_TRADITIONAL = {
+    **PSALTER_2019,
+    "89:1-18": "89:1-19",
+    "89:1-29": "89:1-30",
+    "89:19-52": "89:20-51",
+}
 
-def psalms(citations):
+
+def psalms(citations, translation="contemporary"):
     """The day's psalms in the style and the verse numbers of the app's psalter tables ("21:1-13,110").
 
     Bracketed psalms are optional and left out unless nothing else is
     appointed; optional verses in parentheses are kept.
     """
+    numbering = PSALTER_TRADITIONAL if translation == "traditional" else PSALTER_2019
     required = [c for c in citations if not c.strip().startswith("[")] or citations
     result = []
     for citation in required:
@@ -374,7 +383,7 @@ def psalms(citations):
         number, verses = citation.split(":", 1)
         numbers = [int(n) for n in re.findall(r"\d+", verses)]
         portion = f"{number}:{min(numbers)}-{max(numbers)}"
-        result.append(PSALTER_2019.get(portion, portion))
+        result.append(numbering.get(portion, portion))
     return ",".join(result)
 
 
