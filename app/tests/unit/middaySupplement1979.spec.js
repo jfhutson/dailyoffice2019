@@ -44,7 +44,7 @@ describe('Midday supplement to the 1979 lectionary page', () => {
     expect(lessons).toContain('Isa 2:12–22; 1 Thess 3:1–13; Luke 20:27–40');
     expect(lessons).toContain('Psalms 18:1–20 (morning); 18:21–50 (evening).');
     expect(midday).toBe(
-      'Isaiah 3:1–7; Isaiah 3:16–4:1; Isaiah 5:26–30; Isaiah 10:20–34'
+      'Isaiah 3:1–8; Isaiah 3:16–4:1; Isaiah 5:26–30; Isaiah 10:20–34'
     );
 
     // Sundays have no Midday reading of their own.
