@@ -104,6 +104,16 @@ describe('an office in black and white', () => {
     expect(others(wrapper)).toEqual(['Glory']);
   });
 
+  it('sees the letter of a psalm that opens with a quotation mark', () => {
+    const wrapper = mountLines(
+      heading('Psalm 129'),
+      subheading('Sæpe expugnaverunt'),
+      verse(1, '“Many a time have they fought against me from my youth up,” *')
+    );
+    expect(pictures(wrapper)).toEqual(['129']);
+    expect(wrapper.get('p').text()).toContain('“Many a time');
+  });
+
   it('keeps the woodcut of a psalm that begins with another letter', () => {
     // "Ponder my words, O Lord", in the book
     const wrapper = mountLines(

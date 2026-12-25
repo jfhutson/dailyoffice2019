@@ -8,6 +8,7 @@
 */
 import initials from '@/data/engravedInitials.json';
 import { displayState } from '@/helpers/displayPreferences';
+import { OPENING_MARKS } from '@/helpers/dropCap';
 import {
   GLORIA_PATRI,
   canticleName,
@@ -49,9 +50,12 @@ const CANTICLES = {
 const canticlePictures = (latinName) =>
   CANTICLES[canticleName(latinName)] || [];
 
-// Of the pictures named, the first whose letter opens the text, or null
+// Of the pictures named, the first whose letter opens the text, or null. The
+// picture stands for a quotation mark before it too, as other initials do.
 function fitting(names, text) {
-  const letter = String(text || '').trim()[0];
+  const letter = String(text || '')
+    .replace(OPENING_MARKS, '')
+    .trim()[0];
   return names.find((name) => initials[name]?.letter === letter) || null;
 }
 
