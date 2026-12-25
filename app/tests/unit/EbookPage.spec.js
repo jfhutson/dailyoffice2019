@@ -123,17 +123,17 @@ describe('the e-book page', () => {
   });
 
   it.each([
-    ['italic', 'caslon', false],
-    ['red', 'caslon', true],
-    ['italic', 'blackletter', true],
+    ['italic', 'caslon', 'color', false],
+    ['red', 'caslon', 'black', true],
+    ['italic', 'blackletter', 'color', true],
   ])(
-    'follows the rubrics chosen under Display (%s, %s)',
-    async (rubricStyle, readingFont, red) => {
+    'follows the rubrics and initials chosen under Display (%s, %s, %s)',
+    async (rubricStyle, readingFont, initialStyle, red) => {
       vi.useFakeTimers({ toFake: ['Date'] });
       vi.setSystemTime(new Date(2026, 11, 16, 12));
       getMock.mockImplementation(api);
       saveMock.mockClear();
-      Object.assign(displayState, { rubricStyle, readingFont });
+      Object.assign(displayState, { rubricStyle, readingFont, initialStyle });
       const wrapper = mountPage();
       await flushPromises();
       await wrapper.find('form').trigger('submit');
@@ -148,9 +148,13 @@ describe('the e-book page', () => {
         unzipSync(saveMock.mock.calls[0][0])['OEBPS/style.css']
       );
       expect(css.includes('/* Red rubrics */')).toBe(red);
+      expect(css.includes('/* Black initials */')).toBe(
+        initialStyle === 'black'
+      );
       Object.assign(displayState, {
         rubricStyle: 'italic',
         readingFont: 'caslon',
+        initialStyle: 'color',
       });
       vi.useRealTimers();
     },

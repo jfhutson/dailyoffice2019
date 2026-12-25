@@ -470,6 +470,7 @@ async function build() {
       redRubrics:
         displayState.rubricStyle === 'red' ||
         displayState.readingFont === 'blackletter',
+      blackInitials: displayState.initialStyle === 'black',
     });
     book.value = {
       bytes,

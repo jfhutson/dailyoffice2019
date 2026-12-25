@@ -293,6 +293,16 @@ describe('the tabs of the Settings page', () => {
       'Readings (1)'
     );
   });
+
+  it.each(['initials', 'black and white', 'color'])(
+    'finds the choice of initials by "%s"',
+    async (words) => {
+      const { wrapper } = await mountSettings('prayers');
+      expect(wrapper.find('[aria-label="Initials"]').exists()).toBe(false);
+      await wrapper.find('#settings-search').setValue(words);
+      expect(wrapper.find('[aria-label="Initials"]').exists()).toBe(true);
+    }
+  );
 });
 
 describe('the Display settings', () => {

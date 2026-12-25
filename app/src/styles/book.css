@@ -398,7 +398,11 @@
   font-size: 3.1em;
   font-weight: 400;
   line-height: 0.8;
-  color: var(--season-red);
+  color: var(--initial-color, var(--season-red));
+}
+
+:root[data-initials='black'] {
+  --initial-color: var(--ink);
 }
 
 @supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
@@ -471,8 +475,8 @@
 }
 
 /* A psalm opens with a woodcut initial three lines tall, a white letter cut
-   into a red block, as in the St. Bernard Breviary; the Gloria Patri and the
-   other texts keep the two-line Lombardic one. The block's edge is straight,
+   into a colored block, as in the St. Bernard Breviary; the Gloria Patri and
+   the other texts keep the two-line Lombardic one. The block's edge is straight,
    so it needs less room beside it than the Lombardic letters' serifs. The
    lines beside it give up their hanging indent (makeRoomBesideInitials in
    src/helpers/dropCap.js). Marked drop-cap--woodcut by src/helpers/dropCap.js
@@ -492,17 +496,18 @@
   }
 }
 
-/* A prayer's letter from Owen Jones's Prayer Book (PrayerInitial.vue). A
-   square one is as tall as four lines of text, from the top of the first
-   line's letters to the foot of the fourth's; on a phone, a little less. */
+/* A letter from an old Prayer Book (PrayerInitial.vue). A square one is as
+   tall as four lines of text, from the top of the first line's letters to the
+   foot of the fourth's, or five for an engraving, which shows more; on a
+   phone, a little less. */
 :is(#main, .book) .prayer-initial {
   float: left;
   margin: 0.4em 0.6em 0.25em 0;
   border-radius: var(--radius-sm);
 }
 
-/* Beside a prayer in short lines there is room for their hanging indent. */
-:is(#main, .book) .prayer-initial--lines {
+/* Beside lines with a hanging indent there is room for it. */
+:is(#main, .book) .prayer-initial--hanging {
   margin-right: 1.6em;
 }
 
@@ -517,13 +522,26 @@
   height: calc(var(--size) * min(5.3em, 30vw));
 }
 
+:is(#main, .book) .prayer-initial--engraved .prayer-initial__picture {
+  height: calc(var(--size) * min(6.8em, 32vw));
+}
+
+/* Engravings are ink on clear paper: light ink, on a dark page. */
+@media screen {
+  :root.dark .prayer-initial--engraved .prayer-initial__picture {
+    filter: brightness(0) invert(0.9);
+  }
+}
+
 /* The paragraph has its first letter still, but the picture stands for it.
    (With a size of 0, Safari fills the book view with blank pages.) */
+:is(#main, .book) .prayer-initial + p::first-letter,
 :is(#main, .book) .prayer-initial + span + p::first-letter {
   font-size: 0.1px;
   color: transparent;
 }
 
+:is(#main, .book) .prayer-initial + p::first-line,
 :is(#main, .book) .prayer-initial + span + p::first-line {
   font-variant-caps: small-caps;
   letter-spacing: 0.04em;
@@ -542,7 +560,20 @@
   clear: left;
 }
 
-:is(#main, .book) div:has(> div > .prayer-initial) {
+/* Nor does the next psalm, or section of one, start beside the letter of a
+   short one. */
+:is(#main, .book)
+  div:has(> .prayer-initial--engraved)
+  ~ div:has(> :is(h2, h3, h4, .rubric, .psalm-section-head)),
+:is(#main, .book)
+  span:has(> span > .prayer-initial--engraved)
+  ~ span
+  > .psalm-section-head {
+  clear: left;
+}
+
+:is(#main, .book) div:has(> div > .prayer-initial),
+:is(#main, .book) div:has(> span > span > .prayer-initial) {
   display: flow-root;
 }
 

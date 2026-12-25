@@ -1,0 +1,427 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createStore } from 'vuex';
+import OfficeLines from '../../src/components/OfficeLines.vue';
+import initials from '../../src/data/engravedInitials.json';
+import { resetCanticleLibrary } from '../../src/helpers/canticles';
+import { displayState } from '../../src/helpers/displayPreferences';
+import {
+  engravedPsalm,
+  markEngravedInitials,
+} from '../../src/helpers/engravedInitials';
+import UiKit from '../../src/ui';
+import Canticle from '../../src/views/Canticle.vue';
+import Psalm from '../../src/views/Psalm.vue';
+import library from './canticles.fixture.json';
+import crops from '../../scripts/engraved-initials.json';
+
+const { getMock, routeState } = vi.hoisted(() => ({
+  getMock: vi.fn(),
+  routeState: { params: {} },
+}));
+
+vi.mock('axios', () => ({ default: { get: getMock } }));
+vi.mock('vue-router', () => ({ useRoute: () => routeState }));
+vi.mock('@/helpers/storage', () => ({
+  DynamicStorage: {
+    getItem: vi.fn().mockResolvedValue(null),
+    setItem: vi.fn().mockResolvedValue(),
+  },
+}));
+
+const FOLDER = 'public/engraved-initials';
+
+const line = (line_type, content, more) => ({ line_type, content, ...more });
+const heading = (content) => line('heading', content);
+const subheading = (content) => line('subheading', content);
+const section = (letter) => line('subheading', letter, { psalm_section: true });
+const verse = (preface, content) =>
+  line('leader', content, { preface, indented: 'hangingIndent' });
+// A line that the server marks as the first of its text
+const opening = (content) =>
+  line('congregation', content, {
+    drop_cap: true,
+    indented: 'hangingIndent',
+  });
+const GLORIA = opening('Glory be to the Father, and to the Son; *');
+
+const mountLines = (...lines) =>
+  mount(OfficeLines, { props: { modules: [{ name: 'Office', lines }] } });
+const pictures = (wrapper) =>
+  wrapper
+    .findAll('.prayer-initial__picture')
+    .map((i) =>
+      i.attributes('src').replace(/^\/engraved-initials\/|\.webp$/g, '')
+    );
+// The words of the paragraphs that open with a woodcut or Lombardic initial
+const others = (wrapper) =>
+  wrapper.findAll('p.drop-cap').map((p) => p.text().split(' ')[0]);
+
+beforeEach(() => {
+  displayState.dropCaps = true;
+  displayState.initialStyle = 'black';
+});
+afterEach(() => {
+  displayState.dropCaps = false;
+  displayState.initialStyle = 'color';
+  displayState.chantMode = false;
+});
+
+describe('an office in black and white', () => {
+  it('opens each psalm with its engraving, at the first verse', () => {
+    const wrapper = mountLines(
+      heading('The Psalms Appointed'),
+      subheading('Sixty Day Cycle'),
+      heading('Psalm 23'),
+      subheading('Dominus regit me'),
+      verse(1, 'The Lord is my shepherd; *'),
+      verse(2, 'He shall feed me in green pastures *'),
+      heading('Psalm 78:1-18'),
+      subheading('Attendite, popule'),
+      verse(1, 'Hear my teaching, O my people; *'),
+      GLORIA
+    );
+    expect(pictures(wrapper)).toEqual(['23', '78']);
+    const link = wrapper.get('a.prayer-initial');
+    const about =
+      'Initial T of Psalm 23: Christ the Good Shepherd (verse 1). ' +
+      'Illustrated Book of Common Prayer, 1843, p. 462';
+    expect(link.attributes('title')).toBe(about);
+    expect(link.get('img').attributes('alt')).toBe(about);
+    expect(link.attributes('href')).toBe(
+      'https://archive.org/details/illustratedbooko00prot/page/n497/mode/1up'
+    );
+    // The Latin title is plain, and the paragraph keeps its words whole.
+    expect(wrapper.find('.painted-title').exists()).toBe(false);
+    expect(wrapper.findAll('h4')[1].text()).toBe('Dominus regit me');
+    const first = wrapper.get('p');
+    expect(first.text()).toContain('The Lord is my shepherd;');
+    expect(first.get('sup').classes()).toContain('drop-cap-number');
+    expect(wrapper.findAll('sup')[1].classes()).not.toContain(
+      'drop-cap-number'
+    );
+    expect(others(wrapper)).toEqual(['Glory']);
+  });
+
+  it('keeps the woodcut of a psalm that begins with another letter', () => {
+    // "Ponder my words, O Lord", in the book
+    const wrapper = mountLines(
+      heading('Psalm 5'),
+      subheading('Verba mea auribus'),
+      verse(1, 'Give ear to my words, O Lord; *')
+    );
+    expect(pictures(wrapper)).toEqual([]);
+    expect(wrapper.get('p').classes()).toContain('drop-cap--woodcut');
+  });
+
+  it('opens each section of Psalm 119', () => {
+    const wrapper = mountLines(
+      heading('Psalm 119:1-24'),
+      subheading('Beati immaculati'),
+      section('Aleph'),
+      verse(1, 'Blessed are those who are undefiled in their ways, *'),
+      section('Beth'),
+      verse(9, 'How shall a young man cleanse his way? *'), // "Wherewithal"
+      section('Gimel'),
+      verse(17, 'O do well to your servant, that I may live *')
+    );
+    expect(pictures(wrapper)).toEqual(['119', '119-gimel']);
+    expect(wrapper.findAll('p.drop-cap--woodcut')).toHaveLength(1);
+    expect(wrapper.get('p.drop-cap--woodcut').text()).toContain('How shall');
+    expect(wrapper.findAll('h4').map((h) => h.text())).toEqual([
+      'Beati immaculati',
+      'Aleph',
+      'Beth',
+      'Gimel',
+    ]);
+  });
+
+  it('opens a canticle after its antiphon, and its Gloria Patri apart', () => {
+    const wrapper = mountLines(
+      heading('MAGNIFICAT'),
+      subheading('The Song of Mary'),
+      line('rubric', 'The following Canticle is sung or said, all standing'),
+      line('congregation', 'My eyes have seen the King, the Lord of hosts.'),
+      opening('My soul magnifies the Lord, *'),
+      line('citation', 'Luke 1:46-55'),
+      GLORIA,
+      heading('Benedictus'),
+      opening('Blessed be the Lord, the God of Israel; *'),
+      opening('Blessed be the Lord') // each picture opens one text only
+    );
+    expect(pictures(wrapper)).toEqual(['magnificat', 'benedictus']);
+    expect(others(wrapper)).toEqual(['Glory', 'Blessed']);
+    // The Magnificat's is from another book than the rest.
+    const link = wrapper.get('a.prayer-initial');
+    expect(link.attributes('title')).toMatch(
+      /^Initial M of the Magnificat: .*\. Prayer Book of King Edward VII, 1903, p\. 61$/
+    );
+    expect(link.attributes('href')).toBe(
+      'https://archive.org/details/prayerbookofedwa00chur/page/n84/mode/1up'
+    );
+  });
+
+  it('gives a Gloria Patri its own initial after a psalm in G', () => {
+    const wrapper = mountLines(heading('Psalm 48'), GLORIA);
+    expect(engravedPsalm({ number: 48, text: 'Great is the Lord' })).toBe('48');
+    expect(pictures(wrapper)).toEqual([]);
+    expect(others(wrapper)).toEqual(['Glory']);
+  });
+
+  it('leaves room for a hanging indent only beside lines that have one', () => {
+    const wrapper = mountLines(
+      heading('Magnificat'),
+      opening('My soul magnifies the Lord, *'),
+      heading('Benedictus'),
+      // Misspelled, as the server has it, so its lines are not indented
+      { ...opening('Blessed be the Lord; *'), indented: 'hangingIdent' }
+    );
+    const letters = wrapper.findAll('.prayer-initial');
+    expect(letters.map((l) => l.classes('prayer-initial--hanging'))).toEqual([
+      true,
+      false,
+    ]);
+  });
+
+  it('opens the prayers that the book has, and keeps the others', () => {
+    const wrapper = mountLines(
+      heading('The Apostles’ Creed'),
+      opening('I believe in God, the Father almighty,'),
+      heading('A Collect for Aid against Perils'),
+      opening('Lighten our darkness, we beseech you, O Lord; and by your')
+    );
+    expect(pictures(wrapper)).toEqual(['creed']);
+    expect(others(wrapper)).toEqual(['Lighten']);
+  });
+
+  it('is left alone where nothing opens', () => {
+    const module = {
+      name: 'Psalms',
+      lines: [
+        heading('Psalm 23'),
+        line('rubric', 'The Lord is my shepherd'),
+        verse(1, 'The Lord is my shepherd; *'),
+        verse(2, 'The Lord is my shepherd; *'),
+      ],
+      dropCaps: new Set([1, 3]),
+    };
+    const { lines, dropCaps } = markEngravedInitials(module);
+    expect(lines.map(({ initial }) => initial)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+      '23',
+    ]);
+    expect([...dropCaps]).toEqual([1]);
+  });
+
+  it('changes at once with the setting', async () => {
+    const wrapper = mountLines(
+      heading('Psalm 130'),
+      subheading('De profundis'),
+      verse(1, 'Out of the deep have I called unto you, O Lord; *'),
+      heading('The Apostles’ Creed'),
+      opening('I believe in God, the Father almighty,')
+    );
+    const sources = () =>
+      wrapper.findAll('img').map((i) => i.attributes('src'));
+    expect(sources()).toEqual([
+      '/engraved-initials/130.webp',
+      '/engraved-initials/creed.webp',
+    ]);
+    displayState.initialStyle = 'color';
+    await wrapper.vm.$nextTick();
+    expect(sources()).toEqual([
+      '/psalm-initials/130.webp',
+      '/prayer-initials/creed.webp',
+    ]);
+    displayState.dropCaps = false;
+    displayState.initialStyle = 'black';
+    await wrapper.vm.$nextTick();
+    expect(sources()).toEqual([]);
+    expect(wrapper.find('.drop-cap').exists()).toBe(false);
+  });
+});
+
+describe('the Psalter in black and white', () => {
+  const makeVerse = (number, first_half, first_half_tle, more) => ({
+    id: number,
+    number,
+    section_heading: '',
+    first_half,
+    second_half: 'and so on',
+    first_half_tle,
+    second_half_tle: 'and so forth',
+    chant: null,
+    ...more,
+  });
+  const PSALM = {
+    number: 119,
+    latin_title: 'Beati immaculati',
+    topics: [],
+    chant_tone: { score: null, label: 'Tone VI', book: false },
+    chant_recording: null,
+    verses: [
+      makeVerse(1, 'Blessed are those', 'Blessed are those', {
+        section_heading: 'Aleph',
+      }),
+      makeVerse(2, 'Blessed are those', 'Blessed are they'),
+      makeVerse(9, 'How shall', 'Wherewithal shall', {
+        section_heading: 'Beth',
+      }),
+    ],
+  };
+
+  async function mountPsalm(data = PSALM) {
+    const wrapper = mount(Psalm, {
+      global: {
+        plugins: [UiKit],
+        stubs: {
+          RouterLink: RouterLinkStub,
+          ChantPlayer: true,
+          ChantScore: true,
+          ChantText: true,
+          PointingEditor: true,
+          Ornament: true,
+        },
+        mocks: {
+          $route: { params: { number: String(data.number) } },
+          $http: { get: vi.fn().mockResolvedValue({ data }) },
+        },
+      },
+    });
+    await flushPromises();
+    return wrapper;
+  }
+
+  it('opens the psalm and its sections, in the words shown', async () => {
+    const wrapper = await mountPsalm();
+    expect(pictures(wrapper)).toEqual(['119']);
+    const woodcuts = wrapper.findAll('p.drop-cap--woodcut');
+    expect(woodcuts.map((p) => p.text())).toEqual([
+      expect.stringContaining('How shall'),
+    ]);
+    // Only the number before an initial is left out.
+    const numbers = wrapper.findAll('.psalm-text sup');
+    expect(numbers.map((n) => n.classes().includes('drop-cap-number'))).toEqual(
+      [true, false, true]
+    );
+    // The picture stands right before its paragraph (book.css).
+    const link = wrapper.get('a.prayer-initial');
+    expect(link.element.nextElementSibling.tagName).toBe('P');
+    expect(link.classes()).toContain('prayer-initial--hanging');
+    // The Latin title stays at the top of the page, and none is added below.
+    expect(wrapper.get('.psalm-head .page-lede').text()).toBe(
+      'Beati immaculati'
+    );
+    expect(wrapper.findAll('.psalm-text h4').map((h) => h.text())).toEqual([
+      'Aleph',
+      'Beth',
+    ]);
+
+    await wrapper.setData({ traditional: true });
+    expect(pictures(wrapper)).toEqual(['119', '119-beth']);
+    expect(wrapper.find('p.drop-cap').exists()).toBe(false);
+  });
+
+  it('has none where the verse’s number starts the chant player', async () => {
+    displayState.chantMode = true;
+    const verses = [
+      makeVerse(1, 'The Lord is my shepherd', 'The Lord', { chant: [[], []] }),
+      makeVerse(2, 'He shall feed me', 'He shall feed me'),
+    ];
+    const wrapper = await mountPsalm({ ...PSALM, number: 23, verses });
+    expect(pictures(wrapper)).toEqual([]);
+    expect(wrapper.find('.drop-cap').exists()).toBe(false);
+  });
+
+  it('is only for that style', () => {
+    const psalm = { number: 23, text: 'The Lord is my shepherd' };
+    expect(engravedPsalm(psalm)).toBe('23');
+    displayState.initialStyle = 'color';
+    expect(engravedPsalm(psalm)).toBe(null);
+  });
+});
+
+describe('the page of a canticle', () => {
+  async function mountCanticle(slug) {
+    resetCanticleLibrary();
+    getMock.mockResolvedValue({ data: library });
+    routeState.params = { slug };
+    const wrapper = mount(Canticle, {
+      global: {
+        plugins: [UiKit, createStore({ state: { settings: {} } })],
+        stubs: { RouterLink: RouterLinkStub, Ornament: true },
+      },
+    });
+    await flushPromises();
+    return wrapper;
+  }
+
+  it('opens with its engraving, in either English', async () => {
+    const wrapper = await mountCanticle('benedicite');
+    // "Glorify the Lord, all you works of the Lord"
+    expect(pictures(wrapper)).toEqual(['67']);
+    await wrapper.findAll('[role="radio"]')[1].trigger('click');
+    // "O all ye works of the Lord, bless ye the Lord"
+    expect(pictures(wrapper)).toEqual(['benedicite']);
+  });
+
+  it('opens in color with one initial, painted or not', async () => {
+    displayState.initialStyle = 'color';
+    const painted = await mountCanticle('te-deum');
+    expect(painted.findAll('.painted-title img')).toHaveLength(1);
+    expect(painted.find('.drop-cap').exists()).toBe(false);
+    const plain = await mountCanticle('phos-hilaron');
+    expect(plain.find('.painted-title img').exists()).toBe(false);
+    expect(plain.findAll('.drop-cap')).toHaveLength(1);
+  });
+});
+
+describe('the engraved initials', () => {
+  it('open every canticle with its first letter, in either English', () => {
+    for (const { latin_name: title, texts } of library.canticles) {
+      for (const [style, lines] of Object.entries(texts)) {
+        const module = { title, lines, dropCaps: new Set([0]) };
+        const { initial } = markEngravedInitials(module).lines[0];
+        expect(initial, `${title}, ${style}`).toBeTruthy();
+        expect(initials[initial].letter).toBe(lines[0].content[0]);
+      }
+    }
+  });
+
+  it('are there for each psalm and each section of Psalm 119', () => {
+    const names = Object.keys(initials);
+    const psalms = names.filter((name) => /^\d+$/.test(name)).map(Number);
+    expect(psalms).toEqual(Array.from({ length: 150 }, (_, i) => i + 1));
+    expect(names.filter((name) => name.startsWith('119-'))).toHaveLength(21);
+  });
+
+  it('have a picture for each one listed, and no others', () => {
+    const files = readdirSync(FOLDER).map((name) => name.replace('.webp', ''));
+    expect(files.sort()).toEqual(Object.keys(initials).sort());
+    expect(Object.keys(crops).sort()).toEqual(Object.keys(initials).sort());
+  });
+
+  it('are described as they are', () => {
+    for (const [name, initial] of Object.entries(initials)) {
+      const { letter, opens, scene, page, leaf, book, width, height } = initial;
+      expect(letter, name).toMatch(/^[A-Z]$/);
+      expect(opens, name).toMatch(/\S/);
+      expect(scene, name).toMatch(/\S.*[^.\s]$/);
+      expect({ leaf, book }, name).toEqual({
+        leaf: crops[name].leaf,
+        book: crops[name].book,
+      });
+      // The scan of 1843 numbers its leaves 35 ahead of the book's pages.
+      if (!book) expect(leaf - page, name).toBe(35);
+      // The size that a lossless WebP file gives for its picture
+      const bits = readFileSync(`${FOLDER}/${name}.webp`).readUInt32LE(21);
+      expect([width, height], name).toEqual([
+        (bits & 0x3fff) + 1,
+        ((bits >> 14) & 0x3fff) + 1,
+      ]);
+    }
+  });
+});

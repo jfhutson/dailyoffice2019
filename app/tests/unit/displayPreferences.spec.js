@@ -11,6 +11,7 @@ import {
   fontSizePercent,
   loadDisplayPreferences,
   nextFontSize,
+  resetDisplayPreferences,
   setChantMode,
   setVerseNumbers,
   setReadingFont,
@@ -119,6 +120,69 @@ describe('display preferences', () => {
     await setVerseNumbers(true);
     expect(document.documentElement.dataset.verseNumbers).toBeUndefined();
     expect(DynamicStorage.setItem).toHaveBeenCalledWith('verseNumbers', 'true');
+  });
+
+  it('shows initials in color unless black and white was chosen', async () => {
+    const { dataset } = document.documentElement;
+    // As saved by earlier versions, which had no choice of style
+    stubStorage({ dropCaps: 'true' });
+    await loadDisplayPreferences();
+    expect(displayState).toMatchObject({
+      dropCaps: true,
+      initialStyle: 'color',
+    });
+    expect(dataset.initials).toBeUndefined();
+    stubStorage({ dropCaps: 'true', initialStyle: 'black' });
+    await loadDisplayPreferences();
+    expect(displayState.initialStyle).toBe('black');
+    expect(dataset.initials).toBe('black');
+    await resetDisplayPreferences();
+    expect(displayState).toMatchObject({
+      dropCaps: false,
+      initialStyle: 'color',
+    });
+    expect(dataset.initials).toBeUndefined();
+    stubStorage({ initialStyle: 'purple' });
+    await loadDisplayPreferences();
+    expect(displayState.initialStyle).toBe('color');
+  });
+
+  it('offers initials off, in black and white, and in color', async () => {
+    stubStorage({});
+    await loadDisplayPreferences();
+    const wrapper = mount(DisplaySettings, { global: { plugins: [UiKit] } });
+    const options = wrapper
+      .get('[role="radiogroup"][aria-label="Initials"]')
+      .findAll('[role="radio"]');
+    const chosen = () =>
+      options.filter((o) => o.attributes('aria-checked') === 'true');
+    const choose = async (label) => {
+      await options.find((o) => o.text() === label).trigger('click');
+      expect(chosen().map((o) => o.text())).toEqual([label]);
+      const { dropCaps, initialStyle } = displayState;
+      return { dropCaps, initialStyle };
+    };
+    expect(options.map((o) => o.text())).toEqual([
+      'Off',
+      'Black and white',
+      'Color',
+    ]);
+    expect(chosen()[0].text()).toBe('Off');
+    expect(await choose('Black and white')).toEqual({
+      dropCaps: true,
+      initialStyle: 'black',
+    });
+    expect(DynamicStorage.setItem).toHaveBeenCalledWith('dropCaps', 'true');
+    expect(DynamicStorage.setItem).toHaveBeenCalledWith(
+      'initialStyle',
+      'black'
+    );
+    expect(await choose('Color')).toEqual({
+      dropCaps: true,
+      initialStyle: 'color',
+    });
+    expect((await choose('Off')).dropCaps).toBe(false);
+    expect(DynamicStorage.setItem).toHaveBeenCalledWith('dropCaps', 'false');
   });
 
   it('steps text size along fixed notches and reports it against the default', () => {

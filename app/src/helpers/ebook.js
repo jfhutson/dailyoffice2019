@@ -1346,6 +1346,12 @@ h2, h3, p.citation, p.rubric, p.versicle .who, .verse-asterisk,
 sup, .versenum, .chapternum, .verse-num, .vnumVis { color: #a3201d; }
 `;
 
+/* The Display option "Initials", in black and white: the woodcuts and capitals
+   in the color of the text. The app's engravings aren't in the book. */
+const BLACK_INITIALS = `/* Black initials */
+span.initial { color: inherit; }
+`;
+
 function escapeXml(text) {
   return String(text)
     .replace(/&/g, '&amp;')
@@ -1631,6 +1637,8 @@ export function buildEpub({
   readingFace = null,
   // All that is not said in red, when the reader has red rubrics.
   redRubrics = false,
+  // Whether the initials are black, not red.
+  blackInitials = false,
 }) {
   const lang = LANGUAGE_CODES[language] || 'en';
   const id = uuid();
@@ -1668,6 +1676,7 @@ export function buildEpub({
         STYLE +
         readingFaceCss(readingFace) +
         (redRubrics ? RED_RUBRICS : '') +
+        (blackInitials ? BLACK_INITIALS : '') +
         (woodcutFont ? WOODCUT_FONT_FACE : '')
     ),
     'OEBPS/title.xhtml': strToU8(

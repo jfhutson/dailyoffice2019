@@ -11,7 +11,7 @@
     <sup
       v-if="line.preface"
       class="verse-number"
-      :class="{ 'drop-cap-number': dropCap }"
+      :class="{ 'drop-cap-number': dropCap || line.initial }"
       >{{ line.preface }}&nbsp;</sup
     >
     <template v-if="chant"
@@ -32,7 +32,7 @@
     <sup
       v-if="line.preface"
       class="verse-number"
-      :class="{ 'drop-cap-number': dropCap }"
+      :class="{ 'drop-cap-number': dropCap || line.initial }"
       >{{ line.preface }}</sup
     >{{ ' ' }}<VerseText :content="shown" />
   </p>

@@ -86,6 +86,7 @@ import {
   officeWoodcutLines,
   withoutPaintedOpenings,
 } from '@/helpers/dropCap';
+import { markEngravedInitials } from '@/helpers/engravedInitials';
 import { markCrossLines } from '@/helpers/signOfTheCross';
 import { markPaintedTitles } from '@/helpers/paintedInitials';
 import { markPrayerInitials } from '@/helpers/prayerInitials';
@@ -187,10 +188,12 @@ function withGuesses(opening, lines, name) {
 // Speaker lines are for the audio only. With initials on, each psalm,
 // canticle, prayer and set of versicles opens with one (see
 // helpers/dropCap.js): a woodcut initial for each psalm, reading, canticle,
-// creed, confession and run of prayers, a Lombardic one for the rest. Psalms
-// and canticles that have a painted initial open with that instead, and so do
-// the prayers that have a letter in Owen Jones's Prayer Book.
+// creed, confession and run of prayers, a Lombardic one for the rest. In
+// color, psalms and canticles that have a painted initial open with that
+// instead, and so do the prayers that have a letter in Owen Jones's Prayer
+// Book. In black and white, engravings open all of these.
 const shownModules = computed(() => {
+  const black = displayState.initialStyle === 'black';
   const shown = props.modules.map((module) => {
     const spoken = markIncipits(
       markCrossLines(
@@ -198,9 +201,11 @@ const shownModules = computed(() => {
         module.name
       )
     );
-    const lines = displayState.dropCaps ? markPaintedTitles(spoken) : spoken;
+    const lines =
+      displayState.dropCaps && !black ? markPaintedTitles(spoken) : spoken;
     return {
       name: module.name,
+      title: module.title,
       lines,
       dropCaps: displayState.dropCaps
         ? withoutPaintedOpenings(
@@ -219,7 +224,7 @@ const shownModules = computed(() => {
     }))
   );
   return shown.map((module, index) => ({
-    ...markPrayerInitials(module),
+    ...(black ? markEngravedInitials(module) : markPrayerInitials(module)),
     woodcuts: displayState.dropCaps ? woodcuts[index] : NO_DROP_CAPS,
   }));
 });

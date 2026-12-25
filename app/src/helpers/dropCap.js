@@ -195,9 +195,9 @@ export function officeDropCapLines(lines) {
 }
 
 /*
-  The indexes of the lines that open a psalm: the first half-verse after each
-  psalm's heading. These take a woodcut initial (book.css), as the psalms do
-  in the St. Bernard Breviary.
+  The indexes of the lines that open a psalm, or a section of Psalm 119: the
+  first half-verse after each one's heading. These take a woodcut initial
+  (book.css), as the psalms do in the St. Bernard Breviary.
 */
 export function officePsalmOpenings(lines) {
   const opening = new Set();
@@ -205,6 +205,8 @@ export function officePsalmOpenings(lines) {
   (lines || []).forEach((line, index) => {
     if (line.line_type === 'heading') {
       inPsalm = PSALM_HEADING.test(String(line.content || '').trim());
+    } else if (line.psalm_section) {
+      inPsalm = true;
     } else if (isVerse(line)) {
       if (inPsalm) opening.add(index);
       inPsalm = false;

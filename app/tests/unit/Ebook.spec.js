@@ -11,6 +11,7 @@ import {
   seasonDates,
   seasonsFromDays,
 } from '@/helpers/ebook';
+import { displayState } from '@/helpers/displayPreferences';
 import { occasionalPrayers } from '@/helpers/occasionalPrayers';
 import { calendarMonth } from './ebookCalendar';
 import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
@@ -1211,6 +1212,24 @@ describe('painted initials in the e-book', () => {
     expect(page.images).toEqual([]);
     expect(doc.querySelector('img')).toBeNull();
     expect(page.xhtml).toContain('Levavi oculos');
+  });
+
+  it('has initials from the fonts instead in black and white', async () => {
+    displayState.initialStyle = 'black';
+    try {
+      const load = vi.fn(async (name) => picture(name));
+      const { page, doc } = draw(await download(load));
+      expect(load).not.toHaveBeenCalled();
+      expect(page.images).toEqual([]);
+      // Psalm 121, its Gloria Patri, Lamedh, Mem and the Magnificat
+      const initials = [...doc.querySelectorAll('span.initial')];
+      expect(initials.map((initial) => initial.textContent).join('')).toBe(
+        'IGOLM'
+      );
+      expect(page.xhtml).toContain('Levavi oculos');
+    } finally {
+      displayState.initialStyle = 'color';
+    }
   });
 });
 

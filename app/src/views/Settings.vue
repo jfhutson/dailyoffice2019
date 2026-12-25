@@ -237,6 +237,9 @@ const DISPLAY_TERMS = [
   'contents',
   'margin',
   'sections',
+  'initials',
+  'black and white',
+  'color',
 ];
 
 export default {
