@@ -2081,14 +2081,16 @@ html.has-reader body {
   overflow: hidden;
 }
 
-/* A prayer stays on one page with its painted letter (PrayerInitial.vue) and
-   the heading and rubric above it. Each of these lines begins with a block
-   that takes no room but can't be parted: when it doesn't fit at the foot of
-   a page, they all start the next one. It is as tall as the letter and what
-   stands above that. */
+/* A prayer stays on one page with its letter's picture (PrayerInitial.vue) and
+   the heading and rubric above it, and so does a psalm in black and white.
+   Each of these lines begins with a block that takes no room but can't be
+   parted: when it doesn't fit at the foot of a page, they all start the next
+   one. It is as tall as the letter and what stands above that. */
 .reader__flow div:has(> .prayer-initial)::before,
 .reader__flow
-  div:has(> :is(h2, h3, h4, .rubric)):has(+ div > .prayer-initial)::before,
+  div:has(> :is(h2, h3, h4, .rubric, .psalm-section-head)):has(
+    + div > .prayer-initial
+  )::before,
 .reader__flow
   div:has(> :is(h2, h3, h4)):has(+ div + div > .prayer-initial)::before {
   --room: calc(min(var(--letter), var(--most) + 0.7em) + var(--above));
@@ -2106,6 +2108,7 @@ html.has-reader body {
      lose the letter. */
   --contain: size;
   --letter: min(7em, 41vw);
+  --tall-letter: min(18.2em, 104vw);
   --above: 0em;
   /* A letter leaves room on a short page for what stands above it. */
   --most: max(2.8em, var(--page-h) - 11em);
@@ -2118,7 +2121,7 @@ html.has-reader body {
 .reader__flow div:has(> .prayer-initial--tall),
 .reader__flow div:has(+ div > .prayer-initial--tall),
 .reader__flow div:has(+ div + div > .prayer-initial--tall) {
-  --letter: min(18.2em, 104vw);
+  --letter: var(--tall-letter);
 }
 
 .reader__flow div:has(> .rubric):has(+ div > .prayer-initial) {
@@ -2131,6 +2134,30 @@ html.has-reader body {
 
 .reader__flow div:has(> :is(h2, h3, h4)):has(+ div + div > .prayer-initial) {
   --above: 10em;
+}
+
+/* The engravings in black and white are larger. A psalm's stands below its
+   number and its Latin title, and those below the name of the whole section:
+   on a small page, all of them only fit if they claim no more than they need. */
+:root[data-initials='black'] .reader__flow {
+  --letter: min(9.2em, 43vw);
+  --tall-letter: min(12.5em, 59vw);
+}
+
+.reader__flow
+  div:has(> :is(h4, .psalm-section-head)):has(
+    + div > .prayer-initial--engraved
+  ) {
+  --above: calc(1em + 2rem);
+}
+
+.reader__flow div:has(> h4):has(+ div + div > .prayer-initial--engraved) {
+  --above: 6em;
+}
+
+.reader__flow
+  div:has(> h2):has(+ div > h4):has(+ div + div > .prayer-initial--engraved) {
+  --above: 7em;
 }
 
 /* Firefox never parts the block, but would leave a contained one behind. */

@@ -183,16 +183,19 @@ const officeLabels = computed(() =>
 );
 
 // Set with the office's own line components, as the office sets it, with
-// the citation closing the text.
+// the citation closing the text. The first line may open with an initial, which
+// the server marks in an office only.
 const modules = computed(() => {
-  const lines = [...(canticle.value.texts[style.value] || [])];
+  const lines = (canticle.value.texts[style.value] || []).map((line, index) =>
+    index ? line : { ...line, drop_cap: true }
+  );
   if (canticle.value.citation) {
     lines.push({ content: canticle.value.citation, line_type: 'citation' });
   }
   // Under a painted initial the text starts without one of its own.
   const { slug, latin_name: title } = canticle.value;
   const painted = Boolean(paintedInitial(canticlePicture(title), title));
-  return [{ name: slug, lines, painted }];
+  return [{ name: slug, title, lines, painted }];
 });
 
 const own = computed(() => appointments.value[canticle.value?.slug] || []);

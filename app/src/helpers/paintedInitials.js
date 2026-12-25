@@ -1,9 +1,11 @@
 /*
   Which painted initial opens which title. The pictures come from a psalter,
   the Lewis Psalter (scripts/make-psalm-initials.py), which has most of the
-  canticles after the psalms.
+  canticles after the psalms. In black and white there are none: see
+  engravedInitials.js.
 */
 import initials from '@/data/psalmInitials.json';
+import { displayState } from '@/helpers/displayPreferences';
 
 // By the canticle's Latin name, in small letters and without its commas. A
 // canticle that is a psalm has the psalm's picture.
@@ -69,13 +71,16 @@ export function psalmSection(letter) {
   return { title, picture: letter === 'Aleph' ? '119' : letter.toLowerCase() };
 }
 
-/** The picture for a canticle's Latin name, or null. */
-export function canticlePicture(latinName) {
-  const name = String(latinName || '')
+/** A canticle's Latin name in small letters, without its commas. */
+export const canticleName = (latinName) =>
+  String(latinName || '')
     .toLowerCase()
     .replace(/[^a-z ]/g, '')
     .trim();
-  return CANTICLES[name] || null;
+
+/** The picture for a canticle's Latin name, or null. */
+export function canticlePicture(latinName) {
+  return CANTICLES[canticleName(latinName)] || null;
 }
 
 /**
@@ -83,13 +88,15 @@ export function canticlePicture(latinName) {
  * stands for the title's first letter, so it must be that one.
  */
 export function paintedInitial(picture, title) {
+  if (displayState.initialStyle === 'black') return null;
   const found = initials[picture];
   return found && found.letter === title?.[0] ? found : null;
 }
 
 const PSALM_HEADING = /^(?:Psalm|Salmo|詩篇) (\d+)(?::|$)/;
 
-const psalmNumber = (line) =>
+/** The psalm that a line is the heading of, as a string, or null. */
+export const psalmNumber = (line) =>
   line?.line_type === 'heading' ? PSALM_HEADING.exec(line.content)?.[1] : null;
 const sectionOf = (line) =>
   line?.psalm_section ? psalmSection(line.content) : null;

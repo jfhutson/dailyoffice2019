@@ -8,7 +8,9 @@
       { 'drop-cap': dropCap, 'drop-cap--woodcut': dropCap && woodcut },
     ]"
   >
-    <sup v-if="line.preface" :class="{ 'drop-cap-number': dropCap }"
+    <sup
+      v-if="line.preface"
+      :class="{ 'drop-cap-number': dropCap || line.initial }"
       >{{ line.preface }}&nbsp;</sup
     >
     <template v-if="chant"
@@ -28,9 +30,11 @@
       { 'drop-cap': dropCap, 'drop-cap--woodcut': dropCap && woodcut },
     ]"
   >
-    <sup v-if="line.preface" :class="{ 'drop-cap-number': dropCap }">{{
-      line.preface
-    }}</sup>
+    <sup
+      v-if="line.preface"
+      :class="{ 'drop-cap-number': dropCap || line.initial }"
+      >{{ line.preface }}</sup
+    >
     {{ line.content.replace(' *', '*').replace('*', '&nbsp;*') }}
   </p>
 </template>

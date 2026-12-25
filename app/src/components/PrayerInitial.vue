@@ -1,10 +1,12 @@
 <!--
-  The letter that opens a prayer in the Book of Common Prayer that Owen Jones
-  decorated (London: John Murray, 1845), beside the same prayer here (see
-  helpers/prayerInitials.js), with a link to its page. It stands right before
-  the prayer's paragraph, whose own first letter is then not drawn (book.css).
-  The paragraph keeps that letter, for screen readers and the audio, and shows
-  it when the picture can't be loaded.
+  A letter from an old Book of Common Prayer, beside the text that it opens
+  there, with a link to its page. In color, it opens a prayer in the book that
+  Owen Jones decorated (London: John Murray, 1845; helpers/prayerInitials.js);
+  in black and white, a psalm, canticle or prayer in the Illustrated Book of
+  Common Prayer (New York: H. W. Hewet, 1843; helpers/engravedInitials.js).
+  It stands right before the text's paragraph, whose own first letter is then
+  not drawn (book.css). The paragraph keeps that letter, for screen readers
+  and the audio, and shows it when the picture can't be loaded.
 -->
 <template>
   <a
@@ -12,9 +14,10 @@
     class="prayer-initial"
     :class="{
       'prayer-initial--lines': line.indented,
-      'prayer-initial--tall': initial.size,
+      'prayer-initial--tall': size > 1.4,
+      'prayer-initial--engraved': engraved,
     }"
-    :href="`${SCAN}/page/n${initial.leaf}/mode/1up`"
+    :href="`https://archive.org/details/${book}/page/n${initial.leaf}/mode/1up`"
     :title="about"
     target="_blank"
     rel="noopener"
@@ -31,37 +34,53 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue';
-import initials from '@/data/prayerInitials.json';
+import engravedInitials from '@/data/engravedInitials.json';
+import prayerInitials from '@/data/prayerInitials.json';
+import { displayState } from '@/helpers/displayPreferences';
 
-const SCAN = 'https://archive.org/details/bookofcommonpray00chur_1';
+// The books, by their scans at the Internet Archive
+const BOOKS = {
+  bookofcommonpray00chur_1: 'Owen Jones’s Prayer Book, 1845',
+  illustratedbooko00prot: 'Illustrated Book of Common Prayer, 1843',
+  // For the Magnificat, which the book of 1843 doesn't have
+  prayerbookofedwa00chur: 'Prayer Book of King Edward VII, 1903',
+};
 // The height of a square letter's picture. The others keep the size that they
-// have beside it in the book, but for the Creed's I: its size is what makes it
-// reach, as there, to "the living and the dead".
+// have beside it in the book, but for Owen Jones's I of the Creed: its size is
+// what makes it reach, as there, to "the living and the dead".
 const SQUARE = 320;
 
 const props = defineProps({
-  // The prayer's first line, with the picture's name as `initial`
+  // The text's first line, with the picture's name as `initial`
   line: { type: Object, required: true },
 });
 
-const failed = ref(false);
-watch(
-  () => props.line.initial,
-  () => {
-    failed.value = false;
-  }
-);
+const engraved = computed(() => displayState.initialStyle === 'black');
 
-const initial = computed(() => initials[props.line.initial]);
+const failed = ref(false);
+watch([() => props.line.initial, engraved], () => {
+  failed.value = false;
+});
+
+const initial = computed(
+  () => (engraved.value ? engravedInitials : prayerInitials)[props.line.initial]
+);
+const book = computed(
+  () =>
+    initial.value.book ||
+    (engraved.value ? 'illustratedbooko00prot' : 'bookofcommonpray00chur_1')
+);
 // The tooltip, and what screen readers call the link
 const about = computed(() => {
-  const { letter, opens, page } = initial.value;
-  return `Initial ${letter} of ${opens}. Owen Jones’s Prayer Book, 1845, p. ${page}`;
+  const { letter, opens, scene, page } = initial.value;
+  const shows = scene ? `: ${scene}` : '';
+  return `Initial ${letter} of ${opens}${shows}. ${BOOKS[book.value]}, p. ${page}`;
 });
 const size = computed(
   () => initial.value.size || initial.value.height / SQUARE
 );
-const source = computed(
-  () => `${import.meta.env.BASE_URL}prayer-initials/${props.line.initial}.webp`
-);
+const source = computed(() => {
+  const folder = engraved.value ? 'engraved-initials' : 'prayer-initials';
+  return `${import.meta.env.BASE_URL}${folder}/${props.line.initial}.webp`;
+});
 </script>

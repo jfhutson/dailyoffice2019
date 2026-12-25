@@ -3,12 +3,12 @@
   ===================
   Theme, text size, reading face, rubric style, the margin contents,
   whether audio controls show, whether psalms are pointed for chant, and
-  whether texts open with initials (dropCaps). One
+  whether texts open with initials (dropCaps) and in which style. One
   reactive store shared by the header's Display panel, the Settings page, and
   the office page, so a change in one place shows everywhere at once.
   Values persist through DynamicStorage under the same keys the app has
   always used ('user-theme', 'fontSize', 'audioEnabled') plus 'readingFont',
-  'rubricStyle', 'showContents', 'chantMode', and 'dropCaps'.
+  'rubricStyle', 'showContents', 'chantMode', 'dropCaps', and 'initialStyle'.
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
@@ -92,6 +92,7 @@ async function save(key, value) {
 
 const THEME_VALUES = THEMES.map((t) => t.value);
 const RUBRIC_VALUES = RUBRIC_STYLES.map((r) => r.value);
+const INITIAL_STYLES = ['black', 'color'];
 const FONT_VALUES = READING_FONTS.map((f) => f.value);
 
 export const displayState = reactive({
@@ -104,9 +105,10 @@ export const displayState = reactive({
   audioEnabled: true,
   // Mark psalms for singing to plainsong tones (where they are pointed).
   chantMode: false,
-  // Open each scripture reading with a red Lombardic initial, each psalm with
-  // a woodcut one.
+  // Open each psalm, canticle, reading and prayer with an initial: 'color', or
+  // 'black' for black and white.
   dropCaps: false,
+  initialStyle: 'color',
   loaded: false,
 });
 
@@ -178,11 +180,22 @@ export function applyRubricStyle() {
   }
 }
 
+export function applyInitialStyle() {
+  const el = root();
+  if (!el) return;
+  if (displayState.initialStyle === 'black') {
+    el.dataset.initials = 'black';
+  } else {
+    delete el.dataset.initials;
+  }
+}
+
 export function applyAll() {
   applyTheme();
   applyFontSize();
   applyReadingFont();
   applyRubricStyle();
+  applyInitialStyle();
 }
 
 function watchSystemTheme() {
@@ -217,6 +230,7 @@ export async function loadDisplayPreferences() {
     audioEnabled,
     chantMode,
     dropCaps,
+    initialStyle,
   ] = await Promise.all([
     DynamicStorage.getItem('user-theme'),
     DynamicStorage.getItem('fontSize'),
@@ -226,6 +240,7 @@ export async function loadDisplayPreferences() {
     DynamicStorage.getItem('audioEnabled'),
     DynamicStorage.getItem('chantMode'),
     DynamicStorage.getItem('dropCaps'),
+    DynamicStorage.getItem('initialStyle'),
   ]);
   displayState.theme = THEME_VALUES.includes(theme) ? theme : 'auto';
   displayState.fontSize = parseFontSize(fontSize ?? DEFAULT_FONT_SIZE);
@@ -241,6 +256,9 @@ export async function loadDisplayPreferences() {
   );
   displayState.chantMode = chantMode === 'true' || chantMode === true;
   displayState.dropCaps = dropCaps === 'true' || dropCaps === true;
+  displayState.initialStyle = INITIAL_STYLES.includes(initialStyle)
+    ? initialStyle
+    : 'color';
   displayState.loaded = true;
   mirror('user-theme', displayState.theme);
   mirror('fontSize', displayState.fontSize);
@@ -329,6 +347,14 @@ export async function setDropCaps(enabled) {
   );
 }
 
+/** Show the initials in color, or in black and white ('black'). */
+export async function setInitialStyle(style) {
+  if (!INITIAL_STYLES.includes(style)) return;
+  displayState.initialStyle = style;
+  applyInitialStyle();
+  await DynamicStorage.setItem('initialStyle', style);
+}
+
 export async function resetDisplayPreferences() {
   await Promise.all([
     setTheme('auto'),
@@ -339,5 +365,6 @@ export async function resetDisplayPreferences() {
     setAudioEnabled(true),
     setChantMode(false),
     setDropCaps(false),
+    setInitialStyle('color'),
   ]);
 }

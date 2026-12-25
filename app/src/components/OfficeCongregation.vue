@@ -7,7 +7,9 @@
       { 'drop-cap': dropCap, 'drop-cap--woodcut': dropCap && woodcut },
     ]"
   >
-    <sup v-if="line.preface" :class="{ 'drop-cap-number': dropCap }"
+    <sup
+      v-if="line.preface"
+      :class="{ 'drop-cap-number': dropCap || line.initial }"
       >{{ line.preface }}&nbsp;</sup
     >
     <strong v-if="chant"
