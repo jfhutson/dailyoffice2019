@@ -396,7 +396,7 @@
     {
      "lessons": [
       "Isaiah 48:1-11",
-      "Jude"
+      "Jude 1-25"
      ],
      "psalms": "119:17-32"
     }
@@ -731,7 +731,7 @@
     {
      "lessons": [
       "Isaiah 24",
-      "II John"
+      "II John 1-13"
      ],
      "psalms": "54,56"
     }
@@ -754,7 +754,7 @@
     {
      "lessons": [
       "Isaiah 25:1-9",
-      "III John"
+      "III John 1-15"
      ],
      "psalms": "57,58"
     }
@@ -3133,7 +3133,7 @@
     {
      "lessons": [
       "Hosea 14",
-      "Philemon"
+      "Philemon 1-25"
      ]
     }
    ]
@@ -6088,15 +6088,10 @@
    "mp": [
     {
      "lessons": [
-      "Deuteronomy 32:48-52",
+      "Deuteronomy 32:48-52, 34:1-12",
       "Luke 8:1-15"
      ],
      "psalms": "51,52"
-    },
-    {
-     "lessons": [
-      "Deuteronomy 34"
-     ]
     }
    ],
    "ep": [
@@ -6329,6 +6324,13 @@
     }
    ],
    "ep": [
+    {
+     "lessons": [
+      "Numbers 6:22-27",
+      "II Corinthians 13:5-14"
+     ],
+     "psalms": "111,113"
+    },
     {
      "lessons": [
       "Isaiah 44:1-8, 21-23",
@@ -11254,7 +11256,7 @@
    "ep": [
     {
      "lessons": [
-      "Obadiah",
+      "Obadiah 1-21",
       "Luke 19:11-27"
      ],
      "psalms": "119:65-80"
@@ -12456,12 +12458,13 @@
       "Matthew 10:16-20",
       "Galatians 1:1-5, 11-24"
      ],
-     "psalms": "1,19"
-    },
-    {
-     "lessons": [
-      "Acts 22:1-21"
-     ]
+     "psalms": "1,19",
+     "when": {
+      "after Septuagesima": [
+       "Matthew 10:16-20",
+       "Acts 22:1-21"
+      ]
+     }
     }
    ]
   },
@@ -12484,12 +12487,13 @@
       "I Samuel 1:21-28",
       "Galatians 4:1-7"
      ],
-     "psalms": "84"
-    },
-    {
-     "lessons": [
-      "Romans 8:14-21"
-     ]
+     "psalms": "84",
+     "when": {
+      "after Septuagesima": [
+       "I Samuel 1:21-28",
+       "Romans 8:14-21"
+      ]
+     }
     }
    ],
    "ep": [
@@ -12553,12 +12557,13 @@
       "Isaiah 52:7-10",
       "Hebrews 2:5-18"
      ],
-     "psalms": "8,113"
-    },
-    {
-     "lessons": [
-      "I John 4:7-14"
-     ]
+     "psalms": "8,113",
+     "when": {
+      "after Easter": [
+       "Isaiah 52:7-10",
+       "I John 4:7-14"
+      ]
+     }
     }
    ],
    "ep": [
@@ -12645,7 +12650,13 @@
       "Isaiah 42:5-12",
       "Acts 14:8-28"
      ],
-     "psalms": "97,100"
+     "psalms": "97,100",
+     "when": {
+      "after Trinity III": [
+       "Isaiah 42:5-12",
+       "Romans 10:1-15"
+      ]
+     }
     }
    ],
    "mp": [
@@ -12654,12 +12665,13 @@
       "Job 29:11-16",
       "Acts 9:26-31"
      ],
-     "psalms": "1,15"
-    },
-    {
-     "lessons": [
-      "Luke 14:25-35"
-     ]
+     "psalms": "1,15",
+     "when": {
+      "in the week of Trinity I": [
+       "Job 29:11-16",
+       "Luke 14:25-35"
+      ]
+     }
     }
    ],
    "ep": [
@@ -12669,11 +12681,6 @@
       "Acts 4:32-37"
      ],
      "psalms": "112,146"
-    },
-    {
-     "lessons": [
-      "Romans 10:1-15"
-     ]
     }
    ]
   },
@@ -12705,12 +12712,13 @@
       "I Kings 21:17-29",
       "Luke 1:5-23"
      ],
-     "psalms": "103"
-    },
-    {
-     "lessons": [
-      "Matthew 21:23-27"
-     ]
+     "psalms": "103",
+     "when": {
+      "in the week after Trinity": [
+       "I Kings 21:17-29",
+       "Matthew 21:23-27"
+      ]
+     }
     }
    ]
   },
@@ -12733,12 +12741,13 @@
       "Ezekiel 2:1-7",
       "Acts 11:1-18"
      ],
-     "psalms": "22:23-32,67"
-    },
-    {
-     "lessons": [
-      "Acts 3"
-     ]
+     "psalms": "22:23-32,67",
+     "when": {
+      "before Trinity III": [
+       "Ezekiel 2:1-7",
+       "Acts 3"
+      ]
+     }
     }
    ],
    "ep": [

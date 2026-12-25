@@ -47,6 +47,7 @@ const MONTHS = [
 ];
 const CHRISTMAS = 'Christmas Day and Following';
 const EPIPHANY = 'The Epiphany and Following';
+const CHRISTMAS_EVE = ['Week of 4 Advent', 'Dec 24'];
 const BOOKS = {
   Gen: 'Genesis',
   Exod: 'Exodus',
@@ -204,7 +205,11 @@ export function temporalKeys(date) {
       null,
     ];
   }
-  if (md === 1224) return [['Week of 4 Advent', 'Dec 24'], null];
+  if (md === 1224) {
+    return name === 'Sunday'
+      ? [['Week of 4 Advent', name], CHRISTMAS_EVE]
+      : [CHRISTMAS_EVE, null];
+  }
   if (md >= 1225 || md <= 105) {
     const dated = [CHRISTMAS, label(date)];
     if (date.getUTCDay() === 0 && md !== 1225 && md !== 101) {
@@ -315,6 +320,7 @@ export const FEASTS_2019 = {
   'barnabas the apostle': 'Jun 11',
   'the nativity of john the baptist': 'Jun 24',
   'peter and paul, apostles': 'Jun 29',
+  'independence day (united states)': 'Jul 4',
   'mary magdalene': 'Jul 22',
   'james the elder, apostle': 'Jul 25',
   'the transfiguration of our lord jesus christ': 'Aug 6',
@@ -365,10 +371,17 @@ function split(lessons) {
 }
 
 function threeReadings(number, lessons, other, office, once) {
-  const gospel = lessons.gospel || lessons.third;
+  // Good Friday marks one Gospel for the morning and another for the evening.
+  const gospel =
+    (office === 'ep' && lessons.eveningGospel) ||
+    lessons.gospel ||
+    lessons.third;
   if (once) return [lessons.first, lessons.second, gospel].filter(Boolean);
+  // Holy Saturday marks its second reading for the morning and its third for
+  // the evening, in both years.
+  const inOrder = number === 1 || Boolean(lessons.third);
   if (office === 'mp') {
-    const second = number === 1 || !gospel ? lessons.second : gospel;
+    const second = inOrder || !gospel ? lessons.second : gospel;
     return [lessons.first, second].filter(Boolean);
   }
   let otherFirst = null;
@@ -376,7 +389,7 @@ function threeReadings(number, lessons, other, office, once) {
     const [morning] = split(other.lessons);
     otherFirst = (morning || other.lessons).first;
   }
-  const last = number === 1 || !lessons.second ? gospel : lessons.second;
+  const last = inOrder || !lessons.second ? gospel : lessons.second;
   return [otherFirst, last].filter(Boolean);
 }
 
@@ -439,7 +452,14 @@ export function appointed(
       return fromEntry(number, entry, null, office, once);
     }
   }
-  const entry = find(number, morningKey) || holyDay(date);
+  let entry = find(number, morningKey) || holyDay(date);
+  if (date.getUTCDay() === 6 && entry.psalms.saturday) {
+    // "If today is Saturday, use Psalm 136 at Evening Prayer" (pp. 940-941).
+    entry = {
+      ...entry,
+      psalms: { ...entry.psalms, evening: entry.psalms.saturday },
+    };
+  }
   return fromEntry(number, entry, find(otherNumber, morningKey), office, once);
 }
 
@@ -559,7 +579,41 @@ function same2(a, b) {
   return a[0] === b[0] && a[1] === b[1];
 }
 
-export function psalmList(citations) {
+// The 1979 table's portions by the verse numbers of the app's psalters, as
+// PSALTER_2019 and PSALTER_TRADITIONAL in office/lectionary_1979.py.
+const PSALTER_2019 = {
+  '18:21-50': '18:21-52',
+  '21:1-14': '21:1-13',
+  '37:1-18': '37:1-17',
+  '37:19-42': '37:18-41',
+  '40:1-19': '40:1-21',
+  '51:1-20': '51:1-19',
+  '63:1-11': '63:1-12',
+  '69:1-23': '69:1-22',
+  '69:1-38': '69:1-37',
+  '78:1-39': '78:1-40',
+  '78:40-72': '78:41-73',
+  '89:19-52': '89:19-51',
+  '105:23-45': '105:23-44',
+  '106:19-48': '106:19-46',
+  '139:1-23': '139:1-24',
+};
+const PSALTER_TRADITIONAL = {
+  ...PSALTER_2019,
+  '89:1-18': '89:1-19',
+  '89:1-29': '89:1-30',
+  '89:19-52': '89:20-51',
+};
+
+export function psalms1979(citations, translation) {
+  return psalmList(
+    citations,
+    translation === 'traditional' ? PSALTER_TRADITIONAL : PSALTER_2019
+  );
+}
+
+// numbering has the portions ("18:21-50") whose verses the psalter numbers otherwise.
+export function psalmList(citations, numbering = {}) {
   const required = citations.filter((c) => !c.trim().startsWith('['));
   return (required.length ? required : citations).map((c) => {
     const text = c
@@ -569,11 +623,12 @@ export function psalmList(citations) {
     if (!text.includes(':')) return { number: Number(text) };
     const [number, verses] = text.split(':');
     const nums = verses.match(/\d+/g).map(Number);
-    return {
-      number: Number(number),
-      from: Math.min(...nums),
-      to: Math.max(...nums),
-    };
+    const portion = `${number}:${Math.min(...nums)}-${Math.max(...nums)}`;
+    const [from, to] = (numbering[portion] || portion)
+      .split(':')[1]
+      .split('-')
+      .map(Number);
+    return { number: Number(number), from, to };
   });
 }
 
@@ -874,6 +929,115 @@ function fetchPassage(apiUrl, text, source) {
   return passageCache.get(key);
 }
 
+/*
+  The live server's ESV reader counts fewer verses in these chapters than the
+  ESV has. It ends a whole chapter at its count, and reads a passage that runs
+  past it as the whole book. In II Esdras 7 it mistakes verses 106-140, which
+  the ESV numbers 36-70 over again, for the first verses of those numbers, so
+  that chapter is safe only to verse 35. The branch esv-last-verses corrects
+  this.
+*/
+const SAFE_VERSES = {
+  Tobit: { 6: 17, 10: 12 },
+  Judith: { 8: 35, 15: 13 },
+  Wisdom: { 8: 20 },
+  Sirach: {
+    ...{ 1: 29, 3: 30, 10: 30, 13: 25, 16: 28, 17: 27, 19: 26, 20: 30 },
+    ...{ 24: 31, 25: 25, 26: 20, 34: 26, 35: 24, 36: 27, 37: 30 },
+  },
+  Baruch: { 1: 21 },
+  'II Esdras': { 7: 35 },
+};
+
+/*
+  In place of a passage that the live server misreads, a longer one that it
+  reads right, on to the first verse of the next chapter, with the first and
+  last verses to keep of it ([chapter, verse]). For any other passage, null.
+*/
+export function longerPassage(part) {
+  const [, book, chapter, verse, lastChapter, last] = part.match(
+    /^(.*?[A-Za-z]) (\d+)(?::(\d+))?(?:-(?:(\d+):)?(\d+))?$/
+  );
+  const safe = SAFE_VERSES[book];
+  if (!safe) return null;
+  const start = [Number(chapter), Number(verse || 1)];
+  // "3:17-31" ends in its own chapter; "16" and "12-13" are whole chapters.
+  const end =
+    verse || lastChapter
+      ? [Number(lastChapter || chapter), Number(last || verse)]
+      : [Number(last || chapter), Infinity];
+  const isPast = ([c, v]) => v > safe[c];
+  if (!isPast(start) && !isPast(end)) return null;
+  const from = isPast(start) ? safe[start[0]] : start[1];
+  const text = `${book} ${start[0]}:${from}-${end[0] + 1}:1`;
+  return { text, book, start, end };
+}
+
+const isBefore = (a, b) => a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+const HEADINGS = 'h1, h2, h3, h4, h5, h6';
+
+// The verses from start to end in the HTML of the longer passage.
+export function keepVerses(html, { book, start, end }) {
+  const doc = new window.DOMParser().parseFromString(
+    `<div>${html}</div>`,
+    'text/html'
+  );
+  const root = doc.body.firstElementChild;
+  const numbers = [...root.querySelectorAll('.verse-num')];
+  let [chapter, verse] = [start[0], 0];
+  let added = 0;
+  const verses = numbers.map((number) => {
+    const printed = Number(number.textContent);
+    if (printed + added <= verse) {
+      if (book === 'II Esdras' && chapter === 7 && !added) {
+        added = 70;
+      } else {
+        chapter += 1;
+        added = 0;
+      }
+    }
+    verse = printed + added;
+    number.textContent = verse;
+    return [chapter, verse];
+  });
+  const first = numbers.find((_, i) => !isBefore(verses[i], start));
+  const after = numbers.find((_, i) => isBefore(end, verses[i]));
+  if (!first || first === after) throw new Error('no text');
+  const range = doc.createRange();
+  if (after) {
+    range.selectNodeContents(root);
+    range.setStartBefore(after);
+    range.deleteContents();
+  }
+  if (first !== numbers[0]) {
+    // From the heading of the section, if the first verse opens one.
+    const marks = [...root.querySelectorAll(`${HEADINGS}, .verse-num`)];
+    const previous = marks[marks.indexOf(first) - 1];
+    range.setStartAfter(previous);
+    range.setEndBefore(first);
+    const opens = previous.matches(HEADINGS) && !range.toString().trim();
+    range.setStart(root, 0);
+    range.setEndBefore(opens ? previous : first);
+    range.deleteContents();
+  }
+  // What the cuts leave: the next section's heading, and empty blocks.
+  range.selectNodeContents(root);
+  for (const heading of root.querySelectorAll(HEADINGS)) {
+    range.setStartAfter(heading);
+    if (!range.toString().trim()) heading.remove();
+  }
+  for (const block of root.querySelectorAll('div, p')) {
+    if (!block.textContent.trim()) block.remove();
+  }
+  return root.innerHTML.trim();
+}
+
+async function fetchPart(apiUrl, part, source) {
+  const longer = source === 'esv_xml' ? longerPassage(part) : null;
+  if (!longer) return fetchPassage(apiUrl, part, source);
+  return keepVerses(await fetchPassage(apiUrl, longer.text, source), longer);
+}
+
 const VERSE_NUMBER_CLASSES = ['versenum', 'verse-num', 'verse-number'];
 
 /*
@@ -909,7 +1073,7 @@ async function bibleText(passageText, settings, apiUrl) {
   for (const source of bibleSources(settings.bible_translation)) {
     try {
       const html = await Promise.all(
-        parts.map((part) => fetchPassage(apiUrl, part, source))
+        parts.map((part) => fetchPart(apiUrl, part, source))
       );
       return cleanReading(html.join(' '), settings);
     } catch (e) {
@@ -1140,8 +1304,9 @@ const MIDDAY = new Map(
   midday), or none: Sundays and some days that not every year reaches have none.
 */
 export function middayPassages(date) {
-  const [key] = temporalKeys(date);
-  return MIDDAY.get(`${yearNumber(date)}|${key[0]}|${key[1]}`) || [];
+  const [key, eveningKey] = temporalKeys(date);
+  const [week, dayName] = eveningKey === CHRISTMAS_EVE ? eveningKey : key;
+  return MIDDAY.get(`${yearNumber(date)}|${week}|${dayName}`) || [];
 }
 
 /*
@@ -1328,7 +1493,7 @@ export async function withLectionary1979(
   if (psalms) {
     let citations = appointedDay.psalms;
     if (which === 'mp' && citations[0] === '95') citations = citations.slice(1);
-    const list = psalmList(citations);
+    const list = psalms1979(citations, settings.psalm_translation);
     const gloria = psalms.lines.findIndex((l) =>
       /^Glory be to the Father/.test(l.content || '')
     );

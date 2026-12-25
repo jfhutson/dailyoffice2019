@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   appointed,
   feastsFromCalendar,
+  historicPsalms,
   key,
   serverHasHistoricLectionaries,
   withHistoricLectionaries,
@@ -69,6 +70,37 @@ describe('older lectionaries stand-in', () => {
     expect(lessons('1945', date(2026, 7, 4), 'mp', july4)[1]).toBe(
       'John 8:31-36'
     );
+  });
+
+  it('reads the lessons for a condition when it applies', () => {
+    const second = (table, d, office, feasts) =>
+      lessons(table, d, office, feasts)[1];
+    const purification = { feast: 'Feb 2' };
+    for (const table of ['rec-2005', '1945']) {
+      expect(second(table, date(2028, 2, 2), 'mp', purification)).toBe(
+        'Galatians 4:1-7'
+      );
+      // After Septuagesima.
+      expect(second(table, date(2027, 2, 2), 'mp', purification)).toBe(
+        'Romans 8:14-21'
+      );
+      // Before Trinity III.
+      expect(second(table, date(2025, 6, 29), 'mp', { feast: 'Jun 29' })).toBe(
+        'Acts 3'
+      );
+    }
+    expect(lessons('1945', date(2030, 1, 13), 'mp')[0]).toBe('Isaiah 60:10-22');
+    expect(lessons('1945', date(2031, 1, 12), 'mp')[0]).toBe('Isaiah 60:1-9');
+  });
+
+  it('numbers the psalms as the psalter of the translation does', () => {
+    const morning = (translation) =>
+      historicPsalms(['74:12-24', '75'], translation);
+    expect(morning('contemporary')).toEqual([
+      { number: 74, from: 11, to: 23 },
+      { number: 75 },
+    ]);
+    expect(morning('traditional')[0]).toEqual({ number: 74, from: 12, to: 24 });
   });
 
   it('adds the choices only until the server has them', () => {
