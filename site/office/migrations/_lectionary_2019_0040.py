@@ -40,8 +40,8 @@ PSALMS = {
 }
 
 # The Sunday, Holy Day and Commemoration Lectionary (pp. 716-733): service (or
-# any), as stored, as printed. The psalms follow the later printings, which
-# changed them to the verse numbers of the book's own psalter.
+# any), as stored, as printed. The psalms follow the fifth printing, which reads
+# Psalm 22 a verse further and numbers the other two as the book's own psalter.
 CITATIONS = [
     (None, "Acts 6:1-9, 7:2-2", "Acts 6:1-9, 7:2, 51-60"),
     ("Liturgy of the Word", "Psalms 22:1-21", "Psalms 22:1-22"),
