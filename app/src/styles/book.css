@@ -416,8 +416,8 @@
   border-radius: var(--radius-sm);
 }
 
-/* Beside a prayer in short lines there is room for their hanging indent. */
-:is(#main, .book) .prayer-initial--lines {
+/* Beside lines with a hanging indent there is room for it. */
+:is(#main, .book) .prayer-initial--hanging {
   margin-right: 1.6em;
 }
 

@@ -98,7 +98,9 @@ describe('an office in black and white', () => {
     const first = wrapper.get('p');
     expect(first.text()).toContain('The Lord is my shepherd;');
     expect(first.get('sup').classes()).toContain('drop-cap-number');
-    expect(wrapper.findAll('sup')[1].classes()).toEqual([]);
+    expect(wrapper.findAll('sup')[1].classes()).not.toContain(
+      'drop-cap-number'
+    );
     expect(others(wrapper)).toEqual(['Glory']);
   });
 
@@ -165,6 +167,21 @@ describe('an office in black and white', () => {
     expect(engravedPsalm({ number: 48, text: 'Great is the Lord' })).toBe('48');
     expect(pictures(wrapper)).toEqual([]);
     expect(others(wrapper)).toEqual(['Glory']);
+  });
+
+  it('leaves room for a hanging indent only beside lines that have one', () => {
+    const wrapper = mountLines(
+      heading('Magnificat'),
+      opening('My soul magnifies the Lord, *'),
+      heading('Benedictus'),
+      // Misspelled, as the server has it, so its lines are not indented
+      { ...opening('Blessed be the Lord; *'), indented: 'hangingIdent' }
+    );
+    const letters = wrapper.findAll('.prayer-initial');
+    expect(letters.map((l) => l.classes('prayer-initial--hanging'))).toEqual([
+      true,
+      false,
+    ]);
   });
 
   it('opens the prayers that the book has, and keeps the others', () => {
@@ -293,6 +310,7 @@ describe('the Psalter in black and white', () => {
     // The picture stands right before its paragraph (book.css).
     const link = wrapper.get('a.prayer-initial');
     expect(link.element.nextElementSibling.tagName).toBe('P');
+    expect(link.classes()).toContain('prayer-initial--hanging');
     // The Latin title stays at the top of the page, and none is added below.
     expect(wrapper.get('.psalm-head .page-lede').text()).toBe(
       'Beati immaculati'

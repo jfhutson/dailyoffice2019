@@ -398,7 +398,7 @@ export default {
         if (this.showChant && verse.chant) continue;
         openings[verse.number] = {
           initial: engravedPsalm({ number, section, text }),
-          indented: true,
+          indented: 'hangingIndent',
         };
       }
       return openings;

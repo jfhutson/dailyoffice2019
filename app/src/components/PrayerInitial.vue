@@ -14,6 +14,7 @@
     class="prayer-initial"
     :class="{
       'prayer-initial--lines': line.indented,
+      'prayer-initial--hanging': line.indented === 'hangingIndent',
       'prayer-initial--tall': size > 1.4,
       'prayer-initial--engraved': engraved,
     }"
