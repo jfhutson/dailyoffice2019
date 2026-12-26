@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { displayState } from '@/helpers/displayPreferences';
 import {
+  keepRoomBesideInitials,
   makeRoomBesideInitials,
   markDropCap,
   officeDropCapLines,
@@ -606,6 +608,49 @@ describe('makeRoomBesideInitials', () => {
     makeRoomBesideInitials(root);
     expect(third.style.textIndent).toBe('0px');
     expect(third.style.paddingInlineStart).toBe('35px');
+  });
+
+  it('keeps the halves of a verse together where a painted initial ends', () => {
+    const verse = (left, second) =>
+      `<p class="hangingIndent" data-left="${left}">I will lift up my eyes *</p>` +
+      `<p class="indent" data-left="${second}">from whence comes my help?</p>`;
+    const root = parse(
+      `<div class="beside-initial">${verse(100, 100)}${verse(100, 0)}${verse(0, 0)}</div>`
+    );
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+      function () {
+        return { left: Number(this.dataset.left) };
+      }
+    );
+    makeRoomBesideInitials(root);
+    const paddings = [...root.querySelectorAll('.indent')].map(
+      (half) => half.style.paddingInlineStart
+    );
+    expect(paddings).toEqual(['', '100px', '']);
+  });
+
+  it("loads the initials' typefaces only for those who use them", () => {
+    const load = vi.fn(() => Promise.resolve([]));
+    const fonts = Object.getOwnPropertyDescriptor(document, 'fonts');
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { ready: Promise.resolve(), load },
+    });
+    try {
+      keepRoomBesideInitials(layout()).stop();
+      expect(load).not.toHaveBeenCalled();
+      displayState.dropCaps = true;
+      vi.restoreAllMocks();
+      keepRoomBesideInitials(layout()).stop();
+      expect(load.mock.calls).toEqual([
+        ['1em "Junicode Lombardic"'],
+        ['1em "Shaw Woodcut"'],
+      ]);
+    } finally {
+      displayState.dropCaps = false;
+      if (fonts) Object.defineProperty(document, 'fonts', fonts);
+      else delete document.fonts;
+    }
   });
 
   it('undoes its room when the initial is floated instead', () => {

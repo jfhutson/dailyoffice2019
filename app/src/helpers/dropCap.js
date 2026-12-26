@@ -21,6 +21,8 @@
   server flags (canticles, creeds, collects and so on); officeWoodcutLines
   picks the openings among them that take a woodcut.
 */
+import { displayState } from '@/helpers/displayPreferences';
+import { GLORIA_PATRI, paintedInitial } from '@/helpers/paintedInitials';
 
 const WOODCUT = ['drop-cap', 'drop-cap--woodcut'];
 
@@ -154,10 +156,6 @@ export function markDropCap(html) {
 // A psalm's heading in the Offices: "Psalm 31", "Salmo 31", "詩篇 31".
 const PSALM_HEADING = /^(Psalm|Salmo|詩篇)\s/;
 
-// The Gloria Patri after the psalms and canticles, in each language.
-const GLORIA_PATRI =
-  /^(Glory be to the Father|Gloria al Padre|但願榮耀歸於聖父)/;
-
 // Lines the server may flag (office.api.line.drop_cap).
 const FLAGGED_LINE_TYPES = [
   'leader',
@@ -197,9 +195,9 @@ export function officeDropCapLines(lines) {
 }
 
 /*
-  The indexes of the lines that open a psalm: the first half-verse after each
-  psalm's heading. These take a woodcut initial (book.css), as the psalms do
-  in the St. Bernard Breviary.
+  The indexes of the lines that open a psalm, or a section of Psalm 119: the
+  first half-verse after each one's heading. These take a woodcut initial
+  (book.css), as the psalms do in the St. Bernard Breviary.
 */
 export function officePsalmOpenings(lines) {
   const opening = new Set();
@@ -207,6 +205,8 @@ export function officePsalmOpenings(lines) {
   (lines || []).forEach((line, index) => {
     if (line.line_type === 'heading') {
       inPsalm = PSALM_HEADING.test(String(line.content || '').trim());
+    } else if (line.psalm_section) {
+      inPsalm = true;
     } else if (isVerse(line)) {
       if (inPsalm) opening.add(index);
       inPsalm = false;
@@ -301,6 +301,25 @@ export function officeWoodcutLines(modules) {
 }
 
 /*
+  An office module's openings without those that a painted initial stands
+  over (PaintedTitle.vue): the text after such a title starts plainly, so that
+  a psalm or canticle has only the one initial. Its Gloria Patri keeps its
+  own. With `painted`, the module's text is under one from its first line.
+*/
+export function withoutPaintedOpenings(openings, lines, painted = false) {
+  const kept = new Set(openings);
+  let under = painted;
+  lines.forEach((line, index) => {
+    if (line.line_type === 'heading') under = false;
+    if (line.picture && paintedInitial(line.picture, line.content)) {
+      under = true;
+    }
+    if (under && !isDialogue(line) && !isGloria(line)) kept.delete(index);
+  });
+  return kept;
+}
+
+/*
   Room beside an initial
   ======================
   An initial set with initial-letter reaches down two lines (three for a
@@ -357,6 +376,27 @@ function initialLines(paragraph) {
   return Number.isFinite(lines) ? lines : 0;
 }
 
+/*
+  Beside a painted initial (.beside-initial, book.css) each half of a verse is
+  a block of its own. Where the picture ends between the halves, the second
+  one would go back to the margin: keep it under the first.
+*/
+function keepVersesTogether(root) {
+  let edge = 0;
+  for (const half of root.querySelectorAll('.beside-initial p')) {
+    const { left } = half.getBoundingClientRect();
+    if (!half.classList.contains('indent')) {
+      edge = left;
+    } else if (edge > left + 0.5) {
+      const padding = parseFloat(
+        window.getComputedStyle(half).paddingInlineStart
+      );
+      half.setAttribute(ROOM, '');
+      half.style.paddingInlineStart = `${edge - left + (padding || 0)}px`;
+    }
+  }
+}
+
 export function makeRoomBesideInitials(root) {
   if (!root?.querySelectorAll || typeof window === 'undefined') return;
   for (const line of root.querySelectorAll(`[${ROOM}]`)) {
@@ -364,6 +404,7 @@ export function makeRoomBesideInitials(root) {
     line.style.removeProperty('padding-inline-start');
     line.removeAttribute(ROOM);
   }
+  keepVersesTogether(root);
   const paragraphs = Array.from(root.querySelectorAll('p'));
   for (const paragraph of root.querySelectorAll(
     'p.drop-cap:not(.drop-cap--dialogue)'
@@ -424,8 +465,10 @@ export function keepRoomBesideInitials(element) {
   // The initials' typeface loads only when first used, after the lines are
   // drawn; measure again once it (or any other typeface) arrives.
   document.fonts?.ready.then(arrange);
-  for (const family of ['Junicode Lombardic', 'Shaw Woodcut']) {
-    document.fonts?.load?.(`1em "${family}"`).then(arrange, () => {});
+  if (displayState.dropCaps) {
+    for (const family of ['Junicode Lombardic', 'Shaw Woodcut']) {
+      document.fonts?.load?.(`1em "${family}"`).then(arrange, () => {});
+    }
   }
   document.fonts?.addEventListener?.('loadingdone', arrange);
   arrange();

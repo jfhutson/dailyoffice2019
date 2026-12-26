@@ -104,18 +104,20 @@
       />
     </section>
 
-    <section class="display-row display-row--inline">
-      <div class="display-row__copy">
-        <h3 class="display-row__label">Drop caps</h3>
-        <p class="display-row__hint">
-          Open each reading and psalm with a red initial and its first line in
-          small capitals, as in a printed breviary.
-        </p>
-      </div>
-      <UiSwitch
-        :model-value="state.dropCaps"
-        label="Open readings and psalms with a drop cap"
-        @update:model-value="setDropCaps"
+    <section class="display-row">
+      <h3 class="display-row__label">Initials</h3>
+      <p class="display-row__hint">
+        Open each psalm, canticle, reading and prayer with a large initial, as
+        in old prayer books. In black and white, scenes engraved for a Prayer
+        Book of 1843; in color, scenes painted in old manuscripts.
+      </p>
+      <UiSegmented
+        class="display-row__choice"
+        :model-value="initials"
+        :options="initialOptions"
+        block
+        aria-label="Initials"
+        @update:model-value="setInitials"
       />
     </section>
 
@@ -150,6 +152,7 @@ import {
   setChantMode,
   setDropCaps,
   setFontSize,
+  setInitialStyle,
   setReadingFont,
   setRubricStyle,
   setShowContents,
@@ -185,6 +188,20 @@ const rubricOptions = RUBRIC_STYLES.map((r) => ({
 const rubricNote = computed(
   () => RUBRIC_STYLES.find((r) => r.value === state.rubricStyle)?.note || ''
 );
+
+// One choice for two preferences: whether there are initials, and their style.
+const initialOptions = [
+  { value: 'off', label: 'Off' },
+  { value: 'black', label: 'Black and white' },
+  { value: 'color', label: 'Color', style: { color: 'var(--season-red)' } },
+];
+
+const initials = computed(() => (state.dropCaps ? state.initialStyle : 'off'));
+
+function setInitials(choice) {
+  if (choice !== 'off') setInitialStyle(choice);
+  setDropCaps(choice !== 'off');
+}
 
 const fontLabel = computed(
   () => fonts.find((f) => f.value === state.readingFont)?.label || ''
@@ -247,6 +264,15 @@ const fontLabel = computed(
   font-size: var(--text-sm);
   color: var(--ink-soft);
   line-height: 1.35;
+}
+
+.display-row__choice {
+  margin-top: var(--space-2);
+}
+
+/* One of the labels is long: each option is as wide as its own needs. */
+.display-row__choice.ui-segmented :deep(.ui-segmented__option) {
+  flex: 1 1 auto;
 }
 
 /* Typeface tiles */

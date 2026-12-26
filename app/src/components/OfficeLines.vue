@@ -4,6 +4,10 @@
       <div
         v-for="(line, index) in module.lines"
         :key="`${index}-${line.content}`"
+        :class="{
+          'beside-initial': line.beside === 'text',
+          'beside-initial-gloria': line.beside === 'gloria',
+        }"
       >
         <OfficeHeading v-if="line.line_type === 'heading'" :line="line" />
         <OfficeSubheading v-if="line.line_type === 'subheading'" :line="line" />
@@ -65,7 +69,11 @@ import {
   keepRoomBesideInitials,
   officeDropCapLines,
   officeWoodcutLines,
+  withoutPaintedOpenings,
 } from '@/helpers/dropCap';
+import { markEngravedInitials } from '@/helpers/engravedInitials';
+import { markPaintedTitles } from '@/helpers/paintedInitials';
+import { markPrayerInitials } from '@/helpers/prayerInitials';
 
 /*
   The lines of an office, drawn with the book styles. Used by the office
@@ -77,18 +85,29 @@ const props = defineProps({
 
 const NO_DROP_CAPS = new Set();
 
-// Speaker lines are for the audio only. With drop caps on, each psalm,
+// Speaker lines are for the audio only. With initials on, each psalm,
 // canticle, prayer and set of versicles opens with one (see
 // helpers/dropCap.js): a woodcut initial for each psalm, reading, canticle,
-// creed, confession and run of prayers, a Lombardic one for the rest.
+// creed, confession and run of prayers, a Lombardic one for the rest. In
+// color, psalms and canticles that have a painted initial open with that
+// instead, and so do some prayers. In black and white, engravings open all of
+// these.
 const shownModules = computed(() => {
+  const black = displayState.initialStyle === 'black';
   const shown = props.modules.map((module) => {
-    const lines = module.lines.filter((l) => l.line_type !== 'speaker');
+    const spoken = module.lines.filter((l) => l.line_type !== 'speaker');
+    const lines =
+      displayState.dropCaps && !black ? markPaintedTitles(spoken) : spoken;
     return {
       name: module.name,
+      title: module.title,
       lines,
       dropCaps: displayState.dropCaps
-        ? officeDropCapLines(lines)
+        ? withoutPaintedOpenings(
+            officeDropCapLines(lines),
+            lines,
+            module.painted
+          )
         : NO_DROP_CAPS,
     };
   });
@@ -100,7 +119,7 @@ const shownModules = computed(() => {
     }))
   );
   return shown.map((module, index) => ({
-    ...module,
+    ...(black ? markEngravedInitials(module) : markPrayerInitials(module)),
     woodcuts: displayState.dropCaps ? woodcuts[index] : NO_DROP_CAPS,
   }));
 });

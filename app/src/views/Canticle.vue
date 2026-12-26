@@ -8,9 +8,12 @@
             The Canticles
           </router-link>
         </p>
-        <h1 class="page-title">
-          {{ canticle ? canticle.latin_name : 'Canticle' }}
-        </h1>
+        <PaintedTitle
+          :picture="canticlePicture(canticle?.latin_name)"
+          :title="canticle ? canticle.latin_name : 'Canticle'"
+          tag="h1"
+          title-class="page-title"
+        />
         <p v-if="canticle" class="page-lede">{{ canticle.english_name }}</p>
       </div>
 
@@ -128,8 +131,10 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useStore } from 'vuex';
+import PaintedTitle from '@/components/PaintedTitle.vue';
 import Loading from '@/components/Loading.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
+import { canticlePicture, paintedInitial } from '@/helpers/paintedInitials';
 import PageNotFound from '@/views/PageNotFound.vue';
 import {
   buildAppointments,
@@ -178,13 +183,19 @@ const officeLabels = computed(() =>
 );
 
 // Set with the office's own line components, as the office sets it, with
-// the citation closing the text.
+// the citation closing the text. The first line may open with an initial, which
+// the server marks in an office only.
 const modules = computed(() => {
-  const lines = [...(canticle.value.texts[style.value] || [])];
+  const lines = (canticle.value.texts[style.value] || []).map((line, index) =>
+    index ? line : { ...line, drop_cap: true }
+  );
   if (canticle.value.citation) {
     lines.push({ content: canticle.value.citation, line_type: 'citation' });
   }
-  return [{ name: canticle.value.slug, lines }];
+  // Under a painted initial the text starts without one of its own.
+  const { slug, latin_name: title } = canticle.value;
+  const painted = Boolean(paintedInitial(canticlePicture(title), title));
+  return [{ name: slug, title, lines, painted }];
 });
 
 const own = computed(() => appointments.value[canticle.value?.slug] || []);

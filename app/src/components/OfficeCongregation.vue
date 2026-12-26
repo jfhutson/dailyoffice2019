@@ -1,4 +1,5 @@
 <template>
+  <PrayerInitial v-if="line.initial" :line="line" />
   <span :data-line-id="line.id"></span>
   <p
     :class="[
@@ -6,7 +7,9 @@
       { 'drop-cap': dropCap, 'drop-cap--woodcut': dropCap && woodcut },
     ]"
   >
-    <sup v-if="line.preface" :class="{ 'drop-cap-number': dropCap }"
+    <sup
+      v-if="line.preface"
+      :class="{ 'drop-cap-number': dropCap || line.initial }"
       >{{ line.preface }}&nbsp;</sup
     >
     <strong v-if="chant"
@@ -23,11 +26,12 @@
 <script>
 // @ is an alias to /src
 import ChantText from '@/components/ChantText.vue';
+import PrayerInitial from '@/components/PrayerInitial.vue';
 import { displayState } from '@/helpers/displayPreferences';
 
 export default {
   name: 'Office Congregation',
-  components: { ChantText },
+  components: { ChantText, PrayerInitial },
   // dropCap: this line opens a psalm, canticle, prayer… (see OfficeLines.vue);
   // woodcut: it opens a psalm, with a woodcut initial.
   props: ['line', 'dropCap', 'woodcut'],
