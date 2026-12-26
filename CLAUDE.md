@@ -50,6 +50,30 @@ site, and offer them upstream as pull requests. It is not a separate product. So
   in front-end code marked `TEST SITE ONLY` (e.g. `app/src/helpers/lectionary1979Fallback.js`,
   `saintPicturesFallback.js`). Each switches itself off once the API sends the real field.
 
+### Initials
+
+The setting Initials (the large letters that open psalms, canticles, readings and prayers) is documented under
+"Initials" in `app/README.md`: what opens with what, how to add pictures, the code, the traps, and what is not done.
+For the fork:
+
+- **Continue on `engraved-initials`**, then merge it into `test-site`. It adds black and white, and that documentation,
+  to `prayer-initials` (Owen Jones's letters), which builds on `drop-caps` (the typefaces, the painted letters, the
+  server's flags; upstream pull request #346).
+- Two more branches, both on the test site, start from earlier commits of `drop-caps`. `initials-beside-text` sets text
+  beside the painted letters in the book view, and corrects two faults that `engraved-initials` still has: with the
+  device's "reduce motion" setting, lines beside a woodcut or Lombardic letter stand too far right, and the book view
+  can leave out its last pages. `ebook-initials`, on `ebook`, gives e-books the woodcut and Lombardic letters.
+- E-books on `test-site` have the painted letters too, added only there (3506b0f6b), but not Owen Jones's or the
+  engravings. In black and white their initials are black letters from the two typefaces (`blackInitials`).
+- `test-site` shows every initial against the production API, because `app/src/helpers/dropCapFallback.js` (test-only
+  code) guesses the server's flags. The feature branches need a local Django server for that.
+- Only `test-site` joins the initials with other features. If a merge conflicts there, keep the join. These merges show
+  how each was made: 581970c9e (the sign of the cross, in `PrayerInitial.vue` and `helpers/signOfTheCross.js`),
+  f443f082e (e-books, in `helpers/ebook.js`), df72429ef (the argumenta, in `PaintedTitle.vue`) and 6636c754c (chant, in
+  `OfficeLines.vue`). The cross before a picture is placed for a letter four lines tall (`.prayer-initial-cross` in
+  `book.css`), so if you change the size of the letters, change that too.
+- The browser tests are `dropCap`, `prayerInitial` and `engravedInitial` in `app/tests/playwright/`.
+
 ## Approach
 - Read existing files before writing. Don't re-read unless changed.
 - Thorough in reasoning, concise in output.
