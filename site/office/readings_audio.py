@@ -25,6 +25,7 @@ from django.http import Http404
 from num2words import num2words
 
 from churchcal.calculations import get_church_year
+from office import lectionary_1979
 from office.alternate_readings import scripture_translation
 from office.api.line import Line
 from office.api.views import Module
@@ -145,7 +146,7 @@ class Lesson(ReadingModule):
         self.name = name
 
     def get_lines(self):
-        heading = "The First Lesson" if self.number == 1 else "The Second Lesson"
+        heading = f"The {('First', 'Second', 'Third')[self.number - 1]} Lesson"
         return [Line(heading, "heading")] + (self.get_lines_for_reading(self.office_code, self.number) or [])
 
 
@@ -256,6 +257,7 @@ class ReadingsAudioOffice(Office):
     """The readings of one service (or of the whole Daily Office), read aloud."""
 
     tag = "readings"
+    has_invitatory = False
 
     def __init__(self, request, year, month, day, kind="morning_prayer", position=0):
         super().__init__(request, year, month, day)
@@ -281,7 +283,6 @@ class ReadingsAudioOffice(Office):
             psalm_style=style,
             psalter=psalter if psalter in ("30", "60") else "60",
             lectionary="daily-office-readings",
-            alternative_lectionaries="off",
             reading_cycle="1",
             reading_length="full",
             reading_headings="off",
@@ -327,11 +328,14 @@ class ReadingsAudioOffice(Office):
     def office_modules(self, code, prefix=""):
         psalms_class = MPPsalms if code == "mp" else EPPsalms
         label = f"{prefix}: " if prefix else ""
-        return [
+        modules = [
             AnnouncedPsalms(self, psalms_class, f"{label}The Psalms"),
             Lesson(self, code, 1, f"{label}The First Lesson"),
             Lesson(self, code, 2, f"{label}The Second Lesson"),
         ]
+        if lectionary_1979.uses(self.settings, code) and len(self.appointed_1979(code).lessons) > 2:
+            modules.append(Lesson(self, code, 3, f"{label}The Third Lesson"))
+        return modules
 
     def get_modules(self):
         if self.kind == "morning_prayer":
@@ -357,7 +361,8 @@ class ReadingsAudioView(OfficeAPIView):
     """``/api/v1/readings_audio/<kind>/<date>?include_audio_links=true``
 
     Takes the Readings page's ``translation``, ``psalms``, ``style`` and
-    ``psalter`` choices and a ``position`` (which of the day's services).
+    ``psalter`` choices, a ``position`` (which of the day's services), and the
+    settings that choose an alternative lectionary.
     """
 
     def get(self, request, kind, year, month, day):

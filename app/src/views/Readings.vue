@@ -168,6 +168,9 @@
           <h4 v-if="serviceTitle.subtitle" class="readings-service">
             {{ serviceTitle.subtitle }}
           </h4>
+          <p v-if="lectionary" class="readings-lectionary">
+            {{ lectionary }}
+          </p>
           <CitationGroup
             v-for="(readings, number) in groupedReadings"
             :key="number"
@@ -265,7 +268,7 @@
 </template>
 
 <script>
-import { readingsUrl } from '@/offline/urls';
+import { lectionaryParams, readingsUrl } from '@/offline/urls';
 import { network } from '@/offline';
 import { isNetworkFailure } from '@/offline/network';
 // @ is an alias to /src
@@ -492,6 +495,10 @@ export default {
         return { title: match[1], subtitle: match[2] };
       }
       return { title: name, subtitle: '' };
+    },
+    // The alternative lectionary these readings are from, if one is chosen.
+    lectionary() {
+      return this.services?.[this.service]?.lectionary || '';
     },
     versionsSummary() {
       const translation = this.translations.find(
@@ -747,6 +754,7 @@ export default {
         style: this.psalmStyle,
         psalter: this.psalmCycle,
         position: String(this.audioService.position),
+        ...lectionaryParams(this.$store.state.settings),
         include_audio_links: 'true',
       });
       // CarPlay and Android Auto ask for readings audio the same way.
@@ -865,16 +873,18 @@ export default {
             .toLowerCase()
             .replace('-', '_');
           const position = parseInt(this.$route.params.position || 0);
+          // An alternative lectionary has no second service on a holy day.
+          const at = (services) => (services[position] || services[0]).name;
           if (service == 'morning_prayer') {
-            this.service = this.morning_prayer[position].name;
+            this.service = at(this.morning_prayer);
           } else if (service == 'evening_prayer') {
-            this.service = this.evening_prayer[position].name;
+            this.service = at(this.evening_prayer);
           } else if (service == 'daily_office') {
-            this.service = this.daily_office[position].name;
+            this.service = at(this.daily_office);
           } else if (service == 'holy_eucharist') {
-            this.service = this.holy_eucharist[position].name;
+            this.service = at(this.holy_eucharist);
           } else {
-            this.service = this.morning_prayer[position].name;
+            this.service = at(this.morning_prayer);
           }
         } catch {
           this.notFound = true;
@@ -1234,6 +1244,14 @@ export default {
 
 .readings-service {
   text-wrap: balance;
+}
+
+.readings-lectionary {
+  margin-bottom: 0.4em;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+  font-style: italic;
+  text-align: center;
 }
 
 .readings-credit {

@@ -413,21 +413,8 @@ class MPOpeningSentence(Module):
         ]
 
 
-class Office(object):
-    tag = "office"
-
-    def __init__(self, request, year, month, day):
-
-        self.settings = Settings(request)
-
-        self.date = get_calendar_date("{}-{}-{}".format(year, month, day))
-
-        try:
-            self.office_readings = HolyDayOfficeDay.objects.get(commemoration=self.date.primary)
-        except (HolyDayOfficeDay.DoesNotExist, ValueError):
-            self.office_readings = StandardOfficeDay.objects.get(month=self.date.date.month, day=self.date.date.day)
-
-        self.thirty_day_psalter_day = ThirtyDayPsalterDay.objects.get(day=self.date.date.day)
+class AlternativeLectionaries(object):
+    """The psalms and lessons of the 1979 or an older lectionary, for an object with ``settings`` and a ``date``."""
 
     @staticmethod
     def _feast_1979(commemoration):
@@ -515,6 +502,25 @@ class Office(object):
             for abbreviated in (False, True)
         ]
         return {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
+
+
+class Office(AlternativeLectionaries):
+    tag = "office"
+    # False where Psalm 95 isn't said as the Invitatory, so a lectionary that appoints it first reads it with the psalms.
+    has_invitatory = True
+
+    def __init__(self, request, year, month, day):
+
+        self.settings = Settings(request)
+
+        self.date = get_calendar_date("{}-{}-{}".format(year, month, day))
+
+        try:
+            self.office_readings = HolyDayOfficeDay.objects.get(commemoration=self.date.primary)
+        except (HolyDayOfficeDay.DoesNotExist, ValueError):
+            self.office_readings = StandardOfficeDay.objects.get(month=self.date.date.month, day=self.date.date.day)
+
+        self.thirty_day_psalter_day = ThirtyDayPsalterDay.objects.get(day=self.date.date.day)
 
     @cached_property
     def readings(self):
@@ -1370,7 +1376,7 @@ class MPPsalms(CanticleModule, ReadingModule):
     def historic_lectionary_psalms(self):
         office = self.attribute[:2]
         citations = self.office.historic_psalms(office)
-        if office == "mp" and citations[:1] == ["95"] and len(citations) > 1:
+        if self.office.has_invitatory and office == "mp" and citations[:1] == ["95"] and len(citations) > 1:
             # Said as the Invitatory instead (see MPInvitatory).
             citations = citations[1:]
         psalms = ",".join(citations)
@@ -1386,7 +1392,7 @@ class MPPsalms(CanticleModule, ReadingModule):
     def lectionary_1979_psalms(self):
         office = self.attribute[:2]
         citations = self.office.appointed_1979(office).psalms
-        if office == "mp" and citations[:1] == ["95"]:
+        if self.office.has_invitatory and office == "mp" and citations[:1] == ["95"]:
             # Said as the Invitatory instead (see MPInvitatory).
             citations = citations[1:]
         language_style = self.office.settings["psalm_translation"]
@@ -1396,7 +1402,7 @@ class MPPsalms(CanticleModule, ReadingModule):
         psalms = get_psalms(
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
-        return [Line(heading, "heading"), Line("1979 Daily Office Lectionary", "subheading")] + psalms
+        return [Line(heading, "heading"), Line(lectionary_1979.NAME, "subheading")] + psalms
 
     def gloria_patri(self):
         language_style = self.office.settings["language_style"]
@@ -3273,7 +3279,7 @@ class Compline(Office):
         ]
 
 
-class Readings(Module):
+class Readings(AlternativeLectionaries, Module):
     def __init__(self, request, year, month, day, translation="esv", psalms="contemporary", style="whole_verse"):
         self.settings = Settings(request)
 
@@ -4591,6 +4597,74 @@ def standard_evening_prayer_reading_2(obj):
     return office_lesson_formats(obj, obj.standard_readings, "ep", 2)
 
 
+def alternative_lectionary_service(obj, office):
+    """Morning ("mp") or Evening ("ep") Prayer by the 1979 or an older lectionary, as the Office reads it.
+
+    None when the settings keep the 2019 lectionary. There is no choice of
+    psalm cycle: these lectionaries appoint their own psalms, and the 1928
+    table's other days have the monthly Psalter. Psalm 95 is listed even where
+    the Office says it as the Invitatory.
+    """
+    if lectionary_1979.uses(obj.settings, office):
+        lectionary = lectionary_1979.NAME
+        appointed = obj.appointed_1979(office)
+        psalms = lectionary_1979.psalms(appointed.psalms, obj.psalms)
+        lessons = [[(lesson.passage(short),) for short in (False, True)] for lesson in appointed.lessons]
+        scriptures = obj.readings_1979
+    elif historic_lectionaries.uses(obj.settings, office):
+        lectionary = historic_lectionaries.SUBHEADINGS[historic_lectionaries.chosen(obj.settings, office)]
+        appointed = obj.appointed_historic(office)
+        psalms = appointed.psalms and historic_lectionaries.psalms(appointed.psalms, obj.psalms)
+        psalms = psalms or getattr(obj.thirty_day_psalter_day, f"{office}_psalms")
+        lessons = [[lesson.passages] * 2 for lesson in appointed.lessons]
+        scriptures = obj.readings_historic
+    else:
+        return None
+
+    plural = "s" if "," in psalms else ""
+    psalm_format = reading_format(
+        name=f"The Psalm{plural}",
+        citation=f"Psalm{plural} {psalms}",
+        text=get_psalms(
+            psalms,
+            simplified_citations=True,
+            language_style=obj.psalms,
+            headings=obj.style,
+            display_language=obj.settings.get("display_language", "english"),
+        ),
+        testament="OT",
+        reading_number=0,
+    )
+    readings = [{"full": psalm_format, "abbreviated": psalm_format}]
+    for number, lengths in enumerate(lessons, start=1):
+        formats = [
+            reading_format(
+                name=f"The {('First', 'Second', 'Third')[number - 1]} Lesson",
+                citation="; ".join(passages).replace(", ", ","),
+                text="".join(scripture_or_notice(scriptures.get(passage), obj.translation) for passage in passages),
+                testament=lectionary_1979.testament(passages[0]),
+                reading_number=number,
+            )
+            for passages in lengths
+        ]
+        readings.append({"full": formats[0], "abbreviated": formats[1]})
+
+    commemoration = obj.date.primary_evening if appointed.occasion == "eve" else obj.date.primary
+    named = appointed.occasion or obj.holy_day_readings or obj.standard_readings.holy_day_name
+    return {
+        "name": {"mp": "Morning Prayer", "ep": "Evening Prayer"}[office]
+        + (f" ({commemoration.name})" if named else ""),
+        "lectionary": lectionary,
+        "readings": readings,
+    }
+
+
+def scripture_or_notice(scripture, translation):
+    text = scripture_translation(scripture, translation)[0] if scripture else None
+    # Without text, it has not been imported yet (see the import_scripture command).
+    return text or "<p>The text of this reading is not yet available here.</p>"
+
+
 def get_reading_name_from_reading_number(reading):
     reading_number = reading.reading_number
     service = reading.service
@@ -4738,7 +4812,10 @@ class ReadingsSerializer(serializers.Serializer):
 
     def get_services(self, obj):
         services = {}
-        if obj.holy_day_readings:
+        alternative = [service for office in ("mp", "ep") if (service := alternative_lectionary_service(obj, office))]
+        if alternative:
+            services = {service["name"]: service["readings"] for service in alternative}
+        elif obj.holy_day_readings:
             name = obj.holy_day_readings.commemoration.name
             services[f"Morning Prayer ({name})"] = [
                 morning_prayer_30_day_psalms(obj),
@@ -4785,6 +4862,8 @@ class ReadingsSerializer(serializers.Serializer):
                 "readings": value,
                 "type": "daily_office",
                 "name": key,
+                # The alternative lectionary these are from, or None.
+                "lectionary": alternative[0]["lectionary"] if alternative else None,
             }
         ferias = {}
         non_ferias = {}
