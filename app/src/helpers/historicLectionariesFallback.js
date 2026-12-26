@@ -30,7 +30,7 @@ const DATA = {
   1945: lectionary1945,
   1928: lectionary1928,
 };
-const SUBHEADINGS = {
+export const SUBHEADINGS = {
   'rec-2005': 'Reformed Episcopal Church Lectionary',
   1945: '1928 Prayer Book Lectionary (1945)',
   1928: '1928 Prayer Book Table of Lessons',
@@ -288,6 +288,7 @@ export function appointed(table, date, office, { feast, eveningFeast } = {}) {
     psalms: first.psalms || null,
     lessons: lessons.map(asPassages),
     psalmsFrom: SUBHEADINGS[table],
+    occasion: { eve: 'eve', 'holy day': 'feast' }[source] || '',
   };
   if (table === '1928') {
     const proper =

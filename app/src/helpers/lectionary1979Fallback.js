@@ -132,7 +132,7 @@ const ONE_CHAPTER = new Set([
   'III John',
   'Jude',
 ]);
-const APOCRYPHA = new Set([
+export const APOCRYPHA = new Set([
   'Tobit',
   'Judith',
   'Additions to Esther',
@@ -436,14 +436,19 @@ export function appointed(
     eveningFeast !== 'thanksgiving'
   ) {
     const eve = eveOf(eveningFeast);
-    if (eve) return fromEntry(number, eve, null, office, once);
+    if (eve)
+      return { ...fromEntry(number, eve, null, office, once), occasion: 'eve' };
   }
   if (feast) {
     const entry =
       feast === 'thanksgiving'
         ? data.holy_days.find((e) => e.title === 'Thanksgiving Day')
         : holyDayOn(feast);
-    if (entry) return fromEntry(number, entry, null, office, once);
+    if (entry)
+      return {
+        ...fromEntry(number, entry, null, office, once),
+        occasion: 'feast',
+      };
   }
   const [morningKey, eveningKey] = temporalKeys(date);
   if (office === 'ep' && eveningKey) {
@@ -1067,7 +1072,7 @@ export function cleanReading(html, settings) {
   return root.innerHTML;
 }
 
-async function bibleText(passageText, settings, apiUrl) {
+export async function bibleText(passageText, settings, apiUrl) {
   const parts = citationParts(passageText);
   let error;
   for (const source of bibleSources(settings.bible_translation)) {
@@ -1371,7 +1376,7 @@ async function withMiddayPsalms(modules, date, settings, apiUrl, calendarDay) {
 }
 
 const psalmCache = new Map();
-async function psalm(number, apiUrl) {
+export async function psalm(number, apiUrl) {
   if (!psalmCache.has(number)) {
     psalmCache.set(
       number,

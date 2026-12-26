@@ -203,6 +203,7 @@ class Appointed:
     psalms: str = None  # "21:1-14,110" in the style of the psalter tables, or None (read the Psalter Cycle)
     lessons: list = field(default_factory=list)
     psalms_from: str = ""  # the table, or what of it, the psalms come from
+    occasion: str = ""  # "feast" or "eve" when read for the calendar's feast, or the eve of this evening's
 
 
 def _lessons(texts):
@@ -275,7 +276,11 @@ def appointed(table, date, office, feast=None, evening_feast=None):
         if _applies(condition, date):
             texts = others
     result = Appointed(
-        title=title, lessons=_lessons(texts), psalms=first.get("psalms"), psalms_from=SUBHEADINGS[table]
+        title=title,
+        lessons=_lessons(texts),
+        psalms=first.get("psalms"),
+        psalms_from=SUBHEADINGS[table],
+        occasion={"eve": "eve", "holy day": "feast"}.get(source, ""),
     )
     if table == "1928":
         proper = None if source == "eve" else _proper_psalms_1928(date, week, day, feast)

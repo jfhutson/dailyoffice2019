@@ -154,6 +154,9 @@
             class="readings-service"
             v-html="serviceTitle.subtitle"
           />
+          <p v-if="lectionary" class="readings-lectionary">
+            {{ lectionary }}
+          </p>
           <CitationGroup
             v-for="(readings, number) in groupedReadings"
             :key="number"
@@ -251,7 +254,7 @@
 </template>
 
 <script>
-import { alternatesNear, readingsUrl } from '@/offline/urls';
+import { alternatesNear, lectionaryParams, readingsUrl } from '@/offline/urls';
 import { network } from '@/offline';
 import { isNetworkFailure } from '@/offline/network';
 // @ is an alias to /src
@@ -259,6 +262,7 @@ import CalendarCard from '@/components/CalendarCard.vue';
 import FeastChoice from '@/components/FeastChoice.vue';
 import { getKept, keepFeast, keptAlternates } from '@/helpers/feastChoice';
 import { withReadingsKept } from '@/helpers/feastChoiceFallback';
+import { withReadingsLectionary } from '@/helpers/readingsLectionaryFallback';
 import DayLine from '@/components/DayLine.vue';
 import PrayModeSwitch from '@/components/PrayModeSwitch.vue';
 import PageNotFound from '@/views/PageNotFound.vue';
@@ -515,6 +519,10 @@ export default {
       }
       return { title: sanitizeHtml(name), subtitle: '' };
     },
+    // The alternative lectionary these readings are from, if one is chosen.
+    lectionary() {
+      return this.services?.[this.service]?.lectionary || '';
+    },
     versionsSummary() {
       const translation = this.translations.find(
         (item) => item.value === this.translation
@@ -759,7 +767,12 @@ export default {
       ) {
         return;
       }
-      if (!this.isEsvOrKjv || !this.isWithinAudioDates) {
+      if (
+        !this.isEsvOrKjv ||
+        !this.isWithinAudioDates ||
+        // TEST SITE ONLY: the live server reads the 2019 lessons aloud.
+        this.services[this.service]?.imitated
+      ) {
         this.audioReady = true;
         return;
       }
@@ -770,6 +783,7 @@ export default {
         style: this.psalmStyle,
         psalter: this.psalmCycle,
         position: String(this.audioService.position),
+        ...lectionaryParams(this.$store.state.settings),
         include_audio_links: 'true',
       });
       const alternates = alternatesNear(await keptAlternates(), date);
@@ -880,6 +894,15 @@ export default {
               }),
           }),
         };
+        // TEST SITE ONLY (helpers/readingsLectionaryFallback.js).
+        data.data = await withReadingsLectionary(data.data, {
+          date: this.calendarDate,
+          settings,
+          translation: this.translation,
+          psalms: this.psalmsTranslation,
+          style: this.psalmStyle,
+          apiUrl: import.meta.env.VITE_API_URL,
+        });
       } catch (error) {
         this.networkError = isNetworkFailure(error);
         this.error =
@@ -916,7 +939,8 @@ export default {
             .toLowerCase()
             .replace('-', '_');
           const position = parseInt(this.$route.params.position || 0);
-          // With one feast of two kept, there may be fewer services.
+          // With one feast of two kept, or an alternative lectionary, there
+          // may be fewer services.
           const at = (services) => (services[position] || services[0]).name;
           if (service == 'morning_prayer') {
             this.service = at(this.morning_prayer);
@@ -1243,6 +1267,14 @@ export default {
 
 .readings-service {
   text-wrap: balance;
+}
+
+.readings-lectionary {
+  margin-bottom: 0.4em;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+  font-style: italic;
+  text-align: center;
 }
 
 .readings-credit {

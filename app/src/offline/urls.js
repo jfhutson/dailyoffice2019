@@ -93,6 +93,21 @@ export function readingsUrl({
   );
 }
 
+/*
+  The settings that choose another lectionary for Morning and Evening Prayer,
+  for readings audio: the same readings as readingsUrl's, which sends every
+  setting. None with the 2019 lectionary, so its audio keeps its address.
+*/
+export function lectionaryParams(settings) {
+  const lectionary = settings?.morning_evening_prayer_lectionary;
+  if (settings?.alternative_lectionaries !== 'on') return {};
+  if (!lectionary || lectionary === '2019') return {};
+  return {
+    alternative_lectionaries: 'on',
+    morning_evening_prayer_lectionary: lectionary,
+  };
+}
+
 export function dayUrl(date, alternates) {
   return (
     apiUrl(`calendar/${apiDate(date)}`) + alternatesQuery('?', alternates, date)
