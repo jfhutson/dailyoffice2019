@@ -117,8 +117,8 @@ whoever works on it next.
 
 | In `public/` | From | Made by, in `scripts/` |
 | --- | --- | --- |
-| `psalm-initials/`, 170 painted letters | Lewis Psalter, Paris, about 1220 to 1245 | `make-psalm-initials.py` |
-| `painted-prayers/`, 16 painted letters | Lewis Psalter, 9; French and Flemish manuscripts of about 1270 to 1300, 6; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
+| `painted/psalms/`, 170 painted letters | Lewis Psalter, Paris, about 1220 to 1245, 120; Bute Psalter, about 1285, 44; Ruskin Hours, about 1300, 4; two Bibles from Bologna, 1250 to 1290, 2 | `make-psalm-initials.py` |
+| `painted/prayers/`, 16 painted letters | Lewis Psalter, 4; French and Flemish manuscripts of about 1270 to 1325, 10; Flemish, 1450s, 1; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
 | `engraved-initials/`, 195 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
 | `assets/fonts/ShawWoodcut.*` | Henry Shaw's Alphabets, 1843 | `make-woodcut-font.py` |
 | `assets/fonts/JunicodeLombardic.*` | Junicode (SIL Open Font License) | `make-lombardic-font.py` |
@@ -156,9 +156,25 @@ the Hebrew letter alone (`beth`), and those of the canticles are listed in
 `src/data/prayerInitials.json` gives each its source and link. Each is cut along its
 paint, by an outline in `scripts/prayer-initials.json`.
 
-Look at what a letter shows before using it. The painted letters of seven psalms are
+Look at what a letter shows before using it.
+
+**No letter may show God the Father or the Holy Spirit as a man.** The hand of God, the
+dove, the eye of Providence, a cloud or rays of light may stand for them, and Christ may be
+shown. About a third of the Lewis Psalter's letters have a face in a cloud above the
+person who prays. Its catalog calls it God in one letter and Christ in the next, though
+they are painted alike, so none of these is used. In their places stand 50 letters from
+manuscripts of the Getty Museum, most of them painted for the same psalm. A few letters
+do show Christ beside David, by the catalog and by his cross-shaped halo (39, 69, 76, 91,
+95, 99, 102). A test reads the descriptions for this rule, but only your eyes can check the
+pictures.
+
+The painted letters of seven psalms are
 left out because of how they show Jews; `left_out` in `scripts/psalm-initials.json` gives
 each reason. That of Ayin, in Psalm 119, was left out at first too, and then put in.
+
+A letter from the Getty Museum has the number of its page's `image` in the script's JSON
+file, an `outline` in pixels of the full-size page, and in `src/data/` its own `source` and
+`link`. The museum's record of each page names the scene, and gives the number.
 
 ### Where the code is
 
@@ -291,19 +307,15 @@ Worth a look each time:
   manuscript, the seven left out, and Pascha nostrum, Phos hilaron, Surge illuminare
   and Gloria in excelsis. "Lighten our darkness" and Compline's confession ("Almighty God
   and Father, we confess to you") have no engraving.
-- The painted letters of the psalms are cut as boxes, and most keep slivers of parchment
-  at their edges, which show on the dark theme. Outlines, as the prayers' letters have,
+- The Lewis Psalter's letters are cut as boxes for the psalms, and most keep slivers of
+  parchment at their edges, which show on the dark theme. Outlines, as the prayers' letters have,
   would remove them.
-- The scene of the Grace's letter, a saint speaking with a king, suits it least. Two other
-  painted letters could be a choice: for the Creed, an I as tall as a column, with the
-  seven days of Creation and the Crucifixion (Getty Museum, Ms. Ludwig I 8, vol. 1, fol.
-  10v), and for the Lord's Prayer, an O with God the Father in heaven (Free Library of
-  Philadelphia, Lewis E M 28:9).
+- The scene of the Grace's letter, a saint speaking with a king, suits it least.
 - In the book view on a phone held sideways, the page is too short for a prayer's heading,
   rubric and letter together, so the heading can stand on the page before.
 - On the web, offices saved for offline use don't bring their pictures: the service
   worker keeps only the last 80 files that it fetched. The iOS and Android apps carry
-  all the pictures, 11 MB.
+  all the pictures, 12 MB.
 - Some of the server's texts have `hangingIdent` for `hangingIndent` (the Benedictus,
   the evening hymn, the Supplication, the traditional Venite, a line of the traditional
   Te Deum), so their long lines don't hang, with initials or without.

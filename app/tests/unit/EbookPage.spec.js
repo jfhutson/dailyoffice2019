@@ -229,7 +229,7 @@ describe('the initials of the e-book', () => {
 
   it.each([
     ['Off', false, 'color', null],
-    ['Color', true, 'color', 'psalm-initials/121.webp'],
+    ['Color', true, 'color', 'painted/psalms/121.webp'],
     ['Black and white', true, 'black', 'engraved-initials/121.webp'],
   ])('follow the setting: %s', async (_, dropCaps, initialStyle, picture) => {
     Object.assign(displayState, { dropCaps, initialStyle });

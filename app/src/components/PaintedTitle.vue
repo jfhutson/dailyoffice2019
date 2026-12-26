@@ -1,7 +1,7 @@
 <!--
   A psalm's or canticle's Latin title, opened by a painted initial: a letter
-  from the Lewis Psalter (Paris, about 1220-1245), with a small scene inside
-  it, that links to its page of the manuscript. The letters belong to the
+  from the Lewis Psalter (Paris, about 1220-1245) or another manuscript, with
+  a small scene inside it, that links to its page. The letters belong to the
   Latin words, so they stand here and not at the English text. Without a
   picture (see helpers/paintedInitials.js), when it can't be loaded, or with
   the Initials setting off, the title stands alone.
@@ -15,13 +15,13 @@
   >
     <a
       class="painted-title__link"
-      :href="`${SCANS}#a${initial.folio}`"
+      :href="place.link"
       :title="about"
       target="_blank"
       rel="noopener"
       ><img
         class="painted-title__initial"
-        :src="source"
+        :src="address"
         :width="initial.width"
         :height="initial.height"
         :alt="about"
@@ -51,9 +51,11 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { displayState } from '@/helpers/displayPreferences';
-import { initialSize, paintedInitial } from '@/helpers/paintedInitials';
-
-const SCANS = 'https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html';
+import {
+  initialPlace,
+  initialSize,
+  paintedInitial,
+} from '@/helpers/paintedInitials';
 
 const props = defineProps({
   // The picture's name in psalmInitials.json: "130", "te-deum"
@@ -80,16 +82,17 @@ const initial = computed(() =>
     ? paintedInitial(props.picture, props.title)
     : null
 );
+const place = computed(() => initialPlace(initial.value));
 // The tooltip, and what screen readers call the link: the library's name for
 // the letter (the scribe's J is an I), what it shows, and where it is.
 const about = computed(() => {
-  const { letter, scene, folio } = initial.value;
+  const { letter, scene } = initial.value;
   const name = `Historiated initial ${letter === 'J' ? 'I' : letter}`;
-  return `${name}: ${scene}. Lewis Psalter, fol. ${folio}`;
+  return `${name}: ${scene}. ${place.value.source}`;
 });
 const size = computed(() => initialSize(initial.value));
-const source = computed(
-  () => `${import.meta.env.BASE_URL}psalm-initials/${props.picture}.webp`
+const address = computed(
+  () => `${import.meta.env.BASE_URL}painted/psalms/${props.picture}.webp`
 );
 </script>
 

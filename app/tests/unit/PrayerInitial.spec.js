@@ -12,7 +12,7 @@ import {
 import crops from '../../scripts/prayer-initials.json';
 import psalmCrops from '../../scripts/psalm-initials.json';
 
-const FOLDER = 'public/painted-prayers';
+const FOLDER = 'public/painted/prayers';
 
 // How each prayer begins, in every wording that the office has of it
 const OPENINGS = {
@@ -97,17 +97,17 @@ describe('the prayers of an office', () => {
       opening(OPENINGS.grace[0])
     );
     expect(pictures(wrapper)).toEqual([
-      '/painted-prayers/creed.webp',
-      '/painted-prayers/grace.webp',
+      '/painted/prayers/creed.webp',
+      '/painted/prayers/grace.webp',
     ]);
     const link = wrapper.get('a.prayer-initial');
     const about =
-      'Initial I of Psalm 119, verse 89: God raises a hand to the sun and moon. ' +
-      'Lewis Psalter, fol. 150v';
+      'Initial I of Psalm 119, verse 137: The dove of the Holy Spirit; below, ' +
+      'a priest prays. Lewis Psalter, fol. 153r';
     expect(link.attributes('title')).toBe(about);
     expect(link.get('img').attributes('alt')).toBe(about);
     expect(link.attributes('href')).toBe(
-      'https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a150v'
+      'https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a153r'
     );
   });
 
@@ -136,7 +136,7 @@ describe('the prayers of an office', () => {
       opening('Be our light, O Lord'),
     ];
     const wrapper = mountLines(...lines);
-    expect(pictures(wrapper)).toEqual(['/painted-prayers/perils.webp']);
+    expect(pictures(wrapper)).toEqual(['/painted/prayers/perils.webp']);
     // The woodcut of the run was the first prayer's: the second gets none.
     const second = wrapper.findAll('p')[1];
     expect(second.classes()).toContain('drop-cap');
@@ -176,7 +176,7 @@ describe('PrayerInitial', () => {
     Number(wrapper.get('img').element.style.getPropertyValue('--size'));
 
   it('sets the Creed’s I, a tall strip, taller than the others', () => {
-    expect(size(mountInitial('grace'))).toBe(1);
+    expect(size(mountInitial('pardon'))).toBe(1);
     expect(size(mountInitial('confession'))).toBe(1.4);
     expect(size(mountInitial('creed'))).toBe(2.6);
     // Only for the Creed does the book view keep that much room.
@@ -248,7 +248,7 @@ describe('the letters of the prayers', () => {
       Object.values(psalmCrops).map(({ folio, page }) => [folio, page])
     );
     const cut = Object.entries(crops).filter(([, { page }]) => page);
-    expect(cut).toHaveLength(9);
+    expect(cut).toHaveLength(4);
     for (const [name, { page }] of cut) {
       const [, folio] = initials[name].link.split('#a');
       expect(pages.get(folio), name).toBe(page);

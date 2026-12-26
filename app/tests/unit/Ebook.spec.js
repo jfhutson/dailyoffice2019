@@ -1161,12 +1161,12 @@ describe('pictures for initials in the e-book', () => {
     ],
   };
   const PAINTED = [
-    'psalm-initials/121.webp',
-    'psalm-initials/lamedh.webp',
-    'psalm-initials/mem.webp',
-    'psalm-initials/magnificat.webp',
-    'painted-prayers/creed.webp',
-    'painted-prayers/grace.webp',
+    'painted/psalms/121.webp',
+    'painted/psalms/lamedh.webp',
+    'painted/psalms/mem.webp',
+    'painted/psalms/magnificat.webp',
+    'painted/prayers/creed.webp',
+    'painted/prayers/grace.webp',
   ];
   const ENGRAVED = [
     'engraved-initials/121.webp',
@@ -1232,7 +1232,7 @@ describe('pictures for initials in the e-book', () => {
       ],
     ]);
     expect(doc.querySelector('.pictured img').getAttribute('title')).toMatch(
-      /^.+\. Lewis Psalter, fol\. \d+[rv]$/
+      /^.+\. (Lewis|Bute) Psalter, fol\. \d+[rv]?$/
     );
     // The text under a painted title has no second initial, and keeps the
     // number of its first verse. The Gloria Patri has its own, and so has a
