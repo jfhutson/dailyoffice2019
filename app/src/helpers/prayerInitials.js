@@ -11,6 +11,7 @@
 const PRAYERS = {
   exhortation: /^Dearly beloved, the Scripture/,
   confession: /^Almighty and most merciful Father/,
+  'compline-confession': /^Almighty God and Father, we confess to/,
   absolution: /^Almighty God, the Father of our Lord Jesus Christ/,
   pardon: /^Grant(, we beseech thee, merciful Lord,)? to (your|thy) faithful/,
   creed: /^I believe in God/,

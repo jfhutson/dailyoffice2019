@@ -1,6 +1,7 @@
 {
   "exhortation": {"letter": "D", "opens": "Psalm 15", "scene": "David with a monk and a priest holding books", "source": "Lewis Psalter, fol. 41r", "link": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a41r", "width": 356, "height": 320},
   "confession": {"letter": "A", "opens": "Psalm 119, verse 169", "scene": "A man carries a lamb on his shoulders", "source": "Lewis Psalter, fol. 154v", "link": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a154v", "width": 382, "height": 448},
+  "compline-confession": {"letter": "A", "opens": "Psalm 120", "scene": "David prays before an altar", "source": "Lewis Psalter, fol. 155r", "link": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a155r", "width": 345, "height": 320},
   "absolution": {"letter": "A", "opens": "Psalm 28", "scene": "Christ beside his open tomb", "source": "Lewis Psalter, fol. 53r", "link": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a53r", "width": 327, "height": 320},
   "pardon": {"letter": "G", "opens": "the Collect of the Annunciation", "scene": "Someone risen from the grave prays to the dove of the Holy Spirit", "source": "Ruskin Hours, fol. 92v", "link": "https://www.getty.edu/art/collection/object/105VE6", "width": 354, "height": 320},
   "creed": {"letter": "I", "opens": "Psalm 119, verse 89", "scene": "God raises a hand to the sun and moon", "source": "Lewis Psalter, fol. 150v", "link": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a150v", "width": 165, "height": 832},

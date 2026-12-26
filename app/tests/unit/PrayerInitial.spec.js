@@ -21,6 +21,10 @@ const OPENINGS = {
     'Dearly beloved, the Scripture teacheth us to acknowledge our many sins',
   ],
   confession: ['Almighty and most merciful Father,'],
+  'compline-confession': [
+    'Almighty God and Father, we confess to you,',
+    'Almighty God and Father, we confess to thee, ',
+  ],
   absolution: [
     'Almighty God, the Father of our Lord Jesus Christ, desires not the',
     'Almighty God, the Father of our Lord Jesus Christ, desireth not the',
@@ -244,7 +248,7 @@ describe('the letters of the prayers', () => {
       Object.values(psalmCrops).map(({ folio, page }) => [folio, page])
     );
     const cut = Object.entries(crops).filter(([, { page }]) => page);
-    expect(cut).toHaveLength(8);
+    expect(cut).toHaveLength(9);
     for (const [name, { page }] of cut) {
       const [, folio] = initials[name].link.split('#a');
       expect(pages.get(folio), name).toBe(page);
