@@ -285,8 +285,9 @@ function wait(ms, signal) {
 
 /*
   Download every office in the plan, a few at a time, retrying a failed one
-  twice. `render(item, data)` turns each answer into what the book keeps,
-  so a season's worth of API answers is never all in memory at once.
+  twice. If it still fails, there is no book, so no more are downloaded.
+  `render(item, data)` turns each answer into what the book keeps, so a
+  season's worth of API answers is never all in memory at once.
 */
 export async function downloadOffices({
   plan,
@@ -301,6 +302,7 @@ export async function downloadOffices({
   const results = new Array(plan.length);
   let next = 0;
   let done = 0;
+  let failed = false;
 
   async function fetchOne(item) {
     const url = officeUrl({
@@ -315,14 +317,14 @@ export async function downloadOffices({
         const response = await http.get(url, { signal });
         return response.data;
       } catch (error) {
-        if (signal?.aborted || attempt >= 2) throw error;
+        if (signal?.aborted || failed || attempt >= 2) throw error;
         await wait(1000 * (attempt + 1), signal);
       }
     }
   }
 
   async function worker() {
-    while (next < plan.length) {
+    while (next < plan.length && !failed) {
       if (signal?.aborted) {
         throw new window.DOMException('Cancelled', 'AbortError');
       }
@@ -334,12 +336,14 @@ export async function downloadOffices({
         data = await fetchOne(item);
       } catch (error) {
         if (signal?.aborted) throw error;
+        failed = true;
         const failure = new Error(
           `Couldn't download ${item.label} for ${longDate(item.date)}.`
         );
         failure.cause = error;
         throw failure;
       }
+      if (failed) return;
       results[index] = render(item, data);
       done += 1;
       onProgress(done, plan.length);
@@ -460,13 +464,14 @@ function lineClasses(line, base) {
 /*
   Reading and other HTML from the API, made safe and well-formed: no audio
   players, scripts, styles or data- attributes, and only elements an
-  e-reader understands.
+  e-reader understands. A link keeps only its words: some NABRE readings link
+  to notes and passages that aren't in the book, which makes it invalid.
 */
 function appendHtml(doc, parent, html, { dropCaps = false } = {}) {
   const clean = DOMPurify.sanitize(
     String(dropCaps ? markDropCap(html) : html || ''),
     {
-      FORBID_TAGS: ['iframe', 'script', 'style', 'audio', 'video', 'form'],
+      FORBID_TAGS: ['a', 'iframe', 'script', 'style', 'audio', 'video', 'form'],
       FORBID_ATTR: ['style', 'id'],
       ALLOW_DATA_ATTR: false,
     }
@@ -768,7 +773,6 @@ p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
 p.indent { margin-left: 1.2em; }
 p.space-before { margin-top: 0.8em; }
 p.versicle { margin-left: 5em; text-indent: -5em; }
-p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }
 p.versicle .who { display: inline-block; width: 5em; text-indent: 0; font-style: italic; font-size: 0.85em; }
 sup, .versenum, .verse-num { font-size: 0.6em; vertical-align: super; line-height: 0; }
 .spacer { height: 0.6em; }
@@ -781,6 +785,9 @@ span.sc { font-size: 0.78em; }
 .title-page .note { font-size: 0.85em; font-style: italic; margin-top: 2em; }
 nav ol { list-style-type: none; padding-left: 1em; }
 p.drop-cap { text-indent: 0; margin-left: 0; }
+/* A versicle that opens its set keeps its hanging indent, so a wrapped line
+   stays under the words, not under the speaker. */
+p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }
 p.drop-cap::first-line { font-variant: small-caps; }
 span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
 /* The initial that opens the preces is raised: it stands on the line and rises
