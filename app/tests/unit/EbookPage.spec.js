@@ -1,6 +1,6 @@
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
 import { strFromU8, unzipSync } from 'fflate';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'vuex';
 import Ebook from '../../src/views/Ebook.vue';
 import {
@@ -12,12 +12,16 @@ import { displayState } from '../../src/helpers/displayPreferences';
 import { calendarMonth } from './ebookCalendar';
 import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
 
-const { getMock, saveMock } = vi.hoisted(() => ({
+const { getMock, pictureMock, saveMock } = vi.hoisted(() => ({
+  pictureMock: vi.fn(),
   getMock: vi.fn(),
   saveMock: vi.fn().mockResolvedValue(),
 }));
 
 vi.mock('axios', () => ({ default: { get: getMock } }));
+vi.mock('@/helpers/ebookPictures', () => ({
+  pictureLoader: () => pictureMock,
+}));
 vi.mock('@/helpers/saveFile', () => ({ saveFile: saveMock }));
 vi.mock('@/helpers/storage', () => ({
   DynamicStorage: {
@@ -195,6 +199,71 @@ describe('my intercessions', () => {
       .find((fieldset) => fieldset.text().includes('Include my list'));
     expect(include.get('input').element.checked).toBe(false);
     removeIntercession(mom.id);
+  });
+});
+
+describe('the initials of the e-book', () => {
+  const PSALM = {
+    calendar_day: { primary_feast: 'A Feria' },
+    modules: [
+      {
+        name: 'Psalms',
+        lines: [
+          { content: 'Psalm 121', line_type: 'heading' },
+          { content: 'Levavi oculos', line_type: 'subheading' },
+          {
+            content: 'I will lift up my eyes unto the hills; *',
+            line_type: 'leader',
+            indented: 'hangingIndent',
+            preface: 1,
+          },
+        ],
+      },
+    ],
+  };
+
+  afterEach(() => {
+    Object.assign(displayState, { dropCaps: false, initialStyle: 'color' });
+    vi.useRealTimers();
+  });
+
+  it.each([
+    ['Off', false, 'color', null],
+    ['Color', true, 'color', 'psalm-initials/121.webp'],
+    ['Black and white', true, 'black', 'engraved-initials/121.webp'],
+  ])('follow the setting: %s', async (_, dropCaps, initialStyle, picture) => {
+    Object.assign(displayState, { dropCaps, initialStyle });
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 16, 12));
+    saveMock.mockClear();
+    pictureMock.mockReset();
+    pictureMock.mockImplementation(async () => ({
+      href: 'images/letter.jpg',
+      bytes: new Uint8Array([1]),
+      mediaType: 'image/jpeg',
+    }));
+    getMock.mockReset();
+    getMock.mockImplementation(async (url) =>
+      url.includes('/office/') ? { data: PSALM } : api(url)
+    );
+    const wrapper = mountPage();
+    await flushPromises();
+    await wrapper.find('form').trigger('submit');
+    await vi.waitFor(() => expect(wrapper.text()).toContain('is ready'), {
+      timeout: 4000,
+    });
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text().includes('Save e-book'))
+      .trigger('click');
+    const files = unzipSync(saveMock.mock.calls[0][0]);
+    const asked = [...new Set(pictureMock.mock.calls.flat())];
+    expect(asked).toEqual(picture ? [`/${picture}`] : []);
+    expect('OEBPS/images/letter.jpg' in files).toBe(Boolean(picture));
+    const black = 'span.initial { color: inherit; }';
+    expect(strFromU8(files['OEBPS/style.css']).includes(black)).toBe(
+      initialStyle === 'black'
+    );
   });
 });
 

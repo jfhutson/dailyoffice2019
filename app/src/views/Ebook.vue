@@ -155,9 +155,9 @@ import { displayState } from '@/helpers/displayPreferences';
 import { intercessions, isExpired } from '@/helpers/intercessions';
 import { loadOccasionalPrayers } from '@/helpers/occasionalPrayers';
 
-// With drop caps or the sign of the cross on, the book embeds the Lombardic
-// capitals and cross the app uses, and with drop caps the psalms' woodcut
-// initials, as TrueType, the one format Kindle takes.
+// With the Initials setting or the sign of the cross on, the book embeds the
+// Lombardic capitals and cross the app uses, and with initials the woodcut ones
+// too, as TrueType, the one format Kindle takes.
 async function loadFont(file) {
   try {
     const response = await window.fetch(
@@ -302,6 +302,9 @@ async function build() {
     withIntercessions.value && hasIntercessions.value
       ? intercessions.items.map((item) => ({ ...item }))
       : null;
+  // The Initials setting, one for the whole book
+  const { dropCaps } = displayState;
+  const blackInitials = displayState.initialStyle === 'black';
   try {
     await store.dispatch('initializeSettings');
     const settings = { ...(store.state.settings || {}) };
@@ -405,16 +408,15 @@ async function build() {
       },
       // Each day opens with its saints' pictures, embedded in the book.
       pictures: loadPicture,
-      // The painted initials of the psalms and canticles, with Initials on.
-      initials: displayState.dropCaps
-        ? (name) =>
-            loadPicture(
-              `${import.meta.env.BASE_URL}psalm-initials/${name}.webp`
-            )
+      // The pictures that open the texts, with Initials on.
+      initials: dropCaps
+        ? (file) => loadPicture(`${import.meta.env.BASE_URL}${file}`)
         : null,
+      blackInitials,
       render: (item, data) =>
         officePage(item, data, undefined, {
-          dropCaps: displayState.dropCaps,
+          dropCaps,
+          blackInitials,
           verseNumbers: displayState.verseNumbers,
           signOfTheCross: displayState.signOfTheCross,
           intercessions: bookIntercessions,
@@ -470,7 +472,7 @@ async function build() {
       redRubrics:
         displayState.rubricStyle === 'red' ||
         displayState.readingFont === 'blackletter',
-      blackInitials: displayState.initialStyle === 'black',
+      blackInitials,
     });
     book.value = {
       bytes,

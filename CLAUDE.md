@@ -63,10 +63,10 @@ For the fork:
 - Two more branches, both on the test site, start from earlier commits of `drop-caps`. `initials-beside-text` sets text
   beside the painted letters in the book view, and corrects two faults that `engraved-initials` still has: with the
   device's "reduce motion" setting, lines beside a woodcut or Lombardic letter stand too far right, and the book view
-  can leave out its last pages. `ebook-initials`, on `ebook`, gives e-books the woodcut and Lombardic letters.
-- E-books on `test-site` have the painted letters of the psalms and canticles too, added only there (3506b0f6b), but not
-  those of the prayers, nor the engravings. In black and white their initials are black letters from the two typefaces
-  (`blackInitials`).
+  can leave out its last pages. `ebook-initials`, on `ebook` and
+  `engraved-initials`, gives e-books the same initials as the pages, by the setting ("In e-books" in `app/README.md`).
+- E-books on `test-site` also have the sign of the cross. Where one comes before a word that a picture opens, it is moved
+  out of the text and stands before the picture (`markOpening` in `ebook.js`). That join is only there.
 - `test-site` shows every initial against the production API, because `app/src/helpers/dropCapFallback.js` (test-only
   code) guesses the server's flags. The feature branches need a local Django server for that.
 - Only `test-site` joins the initials with other features. If a merge conflicts there, keep the join. These merges show

@@ -25,8 +25,9 @@ import {
   markDropCap,
   officeDropCapLines,
   officeWoodcutLines,
-  withoutPaintedOpenings,
 } from '@/helpers/dropCap';
+import { markEngravedInitials } from '@/helpers/engravedInitials';
+import { textInitial } from '@/helpers/initialPictures';
 import {
   initialSize,
   markPaintedTitles,
@@ -37,6 +38,7 @@ import {
   guessedDropCapLines,
   serverMarksNoDropCaps,
 } from '@/helpers/dropCapFallback';
+import { markPrayerInitials } from '@/helpers/prayerInitials';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
@@ -336,46 +338,6 @@ async function dayPictures(item, data, load) {
   return pictures;
 }
 
-// The Latin title that a painted initial opens, on a line marked by
-// markPaintedTitles: { picture, title, initial }, or null.
-function paintedTitle(line) {
-  const { picture, title } = line.section || {
-    picture: line.picture,
-    title: line.content,
-  };
-  const initial = paintedInitial(picture, title);
-  return initial && { picture, title, initial };
-}
-
-/*
-  Fetch the painted initials of an office's psalms and canticles with
-  `load(name)`: a map from each one's name to what the book embeds. Those that
-  fail are left out, and their texts open with a woodcut.
-*/
-async function officeInitials(modules, load) {
-  const names = new Set(
-    (modules || [])
-      .flatMap((module) => markPaintedTitles(spokenLines(module)))
-      .map((line) => paintedTitle(line)?.picture)
-      .filter(Boolean)
-  );
-  const pictures = new Map();
-  await Promise.all(
-    [...names].map(async (name) => {
-      const picture = await load(name).catch(() => null);
-      if (picture) pictures.set(name, picture);
-    })
-  );
-  return pictures;
-}
-
-// Speaker lines are for the audio only.
-function spokenLines(module) {
-  return (module.lines || []).filter(
-    (line) => String(line.line_type || '').trim() !== 'speaker'
-  );
-}
-
 function wait(ms, signal) {
   return new Promise((resolve, reject) => {
     const timer = window.setTimeout(resolve, ms);
@@ -394,8 +356,9 @@ function wait(ms, signal) {
   optional `transform(item, data)` may first change an answer (and return
   it, or a promise of it), as the office page does after it loads. With
   `pictures(url)` (see ebookPictures.js), the first office of each day also
-  gets the day's saints' pictures, as `dayPictures`. With `initials(name)`,
-  each office gets its psalms' and canticles' painted initials, as `initials`.
+  gets the day's saints' pictures, as `dayPictures`. With `initials(file)`,
+  each office gets the pictures that open its texts, as `initials`: painted, or
+  with `blackInitials` engraved.
 */
 export async function downloadOffices({
   plan,
@@ -407,6 +370,7 @@ export async function downloadOffices({
   transform = null,
   pictures = null,
   initials = null,
+  blackInitials = false,
   onProgress = () => {},
   signal,
   concurrency = 4,
@@ -457,7 +421,11 @@ export async function downloadOffices({
         if (initials) {
           data = {
             ...data,
-            initials: await officeInitials(data?.modules, initials),
+            initials: await officeInitials(
+              data?.modules,
+              initials,
+              blackInitials
+            ),
           };
         }
       } catch (error) {
@@ -652,9 +620,13 @@ const VERSE_MARKERS = '.versenum, .chapternum, .verse-num, .vnumVis';
   unevenly. A verse or chapter number before it is left out, as in the app.
   So is a quotation mark, as printed books often do: the initial floats to
   the margin, which would leave the mark after it ("G“od").
-  A psalm's initial (drop-cap--woodcut) is a woodcut one.
+  A psalm's initial (drop-cap--woodcut) is a woodcut one. Where a picture
+  stands for the letter (drop-cap--pictured), the letter itself is left out:
+  it is the picture's alternative text.
 */
 export function setInitial(doc, p) {
+  const opensWith = (kind) =>
+    new RegExp(`\\bdrop-cap--${kind}\\b`).test(p.getAttribute('class') || '');
   p.querySelectorAll('.drop-cap-number, .drop-cap-quote').forEach((hidden) =>
     hidden.remove()
   );
@@ -677,16 +649,22 @@ export function setInitial(doc, p) {
     if (at === -1) continue;
     const rest = node.splitText(at);
     rest.splitText(1);
-    const woodcut = /\bdrop-cap--woodcut\b/.test(p.getAttribute('class') || '');
+    if (opensWith('pictured')) {
+      rest.remove();
+      return true;
+    }
     const initial = el(doc, 'span', {
-      className: woodcut ? 'initial woodcut' : 'initial',
+      className: opensWith('woodcut') ? 'initial woodcut' : 'initial',
       text: rest.data,
     });
     rest.replaceWith(initial);
     // Before a woodcut, the cross and the initial float as one, the cross
     // raised to the block's middle: as two floats side by side, e-readers
     // set the block lower than the first line.
-    if (woodcut && cross?.getAttribute('class') === 'cross leading') {
+    if (
+      opensWith('woodcut') &&
+      cross?.getAttribute('class') === 'cross leading'
+    ) {
       const set = el(doc, 'span', { className: 'initial-set' });
       initial.replaceWith(set);
       set.append(cross, initial);
@@ -730,9 +708,146 @@ function appendFeast(doc, parent, html) {
   parent.append(p);
 }
 
+// Speaker lines are for the audio only. Those that take the sign of the cross
+// are marked (helpers/signOfTheCross.js).
+function spokenLines(module) {
+  return markCrossLines(
+    (module.lines || []).filter(
+      (line) => String(line.line_type || '').trim() !== 'speaker'
+    ),
+    module.name
+  );
+}
+
+// The lines of a module that open a text, as in the app (helpers/dropCap.js).
+function openingLines(lines, module, modules) {
+  const opening = officeDropCapLines(lines, module, modules);
+  // TEST SITE ONLY (helpers/dropCapFallback.js).
+  if (!serverMarksNoDropCaps(modules)) return opening;
+  return new Set([...opening, ...guessedDropCapLines(lines, module?.name)]);
+}
+
+/*
+  The picture that a line brings, or null: it stands for the first letter of
+  the text there, or for that of the Latin `title` (markPaintedTitles).
+*/
+function linePicture(line, black) {
+  if (line.initial) return textInitial(line.initial, black);
+  const { picture, title } = line.section || {
+    picture: line.picture,
+    title: line.content,
+  };
+  const initial = paintedInitial(picture, title);
+  if (!initial) return null;
+  const { letter, width, height, scene, folio } = initial;
+  return {
+    letter,
+    width,
+    height,
+    title,
+    file: `psalm-initials/${picture}.webp`,
+    size: initialSize(initial),
+    about: `${scene}. Lewis Psalter, fol. ${folio}`,
+  };
+}
+
+// markPaintedTitles, for the pictures that the book has. A title without its
+// picture stays as it was, and its text opens with a letter.
+function withPaintedTitles(lines, has) {
+  let painted = false;
+  return markPaintedTitles(lines).map((line, index) => {
+    const picture = linePicture(line);
+    if (picture) painted = has(picture.file);
+    return painted ? line : lines[index];
+  });
+}
+
+/*
+  Mark the lines beside a picture that opens a text at its first words, as
+  markPaintedTitles does under a title: the text's own, up to the next text,
+  title or rubric. Of the Great Litany that is the first petition.
+*/
+function withTextBeside(lines, openings) {
+  let after = -1; // how many lines after the picture, or -1 for no picture
+  return lines.map((line, index) => {
+    if (line.initial) {
+      after = 0;
+    } else if (after >= 0) {
+      const goesOn =
+        ['leader', 'reader', 'congregation'].includes(line.line_type) &&
+        !openings.has(index) &&
+        !(line.extra_space_before && after > 0);
+      after = goesOn ? after + 1 : -1;
+    }
+    return after >= 0 ? { ...line, beside: 'text' } : line;
+  });
+}
+
+/*
+  The initials of an office (the Display option), as OfficeLines.vue has them.
+  Each module comes back with its lines and, by their indexes, the `pictures`
+  that open some of its texts, the `openings`, where another text starts with a
+  letter from a typeface, and the `woodcuts`, the openings that take a woodcut
+  and not a Lombardic capital. In color the pictures are painted, and stand at
+  a psalm's or canticle's Latin title or at a prayer's first words. In black
+  and white they are engraved, and stand at the first words of all of these.
+  `has(file)` says whether the book has a picture; a text without its picture
+  opens with a letter.
+*/
+function markInitials(modules, black, has = () => true) {
+  const shown = (modules || []).map((module) => {
+    const spoken = spokenLines(module);
+    const lines = black ? spoken : withPaintedTitles(spoken, has);
+    const openings = openingLines(lines, module, modules);
+    // Beside a title's picture the text has no initial of its own.
+    lines.forEach((line, index) => {
+      if (line.beside === 'text') openings.delete(index);
+    });
+    return { name: module.name, lines, openings };
+  });
+  const woodcuts = officeWoodcutLines(shown);
+  const markPictures = black ? markEngravedInitials : markPrayerInitials;
+  return shown.map(({ lines, openings }, at) => {
+    const marked = withTextBeside(
+      markPictures({ lines, dropCaps: openings }).lines.map((line, index) =>
+        line.initial && has(linePicture(line, black).file) ? line : lines[index]
+      ),
+      openings
+    );
+    const pictures = marked.map((line) =>
+      line.beside === 'text' ? linePicture(line, black) : null
+    );
+    pictures.forEach((picture, index) => {
+      if (picture) openings.delete(index);
+    });
+    return { lines: marked, pictures, openings, woodcuts: woodcuts[at] };
+  });
+}
+
+/*
+  Fetch the pictures that open an office's texts, with `load(file)`: a map from
+  each one's file to what the book embeds, without those that fail.
+*/
+async function officeInitials(modules, load, black) {
+  const files = new Set(
+    markInitials(modules, black)
+      .flatMap(({ pictures }) => pictures)
+      .filter(Boolean)
+      .map(({ file }) => file)
+  );
+  const fetched = new Map();
+  await Promise.all(
+    [...files].map(async (file) => {
+      const image = await load(file).catch(() => null);
+      if (image) fetched.set(file, image);
+    })
+  );
+  return fetched;
+}
+
 /*
   Append an office's lines to `body`, as OfficeLines.vue draws them. Returns
-  the painted initials used, for the book to embed.
+  the pictures used, for the book to embed.
 */
 export function appendLines(
   doc,
@@ -740,6 +855,10 @@ export function appendLines(
   modules,
   {
     dropCaps = false,
+    // With drop caps: whether they are the black ones, and the pictures that
+    // were fetched (officeInitials).
+    blackInitials = false,
+    initials = new Map(),
     verseNumbers = true,
     signOfTheCross = false,
     // The reader's own intercessions due in this office (see
@@ -747,8 +866,6 @@ export function appendLines(
     myIntercessions = [],
     // Link to the Occasional Prayers at the back of the book, above them.
     occasionalPrayers = false,
-    // The painted initials fetched (officeInitials), with drop caps on.
-    initials = new Map(),
   } = {}
 ) {
   const place =
@@ -761,32 +878,23 @@ export function appendLines(
       appendMyIntercessions(doc, body, myIntercessions);
     }
   };
-  const shown = (modules || []).map((module) => {
-    const spoken = markCrossLines(spokenLines(module), module.name);
-    const lines = dropCaps ? withPaintedTitles(spoken, initials) : spoken;
-    return {
-      name: module.name,
-      lines,
-      openings: dropCaps
-        ? withoutPaintedOpenings(openingLines(lines, module, modules), lines)
-        : null,
-    };
-  });
-  // The openings that take a woodcut initial, as in the app.
-  const woodcuts = dropCaps ? officeWoodcutLines(shown) : [];
+  const shown = dropCaps
+    ? markInitials(modules, blackInitials, (file) => initials.has(file))
+    : (modules || []).map((module) => ({ lines: spokenLines(module) }));
   const used = new Set();
-  // Where the lines go: the page, or the block beside a painted initial.
+  // Where the lines go: the page, or the block beside a picture.
   let into = body;
-  shown.forEach(({ lines, openings: opening }, at) => {
+  shown.forEach(({ lines, pictures, openings, woodcuts }, at) => {
     lines.forEach((line, index) => {
-      const painted = line.beside === 'text' ? paintedTitle(line) : null;
-      if (painted) {
-        const picture = initials.get(painted.picture);
-        used.add(picture);
-        into = appendPainted(doc, body, painted, picture, line.line_type);
+      const picture = pictures?.[index];
+      if (picture) {
+        const image = initials.get(picture.file);
+        used.add(image);
+        into = appendPictured(doc, body, picture, image, line);
       } else if (line.beside !== 'text') {
         into = body;
       }
+      const titled = Boolean(picture?.title);
       const start = into.childNodes.length;
       const type = String(line.line_type || 'congregation').trim();
       // The Display option "Sign of the cross" (helpers/signOfTheCross.js).
@@ -798,10 +906,10 @@ export function appendLines(
         case 'audio':
           break;
         case 'heading':
-          if (!painted) into.append(el(doc, 'h2', { text: content }));
+          if (!titled) into.append(el(doc, 'h2', { text: content }));
           break;
         case 'subheading':
-          if (painted && !line.section) break;
+          if (titled && !line.section) break;
           into.append(
             el(doc, 'h3', {
               className: line.psalm_section ? 'psalm-section' : undefined,
@@ -872,8 +980,10 @@ export function appendLines(
           into.append(p);
         }
       }
-      if (opening?.has(index)) {
-        markOpening(doc, into, start, woodcuts[at].has(index));
+      if (picture && !titled) {
+        markOpening(doc, into, start, 'pictured');
+      } else if (openings?.has(index)) {
+        markOpening(doc, into, start, woodcuts.has(index) ? 'woodcut' : null);
       }
       if (at === place.module && index === place.line) {
         appendIntercessions();
@@ -884,73 +994,8 @@ export function appendLines(
     }
   });
   keepWoodcutsWithText(doc, body);
-  body.querySelectorAll('div.painted').forEach((block) => {
-    keepPaintedWithText(doc, block);
-    // What follows the text stands below the picture.
-    block.nextElementSibling?.classList.add('after-painted');
-  });
+  keepPicturesWithText(doc, body);
   return [...used];
-}
-
-// markPaintedTitles, for the initials that were fetched. Without its picture
-// a text opens with a woodcut, so its lines are left as they are.
-function withPaintedTitles(lines, initials) {
-  let fetched = false;
-  return markPaintedTitles(lines).map((line, index) => {
-    const painted = paintedTitle(line);
-    if (painted) fetched = initials.has(painted.picture);
-    return fetched ? line : lines[index];
-  });
-}
-
-// A square initial's height, in em: a title and about three lines of text.
-const PAINTED_EM = 6.5;
-
-/*
-  The block for a psalm or canticle that a painted initial opens: the picture,
-  floated, and the rest of the Latin title. The text is added to it.
-*/
-function appendPainted(doc, body, { title, initial }, picture, type) {
-  const canticle = type === 'heading';
-  const block = el(doc, 'div', {
-    className: canticle ? 'painted painted-canticle' : 'painted',
-  });
-  const { letter, scene, folio, width, height } = initial;
-  const em = initialSize(initial) * PAINTED_EM;
-  const frame = el(doc, 'div', { className: 'painted-initial' });
-  frame.setAttribute('style', `width: ${((em * width) / height).toFixed(2)}em`);
-  const img = el(doc, 'img');
-  img.setAttribute('src', `../${picture.href}`);
-  img.setAttribute('alt', letter);
-  img.setAttribute('title', `${scene}. Lewis Psalter, fol. ${folio}`);
-  frame.append(img);
-  const words = el(doc, canticle ? 'h2' : 'h3', { text: title.slice(1) });
-  block.append(frame, words);
-  block.setAttribute('data-lines', Math.ceil(em / LINE_EM));
-  body.append(block);
-  return block;
-}
-
-/*
-  A painted initial is kept on one page with the text beside it, for the
-  reason that a woodcut is: enough lines to reach the picture's foot, on the
-  guess that a line there holds BESIDE_CHARS letters.
-*/
-const LINE_EM = 1.55;
-const BESIDE_CHARS = 36;
-
-function keepPaintedWithText(doc, block) {
-  let room = Number(block.getAttribute('data-lines'));
-  block.removeAttribute('data-lines');
-  const keep = el(doc, 'div', { className: 'painted-keep' });
-  while (block.firstChild && room > 0) {
-    const node = block.firstChild;
-    if (!node.classList.contains('painted-initial')) {
-      room -= Math.ceil(node.textContent.trim().length / BESIDE_CHARS);
-    }
-    keep.append(node);
-  }
-  block.prepend(keep);
 }
 
 // The offices and the Occasional Prayers are in the same folder.
@@ -979,35 +1024,89 @@ function appendMyIntercessions(doc, body, items) {
   body.append(section);
 }
 
-/*
-  A woodcut initial floats three lines deep. Near the foot of a page an
-  e-reader moves a float that does not fit to the next page and leaves the
-  text where it was, so the initial lands below the words it opens. A short
-  opening (a psalm verse) is kept on one page with the lines that follow it,
-  enough to run beside the initial; a long one (a reading's paragraph) keeps
-  its own first three lines together (orphans, in the style sheet).
-*/
-const WOODCUT_KEEP_CHARS = 160;
+// The height of a square picture, in em, and that of the tallest. WebKit moves
+// a picture that does not fit to the next page before it measures its block,
+// and counts the space that it skipped. With a picture taller than about half a
+// page the block then seems longer than a page, and WebKit parts the picture
+// from its words.
+const PICTURE_EM = 6.5;
+const TALLEST_EM = 12;
 
-function keepWoodcutsWithText(doc, root) {
-  root.querySelectorAll('p.drop-cap--woodcut').forEach((p) => {
-    if (p.parentElement?.classList.contains('woodcut-keep')) return;
-    let length = p.textContent.trim().length;
-    const kept = [];
-    for (
-      let next = p.nextElementSibling;
-      next && length < WOODCUT_KEEP_CHARS && kept.length < 3;
-      next = next.nextElementSibling
-    ) {
-      if (next.nodeName.toLowerCase() !== 'p') break;
-      if (/\bdrop-cap\b/.test(next.getAttribute('class') || '')) break;
-      kept.push(next);
-      length += next.textContent.trim().length;
-    }
-    if (!kept.length) return;
-    const keep = el(doc, 'div', { className: 'woodcut-keep' });
-    p.replaceWith(keep);
-    keep.append(p, ...kept);
+/*
+  The block for a text that a picture opens: the picture, floated, and the rest
+  of the Latin title if it stands there. The lines of the text are added to it.
+*/
+function appendPictured(doc, body, picture, image, line) {
+  const { letter, title, about, size, width, height } = picture;
+  const em = Math.min(size * PICTURE_EM, TALLEST_EM);
+  const canticle = Boolean(title) && line.line_type === 'heading';
+  const block = el(doc, 'div', {
+    className: [
+      'pictured',
+      ...(title || line.indented ? ['pictured-verses'] : []),
+      ...(canticle ? ['pictured-canticle'] : []),
+    ].join(' '),
+  });
+  const frame = el(doc, 'div', { className: 'picture-initial' });
+  frame.setAttribute('style', `width: ${((em * width) / height).toFixed(2)}em`);
+  const img = el(doc, 'img');
+  img.setAttribute('src', `../${image.href}`);
+  img.setAttribute('alt', letter);
+  img.setAttribute('title', about);
+  frame.append(img);
+  block.append(frame);
+  if (title) {
+    block.append(el(doc, canticle ? 'h2' : 'h3', { text: title.slice(1) }));
+  }
+  block.setAttribute('data-em', em);
+  body.append(block);
+  return block;
+}
+
+/*
+  An initial more than two lines deep floats beside its text. Near the foot of a
+  page an e-reader moves a float that does not fit to the next page and leaves
+  the text where it was, so the initial lands below the words it opens. So the
+  initial is kept on one page with enough of its lines to reach its foot, and
+  with the headings above it, in a block that does not break. The block ends
+  below the initial, even if a line there holds more than BESIDE_CHARS letters
+  and the lines turn out too few.
+*/
+const LINE_EM = 1.55;
+const BESIDE_CHARS = 60;
+
+const linesOf = (node) =>
+  Math.ceil(node.textContent.trim().length / BESIDE_CHARS);
+
+// The block for `first`, put in its place, with the headings and rubrics right
+// above it. What else it is to hold is appended to it.
+function openingBlock(doc, first) {
+  const opening = el(doc, 'div', { className: 'opening' });
+  first.replaceWith(opening);
+  opening.append(first);
+  while (opening.previousElementSibling?.matches('h2, h3, p.rubric')) {
+    opening.prepend(opening.previousElementSibling);
+  }
+  return opening;
+}
+
+const openingFoot = (doc) => el(doc, 'div', { className: 'opening-foot' });
+
+// A second, shorter block inside this one for narrow screens is no help: WebKit
+// misplaces the pictures in it while they load.
+function keepPicturesWithText(doc, root) {
+  root.querySelectorAll('div.pictured').forEach((block) => {
+    let room = Math.ceil(block.getAttribute('data-em') / LINE_EM);
+    block.removeAttribute('data-em');
+    const [, ...lines] = block.children;
+    const beside = lines.findIndex((node) => {
+      room -= linesOf(node);
+      return room <= 0;
+    });
+    // The rest of the text follows the block.
+    if (beside !== -1) block.after(...lines.slice(beside + 1));
+    block.append(openingFoot(doc));
+    openingBlock(doc, block);
   });
 }
 
@@ -1021,24 +1120,45 @@ function signedText(doc, text) {
     ]);
 }
 
-// The lines of a module that open a text, as in the app (helpers/dropCap.js).
-function openingLines(lines, module, modules) {
-  const opening = officeDropCapLines(lines, module, modules);
-  // TEST SITE ONLY (helpers/dropCapFallback.js).
-  if (!serverMarksNoDropCaps(modules)) return opening;
-  return new Set([...opening, ...guessedDropCapLines(lines, module?.name)]);
+// A woodcut is three lines tall and a little more. A long paragraph keeps its
+// own first lines together instead (orphans, in the style sheet).
+const WOODCUT_LINES = 4;
+const LONG_PARAGRAPH = 300;
+
+function keepWoodcutsWithText(doc, root) {
+  root.querySelectorAll('p.drop-cap--woodcut').forEach((p) => {
+    if (p.textContent.trim().length > LONG_PARAGRAPH) return;
+    const opening = openingBlock(doc, p);
+    let room = WOODCUT_LINES - linesOf(p);
+    while (room > 0) {
+      const next = opening.nextElementSibling;
+      if (!next?.matches('p:not(.drop-cap):not(.rubric)')) break;
+      room -= linesOf(next);
+      opening.append(next);
+    }
+    opening.append(openingFoot(doc));
+  });
 }
 
-function markOpening(doc, body, start, woodcut = false) {
-  const p = Array.from(body.childNodes)
+// Set the initial of the text that starts at node `start` of `parent`: of the
+// `kind` 'woodcut' or 'pictured', or else a Lombardic one.
+function markOpening(doc, parent, start, kind = null) {
+  const p = Array.from(parent.childNodes)
     .slice(start)
     .find((node) => node.nodeName?.toLowerCase() === 'p');
   if (!p) return;
-  // A psalm's opening verse number gives way to the initial.
-  p.querySelectorAll(':scope > sup').forEach((sup) => sup.remove());
-  const classes = woodcut ? 'drop-cap drop-cap--woodcut' : 'drop-cap';
+  // A psalm's opening verse number, and the space after it, give way to the
+  // initial.
+  p.querySelectorAll(':scope > sup').forEach((sup) => {
+    sup.nextSibling?.remove();
+    sup.remove();
+  });
+  const classes = kind ? `drop-cap drop-cap--${kind}` : 'drop-cap';
   p.setAttribute('class', `${p.getAttribute('class') || ''} ${classes}`.trim());
   setInitial(doc, p);
+  // A cross before the first word stands before its picture, as in the app.
+  const cross = kind === 'pictured' && p.querySelector('.cross.leading');
+  if (cross) parent.prepend(cross);
 }
 
 /** One office of one day, as an XHTML file of the book. */
@@ -1048,6 +1168,7 @@ export function officePage(
   lang = 'en',
   {
     dropCaps = false,
+    blackInitials = false,
     verseNumbers = true,
     signOfTheCross = false,
     // The reader's list (helpers/intercessions.js), or none: each page shows
@@ -1083,6 +1204,7 @@ export function officePage(
     : [];
   const initials = appendLines(doc, body, data?.modules, {
     dropCaps,
+    blackInitials,
     initials: data?.initials,
     verseNumbers,
     signOfTheCross,
@@ -1238,9 +1360,7 @@ span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif;
 span.initial-set { float: left; line-height: 0; margin: 1.03em 0.885em 0 0; }
 span.initial-set span.initial.woodcut { float: none; margin: 0; }
 p.drop-cap span.initial-set span.cross.leading { float: none; margin: 0 0.25em 0 0; line-height: 0; position: relative; top: -1.7em; }
-/* The woodcut stays on the page with the words beside it (keepWoodcutsWithText). */
-div.woodcut-keep { page-break-inside: avoid; break-inside: avoid; }
-p.drop-cap--woodcut { orphans: 3; }
+.drop-cap--woodcut { orphans: 4; }
 `;
 
 const STYLE = `
@@ -1296,20 +1416,6 @@ p.versicle span.who { font-family: serif; font-variant: normal; font-weight: nor
 span.cross { color: #a3201d; font-weight: normal; font-style: normal; font-variant: normal; }
 /* A cross before an initial is centered on the initial's height. */
 p.drop-cap span.cross.leading { float: left; margin: 0.3em 0.25em 0 0; }
-/* A psalm or canticle beside its painted initial. The picture's right margin
-   is a gap and the lines' hanging indent (1.2em), which a float would
-   otherwise swallow: a verse's first line hangs back into the margin. */
-.painted, .after-painted { clear: left; }
-.painted { margin-top: 0.4em; }
-.painted-canticle { margin-top: 1.6em; }
-.painted-keep { page-break-inside: avoid; break-inside: avoid; }
-.painted-initial { float: left; max-width: 45%; margin: 0.3em 1.8em 0 0; line-height: 0; }
-.painted-initial img { width: 100%; height: auto; }
-.painted h2, .painted h3 { text-align: left; margin: 0 0 0.2em 1.2em; text-indent: -1.2em; }
-/* Beside the picture every line starts at the same place. */
-.painted-keep p { margin-left: 1.2em; text-indent: -1.2em; }
-.painted-keep p.indent { text-indent: 0; }
-.painted-keep p.rubric { margin-left: 1.41em; text-indent: -1.41em; }
 .day-saints { margin: 0 0 1.4em; padding-bottom: 0.8em; border-bottom: 1px solid #999; }
 .day-saints .saint { margin: 0 0 1em; text-align: center; page-break-inside: avoid; }
 .saint-pictures { text-align: center; }
@@ -1332,6 +1438,30 @@ p.occasional-prayers-link { margin: 0.6em 0; }
 .prayer-sections { list-style-type: none; margin: 0 0 1.5em; padding: 0; }
 .prayer-sections li { margin: 0 0 0.4em; }
 p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; }
+/* The lines beside an initial stay with it: these are the Lombardic two. */
+.drop-cap { orphans: 2; }
+/* A woodcut or picture on one page with its headings and the text beside it
+   (openingBlock). Margins don't collapse past its foot, so its lines have
+   theirs above them only. */
+.opening { clear: left; page-break-inside: avoid; break-inside: avoid; }
+.opening-foot { clear: left; }
+.opening p { margin-bottom: 0; }
+/* Beside a woodcut the lines start where the first one does. */
+.opening p.hanging-indent { margin-left: 0; text-indent: 0; }
+.picture-initial { float: left; max-width: 45%; margin: 0.3em 0.6em 0 0; line-height: 0; }
+.picture-initial img { width: 100%; height: auto; }
+/* Beside verses the picture's right margin is a gap and the lines' hanging
+   indent (1.2em), which a float would otherwise swallow: a verse's first line
+   hangs back into it. */
+.pictured { margin-top: 0.4em; }
+/* A cross before a picture stands at its middle. */
+.pictured > span.cross.leading { float: left; margin: 2.8em 0.25em 0 0; }
+.pictured-canticle { margin-top: 1.6em; }
+.pictured-verses .picture-initial { margin-right: 1.8em; }
+.pictured-verses p, .pictured-verses p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
+.pictured-verses p.indent { text-indent: 0; }
+.pictured-verses p.rubric { margin-left: 1.41em; text-indent: -1.41em; }
+.pictured h2, .pictured h3 { text-align: left; margin: 0 0 0.2em 1.2em; text-indent: -1.2em; }
 `;
 
 /*
@@ -1347,7 +1477,7 @@ sup, .versenum, .chapternum, .verse-num, .vnumVis { color: #a3201d; }
 `;
 
 /* The Display option "Initials", in black and white: the woodcuts and capitals
-   in the color of the text. The app's engravings aren't in the book. */
+   in the color of the text. */
 const BLACK_INITIALS = `/* Black initials */
 span.initial { color: inherit; }
 `;
@@ -1643,7 +1773,7 @@ export function buildEpub({
   const lang = LANGUAGE_CODES[language] || 'en';
   const id = uuid();
   const modified = now.toISOString().replace(/\.\d{3}Z$/, 'Z');
-  // The day's pictures, each once, however many pages show it.
+  // The pictures, each once, however many pages show it.
   const images = [
     ...new Map(
       pages

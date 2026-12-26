@@ -54,7 +54,7 @@ test('makes and downloads a valid e-book', async ({ page }, testInfo) => {
 
   // Psalm 134 opens with its painted initial.
   const psalms = Object.entries(files).find(([, content]) =>
-    strFromU8(content).includes('class="painted"')
+    strFromU8(content).includes('class="pictured pictured-verses"')
   );
   const initial = strFromU8(psalms[1]).match(/src="\.\.\/([^"]+)" alt="E"/);
   expect(Object.keys(files)).toContain(`OEBPS/${initial[1]}`);
