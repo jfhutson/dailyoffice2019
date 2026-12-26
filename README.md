@@ -106,7 +106,7 @@ Open on the production repository since December 16 to 23. Anything pushed to on
 | [#361](https://github.com/blocher/dailyoffice2019/pull/361) | `biography-links` | Links to biographies in Commemoration Info |
 | [#364](https://github.com/blocher/dailyoffice2019/pull/364) | `family-psalms-translation` | Family Prayer uses the Psalms Translation setting |
 
-The branch [`all-together`](https://github.com/jfhutson/dailyoffice2019/tree/all-together) holds the eleven merged and tested together, and the description of [#344](https://github.com/blocher/dailyoffice2019/pull/344) gives an order for merging them. It doesn't have the newest change to [#347](https://github.com/blocher/dailyoffice2019/pull/347) yet, the year under the season on the e-book's cover.
+The branch [`all-together`](https://github.com/jfhutson/dailyoffice2019/tree/all-together) holds the eleven merged and tested together, and the description of [#344](https://github.com/blocher/dailyoffice2019/pull/344) gives an order for merging them.
 
 ## 7. Not for sending
 
