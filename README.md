@@ -79,7 +79,6 @@ Each of these builds on one of the eleven, so it can only be sent after that one
 | [`engraved-initials`](https://github.com/jfhutson/dailyoffice2019/compare/prayer-initials...engraved-initials) | Initials in black and white or in color, by choice: in black and white, scenes engraved for a Prayer Book of 1843 | [#346](https://github.com/blocher/dailyoffice2019/pull/346), `prayer-initials` | Yes | Ready |
 | [`initials-beside-text`](https://github.com/jfhutson/dailyoffice2019/compare/drop-caps...initials-beside-text) | Sets titles and text beside their painted initials in the book view | [#346](https://github.com/blocher/dailyoffice2019/pull/346) | Yes | Ready |
 | [`ebook-initials`](https://github.com/jfhutson/dailyoffice2019/compare/ebook...ebook-initials) | The initials in the e-book ([fork issue 32](https://github.com/jfhutson/dailyoffice2019/issues/32)) | [#346](https://github.com/blocher/dailyoffice2019/pull/346), [#347](https://github.com/blocher/dailyoffice2019/pull/347) | Yes | Ready |
-| [`ebook-cover-lines`](https://github.com/jfhutson/dailyoffice2019/compare/ebook...ebook-cover-lines) | The year under the season on the e-book's cover | [#347](https://github.com/blocher/dailyoffice2019/pull/347) | No | Ready |
 | [`ebook-red-text`](https://github.com/jfhutson/dailyoffice2019/compare/ebook...ebook-red-text) | Red rubrics in the e-book | [#347](https://github.com/blocher/dailyoffice2019/pull/347), `red-text` | Yes | Ready |
 | [`occasional-prayers`](https://github.com/jfhutson/dailyoffice2019/compare/intercessions...occasional-prayers) | An Occasional Prayers page, linked from the office | [#353](https://github.com/blocher/dailyoffice2019/pull/353) | Yes | Ready |
 | [`prayermate-import`](https://github.com/jfhutson/dailyoffice2019/compare/intercessions...prayermate-import) | Brings prayers from PrayerMate into My intercessions | [#353](https://github.com/blocher/dailyoffice2019/pull/353) | No | Ready |
@@ -107,11 +106,11 @@ Open on the production repository since December 16 to 23. Anything pushed to on
 | [#361](https://github.com/blocher/dailyoffice2019/pull/361) | `biography-links` | Links to biographies in Commemoration Info |
 | [#364](https://github.com/blocher/dailyoffice2019/pull/364) | `family-psalms-translation` | Family Prayer uses the Psalms Translation setting |
 
-The branch [`all-together`](https://github.com/jfhutson/dailyoffice2019/tree/all-together) holds the eleven merged and tested together, and the description of [#344](https://github.com/blocher/dailyoffice2019/pull/344) gives an order for merging them.
+The branch [`all-together`](https://github.com/jfhutson/dailyoffice2019/tree/all-together) holds the eleven merged and tested together, and the description of [#344](https://github.com/blocher/dailyoffice2019/pull/344) gives an order for merging them. It doesn't have the newest change to [#347](https://github.com/blocher/dailyoffice2019/pull/347) yet, the year under the season on the e-book's cover.
 
 ## 7. Not for sending
 
-- **Replaced by a newer branch:** `psalm-initials` (it is part of [#346](https://github.com/blocher/dailyoffice2019/pull/346)), `ebook-woodcut-initials` (by `ebook-initials`), `incorporate-chant` (by `office-chant`).
+- **Replaced by a newer branch:** `psalm-initials` (it is part of [#346](https://github.com/blocher/dailyoffice2019/pull/346)), `ebook-cover-lines` (it is part of [#347](https://github.com/blocher/dailyoffice2019/pull/347)), `ebook-woodcut-initials` (by `ebook-initials`), `incorporate-chant` (by `office-chant`).
 - **Only for the fork:** `test-site`, `all-together`, every branch whose name ends in `-test-site`, `test-site-patristic-readings`, `backup/master-2026-12-22`, `gh-pages`, `pr-screenshots`, `tmp-prayer-reminders-ci`, `upstream-backlog` (this one).
 
 ## What has to be done on the production server
