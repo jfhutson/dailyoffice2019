@@ -1,8 +1,8 @@
 <!--
-  A letter from an old Book of Common Prayer, beside the text that it opens
-  there, with a link to its page. In color, it opens a prayer in the book that
-  Owen Jones decorated (London: John Murray, 1845; helpers/prayerInitials.js);
-  in black and white, a psalm, canticle or prayer in the Illustrated Book of
+  A letter from an old book, with a scene that suits the text beside it, and
+  with a link to its page. In color, it opens a prayer and is painted, like
+  the letters of the psalms (helpers/prayerInitials.js); in black and white,
+  it opens a psalm, canticle or prayer, as it does in the Illustrated Book of
   Common Prayer (New York: H. W. Hewet, 1843; helpers/engravedInitials.js).
   It stands right before the text's paragraph, whose own first letter is then
   not drawn (book.css). The paragraph keeps that letter, for screen readers
@@ -18,14 +18,14 @@
       'prayer-initial--tall': size > 1.4,
       'prayer-initial--engraved': engraved,
     }"
-    :href="`https://archive.org/details/${book}/page/n${initial.leaf}/mode/1up`"
+    :href="place.link"
     :title="about"
     target="_blank"
     rel="noopener"
     ><img
       class="prayer-initial__picture"
       :style="{ '--size': size }"
-      :src="source"
+      :src="picture"
       :width="initial.width"
       :height="initial.height"
       :alt="about"
@@ -39,16 +39,13 @@ import engravedInitials from '@/data/engravedInitials.json';
 import prayerInitials from '@/data/prayerInitials.json';
 import { displayState } from '@/helpers/displayPreferences';
 
-// The books, by their scans at the Internet Archive
+// The books of the engravings, by their scans at the Internet Archive
 const BOOKS = {
-  bookofcommonpray00chur_1: 'Owen Jones’s Prayer Book, 1845',
   illustratedbooko00prot: 'Illustrated Book of Common Prayer, 1843',
   // For the Magnificat, which the book of 1843 doesn't have
   prayerbookofedwa00chur: 'Prayer Book of King Edward VII, 1903',
 };
-// The height of a square letter's picture. The others keep the size that they
-// have beside it in the book, but for Owen Jones's I of the Creed: its size is
-// what makes it reach, as there, to "the living and the dead".
+// The height of a square letter's picture; the others are larger or smaller.
 const SQUARE = 320;
 
 const props = defineProps({
@@ -66,22 +63,26 @@ watch([() => props.line.initial, engraved], () => {
 const initial = computed(
   () => (engraved.value ? engravedInitials : prayerInitials)[props.line.initial]
 );
-const book = computed(
-  () =>
-    initial.value.book ||
-    (engraved.value ? 'illustratedbooko00prot' : 'bookofcommonpray00chur_1')
-);
-// The tooltip, and what screen readers call the link
-const about = computed(() => {
-  const { letter, opens, scene, page } = initial.value;
-  const shows = scene ? `: ${scene}` : '';
-  return `Initial ${letter} of ${opens}${shows}. ${BOOKS[book.value]}, p. ${page}`;
+// The page that the letter comes from. The painted ones are from several
+// manuscripts, and say so themselves.
+const place = computed(() => {
+  if (!engraved.value) return initial.value;
+  const { book = 'illustratedbooko00prot', page, leaf } = initial.value;
+  return {
+    source: `${BOOKS[book]}, p. ${page}`,
+    link: `https://archive.org/details/${book}/page/n${leaf}/mode/1up`,
+  };
 });
-const size = computed(
-  () => initial.value.size || initial.value.height / SQUARE
-);
-const source = computed(() => {
-  const folder = engraved.value ? 'engraved-initials' : 'prayer-initials';
+// The tooltip, and what screen readers call the link: what the letter opens
+// in its book, which for a painted one is another text, and what it shows.
+const about = computed(() => {
+  const { letter, opens, scene } = initial.value;
+  const name = opens ? `Initial ${letter} of ${opens}` : `Initial ${letter}`;
+  return `${name}: ${scene}. ${place.value.source}`;
+});
+const size = computed(() => initial.value.height / SQUARE);
+const picture = computed(() => {
+  const folder = engraved.value ? 'engraved-initials' : 'painted-prayers';
   return `${import.meta.env.BASE_URL}${folder}/${props.line.initial}.webp`;
 });
 </script>

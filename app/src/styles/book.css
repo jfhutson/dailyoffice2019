@@ -406,10 +406,9 @@
   }
 }
 
-/* A letter from an old Prayer Book (PrayerInitial.vue). A square one is as
-   tall as four lines of text, from the top of the first line's letters to the
-   foot of the fourth's, or five for an engraving, which shows more; on a
-   phone, a little less. */
+/* A letter from an old book, painted or engraved (PrayerInitial.vue). A square
+   one is as tall as five lines of text, from the top of the first line's
+   letters to the foot of the fifth's; on a phone, a little less. */
 :is(#main, .book) .prayer-initial {
   float: left;
   margin: 0.4em 0.6em 0.25em 0;
@@ -429,10 +428,6 @@
 :is(#main, .book) .prayer-initial__picture {
   display: block;
   width: auto;
-  height: calc(var(--size) * min(5.3em, 30vw));
-}
-
-:is(#main, .book) .prayer-initial--engraved .prayer-initial__picture {
   height: calc(var(--size) * min(6.8em, 32vw));
 }
 
