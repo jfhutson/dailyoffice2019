@@ -43,7 +43,7 @@ export function textInitial(name, engraved) {
     letter,
     width,
     height,
-    file: `${engraved ? 'engraved-initials' : 'painted-prayers'}/${name}.webp`,
+    file: `${engraved ? 'engraved-initials' : 'painted/prayers'}/${name}.webp`,
     size: height / SQUARE,
     link,
     about: `${what}: ${scene}. ${source}`,

@@ -1,8 +1,9 @@
 /*
-  Which painted initial opens which title. The pictures come from a psalter,
-  the Lewis Psalter (scripts/make-psalm-initials.py), which has most of the
-  canticles after the psalms. In black and white there are none: see
-  engravedInitials.js.
+  Which painted initial opens which title. Most of the pictures come from the
+  Lewis Psalter (scripts/make-psalm-initials.py), which has most of the
+  canticles after the psalms. Others replace those of its letters that show God
+  the Father as a man: no picture here may do that. In black and white there
+  are none: see engravedInitials.js.
 */
 import initials from '@/data/psalmInitials.json';
 import { displayState } from '@/helpers/displayPreferences';
@@ -26,8 +27,8 @@ const CANTICLES = {
   'benedictus es domine': 'benedicite',
   jubilate: '66',
   'kyrie pantokrator': 'kyrie',
-  // The right letter, from another text that suits: a prophet, Christ
-  // enthroned, the Father and the Son, and the Trinity.
+  // The right letter, from another text that suits: a prophet, a bishop who
+  // teaches, two men in prayer, and the Ascension.
   'ecce deus': 'ego-dixi',
   'quaerite dominum': 'quicumque',
   'magna et mirabilia': '89',
@@ -159,4 +160,13 @@ function nameTitles(lines) {
     }
     return picture ? { ...line, picture } : line;
   });
+}
+
+const SCANS = 'https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html';
+
+// The page that a letter comes from: of the Lewis Psalter, or of the
+// manuscript that it names itself.
+export function initialPlace({ folio, source, link }) {
+  if (source) return { source, link };
+  return { source: `Lewis Psalter, fol. ${folio}`, link: `${SCANS}#a${folio}` };
 }

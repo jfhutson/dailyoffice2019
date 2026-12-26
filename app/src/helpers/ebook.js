@@ -28,6 +28,7 @@ import {
 import { markEngravedInitials } from '@/helpers/engravedInitials';
 import { textInitial } from '@/helpers/initialPictures';
 import {
+  initialPlace,
   initialSize,
   markPaintedTitles,
   paintedInitial,
@@ -611,15 +612,15 @@ function linePicture(line, black) {
   };
   const initial = paintedInitial(picture, title);
   if (!initial) return null;
-  const { letter, width, height, scene, folio } = initial;
+  const { letter, width, height, scene } = initial;
   return {
     letter,
     width,
     height,
     title,
-    file: `psalm-initials/${picture}.webp`,
+    file: `painted/psalms/${picture}.webp`,
     size: initialSize(initial),
-    about: `${scene}. Lewis Psalter, fol. ${folio}`,
+    about: `${scene}. ${initialPlace(initial).source}`,
   };
 }
 
