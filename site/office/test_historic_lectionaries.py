@@ -119,6 +119,45 @@ class AppointedTests(SimpleTestCase):
             lessons("rec-2005", D(2027, 11, 29), "ep", evening_feast=andrew), ["Zechariah 8:20-23", "John 12:20-36"]
         )
 
+    def test_the_holy_days_after_christmas_when_they_move(self):
+        # In 2026 the Sunday moves St. John to December 28 and the Holy Innocents to the 29th; in 2027 St. Stephen
+        # moves too, to the 27th.
+        stephen, john, innocents = (12, 26), (12, 27), (12, 28)
+        for table in TABLES:
+            printed = {
+                feast: [lessons(table, D(2028, *feast), office) for office in ("mp", "ep")]
+                for feast in (stephen, john, innocents)
+            }
+            for date, feast in (
+                (D(2028, 12, 27), john),
+                (D(2026, 12, 28), john),
+                (D(2026, 12, 29), innocents),
+                (D(2027, 12, 27), stephen),
+                (D(2027, 12, 28), john),
+                (D(2027, 12, 29), innocents),
+                (D(2026, 12, 27), john),  # a reader who keeps St. John and not the Sunday
+            ):
+                kept = [lessons(table, date, office, feast=feast) for office in ("mp", "ep")]
+                self.assertEqual(kept, printed[feast], (table, date))
+            # with the feast's own psalms
+            self.assertEqual(
+                lectionaries.appointed(table, D(2026, 12, 28), "mp", feast=john).psalms,
+                None if table == "1928" else "23,24",
+            )
+
+    def test_the_office_keeps_the_feast_of_the_calendar(self):
+        office = fake_office(D(2026, 12, 28))
+        john = SimpleNamespace(name="John, Apostle and Evangelist", month=12, day=27)
+        office.date.primary = office.date.primary_evening = john
+        self.assertEqual(office.appointed_historic("mp").title, "St. John Evangelist")
+        self.assertEqual(office.appointed_historic("ep").title, "St. John Evangelist")
+
+    def test_1928_proper_psalms_move_with_the_holy_day(self):
+        annunciation = (3, 25)  # In 2024 the Monday in Holy Week, so it was kept on April 8.
+        self.assertIsNone(lectionaries.appointed("1928", D(2024, 3, 25), "mp").psalms)
+        self.assertEqual(lectionaries.appointed("1928", D(2024, 4, 8), "mp", feast=annunciation).psalms, "89:1-30")
+        self.assertTrue(lectionaries.appointed("1928", D(2024, 12, 25), "mp").psalms)
+
     def test_thanksgiving_and_independence_day(self):
         for table in TABLES:
             self.assertEqual(

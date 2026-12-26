@@ -224,7 +224,14 @@ def psalms(portions, translation):
     return ",".join(PSALTER_2019.get(portion, portion) for portion in portions.split(","))
 
 
+# The tables print these among the days of Christmas, by date, but the app's calendar may keep them on a later day.
+CHRISTMAS_HOLY_DAYS = {(12, 26), (12, 27), (12, 28)}
+
+
 def holy_day(table, month=None, day=None, special=None):
+    """The entry for a feast by its own date (not the day it is kept on), or for "thanksgiving"."""
+    if (month, day) in CHRISTMAS_HOLY_DAYS:
+        return _seasonal(table)[("Christmas", f"Dec {day}")]
     for entry in data(table)["holy_days"]:
         if special and entry.get("special") == special:
             return entry
@@ -237,8 +244,11 @@ def _proper_psalms_1928(date, week, day, feast):
     for entry in data("1928")["proper_psalms"]:
         if entry.get("special") and entry["special"] == feast:
             return entry
-        if entry.get("month") and (entry["month"], entry["day"]) == (date.month, date.day):
-            return entry
+        if entry.get("month"):
+            # A holy day's psalms are for the day the calendar keeps it; Christmas and the like never move.
+            own = (entry["month"], entry["day"])
+            if own == (feast if holy_day("1928", *own) else (date.month, date.day)):
+                return entry
         if entry.get("week") and (entry["week"], entry["weekday"]) == (week, day):
             return entry
     return None
