@@ -82,7 +82,7 @@ const about = computed(() => {
 });
 const size = computed(() => initial.value.height / SQUARE);
 const picture = computed(() => {
-  const folder = engraved.value ? 'engraved-initials' : 'painted-prayers';
+  const folder = engraved.value ? 'engraved-initials' : 'painted/prayers';
   return `${import.meta.env.BASE_URL}${folder}/${props.line.initial}.webp`;
 });
 </script>
