@@ -24,6 +24,8 @@
   The psalms of Prime, Terce, Sext and None are the Rule of St. Benedict's
   (chapter 18), in this Psalter's numbering. They follow the Psalms
   Translation setting; the rest, canticles included, follows Language Style.
+
+  views/Hours.vue explains all this to readers: change them together.
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
@@ -133,11 +135,21 @@ export const HOURS_SETTING = {
   name: 'daily_hours',
   title: 'Hours of Prayer',
   description:
-    'Pray the Prayer Book’s four offices, or divide them into the eight historic hours. Morning Prayer becomes Matins and Lauds, Midday Prayer becomes Prime, Terce, Sext and None, and Evening Prayer becomes Vespers. The added psalms are those of the Rule of St. Benedict. In English, and without audio except at Compline.',
+    'Pray the Prayer Book’s four daily offices, or divide them into the eight historic hours.',
   keywords: ['matins', 'lauds', 'prime', 'terce', 'sext', 'none', 'vespers'],
   options: [
-    { value: 'four', name: 'Four offices' },
-    { value: 'eight', name: 'Eight hours' },
+    {
+      value: 'four',
+      name: 'Four offices',
+      description:
+        'The daily offices of the Book of Common Prayer (2019): Morning Prayer, Midday Prayer, Evening Prayer and Compline.',
+    },
+    {
+      value: 'eight',
+      name: 'Eight hours',
+      description:
+        'Matins, Lauds, Prime, Terce, Sext, None, Vespers and Compline, made from the Prayer Book’s offices with psalms from the Rule of St. Benedict. In English, and without audio except at Compline. <a href="/hours">How the hours were made</a>',
+    },
   ],
 };
 
