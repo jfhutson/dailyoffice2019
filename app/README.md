@@ -111,6 +111,7 @@ whoever works on it next.
 - Of prayers that follow one another only the first gets a woodcut. The others get
   a Lombardic capital, or their picture.
 - On the Readings page psalms have woodcuts, in both styles.
+- E-books follow the setting too, with the same pictures as the offices' pages.
 
 ### Pictures and fonts
 
@@ -174,6 +175,9 @@ each reason. That of Ayin, in Psalm 119, was left out at first too, and then put
 | `src/views/Psalm.vue` | Does the same for a psalm's own page, in `openings` |
 | `src/components/PaintedTitle.vue` | Draws a Latin title with its painted letter |
 | `src/components/PrayerInitial.vue` | Draws a prayer's painted letter, or an engraving, beside its text |
+| `src/helpers/initialPictures.js` | Gives a prayer's painted letter or an engraving its file, size, source and tooltip, for the pages and the e-books |
+| `src/helpers/ebook.js` | Chooses and sets the initials of an e-book, in `markInitials` and `appendLines` |
+| `src/helpers/ebookPictures.js` | Loads a picture for an e-book |
 | `src/styles/book.css` | Sets all the initials |
 | `src/components/BookReader.vue` | Keeps a picture on one page with its text in the book view (the last rules of its styles) |
 
@@ -189,8 +193,26 @@ In `OfficeLines.vue`, `shownModules` goes through these steps:
 
 A further style needs its value in `INITIAL_STYLES`, a choice in
 `DisplaySettings.vue`, a helper like `engravedInitials.js`, and its folder and book
-in `PrayerInitial.vue`. Everywhere else the code asks only whether the style is
+in `initialPictures.js`. Everywhere else the code asks only whether the style is
 `black`, and takes any other for color.
+
+### In e-books
+
+`Ebook.vue` reads the setting once for the whole book. `downloadOffices` loads the
+pictures that the offices need, and `buildEpub` puts each in the book once. A picture
+that can't be loaded gives way to a letter from the typefaces.
+
+- The pictures are JPEG on white, because Kindle has no transparency.
+- `PICTURE_EM` is the height of a square picture. `BLACK_INITIALS` makes the typefaces'
+  letters black.
+- An initial, the headings above it and the lines beside it are in a block that doesn't
+  break (`openingBlock`). Otherwise an e-reader moves the letter to the next page and
+  leaves its words behind. On a very small screen with large type that block can be
+  longer than a page, and Safari's engine then may still part a tall letter from its
+  words. A shorter block inside it made this worse.
+- To check a change, make a book in each style, validate it with EPUBCheck and look at
+  it in an e-reader. It was checked in the engines of Chrome and Safari, not on a Kindle
+  or in Apple Books.
 
 ### What to look out for
 
@@ -233,7 +255,7 @@ in `PrayerInitial.vue`. Everywhere else the code asks only whether the style is
 From `app/`, and from `site/` for the server's flags:
 
 ```bash
-npx vitest run DropCap PaintedTitle PsalmSections PrayerInitial EngravedInitials displayPreferences
+npx vitest run DropCap PaintedTitle PsalmSections PrayerInitial EngravedInitials displayPreferences Ebook
 python manage.py test office.test_drop_caps
 ```
 
