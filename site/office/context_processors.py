@@ -142,7 +142,7 @@ settings_dict = [
         ],
     },
     # The 1979 Daily Office Lectionary and other alternatives
-    # (office/migrations/0040_lectionary_1979.py to 0044_one_office_lectionary.py; the app shows the rest
+    # (office/migrations/0040_lectionary_1979.py to 0045_lectionary_at_the_eucharist.py; the app shows the rest
     # only when Alternative Lectionaries is on).
     {
         "title": "Alternative Lectionaries",
@@ -168,7 +168,7 @@ settings_dict = [
     {
         "title": "Morning & Evening Prayer Lectionary",
         "name": "morning_evening_prayer_lectionary",
-        "help_text": "The psalms and readings at Morning and Evening Prayer. Every lectionary but the 2019 brings its own psalms, in place of the Psalter Cycle above.",
+        "help_text": "The psalms and readings at Morning and Evening Prayer. Every lectionary but the 2019 brings its own psalms, in place of the Psalter Cycle above. On the Readings page, the Holy Eucharist has the readings of the same Prayer Book: the three-year lectionary of 1979, or the Epistles and Gospels of 1928 or of the Reformed Episcopal Church.",
         "options": [
             {
                 "value": "2019",

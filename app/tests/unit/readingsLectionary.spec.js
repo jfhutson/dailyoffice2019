@@ -15,6 +15,7 @@ const ON = {
   morning_evening_prayer_lectionary: '1979-2',
 };
 const NAME = '1979 Daily Office Lectionary';
+const EUCHARIST = '1979 Eucharistic Lectionary';
 
 function service(name, type, lectionary = null) {
   const lesson = { name: 'The First Lesson', citation: name, reading_number: 1 };
@@ -34,7 +35,7 @@ async function page(params, settings = ON) {
   const services = [
     service('Morning Prayer', 'daily_office', lectionary),
     service('Evening Prayer', 'daily_office', lectionary),
-    service('Andrew the Apostle', 'mass'),
+    service('Andrew the Apostle', 'mass', lectionary && EUCHARIST),
   ];
   wrapper = shallowMount(Readings, {
     global: {
@@ -77,13 +78,13 @@ afterEach(() => {
 });
 
 describe('Readings with an alternative lectionary', () => {
-  it('names the lectionary of the Office, but not on the Eucharist', async () => {
+  it('names the lectionary of the Office and of the Eucharist', async () => {
     await page({ service: 'morning_prayer' });
     expect(wrapper.find('.readings-lectionary').text()).toBe(NAME);
     wrapper.unmount();
     await page({ service: 'holy_eucharist' });
     expect(wrapper.vm.service).toBe('Andrew the Apostle');
-    expect(wrapper.find('.readings-lectionary').exists()).toBe(false);
+    expect(wrapper.find('.readings-lectionary').text()).toBe(EUCHARIST);
   });
 
   it('names nothing with the 2019 lectionary', async () => {
@@ -97,13 +98,16 @@ describe('Readings with an alternative lectionary', () => {
     expect(wrapper.vm.service).toBe('Evening Prayer');
   });
 
-  it('asks for the audio of the same lectionary', async () => {
-    await page({ service: 'morning_prayer' });
-    await vi.waitFor(() => expect(fetchAudioTrack).toHaveBeenCalled());
-    const url = fetchAudioTrack.mock.lastCall[1];
-    expect(url).toContain('/readings_audio/morning_prayer/2026-11-30?');
-    expect(url).toContain('morning_evening_prayer_lectionary=1979-2');
-  });
+  it.each(['morning_prayer', 'holy_eucharist'])(
+    'asks for the audio of the same lectionary: %s',
+    async (service) => {
+      await page({ service });
+      await vi.waitFor(() => expect(fetchAudioTrack).toHaveBeenCalled());
+      const url = fetchAudioTrack.mock.lastCall[1];
+      expect(url).toContain(`/readings_audio/${service}/2026-11-30?`);
+      expect(url).toContain('morning_evening_prayer_lectionary=1979-2');
+    }
+  );
 });
 
 describe('lectionaryParams', () => {
