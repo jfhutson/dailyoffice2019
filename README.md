@@ -77,8 +77,7 @@ Each of these builds on one of the eleven, so it can only be sent after that one
 | Branch | What it does | Waits for | Test site | State |
 |---|---|---|---|---|
 | [`sign-of-the-cross-options`](https://github.com/jfhutson/dailyoffice2019/compare/sign-of-the-cross...sign-of-the-cross-options) | Chooses the places where the sign of the cross is shown | [#348](https://github.com/blocher/dailyoffice2019/pull/348) | Yes | Ready |
-| [`prayer-initials`](https://github.com/jfhutson/dailyoffice2019/compare/drop-caps...prayer-initials) | Initials for the fixed prayers, from Owen Jones's Prayer Book | [#346](https://github.com/blocher/dailyoffice2019/pull/346) | Yes | Ready |
-| [`engraved-initials`](https://github.com/jfhutson/dailyoffice2019/compare/prayer-initials...engraved-initials) | Initials in black and white or in color, by choice: in black and white, scenes engraved for a Prayer Book of 1843 | [#346](https://github.com/blocher/dailyoffice2019/pull/346), `prayer-initials` | Yes | Ready |
+| [`engraved-initials`](https://github.com/jfhutson/dailyoffice2019/compare/drop-caps...engraved-initials) | Initials in black and white or in color, by choice, and for 15 fixed prayers too: in black and white, scenes engraved for a Prayer Book of 1843; in color, scenes painted in old manuscripts | [#346](https://github.com/blocher/dailyoffice2019/pull/346) | Yes | Ready |
 | [`initials-beside-text`](https://github.com/jfhutson/dailyoffice2019/compare/drop-caps...initials-beside-text) | Sets titles and text beside their painted initials in the book view | [#346](https://github.com/blocher/dailyoffice2019/pull/346) | Yes | Ready |
 | [`ebook-initials`](https://github.com/jfhutson/dailyoffice2019/compare/ebook...ebook-initials) | The initials in the e-book ([fork issue 32](https://github.com/jfhutson/dailyoffice2019/issues/32)) | [#346](https://github.com/blocher/dailyoffice2019/pull/346), [#347](https://github.com/blocher/dailyoffice2019/pull/347) | Yes | Ready |
 | [`ebook-red-text`](https://github.com/jfhutson/dailyoffice2019/compare/ebook...ebook-red-text) | Red rubrics in the e-book | [#347](https://github.com/blocher/dailyoffice2019/pull/347), `red-text` | Yes | Ready |
@@ -112,7 +111,7 @@ The branch [`all-together`](https://github.com/jfhutson/dailyoffice2019/tree/all
 
 ## 7. Not for sending
 
-- **Replaced by a newer branch:** `psalm-initials` (it is part of [#346](https://github.com/blocher/dailyoffice2019/pull/346)), `ebook-cover-lines` (it is part of [#347](https://github.com/blocher/dailyoffice2019/pull/347)), `ebook-woodcut-initials` (by `ebook-initials`), `incorporate-chant` (by `office-chant`).
+- **Replaced by a newer branch:** `psalm-initials` (it is part of [#346](https://github.com/blocher/dailyoffice2019/pull/346)), `ebook-cover-lines` (it is part of [#347](https://github.com/blocher/dailyoffice2019/pull/347)), `ebook-woodcut-initials` (by `ebook-initials`), `prayer-initials` (by `engraved-initials`), `incorporate-chant` (by `office-chant`).
 - **Only for the fork:** `test-site`, `all-together`, every branch whose name ends in `-test-site`, `test-site-patristic-readings`, `backup/master-2026-12-22`, `gh-pages`, `pr-screenshots`, `tmp-prayer-reminders-ci`, `upstream-backlog` (this one).
 
 ## What has to be done on the production server
