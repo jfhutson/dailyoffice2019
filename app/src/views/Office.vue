@@ -175,7 +175,15 @@ import { fetchAudioTrack, isWithinAudioWindow } from '@/helpers/officeAudio';
 import { isLocalTrackUrl } from '@/helpers/audioTrack';
 import { donateActivity, takeAutoplayRequest } from '@/helpers/voice';
 import { saveNativeAudioRequests } from '@/helpers/nativeAudioRequests';
-import { officeUrl } from '@/offline/urls';
+import { apiUrl, officeUrl } from '@/offline/urls';
+import {
+  COMPOSED_HOURS,
+  composeHour,
+  hourTitle,
+  isComposedHour,
+  isEveningOffice,
+  sourceOffice,
+} from '@/helpers/hours';
 import { network } from '@/offline';
 import { isNetworkFailure } from '@/offline/network';
 import OfflineMiss from '@/components/OfflineMiss.vue';
@@ -256,7 +264,10 @@ export default {
         early_evening_prayer: 'Family Prayer in the Early Evening',
         close_of_day_prayer: 'Family Prayer at the Close of Day',
       };
-      return (this.serviceType === 'family' ? family : daily)[this.office];
+      return (
+        (this.serviceType === 'family' ? family : daily)[this.office] ||
+        hourTitle(this.office)
+      );
     },
     longDate() {
       return this.calendarDate.toLocaleDateString('en-US', {
@@ -268,7 +279,7 @@ export default {
     },
     feastHtml() {
       if (!this.card) return '';
-      return ['evening_prayer', 'compline'].includes(this.office)
+      return isEveningOffice(this.office)
         ? this.card.primary_evening_feast
         : this.card.primary_feast;
     },
@@ -277,7 +288,12 @@ export default {
     },
     audioLoadingEnabled() {
       // Set VITE_FETCH_AUDIO_ON=false to avoid on-demand generation in dev.
-      return import.meta.env.VITE_FETCH_AUDIO_ON !== 'false';
+      // The recordings are of whole offices, so the hours made from them have
+      // none (helpers/hours.js).
+      return (
+        import.meta.env.VITE_FETCH_AUDIO_ON !== 'false' &&
+        !isComposedHour(this.office)
+      );
     },
     isWithinSevenDays() {
       return isWithinAudioWindow(this.calendarDate);
@@ -336,6 +352,7 @@ export default {
       'midday_prayer',
       'evening_prayer',
       'compline',
+      ...COMPOSED_HOURS,
     ];
     const valid_family_offices = [
       'morning_prayer',
@@ -378,7 +395,7 @@ export default {
     // Built with the sync engine's helper, so a downloaded office is found.
     this.officeRequestUrl = officeUrl({
       serviceType: this.serviceType,
-      office: this.office,
+      office: sourceOffice(this.office),
       date: this.calendarDate,
       settings,
       extraCollects,
@@ -406,8 +423,19 @@ export default {
         '-' +
         this.calendarDate.getDate();
       let data;
+      let modules;
       try {
         data = await this.$http.get(office_url);
+        modules = data.data.modules;
+        if (isComposedHour(this.office)) {
+          const psalter = await this.$http.get(apiUrl('psalms'));
+          modules = composeHour(this.office, {
+            modules,
+            psalms: psalter.data,
+            date: this.calendarDate,
+            settings,
+          });
+        }
       } catch (error) {
         if (!current()) return;
         const networkFailure = isNetworkFailure(error);
@@ -424,7 +452,7 @@ export default {
       this.offlineMiss = false;
       this.networkError = false;
       this.setDocumentTitle();
-      this.modules = data.data.modules;
+      this.modules = modules;
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);
       this.error = false;
@@ -470,7 +498,7 @@ export default {
       });
       const site =
         this.serviceType === 'family' ? 'Family Prayer' : 'The Daily Office';
-      document.title = `${names[this.office]}, ${date} | ${site}`;
+      document.title = `${names[this.office] || hourTitle(this.office)}, ${date} | ${site}`;
     },
     async confirmDismissAudio() {
       const hide = await confirm({
@@ -511,6 +539,7 @@ export default {
     },
     // Siri Suggestions and Android shortcuts learn which office this is.
     donateOffice(played) {
+      if (isComposedHour(this.office)) return;
       donateActivity({
         kind: 'office',
         serviceType: this.serviceType,

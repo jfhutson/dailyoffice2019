@@ -204,6 +204,7 @@
 import CalendarSubscriptionWizard from '@/components/CalendarSubscriptionWizard.vue';
 import Loading from '@/components/Loading.vue';
 import { getCalendarWizardDefaultScope } from '@/helpers/calendarSubscription';
+import { HOURS, hoursState } from '@/helpers/hours';
 import { DynamicStorage } from '@/helpers/storage';
 import { SessionStore } from '@/helpers/sessionStore';
 
@@ -401,12 +402,14 @@ export default {
       const { year, month, day } = this.selectedParts;
       const path = `${year}/${month}/${day}`;
       const family = this.serviceType === 'family';
-      const offices = (family ? FAMILY_OFFICES : DAILY_OFFICES).map(
-        (office) => ({
-          ...office,
-          to: `${family ? '/family' : ''}/${office.name}/${path}`,
-        })
-      );
+      const offices = (
+        family ? FAMILY_OFFICES : hoursState.eight ? HOURS : DAILY_OFFICES
+      ).map(({ name, text, icon }) => ({
+        name,
+        text,
+        icon,
+        to: `${family ? '/family' : ''}/${name}/${path}`,
+      }));
       return [
         ...offices,
         { text: 'Readings', icon: 'book-text', to: `/readings/${path}` },

@@ -1,3 +1,5 @@
+import { isEveningOffice } from '@/helpers/hours';
+
 const ACCENT_MAP = {
   red: { token: '--season-red' },
   green: { token: '--season-green' },
@@ -23,8 +25,7 @@ export function resolveColorFromCard(card, office = null) {
     return null;
   }
 
-  const isEveningOffice = ['evening_prayer', 'compline'].includes(office);
-  const candidates = isEveningOffice
+  const candidates = isEveningOffice(office)
     ? [card.primary_evening_color, card.primary_color]
     : [card.primary_color, card.primary_evening_color];
 
