@@ -7,7 +7,7 @@ from unittest.mock import patch
 from django.test import SimpleTestCase, TestCase
 
 from office import historic_lectionaries, lectionary_1979
-from office.api.views.index import MPPsalms, Readings, ReadingsSerializer
+from office.api.views.index import MPPsalms, Readings, ReadingsSerializer, reading_format
 from office.models import Scripture
 from office.readings_audio import ReadingsAudioOffice
 
@@ -52,6 +52,11 @@ def services(date, lectionary, psalms="contemporary", translation="esv", holy_da
 
 def citations(service, length="full"):
     return [reading[length]["citation"] for reading in service["readings"]]
+
+
+def reading(citation):
+    formatted = reading_format("The Lesson", citation, "<p>text</p>", "OT", reading_number=1)
+    return {"full": formatted, "abbreviated": formatted}
 
 
 class ReadingsPageTests(TestCase):
@@ -142,14 +147,14 @@ class ReadingsPageTests(TestCase):
             for part in ("60_day_psalms", "reading_1", "reading_2")
         ]
         names += ["morning_prayer_30_day_psalms", "evening_prayer_30_day_psalms"]
-        patches = [patch(f"office.api.views.index.{name}", return_value=name) for name in names]
+        patches = [patch(f"office.api.views.index.{name}", return_value=reading(name)) for name in names]
         for patcher in patches:
             patcher.start()
             self.addCleanup(patcher.stop)
         for kwargs in ({"lectionary": "1945", "alternatives": "off"}, {"lectionary": "2019"}):
             page = services(D(2026, 11, 30), **kwargs)
             self.assertEqual(
-                page["Morning Prayer"]["readings"],
+                citations(page["Morning Prayer"]),
                 [
                     "morning_prayer_30_day_psalms",
                     "standard_morning_prayer_60_day_psalms",
