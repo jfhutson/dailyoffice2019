@@ -25,6 +25,7 @@ from office.models import Scripture, Setting, SettingOption
 
 migration = importlib.import_module("office.migrations.0043_historic_lectionaries")
 consolidation = importlib.import_module("office.migrations.0044_one_office_lectionary")
+eucharist = importlib.import_module("office.migrations.0045_lectionary_at_the_eucharist")
 D = datetime.date
 TABLES = ("rec-2005", "1945", "1928")
 
@@ -345,7 +346,7 @@ class SettingTests(TestCase):
         self.assertEqual(SETTING_UI_METADATA[name]["ui_category"], "Readings")
         settings = {setting["name"]: setting for setting in settings_dict}
         self.assertEqual(
-            (settings[name]["title"], settings[name]["help_text"]), (consolidation.TITLE, consolidation.DESCRIPTION)
+            (settings[name]["title"], settings[name]["help_text"]), (consolidation.TITLE, eucharist.DESCRIPTION)
         )
         values = [option["value"] for option in settings[name]["options"]]
         self.assertEqual(values[-3:], [value for _, value, _ in migration.OFFICE_OPTIONS])

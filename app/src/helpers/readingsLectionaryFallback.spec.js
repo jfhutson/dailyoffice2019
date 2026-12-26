@@ -12,6 +12,16 @@ const reading = (citation, cycle = null, number = 1) => {
   return { full: format, abbreviated: format };
 };
 
+const DATES = { 'Andrew the Apostle': 'November 30' };
+const commemoration = (given) =>
+  given.name
+    ? given
+    : {
+        name: given,
+        rank: { name: DATES[given] ? 'HOLY_DAY' : 'FERIA' },
+        date_string: DATES[given] || null,
+      };
+
 function live(
   name = '',
   commemorations = ['Monday'],
@@ -27,11 +37,16 @@ function live(
       reading('Sirach 11'),
     ],
   }));
-  services.push({ name: commemorations[0], type: 'mass', readings: [] });
+  services.push({
+    name: commemoration(commemorations[0]).name,
+    type: 'mass',
+    collects: ['The collect.'],
+    readings: [],
+  });
   return {
     calendarDate: {
-      commemorations: commemorations.map((c) => ({ name: c })),
-      evening_commemorations: evening.map((c) => ({ name: c })),
+      commemorations: commemorations.map(commemoration),
+      evening_commemorations: evening.map(commemoration),
     },
     services: Object.fromEntries(services.map((s) => [s.name, s])),
   };
@@ -88,6 +103,7 @@ describe('Readings page lectionary stand-in', () => {
         await withReadingsLectionary(data, context(monday, '', { settings }))
       ).toBe(data);
     data.services['Morning Prayer'].lectionary = null;
+    data.services.Monday.lectionary = null;
     expect(await withReadingsLectionary(data, context(monday, '1945'))).toBe(
       data
     );
@@ -114,7 +130,9 @@ describe('Readings page lectionary stand-in', () => {
       'Luke 1:5-25',
     ]);
     expect(morning.readings[2].full.text).toContain('Luke 1:5-25');
-    expect(services.Monday.imitated).toBeUndefined();
+    expect(services.Monday.lectionary).toBe(
+      '1928 Prayer Book Epistles and Gospels'
+    );
   });
 
   it('gives two or three lessons of the 1979 lectionary', async () => {
@@ -213,5 +231,62 @@ describe('Readings page lectionary stand-in', () => {
     );
     for (const { full } of services['Morning Prayer'].readings.slice(1))
       expect(full.text).toContain('could not be loaded');
+  });
+
+  it('gives the Eucharist the readings of the same Prayer Book', async () => {
+    const sunday = {
+      name: 'Proper 23',
+      rank: { name: 'SUNDAY' },
+      date_string: null,
+    };
+    const paulinus = {
+      name: 'Paulinus',
+      rank: { name: 'COMMEMORATION_ANGLICAN' },
+      date_string: 'October 10',
+    };
+    const { services } = await withReadingsLectionary(
+      live('', ['Monday', paulinus, sunday]),
+      context(new Date(2027, 9, 10), '1979-2')
+    );
+    expect(Object.keys(services).slice(2)).toEqual([
+      'Paulinus (I) ',
+      'Paulinus (II) ',
+      'Proper 23',
+      'Monday',
+    ]);
+    const mass = services['Proper 23'];
+    expect(mass).toMatchObject({
+      type: 'mass',
+      rank: 'SUNDAY',
+      lectionary: '1979 Eucharistic Lectionary',
+      imitated: true,
+    });
+    expect(citations(mass)).toEqual([
+      'Amos 5:6-7, 10-15',
+      'Psalm 90',
+      'Hebrews 3:1-6',
+      'Mark 10:17-31',
+    ]);
+    expect(citations(mass, 'abbreviated')[1]).toBe('Psalm 90:1-8, 12');
+    expect(mass.readings.map((r) => r.full.name)).toEqual([
+      'The First Lesson',
+      'The Psalm',
+      'The Second Lesson',
+      'The Gospel',
+    ]);
+    expect(services.Monday.collects).toEqual(['The collect.']);
+  });
+
+  it('keeps a feast that the calendar moves, and offices named already', async () => {
+    const data = live('', ['Andrew the Apostle']);
+    data.services['Morning Prayer'].lectionary = 'named';
+    const { services } = await withReadingsLectionary(
+      data,
+      context(new Date(2026, 11, 1), '1945')
+    );
+    expect(services['Morning Prayer'].lectionary).toBe('named');
+    const andrew = services['Andrew the Apostle'];
+    expect(citations(andrew)).toEqual(['Romans 10:9-21', 'Matthew 4:18-22']);
+    expect(andrew.readings[0].full.name).toBe('The Epistle');
   });
 });

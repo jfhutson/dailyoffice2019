@@ -184,7 +184,7 @@ export function yearNumber(date) {
   return churchYear % 2 ? 1 : 2;
 }
 
-function proper(sunday) {
+export function proper(sunday) {
   const anchor = day(sunday.getUTCFullYear(), 5, 11);
   return Math.max(
     1,
@@ -554,8 +554,13 @@ function merge(ranges) {
 export function passage(citation, abbreviated = false) {
   const match = citation.trim().match(/^(\d\s)?([A-Za-z]+)\s*(.*)$/);
   const book = BOOKS[(match[1] || '') + match[2]];
+  return passageOf(book, match[3], abbreviated);
+}
+
+// The same for a book by its full name.
+export function passageOf(book, body, abbreviated = false) {
   const one = ONE_CHAPTER.has(book);
-  const all = pieces(match[3], one);
+  const all = pieces(body, one);
   const kept = all.filter((p) => !(abbreviated && p.optional));
   const ranges = merge(kept.length ? kept : all);
   let chapter = null;
@@ -684,7 +689,7 @@ const SETTINGS = [
   [
     OFFICE_SETTING,
     'Morning & Evening Prayer Lectionary',
-    'The psalms and readings at Morning and Evening Prayer. Every lectionary but the 2019 brings its own psalms, in place of the Psalter Cycle above.',
+    'The psalms and readings at Morning and Evening Prayer. Every lectionary but the 2019 brings its own psalms, in place of the Psalter Cycle above. On the Readings page, the Holy Eucharist has the readings of the same Prayer Book: the three-year lectionary of 1979, or the Epistles and Gospels of 1928 or of the Reformed Episcopal Church.',
     OFFICE_OPTIONS,
   ],
   [

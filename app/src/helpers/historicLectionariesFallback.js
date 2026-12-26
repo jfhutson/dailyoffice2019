@@ -182,7 +182,7 @@ export function key(table, date) {
 }
 
 // The Sunday after the Epiphany whose lessons a 25th or 26th Sunday after Trinity reads (1928).
-function omittedEpiphanySunday(date, week) {
+export function omittedEpiphanySunday(date, week) {
   const extra = sundaysAfterTrinity(date.getUTCFullYear()) - 1 - 24;
   const position = Number(week.split(' ')[1]) - 24;
   return `Epiphany ${6 - extra + position}`;
