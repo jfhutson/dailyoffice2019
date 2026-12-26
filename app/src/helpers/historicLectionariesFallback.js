@@ -188,8 +188,13 @@ function omittedEpiphanySunday(date, week) {
   return `Epiphany ${6 - extra + position}`;
 }
 
+// Printed among the days of Christmas, by date, but the calendar may keep them on a later day.
+const CHRISTMAS_HOLY_DAYS = ['Dec 26', 'Dec 27', 'Dec 28'];
+
 function holyDay(table, feast) {
   if (!feast) return null;
+  if (CHRISTMAS_HOLY_DAYS.includes(feast))
+    return entryFor(table, 'Christmas', feast);
   return (
     DATA[table].holy_days.find((e) =>
       feast === 'thanksgiving'
@@ -200,12 +205,13 @@ function holyDay(table, feast) {
 }
 
 function properPsalms1928(date, week, weekday, feast) {
-  const md = monthDay(date);
+  // A holy day's psalms are for the day the calendar keeps it; Christmas and the like never move.
+  const isToday = (own) => own === (holyDay('1928', own) ? feast : dated(date));
   return (
     lectionary1928.proper_psalms.find(
       (e) =>
         (e.special && e.special === feast) ||
-        (e.month && e.month * 100 + e.day === md) ||
+        (e.month && isToday(`${MONTHS[e.month - 1]} ${e.day}`)) ||
         (e.week && e.week === week && e.weekday === weekday)
     ) || null
   );

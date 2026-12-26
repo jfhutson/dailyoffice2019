@@ -72,6 +72,35 @@ describe('older lectionaries stand-in', () => {
     );
   });
 
+  it('keeps a holy day’s own lessons and psalms when the calendar moves it', () => {
+    // In 2026 the Sunday moves St. John to December 28 and the Holy Innocents to the 29th; in 2027 St. Stephen too.
+    const moved = [
+      [date(2026, 12, 28), 'john, apostle and evangelist', 27],
+      [date(2026, 12, 29), 'the holy innocents', 28],
+      [date(2027, 12, 27), 'stephen, deacon and martyr', 26],
+      [date(2027, 12, 28), 'john, apostle and evangelist', 27],
+    ];
+    for (const table of ['rec-2005', '1945', '1928'])
+      for (const [on, name, own] of moved)
+        for (const office of ['mp', 'ep']) {
+          const kept = feastsFromCalendar({ commemorations: [{ name }] });
+          const result = appointed(table, on, office, kept);
+          expect(result.lessons).toEqual(
+            appointed(table, date(2028, 12, own), office).lessons
+          );
+          expect(result.occasion).toBe('feast');
+        }
+    expect(
+      appointed('1945', date(2026, 12, 28), 'mp', { feast: 'Dec 27' }).psalms
+    ).toBe('23,24');
+    // The Annunciation fell in Holy Week in 2024.
+    expect(appointed('1928', date(2024, 3, 25), 'mp').psalms).toBeNull();
+    expect(
+      appointed('1928', date(2024, 4, 8), 'mp', { feast: 'Mar 25' }).psalms
+    ).toBe('89:1-30');
+    expect(appointed('1928', date(2024, 12, 25), 'mp').psalms).toBe('19,45,85');
+  });
+
   it('reads the lessons for a condition when it applies', () => {
     const second = (table, d, office, feasts) =>
       lessons(table, d, office, feasts)[1];
