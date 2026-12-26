@@ -25,14 +25,12 @@
     <p class="my-intercessions__cycle">{{ diocese.prayer }}</p>
   </section>
   <section
-    v-if="intercessions.show"
+    v-if="intercessions.show && (due.length || !intercessions.items.length)"
     class="my-intercessions"
-    aria-labelledby="my-intercessions-title"
+    aria-label="My intercessions"
   >
     <template v-if="due.length">
-      <h3 id="my-intercessions-title" class="my-intercessions__title">
-        My intercessions
-      </h3>
+      <h3 class="my-intercessions__title">My intercessions</h3>
       <ul class="my-intercessions__list">
         <li v-for="item in due" :key="item.id">
           <span class="my-intercessions__name">{{ item.name }}</span>
@@ -45,10 +43,7 @@
         <router-link to="/intercessions">Edit my list</router-link>
       </p>
     </template>
-    <p v-else-if="!intercessions.items.length" class="my-intercessions__empty">
-      <span id="my-intercessions-title" class="visually-hidden"
-        >My intercessions</span
-      >
+    <p v-else class="my-intercessions__empty">
       Keep a list of people and needs to pray for here.
       <router-link to="/intercessions">Start a list</router-link>
     </p>
@@ -59,10 +54,14 @@
 /*
   The reader's own intercessions, under the office's Intercessions,
   Thanksgivings, and Praise: those due on the office's day and chosen for
-  this office. See helpers/intercessions.js. The ACNA Cycle of Prayer
-  (helpers/acnaCycle.js) and then a diocese's (helpers/dioceseCycles.js) come
-  before them when they are turned on. Above them all is a link to the Prayer
-  Book's Occasional Prayers, whether or not there is a list.
+  this office, or an invitation to start a list. See helpers/intercessions.js.
+  The ACNA Cycle of Prayer (helpers/acnaCycle.js) and then a diocese's
+  (helpers/dioceseCycles.js) come before them when they are turned on. Above
+  them all is a link to the Prayer Book's Occasional Prayers, whether or not
+  there is a list.
+
+  An attribute names the box, not hidden text (.visually-hidden): in Safari,
+  the book view can leave pages blank around text positioned that way.
 */
 import { computed } from 'vue';
 
