@@ -98,7 +98,7 @@ whoever works on it next.
 | --- | --- | --- |
 | A psalm, or a section of Psalm 119 | Painted letter, at the Latin title | Engraving, at the first verse |
 | A canticle | Painted letter, at the Latin name | Engraving, at the first verse |
-| 15 fixed prayers, such as the Creed and the Lord's Prayer | Painted letter, beside the first words | Engraving, for 14 of them |
+| 16 fixed prayers, such as the Creed and the Lord's Prayer | Painted letter, beside the first words | Engraving, for 14 of them |
 | A reading, another prayer, or any of the above without a picture | Red woodcut letter, three lines tall | Black woodcut letter |
 | The Gloria Patri, versicles, opening sentences, absolutions without a picture, dismissals, later paragraphs of a reading | Red Lombardic capital, two lines tall | Black Lombardic capital |
 
@@ -117,7 +117,7 @@ whoever works on it next.
 | In `public/` | From | Made by, in `scripts/` |
 | --- | --- | --- |
 | `psalm-initials/`, 170 painted letters | Lewis Psalter, Paris, about 1220 to 1245 | `make-psalm-initials.py` |
-| `painted-prayers/`, 15 painted letters | Lewis Psalter, 8; French and Flemish manuscripts of about 1270 to 1300, 6; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
+| `painted-prayers/`, 16 painted letters | Lewis Psalter, 9; French and Flemish manuscripts of about 1270 to 1300, 6; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
 | `engraved-initials/`, 195 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
 | `assets/fonts/ShawWoodcut.*` | Henry Shaw's Alphabets, 1843 | `make-woodcut-font.py` |
 | `assets/fonts/JunicodeLombardic.*` | Junicode (SIL Open Font License) | `make-lombardic-font.py` |
@@ -266,9 +266,8 @@ Worth a look each time:
   those.
 - Without a painted letter are Psalms 10, 100 and 115, which have none in the
   manuscript, the seven left out, and Pascha nostrum, Phos hilaron, Surge illuminare
-  and Gloria in excelsis. "Lighten our darkness" has no engraving, and Compline's
-  confession ("Almighty God and Father, we confess to you") neither that nor a painted
-  letter. The psalter's A of Psalm 120, David kneeling at an altar, would suit it.
+  and Gloria in excelsis. "Lighten our darkness" and Compline's confession ("Almighty God
+  and Father, we confess to you") have no engraving.
 - The painted letters of the psalms are cut as boxes, and most keep slivers of parchment
   at their edges, which show on the dark theme. Outlines, as the prayers' letters have,
   would remove them.
