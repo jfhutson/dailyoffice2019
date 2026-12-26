@@ -22,7 +22,8 @@
     Compline  as printed
 
   The psalms of Prime, Terce, Sext and None are the Rule of St. Benedict's
-  (chapter 18), in this Psalter's numbering.
+  (chapter 18), in this Psalter's numbering. They follow the Psalms
+  Translation setting; the rest, canticles included, follows Language Style.
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
@@ -265,9 +266,16 @@ const isTraditional = (settings) => settings?.language_style === 'traditional';
 const styled = (pair, settings) => pair[isTraditional(settings) ? 1 : 0];
 const named = (modules, name) => modules.find((m) => m.name === name);
 
+// Array.findLastIndex needs iOS 15.4, and the app runs on 15.0.
+function lastIndexOf(lines, test) {
+  let index = lines.length - 1;
+  while (index >= 0 && !test(lines[index])) index -= 1;
+  return index;
+}
+
 // The verses of a psalm as the API's office lines (psalter/utils.py).
 function verseLines(verses, settings) {
-  const suffix = isTraditional(settings) ? '_tle' : '';
+  const suffix = settings?.psalm_translation === 'traditional' ? '_tle' : '';
   const style = settings?.psalm_style || 'whole_verse';
   // The two texts divide some psalms differently, so one can have a verse fewer.
   const present = verses.filter((verse) => verse[`first_half${suffix}`]);
@@ -312,7 +320,7 @@ function versesOf(citation, psalms) {
 // The Gloria Patri as the office's own psalms end with it.
 function gloriaOf(modules, settings) {
   const lines = named(modules, 'Psalms')?.lines || [];
-  const start = lines.findLastIndex((l) => /^\s*Glory\b/.test(l.content || ''));
+  const start = lastIndexOf(lines, (l) => /^\s*Glory\b/.test(l.content || ''));
   if (start >= 0) return lines.slice(start);
   const [first, second] = styled(GLORIA, settings);
   return [
@@ -404,7 +412,8 @@ function littleHour(hour, context) {
   const collect = COLLECTS[hour];
   const prayers = named(modules, 'Prayers');
   // The collects follow the last versicle ("Let us pray").
-  const lastVersicle = prayers.lines.findLastIndex(
+  const lastVersicle = lastIndexOf(
+    prayers.lines,
     (l) => l.line_type === 'leader_dialogue'
   );
   return [
@@ -453,6 +462,8 @@ function vespers({ modules, psalms, settings }) {
               ...verseLines(versesOf('67', psalms).verses, {
                 ...settings,
                 psalm_style: 'unison',
+                // A canticle here, so in the language of the Magnificat.
+                psalm_translation: settings?.language_style,
               }).map((l) => ({ ...l, preface: null })),
               line('spacer', ''),
               ...gloriaOf(modules, settings),

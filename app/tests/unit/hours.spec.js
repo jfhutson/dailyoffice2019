@@ -168,7 +168,10 @@ describe('the eight hours', () => {
     expect(types({})).toEqual([l, l, c, c]);
     expect(types({ psalm_style: 'half_verse' })).toEqual([l, c, l, c]);
     expect(types({ psalm_style: 'unison' })).toEqual([c, c, c, c]);
-    const traditional = { language_style: 'traditional' };
+    const traditional = {
+      language_style: 'traditional',
+      psalm_translation: 'traditional',
+    };
     expect(text(compose('prime', midday, { settings: traditional }))).toMatch(
       /thou 1 \*[^]*Holy Ghost[^]*who hast safely brought us/
     );
@@ -185,6 +188,28 @@ describe('the eight hours', () => {
     });
     expect(text(lauds)).toContain('thou 2 *');
     expect(text(lauds)).not.toContain('null');
+  });
+
+  it('takes the psalms from the chosen psalter, whatever the language', () => {
+    const vespers = [
+      module('Second Canticle', line('heading', 'NUNC DIMITTIS')),
+    ];
+    const modern = {
+      language_style: 'traditional',
+      psalm_translation: 'contemporary',
+    };
+    const old = {
+      language_style: 'contemporary',
+      psalm_translation: 'traditional',
+    };
+    const prime = (settings) => text(compose('prime', midday, { settings }));
+    expect(prime(modern)).toMatch(/you 1 \*[^]*who hast safely brought us/);
+    expect(prime(old)).toMatch(/thou 1 \*[^]*you have brought us safely/);
+    // Deus misereatur is a canticle at Vespers, so it follows the language.
+    const canticle = (settings) =>
+      text(compose('vespers', vespers, { settings }));
+    expect(canticle(modern)).toContain('thou 1 *');
+    expect(canticle(old)).toContain('you 1 *');
   });
 
   it('reads all of Psalm 119 on Sunday and Monday, once', () => {
