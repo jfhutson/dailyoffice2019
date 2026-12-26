@@ -154,9 +154,9 @@
             class="readings-service"
             v-html="serviceTitle.subtitle"
           />
-          <p v-if="lectionary" class="readings-lectionary">
+          <div v-if="lectionary" class="readings-lectionary">
             {{ lectionary }}
-          </p>
+          </div>
           <CitationGroup
             v-for="(readings, number) in groupedReadings"
             :key="number"
@@ -1273,7 +1273,6 @@ export default {
   margin-bottom: 0.4em;
   color: var(--ink-soft);
   font-size: 0.9em;
-  font-style: italic;
   text-align: center;
 }
 
