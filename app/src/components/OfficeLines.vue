@@ -190,8 +190,8 @@ function withGuesses(opening, lines, name) {
 // helpers/dropCap.js): a woodcut initial for each psalm, reading, canticle,
 // creed, confession and run of prayers, a Lombardic one for the rest. In
 // color, psalms and canticles that have a painted initial open with that
-// instead, and so do the prayers that have a letter in Owen Jones's Prayer
-// Book. In black and white, engravings open all of these.
+// instead, and so do some prayers. In black and white, engravings open all of
+// these.
 const shownModules = computed(() => {
   const black = displayState.initialStyle === 'black';
   const shown = props.modules.map((module) => {

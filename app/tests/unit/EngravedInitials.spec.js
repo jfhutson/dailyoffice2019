@@ -244,7 +244,7 @@ describe('an office in black and white', () => {
     await wrapper.vm.$nextTick();
     expect(sources()).toEqual([
       '/psalm-initials/130.webp',
-      '/prayer-initials/creed.webp',
+      '/painted-prayers/creed.webp',
     ]);
     displayState.dropCaps = false;
     displayState.initialStyle = 'black';

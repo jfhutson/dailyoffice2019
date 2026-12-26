@@ -125,8 +125,7 @@
       <p class="display-row__hint">
         Open each psalm, canticle, reading and prayer with a large initial, as
         in old prayer books. In black and white, scenes engraved for a Prayer
-        Book of 1843; in color, letters from a medieval psalter and a Prayer
-        Book of 1845.
+        Book of 1843; in color, scenes painted in old manuscripts.
       </p>
       <UiSegmented
         class="display-row__choice"

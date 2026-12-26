@@ -1,108 +1,78 @@
-"""Build the printed initials that open the Creed, the Lord's Prayer and other fixed prayers.
+"""Build the painted initials that open the Creed, the Lord's Prayer and other fixed prayers.
 
-The initials are cut from the Book of Common Prayer that Owen Jones decorated
-(London: John Murray, 1845), the Getty Research Institute's copy, which opens
-each prayer with a letter in red and blue. It is out of copyright:
-https://archive.org/details/bookofcommonpray00chur_1
+Each has a scene that suits its prayer. They come from the Lewis Psalter, whose letters open
+the psalms (make-psalm-initials.py), and from French and Flemish manuscripts painted in much
+the same style, none of which is in copyright:
 
-prayer-initials.json, beside this file, says where each one is. "leaf" is the
-page's number in the scan (n76 in its links), and "box" is top, left, bottom,
-right in the scan's pixels. A letter that is joined to the page's border, or
-has the text close beside it, has an "outline" instead, a list of x, y points
-around it.
+- Lewis Psalter, Paris, about 1220-1245, Free Library of Philadelphia, Lewis E 185, and for the
+  Collect for Peace a single letter, France, 1500-1525, Lewis E M 14:8 (Public Domain Mark 1.0):
+  https://openn.library.upenn.edu/html/0023.html
+- Ruskin Hours, about 1300, Bute Psalter, about 1285, and Marquette Bible, about 1270, J. Paul
+  Getty Museum, Ms. Ludwig IX 3, Ms. 46 and Ms. Ludwig I 8 ("No Copyright" in its records):
+  https://www.getty.edu/projects/open-content-program/
 
-The paper is left clear, so that the page shows through as it does between
-the inks of the book: on each theme the letter looks printed on that page.
+prayer-initials.json, beside this file, says where each one is: a "page" of the psalter, the
+museum's number for an "image", or the "leaf" with the single letter. "outline" is a list of x, y
+points around the letter in pixels of the full-size scan. The page outside it is left clear.
+"size" is how tall the letter is beside a square one, 1 if it isn't given.
 
 Usage (needs pip install pillow):
-    python scripts/make-prayer-initials.py public/prayer-initials [name ...]
+    python scripts/make-prayer-initials.py public/painted-prayers [name ...]
 
 Files already in the output folder are kept.
 """
 
+import importlib
 import io
 import json
-import statistics
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image
 
-SCANS = "https://archive.org/download/bookofcommonpray00chur_1/page/n{leaf}.jpg"
-SCALE = 0.65  # a letter six lines tall in the book is about 320 pixels tall
-QUALITY = 75
-ALPHA_QUALITY = 60
-MARGIN = 80  # the paper around a letter, for finding the paper's color
-# How far a pixel is from the paper's color, from 0 to 1: up to FAINT it is
-# the paper's own grain, and from SOLID on it is ink all through.
-FAINT = 0.08
-SOLID = 0.55
+psalter = importlib.import_module("make-psalm-initials")
+
+IMAGES = "https://media.getty.edu/iiif/image/{image}/{left},{top},{width},{height}/max/0/default.jpg"
+LEAVES = "https://openn.library.upenn.edu/Data/0023/{leaf}"
 
 
-def pixels(picture):
-    return zip(*[iter(picture.tobytes())] * 3)
+def download(url):
+    with urllib.request.urlopen(url, timeout=90) as response:
+        return Image.open(io.BytesIO(response.read())).convert("RGB")
 
 
-def paper_color(picture):
-    """The usual color of the paper: every ink is dark in red, green or blue."""
-    paper = [pixel for pixel in pixels(picture.reduce(8)) if min(pixel) > 150]
-    return [statistics.median(channel) for channel in zip(*paper)]
+def part(entry, left, top, right, bottom):
+    """That part of the letter's scan."""
+    if "page" in entry:
+        url = psalter.SCANS.format(page=entry["page"])
+        width, _, first = psalter.layout(url)
+        rows = psalter.read(url, first + top * width * 3, (bottom - top) * width * 3)
+        return Image.frombytes("RGB", (width, bottom - top), rows).crop((left, 0, right, bottom - top))
+    if "image" in entry:
+        size = {"left": left, "top": top, "width": right - left, "height": bottom - top}
+        return download(IMAGES.format(image=entry["image"], **size))
+    return download(LEAVES.format(leaf=entry["leaf"])).crop((left, top, right, bottom))
 
 
-def without_paper(picture, paper):
-    """The inks alone: each pixel is as opaque as it is far from the paper."""
-    red, green, blue = paper
-    inks = bytearray()
-    for r, g, b in pixels(picture):
-        distance = max(1 - r / red, 1 - g / green, 1 - b / blue)
-        opacity = min((distance - FAINT) / (SOLID - FAINT), 1)
-        if opacity <= 0:
-            inks += b"\0\0\0\0"
-            continue
-        for value, p in ((r, red), (g, green), (b, blue)):
-            inks.append(min(max(round((value - (1 - opacity) * p) / opacity), 0), 255))
-        inks.append(round(opacity * 255))
-    return Image.frombytes("RGBA", picture.size, bytes(inks))
-
-
-def make(name, entry, page, folder):
+def make(name, entry, folder):
     target = folder / f"{name}.webp"
-    outline = entry.get("outline")
-    if outline:
-        xs, ys = zip(*outline)
-        top, left, bottom, right = min(ys), min(xs), max(ys) + 1, max(xs) + 1
-    else:
-        top, left, bottom, right = entry["box"]
-    paper = paper_color(page.crop((left - MARGIN, top - MARGIN, right + MARGIN, bottom + MARGIN)))
-    size = (round((right - left) * SCALE), round((bottom - top) * SCALE))
-    picture = page.resize(size, Image.LANCZOS, (left, top, right, bottom))
-    picture = without_paper(picture, paper)
-    if outline:
-        inside = Image.new("L", size, 0)
-        ImageDraw.Draw(inside).polygon([((x - left) * SCALE, (y - top) * SCALE) for x, y in outline], fill=255)
-        picture.putalpha(ImageChops.multiply(picture.getchannel("A"), inside))
-    picture.save(target, "WEBP", quality=QUALITY, alpha_quality=ALPHA_QUALITY, method=6)
-    print(name, size, target.stat().st_size, flush=True)
-
-
-def make_leaf(leaf, entries, folder):
-    entries = {name: entry for name, entry in entries.items() if not (folder / f"{name}.webp").exists()}
-    if not entries:
+    if target.exists():
         return
-    with urllib.request.urlopen(SCANS.format(leaf=leaf), timeout=90) as response:
-        page = Image.open(io.BytesIO(response.read())).convert("RGB")
-    for name, entry in entries.items():
-        make(name, entry, page, folder)
+    xs, ys = zip(*entry["outline"])
+    left, top = min(xs), min(ys)
+    picture = part(entry, left, top, max(xs) + 1, max(ys) + 1)
+    picture = psalter.shape(picture, [(x - left, y - top) for x, y in entry["outline"]])
+    height = round(psalter.HEIGHT * entry.get("size", 1))
+    picture = picture.resize((round(picture.width * height / picture.height), height), Image.LANCZOS)
+    picture.save(target, "WEBP", quality=psalter.QUALITY, method=6)
+    print(name, picture.size, target.stat().st_size, flush=True)
 
 
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     folder.mkdir(parents=True, exist_ok=True)
     initials = json.loads(Path(__file__).with_name("prayer-initials.json").read_text("utf-8"))
-    leaves = {}
-    for name in sys.argv[2:] or initials:
-        leaves.setdefault(initials[name]["leaf"], {})[name] = initials[name]
     with ThreadPoolExecutor(3) as pool:
-        list(pool.map(lambda leaf: make_leaf(leaf, leaves[leaf], folder), leaves))
+        list(pool.map(lambda name: make(name, initials[name], folder), sys.argv[2:] or initials))

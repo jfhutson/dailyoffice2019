@@ -2120,8 +2120,8 @@ html.has-reader body {
   /* Chrome would part the block all the same on a page too short for it, and
      lose the letter. */
   --contain: size;
-  --letter: min(7em, 41vw);
-  --tall-letter: min(18.2em, 104vw);
+  --letter: min(10.2em, 48vw);
+  --tall-letter: min(18.4em, 87vw);
   --above: 0em;
   /* A letter leaves room on a short page for what stands above it. */
   --most: max(2.8em, var(--page-h) - 11em);
@@ -2149,8 +2149,8 @@ html.has-reader body {
   --above: 10em;
 }
 
-/* The engravings in black and white are larger. A psalm's stands below its
-   number and its Latin title, and those below the name of the whole section:
+/* In black and white the tallest letters are not as tall. A psalm's stands below
+   its number and its Latin title, and those below the name of the whole section:
    on a small page, all of them only fit if they claim no more than they need. */
 :root[data-initials='black'] .reader__flow {
   --letter: min(9.2em, 43vw);

@@ -10,8 +10,9 @@ import {
   prayerPicture,
 } from '../../src/helpers/prayerInitials';
 import crops from '../../scripts/prayer-initials.json';
+import psalmCrops from '../../scripts/psalm-initials.json';
 
-const FOLDER = 'public/prayer-initials';
+const FOLDER = 'public/painted-prayers';
 
 // How each prayer begins, in every wording that the office has of it
 const OPENINGS = {
@@ -83,7 +84,7 @@ afterEach(() => {
 });
 
 describe('the prayers of an office', () => {
-  it('open with their letters from the Prayer Book of 1845', () => {
+  it('open with their painted letters', () => {
     const wrapper = mountLines(
       heading('The Apostles’ Creed'),
       people(OPENINGS.creed[0], { drop_cap: true, indented: 'hanging-indent' }),
@@ -92,16 +93,17 @@ describe('the prayers of an office', () => {
       opening(OPENINGS.grace[0])
     );
     expect(pictures(wrapper)).toEqual([
-      '/prayer-initials/creed.webp',
-      '/prayer-initials/grace.webp',
+      '/painted-prayers/creed.webp',
+      '/painted-prayers/grace.webp',
     ]);
     const link = wrapper.get('a.prayer-initial');
     const about =
-      'Initial I of the Apostles’ Creed. Owen Jones’s Prayer Book, 1845, p. 25';
+      'Initial I of Psalm 119, verse 89: God raises a hand to the sun and moon. ' +
+      'Lewis Psalter, fol. 150v';
     expect(link.attributes('title')).toBe(about);
     expect(link.get('img').attributes('alt')).toBe(about);
     expect(link.attributes('href')).toBe(
-      'https://archive.org/details/bookofcommonpray00chur_1/page/n76/mode/1up'
+      'https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a150v'
     );
   });
 
@@ -130,7 +132,7 @@ describe('the prayers of an office', () => {
       opening('Be our light, O Lord'),
     ];
     const wrapper = mountLines(...lines);
-    expect(pictures(wrapper)).toEqual(['/prayer-initials/perils.webp']);
+    expect(pictures(wrapper)).toEqual(['/painted-prayers/perils.webp']);
     // The woodcut of the run was the first prayer's: the second gets none.
     const second = wrapper.findAll('p')[1];
     expect(second.classes()).toContain('drop-cap');
@@ -170,10 +172,19 @@ describe('PrayerInitial', () => {
     Number(wrapper.get('img').element.style.getPropertyValue('--size'));
 
   it('sets the Creed’s I, a tall strip, taller than the others', () => {
-    expect(size(mountInitial('confession'))).toBe(1);
-    expect(size(mountInitial('grace'))).toBeCloseTo(1.15, 1);
-    expect(size(mountInitial('creed'))).toBeGreaterThan(2);
-    expect(classes('creed')).toContain('prayer-initial--tall');
+    expect(size(mountInitial('grace'))).toBe(1);
+    expect(size(mountInitial('confession'))).toBe(1.4);
+    expect(size(mountInitial('creed'))).toBe(2.6);
+    // Only for the Creed does the book view keep that much room.
+    const tall = (name) => classes(name).includes('prayer-initial--tall');
+    expect(Object.keys(initials).filter(tall)).toEqual(['creed']);
+  });
+
+  it('names a letter by its scene alone when its text is not known', () => {
+    expect(mountInitial('peace').get('a').attributes('title')).toBe(
+      'Initial O: The risen Christ with Thomas and the other apostles. ' +
+        'French manuscript, 1500–1525, Free Library of Philadelphia, Lewis E M 14:8'
+    );
   });
 
   it('leaves room for the hanging indent of a prayer in short lines', () => {
@@ -223,8 +234,21 @@ describe('the letters of the prayers', () => {
     const files = readdirSync(FOLDER).map((name) => name.replace('.webp', ''));
     expect(files.sort()).toEqual(Object.keys(initials).sort());
     expect(Object.keys(crops)).toEqual(Object.keys(initials));
-    for (const [name, { leaf }] of Object.entries(initials)) {
-      expect(leaf, name).toBe(crops[name].leaf);
+    for (const [name, { height }] of Object.entries(initials)) {
+      expect(height, name).toBe(Math.round(320 * (crops[name].size || 1)));
+    }
+  });
+
+  it('link to the page of the psalter that they were cut from', () => {
+    const pages = new Map(
+      Object.values(psalmCrops).map(({ folio, page }) => [folio, page])
+    );
+    const cut = Object.entries(crops).filter(([, { page }]) => page);
+    expect(cut).toHaveLength(8);
+    for (const [name, { page }] of cut) {
+      const [, folio] = initials[name].link.split('#a');
+      expect(pages.get(folio), name).toBe(page);
+      expect(initials[name].source, name).toBe(`Lewis Psalter, fol. ${folio}`);
     }
   });
 });

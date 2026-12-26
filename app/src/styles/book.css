@@ -496,10 +496,9 @@
   }
 }
 
-/* A letter from an old Prayer Book (PrayerInitial.vue). A square one is as
-   tall as four lines of text, from the top of the first line's letters to the
-   foot of the fourth's, or five for an engraving, which shows more; on a
-   phone, a little less. */
+/* A letter from an old book, painted or engraved (PrayerInitial.vue). A square
+   one is as tall as five lines of text, from the top of the first line's
+   letters to the foot of the fifth's; on a phone, a little less. */
 :is(#main, .book) .prayer-initial {
   float: left;
   margin: 0.4em 0.6em 0.25em 0;
@@ -519,10 +518,6 @@
 :is(#main, .book) .prayer-initial__picture {
   display: block;
   width: auto;
-  height: calc(var(--size) * min(5.3em, 30vw));
-}
-
-:is(#main, .book) .prayer-initial--engraved .prayer-initial__picture {
   height: calc(var(--size) * min(6.8em, 32vw));
 }
 
@@ -675,15 +670,15 @@
   }
 }
 
-/* Before a prayer's letter from Owen Jones's Prayer Book (PrayerInitial.vue):
-   halfway down its four lines, or on the first if the letter isn't there. */
+/* Before a painted or engraved letter (PrayerInitial.vue): halfway down a
+   square one, or on the first line if the letter isn't there. */
 :is(#main, .book) .prayer-initial-cross {
   float: left;
   margin-right: 0.25em;
 }
 
 :is(#main, .book) .prayer-initial-cross:has(+ .prayer-initial) {
-  margin-top: 1.5lh;
+  margin-top: calc(0.4em + min(3.4em, 16vw) - 0.5lh);
 }
 
 /* Safari finds no first letter in a line whose words are wrapped for the

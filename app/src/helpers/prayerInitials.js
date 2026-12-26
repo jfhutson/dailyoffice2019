@@ -1,7 +1,8 @@
 /*
-  Which printed initial opens which prayer. The pictures come from the Book of
-  Common Prayer that Owen Jones decorated (London: John Murray, 1845), where
-  each stands at the same prayer (scripts/make-prayer-initials.py).
+  Which painted initial opens which prayer. The pictures come from the psalter
+  that has those of the psalms, and from a few manuscripts like it
+  (scripts/make-prayer-initials.py). There they open other texts, in Latin:
+  each was chosen for its scene, among those with the prayer's first letter.
 */
 
 // Each picture's name in prayerInitials.json, and how its prayer begins in

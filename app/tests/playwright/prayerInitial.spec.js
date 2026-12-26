@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { mockApi, OFFICE } from './api';
 
-// Prayers with a letter from Owen Jones's Prayer Book, each under a heading
-// and a rubric. Their lengths differ, so that some start near a page's foot.
+// Prayers with a painted letter, each under a heading and a rubric. Their
+// lengths differ, so that some start near a page's foot.
 const OPENINGS = [
   'Lighten our darkness, we beseech you, O Lord; ',
   'O God, the author of peace and lover of concord, ',

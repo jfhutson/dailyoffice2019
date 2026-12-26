@@ -98,13 +98,15 @@ whoever works on it next.
 | --- | --- | --- |
 | A psalm, or a section of Psalm 119 | Painted letter, at the Latin title | Engraving, at the first verse |
 | A canticle | Painted letter, at the Latin name | Engraving, at the first verse |
-| 15 fixed prayers, such as the Creed and the Lord's Prayer | Printed letter in red and blue | Engraving, for 14 of them |
+| 15 fixed prayers, such as the Creed and the Lord's Prayer | Painted letter, beside the first words | Engraving, for 14 of them |
 | A reading, another prayer, or any of the above without a picture | Red woodcut letter, three lines tall | Black woodcut letter |
 | The Gloria Patri, versicles, opening sentences, absolutions without a picture, dismissals, later paragraphs of a reading | Red Lombardic capital, two lines tall | Black Lombardic capital |
 
 - A picture stands for the first letter of the words beside it, so it is used only
-  where it is that letter. The painted letters belong to the Latin words and stand
-  there; the engravings come from an English book.
+  where it is that letter. The engravings come from an English book, and the painted
+  letters from Latin ones: those of the psalms and canticles stand at their Latin titles.
+  Those of the prayers open other texts in the manuscripts. Each was chosen because it is
+  the English prayer's first letter and its scene suits the prayer.
 - Each text has one initial. The Gloria Patri after a psalm or canticle has its own.
 - Of prayers that follow one another only the first gets a woodcut. The others get
   a Lombardic capital, or their picture.
@@ -115,7 +117,7 @@ whoever works on it next.
 | In `public/` | From | Made by, in `scripts/` |
 | --- | --- | --- |
 | `psalm-initials/`, 170 painted letters | Lewis Psalter, Paris, about 1220 to 1245 | `make-psalm-initials.py` |
-| `prayer-initials/`, 15 printed letters | Owen Jones's Book of Common Prayer, 1845 | `make-prayer-initials.py` |
+| `painted-prayers/`, 15 painted letters | Lewis Psalter, 8; French and Flemish manuscripts of about 1270 to 1300, 6; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
 | `engraved-initials/`, 195 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
 | `assets/fonts/ShawWoodcut.*` | Henry Shaw's Alphabets, 1843 | `make-woodcut-font.py` |
 | `assets/fonts/JunicodeLombardic.*` | Junicode (SIL Open Font License) | `make-lombardic-font.py` |
@@ -143,13 +145,15 @@ To add or change an engraving:
    of a section of Psalm 119 by the Hebrew letter (`119-beth`; Aleph has the psalm's
    own, `119`). The canticles are listed in `src/helpers/engravedInitials.js`, and the
    prayers in `src/helpers/prayerInitials.js`, by their first words and not by the day.
-   That list serves both styles: a prayer in it that has no printed letter gets no
+   That list serves both styles: a prayer in it that has no painted letter gets no
    initial at all in color, only an error in the console, and no test notices.
 6. Run the tests below, which compare the lists with the pictures.
 
-The painted and the printed letters work much the same way. The painted ones of Psalm
-119's sections are named by the Hebrew letter alone (`beth`), and those of the canticles
-are listed in `src/helpers/paintedInitials.js`.
+The painted letters work much the same way. Those of Psalm 119's sections are named by
+the Hebrew letter alone (`beth`), and those of the canticles are listed in
+`src/helpers/paintedInitials.js`. Those of the prayers come from several books, so
+`src/data/prayerInitials.json` gives each its source and link. Each is cut along its
+paint, by an outline in `scripts/prayer-initials.json`.
 
 Look at what a letter shows before using it. The painted letters of seven psalms are
 left out because of how they show Jews; `left_out` in `scripts/psalm-initials.json` gives
@@ -164,12 +168,12 @@ each reason. That of Ayin, in Psalm 119, was left out at first too, and then put
 | `src/components/DisplaySettings.vue` | Offers the three choices |
 | `src/helpers/dropCap.js` | Finds the lines that open a text, and which of them take a woodcut; marks readings, which come as HTML; makes room beside an initial |
 | `src/helpers/paintedInitials.js` | Chooses the painted letters for the Latin titles |
-| `src/helpers/prayerInitials.js` | Knows the prayers by their first words, and gives them printed letters |
+| `src/helpers/prayerInitials.js` | Knows the prayers by their first words, and gives them painted letters |
 | `src/helpers/engravedInitials.js` | Chooses the engravings for psalms, canticles and prayers |
 | `src/components/OfficeLines.vue` | Brings these together for the offices, a canticle's page and the Great Litany's book view |
 | `src/views/Psalm.vue` | Does the same for a psalm's own page, in `openings` |
 | `src/components/PaintedTitle.vue` | Draws a Latin title with its painted letter |
-| `src/components/PrayerInitial.vue` | Draws a printed letter or an engraving beside its text |
+| `src/components/PrayerInitial.vue` | Draws a prayer's painted letter, or an engraving, beside its text |
 | `src/styles/book.css` | Sets all the initials |
 | `src/components/BookReader.vue` | Keeps a picture on one page with its text in the book view (the last rules of its styles) |
 
@@ -207,12 +211,15 @@ in `PrayerInitial.vue`. Everywhere else the code asks only whether the style is
   their hanging indent pulls the first words back over it. `makeRoomBesideInitials`
   measures and moves them, again whenever the page reflows. Firefox has no
   `initial-letter`; there the letter floats.
-- **Sizes.** A picture's height is a size in `book.css` (6.8em for the engravings) times
-  its own height divided by 320, the height of a square one. The book view reserves
-  room for a picture and the headings above it, so if you change that size, change
-  `--letter` and `--tall-letter` in `BookReader.vue` too: a little more than the tallest
-  picture up to 1.4 times a square one, and than the tallest of all. The first pair is
-  for color, the second for black and white. No unit test notices.
+- **New pictures, new names.** The web app's service worker answers with the picture that
+  it has kept under a name. One replaced under the same name may never reach those who
+  have seen the old one, so change its name or its folder's.
+- **Sizes.** The height of an engraving or of a prayer's letter is a size in `book.css`
+  (6.8em) times its own height divided by 320, the height of a square one. The book view
+  reserves room for a picture and the headings above it, so if you change that size,
+  change `--letter` and `--tall-letter` in `BookReader.vue` too: a little more than the
+  tallest picture up to 1.4 times a square one, and than the tallest of all. The first
+  pair is for color, the second for black and white. No unit test notices.
 - **Safari.** The hidden first letter is 0.1px, not 0, which filled the book view with
   blank pages. A quotation mark before an initial is drawn after the text, because
   one placed before it hid the first letter from Safari during audio.
@@ -236,7 +243,7 @@ Worth a look each time:
 
 - Psalm 117, the shortest, and Psalms 120 to 134, whose letters come close together:
   with the 30-day psalter, the psalms of the 27th and the morning of the 28th.
-- The tall letters: Psalm 6, the Magnificat, and in color the Creed.
+- The tall letters: Psalm 6, the Magnificat, and in color the Creed and the confession.
 - Psalm 119, for its sections, and Psalm 129, which opens with a quotation mark.
 - The Great Litany in an office or in its book view, whose second petition starts close
   under its letter.
@@ -259,7 +266,19 @@ Worth a look each time:
   those.
 - Without a painted letter are Psalms 10, 100 and 115, which have none in the
   manuscript, the seven left out, and Pascha nostrum, Phos hilaron, Surge illuminare
-  and Gloria in excelsis. "Lighten our darkness" has no engraving.
+  and Gloria in excelsis. "Lighten our darkness" has no engraving, and Compline's
+  confession ("Almighty God and Father, we confess to you") neither that nor a painted
+  letter. The psalter's A of Psalm 120, David kneeling at an altar, would suit it.
+- The painted letters of the psalms are cut as boxes, and most keep slivers of parchment
+  at their edges, which show on the dark theme. Outlines, as the prayers' letters have,
+  would remove them.
+- The scene of the Grace's letter, a saint speaking with a king, suits it least. Two other
+  painted letters could be a choice: for the Creed, an I as tall as a column, with the
+  seven days of Creation and the Crucifixion (Getty Museum, Ms. Ludwig I 8, vol. 1, fol.
+  10v), and for the Lord's Prayer, an O with God the Father in heaven (Free Library of
+  Philadelphia, Lewis E M 28:9).
+- In the book view on a phone held sideways, the page is too short for a prayer's heading,
+  rubric and letter together, so the heading can stand on the page before.
 - On the web, offices saved for offline use don't bring their pictures: the service
   worker keeps only the last 80 files that it fetched. The iOS and Android apps carry
   all the pictures, 11 MB.
