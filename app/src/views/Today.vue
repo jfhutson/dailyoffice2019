@@ -15,6 +15,7 @@
 // @ is an alias to /src
 import Office from '@/views/Office.vue';
 import PageNotFound from '@/views/PageNotFound.vue';
+import { COMPOSED_HOURS, hourAt, hoursState } from '@/helpers/hours';
 import { DynamicStorage } from '@/helpers/storage';
 
 export default {
@@ -86,6 +87,11 @@ export default {
     setCurrentOffice() {
       const now = new Date();
       const hour = now.getHours();
+      if (hoursState.eight && this.currentServiceType !== 'family') {
+        this.office = hourAt(hour);
+        if (hour < 4) this.forward = 'yesterday';
+        return;
+      }
       if (hour < 4) {
         this.office =
           this.currentServiceType == 'family'
@@ -127,6 +133,7 @@ export default {
         'compline',
         'early_evening_prayer',
         'close_of_day_prayer',
+        ...COMPOSED_HOURS,
       ];
       const serviceParam = this.$route.params.serviceType;
       this.office = this.$route.params.office;

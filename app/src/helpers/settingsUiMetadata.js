@@ -85,7 +85,7 @@ export const SETTING_TABS = [
       {
         key: 'throughout',
         label: 'Throughout the service',
-        names: ['sign_of_the_cross'],
+        names: ['daily_hours', 'sign_of_the_cross'],
       },
       {
         key: 'opening',

@@ -39,6 +39,7 @@
 <script>
 import Commemoration from '@/components/Commemoration.vue';
 import SaintPortraits from '@/components/SaintPortraits.vue';
+import { hourTitle, isEveningOffice } from '@/helpers/hours';
 
 const DAILY_OFFICES = {
   morning_prayer: 'Daily Morning Prayer',
@@ -75,13 +76,13 @@ export default {
   },
   computed: {
     isEvening() {
-      return this.office === 'evening_prayer' || this.office === 'compline';
+      return isEveningOffice(this.office);
     },
     officeName() {
       if (this.serviceType === 'readings') return 'Readings';
       const offices =
         this.serviceType === 'family' ? FAMILY_OFFICES : DAILY_OFFICES;
-      return offices[this.office] || null;
+      return offices[this.office] || hourTitle(this.office);
     },
     feast() {
       if (!this.card) return '';

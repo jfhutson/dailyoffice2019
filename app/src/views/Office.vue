@@ -84,7 +84,7 @@
         <div id="main" class="book">
           <OfficeLines
             :modules="modules || []"
-            :intercessions-date="calendarDate"
+            :intercessions-date="hasPrayers ? calendarDate : null"
             :hymn-for="hymnFor"
             :intercessions-office="intercessionsOffice"
           />
@@ -115,7 +115,7 @@
   >
     <OfficeLines
       :modules="modules"
-      :intercessions-date="calendarDate"
+      :intercessions-date="hasPrayers ? calendarDate : null"
       :hymn-for="hymnFor"
       :intercessions-office="intercessionsOffice"
     />
@@ -205,7 +205,15 @@ import { isLocalTrackUrl } from '@/helpers/audioTrack';
 import { donateActivity, takeAutoplayRequest } from '@/helpers/voice';
 import { saveNativeAudioRequests } from '@/helpers/nativeAudioRequests';
 import { getKept, keepFeast } from '@/helpers/feastChoice';
-import { officeUrl } from '@/offline/urls';
+import { apiUrl, officeUrl } from '@/offline/urls';
+import {
+  COMPOSED_HOURS,
+  composeHour,
+  hourTitle,
+  isComposedHour,
+  isEveningOffice,
+  sourceOffice,
+} from '@/helpers/hours';
 import { network } from '@/offline';
 import { isNetworkFailure } from '@/offline/network';
 import OfflineMiss from '@/components/OfflineMiss.vue';
@@ -276,11 +284,21 @@ export default {
     // English; see helpers/officeHymns.js.
     hymnFor() {
       if (this.serviceType !== 'office' || !this.isEnglish) return null;
+      if (!this.hasPrayers) return null;
+      const office = sourceOffice(this.office);
       const feast =
-        this.office === 'morning_prayer'
+        office === 'morning_prayer'
           ? this.card?.primary_feast
           : this.card?.primary_evening_feast;
-      return { office: this.office, date: this.calendarDate, feast };
+      return { office, date: this.calendarDate, feast };
+    },
+    // Of the hours made from one office, only one has its hymn and the
+    // reader's intercessions: Lauds, Sext (whose hymn Midday's is) or Vespers.
+    hasPrayers() {
+      return (
+        !isComposedHour(this.office) ||
+        ['lauds', 'sext', 'vespers'].includes(this.office)
+      );
     },
     // On a day with two feasts, both.
     feastChoices() {
@@ -302,12 +320,15 @@ export default {
         early_evening_prayer: 'Family Prayer in the Early Evening',
         close_of_day_prayer: 'Family Prayer at the Close of Day',
       };
-      return (this.serviceType === 'family' ? family : daily)[this.office];
+      return (
+        (this.serviceType === 'family' ? family : daily)[this.office] ||
+        hourTitle(this.office)
+      );
     },
     // Which office this is, for My intercessions (OFFICES in helpers/intercessions.js).
     intercessionsOffice() {
       const service = this.serviceType === 'family' ? 'family' : 'office';
-      return `${service}/${this.office}`;
+      return `${service}/${sourceOffice(this.office)}`;
     },
     longDate() {
       return this.calendarDate.toLocaleDateString('en-US', {
@@ -319,7 +340,7 @@ export default {
     },
     feastHtml() {
       if (!this.card) return '';
-      return ['evening_prayer', 'compline'].includes(this.office)
+      return isEveningOffice(this.office)
         ? this.card.primary_evening_feast
         : this.card.primary_feast;
     },
@@ -328,7 +349,12 @@ export default {
     },
     audioLoadingEnabled() {
       // Set VITE_FETCH_AUDIO_ON=false to avoid on-demand generation in dev.
-      return import.meta.env.VITE_FETCH_AUDIO_ON !== 'false';
+      // The recordings are of whole offices, so the hours made from them have
+      // none (helpers/hours.js).
+      return (
+        import.meta.env.VITE_FETCH_AUDIO_ON !== 'false' &&
+        !isComposedHour(this.office)
+      );
     },
     isWithinSevenDays() {
       return isWithinAudioWindow(this.calendarDate);
@@ -387,6 +413,7 @@ export default {
       'midday_prayer',
       'evening_prayer',
       'compline',
+      ...COMPOSED_HOURS,
     ];
     const valid_family_offices = [
       'morning_prayer',
@@ -440,7 +467,7 @@ export default {
     officeUrlKeeping(alternates) {
       return officeUrl({
         serviceType: this.serviceType,
-        office: this.office,
+        office: sourceOffice(this.office),
         date: this.calendarDate,
         settings: this.officeSettings,
         extraCollects: this.extraCollects,
@@ -469,6 +496,31 @@ export default {
         this.calendarDate.getDate();
       let data;
       let office_url;
+      // An hour is put together from a whole office, after everything below
+      // that changes the office (helpers/hours.js).
+      const office =
+        this.serviceType === 'office' ? sourceOffice(this.office) : null;
+      const available = this.$store.state.availableSettings;
+      let psalter = null;
+      const show = (modules) => {
+        if (!psalter) return modules;
+        const hour = composeHour(this.office, {
+          modules,
+          psalms: psalter,
+          date: this.calendarDate,
+          settings,
+        });
+        // Here, not on the whole office, so the hour's own psalms have it too.
+        return withGloriaPatri(hour, { office, settings, available }) || hour;
+      };
+      // TEST SITE ONLY (helpers/otherIntercessionsFallback.js,
+      // helpers/dailyExamenFallback.js).
+      const withRubric = (modules) =>
+        withOtherIntercessions(modules, { office, settings });
+      const withExamen = (modules) =>
+        withDailyExamen(modules, { office, settings, available }) || modules;
+      let whole;
+      let shown;
       try {
         const kept = await getKept(this.$http, (alternates) =>
           this.officeUrlKeeping(alternates)
@@ -476,16 +528,16 @@ export default {
         // TEST SITE ONLY (helpers/feastChoiceFallback.js,
         // helpers/readingLengthFallback.js).
         const context = {
-          office: this.serviceType === 'office' ? this.office : null,
+          office,
           date: this.calendarDate,
           settings,
           apiUrl: import.meta.env.VITE_API_URL,
-          available: this.$store.state.availableSettings,
+          available,
           get: (url) => this.$http.get(url),
           officeUrl: (date, changed = {}) =>
             officeUrl({
               serviceType: this.serviceType,
-              office: this.office,
+              office: sourceOffice(this.office),
               date,
               settings: { ...settings, ...changed },
               extraCollects: this.extraCollects,
@@ -498,6 +550,11 @@ export default {
           ),
         };
         office_url = kept.url;
+        if (isComposedHour(this.office)) {
+          psalter = (await this.$http.get(apiUrl('psalms'))).data;
+        }
+        whole = withExamen(withRubric(data.data.modules));
+        shown = show(whole);
       } catch (error) {
         if (!current()) return;
         const networkFailure = isNetworkFailure(error);
@@ -515,43 +572,30 @@ export default {
       this.offlineMiss = false;
       this.networkError = false;
       this.setDocumentTitle();
-      // TEST SITE ONLY (helpers/otherIntercessionsFallback.js).
-      const withRubric = (modules) =>
-        withOtherIntercessions(modules, {
-          office: this.serviceType === 'office' ? this.office : null,
-          settings,
-        });
-      this.modules = withRubric(data.data.modules);
+      this.modules = shown;
       // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
-      // helpers/kjvParagraphsFallback.js, helpers/dailyExamenFallback.js).
-      const apiUrl = import.meta.env.VITE_API_URL;
-      const examen = withDailyExamen(this.modules, {
-        office: this.serviceType === 'office' ? this.office : null,
-        settings,
-        available: this.$store.state.availableSettings,
-      });
-      if (examen) this.modules = examen;
+      // helpers/kjvParagraphsFallback.js).
       const lectionaryContext = {
-        office: this.serviceType === 'office' ? this.office : null,
+        office,
         date: this.calendarDate,
         settings,
-        apiUrl,
-        available: this.$store.state.availableSettings,
+        apiUrl: import.meta.env.VITE_API_URL,
+        available,
         calendarDay: data.data.calendar_day,
       };
-      withLectionary1979(this.modules, lectionaryContext)
+      withLectionary1979(whole, lectionaryContext)
         // helpers/historicLectionariesFallback.js
         .then(
           async (modules) =>
             (await withHistoricLectionaries(
-              modules || this.modules,
+              modules || whole,
               lectionaryContext
             )) || modules
         )
         .then(async (modules) => {
           const broken = await withKjvParagraphs(modules || data.data.modules, {
             settings,
-            apiUrl,
+            apiUrl: import.meta.env.VITE_API_URL,
           });
           return broken || modules;
         })
@@ -563,10 +607,14 @@ export default {
               lectionaryContext
             )) || modules
         )
-        // helpers/gloriaPatriFallback.js
+        // helpers/gloriaPatriFallback.js; an hour has it from show()
         .then(
           (modules) =>
-            withGloriaPatri(modules || data.data.modules, lectionaryContext) ||
+            (!psalter &&
+              withGloriaPatri(
+                modules || data.data.modules,
+                lectionaryContext
+              )) ||
             modules
         )
         // helpers/additionalReadingsFallback.js
@@ -579,14 +627,7 @@ export default {
         )
         .then((modules) => {
           if (!modules || !current()) return;
-          const office = this.serviceType === 'office' ? this.office : null;
-          this.modules = withRubric(
-            withDailyExamen(modules, {
-              office,
-              settings,
-              available: this.$store.state.availableSettings,
-            }) || modules
-          );
+          this.modules = show(withRubric(withExamen(modules)));
         });
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);
@@ -635,7 +676,7 @@ export default {
       });
       const site =
         this.serviceType === 'family' ? 'Family Prayer' : 'The Daily Office';
-      document.title = `${names[this.office]}, ${date} | ${site}`;
+      document.title = `${names[this.office] || hourTitle(this.office)}, ${date} | ${site}`;
     },
     async confirmDismissAudio() {
       const hide = await confirm({
@@ -676,6 +717,7 @@ export default {
     },
     // Siri Suggestions and Android shortcuts learn which office this is.
     donateOffice(played) {
+      if (isComposedHour(this.office)) return;
       donateActivity({
         kind: 'office',
         serviceType: this.serviceType,

@@ -15,6 +15,7 @@ import {
   setSignOfTheCross,
   setSignOfTheCrossPlaces,
 } from '@/helpers/displayPreferences';
+import { HOURS_SETTING, hoursState, setEightHours } from '@/helpers/hours';
 import {
   HYMN_BOOK_URL,
   HYMN_MUSIC,
@@ -31,6 +32,14 @@ const OFF = { value: 'off', name: 'Off' };
 const ON = { value: 'on', name: 'On' };
 
 export const DEVICE_SETTINGS = [
+  {
+    ...HOURS_SETTING,
+    services: [DAILY_OFFICE],
+    get active() {
+      return hoursState.eight ? 'eight' : 'four';
+    },
+    save: (value) => setEightHours(value === 'eight'),
+  },
   {
     name: 'chant_mode',
     title: 'Pointed for Chant',

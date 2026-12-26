@@ -65,6 +65,7 @@ describe('the Collects, in one row', () => {
   it('has a section for each, which saves to its own setting', async () => {
     const { wrapper, state, row, open, pick } = mountPanel();
     expect(titles(wrapper)).toEqual([
+      'Hours of Prayer',
       'Sign of the Cross',
       'Office Hymns',
       'Collects',

@@ -11,6 +11,12 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
+import {
+  familyOfficeForHour,
+  hourForOffice,
+  hoursState,
+  isEveningOffice,
+} from '@/helpers/hours';
 import { DynamicStorage } from '@/helpers/storage';
 
 /*
@@ -39,12 +45,7 @@ const options = [
   { value: 'readings', label: 'Readings' },
 ];
 
-const EVENING = [
-  'evening_prayer',
-  'compline',
-  'early_evening_prayer',
-  'close_of_day_prayer',
-];
+const EVENING = ['early_evening_prayer', 'close_of_day_prayer'];
 
 const TO_DAILY = {
   morning_prayer: 'morning_prayer',
@@ -70,7 +71,7 @@ function datePath() {
 }
 
 function isEvening() {
-  return EVENING.includes(props.office);
+  return EVENING.includes(props.office) || isEveningOffice(props.office);
 }
 
 async function go(target) {
@@ -90,13 +91,16 @@ async function go(target) {
   if (target === 'family') {
     const office =
       TO_FAMILY[props.office] ||
+      familyOfficeForHour(props.office) ||
       (isEvening() ? 'early_evening_prayer' : 'morning_prayer');
     router.push(`/family/${office}/${datePath()}`);
   } else {
     const office =
       TO_DAILY[props.office] ||
       (isEvening() ? 'evening_prayer' : 'morning_prayer');
-    router.push(`/${office}/${datePath()}`);
+    router.push(
+      `/${hoursState.eight ? hourForOffice(office) : office}/${datePath()}`
+    );
   }
 }
 </script>
