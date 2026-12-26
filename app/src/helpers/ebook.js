@@ -833,8 +833,13 @@ export function appendLines(
   return [...used];
 }
 
-// The height of a square picture, in em.
+// The height of a square picture, in em, and that of the tallest. WebKit moves
+// a picture that does not fit to the next page before it measures its block,
+// and counts the space that it skipped. With a picture taller than about half a
+// page the block then seems longer than a page, and WebKit parts the picture
+// from its words.
 const PICTURE_EM = 6.5;
+const TALLEST_EM = 12;
 
 /*
   The block for a text that a picture opens: the picture, floated, and the rest
@@ -842,7 +847,7 @@ const PICTURE_EM = 6.5;
 */
 function appendPictured(doc, body, picture, image, line) {
   const { letter, title, about, size, width, height } = picture;
-  const em = size * PICTURE_EM;
+  const em = Math.min(size * PICTURE_EM, TALLEST_EM);
   const canticle = Boolean(title) && line.line_type === 'heading';
   const block = el(doc, 'div', {
     className: [
@@ -896,10 +901,8 @@ function openingBlock(doc, first) {
 
 const openingFoot = (doc) => el(doc, 'div', { className: 'opening-foot' });
 
-// On a very small screen with large type the block can be longer than a page, and
-// WebKit then may part a tall picture from its words. A second, shorter block
-// inside this one is no way out: WebKit misplaces the pictures in it while they
-// load.
+// A second, shorter block inside this one for narrow screens is no help: WebKit
+// misplaces the pictures in it while they load.
 function keepPicturesWithText(doc, root) {
   root.querySelectorAll('div.pictured').forEach((block) => {
     let room = Math.ceil(block.getAttribute('data-em') / LINE_EM);

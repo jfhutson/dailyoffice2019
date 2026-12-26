@@ -203,13 +203,14 @@ pictures that the offices need, and `buildEpub` puts each in the book once. A pi
 that can't be loaded gives way to a letter from the typefaces.
 
 - The pictures are JPEG on white, because Kindle has no transparency.
-- `PICTURE_EM` is the height of a square picture. `BLACK_INITIALS` makes the typefaces'
+- `PICTURE_EM` is the height of a square picture, and `TALLEST_EM` that of the tallest
+  ones, which are smaller than on the pages. `BLACK_INITIALS` makes the typefaces'
   letters black.
 - An initial, the headings above it and the lines beside it are in a block that doesn't
   break (`openingBlock`). Otherwise an e-reader moves the letter to the next page and
-  leaves its words behind. On a very small screen with large type that block can be
-  longer than a page, and Safari's engine then may still part a tall letter from its
-  words. A shorter block inside it made this worse.
+  leaves its words behind. Safari's engine does so all the same with a picture taller
+  than about half a page, so don't raise `TALLEST_EM`. On a very small screen with
+  large type it still can, where a prayer's first paragraph nearly fills the page.
 - To check a change, make a book in each style, validate it with EPUBCheck and look at
   it in an e-reader. It was checked in the engines of Chrome and Safari, not on a Kindle
   or in Apple Books.
