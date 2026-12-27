@@ -288,6 +288,9 @@ await step('Chant plays', async () => {
 });
 
 await step('Office audio plays', async () => {
+  // An office that has a recording; today's may not.
+  await open('/office/evening_prayer/2026/12/24');
+  await until('the player', 60, () => /Play audio/i.test([...document.querySelectorAll('.audio-player button')].map((b) => `${b.textContent} ${b.getAttribute('aria-label')}`).join(' ')));
   await press('Play audio', '.audio-player button');
   const playing = () => {
     const text = sh('dumpsys media_session');
@@ -376,7 +379,10 @@ await step('Painted letters', async () => {
     return { width: window.innerWidth, letter: Math.round(box.height), titleBelowTop: Math.round(title.top - box.top), blankUnder: Math.round(blank) };
   };
   // Titles are centered when the text is pointed for chant.
-  const chant = (value) => evaluate((v) => window.Capacitor.Plugins.Preferences.set({ key: 'chantMode', value: v }).then(() => true), value);
+  const chant = (value) => evaluate((v) => window.Capacitor.Plugins.Preferences.set({ key: 'chantMode', value: v }).then(() => {
+    localStorage.setItem('officeChantRole', v === 'true' ? 'book' : 'off');
+    return true;
+  }), value);
   await chant('false');
   await open('/psalm/1');
   const psalm = await until('the letter of Psalm 1', 60, measure, '#main');
