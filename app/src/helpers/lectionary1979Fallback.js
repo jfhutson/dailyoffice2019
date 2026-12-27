@@ -1320,6 +1320,132 @@ export function middayPassages(date) {
 }
 
 /*
+  The holy days of the 1979 table in the church year that begins in Advent of
+  year, by day (ISO), as { feast, eveningFeast }. The server takes them from
+  its calendar; the office sent by the live server has only its own day's, so
+  this keeps the BCP 2019 calendar's rule for transfers: a feast waits for the
+  next day free of Sundays, Ash Wednesday, Holy Week, Easter Week, Ascension
+  Day and other feasts. All Saints' Day may fall on a Sunday, and Independence
+  Day is then not kept. No eve is kept on a Sunday.
+*/
+const keptCache = new Map();
+const iso = (date) => date.toISOString().slice(0, 10);
+
+export function keptFeasts(year) {
+  if (keptCache.has(year)) return keptCache.get(year);
+  const kept = new Map();
+  const from = advent(year);
+  const until = advent(year + 1);
+  const e = easter(year + 1);
+  const isFull = (date) => {
+    const fromEaster = diffDays(date, e);
+    return (
+      date.getUTCDay() === 0 ||
+      kept.has(iso(date)) ||
+      fromEaster === -46 ||
+      fromEaster === 39 ||
+      (fromEaster >= -7 && fromEaster <= 7)
+    );
+  };
+  // Thanksgiving Day in Canada (the second Monday of October) and in the
+  // United States (the fourth Thursday of November).
+  const october = day(year + 1, 10, 1);
+  const november = day(year + 1, 11, 1);
+  kept.set(iso(addDays(october, ((8 - october.getUTCDay()) % 7) + 7)), {
+    feast: 'thanksgiving',
+  });
+  kept.set(iso(addDays(november, ((11 - november.getUTCDay()) % 7) + 21)), {
+    feast: 'thanksgiving',
+  });
+  const feasts = [year, year + 1]
+    .flatMap((y) =>
+      Object.values(FEASTS_2019).map((feast) => {
+        const [month, date] = feast.split(' ');
+        return [day(y, MONTHS.indexOf(month) + 1, Number(date)), feast];
+      })
+    )
+    .filter(([date]) => date >= from && date < until)
+    .sort((a, b) => a[0] - b[0]);
+  for (const [date, feast] of feasts) {
+    if (feast === 'Jul 4' && date.getUTCDay() === 0) continue;
+    let on = date;
+    while (feast !== 'Nov 1' && isFull(on)) on = addDays(on, 1);
+    if (on < until) kept.set(iso(on), { feast });
+  }
+  for (const [text, { feast }] of [...kept]) {
+    const eve = addDays(asUtc(text), -1);
+    if (kept.has(iso(eve)) || !eveOf1979(feast)) continue;
+    if (eve.getUTCDay() !== 0) {
+      kept.set(iso(eve), { eveningFeast: feast });
+    }
+  }
+  keptCache.set(year, kept);
+  return kept;
+}
+
+const asUtc = (text) => new Date(`${text}T00:00:00Z`);
+const eveOf1979 = (feast) => feast !== 'thanksgiving' && eveOf(feast);
+
+// The day's own lessons that neither Office reads (lectionary_1979.py displaced).
+function displaced(date, feasts, once) {
+  const md = (date.getUTCMonth() + 1) * 100 + date.getUTCDate();
+  if (!feasts || (md >= 1226 && md <= 1228)) return [];
+  const citations = (all, kept) =>
+    ['mp', 'ep'].flatMap(
+      (office) => appointed(date, office, all, kept).lessons
+    );
+  const usual = citations(once);
+  const read = citations(once, feasts);
+  return [...new Set(citations(true))].filter(
+    (citation) => usual.includes(citation) && !read.includes(citation)
+  );
+}
+
+/*
+  The displaced lessons to read at Midday Prayer on a day without a
+  supplementary reading, as [{ day, citation }], up to three
+  (office/lectionary_1979.py made_up).
+*/
+export function madeUp(date, once = false) {
+  const y = date.getUTCFullYear();
+  const year = date >= advent(y) ? y : y - 1;
+  const feastsOn = (on) =>
+    keptFeasts(year - 1).get(iso(on)) || keptFeasts(year).get(iso(on));
+  const isFree = (on) =>
+    !middayPassages(on).length &&
+    !feastsOn(on)?.feast &&
+    ![0, 49, 56].includes(diffDays(on, easter(on.getUTCFullYear())));
+  if (!isFree(date)) return [];
+  let waiting = [];
+  for (let on = advent(year - 1); on < date; on = addDays(on, 1)) {
+    if (waiting.length && isFree(on)) waiting = waiting.slice(3);
+    for (const citation of displaced(on, feastsOn(on), once))
+      waiting.push({ day: on, citation });
+  }
+  return waiting.slice(0, 3);
+}
+
+async function madeUpLines(lessons, settings, apiUrl) {
+  const lines = [line('The Reading', 'heading')];
+  for (const [i, { day: on, citation }] of lessons.entries()) {
+    if (on !== lessons[i - 1]?.day) {
+      const name = on.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        timeZone: 'UTC',
+      });
+      lines.push(
+        line(`Appointed on ${name}, and displaced by a holy day.`, 'rubric')
+      );
+    }
+    lines.push(...(await readingLines(citation, settings, apiUrl)));
+  }
+  lines.push(line('A meditation, silent or spoken, may follow.', 'rubric'));
+  return lines;
+}
+
+/*
   The Midday reading by the Midday Prayer Lectionary (office/midday_readings.py):
   a supplementary reading of the 1979 lectionary or of the Saint Aelfric
   Customary, or else, with either of those or the Customary's weekly division,
@@ -1336,7 +1462,14 @@ async function withMidday1979(modules, date, settings, apiUrl) {
       : choice === 'aelfric-supplement'
         ? aelfricSupplement(day)
         : [];
-  if (!passages.length) return withShortPassage(modules, module, day, settings);
+  if (!passages.length) {
+    const once = chosen(settings, 'mp') === '1979-3';
+    const lessons = choice === '1979-supplement' ? madeUp(day, once) : [];
+    if (!lessons.length)
+      return withShortPassage(modules, module, day, settings);
+    const lines = await madeUpLines(lessons, settings, apiUrl);
+    return modules.map((m) => (m === module ? { ...m, lines } : m));
+  }
   const lines = [line('The Reading', 'heading')];
   for (const text of passages)
     lines.push(...(await passageLines(text, settings, apiUrl)));

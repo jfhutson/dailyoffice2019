@@ -11,7 +11,9 @@ import {
   FEASTS_2019,
   feastsFromCalendar,
   keepVerses,
+  keptFeasts,
   longerPassage,
+  madeUp,
   middayPassages,
   migratedLectionarySettings,
   passage,
@@ -361,6 +363,47 @@ describe('1979 lectionary stand-in', () => {
     expect(middayPassages(date(2026, 12, 21))).toEqual([]); // 4 Advent
   });
 
+  it('knows the days the BCP 2019 calendar keeps the holy days on', () => {
+    const feastOn = (year, day) => keptFeasts(year).get(day)?.feast;
+    expect(feastOn(2026, '2026-11-30')).toBe('Nov 30');
+    expect(feastOn(2026, '2026-12-28')).toBe('Dec 27'); // after a Sunday
+    expect(feastOn(2026, '2026-12-29')).toBe('Dec 28');
+    expect(feastOn(2026, '2027-04-05')).toBe('Mar 25'); // after Holy Week
+    expect(feastOn(2010, '2011-05-02')).toBe('Apr 25'); // after Easter Week
+    expect(feastOn(2010, '2011-05-03')).toBe('May 1');
+    expect(feastOn(2007, '2008-05-02')).toBe('May 1'); // after Ascension Day
+    expect(feastOn(2026, '2027-07-05')).toBeUndefined(); // July 4, a Sunday
+    expect(feastOn(2025, '2026-11-26')).toBe('thanksgiving');
+    expect(keptFeasts(2026).get('2027-02-01')).toEqual({
+      eveningFeast: 'Feb 2',
+    });
+  });
+
+  it('makes up the lessons that a holy day displaced', () => {
+    const lessons = (...args) =>
+      madeUp(...args).map((l) => passage(l.citation));
+    expect(lessons(date(2027, 3, 21))).toEqual([
+      'Jeremiah 29:1, 4-13',
+      'Romans 11:13-24',
+      'John 11:1-27',
+    ]);
+    // The eve took only the evening's lessons.
+    expect(lessons(date(2027, 2, 7))).toEqual([
+      'Mark 7:24-37',
+      'Isaiah 52:1-12',
+      'Galatians 4:12-20',
+    ]);
+    expect(lessons(date(2027, 2, 7), true)).toEqual([
+      'Isaiah 52:1-12',
+      'Galatians 4:12-20',
+      'Mark 8:1-10',
+    ]);
+    // Thanksgiving Day's wait past Advent.
+    expect(lessons(date(2027, 11, 28))[0]).toBe('Zephaniah 3:1-13');
+    expect(lessons(date(2027, 3, 22))).toEqual([]); // has its own reading
+    expect(lessons(date(2027, 3, 28))).toEqual([]); // Easter Day
+  });
+
   it('announces the Apocrypha read at Midday', () => {
     expect(announcement('Tobit 1')).toBe(
       'A reading from the Book of Tobit, beginning with the first chapter, the first verse'
@@ -501,6 +544,23 @@ describe('1979 lectionary stand-in', () => {
     expect(lines[1]).toBe('II Esdras 1:24-2:14');
     expect(lines).toContain('<p>The second book of the prophet Ezra</p>');
     expect(lines).toContain('Here ends the Reading.');
+    const sunday = await withLectionary1979(modules, {
+      office: 'midday_prayer',
+      date: new Date(2027, 1, 7),
+      settings: { ...settings, bible_translation: 'esv' },
+      apiUrl: 'https://api.example/',
+      available: [],
+    });
+    const madeUpLines = sunday[1].lines.map((l) => l.content);
+    expect(madeUpLines.slice(0, 3)).toEqual([
+      'The Reading',
+      'Appointed on Monday, February 1, and displaced by a holy day.',
+      'Mark 7:24-37',
+    ]);
+    expect(madeUpLines.filter((l) => l?.startsWith('Appointed on'))).toEqual([
+      'Appointed on Monday, February 1, and displaced by a holy day.',
+      'Appointed on Tuesday, February 2, and displaced by a holy day.',
+    ]);
     vi.unstubAllGlobals();
     expect(
       await withLectionary1979(modules, {
