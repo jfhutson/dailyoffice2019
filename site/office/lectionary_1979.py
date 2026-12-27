@@ -391,6 +391,7 @@ def psalms(citations, translation="contemporary"):
 # The church year ---------------------------------------------------------
 
 
+@lru_cache(maxsize=4096)
 def year_number(date):
     """1 or 2: Year One begins at Advent before an odd-numbered year."""
     church_year = date.year + 1 if date >= advent(date.year) else date.year
@@ -403,6 +404,7 @@ def _proper(sunday):
     return max(1, min(29, round((sunday - anchor).days / 7) + 1))
 
 
+@lru_cache(maxsize=4096)
 def temporal_keys(date):
     """(morning key, evening key): each (week, day) in the year tables.
 
@@ -486,6 +488,18 @@ def holy_day(month=None, day=None, title=None):
         if month and entry.get("day") == datetime.date(2000, month, day).strftime("%b ") + str(day):
             if not entry["title"].startswith("Eve of"):
                 return entry
+    return None
+
+
+def feast(commemoration):
+    """The feast that ``appointed`` takes for a commemoration of the app's calendar, or None."""
+    if commemoration is None:
+        return None
+    if "Thanksgiving Day" in commemoration.name:
+        return "thanksgiving"
+    month, day = getattr(commemoration, "month", None), getattr(commemoration, "day", None)
+    if month and day and holy_day(month, day):
+        return (month, day)
     return None
 
 
@@ -646,7 +660,8 @@ def all_passages():
 # the Apocrypha of Article VI over any two years in a row: every verse that the
 # app never reads from the table, or reads only on days that some years skip.
 # (The Psalms are left to the psalter. A holy day's own lessons are not counted
-# on, nor are the lessons it displaces made up.)
+# on; the lessons it displaces are made up on days without a supplementary
+# reading, see made_up.)
 #
 # They are appointed Monday to Saturday, and on December 24 and 25 and January 1
 # and 6, keyed like the table, so they move with Easter as it does. Where the
@@ -656,8 +671,8 @@ def all_passages():
 # paragraph, even if that repeats a few verses of the table's own lessons (in
 # three places the paragraph begins within the last verse). Epiphany 4-8 share
 # their readings with Propers 1-5: every year keeps the week of Epiphany n, of
-# Proper n - 3, or both. Other days have none, and the usual Midday reading is
-# read.
+# Proper n - 3, or both. Other days have none; unless there are lessons to make
+# up, the usual Midday reading is read.
 
 
 @lru_cache(maxsize=1)
@@ -676,6 +691,69 @@ def midday(date):
     if evening_key == CHRISTMAS_EVE:
         key = evening_key
     return list(_midday_table().get((year_number(date), key[0], key[1]), ()))
+
+
+# Days from Easter of the Sundays that are principal feasts: Easter Day, Pentecost and Trinity Sunday.
+PRINCIPAL_SUNDAYS = (0, 49, 56)
+MADE_UP_AT_ONCE = 3
+
+
+@lru_cache(maxsize=4096)
+def displaced(date, feast, evening_feast, once=False):
+    """The day's own lessons that neither Office reads, because of a holy day or its eve.
+
+    Of the day's three readings, the Old Testament lesson counts by its own
+    year. The other year's, read at Evening Prayer, has its turn in that year.
+    """
+    if not feast and not evening_feast:
+        return ()
+    if (date.month, date.day) in ((12, 26), (12, 27), (12, 28)):
+        return ()  # which have no lessons but the saints' days'
+
+    def citations(once, **feasts):
+        return [
+            lesson.citation
+            for office in ("mp", "ep")
+            for lesson in appointed(date, office, once=once, **feasts).lessons
+        ]
+
+    own, usual = citations(once=True), citations(once)
+    read = citations(once, feast=feast, evening_feast=evening_feast)
+    lost = (citation for citation in dict.fromkeys(own) if citation in usual and citation not in read)
+    return tuple(Lesson(citation) for citation in lost)
+
+
+def made_up(date, feasts, once=False):
+    """The displaced lessons to read at Midday Prayer on ``date``, as [(their day, [Lesson, ...]), ...].
+
+    They are read in order, up to three at once (as many as a day has), on the
+    first days after their own that have no supplementary reading, and are
+    neither holy days nor principal feasts: most often the next Sunday.
+    ``feasts`` maps a date to the (feast, evening_feast) of ``appointed``; it
+    must hold the church year of ``date`` and the one before, whose last
+    lessons may still be waiting at Advent.
+    """
+
+    def is_free(day):
+        return (
+            not midday(day)
+            and not feasts.get(day, (None,))[0]
+            and (day - easter(day.year)).days not in PRINCIPAL_SUNDAYS
+        )
+
+    if not is_free(date):
+        return []
+    this_advent = advent(date.year) if date >= advent(date.year) else advent(date.year - 1)
+    day, waiting = advent(this_advent.year - 1), []
+    while day < date:
+        if waiting and is_free(day):
+            waiting = waiting[MADE_UP_AT_ONCE:]
+        waiting += [(day, lesson) for lesson in displaced(day, *feasts.get(day, (None, None)), once=once)]
+        day += datetime.timedelta(days=1)
+    days = {}
+    for day, lesson in waiting[:MADE_UP_AT_ONCE]:
+        days.setdefault(day, []).append(lesson)
+    return list(days.items())
 
 
 def all_midday_passages():

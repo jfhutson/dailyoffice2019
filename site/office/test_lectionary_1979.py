@@ -9,7 +9,7 @@ from django.apps import apps
 from django.test import SimpleTestCase, TestCase
 
 from bible.esv_xml_adapter import ESV_CANON
-from churchcal.utils import advent
+from churchcal.utils import advent, easter
 from office import lectionary_1979 as lectionary
 from office.api.views.index import (
     SETTING_UI_METADATA,
@@ -426,6 +426,101 @@ class OnceADayTests(SimpleTestCase):
         self.assertEqual(lessons(good_friday, "ep", once=True)[1:], ["I Peter 1:10-20", "John 19:38-42"])
 
 
+def kept_feasts(first_year, last_year):
+    """The table's holy days near the 2019 calendar's days for them, as lectionary_1979.made_up takes them.
+
+    A holy day on a Sunday, or from Palm Sunday to the Sunday after Easter, waits for the next free day.
+    """
+    kept = {}
+    for year in range(first_year, last_year + 1):
+        sunday_before_easter = easter(year) - datetime.timedelta(days=7)
+        days = [entry["day"] for entry in lectionary.data()["holy_days"] if entry.get("day")]
+        feasts = sorted(datetime.datetime.strptime(f"{day} {year}", "%b %d %Y").date() for day in days)
+        for feast in feasts:
+            if lectionary.holy_day(feast.month, feast.day) is None:
+                continue  # an eve
+            day = feast
+            while day.weekday() == 6 or 0 <= (day - sunday_before_easter).days <= 14 or day in kept:
+                day += datetime.timedelta(days=1)
+            kept[day] = (feast.month, feast.day)
+    days = set(kept) | {day - datetime.timedelta(days=1) for day in kept}
+    return {day: (kept.get(day), kept.get(day + datetime.timedelta(days=1))) for day in days}
+
+
+class DisplacedLessonsTests(SimpleTestCase):
+    SAINT_ANDREW = {D(2026, 11, 30): ((11, 30), None)}
+
+    def made_up(self, date, feasts, **kwargs):
+        return [
+            (day, [lesson.passage() for lesson in lessons])
+            for day, lessons in lectionary.made_up(date, feasts, **kwargs)
+        ]
+
+    def test_the_days_own_three_lessons_are_displaced(self):
+        for once in (False, True):
+            lessons = lectionary.displaced(D(2026, 11, 30), (11, 30), None, once)
+            self.assertEqual(
+                [lesson.passage() for lesson in lessons], ["Isaiah 1:10-20", "I Thessalonians 1:1-10", "Luke 20:1-8"]
+            )
+
+    def test_an_eve_displaces_only_what_the_morning_did_not_read(self):
+        lessons = lectionary.displaced(D(2027, 2, 1), None, (2, 2))
+        self.assertEqual([lesson.passage() for lesson in lessons], ["Mark 7:24-37"])
+        self.assertEqual(lectionary.displaced(D(2027, 2, 1), None, (2, 2), once=True), ())
+
+    def test_nothing_is_displaced_without_a_holy_day_or_on_the_days_after_christmas(self):
+        self.assertEqual(lectionary.displaced(D(2027, 2, 1), None, None), ())
+        self.assertEqual(lectionary.displaced(D(2026, 12, 28), (12, 27), None), ())
+
+    def test_made_up_on_the_next_day_without_a_reading(self):
+        expected = [(D(2026, 11, 30), ["Isaiah 1:10-20", "I Thessalonians 1:1-10", "Luke 20:1-8"])]
+        self.assertEqual(self.made_up(D(2026, 12, 6), self.SAINT_ANDREW), expected)
+        for date in (D(2026, 11, 29), D(2026, 12, 1), D(2026, 12, 5), D(2026, 12, 13)):
+            self.assertEqual(self.made_up(date, self.SAINT_ANDREW), [], date)
+
+    def test_at_most_three_a_day_in_order(self):
+        feasts = {D(2027, 6, 23): (None, (6, 24)), D(2027, 6, 24): ((6, 24), None)}
+        self.assertEqual(
+            self.made_up(D(2027, 6, 27), feasts),
+            [(D(2027, 6, 23), ["Luke 22:14-23"]), (D(2027, 6, 24), ["I Samuel 8:1-22", "Acts 6:15-7:16"])],
+        )
+        self.assertEqual(self.made_up(D(2027, 7, 4), feasts), [(D(2027, 6, 24), ["Luke 22:24-30"])])
+
+    def test_not_on_holy_days_or_principal_feasts(self):
+        feasts = {D(2026, 11, 30): ((11, 30), None), D(2026, 12, 6): ((11, 30), None)}
+        self.assertEqual(self.made_up(D(2026, 12, 6), feasts), [])
+        self.assertTrue(self.made_up(D(2026, 12, 13), feasts))
+        holy_week = {D(2027, 3, 24): ((3, 25), None)}
+        self.assertEqual(self.made_up(D(2027, 3, 28), holy_week), [])  # Easter Day
+        self.assertTrue(self.made_up(D(2027, 4, 4), holy_week))
+
+    def test_the_last_ones_of_a_church_year_wait_past_advent(self):
+        thanksgiving = {D(2027, 11, 25): ("thanksgiving", None)}
+        self.assertEqual([day for day, _ in self.made_up(D(2027, 11, 28), thanksgiving)], [D(2027, 11, 25)])
+
+    def test_every_displaced_lesson_is_made_up_once(self):
+        feasts = kept_feasts(2025, 2029)
+        for once in (False, True):
+            owed, read, date = [], [], advent(2026)
+            while date < advent(2028):
+                lessons = [
+                    (day, lesson.citation) for day, found in lectionary.made_up(date, feasts, once) for lesson in found
+                ]
+                self.assertFalse(lessons and lectionary.midday(date), date)
+                self.assertTrue(all((date - day).days <= 40 for day, _ in lessons), date)
+                read += lessons
+                owed += [
+                    (date, lesson.citation)
+                    for lesson in lectionary.displaced(date, *feasts.get(date, (None, None)), once=once)
+                ]
+                date += datetime.timedelta(days=1)
+            self.assertGreater(len(owed), 150)
+            self.assertEqual(len(read), len(set(read)))
+            read = [item for item in read if item[0] >= advent(2026)]
+            self.assertEqual(read, owed[: len(read)])
+            self.assertLessEqual(len(owed) - len(read), 6)
+
+
 class MiddaySupplementTests(SimpleTestCase):
     def test_weekdays_of_the_weeks_every_year_reaches(self):
         self.assertEqual(lectionary.midday(D(2026, 12, 17)), ["Isaiah 29:13-30:17"])  # 3 Advent, Year One
@@ -478,12 +573,16 @@ class MiddaySupplementTests(SimpleTestCase):
                         found.update((book, c, v) for v in range(first, last + 1))
             return found
 
-        def unread(year, once):
+        def unread(year, once, feasts):
             missing, date = set(everything), advent(year)
             while date < advent(year + 1):
                 passages = lectionary.midday(date)
+                feast, evening_feast = feasts.get(date, (None, None))
                 for office in ("mp", "ep"):
-                    passages += [lesson.passage() for lesson in lectionary.appointed(date, office, once=once).lessons]
+                    appointed = lectionary.appointed(date, office, feast, evening_feast, once)
+                    passages += [lesson.passage() for lesson in appointed.lessons]
+                if feast or evening_feast:  # made up later
+                    passages += [lesson.passage() for lesson in lectionary.displaced(date, feast, evening_feast, once)]
                 for passage in passages:
                     missing -= verses(passage)
                 date += datetime.timedelta(days=1)
@@ -493,7 +592,9 @@ class MiddaySupplementTests(SimpleTestCase):
         # The Fourth Sunday of Advent takes the morning of December 24 in 2006 and 2017.
         for once in (False, True):
             for year in (2006, 2007, 2017, 2026, 2036, 2037):
-                self.assertEqual(sorted(unread(year, once) & unread(year + 1, once))[:5], [], year)
+                for feasts in ({}, kept_feasts(year, year + 2)):
+                    missing = unread(year, once, feasts) & unread(year + 1, once, feasts)
+                    self.assertEqual(sorted(missing)[:5], [], (year, once, bool(feasts)))
 
     def test_keyed_to_days_of_the_table(self):
         table = {
@@ -551,9 +652,12 @@ class MisreadReferenceTests(SimpleTestCase):
 @patch.object(GenericDailyOfficeSerializer, "reading_voice", return_value=None)
 @patch.object(GenericDailyOfficeSerializer, "handle_html", side_effect=lambda text, **kwargs: text)
 class MiddayOfficeTests(TestCase):
+    church_year = ()
+
     def midday(self, date, **settings):
         office = fake_office(date, language_style="contemporary", **settings)
-        return [line["content"] for line in MiddayScripture(office).get_lines()]
+        with patch("office.midday_readings.get_church_year", return_value=self.church_year) as self.calendar:
+            return [line["content"] for line in MiddayScripture(office).get_lines()]
 
     def test_supplementary_readings_with_the_1979_lectionary(self, *mocks):
         Scripture.objects.create(passage="Zechariah 12:10-14", esv="<p>they shall mourn for him</p>")
@@ -565,6 +669,26 @@ class MiddayOfficeTests(TestCase):
         self.assertIn("Deuteronomy 20", contents)  # the second passage, its text not yet imported
         self.assertIn("The text of this reading is not yet available here.", contents)
         self.assertEqual(contents[-1], "A meditation, silent or spoken, may follow.")
+
+    def test_makes_up_the_lessons_a_holy_day_displaced(self, *mocks):
+        Scripture.objects.create(passage="Isaiah 1:10-20", esv="<p>Hear the word of the LORD</p>")
+        saint_andrew = SimpleNamespace(name="Andrew the Apostle", month=11, day=30)
+        self.church_year = [SimpleNamespace(date=D(2026, 11, 30), primary=saint_andrew, primary_evening=saint_andrew)]
+        contents = self.midday(D(2026, 12, 6))
+        self.assertEqual(
+            contents[:3],
+            ["The Reading", "Appointed on Monday, November 30, and displaced by a holy day.", "Isaiah 1:10-20"],
+        )
+        self.assertTrue(any("Hear the word of the LORD" in str(content) for content in contents))
+        self.assertIn("I Thessalonians 1:1-10", contents)
+        self.assertIn("Luke 20:1-8", contents)
+        self.assertEqual(sum("displaced" in str(content) for content in contents), 1)
+        self.assertEqual(contents[-1], "A meditation, silent or spoken, may follow.")
+
+        self.assertEqual(self.midday(D(2026, 12, 13))[2], "JOHN 12:31-32")  # nothing left to make up
+        for settings in ({"midday_prayer_lectionary": "aelfric-week"}, {"alternative_lectionaries": "off"}):
+            self.assertEqual(self.midday(D(2026, 12, 6), **settings)[2], "JOHN 12:31-32")
+            self.calendar.assert_not_called()
 
     def test_usual_reading_without_a_supplementary_one(self, *mocks):
         contents = self.midday(D(2026, 12, 20))  # Sunday
