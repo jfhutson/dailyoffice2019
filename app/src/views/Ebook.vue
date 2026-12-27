@@ -45,8 +45,9 @@
         <legend class="section-title">My intercessions</legend>
         <UiCheckbox v-model="withIntercessions" label="Include my list" />
         <p class="ebook-settings">
-          Each office lists the names due on its day and chosen for it, as the
-          office page does. Anyone who reads the book will see them.
+          Each office lists the intercessions on your list that are due on its
+          day and chosen for it, as the office page does. Anyone who reads the
+          book will see them.
           <router-link to="/intercessions">Edit my list</router-link>
         </p>
       </fieldset>
