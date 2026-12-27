@@ -429,27 +429,16 @@ class Office(object):
 
         self.thirty_day_psalter_day = ThirtyDayPsalterDay.objects.get(day=self.date.date.day)
 
-    @staticmethod
-    def _feast_1979(commemoration):
-        if commemoration is None:
-            return None
-        if "Thanksgiving Day" in commemoration.name:
-            return "thanksgiving"
-        month, day = getattr(commemoration, "month", None), getattr(commemoration, "day", None)
-        if month and day and lectionary_1979.holy_day(month, day):
-            return (month, day)
-        return None
-
     def appointed_1979(self, office):
         """The 1979 Daily Office Lectionary's psalms and lessons for "mp" or "ep"."""
         if not hasattr(self, "_appointed_1979"):
             self._appointed_1979 = {}
         if office not in self._appointed_1979:
-            evening_feast = self._feast_1979(self.date.primary_evening) if office == "ep" else None
+            evening_feast = lectionary_1979.feast(self.date.primary_evening) if office == "ep" else None
             self._appointed_1979[office] = lectionary_1979.appointed(
                 self.date.date,
                 office,
-                feast=self._feast_1979(self.date.primary),
+                feast=lectionary_1979.feast(self.date.primary),
                 evening_feast=evening_feast,
                 once=lectionary_1979.chosen(self.settings, office) == lectionary_1979.THREE_READINGS,
             )
@@ -2702,10 +2691,20 @@ class MiddayScripture(ReadingModule):
         """The supplementary Midday passages for the day (1979 or Saint Aelfric Customary), if one is chosen."""
         return midday_readings.supplementary(self.office.settings, self.office.date.date)
 
-    def supplementary_lines(self, passages):
+    def made_up_lines(self):
+        """The 1979 lectionary's lessons that holy days displaced, on a day without a supplementary reading."""
+        notes, passages = {}, []
+        for date, lessons in midday_readings.made_up(self.office.settings, self.office.date.date):
+            notes[lessons[0]] = f"Appointed on {date:%A, %B} {date.day}, and displaced by a holy day."
+            passages += lessons
+        return self.supplementary_lines(passages, notes) if passages else []
+
+    def supplementary_lines(self, passages, notes=None):
         texts = {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
         lines = [Line("The Reading", "heading")]
         for passage in passages:
+            if notes and passage in notes:
+                lines.append(Line(notes[passage], "rubric"))
             testament = lectionary_1979.testament(passage)
             scripture = texts.get(passage)
             text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
@@ -2749,6 +2748,9 @@ class MiddayScripture(ReadingModule):
         passages = self.supplementary()
         if passages:
             return self.supplementary_lines(passages)
+        made_up = self.made_up_lines()
+        if made_up:
+            return made_up
         scripture = self.get_scripture()
         language_style = self.office.settings["language_style"]
         field = "traditional" if language_style == "traditional" else "sentence"

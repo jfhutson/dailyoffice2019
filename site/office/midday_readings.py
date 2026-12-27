@@ -13,8 +13,9 @@ The reading at Midday Prayer, by the midday_prayer_lectionary setting.
   Pentecost, which take precedence. Days it leaves blank keep the Customary's
   weekly division.
 - "1979-supplement": the supplementary readings beside the 1979 lectionary
-  (lectionary_1979.midday). Days without one also keep the Customary's weekly
-  division.
+  (lectionary_1979.midday). On days without one, the lessons that holy days
+  displaced at Morning and Evening Prayer are made up; days with none to make
+  up also keep the Customary's weekly division.
 
 Each supplementary lectionary completes one Morning and Evening Prayer
 lectionary, and is read only beside it; beside any other, the Prayer Book's
@@ -25,7 +26,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from churchcal.utils import easter
+from churchcal.calculations import get_church_year
+from churchcal.utils import advent, easter
 from office import lectionary_1979
 
 PRAYER_BOOK = "2019"
@@ -116,6 +118,30 @@ def supplementary(settings, date):
     if choice == AELFRIC_SUPPLEMENT:
         return aelfric_supplement(date)
     return []
+
+
+def _feasts(date):
+    """The 1979 lectionary's holy days in the church year of ``date`` and the one before (see lectionary_1979.made_up)."""
+    year = date.year if date >= advent(date.year) else date.year - 1
+    feasts = {}
+    for start in (advent(year - 1), advent(year)):
+        for day in get_church_year(start.isoformat()):
+            kept = lectionary_1979.feast(day.primary), lectionary_1979.feast(day.primary_evening)
+            if any(kept):
+                feasts[day.date] = kept
+    return feasts
+
+
+def made_up(settings, date):
+    """The displaced 1979 lessons to make up on the day, as [(their day, [passage, ...]), ...], or []."""
+    if chosen(settings) != SUPPLEMENT_1979 or lectionary_1979.midday(date):
+        return []
+    once = lectionary_1979.chosen(settings, "mp") == lectionary_1979.THREE_READINGS
+    abbreviated = settings.get("reading_length") == "abbreviated"
+    return [
+        (day, [lesson.passage(abbreviated) for lesson in lessons])
+        for day, lessons in lectionary_1979.made_up(date, _feasts(date), once)
+    ]
 
 
 def all_aelfric_passages():

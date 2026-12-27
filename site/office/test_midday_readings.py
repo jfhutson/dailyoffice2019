@@ -79,7 +79,8 @@ class AelfricSupplementTests(SimpleTestCase):
 class MiddayScriptureTests(TestCase):
     def midday(self, date, **settings):
         office = fake_office(date, language_style="contemporary", **settings)
-        return [line["content"] for line in MiddayScripture(office).get_lines()]
+        with patch("office.midday_readings.get_church_year", return_value=()):  # without holy days
+            return [line["content"] for line in MiddayScripture(office).get_lines()]
 
     def test_customary_by_the_week(self, *mocks):
         contents = self.midday(D(2026, 12, 19), midday_prayer_lectionary="aelfric-week")  # Saturday

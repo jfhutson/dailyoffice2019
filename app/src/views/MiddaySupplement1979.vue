@@ -21,7 +21,7 @@
           lectionary never appoints, or appoints only on days that some years
           skip. Read beside the 1979 lectionary and its psalms at Morning and
           Evening Prayer, it brings you through the entire Bible in any two
-          years in a row, apart from lessons that a holy day displaces.
+          years in a row.
         </p>
       </section>
 
@@ -63,9 +63,16 @@
             the Old Testament lesson of the other year.
           </li>
           <li>
-            On Sundays, and on the few days without a supplementary reading,
-            Midday Prayer keeps one of its own three short passages, divided
-            across the week as the
+            Sundays, and a few days around Christmas and Epiphany, have no
+            supplementary reading. There Midday Prayer makes up the lessons of
+            the 1979 lectionary that a holy day or its eve displaced at Morning
+            and Evening Prayer: up to three on the first such day that follows,
+            most often the next Sunday, and any others on the next. Holy days,
+            Easter Day, Pentecost and Trinity Sunday are passed over.
+          </li>
+          <li>
+            When there is nothing to make up on those days, Midday Prayer keeps
+            one of its own three short passages, divided across the week as the
             <a
               href="https://saint-aelfric-customary.org/customary-midday-prayer/"
               target="_blank"
