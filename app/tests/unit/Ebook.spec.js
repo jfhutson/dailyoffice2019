@@ -841,7 +841,7 @@ describe('the sign of the cross in the e-book', () => {
     expect(canticle.querySelector('span.initial').getAttribute('class')).toBe(
       'initial raised'
     );
-    expect(canticle.querySelector('span.initial-set')).toBeNull();
+    expect(canticle.querySelector('.initial-cross')).toBeNull();
     // Within a versicle, the cross is not the line's first mark.
     const versicle = doc.querySelector('p.versicle');
     expect(versicle.querySelector('span.initial').textContent).toBe('O');
@@ -850,7 +850,7 @@ describe('the sign of the cross in the e-book', () => {
     );
   });
 
-  it('floats a leading cross and a woodcut initial as one', () => {
+  it('floats a leading cross before a woodcut initial', () => {
     const doc = new DOMParser().parseFromString(
       officePage(
         { ...MP, date: new Date(2026, 11, 21) },
@@ -874,11 +874,15 @@ describe('the sign of the cross in the e-book', () => {
       'application/xhtml+xml'
     );
     const canticle = doc.querySelector('p.drop-cap--woodcut');
-    const set = canticle.querySelector('span.initial-set');
-    expect([...set.children].map((span) => span.getAttribute('class'))).toEqual(
-      ['cross leading', 'initial woodcut']
+    // Before the paragraph, not in it, for Kindle's sake.
+    const cross = canticle.previousElementSibling;
+    expect(cross.getAttribute('class')).toBe('initial-cross');
+    expect(cross.textContent).toBe('✠');
+    expect(canticle.querySelector('.cross')).toBeNull();
+    expect(canticle.querySelector('span.initial.woodcut').textContent).toBe(
+      'M'
     );
-    expect(canticle.textContent).toMatch(/^✠My soul magnifies the Lord,\s\*$/);
+    expect(canticle.textContent).toMatch(/^My soul magnifies the Lord,\s\*$/);
   });
 
   it('leaves the pages unmarked with the option off', () => {
@@ -1418,7 +1422,8 @@ describe('pictures for initials in the e-book', () => {
       load: async (file) => (file === PAINTED[4] ? null : image(file)),
     });
     const creed = doc.querySelector('.painted-letter.woodcut');
-    expect(creed.parentElement.textContent).toBe(
+    // Before its paragraph, for Kindle's sake.
+    expect(creed.nextElementSibling.textContent).toBe(
       ' believe in God, the Father almighty,'
     );
     expect(creed.querySelector('img').getAttribute('src')).toBe(

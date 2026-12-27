@@ -665,7 +665,11 @@ export function setInitial(doc, p, letters = () => null) {
     }
     const woodcut = opensWith('woodcut');
     const painted = letters(rest.data, woodcut);
-    const initial = el(doc, 'span', {
+    // Outside its paragraph, except in a versicle or after a cross: Kindle has
+    // no ::first-line in a paragraph with a picture.
+    const crossed = cross?.getAttribute('class') === 'cross leading';
+    const outside = painted && !crossed && !p.matches('.versicle');
+    const initial = el(doc, outside ? 'div' : 'span', {
       className: [
         painted ? 'painted-letter' : 'initial',
         ...(woodcut ? ['woodcut'] : []),
@@ -678,8 +682,12 @@ export function setInitial(doc, p, letters = () => null) {
       img.setAttribute('alt', rest.data);
       initial.append(img);
     }
-    rest.replaceWith(initial);
-    const crossed = cross?.getAttribute('class') === 'cross leading';
+    if (outside) {
+      p.before(initial);
+      rest.remove();
+    } else {
+      rest.replaceWith(initial);
+    }
     // After a cross, a Lombardic capital is raised, as in the preces: Kindle
     // leaves wide gaps around two floats side by side.
     // So is a painted letter, whichever its size.
@@ -687,14 +695,12 @@ export function setInitial(doc, p, letters = () => null) {
       initial.setAttribute('class', 'painted-letter raised');
     } else if (crossed && !woodcut) {
       initial.setAttribute('class', 'initial raised');
-    }
-    // Before a woodcut, the cross and the initial float as one, the cross
-    // raised to the block's middle: as two floats side by side, e-readers
-    // set the block lower than the first line.
-    if (crossed && !painted && woodcut) {
-      const set = el(doc, 'span', { className: 'initial-set' });
-      initial.replaceWith(set);
-      set.append(cross, initial);
+    } else if (crossed) {
+      // Before a woodcut the cross floats alone, halfway down it. In one float
+      // with the woodcut, or in the paragraph, it moves that down on Kindle.
+      const before = el(doc, 'div', { className: 'initial-cross' });
+      before.append(cross);
+      p.before(before);
     }
     return true;
   }
@@ -1141,16 +1147,18 @@ function appendPictured(doc, body, picture, image, line) {
 const LINE_EM = 1.55;
 const BESIDE_CHARS = 60;
 
+const ABOVE_OPENING = 'h2, h3, p.rubric, div.painted-letter, div.initial-cross';
+
 const linesOf = (node) =>
   Math.ceil(node.textContent.trim().length / BESIDE_CHARS);
 
-// The block for `first`, put in its place, with the headings and rubrics right
-// above it. What else it is to hold is appended to it.
+// The block for `first`, put in its place, with its painted letter and the
+// headings and rubrics right above it. What else it is to hold is appended to it.
 function openingBlock(doc, first) {
   const opening = el(doc, 'div', { className: 'opening' });
   first.replaceWith(opening);
   opening.append(first);
-  while (opening.previousElementSibling?.matches('h2, h3, p.rubric')) {
+  while (opening.previousElementSibling?.matches(ABOVE_OPENING)) {
     opening.prepend(opening.previousElementSibling);
   }
   return opening;
@@ -1453,12 +1461,8 @@ span.initial, span.cross { font-family: 'Junicode Lombardic', serif; }
 const WOODCUT_FONT_FACE = `/* Woodcut initials traced from Henry Shaw, Alphabets, Numerals & Devices of the Middle Ages (1843). Public domain. */
 @font-face { font-family: 'Shaw Woodcut'; src: url(fonts/ShawWoodcut.ttf) format('truetype'); }
 span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif; font-size: 5.9em; line-height: 0.6; margin: 0.175em 0.15em 0 0; }
-/* A cross and woodcut that float as one (setInitial): the set takes the
-   woodcut's margins (in its own em), and the cross stands on the block's
-   middle line, raised by position, not vertical-align (Kindle). */
-span.initial-set { float: left; line-height: 0; margin: 1.03em 0.885em 0 0; }
-span.initial-set span.initial.woodcut { float: none; margin: 0; }
-p.drop-cap span.initial-set span.cross.leading { float: none; margin: 0 0.25em 0 0; line-height: 0; position: relative; top: -1.7em; }
+/* A cross before a woodcut, at its middle (setInitial). */
+.initial-cross { float: left; margin: 0 0.2em 0 0; padding-top: 1.4em; }
 .drop-cap--woodcut { orphans: 4; }
 `;
 
@@ -1514,11 +1518,14 @@ span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 
 p.versicle span.initial, span.initial.raised { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
 /* In color the initials are small pictures, with some room around their frames.
    As with the larger ones, the space above is padding. */
-span.painted-letter { float: left; width: 2.4em; margin: 0 0.25em 0 0; padding-top: 0.2em; line-height: 0; }
-span.painted-letter.woodcut { width: 4.4em; }
-span.painted-letter img { width: 100%; height: auto; }
+div.painted-letter { float: left; width: 2.4em; margin: 0 0.25em 0 0; padding-top: 0.2em; line-height: 0; }
+div.painted-letter.woodcut { width: 4.4em; }
+div.painted-letter img { width: 100%; height: auto; }
+/* As many lines as stand beside it: with more, a letter that fits at the foot of
+   a page would stay there without its words. */
+div.painted-letter.woodcut + p { orphans: 3; }
 /* After a cross they are raised, as in the preces (setInitial). */
-p.versicle span.painted-letter, span.painted-letter.raised { float: none; padding: 0; margin: 0 0.2em 0 0; }
+p.versicle span.painted-letter, span.painted-letter.raised { margin: 0 0.2em 0 0; line-height: 0; }
 p.versicle span.painted-letter img, span.painted-letter.raised img { width: 2.2em; vertical-align: baseline; }
 /* As tall on Kindle as a raised initial, or a painted one (levelSpeaker). */
 span.level { font-family: 'Junicode Lombardic', serif; font-size: 2.3em; line-height: 0; }
@@ -1558,7 +1565,7 @@ p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; 
 .opening { clear: left; page-break-inside: avoid; break-inside: avoid; }
 .opening-foot { clear: left; }
 .opening p { margin-bottom: 0; }
-.opening p.rubric + p { margin-top: 0.4em; }
+.opening p.rubric { margin-bottom: 0.4em; }
 /* Beside a woodcut the lines start where the first one does. */
 .opening p.hanging-indent { margin-left: 0; text-indent: 0; }
 /* The space above the picture is padding: Kindle moves a float that has a top
