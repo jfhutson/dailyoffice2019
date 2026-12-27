@@ -270,6 +270,9 @@ that can't be loaded gives way to a letter from the typefaces.
 - **The place of the picture.** `book.css` finds the text by its place after the
   picture (`.prayer-initial + span + p`, `div:has(> .prayer-initial) + div`). If you
   change the elements around a line, change these rules too.
+- **The top of an engraving.** It stands a little above the first line's capitals, because
+  most engravings are faint at their upper edge. On a psalm's own page the first verse has
+  a margin above it, which `book.css` repeats for the engraving: change both together.
 - **One paragraph to a line.** Each line of a psalm, canticle or creed is a paragraph.
   The browser keeps the ones below clear of a font's initial (`initial-letter`), but
   their hanging indent pulls the first words back over it. `makeRoomBesideInitials`

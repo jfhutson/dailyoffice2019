@@ -73,6 +73,39 @@ for (const width of [390, 1100]) {
   });
 }
 
+test('an engraving starts level with the first line of its text', async ({
+  page,
+}) => {
+  await open(page, 1100, 844);
+  const offsets = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const pen = document.createElement('canvas').getContext('2d');
+    return [...document.querySelectorAll('.prayer-initial')].map((letter) => {
+      const text = letter.parentElement.querySelector('p');
+      const style = getComputedStyle(text);
+      pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const capital = pen.measureText('H');
+      const line =
+        text.getBoundingClientRect().top +
+        (parseFloat(style.lineHeight) -
+          capital.fontBoundingBoxAscent -
+          capital.fontBoundingBoxDescent) /
+          2 +
+        capital.fontBoundingBoxAscent -
+        capital.actualBoundingBoxAscent;
+      return (
+        (letter.firstElementChild.getBoundingClientRect().top - line) /
+        parseFloat(style.fontSize)
+      );
+    });
+  });
+  // In em: from a little above the first line's capitals to their tops.
+  for (const offset of offsets) {
+    expect(offset).toBeLessThanOrEqual(0);
+    expect(offset).toBeGreaterThan(-0.35);
+  }
+});
+
 test('the book view keeps each engraving with its psalm’s number and words', async ({
   page,
 }) => {

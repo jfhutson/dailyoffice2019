@@ -557,6 +557,17 @@
   border-radius: var(--radius-sm);
 }
 
+/* An engraving starts a little above the first line's capitals: most are faint
+   at their upper edge, and would look too low beside them. The first verse on
+   a psalm's own page has space above it, which a float doesn't see. */
+:is(#main, .book) .prayer-initial--engraved {
+  margin-top: 0;
+}
+
+:is(#main, .book) .prayer-initial--engraved:has(+ .extra-space-before) {
+  margin-top: 0.7em;
+}
+
 /* Beside lines with a hanging indent there is room for it. */
 :is(#main, .book) .prayer-initial--hanging {
   margin-right: 1.6em;
@@ -731,6 +742,11 @@
 
 :is(#main, .book) .prayer-initial-cross:has(+ .prayer-initial) {
   margin-top: calc(0.4em + min(3.4em, 16vw) - 0.5lh);
+}
+
+/* An engraving stands higher than a painted letter. */
+:is(#main, .book) .prayer-initial-cross:has(+ .prayer-initial--engraved) {
+  margin-top: calc(min(3.4em, 16vw) - 0.5lh);
 }
 
 /* Safari finds no first letter in a line whose words are wrapped for the
