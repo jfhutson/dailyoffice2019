@@ -143,13 +143,16 @@
           <span
             class="swatch day-detail__swatch"
             :class="`swatch--${selectedColor}`"
-            :title="`Liturgical color: ${selectedColor}`"
+            :title="`Liturgical color: ${selectedColorNames}`"
           />
           <span v-html="selectedDay.primary_feast" />
         </h2>
         <p v-if="selectedNote" class="day-detail__note">{{ selectedNote }}</p>
         <p v-if="selectedDay.season" class="day-detail__season">
           {{ selectedDay.season.name }}
+          <span aria-hidden="true">· </span>
+          <span class="visually-hidden">Liturgical color:</span>
+          {{ selectedColorNames }}
         </p>
 
         <ul v-if="selectedCommemorations.length" class="day-detail__also">
@@ -216,12 +219,14 @@ import CalendarSubscriptionWizard from '@/components/CalendarSubscriptionWizard.
 import FeastChoice from '@/components/FeastChoice.vue';
 import Loading from '@/components/Loading.vue';
 import { getCalendarWizardDefaultScope } from '@/helpers/calendarSubscription';
+import { HOURS, hoursState } from '@/helpers/hours';
 import { DynamicStorage } from '@/helpers/storage';
 import { SessionStore } from '@/helpers/sessionStore';
 import { getKept, keepFeast } from '@/helpers/feastChoice';
 import { monthUrl } from '@/offline/urls';
 import { observedMonth } from '@/helpers/observanceFallback';
 import { toast } from '@/ui/feedback';
+import { colorsForFeast, describeColors } from '@/helpers/liturgicalColors';
 
 // 'all' (the default) or 'major'.
 const FEAST_FILTER_KEY = 'calendarFeastFilter';
@@ -395,10 +400,12 @@ export default {
         day: 'numeric',
       });
     },
+    // The color of the feast in the heading, as in the office. The day's cell
+    // may show a lesser commemoration's instead, when it names that.
     selectedColor() {
       return (
-        normalizeColor(this.getColorForDate(this.selectedKey)) ||
         normalizeColor(this.selectedDay?.primary_color) ||
+        normalizeColor(this.getColorForDate(this.selectedKey)) ||
         'green'
       );
     },
@@ -409,6 +416,17 @@ export default {
       return (
         (day.commemorations || []).find((c) => c.name === day.primary_feast)
           ?.observance_note || ''
+      );
+    },
+    // The day's color with its alternates: "purple or red".
+    selectedColorNames() {
+      const day = this.selectedDay;
+      return describeColors(
+        colorsForFeast(
+          day?.primary_feast,
+          this.selectedColor,
+          day?.commemorations
+        )
       );
     },
     // Other observances of the day, skipping ferias and the day's title.
@@ -427,12 +445,14 @@ export default {
       const { year, month, day } = this.selectedParts;
       const path = `${year}/${month}/${day}`;
       const family = this.serviceType === 'family';
-      const offices = (family ? FAMILY_OFFICES : DAILY_OFFICES).map(
-        (office) => ({
-          ...office,
-          to: `${family ? '/family' : ''}/${office.name}/${path}`,
-        })
-      );
+      const offices = (
+        family ? FAMILY_OFFICES : hoursState.eight ? HOURS : DAILY_OFFICES
+      ).map(({ name, text, icon }) => ({
+        name,
+        text,
+        icon,
+        to: `${family ? '/family' : ''}/${name}/${path}`,
+      }));
       return [
         ...offices,
         { text: 'Readings', icon: 'book-text', to: `/readings/${path}` },

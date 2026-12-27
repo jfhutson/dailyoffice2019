@@ -8,38 +8,23 @@ NAMESPACE = uuid.UUID("b3a1f0c6-6d0e-4b53-9a53-0f3c1d7e8a30")
 
 NAME = "additional_readings"
 LINK = '<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>'
-CATENA = ", ".join(
-    LINK.format(url, book)
-    for url, book in (
-        ("https://ccel.org/ccel/aquinas/catena1", "Matthew"),
-        ("https://ccel.org/ccel/aquinas/catena2", "Mark"),
-        ("https://isidore.co/aquinas/english/CALuke.htm", "Luke"),
-        ("https://isidore.co/aquinas/english/CAJohn.htm", "John"),
-    )
-)
 DESCRIPTION = "Add readings from outside Scripture to the offices. Choose any of them. They are in English."
 # Each source: its value, its name, the name in a list of several, and its description.
 SOURCES = [
     (
-        "fathers",
-        "Church Fathers on the Gospels",
-        "Church Fathers",
-        "After a Gospel lesson at any office, a short comment on it by one of the Church Fathers, from the Catena "
-        f"Aurea of St. Thomas Aquinas ({CATENA})",
-    ),
-    (
         "homilies",
         "Homilies from Matins",
         "Homilies",
-        "After a Gospel lesson, the homily by one of the Church Fathers that was read with it at Matins, from the "
+        "After a Gospel lesson at any office, the homily by one of the Church Fathers that was read with it at Matins, "
+        "from the "
         + LINK.format("https://archive.org/details/romanbreviaryref01cathuoft", "Roman Breviary")
         + ", where there is one",
     ),
     (
         "keble",
-        "Poems by John Keble",
-        "Poems by John Keble",
-        "On Sundays and holy days, the poem for the day at the end of an office, from "
+        "Poem from the <em>Christian Year</em>",
+        "Poem from the <em>Christian Year</em>",
+        "On Sundays and holy days, John Keble’s poem for the day kept, at the end of an office, from "
         + LINK.format("https://www.gutenberg.org/ebooks/4272", "The Christian Year"),
     ),
     (
@@ -70,14 +55,8 @@ COMPLINE = ("Compline", "compline", "")
 SETTINGS = [
     (NAME, "Additional Readings", DESCRIPTION, OPTIONS),
     (
-        "matins_homilies_office",
-        "Office for the homilies",
-        "A homily is read when this office has a Gospel lesson with one.",
-        [MORNING, EVENING, ("Morning and Evening Prayer", "both", "")],
-    ),
-    (
         "christian_year_office",
-        "Office for the poems by John Keble",
+        "Office for the poem from the <em>Christian Year</em>",
         "",
         [MORNING, MIDDAY, EVENING, COMPLINE],
     ),

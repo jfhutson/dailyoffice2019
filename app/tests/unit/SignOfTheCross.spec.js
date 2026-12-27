@@ -4,6 +4,7 @@ import { mount } from '@vue/test-utils';
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { nextTick } from 'vue';
 
 import OfficeCongregation from '@/components/OfficeCongregation.vue';
 import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
@@ -296,6 +297,33 @@ describe('Display → Sign of the cross', () => {
     ).toBe(false);
   });
 
+  it('stands before a prayer’s letter, not before its hidden first word', () => {
+    only('first_and_last');
+    const words = 'The grace of our Lord Jesus Christ, and the love of God, be';
+    const wrapper = mount(OfficeLeader, {
+      props: { line: line(words, { initial: 'the-grace' }) },
+    });
+    expect(wrapper.findAll('.sign-of-the-cross')).toHaveLength(1);
+    const cross = wrapper.get('.prayer-initial-cross');
+    expect(cross.attributes('aria-label')).toBe('sign of the cross');
+    expect(cross.element.nextElementSibling).toBe(
+      wrapper.get('a.prayer-initial').element
+    );
+    expect(wrapper.get('p').text()).toBe(words);
+    // A cross within a prayer stays there.
+    only('absolution');
+    const absolution = mount(OfficeLeader, {
+      props: {
+        line: line(
+          'Almighty God, the Father of our Lord ... He pardons and absolves all',
+          { initial: 'absolution' }
+        ),
+      },
+    });
+    expect(absolution.find('.prayer-initial-cross').exists()).toBe(false);
+    expect(absolution.get('p').text()).toContain('✠ He pardons and absolves');
+  });
+
   it('keeps the space before a canticle asterisk', () => {
     const wrapper = mount(OfficeCongregation, {
       props: {
@@ -309,6 +337,53 @@ describe('Display → Sign of the cross', () => {
       '✠ My soul magnifies the Lord,\u00a0*'
     );
   });
+
+  // The audio player wraps each word of the page in a span of its own.
+  it.each([
+    [
+      OfficeLeaderDialogue,
+      'O Lord, open our lips;',
+      'O Lord, ✠ open our lips;',
+    ],
+    [
+      OfficeCongregation,
+      'the resurrection of the body,',
+      'the resurrection ✠ of the body,',
+    ],
+  ])(
+    'can be turned on and off once the audio player has marked the words (%#)',
+    async (component, plain, marked) => {
+      displayState.signOfTheCross = false;
+      const wrapper = mount(component, { props: { line: line(plain) } });
+      const words = () => wrapper.findAll('p').at(-1).element;
+      const wrapWords = () => {
+        const walker = document.createTreeWalker(
+          words(),
+          window.NodeFilter.SHOW_TEXT
+        );
+        const texts = [];
+        while (walker.nextNode()) texts.push(walker.currentNode);
+        for (const text of texts) {
+          for (const word of [...text.data.matchAll(/\p{L}+/gu)].reverse()) {
+            const range = document.createRange();
+            range.setStart(text, word.index);
+            range.setEnd(text, word.index + word[0].length);
+            const span = document.createElement('span');
+            span.className = 'audio-word';
+            range.surroundContents(span);
+          }
+        }
+      };
+      wrapWords();
+      displayState.signOfTheCross = true;
+      await nextTick();
+      expect(words().textContent.trim()).toBe(marked);
+      wrapWords();
+      displayState.signOfTheCross = false;
+      await nextTick();
+      expect(words().textContent.trim()).toBe(plain);
+    }
+  );
 
   it('leaves lines that take no cross as they were', () => {
     const wrapper = mount(OfficeLeader, {

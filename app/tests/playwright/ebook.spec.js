@@ -28,6 +28,7 @@ test('makes and downloads a valid e-book', async ({ page }, testInfo) => {
     window.localStorage.setItem('CapacitorStorage.dropCaps', 'true');
     window.localStorage.setItem('CapacitorStorage.signOfTheCross', 'true');
     window.localStorage.setItem('CapacitorStorage.rubricStyle', 'red');
+    window.localStorage.setItem('CapacitorStorage.psalmArgumenta', 'true');
   });
   await page.goto('/ebook');
   await page.getByRole('button', { name: 'Make the e-book' }).click();
@@ -51,6 +52,14 @@ test('makes and downloads a valid e-book', async ({ page }, testInfo) => {
       'OEBPS/text/occasional-prayers.xhtml',
     ])
   );
+
+  // Psalm 134 opens with its painted initial.
+  const psalms = Object.entries(files).find(([, content]) =>
+    strFromU8(content).includes('class="pictured pictured-verses"')
+  );
+  const initial = strFromU8(psalms[1]).match(/src="\.\.\/([^"]+)" alt="E"/);
+  expect(Object.keys(files)).toContain(`OEBPS/${initial[1]}`);
+  expect(strFromU8(psalms[1])).toContain('class="argumentum"');
 
   // Every file is in the manifest, and every manifest entry is in the book.
   const opf = strFromU8(files['OEBPS/content.opf']);

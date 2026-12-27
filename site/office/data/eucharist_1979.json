@@ -1,0 +1,2420 @@
+{
+  "years": {
+    "A": {
+      "1 Advent": {
+        "": [
+          ["first", ["Isaiah 2:1-5"]],
+          ["psalm", ["122"]],
+          ["second", ["Romans 13:8-14"]],
+          ["gospel", ["Matthew 24:37-44"]]
+        ]
+      },
+      "2 Advent": {
+        "": [
+          ["first", ["Isaiah 11:1-10"]],
+          ["psalm", ["72", "72:1-8"]],
+          ["second", ["Romans 15:4-13"]],
+          ["gospel", ["Matthew 3:1-12"]]
+        ]
+      },
+      "3 Advent": {
+        "": [
+          ["first", ["Isaiah 35:1-10"]],
+          ["psalm", ["146", "146:4-9"]],
+          ["second", ["James 5:7-10"]],
+          ["gospel", ["Matthew 11:2-11"]]
+        ]
+      },
+      "4 Advent": {
+        "": [
+          ["first", ["Isaiah 7:10-17"]],
+          ["psalm", ["24", "24:1-7"]],
+          ["second", ["Romans 1:1-7"]],
+          ["gospel", ["Matthew 1:18-25"]]
+        ]
+      },
+      "Christmas": {
+        "I": [
+          ["first", ["Isaiah 9:2-4,6-7"]],
+          ["psalm", ["96", "96:1-4,11-12"]],
+          ["second", ["Titus 2:11-14"]],
+          ["gospel", ["Luke 2:1-14(15-20)"]]
+        ],
+        "II": [
+          ["first", ["Isaiah 62:6-7,10-12"]],
+          ["psalm", ["97", "97:1-4,11-12"]],
+          ["second", ["Titus 3:4-7"]],
+          ["gospel", ["Luke 2:(1-14)15-20"]]
+        ],
+        "III": [
+          ["first", ["Isaiah 52:7-10"]],
+          ["psalm", ["98", "98:1-6"]],
+          ["second", ["Hebrews 1:1-12"]],
+          ["gospel", ["John 1:1-14"]]
+        ]
+      },
+      "1 Christmas": {
+        "": [
+          ["first", ["Isaiah 61:10-62:3"]],
+          ["psalm", ["147", "147:13-21"]],
+          ["second", ["Galatians 3:23-25; 4:4-7"]],
+          ["gospel", ["John 1:1-18"]]
+        ]
+      },
+      "Holy Name": {
+        "": [
+          ["first", ["Exodus 34:1-8"]],
+          ["psalm", ["8"]],
+          ["second", ["Romans 1:1-7", "Philippians 2:9-13"]],
+          ["gospel", ["Luke 2:15-21"]]
+        ]
+      },
+      "2 Christmas": {
+        "": [
+          ["first", ["Jeremiah 31:7-14"]],
+          ["psalm", ["84", "84:1-8"]],
+          ["second", ["Ephesians 1:3-6,15-19a"]],
+          ["gospel", ["Matthew 2:13-15,19-23", "Luke 2:41-52", "Matthew 2:1-12"]]
+        ]
+      },
+      "Epiphany": {
+        "": [
+          ["first", ["Isaiah 60:1-6,9"]],
+          ["psalm", ["72", "72:1-2,10-17"]],
+          ["second", ["Ephesians 3:1-12"]],
+          ["gospel", ["Matthew 2:1-12"]]
+        ]
+      },
+      "1 Epiphany": {
+        "": [
+          ["first", ["Isaiah 42:1-9"]],
+          ["psalm", ["89:1-29", "89:20-29"]],
+          ["second", ["Acts 10:34-38"]],
+          ["gospel", ["Matthew 3:13-17"]]
+        ]
+      },
+      "2 Epiphany": {
+        "": [
+          ["first", ["Isaiah 49:1-7"]],
+          ["psalm", ["40:1-10"]],
+          ["second", ["I Corinthians 1:1-9"]],
+          ["gospel", ["John 1:29-41"]]
+        ]
+      },
+      "3 Epiphany": {
+        "": [
+          ["first", ["Amos 3:1-8"]],
+          ["psalm", ["139:1-17", "139:1-11"]],
+          ["second", ["I Corinthians 1:10-17"]],
+          ["gospel", ["Matthew 4:12-23"]]
+        ]
+      },
+      "4 Epiphany": {
+        "": [
+          ["first", ["Micah 6:1-8"]],
+          ["psalm", ["37:1-18", "37:1-6"]],
+          ["second", ["I Corinthians 1:(18-25)26-31"]],
+          ["gospel", ["Matthew 5:1-12"]]
+        ]
+      },
+      "5 Epiphany": {
+        "": [
+          ["first", ["Habakkuk 3:1-6,17-19"]],
+          ["psalm", ["27", "27:1-7"]],
+          ["second", ["I Corinthians 2:1-11"]],
+          ["gospel", ["Matthew 5:13-20"]]
+        ]
+      },
+      "6 Epiphany": {
+        "": [
+          ["first", ["Sirach 15:11-20"]],
+          ["psalm", ["119:1-16", "119:9-16"]],
+          ["second", ["I Corinthians 3:1-9"]],
+          ["gospel", ["Matthew 5:21-24,27-30,33-37"]]
+        ]
+      },
+      "7 Epiphany": {
+        "": [
+          ["first", ["Leviticus 19:1-2,9-18"]],
+          ["psalm", ["71", "71:16-24"]],
+          ["second", ["I Corinthians 3:10-11,16-23"]],
+          ["gospel", ["Matthew 5:38-48"]]
+        ]
+      },
+      "8 Epiphany": {
+        "": [
+          ["first", ["Isaiah 49:8-18"]],
+          ["psalm", ["62", "62:6-14"]],
+          ["second", ["I Corinthians 4:1-5(6-7)8-13"]],
+          ["gospel", ["Matthew 6:24-34"]]
+        ]
+      },
+      "Last Epiphany": {
+        "": [
+          ["first", ["Exodus 24:12(13-14)15-18"]],
+          ["psalm", ["99"]],
+          ["second", ["Philippians 3:7-14"]],
+          ["gospel", ["Matthew 17:1-9"]]
+        ]
+      },
+      "Ash Wednesday": {
+        "": [
+          ["first", ["Joel 2:1-2,12-17", "Isaiah 58:1-12"]],
+          ["psalm", ["103", "103:8-14"]],
+          ["second", ["II Corinthians 5:20b-6:10"]],
+          ["gospel", ["Matthew 6:1-6,16-21"]]
+        ]
+      },
+      "1 Lent": {
+        "": [
+          ["first", ["Genesis 2:4b-9,15-17,25-3:7"]],
+          ["psalm", ["51", "51:1-13"]],
+          ["second", ["Romans 5:12-19(20-21)"]],
+          ["gospel", ["Matthew 4:1-11"]]
+        ]
+      },
+      "2 Lent": {
+        "": [
+          ["first", ["Genesis 12:1-8"]],
+          ["psalm", ["33:12-22"]],
+          ["second", ["Romans 4:1-5(6-12)13-17"]],
+          ["gospel", ["John 3:1-17"]]
+        ]
+      },
+      "3 Lent": {
+        "": [
+          ["first", ["Exodus 17:1-7"]],
+          ["psalm", ["95", "95:6-11"]],
+          ["second", ["Romans 5:1-11"]],
+          ["gospel", ["John 4:5-26(27-38)39-42"]]
+        ]
+      },
+      "4 Lent": {
+        "": [
+          ["first", ["I Samuel 16:1-13"]],
+          ["psalm", ["23"]],
+          ["second", ["Ephesians 5:(1-7)8-14"]],
+          ["gospel", ["John 9:1-13(14-27)28-38"]]
+        ]
+      },
+      "5 Lent": {
+        "": [
+          ["first", ["Ezekiel 37:1-3(4-10)11-14"]],
+          ["psalm", ["130"]],
+          ["second", ["Romans 6:16-23"]],
+          ["gospel", ["John 11:(1-17)18-44"]]
+        ]
+      },
+      "Palm Sunday": {
+        "Liturgy of the Palms": [
+          ["psalm", ["118:19-29"]],
+          ["gospel", ["Matthew 21:1-11"]]
+        ],
+        "Liturgy of the Word": [
+          ["first", ["Isaiah 45:21-25", "Isaiah 52:13-53:12"]],
+          ["psalm", ["22:1-21", "22:1-11"]],
+          ["second", ["Philippians 2:5-11"]],
+          ["gospel", ["Matthew (26:36-75); 27:1-54(55-66)"]]
+        ]
+      },
+      "Monday in Holy Week": {
+        "": [
+          ["first", ["Isaiah 42:1-9"]],
+          ["psalm", ["36:5-10"]],
+          ["second", ["Hebrews 11:39-12:3"]],
+          ["gospel", ["John 12:1-11", "Mark 14:3-9"]]
+        ]
+      },
+      "Tuesday in Holy Week": {
+        "": [
+          ["first", ["Isaiah 49:1-6"]],
+          ["psalm", ["71:1-12"]],
+          ["second", ["I Corinthians 1:18-31"]],
+          ["gospel", ["John 12:37-38,42-50", "Mark 11:15-19"]]
+        ]
+      },
+      "Wednesday in Holy Week": {
+        "": [
+          ["first", ["Isaiah 50:4-9a"]],
+          ["psalm", ["69:7-15,22-23"]],
+          ["second", ["Hebrews 9:11-15,24-28"]],
+          ["gospel", ["John 13:21-35", "Matthew 26:1-5,14-25"]]
+        ]
+      },
+      "Maundy Thursday": {
+        "": [
+          ["first", ["Exodus 12:1-14a"]],
+          ["psalm", ["78:14-20,23-25"]],
+          ["second", ["I Corinthians 11:23-26(27-32)"]],
+          ["gospel", ["John 13:1-15", "Luke 22:14-30"]]
+        ]
+      },
+      "Good Friday": {
+        "": [
+          ["first", ["Isaiah 52:13-53:12", "Genesis 22:1-18", "Wisdom 2:1,12-24"]],
+          ["psalm", ["22:1-21", "22:1-11", "40:1-14", "69:1-23"]],
+          ["second", ["Hebrews 10:1-25"]],
+          ["gospel", ["John (18:1-40); 19:1-37"]]
+        ]
+      },
+      "Holy Saturday": {
+        "": [
+          ["first", ["Job 14:1-14"]],
+          ["psalm", ["130", "31:1-5"]],
+          ["second", ["I Peter 4:1-8"]],
+          ["gospel", ["Matthew 27:57-66", "John 19:38-42"]]
+        ]
+      },
+      "Easter Day": {
+        "Easter Vigil": [
+          ["lesson", ["Genesis 1:1-2:2"]],
+          ["psalm", ["33:1-11", "36:5-10"]],
+          ["lesson", ["Genesis 7:1-5,11-18; 8:6-18; 9:8-13"]],
+          ["psalm", ["46"]],
+          ["lesson", ["Genesis 22:1-18"]],
+          ["psalm", ["33:12-22", "16"]],
+          ["lesson", ["Exodus 14:10-15:1"]],
+          ["psalm", ["Canticle 8"]],
+          ["lesson", ["Isaiah 4:2-6"]],
+          ["psalm", ["122"]],
+          ["lesson", ["Isaiah 55:1-11"]],
+          ["psalm", ["Canticle 9", "42:1-7"]],
+          ["lesson", ["Ezekiel 36:24-28"]],
+          ["psalm", ["42:1-7", "Canticle 9"]],
+          ["lesson", ["Ezekiel 37:1-14"]],
+          ["psalm", ["30", "143"]],
+          ["lesson", ["Zephaniah 3:12-20"]],
+          ["psalm", ["98", "126"]],
+          ["second", ["Romans 6:3-11"]],
+          ["psalm", ["114"]],
+          ["gospel", ["Matthew 28:1-10"]]
+        ],
+        "Early Service": [
+          ["first", ["Genesis 1:1-2:2", "Genesis 7:1-5,11-18; 8:6-18; 9:8-13", "Genesis 22:1-18", "Exodus 14:10-15:1", "Isaiah 4:2-6", "Isaiah 55:1-11", "Ezekiel 36:24-28", "Ezekiel 37:1-14", "Zephaniah 3:12-20"]],
+          ["second", ["Romans 6:3-11"]],
+          ["psalm", ["114"]],
+          ["gospel", ["Matthew 28:1-10"]]
+        ],
+        "Principal Service": [
+          ["first", ["Acts 10:34-43", "Exodus 14:10-14,21-25; 15:20-21"]],
+          ["psalm", ["118:14-29", "118:14-17,22-24"]],
+          ["second", ["Colossians 3:1-4", "Acts 10:34-43"]],
+          ["gospel", ["John 20:1-10(11-18)", "Matthew 28:1-10"]]
+        ],
+        "Evening Service": [
+          ["first", ["Acts 5:29a,30-32", "Daniel 12:1-3"]],
+          ["psalm", ["114", "136", "118:14-17,22-24"]],
+          ["second", ["I Corinthians 5:6b-8", "Acts 5:29a,30-32"]],
+          ["gospel", ["Luke 24:13-35"]]
+        ]
+      },
+      "Monday in Easter Week": {
+        "": [
+          ["first", ["Acts 2:14,22b-32"]],
+          ["psalm", ["16:8-11", "118:19-24"]],
+          ["gospel", ["Matthew 28:9-15"]]
+        ]
+      },
+      "Tuesday in Easter Week": {
+        "": [
+          ["first", ["Acts 2:36-41"]],
+          ["psalm", ["33:18-22", "118:19-24"]],
+          ["gospel", ["John 20:11-18"]]
+        ]
+      },
+      "Wednesday in Easter Week": {
+        "": [
+          ["first", ["Acts 3:1-10"]],
+          ["psalm", ["105:1-8", "118:19-24"]],
+          ["gospel", ["Luke 24:13-35"]]
+        ]
+      },
+      "Thursday in Easter Week": {
+        "": [
+          ["first", ["Acts 3:11-26"]],
+          ["psalm", ["8", "114", "118:19-24"]],
+          ["gospel", ["Luke 24:36b-48"]]
+        ]
+      },
+      "Friday in Easter Week": {
+        "": [
+          ["first", ["Acts 4:1-12"]],
+          ["psalm", ["116:1-8", "118:19-24"]],
+          ["gospel", ["John 21:1-14"]]
+        ]
+      },
+      "Saturday in Easter Week": {
+        "": [
+          ["first", ["Acts 4:13-21"]],
+          ["psalm", ["118:14-18", "118:19-24"]],
+          ["gospel", ["Mark 16:9-15,20"]]
+        ]
+      },
+      "2 Easter": {
+        "": [
+          ["first", ["Acts 2:14a,22-32", "Genesis 8:6-16; 9:8-16"]],
+          ["psalm", ["111", "118:19-24"]],
+          ["second", ["I Peter 1:3-9", "Acts 2:14a,22-32"]],
+          ["gospel", ["John 20:19-31"]]
+        ]
+      },
+      "3 Easter": {
+        "": [
+          ["first", ["Acts 2:14a,36-47", "Isaiah 43:1-12"]],
+          ["psalm", ["116", "116:10-17"]],
+          ["second", ["I Peter 1:17-23", "Acts 2:14a,36-47"]],
+          ["gospel", ["Luke 24:13-35"]]
+        ]
+      },
+      "4 Easter": {
+        "": [
+          ["first", ["Acts 6:1-9; 7:2a,51-60", "Nehemiah 9:6-15"]],
+          ["psalm", ["23"]],
+          ["second", ["I Peter 2:19-25", "Acts 6:1-9; 7:2a,51-60"]],
+          ["gospel", ["John 10:1-10"]]
+        ]
+      },
+      "5 Easter": {
+        "": [
+          ["first", ["Acts 17:1-15", "Deuteronomy 6:20-25"]],
+          ["psalm", ["66:1-11", "66:1-8"]],
+          ["second", ["I Peter 2:1-10", "Acts 17:1-15"]],
+          ["gospel", ["John 14:1-14"]]
+        ]
+      },
+      "6 Easter": {
+        "": [
+          ["first", ["Acts 17:22-31", "Isaiah 41:17-20"]],
+          ["psalm", ["148", "148:7-14"]],
+          ["second", ["I Peter 3:8-18", "Acts 17:22-31"]],
+          ["gospel", ["John 15:1-8"]]
+        ]
+      },
+      "Ascension": {
+        "": [
+          ["first", ["Acts 1:1-11", "Daniel 7:9-14"]],
+          ["psalm", ["47", "110:1-5"]],
+          ["second", ["Ephesians 1:15-23", "Acts 1:1-11"]],
+          ["gospel", ["Luke 24:49-53", "Mark 16:9-15,19-20"]]
+        ]
+      },
+      "7 Easter": {
+        "": [
+          ["first", ["Acts 1:(1-7)8-14", "Ezekiel 39:21-29"]],
+          ["psalm", ["68:1-20", "47"]],
+          ["second", ["I Peter 4:12-19", "Acts 1:(1-7)8-14"]],
+          ["gospel", ["John 17:1-11"]]
+        ]
+      },
+      "Pentecost": {
+        "Early or Vigil Service": [
+          ["lesson", ["Genesis 11:1-9"]],
+          ["psalm", ["33:12-22"]],
+          ["lesson", ["Exodus 19:1-9a,16-20a; 20:18-20"]],
+          ["psalm", ["Canticle 2", "Canticle 13"]],
+          ["lesson", ["Ezekiel 37:1-14"]],
+          ["psalm", ["130"]],
+          ["lesson", ["Joel 2:28-32"]],
+          ["psalm", ["Canticle 9"]],
+          ["second", ["Acts 2:1-11", "Romans 8:14-17,22-27"]],
+          ["psalm", ["104:25-32"]],
+          ["gospel", ["John 7:37-39a"]]
+        ],
+        "Principal Service": [
+          ["first", ["Acts 2:1-11", "Ezekiel 11:17-20"]],
+          ["psalm", ["104:25-37", "104:25-32", "33:12-15,18-22"]],
+          ["second", ["I Corinthians 12:4-13", "Acts 2:1-11"]],
+          ["gospel", ["John 20:19-23", "John 14:8-17"]]
+        ]
+      },
+      "Trinity": {
+        "": [
+          ["first", ["Genesis 1:1-2:3"]],
+          ["psalm", ["150", "Canticle 2", "Canticle 13"]],
+          ["second", ["II Corinthians 13:(5-10)11-14"]],
+          ["gospel", ["Matthew 28:16-20"]]
+        ]
+      },
+      "Proper 1": {
+        "": [
+          ["first", ["Sirach 15:11-20"]],
+          ["psalm", ["119:1-16", "119:9-16"]],
+          ["second", ["I Corinthians 3:1-9"]],
+          ["gospel", ["Matthew 5:21-24,27-30,33-37"]]
+        ]
+      },
+      "Proper 2": {
+        "": [
+          ["first", ["Leviticus 19:1-2,9-18"]],
+          ["psalm", ["71", "71:16-24"]],
+          ["second", ["I Corinthians 3:10-11,16-23"]],
+          ["gospel", ["Matthew 5:38-48"]]
+        ]
+      },
+      "Proper 3": {
+        "": [
+          ["first", ["Isaiah 49:8-18"]],
+          ["psalm", ["62", "62:6-14"]],
+          ["second", ["I Corinthians 4:1-5(6-7)8-13"]],
+          ["gospel", ["Matthew 6:24-34"]]
+        ]
+      },
+      "Proper 4": {
+        "": [
+          ["first", ["Deuteronomy 11:18-21,26-28"]],
+          ["psalm", ["31", "31:1-5,19-24"]],
+          ["second", ["Romans 3:21-25a,28"]],
+          ["gospel", ["Matthew 7:21-27"]]
+        ]
+      },
+      "Proper 5": {
+        "": [
+          ["first", ["Hosea 5:15-6:6"]],
+          ["psalm", ["50", "50:7-15"]],
+          ["second", ["Romans 4:13-18"]],
+          ["gospel", ["Matthew 9:9-13"]]
+        ]
+      },
+      "Proper 6": {
+        "": [
+          ["first", ["Exodus 19:2-8a"]],
+          ["psalm", ["100"]],
+          ["second", ["Romans 5:6-11"]],
+          ["gospel", ["Matthew 9:35-10:8(9-15)"]]
+        ]
+      },
+      "Proper 7": {
+        "": [
+          ["first", ["Jeremiah 20:7-13"]],
+          ["psalm", ["69:1-18", "69:7-10,16-18"]],
+          ["second", ["Romans 5:15b-19"]],
+          ["gospel", ["Matthew 10:(16-23)24-33"]]
+        ]
+      },
+      "Proper 8": {
+        "": [
+          ["first", ["Isaiah 2:10-17"]],
+          ["psalm", ["89:1-18", "89:1-4,15-18"]],
+          ["second", ["Romans 6:3-11"]],
+          ["gospel", ["Matthew 10:34-42"]]
+        ]
+      },
+      "Proper 9": {
+        "": [
+          ["first", ["Zechariah 9:9-12"]],
+          ["psalm", ["145", "145:8-14"]],
+          ["second", ["Romans 7:21-8:6"]],
+          ["gospel", ["Matthew 11:25-30"]]
+        ]
+      },
+      "Proper 10": {
+        "": [
+          ["first", ["Isaiah 55:1-5,10-13"]],
+          ["psalm", ["65", "65:9-14"]],
+          ["second", ["Romans 8:9-17"]],
+          ["gospel", ["Matthew 13:1-9,18-23"]]
+        ]
+      },
+      "Proper 11": {
+        "": [
+          ["first", ["Wisdom 12:13,16-19"]],
+          ["psalm", ["86", "86:11-17"]],
+          ["second", ["Romans 8:18-25"]],
+          ["gospel", ["Matthew 13:24-30,36-43"]]
+        ]
+      },
+      "Proper 12": {
+        "": [
+          ["first", ["I Kings 3:5-12"]],
+          ["psalm", ["119:121-136", "119:129-136"]],
+          ["second", ["Romans 8:26-34"]],
+          ["gospel", ["Matthew 13:31-33,44-49a"]]
+        ]
+      },
+      "Proper 13": {
+        "": [
+          ["first", ["Nehemiah 9:16-20"]],
+          ["psalm", ["78:1-29", "78:14-20,23-25"]],
+          ["second", ["Romans 8:35-39"]],
+          ["gospel", ["Matthew 14:13-21"]]
+        ]
+      },
+      "Proper 14": {
+        "": [
+          ["first", ["Jonah 2:1-9"]],
+          ["psalm", ["29"]],
+          ["second", ["Romans 9:1-5"]],
+          ["gospel", ["Matthew 14:22-33"]]
+        ]
+      },
+      "Proper 15": {
+        "": [
+          ["first", ["Isaiah 56:1(2-5)6-7"]],
+          ["psalm", ["67"]],
+          ["second", ["Romans 11:13-15,29-32"]],
+          ["gospel", ["Matthew 15:21-28"]]
+        ]
+      },
+      "Proper 16": {
+        "": [
+          ["first", ["Isaiah 51:1-6"]],
+          ["psalm", ["138"]],
+          ["second", ["Romans 11:33-36"]],
+          ["gospel", ["Matthew 16:13-20"]]
+        ]
+      },
+      "Proper 17": {
+        "": [
+          ["first", ["Jeremiah 15:15-21"]],
+          ["psalm", ["26", "26:1-8"]],
+          ["second", ["Romans 12:1-8"]],
+          ["gospel", ["Matthew 16:21-27"]]
+        ]
+      },
+      "Proper 18": {
+        "": [
+          ["first", ["Ezekiel 33:(1-6)7-11"]],
+          ["psalm", ["119:33-48", "119:33-40"]],
+          ["second", ["Romans 12:9-21"]],
+          ["gospel", ["Matthew 18:15-20"]]
+        ]
+      },
+      "Proper 19": {
+        "": [
+          ["first", ["Sirach 27:30-28:7"]],
+          ["psalm", ["103", "103:8-13"]],
+          ["second", ["Romans 14:5-12"]],
+          ["gospel", ["Matthew 18:21-35"]]
+        ]
+      },
+      "Proper 20": {
+        "": [
+          ["first", ["Jonah 3:10-4:11"]],
+          ["psalm", ["145", "145:1-8"]],
+          ["second", ["Philippians 1:21-27"]],
+          ["gospel", ["Matthew 20:1-16"]]
+        ]
+      },
+      "Proper 21": {
+        "": [
+          ["first", ["Ezekiel 18:1-4,25-32"]],
+          ["psalm", ["25:1-14", "25:3-9"]],
+          ["second", ["Philippians 2:1-13"]],
+          ["gospel", ["Matthew 21:28-32"]]
+        ]
+      },
+      "Proper 22": {
+        "": [
+          ["first", ["Isaiah 5:1-7"]],
+          ["psalm", ["80", "80:7-14"]],
+          ["second", ["Philippians 3:14-21"]],
+          ["gospel", ["Matthew 21:33-43"]]
+        ]
+      },
+      "Proper 23": {
+        "": [
+          ["first", ["Isaiah 25:1-9"]],
+          ["psalm", ["23"]],
+          ["second", ["Philippians 4:4-13"]],
+          ["gospel", ["Matthew 22:1-14"]]
+        ]
+      },
+      "Proper 24": {
+        "": [
+          ["first", ["Isaiah 45:1-7"]],
+          ["psalm", ["96", "96:1-9"]],
+          ["second", ["I Thessalonians 1:1-10"]],
+          ["gospel", ["Matthew 22:15-22"]]
+        ]
+      },
+      "Proper 25": {
+        "": [
+          ["first", ["Exodus 22:21-27"]],
+          ["psalm", ["1"]],
+          ["second", ["I Thessalonians 2:1-8"]],
+          ["gospel", ["Matthew 22:34-46"]]
+        ]
+      },
+      "Proper 26": {
+        "": [
+          ["first", ["Micah 3:5-12"]],
+          ["psalm", ["43"]],
+          ["second", ["I Thessalonians 2:9-13,17-20"]],
+          ["gospel", ["Matthew 23:1-12"]]
+        ]
+      },
+      "Proper 27": {
+        "": [
+          ["first", ["Amos 5:18-24"]],
+          ["psalm", ["70"]],
+          ["second", ["I Thessalonians 4:13-18"]],
+          ["gospel", ["Matthew 25:1-13"]]
+        ]
+      },
+      "Proper 28": {
+        "": [
+          ["first", ["Zephaniah 1:7,12-18"]],
+          ["psalm", ["90", "90:1-8,12"]],
+          ["second", ["I Thessalonians 5:1-10"]],
+          ["gospel", ["Matthew 25:14-15,19-29"]]
+        ]
+      },
+      "Proper 29": {
+        "": [
+          ["first", ["Ezekiel 34:11-17"]],
+          ["psalm", ["95:1-7"]],
+          ["second", ["I Corinthians 15:20-28"]],
+          ["gospel", ["Matthew 25:31-46"]]
+        ]
+      }
+    },
+    "B": {
+      "1 Advent": {
+        "": [
+          ["first", ["Isaiah 64:1-9a"]],
+          ["psalm", ["80", "80:1-7"]],
+          ["second", ["I Corinthians 1:1-9"]],
+          ["gospel", ["Mark 13:(24-32)33-37"]]
+        ]
+      },
+      "2 Advent": {
+        "": [
+          ["first", ["Isaiah 40:1-11"]],
+          ["psalm", ["85", "85:7-13"]],
+          ["second", ["II Peter 3:8-15a,18"]],
+          ["gospel", ["Mark 1:1-8"]]
+        ]
+      },
+      "3 Advent": {
+        "": [
+          ["first", ["Isaiah 65:17-25"]],
+          ["psalm", ["126", "Canticle 3", "Canticle 15"]],
+          ["second", ["I Thessalonians 5:(12-15)16-28"]],
+          ["gospel", ["John 1:6-8,19-28", "John 3:23-30"]]
+        ]
+      },
+      "4 Advent": {
+        "": [
+          ["first", ["II Samuel 7:4,8-16"]],
+          ["psalm", ["132", "132:8-15"]],
+          ["second", ["Romans 16:25-27"]],
+          ["gospel", ["Luke 1:26-38"]]
+        ]
+      },
+      "Christmas": {
+        "I": [
+          ["first", ["Isaiah 9:2-4,6-7"]],
+          ["psalm", ["96", "96:1-4,11-12"]],
+          ["second", ["Titus 2:11-14"]],
+          ["gospel", ["Luke 2:1-14(15-20)"]]
+        ],
+        "II": [
+          ["first", ["Isaiah 62:6-7,10-12"]],
+          ["psalm", ["97", "97:1-4,11-12"]],
+          ["second", ["Titus 3:4-7"]],
+          ["gospel", ["Luke 2:(1-14)15-20"]]
+        ],
+        "III": [
+          ["first", ["Isaiah 52:7-10"]],
+          ["psalm", ["98", "98:1-6"]],
+          ["second", ["Hebrews 1:1-12"]],
+          ["gospel", ["John 1:1-14"]]
+        ]
+      },
+      "1 Christmas": {
+        "": [
+          ["first", ["Isaiah 61:10-62:3"]],
+          ["psalm", ["147", "147:13-21"]],
+          ["second", ["Galatians 3:23-25; 4:4-7"]],
+          ["gospel", ["John 1:1-18"]]
+        ]
+      },
+      "Holy Name": {
+        "": [
+          ["first", ["Exodus 34:1-8"]],
+          ["psalm", ["8"]],
+          ["second", ["Romans 1:1-7"]],
+          ["gospel", ["Luke 2:15-21"]]
+        ]
+      },
+      "2 Christmas": {
+        "": [
+          ["first", ["Jeremiah 31:7-14"]],
+          ["psalm", ["84", "84:1-8"]],
+          ["second", ["Ephesians 1:3-6,15-19a"]],
+          ["gospel", ["Matthew 2:13-15,19-23", "Luke 2:41-52", "Matthew 2:1-12"]]
+        ]
+      },
+      "Epiphany": {
+        "": [
+          ["first", ["Isaiah 60:1-6,9"]],
+          ["psalm", ["72", "72:1-2,10-17"]],
+          ["second", ["Ephesians 3:1-12"]],
+          ["gospel", ["Matthew 2:1-12"]]
+        ]
+      },
+      "1 Epiphany": {
+        "": [
+          ["first", ["Isaiah 42:1-9"]],
+          ["psalm", ["89:1-29", "89:20-29"]],
+          ["second", ["Acts 10:34-38"]],
+          ["gospel", ["Mark 1:7-11"]]
+        ]
+      },
+      "2 Epiphany": {
+        "": [
+          ["first", ["I Samuel 3:1-10(11-20)"]],
+          ["psalm", ["63:1-8"]],
+          ["second", ["I Corinthians 6:11b-20"]],
+          ["gospel", ["John 1:43-51"]]
+        ]
+      },
+      "3 Epiphany": {
+        "": [
+          ["first", ["Jeremiah 3:21-4:2"]],
+          ["psalm", ["130"]],
+          ["second", ["I Corinthians 7:17-23"]],
+          ["gospel", ["Mark 1:14-20"]]
+        ]
+      },
+      "4 Epiphany": {
+        "": [
+          ["first", ["Deuteronomy 18:15-20"]],
+          ["psalm", ["111"]],
+          ["second", ["I Corinthians 8:1b-13"]],
+          ["gospel", ["Mark 1:21-28"]]
+        ]
+      },
+      "5 Epiphany": {
+        "": [
+          ["first", ["II Kings 4:(8-17)18-21(22-31)32-37"]],
+          ["psalm", ["142"]],
+          ["second", ["I Corinthians 9:16-23"]],
+          ["gospel", ["Mark 1:29-39"]]
+        ]
+      },
+      "6 Epiphany": {
+        "": [
+          ["first", ["II Kings 5:1-15b"]],
+          ["psalm", ["42", "42:1-7"]],
+          ["second", ["I Corinthians 9:24-27"]],
+          ["gospel", ["Mark 1:40-45"]]
+        ]
+      },
+      "7 Epiphany": {
+        "": [
+          ["first", ["Isaiah 43:18-25"]],
+          ["psalm", ["32", "32:1-8"]],
+          ["second", ["II Corinthians 1:18-22"]],
+          ["gospel", ["Mark 2:1-12"]]
+        ]
+      },
+      "8 Epiphany": {
+        "": [
+          ["first", ["Hosea 2:14-23"]],
+          ["psalm", ["103", "103:1-6"]],
+          ["second", ["II Corinthians 3:(4-11)17-4:2"]],
+          ["gospel", ["Mark 2:18-22"]]
+        ]
+      },
+      "Last Epiphany": {
+        "": [
+          ["first", ["I Kings 19:9-18"]],
+          ["psalm", ["27", "27:5-11"]],
+          ["second", ["II Peter 1:16-19(20-21)"]],
+          ["gospel", ["Mark 9:2-9"]]
+        ]
+      },
+      "Ash Wednesday": {
+        "": [
+          ["first", ["Joel 2:1-2,12-17", "Isaiah 58:1-12"]],
+          ["psalm", ["103", "103:8-14"]],
+          ["second", ["II Corinthians 5:20b-6:10"]],
+          ["gospel", ["Matthew 6:1-6,16-21"]]
+        ]
+      },
+      "1 Lent": {
+        "": [
+          ["first", ["Genesis 9:8-17"]],
+          ["psalm", ["25", "25:3-9"]],
+          ["second", ["I Peter 3:18-22"]],
+          ["gospel", ["Mark 1:9-13"]]
+        ]
+      },
+      "2 Lent": {
+        "": [
+          ["first", ["Genesis 22:1-14"]],
+          ["psalm", ["16", "16:5-11"]],
+          ["second", ["Romans 8:31-39"]],
+          ["gospel", ["Mark 8:31-38"]]
+        ]
+      },
+      "3 Lent": {
+        "": [
+          ["first", ["Exodus 20:1-17"]],
+          ["psalm", ["19:7-14"]],
+          ["second", ["Romans 7:13-25"]],
+          ["gospel", ["John 2:13-22"]]
+        ]
+      },
+      "4 Lent": {
+        "": [
+          ["first", ["II Chronicles 36:14-23"]],
+          ["psalm", ["122"]],
+          ["second", ["Ephesians 2:4-10"]],
+          ["gospel", ["John 6:4-15"]]
+        ]
+      },
+      "5 Lent": {
+        "": [
+          ["first", ["Jeremiah 31:31-34"]],
+          ["psalm", ["51", "51:11-16"]],
+          ["second", ["Hebrews 5:(1-4)5-10"]],
+          ["gospel", ["John 12:20-33"]]
+        ]
+      },
+      "Palm Sunday": {
+        "Liturgy of the Palms": [
+          ["psalm", ["118:19-29"]],
+          ["gospel", ["Mark 11:1-11a"]]
+        ],
+        "Liturgy of the Word": [
+          ["first", ["Isaiah 45:21-25", "Isaiah 52:13-53:12"]],
+          ["psalm", ["22:1-21", "22:1-11"]],
+          ["second", ["Philippians 2:5-11"]],
+          ["gospel", ["Mark (14:32-72); 15:1-39(40-47)"]]
+        ]
+      },
+      "Monday in Holy Week": {
+        "": [
+          ["first", ["Isaiah 42:1-9"]],
+          ["psalm", ["36:5-10"]],
+          ["second", ["Hebrews 11:39-12:3"]],
+          ["gospel", ["John 12:1-11", "Mark 14:3-9"]]
+        ]
+      },
+      "Tuesday in Holy Week": {
+        "": [
+          ["first", ["Isaiah 49:1-6"]],
+          ["psalm", ["71:1-12"]],
+          ["second", ["I Corinthians 1:18-31"]],
+          ["gospel", ["John 12:37-38,42-50", "Mark 11:15-19"]]
+        ]
+      },
+      "Wednesday in Holy Week": {
+        "": [
+          ["first", ["Isaiah 50:4-9a"]],
+          ["psalm", ["69:7-15,22-23"]],
+          ["second", ["Hebrews 9:11-15,24-28"]],
+          ["gospel", ["John 13:21-35", "Matthew 26:1-5,14-25"]]
+        ]
+      },
+      "Maundy Thursday": {
+        "": [
+          ["first", ["Exodus 12:1-14a"]],
+          ["psalm", ["78:14-20,23-25"]],
+          ["second", ["I Corinthians 11:23-26(27-32)"]],
+          ["gospel", ["John 13:1-15", "Luke 22:14-30"]]
+        ]
+      },
+      "Good Friday": {
+        "": [
+          ["first", ["Isaiah 52:13-53:12", "Genesis 22:1-18", "Wisdom 2:1,12-24"]],
+          ["psalm", ["22:1-21", "22:1-11", "40:1-14", "69:1-23"]],
+          ["second", ["Hebrews 10:1-25"]],
+          ["gospel", ["John (18:1-40); 19:1-37"]]
+        ]
+      },
+      "Holy Saturday": {
+        "": [
+          ["first", ["Job 14:1-14"]],
+          ["psalm", ["130", "31:1-5"]],
+          ["second", ["I Peter 4:1-8"]],
+          ["gospel", ["Matthew 27:57-66", "John 19:38-42"]]
+        ]
+      },
+      "Easter Day": {
+        "Easter Vigil": [
+          ["lesson", ["Genesis 1:1-2:2"]],
+          ["psalm", ["33:1-11", "36:5-10"]],
+          ["lesson", ["Genesis 7:1-5,11-18; 8:6-18; 9:8-13"]],
+          ["psalm", ["46"]],
+          ["lesson", ["Genesis 22:1-18"]],
+          ["psalm", ["33:12-22", "16"]],
+          ["lesson", ["Exodus 14:10-15:1"]],
+          ["psalm", ["Canticle 8"]],
+          ["lesson", ["Isaiah 4:2-6"]],
+          ["psalm", ["122"]],
+          ["lesson", ["Isaiah 55:1-11"]],
+          ["psalm", ["Canticle 9", "42:1-7"]],
+          ["lesson", ["Ezekiel 36:24-28"]],
+          ["psalm", ["42:1-7", "Canticle 9"]],
+          ["lesson", ["Ezekiel 37:1-14"]],
+          ["psalm", ["30", "143"]],
+          ["lesson", ["Zephaniah 3:12-20"]],
+          ["psalm", ["98", "126"]],
+          ["second", ["Romans 6:3-11"]],
+          ["psalm", ["114"]],
+          ["gospel", ["Matthew 28:1-10"]]
+        ],
+        "Early Service": [
+          ["first", ["Genesis 1:1-2:2", "Genesis 7:1-5,11-18; 8:6-18; 9:8-13", "Genesis 22:1-18", "Exodus 14:10-15:1", "Isaiah 4:2-6", "Isaiah 55:1-11", "Ezekiel 36:24-28", "Ezekiel 37:1-14", "Zephaniah 3:12-20"]],
+          ["second", ["Romans 6:3-11"]],
+          ["psalm", ["114"]],
+          ["gospel", ["Matthew 28:1-10"]]
+        ],
+        "Principal Service": [
+          ["first", ["Acts 10:34-43", "Isaiah 25:6-9"]],
+          ["psalm", ["118:14-29", "118:14-17,22-24"]],
+          ["second", ["Colossians 3:1-4", "Acts 10:34-43"]],
+          ["gospel", ["Mark 16:1-8"]]
+        ],
+        "Evening Service": [
+          ["first", ["Acts 5:29a,30-32", "Daniel 12:1-3"]],
+          ["psalm", ["114", "136", "118:14-17,22-24"]],
+          ["second", ["I Corinthians 5:6b-8", "Acts 5:29a,30-32"]],
+          ["gospel", ["Luke 24:13-35"]]
+        ]
+      },
+      "Monday in Easter Week": {
+        "": [
+          ["first", ["Acts 2:14,22b-32"]],
+          ["psalm", ["16:8-11", "118:19-24"]],
+          ["gospel", ["Matthew 28:9-15"]]
+        ]
+      },
+      "Tuesday in Easter Week": {
+        "": [
+          ["first", ["Acts 2:36-41"]],
+          ["psalm", ["33:18-22", "118:19-24"]],
+          ["gospel", ["John 20:11-18"]]
+        ]
+      },
+      "Wednesday in Easter Week": {
+        "": [
+          ["first", ["Acts 3:1-10"]],
+          ["psalm", ["105:1-8", "118:19-24"]],
+          ["gospel", ["Luke 24:13-35"]]
+        ]
+      },
+      "Thursday in Easter Week": {
+        "": [
+          ["first", ["Acts 3:11-26"]],
+          ["psalm", ["8", "114", "118:19-24"]],
+          ["gospel", ["Luke 24:36b-48"]]
+        ]
+      },
+      "Friday in Easter Week": {
+        "": [
+          ["first", ["Acts 4:1-12"]],
+          ["psalm", ["116:1-8", "118:19-24"]],
+          ["gospel", ["John 21:1-14"]]
+        ]
+      },
+      "Saturday in Easter Week": {
+        "": [
+          ["first", ["Acts 4:13-21"]],
+          ["psalm", ["118:14-18", "118:19-24"]],
+          ["gospel", ["Mark 16:9-15,20"]]
+        ]
+      },
+      "2 Easter": {
+        "": [
+          ["first", ["Acts 3:12a,13-15,17-26", "Isaiah 26:2-9,19"]],
+          ["psalm", ["111", "118:19-24"]],
+          ["second", ["I John 5:1-6", "Acts 3:12a,13-15,17-26"]],
+          ["gospel", ["John 20:19-31"]]
+        ]
+      },
+      "3 Easter": {
+        "": [
+          ["first", ["Acts 4:5-12", "Micah 4:1-5"]],
+          ["psalm", ["98", "98:1-5"]],
+          ["second", ["I John 1:1-2:2", "Acts 4:5-12"]],
+          ["gospel", ["Luke 24:36b-48"]]
+        ]
+      },
+      "4 Easter": {
+        "": [
+          ["first", ["Acts 4:(23-31)32-37", "Ezekiel 34:1-10"]],
+          ["psalm", ["23", "100"]],
+          ["second", ["I John 3:1-8", "Acts 4:(23-31)32-37"]],
+          ["gospel", ["John 10:11-16"]]
+        ]
+      },
+      "5 Easter": {
+        "": [
+          ["first", ["Acts 8:26-40", "Deuteronomy 4:32-40"]],
+          ["psalm", ["66:1-11", "66:1-8"]],
+          ["second", ["I John 3:(14-17)18-24", "Acts 8:26-40"]],
+          ["gospel", ["John 14:15-21"]]
+        ]
+      },
+      "6 Easter": {
+        "": [
+          ["first", ["Acts 11:19-30", "Isaiah 45:11-13,18-19"]],
+          ["psalm", ["33", "33:1-8,18-22"]],
+          ["second", ["I John 4:7-21", "Acts 11:19-30"]],
+          ["gospel", ["John 15:9-17"]]
+        ]
+      },
+      "Ascension": {
+        "": [
+          ["first", ["Acts 1:1-11", "Ezekiel 1:3-5a,15-22,26-28"]],
+          ["psalm", ["47", "110:1-5"]],
+          ["second", ["Ephesians 1:15-23", "Acts 1:1-11"]],
+          ["gospel", ["Luke 24:49-53", "Mark 16:9-15,19-20"]]
+        ]
+      },
+      "7 Easter": {
+        "": [
+          ["first", ["Acts 1:15-26", "Exodus 28:1-4,9-10,29-30"]],
+          ["psalm", ["68:1-20", "47"]],
+          ["second", ["I John 5:9-15", "Acts 1:15-26"]],
+          ["gospel", ["John 17:11b-19"]]
+        ]
+      },
+      "Pentecost": {
+        "Early or Vigil Service": [
+          ["lesson", ["Genesis 11:1-9"]],
+          ["psalm", ["33:12-22"]],
+          ["lesson", ["Exodus 19:1-9a,16-20a; 20:18-20"]],
+          ["psalm", ["Canticle 2", "Canticle 13"]],
+          ["lesson", ["Ezekiel 37:1-14"]],
+          ["psalm", ["130"]],
+          ["lesson", ["Joel 2:28-32"]],
+          ["psalm", ["Canticle 9"]],
+          ["second", ["Acts 2:1-11", "Romans 8:14-17,22-27"]],
+          ["psalm", ["104:25-32"]],
+          ["gospel", ["John 7:37-39a"]]
+        ],
+        "Principal Service": [
+          ["first", ["Acts 2:1-11", "Isaiah 44:1-8"]],
+          ["psalm", ["104:25-37", "104:25-32", "33:12-15,18-22"]],
+          ["second", ["I Corinthians 12:4-13", "Acts 2:1-11"]],
+          ["gospel", ["John 20:19-23", "John 14:8-17"]]
+        ]
+      },
+      "Trinity": {
+        "": [
+          ["first", ["Exodus 3:1-6"]],
+          ["psalm", ["93", "Canticle 2", "Canticle 13"]],
+          ["second", ["Romans 8:12-17"]],
+          ["gospel", ["John 3:1-16"]]
+        ]
+      },
+      "Proper 1": {
+        "": [
+          ["first", ["II Kings 5:1-15b"]],
+          ["psalm", ["42", "42:1-7"]],
+          ["second", ["I Corinthians 9:24-27"]],
+          ["gospel", ["Mark 1:40-45"]]
+        ]
+      },
+      "Proper 2": {
+        "": [
+          ["first", ["Isaiah 43:18-25"]],
+          ["psalm", ["32", "32:1-8"]],
+          ["second", ["II Corinthians 1:18-22"]],
+          ["gospel", ["Mark 2:1-12"]]
+        ]
+      },
+      "Proper 3": {
+        "": [
+          ["first", ["Hosea 2:14-23"]],
+          ["psalm", ["103", "103:1-6"]],
+          ["second", ["II Corinthians 3:(4-11)17-4:2"]],
+          ["gospel", ["Mark 2:18-22"]]
+        ]
+      },
+      "Proper 4": {
+        "": [
+          ["first", ["Deuteronomy 5:6-21"]],
+          ["psalm", ["81", "81:1-10"]],
+          ["second", ["II Corinthians 4:5-12"]],
+          ["gospel", ["Mark 2:23-28"]]
+        ]
+      },
+      "Proper 5": {
+        "": [
+          ["first", ["Genesis 3:(1-7)8-21"]],
+          ["psalm", ["130"]],
+          ["second", ["II Corinthians 4:13-18"]],
+          ["gospel", ["Mark 3:20-35"]]
+        ]
+      },
+      "Proper 6": {
+        "": [
+          ["first", ["Ezekiel 31:1-6,10-14"]],
+          ["psalm", ["92", "92:1-4,11-14"]],
+          ["second", ["II Corinthians 5:1-10"]],
+          ["gospel", ["Mark 4:26-34"]]
+        ]
+      },
+      "Proper 7": {
+        "": [
+          ["first", ["Job 38:1-11,16-18"]],
+          ["psalm", ["107:1-32", "107:1-3,23-32"]],
+          ["second", ["II Corinthians 5:14-21"]],
+          ["gospel", ["Mark 4:35-41; (5:1-20)"]]
+        ]
+      },
+      "Proper 8": {
+        "": [
+          ["first", ["Deuteronomy 15:7-11"]],
+          ["psalm", ["112"]],
+          ["second", ["II Corinthians 8:1-9,13-15"]],
+          ["gospel", ["Mark 5:22-24,35b-43"]]
+        ]
+      },
+      "Proper 9": {
+        "": [
+          ["first", ["Ezekiel 2:1-7"]],
+          ["psalm", ["123"]],
+          ["second", ["II Corinthians 12:2-10"]],
+          ["gospel", ["Mark 6:1-6"]]
+        ]
+      },
+      "Proper 10": {
+        "": [
+          ["first", ["Amos 7:7-15"]],
+          ["psalm", ["85", "85:7-13"]],
+          ["second", ["Ephesians 1:1-14"]],
+          ["gospel", ["Mark 6:7-13"]]
+        ]
+      },
+      "Proper 11": {
+        "": [
+          ["first", ["Isaiah 57:14b-21"]],
+          ["psalm", ["22:22-30"]],
+          ["second", ["Ephesians 2:11-22"]],
+          ["gospel", ["Mark 6:30-44"]]
+        ]
+      },
+      "Proper 12": {
+        "": [
+          ["first", ["II Kings 2:1-15"]],
+          ["psalm", ["114"]],
+          ["second", ["Ephesians 4:1-7,11-16"]],
+          ["gospel", ["Mark 6:45-52"]]
+        ]
+      },
+      "Proper 13": {
+        "": [
+          ["first", ["Exodus 16:2-4,9-15"]],
+          ["psalm", ["78:1-25", "78:14-20,23-25"]],
+          ["second", ["Ephesians 4:17-25"]],
+          ["gospel", ["John 6:24-35"]]
+        ]
+      },
+      "Proper 14": {
+        "": [
+          ["first", ["Deuteronomy 8:1-10"]],
+          ["psalm", ["34", "34:1-8"]],
+          ["second", ["Ephesians 4:(25-29)30-5:2"]],
+          ["gospel", ["John 6:37-51"]]
+        ]
+      },
+      "Proper 15": {
+        "": [
+          ["first", ["Proverbs 9:1-6"]],
+          ["psalm", ["147", "34:9-14"]],
+          ["second", ["Ephesians 5:15-20"]],
+          ["gospel", ["John 6:53-59"]]
+        ]
+      },
+      "Proper 16": {
+        "": [
+          ["first", ["Joshua 24:1-2a,14-25"]],
+          ["psalm", ["16", "34:15-22"]],
+          ["second", ["Ephesians 5:21-33"]],
+          ["gospel", ["John 6:60-69"]]
+        ]
+      },
+      "Proper 17": {
+        "": [
+          ["first", ["Deuteronomy 4:1-9"]],
+          ["psalm", ["15"]],
+          ["second", ["Ephesians 6:10-20"]],
+          ["gospel", ["Mark 7:1-8,14-15,21-23"]]
+        ]
+      },
+      "Proper 18": {
+        "": [
+          ["first", ["Isaiah 35:4-7a"]],
+          ["psalm", ["146", "146:4-9"]],
+          ["second", ["James 1:17-27"]],
+          ["gospel", ["Mark 7:31-37"]]
+        ]
+      },
+      "Proper 19": {
+        "": [
+          ["first", ["Isaiah 50:4-9"]],
+          ["psalm", ["116", "116:1-8"]],
+          ["second", ["James 2:1-5,8-10,14-18"]],
+          ["gospel", ["Mark 8:27-38", "Mark 9:14-29"]]
+        ]
+      },
+      "Proper 20": {
+        "": [
+          ["first", ["Wisdom 1:16-2:1(6-11)12-22"]],
+          ["psalm", ["54"]],
+          ["second", ["James 3:16-4:6"]],
+          ["gospel", ["Mark 9:30-37"]]
+        ]
+      },
+      "Proper 21": {
+        "": [
+          ["first", ["Numbers 11:4-6,10-16,24-29"]],
+          ["psalm", ["19", "19:7-14"]],
+          ["second", ["James 4:7-12(13-5:6)"]],
+          ["gospel", ["Mark 9:38-43,45,47-48"]]
+        ]
+      },
+      "Proper 22": {
+        "": [
+          ["first", ["Genesis 2:18-24"]],
+          ["psalm", ["8", "128"]],
+          ["second", ["Hebrews 2:(1-8)9-18"]],
+          ["gospel", ["Mark 10:2-9"]]
+        ]
+      },
+      "Proper 23": {
+        "": [
+          ["first", ["Amos 5:6-7,10-15"]],
+          ["psalm", ["90", "90:1-8,12"]],
+          ["second", ["Hebrews 3:1-6"]],
+          ["gospel", ["Mark 10:17-27(28-31)"]]
+        ]
+      },
+      "Proper 24": {
+        "": [
+          ["first", ["Isaiah 53:4-12"]],
+          ["psalm", ["91", "91:9-16"]],
+          ["second", ["Hebrews 4:12-16"]],
+          ["gospel", ["Mark 10:35-45"]]
+        ]
+      },
+      "Proper 25": {
+        "": [
+          ["first", ["Isaiah 59:(1-4)9-19"]],
+          ["psalm", ["13"]],
+          ["second", ["Hebrews 5:12-6:1,9-12"]],
+          ["gospel", ["Mark 10:46-52"]]
+        ]
+      },
+      "Proper 26": {
+        "": [
+          ["first", ["Deuteronomy 6:1-9"]],
+          ["psalm", ["119:1-16", "119:1-8"]],
+          ["second", ["Hebrews 7:23-28"]],
+          ["gospel", ["Mark 12:28-34"]]
+        ]
+      },
+      "Proper 27": {
+        "": [
+          ["first", ["I Kings 17:8-16"]],
+          ["psalm", ["146", "146:4-9"]],
+          ["second", ["Hebrews 9:24-28"]],
+          ["gospel", ["Mark 12:38-44"]]
+        ]
+      },
+      "Proper 28": {
+        "": [
+          ["first", ["Daniel 12:1-4a(5-13)"]],
+          ["psalm", ["16", "16:5-11"]],
+          ["second", ["Hebrews 10:31-39"]],
+          ["gospel", ["Mark 13:14-23"]]
+        ]
+      },
+      "Proper 29": {
+        "": [
+          ["first", ["Daniel 7:9-14"]],
+          ["psalm", ["93"]],
+          ["second", ["Revelation 1:1-8"]],
+          ["gospel", ["John 18:33-37", "Mark 11:1-11"]]
+        ]
+      }
+    },
+    "C": {
+      "1 Advent": {
+        "": [
+          ["first", ["Zechariah 14:4-9"]],
+          ["psalm", ["50", "50:1-6"]],
+          ["second", ["I Thessalonians 3:9-13"]],
+          ["gospel", ["Luke 21:25-31"]]
+        ]
+      },
+      "2 Advent": {
+        "": [
+          ["first", ["Baruch 5:1-9"]],
+          ["psalm", ["126"]],
+          ["second", ["Philippians 1:1-11"]],
+          ["gospel", ["Luke 3:1-6"]]
+        ]
+      },
+      "3 Advent": {
+        "": [
+          ["first", ["Zephaniah 3:14-20"]],
+          ["psalm", ["85", "85:7-13", "Canticle 9"]],
+          ["second", ["Philippians 4:4-7(8-9)"]],
+          ["gospel", ["Luke 3:7-18"]]
+        ]
+      },
+      "4 Advent": {
+        "": [
+          ["first", ["Micah 5:2-4"]],
+          ["psalm", ["80", "80:1-7"]],
+          ["second", ["Hebrews 10:5-10"]],
+          ["gospel", ["Luke 1:39-49(50-56)"]]
+        ]
+      },
+      "Christmas": {
+        "I": [
+          ["first", ["Isaiah 9:2-4,6-7"]],
+          ["psalm", ["96", "96:1-4,11-12"]],
+          ["second", ["Titus 2:11-14"]],
+          ["gospel", ["Luke 2:1-14(15-20)"]]
+        ],
+        "II": [
+          ["first", ["Isaiah 62:6-7,10-12"]],
+          ["psalm", ["97", "97:1-4,11-12"]],
+          ["second", ["Titus 3:4-7"]],
+          ["gospel", ["Luke 2:(1-14)15-20"]]
+        ],
+        "III": [
+          ["first", ["Isaiah 52:7-10"]],
+          ["psalm", ["98", "98:1-6"]],
+          ["second", ["Hebrews 1:1-12"]],
+          ["gospel", ["John 1:1-14"]]
+        ]
+      },
+      "1 Christmas": {
+        "": [
+          ["first", ["Isaiah 61:10-62:3"]],
+          ["psalm", ["147", "147:13-21"]],
+          ["second", ["Galatians 3:23-25; 4:4-7"]],
+          ["gospel", ["John 1:1-18"]]
+        ]
+      },
+      "Holy Name": {
+        "": [
+          ["first", ["Exodus 34:1-8"]],
+          ["psalm", ["8"]],
+          ["second", ["Romans 1:1-7"]],
+          ["gospel", ["Luke 2:15-21"]]
+        ]
+      },
+      "2 Christmas": {
+        "": [
+          ["first", ["Jeremiah 31:7-14"]],
+          ["psalm", ["84", "84:1-8"]],
+          ["second", ["Ephesians 1:3-6,15-19a"]],
+          ["gospel", ["Matthew 2:13-15,19-23", "Luke 2:41-52", "Matthew 2:1-12"]]
+        ]
+      },
+      "Epiphany": {
+        "": [
+          ["first", ["Isaiah 60:1-6,9"]],
+          ["psalm", ["72", "72:1-2,10-17"]],
+          ["second", ["Ephesians 3:1-12"]],
+          ["gospel", ["Matthew 2:1-12"]]
+        ]
+      },
+      "1 Epiphany": {
+        "": [
+          ["first", ["Isaiah 42:1-9"]],
+          ["psalm", ["89:1-29", "89:20-29"]],
+          ["second", ["Acts 10:34-38"]],
+          ["gospel", ["Luke 3:15-16,21-22"]]
+        ]
+      },
+      "2 Epiphany": {
+        "": [
+          ["first", ["Isaiah 62:1-5"]],
+          ["psalm", ["96", "96:1-10"]],
+          ["second", ["I Corinthians 12:1-11"]],
+          ["gospel", ["John 2:1-11"]]
+        ]
+      },
+      "3 Epiphany": {
+        "": [
+          ["first", ["Nehemiah 8:2-10"]],
+          ["psalm", ["113"]],
+          ["second", ["I Corinthians 12:12-27"]],
+          ["gospel", ["Luke 4:14-21"]]
+        ]
+      },
+      "4 Epiphany": {
+        "": [
+          ["first", ["Jeremiah 1:4-10"]],
+          ["psalm", ["71:1-17", "71:1-6,15-17"]],
+          ["second", ["I Corinthians 14:12b-20"]],
+          ["gospel", ["Luke 4:21-32"]]
+        ]
+      },
+      "5 Epiphany": {
+        "": [
+          ["first", ["Judges 6:11-24a"]],
+          ["psalm", ["85", "85:7-13"]],
+          ["second", ["I Corinthians 15:1-11"]],
+          ["gospel", ["Luke 5:1-11"]]
+        ]
+      },
+      "6 Epiphany": {
+        "": [
+          ["first", ["Jeremiah 17:5-10"]],
+          ["psalm", ["1"]],
+          ["second", ["I Corinthians 15:12-20"]],
+          ["gospel", ["Luke 6:17-26"]]
+        ]
+      },
+      "7 Epiphany": {
+        "": [
+          ["first", ["Genesis 45:3-11,21-28"]],
+          ["psalm", ["37:1-18", "37:3-10"]],
+          ["second", ["I Corinthians 15:35-38,42-50"]],
+          ["gospel", ["Luke 6:27-38"]]
+        ]
+      },
+      "8 Epiphany": {
+        "": [
+          ["first", ["Jeremiah 7:1-7(8-15)"]],
+          ["psalm", ["92", "92:1-5,11-14"]],
+          ["second", ["I Corinthians 15:50-58"]],
+          ["gospel", ["Luke 6:39-49"]]
+        ]
+      },
+      "Last Epiphany": {
+        "": [
+          ["first", ["Exodus 34:29-35"]],
+          ["psalm", ["99"]],
+          ["second", ["I Corinthians 12:27-13:13"]],
+          ["gospel", ["Luke 9:28-36"]]
+        ]
+      },
+      "Ash Wednesday": {
+        "": [
+          ["first", ["Joel 2:1-2,12-17", "Isaiah 58:1-12"]],
+          ["psalm", ["103", "103:8-14"]],
+          ["second", ["II Corinthians 5:20b-6:10"]],
+          ["gospel", ["Matthew 6:1-6,16-21"]]
+        ]
+      },
+      "1 Lent": {
+        "": [
+          ["first", ["Deuteronomy 26:(1-4)5-11"]],
+          ["psalm", ["91", "91:9-15"]],
+          ["second", ["Romans 10:(5-8a)8b-13"]],
+          ["gospel", ["Luke 4:1-13"]]
+        ]
+      },
+      "2 Lent": {
+        "": [
+          ["first", ["Genesis 15:1-12,17-18"]],
+          ["psalm", ["27", "27:10-18"]],
+          ["second", ["Philippians 3:17-4:1"]],
+          ["gospel", ["Luke 13:(22-30)31-35"]]
+        ]
+      },
+      "3 Lent": {
+        "": [
+          ["first", ["Exodus 3:1-15"]],
+          ["psalm", ["103", "103:1-11"]],
+          ["second", ["I Corinthians 10:1-13"]],
+          ["gospel", ["Luke 13:1-9"]]
+        ]
+      },
+      "4 Lent": {
+        "": [
+          ["first", ["Joshua (4:19-24); 5:9-12"]],
+          ["psalm", ["34", "34:1-8"]],
+          ["second", ["II Corinthians 5:17-21"]],
+          ["gospel", ["Luke 15:11-32"]]
+        ]
+      },
+      "5 Lent": {
+        "": [
+          ["first", ["Isaiah 43:16-21"]],
+          ["psalm", ["126"]],
+          ["second", ["Philippians 3:8-14"]],
+          ["gospel", ["Luke 20:9-19"]]
+        ]
+      },
+      "Palm Sunday": {
+        "Liturgy of the Palms": [
+          ["psalm", ["118:19-29"]],
+          ["gospel", ["Luke 19:29-40"]]
+        ],
+        "Liturgy of the Word": [
+          ["first", ["Isaiah 45:21-25", "Isaiah 52:13-53:12"]],
+          ["psalm", ["22:1-21", "22:1-11"]],
+          ["second", ["Philippians 2:5-11"]],
+          ["gospel", ["Luke (22:39-71); 23:1-49(50-56)"]]
+        ]
+      },
+      "Monday in Holy Week": {
+        "": [
+          ["first", ["Isaiah 42:1-9"]],
+          ["psalm", ["36:5-10"]],
+          ["second", ["Hebrews 11:39-12:3"]],
+          ["gospel", ["John 12:1-11", "Mark 14:3-9"]]
+        ]
+      },
+      "Tuesday in Holy Week": {
+        "": [
+          ["first", ["Isaiah 49:1-6"]],
+          ["psalm", ["71:1-12"]],
+          ["second", ["I Corinthians 1:18-31"]],
+          ["gospel", ["John 12:37-38,42-50", "Mark 11:15-19"]]
+        ]
+      },
+      "Wednesday in Holy Week": {
+        "": [
+          ["first", ["Isaiah 50:4-9a"]],
+          ["psalm", ["69:7-15,22-23"]],
+          ["second", ["Hebrews 9:11-15,24-28"]],
+          ["gospel", ["John 13:21-35", "Matthew 26:1-5,14-25"]]
+        ]
+      },
+      "Maundy Thursday": {
+        "": [
+          ["first", ["Exodus 12:1-14a"]],
+          ["psalm", ["78:14-20,23-25"]],
+          ["second", ["I Corinthians 11:23-26(27-32)"]],
+          ["gospel", ["John 13:1-15", "Luke 22:14-30"]]
+        ]
+      },
+      "Good Friday": {
+        "": [
+          ["first", ["Isaiah 52:13-53:12", "Genesis 22:1-18", "Wisdom 2:1,12-24"]],
+          ["psalm", ["22:1-21", "22:1-11", "40:1-14", "69:1-23"]],
+          ["second", ["Hebrews 10:1-25"]],
+          ["gospel", ["John (18:1-40); 19:1-37"]]
+        ]
+      },
+      "Holy Saturday": {
+        "": [
+          ["first", ["Job 14:1-14"]],
+          ["psalm", ["130", "31:1-5"]],
+          ["second", ["I Peter 4:1-8"]],
+          ["gospel", ["Matthew 27:57-66", "John 19:38-42"]]
+        ]
+      },
+      "Easter Day": {
+        "Easter Vigil": [
+          ["lesson", ["Genesis 1:1-2:2"]],
+          ["psalm", ["33:1-11", "36:5-10"]],
+          ["lesson", ["Genesis 7:1-5,11-18; 8:6-18; 9:8-13"]],
+          ["psalm", ["46"]],
+          ["lesson", ["Genesis 22:1-18"]],
+          ["psalm", ["33:12-22", "16"]],
+          ["lesson", ["Exodus 14:10-15:1"]],
+          ["psalm", ["Canticle 8"]],
+          ["lesson", ["Isaiah 4:2-6"]],
+          ["psalm", ["122"]],
+          ["lesson", ["Isaiah 55:1-11"]],
+          ["psalm", ["Canticle 9", "42:1-7"]],
+          ["lesson", ["Ezekiel 36:24-28"]],
+          ["psalm", ["42:1-7", "Canticle 9"]],
+          ["lesson", ["Ezekiel 37:1-14"]],
+          ["psalm", ["30", "143"]],
+          ["lesson", ["Zephaniah 3:12-20"]],
+          ["psalm", ["98", "126"]],
+          ["second", ["Romans 6:3-11"]],
+          ["psalm", ["114"]],
+          ["gospel", ["Matthew 28:1-10"]]
+        ],
+        "Early Service": [
+          ["first", ["Genesis 1:1-2:2", "Genesis 7:1-5,11-18; 8:6-18; 9:8-13", "Genesis 22:1-18", "Exodus 14:10-15:1", "Isaiah 4:2-6", "Isaiah 55:1-11", "Ezekiel 36:24-28", "Ezekiel 37:1-14", "Zephaniah 3:12-20"]],
+          ["second", ["Romans 6:3-11"]],
+          ["psalm", ["114"]],
+          ["gospel", ["Matthew 28:1-10"]]
+        ],
+        "Principal Service": [
+          ["first", ["Acts 10:34-43", "Isaiah 51:9-11"]],
+          ["psalm", ["118:14-29", "118:14-17,22-24"]],
+          ["second", ["Colossians 3:1-4", "Acts 10:34-43"]],
+          ["gospel", ["Luke 24:1-10"]]
+        ],
+        "Evening Service": [
+          ["first", ["Acts 5:29a,30-32", "Daniel 12:1-3"]],
+          ["psalm", ["114", "136", "118:14-17,22-24"]],
+          ["second", ["I Corinthians 5:6b-8", "Acts 5:29a,30-32"]],
+          ["gospel", ["Luke 24:13-35"]]
+        ]
+      },
+      "Monday in Easter Week": {
+        "": [
+          ["first", ["Acts 2:14,22b-32"]],
+          ["psalm", ["16:8-11", "118:19-24"]],
+          ["gospel", ["Matthew 28:9-15"]]
+        ]
+      },
+      "Tuesday in Easter Week": {
+        "": [
+          ["first", ["Acts 2:36-41"]],
+          ["psalm", ["33:18-22", "118:19-24"]],
+          ["gospel", ["John 20:11-18"]]
+        ]
+      },
+      "Wednesday in Easter Week": {
+        "": [
+          ["first", ["Acts 3:1-10"]],
+          ["psalm", ["105:1-8", "118:19-24"]],
+          ["gospel", ["Luke 24:13-35"]]
+        ]
+      },
+      "Thursday in Easter Week": {
+        "": [
+          ["first", ["Acts 3:11-26"]],
+          ["psalm", ["8", "114", "118:19-24"]],
+          ["gospel", ["Luke 24:36b-48"]]
+        ]
+      },
+      "Friday in Easter Week": {
+        "": [
+          ["first", ["Acts 4:1-12"]],
+          ["psalm", ["116:1-8", "118:19-24"]],
+          ["gospel", ["John 21:1-14"]]
+        ]
+      },
+      "Saturday in Easter Week": {
+        "": [
+          ["first", ["Acts 4:13-21"]],
+          ["psalm", ["118:14-18", "118:19-24"]],
+          ["gospel", ["Mark 16:9-15,20"]]
+        ]
+      },
+      "2 Easter": {
+        "": [
+          ["first", ["Acts 5:12a,17-22,25-29", "Job 42:1-6"]],
+          ["psalm", ["111", "118:19-24"]],
+          ["second", ["Revelation 1:(1-8)9-19", "Acts 5:12a,17-22,25-29"]],
+          ["gospel", ["John 20:19-31"]]
+        ]
+      },
+      "3 Easter": {
+        "": [
+          ["first", ["Acts 9:1-19a", "Jeremiah 32:36-41"]],
+          ["psalm", ["33", "33:1-11"]],
+          ["second", ["Revelation 5:6-14", "Acts 9:1-19a"]],
+          ["gospel", ["John 21:1-14"]]
+        ]
+      },
+      "4 Easter": {
+        "": [
+          ["first", ["Acts 13:15-16,26-33(34-39)", "Numbers 27:12-23"]],
+          ["psalm", ["100"]],
+          ["second", ["Revelation 7:9-17", "Acts 13:15-16,26-33(34-39)"]],
+          ["gospel", ["John 10:22-30"]]
+        ]
+      },
+      "5 Easter": {
+        "": [
+          ["first", ["Acts 13:44-52", "Leviticus 19:1-2,9-18"]],
+          ["psalm", ["145", "145:1-9"]],
+          ["second", ["Revelation 19:1,4-9", "Acts 13:44-52"]],
+          ["gospel", ["John 13:31-35"]]
+        ]
+      },
+      "6 Easter": {
+        "": [
+          ["first", ["Acts 14:8-18", "Joel 2:21-27"]],
+          ["psalm", ["67"]],
+          ["second", ["Revelation 21:22-22:5", "Acts 14:8-18"]],
+          ["gospel", ["John 14:23-29"]]
+        ]
+      },
+      "Ascension": {
+        "": [
+          ["first", ["Acts 1:1-11", "II Kings 2:1-15"]],
+          ["psalm", ["47", "110:1-5"]],
+          ["second", ["Ephesians 1:15-23", "Acts 1:1-11"]],
+          ["gospel", ["Luke 24:49-53", "Mark 16:9-15,19-20"]]
+        ]
+      },
+      "7 Easter": {
+        "": [
+          ["first", ["Acts 16:16-34", "I Samuel 12:19-24"]],
+          ["psalm", ["68:1-20", "47"]],
+          ["second", ["Revelation 22:12-14,16-17,20", "Acts 16:16-34"]],
+          ["gospel", ["John 17:20-26"]]
+        ]
+      },
+      "Pentecost": {
+        "Early or Vigil Service": [
+          ["lesson", ["Genesis 11:1-9"]],
+          ["psalm", ["33:12-22"]],
+          ["lesson", ["Exodus 19:1-9a,16-20a; 20:18-20"]],
+          ["psalm", ["Canticle 2", "Canticle 13"]],
+          ["lesson", ["Ezekiel 37:1-14"]],
+          ["psalm", ["130"]],
+          ["lesson", ["Joel 2:28-32"]],
+          ["psalm", ["Canticle 9"]],
+          ["second", ["Acts 2:1-11", "Romans 8:14-17,22-27"]],
+          ["psalm", ["104:25-32"]],
+          ["gospel", ["John 7:37-39a"]]
+        ],
+        "Principal Service": [
+          ["first", ["Acts 2:1-11", "Joel 2:28-32"]],
+          ["psalm", ["104:25-37", "104:25-32", "33:12-15,18-22"]],
+          ["second", ["I Corinthians 12:4-13", "Acts 2:1-11"]],
+          ["gospel", ["John 20:19-23", "John 14:8-17"]]
+        ]
+      },
+      "Trinity": {
+        "": [
+          ["first", ["Isaiah 6:1-8"]],
+          ["psalm", ["29", "Canticle 2", "Canticle 13"]],
+          ["second", ["Revelation 4:1-11"]],
+          ["gospel", ["John 16:(5-11)12-15"]]
+        ]
+      },
+      "Proper 1": {
+        "": [
+          ["first", ["Jeremiah 17:5-10"]],
+          ["psalm", ["1"]],
+          ["second", ["I Corinthians 15:12-20"]],
+          ["gospel", ["Luke 6:17-26"]]
+        ]
+      },
+      "Proper 2": {
+        "": [
+          ["first", ["Genesis 45:3-11,21-28"]],
+          ["psalm", ["37:1-18", "37:3-10"]],
+          ["second", ["I Corinthians 15:35-38,42-50"]],
+          ["gospel", ["Luke 6:27-38"]]
+        ]
+      },
+      "Proper 3": {
+        "": [
+          ["first", ["Jeremiah 7:1-7(8-15)"]],
+          ["psalm", ["92", "92:1-5,11-14"]],
+          ["second", ["I Corinthians 15:50-58"]],
+          ["gospel", ["Luke 6:39-49"]]
+        ]
+      },
+      "Proper 4": {
+        "": [
+          ["first", ["I Kings 8:22-23,27-30,41-43"]],
+          ["psalm", ["96", "96:1-9"]],
+          ["second", ["Galatians 1:1-10"]],
+          ["gospel", ["Luke 7:1-10"]]
+        ]
+      },
+      "Proper 5": {
+        "": [
+          ["first", ["I Kings 17:17-24"]],
+          ["psalm", ["30", "30:1-6,12-13"]],
+          ["second", ["Galatians 1:11-24"]],
+          ["gospel", ["Luke 7:11-17"]]
+        ]
+      },
+      "Proper 6": {
+        "": [
+          ["first", ["II Samuel 11:26-12:10,13-15"]],
+          ["psalm", ["32", "32:1-8"]],
+          ["second", ["Galatians 2:11-21"]],
+          ["gospel", ["Luke 7:36-50"]]
+        ]
+      },
+      "Proper 7": {
+        "": [
+          ["first", ["Zechariah 12:8-10; 13:1"]],
+          ["psalm", ["63:1-8"]],
+          ["second", ["Galatians 3:23-29"]],
+          ["gospel", ["Luke 9:18-24"]]
+        ]
+      },
+      "Proper 8": {
+        "": [
+          ["first", ["I Kings 19:15-16,19-21"]],
+          ["psalm", ["16", "16:5-11"]],
+          ["second", ["Galatians 5:1,13-25"]],
+          ["gospel", ["Luke 9:51-62"]]
+        ]
+      },
+      "Proper 9": {
+        "": [
+          ["first", ["Isaiah 66:10-16"]],
+          ["psalm", ["66", "66:1-8"]],
+          ["second", ["Galatians 6:(1-10)14-18"]],
+          ["gospel", ["Luke 10:1-12,16-20"]]
+        ]
+      },
+      "Proper 10": {
+        "": [
+          ["first", ["Deuteronomy 30:9-14"]],
+          ["psalm", ["25", "25:3-9"]],
+          ["second", ["Colossians 1:1-14"]],
+          ["gospel", ["Luke 10:25-37"]]
+        ]
+      },
+      "Proper 11": {
+        "": [
+          ["first", ["Genesis 18:1-10a(10b-14)"]],
+          ["psalm", ["15"]],
+          ["second", ["Colossians 1:21-29"]],
+          ["gospel", ["Luke 10:38-42"]]
+        ]
+      },
+      "Proper 12": {
+        "": [
+          ["first", ["Genesis 18:20-33"]],
+          ["psalm", ["138"]],
+          ["second", ["Colossians 2:6-15"]],
+          ["gospel", ["Luke 11:1-13"]]
+        ]
+      },
+      "Proper 13": {
+        "": [
+          ["first", ["Ecclesiastes 1:12-14; 2:(1-7,11)18-23"]],
+          ["psalm", ["49", "49:1-11"]],
+          ["second", ["Colossians 3:(5-11)12-17"]],
+          ["gospel", ["Luke 12:13-21"]]
+        ]
+      },
+      "Proper 14": {
+        "": [
+          ["first", ["Genesis 15:1-6"]],
+          ["psalm", ["33", "33:12-15,18-22"]],
+          ["second", ["Hebrews 11:1-3(4-7)8-16"]],
+          ["gospel", ["Luke 12:32-40"]]
+        ]
+      },
+      "Proper 15": {
+        "": [
+          ["first", ["Jeremiah 23:23-29"]],
+          ["psalm", ["82"]],
+          ["second", ["Hebrews 12:1-7(8-10)11-14"]],
+          ["gospel", ["Luke 12:49-56"]]
+        ]
+      },
+      "Proper 16": {
+        "": [
+          ["first", ["Isaiah 28:14-22"]],
+          ["psalm", ["46"]],
+          ["second", ["Hebrews 12:18-19,22-29"]],
+          ["gospel", ["Luke 13:22-30"]]
+        ]
+      },
+      "Proper 17": {
+        "": [
+          ["first", ["Sirach 10:(7-11)12-18"]],
+          ["psalm", ["112"]],
+          ["second", ["Hebrews 13:1-8"]],
+          ["gospel", ["Luke 14:1,7-14"]]
+        ]
+      },
+      "Proper 18": {
+        "": [
+          ["first", ["Deuteronomy 30:15-20"]],
+          ["psalm", ["1"]],
+          ["second", ["Philemon 1-20"]],
+          ["gospel", ["Luke 14:25-33"]]
+        ]
+      },
+      "Proper 19": {
+        "": [
+          ["first", ["Exodus 32:1,7-14"]],
+          ["psalm", ["51:1-18", "51:1-11"]],
+          ["second", ["I Timothy 1:12-17"]],
+          ["gospel", ["Luke 15:1-10"]]
+        ]
+      },
+      "Proper 20": {
+        "": [
+          ["first", ["Amos 8:4-7(8-12)"]],
+          ["psalm", ["138"]],
+          ["second", ["I Timothy 2:1-8"]],
+          ["gospel", ["Luke 16:1-13"]]
+        ]
+      },
+      "Proper 21": {
+        "": [
+          ["first", ["Amos 6:1-7"]],
+          ["psalm", ["146", "146:4-9"]],
+          ["second", ["I Timothy 6:11-19"]],
+          ["gospel", ["Luke 16:19-31"]]
+        ]
+      },
+      "Proper 22": {
+        "": [
+          ["first", ["Habakkuk 1:1-6(7-11)12-13; 2:1-4"]],
+          ["psalm", ["37:1-18", "37:3-10"]],
+          ["second", ["II Timothy 1:(1-5)6-14"]],
+          ["gospel", ["Luke 17:5-10"]]
+        ]
+      },
+      "Proper 23": {
+        "": [
+          ["first", ["Ruth 1:(1-7)8-19a"]],
+          ["psalm", ["113"]],
+          ["second", ["II Timothy 2:(3-7)8-15"]],
+          ["gospel", ["Luke 17:11-19"]]
+        ]
+      },
+      "Proper 24": {
+        "": [
+          ["first", ["Genesis 32:3-8,22-30"]],
+          ["psalm", ["121"]],
+          ["second", ["II Timothy 3:14-4:5"]],
+          ["gospel", ["Luke 18:1-8a"]]
+        ]
+      },
+      "Proper 25": {
+        "": [
+          ["first", ["Jeremiah 14:(1-6)7-10,19-22"]],
+          ["psalm", ["84", "84:1-6"]],
+          ["second", ["II Timothy 4:6-8,16-18"]],
+          ["gospel", ["Luke 18:9-14"]]
+        ]
+      },
+      "Proper 26": {
+        "": [
+          ["first", ["Isaiah 1:10-20"]],
+          ["psalm", ["32", "32:1-8"]],
+          ["second", ["II Thessalonians 1:1-5(6-10)11-12"]],
+          ["gospel", ["Luke 19:1-10"]]
+        ]
+      },
+      "Proper 27": {
+        "": [
+          ["first", ["Job 19:23-27a"]],
+          ["psalm", ["17", "17:1-8"]],
+          ["second", ["II Thessalonians 2:13-3:5"]],
+          ["gospel", ["Luke 20:27(28-33)34-38"]]
+        ]
+      },
+      "Proper 28": {
+        "": [
+          ["first", ["Malachi 3:13-4:2a,5-6"]],
+          ["psalm", ["98", "98:5-10"]],
+          ["second", ["II Thessalonians 3:6-13"]],
+          ["gospel", ["Luke 21:5-19"]]
+        ]
+      },
+      "Proper 29": {
+        "": [
+          ["first", ["Jeremiah 23:1-6"]],
+          ["psalm", ["46"]],
+          ["second", ["Colossians 1:11-20"]],
+          ["gospel", ["Luke 23:35-43", "Luke 19:29-38"]]
+        ]
+      }
+    }
+  },
+  "holy_days": {
+    "11-30": {
+      "": [
+        ["first", ["Deuteronomy 30:11-14"]],
+        ["psalm", ["19", "19:1-6"]],
+        ["second", ["Romans 10:8b-18"]],
+        ["gospel", ["Matthew 4:18-22"]]
+      ]
+    },
+    "12-21": {
+      "": [
+        ["first", ["Habakkuk 2:1-4"]],
+        ["psalm", ["126"]],
+        ["second", ["Hebrews 10:35-11:1"]],
+        ["gospel", ["John 20:24-29"]]
+      ]
+    },
+    "12-26": {
+      "": [
+        ["first", ["Jeremiah 26:1-9,12-15"]],
+        ["psalm", ["31", "31:1-5"]],
+        ["second", ["Acts 6:8-7:2a,51c-60"]],
+        ["gospel", ["Matthew 23:34-39"]]
+      ]
+    },
+    "12-27": {
+      "": [
+        ["first", ["Exodus 33:18-23"]],
+        ["psalm", ["92", "92:1-4,11-14"]],
+        ["second", ["I John 1:1-9"]],
+        ["gospel", ["John 21:9b-24"]]
+      ]
+    },
+    "12-28": {
+      "": [
+        ["first", ["Jeremiah 31:15-17"]],
+        ["psalm", ["124"]],
+        ["second", ["Revelation 21:1-7"]],
+        ["gospel", ["Matthew 2:13-18"]]
+      ]
+    },
+    "1-18": {
+      "": [
+        ["first", ["Acts 4:8-13"]],
+        ["psalm", ["23"]],
+        ["second", ["I Peter 5:1-4"]],
+        ["gospel", ["Matthew 16:13-19"]]
+      ]
+    },
+    "1-25": {
+      "": [
+        ["first", ["Acts 26:9-21"]],
+        ["psalm", ["67"]],
+        ["second", ["Galatians 1:11-24"]],
+        ["gospel", ["Matthew 10:16-22"]]
+      ]
+    },
+    "2-2": {
+      "": [
+        ["first", ["Malachi 3:1-4"]],
+        ["psalm", ["84", "84:1-6"]],
+        ["second", ["Hebrews 2:14-18"]],
+        ["gospel", ["Luke 2:22-40"]]
+      ]
+    },
+    "2-24": {
+      "": [
+        ["first", ["Acts 1:15-26"]],
+        ["psalm", ["15"]],
+        ["second", ["Philippians 3:13b-21"]],
+        ["gospel", ["John 15:1,6-16"]]
+      ]
+    },
+    "3-19": {
+      "": [
+        ["first", ["II Samuel 7:4,8-16"]],
+        ["psalm", ["89:1-29", "89:1-4,26-29"]],
+        ["second", ["Romans 4:13-18"]],
+        ["gospel", ["Luke 2:41-52"]]
+      ]
+    },
+    "3-25": {
+      "": [
+        ["first", ["Isaiah 7:10-14"]],
+        ["psalm", ["40:1-11", "40:5-10", "Canticle 3", "Canticle 15"]],
+        ["second", ["Hebrews 10:5-10"]],
+        ["gospel", ["Luke 1:26-38"]]
+      ]
+    },
+    "4-25": {
+      "": [
+        ["first", ["Isaiah 52:7-10"]],
+        ["psalm", ["2", "2:7-10"]],
+        ["second", ["Ephesians 4:7-8,11-16"]],
+        ["gospel", ["Mark 1:1-15", "Mark 16:15-20"]]
+      ]
+    },
+    "5-1": {
+      "": [
+        ["first", ["Isaiah 30:18-21"]],
+        ["psalm", ["119:33-40"]],
+        ["second", ["II Corinthians 4:1-6"]],
+        ["gospel", ["John 14:6-14"]]
+      ]
+    },
+    "5-31": {
+      "": [
+        ["first", ["Zephaniah 3:14-18a"]],
+        ["psalm", ["113", "Canticle 9"]],
+        ["second", ["Colossians 3:12-17"]],
+        ["gospel", ["Luke 1:39-49"]]
+      ]
+    },
+    "6-11": {
+      "": [
+        ["first", ["Isaiah 42:5-12"]],
+        ["psalm", ["112"]],
+        ["second", ["Acts 11:19-30; 13:1-3"]],
+        ["gospel", ["Matthew 10:7-16"]]
+      ]
+    },
+    "6-24": {
+      "": [
+        ["first", ["Isaiah 40:1-11"]],
+        ["psalm", ["85", "85:7-13"]],
+        ["second", ["Acts 13:14b-26"]],
+        ["gospel", ["Luke 1:57-80"]]
+      ]
+    },
+    "6-29": {
+      "": [
+        ["first", ["Ezekiel 34:11-16"]],
+        ["psalm", ["87"]],
+        ["second", ["II Timothy 4:1-8"]],
+        ["gospel", ["John 21:15-19"]]
+      ]
+    },
+    "7-4": {
+      "": [
+        ["first", ["Deuteronomy 10:17-21"]],
+        ["psalm", ["145", "145:1-9"]],
+        ["second", ["Hebrews 11:8-16"]],
+        ["gospel", ["Matthew 5:43-48"]]
+      ]
+    },
+    "7-22": {
+      "": [
+        ["first", ["Judith 9:1,11-14"]],
+        ["psalm", ["42:1-7"]],
+        ["second", ["II Corinthians 5:14-18"]],
+        ["gospel", ["John 20:11-18"]]
+      ]
+    },
+    "7-25": {
+      "": [
+        ["first", ["Jeremiah 45:1-5"]],
+        ["psalm", ["7:1-10"]],
+        ["second", ["Acts 11:27-12:3"]],
+        ["gospel", ["Matthew 20:20-28"]]
+      ]
+    },
+    "8-6": {
+      "": [
+        ["first", ["Exodus 34:29-35"]],
+        ["psalm", ["99", "99:5-9"]],
+        ["second", ["II Peter 1:13-21"]],
+        ["gospel", ["Luke 9:28-36"]]
+      ]
+    },
+    "8-15": {
+      "": [
+        ["first", ["Isaiah 61:10-11"]],
+        ["psalm", ["34", "34:1-9"]],
+        ["second", ["Galatians 4:4-7"]],
+        ["gospel", ["Luke 1:46-55"]]
+      ]
+    },
+    "8-24": {
+      "": [
+        ["first", ["Deuteronomy 18:15-18"]],
+        ["psalm", ["91", "91:1-4"]],
+        ["second", ["I Corinthians 4:9-15"]],
+        ["gospel", ["Luke 22:24-30"]]
+      ]
+    },
+    "9-14": {
+      "": [
+        ["first", ["Isaiah 45:21-25"]],
+        ["psalm", ["98", "98:1-4"]],
+        ["second", ["Philippians 2:5-11", "Galatians 6:14-18"]],
+        ["gospel", ["John 12:31-36a"]]
+      ]
+    },
+    "9-21": {
+      "": [
+        ["first", ["Proverbs 3:1-6"]],
+        ["psalm", ["119:33-40"]],
+        ["second", ["II Timothy 3:14-17"]],
+        ["gospel", ["Matthew 9:9-13"]]
+      ]
+    },
+    "9-29": {
+      "": [
+        ["first", ["Genesis 28:10-17"]],
+        ["psalm", ["103", "103:19-22"]],
+        ["second", ["Revelation 12:7-12"]],
+        ["gospel", ["John 1:47-51"]]
+      ]
+    },
+    "10-18": {
+      "": [
+        ["first", ["Sirach 38:1-4,6-10,12-14"]],
+        ["psalm", ["147", "147:1-7"]],
+        ["second", ["II Timothy 4:5-13"]],
+        ["gospel", ["Luke 4:14-21"]]
+      ]
+    },
+    "10-23": {
+      "": [
+        ["first", ["Acts 15:12-22a"]],
+        ["psalm", ["1"]],
+        ["second", ["I Corinthians 15:1-11"]],
+        ["gospel", ["Matthew 13:54-58"]]
+      ]
+    },
+    "10-28": {
+      "": [
+        ["first", ["Deuteronomy 32:1-4"]],
+        ["psalm", ["119:89-96"]],
+        ["second", ["Ephesians 2:13-22"]],
+        ["gospel", ["John 15:17-27"]]
+      ]
+    },
+    "11-1": {
+      "I": [
+        ["first", ["Sirach 44:1-10,13-14"]],
+        ["psalm", ["149"]],
+        ["second", ["Revelation 7:2-4,9-17"]],
+        ["gospel", ["Matthew 5:1-12"]]
+      ],
+      "II": [
+        ["first", ["Sirach 2:(1-6)7-11"]],
+        ["psalm", ["149"]],
+        ["second", ["Ephesians 1:(11-14)15-23"]],
+        ["gospel", ["Luke 6:20-26(27-36)"]]
+      ]
+    },
+    "Thanksgiving": {
+      "": [
+        ["first", ["Deuteronomy 8:1-3,6-10(17-20)"]],
+        ["psalm", ["65", "65:9-14"]],
+        ["second", ["James 1:17-18,21-27"]],
+        ["gospel", ["Matthew 6:25-33"]]
+      ]
+    }
+  },
+  "commons": {
+    "Martyr": {
+      "I": [
+        ["first", ["II Esdras 2:42-48"]],
+        ["psalm", ["126", "121"]],
+        ["second", ["I Peter 3:14-18,22"]],
+        ["gospel", ["Matthew 10:16-22"]]
+      ],
+      "II": [
+        ["first", ["Sirach 51:1-12"]],
+        ["psalm", ["116", "116:1-8"]],
+        ["second", ["Revelation 7:13-17"]],
+        ["gospel", ["Luke 12:2-12"]]
+      ],
+      "III": [
+        ["first", ["Jeremiah 15:15-21"]],
+        ["psalm", ["124", "31:1-5"]],
+        ["second", ["I Peter 4:12-19"]],
+        ["gospel", ["Mark 8:34-38"]]
+      ]
+    },
+    "Missionary": {
+      "I": [
+        ["first", ["Isaiah 52:7-10"]],
+        ["psalm", ["96", "96:1-7"]],
+        ["second", ["Acts 1:1-9"]],
+        ["gospel", ["Luke 10:1-9"]]
+      ],
+      "II": [
+        ["first", ["Isaiah 49:1-6"]],
+        ["psalm", ["98", "98:1-4"]],
+        ["second", ["Acts 17:22-31"]],
+        ["gospel", ["Matthew 28:16-20"]]
+      ]
+    },
+    "Pastor": {
+      "I": [
+        ["first", ["Ezekiel 34:11-16"]],
+        ["psalm", ["23"]],
+        ["second", ["I Peter 5:1-4"]],
+        ["gospel", ["John 21:15-17"]]
+      ],
+      "II": [
+        ["first", ["Acts 20:17-35"]],
+        ["psalm", ["84", "84:7-12"]],
+        ["second", ["Ephesians 3:14-21"]],
+        ["gospel", ["Matthew 24:42-47"]]
+      ]
+    },
+    "Theologian and Teacher": {
+      "I": [
+        ["first", ["Wisdom 7:7-14"]],
+        ["psalm", ["119:97-104"]],
+        ["second", ["I Corinthians 2:6-10,13-16"]],
+        ["gospel", ["John 17:18-23"]]
+      ],
+      "II": [
+        ["first", ["Proverbs 3:1-7"]],
+        ["psalm", ["119:89-96"]],
+        ["second", ["I Corinthians 3:5-11"]],
+        ["gospel", ["Matthew 13:47-52"]]
+      ]
+    },
+    "Monastic": {
+      "I": [
+        ["first", ["Song of Songs 8:6-7"]],
+        ["psalm", ["34", "34:1-8"]],
+        ["second", ["Philippians 3:7-15"]],
+        ["gospel", ["Luke 12:33-37", "Luke 9:57-62"]]
+      ],
+      "II": [
+        ["first", ["Acts 2:42-47a"]],
+        ["psalm", ["133", "119:161-168"]],
+        ["second", ["II Corinthians 6:1-10"]],
+        ["gospel", ["Matthew 6:24-33"]]
+      ]
+    },
+    "Saint": {
+      "I": [
+        ["first", ["Micah 6:6-8"]],
+        ["psalm", ["15"]],
+        ["second", ["Hebrews 12:1-2"]],
+        ["gospel", ["Matthew 25:31-40"]]
+      ],
+      "II": [
+        ["first", ["Wisdom 3:1-9"]],
+        ["psalm", ["34", "34:15-22"]],
+        ["second", ["Philippians 4:4-9"]],
+        ["gospel", ["Luke 6:17-23"]]
+      ],
+      "III": [
+        ["first", ["Sirach 2:7-11"]],
+        ["psalm", ["1"]],
+        ["second", ["I Corinthians 1:26-31"]],
+        ["gospel", ["Matthew 25:1-13"]]
+      ]
+    }
+  },
+  "occasions": {
+    "Ministry": {
+      "I": [
+        ["first", ["Numbers 11:16-17,24-29"]],
+        ["psalm", ["99", "27:1-9"]],
+        ["second", ["I Corinthians 3:5-11"]],
+        ["gospel", ["John 4:31-38"]]
+      ],
+      "II": [
+        ["first", ["I Samuel 3:1-10"]],
+        ["psalm", ["63:1-8"]],
+        ["second", ["Ephesians 4:11-16"]],
+        ["gospel", ["Matthew 9:35-38"]]
+      ],
+      "III": [
+        ["first", ["Exodus 19:3-8"]],
+        ["psalm", ["15"]],
+        ["second", ["I Peter 4:7-11"]],
+        ["gospel", ["Matthew 16:24-27"]]
+      ]
+    },
+    "Rogation Days": {
+      "I": [
+        ["first", ["Deuteronomy 11:10-15", "Ezekiel 47:6-12", "Jeremiah 14:1-9"]],
+        ["psalm", ["147", "147:1-13"]],
+        ["second", ["Romans 8:18-25"]],
+        ["gospel", ["Mark 4:26-32"]]
+      ],
+      "II": [
+        ["first", ["Sirach 38:27-32"]],
+        ["psalm", ["107:1-9"]],
+        ["second", ["I Corinthians 3:10-14"]],
+        ["gospel", ["Matthew 6:19-24"]]
+      ],
+      "III": [
+        ["first", ["Job 38:1-11,16-18"]],
+        ["psalm", ["104:25-37", "104:1,13-15,25-32"]],
+        ["second", ["I Timothy 6:7-10,17-19"]],
+        ["gospel", ["Luke 12:13-21"]]
+      ]
+    },
+    "Departed": {
+      "": [
+        ["first", ["Isaiah 25:6-9", "Wisdom 3:1-9"]],
+        ["psalm", ["116", "103:13-22", "130"]],
+        ["second", ["I Corinthians 15:50-58"]],
+        ["gospel", ["John 5:24-27", "John 6:37-40", "John 11:21-27"]]
+      ]
+    },
+    "Nation": {
+      "": [
+        ["first", ["Isaiah 26:1-8"]],
+        ["psalm", ["47"]],
+        ["second", ["Romans 13:1-10"]],
+        ["gospel", ["Mark 12:13-17"]]
+      ]
+    }
+  }
+}

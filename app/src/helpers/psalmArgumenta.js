@@ -37,10 +37,13 @@ export const ARGUMENTA_SOURCES = {
 // argumentum of its own: the book refers the reader to the first half's.
 const JOINED_TO = { 10: 9, 115: 114 };
 
-/** A psalm's argumentum, { text, source, url }, or null if none is to show. */
-export function argumentumFor(psalm) {
+/**
+ * A psalm's argumentum, { text, source, url }, or null if none is to show: by
+ * the setting, or by `shown` (an e-book reads the setting once).
+ */
+export function argumentumFor(psalm, shown = displayState.psalmArgumenta) {
   const entry = argumenta[JOINED_TO[psalm] ?? psalm];
-  if (!displayState.psalmArgumenta || !entry) return null;
+  if (!shown || !entry) return null;
   return {
     text: entry.text,
     source: ARGUMENTA_SOURCES[entry.source],

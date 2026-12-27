@@ -1,6 +1,6 @@
 {
  "title": "1928 BCP (1945 lectionary)",
- "source": "Psalms and Lessons for the Christian Year, authorized 1943 for the 1928 Book of Common Prayer (transcription of 1928commonprayer.org, checked against the printed table)",
+ "source": "Psalms and Lessons for the Christian Year, authorized 1943 for the 1928 Book of Common Prayer (transcription of 1928commonprayer.org, corrected from facsimiles of the printed table)",
  "seasonal": [
   {
    "week": "Advent 1",
@@ -1224,7 +1224,13 @@
       "Isaiah 60:1-9",
       "Matthew 2:1-12"
      ],
-     "psalms": "72,97"
+     "psalms": "72,97",
+     "when": {
+      "on January 13": [
+       "Isaiah 60:10-22",
+       "Matthew 2:1-12"
+      ]
+     }
     },
     {
      "lessons": [
@@ -2258,7 +2264,7 @@
     {
      "lessons": [
       "Wisdom 7:22-8:1",
-      "Jude"
+      "Jude 1-25"
      ],
      "psalms": "85,134"
     }
@@ -4067,7 +4073,7 @@
    "ep": [
     {
      "lessons": [
-      "Isaiah 10:1-11",
+      "Isaiah 40:1-11",
       "I Peter 1:1-12"
      ],
      "psalms": "4,11"
@@ -4245,7 +4251,7 @@
       "Isaiah 43:8-13",
       "I Peter 3:13-22"
      ],
-     "psalms": "48"
+     "psalms": "47,48"
     }
    ]
   },
@@ -4816,7 +4822,7 @@
       "Prayer of Azariah 29-37",
       "Luke 24:44-53"
      ],
-     "psalms": "99"
+     "psalms": "93,99"
     }
    ],
    "ep_eve_of": "Ascension Eve"
@@ -4897,7 +4903,7 @@
    "mp": [
     {
      "lessons": [
-      "Isaiah 33:5, 17, 20-22",
+      "Isaiah 33:5-6, 17, 20-22",
       "John 17"
      ],
      "psalms": "21:1-6,24"
@@ -4957,7 +4963,7 @@
    "ep": [
     {
      "lessons": [
-      "Isaiah 46:1-10, 13",
+      "Isaiah 66:1-2, 10-13",
       "Acts 2:22-36"
      ],
      "psalms": "147"
@@ -5607,7 +5613,7 @@
       "Deuteronomy 34",
       "Luke 4:31-41"
      ],
-     "psalms": "73"
+     "psalms": "44"
     }
    ],
    "ep": [
@@ -6035,7 +6041,7 @@
     },
     {
      "lessons": [
-      "Proverbs 27:1, 10-12",
+      "Proverbs 27:1-6, 10-12",
       "Luke 6:36-42"
      ],
      "psalms": "139"
@@ -7351,7 +7357,7 @@
    "ep": [
     {
      "lessons": [
-      "Sirach 35:10-19",
+      "Sirach 35:12-25",
       "Mark 12:38-44"
      ],
      "psalms": "68"
@@ -7766,7 +7772,7 @@
    "ep": [
     {
      "lessons": [
-      "Sirach 3:17-30",
+      "Sirach 3:17-31",
       "Matthew 1:18-25"
      ],
      "psalms": "4,8"
@@ -7858,7 +7864,7 @@
    "ep": [
     {
      "lessons": [
-      "Sirach 16:17-28",
+      "Sirach 16:17-30",
       "Matthew 4:1-11"
      ],
      "psalms": "22"
@@ -7955,7 +7961,7 @@
    "ep": [
     {
      "lessons": [
-      "Sirach 19:20-26",
+      "Sirach 19:20-30",
       "Matthew 5:1-16"
      ],
      "psalms": "33"
@@ -8144,7 +8150,7 @@
    "ep": [
     {
      "lessons": [
-      "Sirach 34:18-35:3",
+      "Sirach 34:21-35:5",
       "Matthew 7:1-12"
      ],
      "psalms": "71"
@@ -8167,7 +8173,7 @@
    "ep": [
     {
      "lessons": [
-      "Sirach 36:1-17",
+      "Sirach 36:1-22",
       "Matthew 7:13-29"
      ],
      "psalms": "72"
@@ -8356,7 +8362,7 @@
    "ep": [
     {
      "lessons": [
-      "Sirach 43:20-35",
+      "Sirach 43:20-33",
       "Matthew 9:36-10:15"
      ],
      "psalms": "111,113"
@@ -8829,7 +8835,7 @@
       "Job 25:2-6, 26:6-14",
       "Matthew 16:1-12"
      ],
-     "psalms": "98"
+     "psalms": "93,98"
     }
    ]
   },
@@ -9528,7 +9534,7 @@
     {
      "lessons": [
       "II Kings 22:14-20",
-      "Philemon"
+      "Philemon 1-25"
      ],
      "psalms": "30"
     }
@@ -9551,7 +9557,7 @@
     {
      "lessons": [
       "II Kings 23:1-4, 11-14, 21-23",
-      "II John"
+      "II John 1-13"
      ],
      "psalms": "40:1-16"
     }
@@ -9574,7 +9580,7 @@
     {
      "lessons": [
       "II Kings 23:24-30",
-      "III John"
+      "III John 1-15"
      ],
      "psalms": "31"
     }
@@ -9792,7 +9798,7 @@
     },
     {
      "lessons": [
-      "Sirach 36:1-17",
+      "Sirach 36:1-22",
       "I Timothy 2:1-8"
      ],
      "psalms": "20,28"
@@ -10311,7 +10317,7 @@
     {
      "lessons": [
       "Wisdom 7:22-8:1",
-      "Jude"
+      "Jude 1-25"
      ],
      "psalms": "99,100"
     }
@@ -10557,7 +10563,7 @@
       "Isaiah 6:1-8",
       "Hebrews 13:7-21"
      ],
-     "psalms": "100"
+     "psalms": "99,100"
     }
    ]
   }
@@ -10637,7 +10643,13 @@
       "Sirach 39:1-10",
       "Galatians 1:1-5, 11-24"
      ],
-     "psalms": "1,19"
+     "psalms": "1,19",
+     "when": {
+      "after Septuagesima": [
+       "Sirach 39:1-10",
+       "Acts 22:1-21"
+      ]
+     }
     }
    ],
    "mp": [
@@ -10678,7 +10690,13 @@
       "I Samuel 1:21-28",
       "Galatians 4:1-7"
      ],
-     "psalms": "84"
+     "psalms": "84",
+     "when": {
+      "after Septuagesima": [
+       "I Samuel 1:21-28",
+       "Romans 8:14-21"
+      ]
+     }
     }
    ],
    "ep": [
@@ -10742,7 +10760,13 @@
       "Isaiah 52:7-10",
       "Hebrews 2:5-18"
      ],
-     "psalms": "8,113"
+     "psalms": "8,113",
+     "when": {
+      "after Easter": [
+       "Isaiah 52:7-10",
+       "I John 4:7-14"
+      ]
+     }
     }
    ],
    "ep": [
@@ -10838,7 +10862,13 @@
       "Job 29:11-16",
       "Acts 9:26-31"
      ],
-     "psalms": "1,15"
+     "psalms": "1,15",
+     "when": {
+      "in the week of Trinity I": [
+       "Job 29:11-16",
+       "Luke 14:25-35"
+      ]
+     }
     }
    ],
    "ep": [
@@ -10847,7 +10877,13 @@
       "Isaiah 42:5-12",
       "Acts 14:8-28"
      ],
-     "psalms": "97,100"
+     "psalms": "97,100",
+     "when": {
+      "after Trinity III": [
+       "Isaiah 42:5-12",
+       "Romans 10:1-15"
+      ]
+     }
     }
    ]
   },
@@ -10861,7 +10897,13 @@
       "Sirach 48:1-10",
       "Luke 1:5-23"
      ],
-     "psalms": "103"
+     "psalms": "103",
+     "when": {
+      "in the week after Trinity": [
+       "Sirach 48:1-10",
+       "Matthew 21:23-27"
+      ]
+     }
     }
    ],
    "mp": [
@@ -10902,7 +10944,13 @@
       "Ezekiel 2:1-7",
       "Acts 11:1-18"
      ],
-     "psalms": "22:23-32,67"
+     "psalms": "22:23-32,67",
+     "when": {
+      "before Trinity III": [
+       "Ezekiel 2:1-7",
+       "Acts 3"
+      ]
+     }
     }
    ],
    "ep": [

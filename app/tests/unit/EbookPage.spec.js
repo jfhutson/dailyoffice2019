@@ -1,23 +1,28 @@
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
 import { strFromU8, unzipSync } from 'fflate';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'vuex';
 import Ebook from '../../src/views/Ebook.vue';
 import {
   addIntercession,
   removeIntercession,
+  setShowInOffice,
 } from '../../src/helpers/intercessions';
 import UiKit from '../../src/ui';
 import { displayState } from '../../src/helpers/displayPreferences';
 import { calendarMonth } from './ebookCalendar';
 import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
 
-const { getMock, saveMock } = vi.hoisted(() => ({
+const { getMock, pictureMock, saveMock } = vi.hoisted(() => ({
+  pictureMock: vi.fn(),
   getMock: vi.fn(),
   saveMock: vi.fn().mockResolvedValue(),
 }));
 
 vi.mock('axios', () => ({ default: { get: getMock } }));
+vi.mock('@/helpers/ebookPictures', () => ({
+  pictureLoader: () => pictureMock,
+}));
 vi.mock('@/helpers/saveFile', () => ({ saveFile: saveMock }));
 vi.mock('@/helpers/storage', () => ({
   DynamicStorage: {
@@ -91,7 +96,9 @@ describe('the e-book page', () => {
     expect(Number(days)).toBe(26);
 
     await wrapper.find('form').trigger('submit');
-    await vi.waitFor(() => expect(wrapper.text()).toContain('is ready'));
+    await vi.waitFor(() => expect(wrapper.text()).toContain('is ready'), {
+      timeout: 4000,
+    });
     // The Occasional Prayers, then the offices.
     expect(getMock).toHaveBeenCalledTimes(Number(days) + 1);
     expect(getMock.mock.calls[0][0]).toMatch(/\/grouped_collects$/);
@@ -121,17 +128,17 @@ describe('the e-book page', () => {
   });
 
   it.each([
-    ['italic', 'caslon', false],
-    ['red', 'caslon', true],
-    ['italic', 'blackletter', true],
+    ['italic', 'caslon', 'color', false],
+    ['red', 'caslon', 'black', true],
+    ['italic', 'blackletter', 'color', true],
   ])(
-    'follows the rubrics chosen under Display (%s, %s)',
-    async (rubricStyle, readingFont, red) => {
+    'follows the rubrics and initials chosen under Display (%s, %s, %s)',
+    async (rubricStyle, readingFont, initialStyle, red) => {
       vi.useFakeTimers({ toFake: ['Date'] });
       vi.setSystemTime(new Date(2026, 11, 16, 12));
       getMock.mockImplementation(api);
       saveMock.mockClear();
-      Object.assign(displayState, { rubricStyle, readingFont });
+      Object.assign(displayState, { rubricStyle, readingFont, initialStyle });
       const wrapper = mountPage();
       await flushPromises();
       await wrapper.find('form').trigger('submit');
@@ -146,9 +153,13 @@ describe('the e-book page', () => {
         unzipSync(saveMock.mock.calls[0][0])['OEBPS/style.css']
       );
       expect(css.includes('/* Red rubrics */')).toBe(red);
+      expect(css.includes('/* Black initials */')).toBe(
+        initialStyle === 'black'
+      );
       Object.assign(displayState, {
         rubricStyle: 'italic',
         readingFont: 'caslon',
+        initialStyle: 'color',
       });
       vi.useRealTimers();
     },
@@ -178,17 +189,95 @@ describe('the e-book page', () => {
 });
 
 describe('my intercessions', () => {
-  it('are left out unless the reader ticks the box', async () => {
+  it.each([
+    ['are ticked to go in the book', true],
+    ['are not ticked when the office page hides them', false],
+  ])('%s', async (_, shown) => {
     getMock.mockReset();
     getMock.mockImplementation(api);
     const mom = addIntercession({ name: 'Mom' });
+    setShowInOffice(shown);
     const wrapper = mountPage();
     await flushPromises();
     const include = wrapper
       .findAll('fieldset')
       .find((fieldset) => fieldset.text().includes('Include my list'));
-    expect(include.get('input').element.checked).toBe(false);
+    expect(include.get('input').element.checked).toBe(shown);
     removeIntercession(mom.id);
+    setShowInOffice(true);
+  });
+});
+
+describe('the initials of the e-book', () => {
+  const PSALM = {
+    calendar_day: { primary_feast: 'A Feria' },
+    modules: [
+      {
+        name: 'Psalms',
+        lines: [
+          { content: 'Psalm 121', line_type: 'heading' },
+          { content: 'Levavi oculos', line_type: 'subheading' },
+          {
+            content: 'I will lift up my eyes unto the hills; *',
+            line_type: 'leader',
+            indented: 'hangingIndent',
+            preface: 1,
+          },
+        ],
+      },
+    ],
+  };
+
+  afterEach(() => {
+    Object.assign(displayState, { dropCaps: false, initialStyle: 'color' });
+    vi.useRealTimers();
+  });
+
+  it.each([
+    ['Off', false, 'color', null],
+    ['Painted', true, 'color', 'painted/psalms/121.webp'],
+    ['Woodcuts', true, 'woodcut', null],
+    ['Black and white', true, 'black', 'engraved-initials/121.webp'],
+  ])('follow the setting: %s', async (_, dropCaps, initialStyle, picture) => {
+    Object.assign(displayState, { dropCaps, initialStyle });
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 16, 12));
+    saveMock.mockClear();
+    pictureMock.mockReset();
+    pictureMock.mockImplementation(async () => ({
+      href: 'images/letter.jpg',
+      bytes: new Uint8Array([1]),
+      mediaType: 'image/jpeg',
+    }));
+    getMock.mockReset();
+    getMock.mockImplementation(async (url) =>
+      url.includes('/office/') ? { data: PSALM } : api(url)
+    );
+    const wrapper = mountPage();
+    await flushPromises();
+    await wrapper.find('form').trigger('submit');
+    await vi.waitFor(() => expect(wrapper.text()).toContain('is ready'), {
+      timeout: 4000,
+    });
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text().includes('Save e-book'))
+      .trigger('click');
+    const files = unzipSync(saveMock.mock.calls[0][0]);
+    const asked = [...new Set(pictureMock.mock.calls.flat())];
+    const alphabet = asked.filter((url) => url.startsWith('/painted/letters/'));
+    expect(asked.filter((url) => !alphabet.includes(url))).toEqual(
+      picture ? [`/${picture}`] : []
+    );
+    // Two painted alphabets, for the texts without a scene
+    expect(alphabet).toHaveLength(
+      dropCaps && initialStyle === 'color' ? 52 : 0
+    );
+    expect('OEBPS/images/letter.jpg' in files).toBe(Boolean(picture));
+    const black = 'span.initial { color: inherit; }';
+    expect(strFromU8(files['OEBPS/style.css']).includes(black)).toBe(
+      initialStyle === 'black'
+    );
   });
 });
 

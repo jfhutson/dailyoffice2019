@@ -195,17 +195,18 @@
               v-if="verse.first_half"
               :ref="(el) => setVerseRef(verse.number, el)"
             >
+              <PrayerInitial
+                v-if="openings[verse.number]?.initial"
+                :line="openings[verse.number]"
+              />
               <p
                 class="hangingIndent extra-space-before"
-                :class="{
-                  'drop-cap': verse.number === dropCapVerse,
-                  'drop-cap--woodcut': verse.number === dropCapVerse,
-                }"
+                v-bind="woodcut(verse)"
               >
                 <sup
                   v-if="!(showChant && verse.chant)"
                   class="verse-number"
-                  :class="{ 'drop-cap-number': verse.number === dropCapVerse }"
+                  :class="{ 'drop-cap-number': openings[verse.number] }"
                   >{{ verse.number }}</sup
                 >
                 <sup v-else
@@ -245,17 +246,17 @@
               :section="sectionTitle(verse)"
             />
             <span v-if="verse.first_half_tle">
+              <PrayerInitial
+                v-if="openings[verse.number]?.initial"
+                :line="openings[verse.number]"
+              />
               <p
                 class="hangingIndent extra-space-before"
-                :class="{
-                  'drop-cap': verse.number === dropCapVerse,
-                  'drop-cap--woodcut': verse.number === dropCapVerse,
-                }"
+                v-bind="woodcut(verse)"
               >
-                <sup
-                  :class="{ 'drop-cap-number': verse.number === dropCapVerse }"
-                  >{{ verse.number }}</sup
-                >
+                <sup :class="{ 'drop-cap-number': openings[verse.number] }">{{
+                  verse.number
+                }}</sup>
                 {{ verse.first_half_tle }}&nbsp;<span class="verse-asterisk"
                   >*</span
                 >
@@ -310,11 +311,14 @@ import ChantText from '@/components/ChantText.vue';
 import Loading from '@/components/Loading.vue';
 import PaintedTitle from '@/components/PaintedTitle.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
+import PrayerInitial from '@/components/PrayerInitial.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
 import PsalmCycles from '@/components/PsalmCycles.vue';
 import PsalmSection from '@/components/PsalmSection.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials } from '@/helpers/dropCap';
+import { paintedLetter } from '@/helpers/paintedLetters';
+import { engravedPsalm } from '@/helpers/engravedInitials';
 import { paintedInitial, psalmSection } from '@/helpers/paintedInitials';
 import { argumentumFor } from '@/helpers/psalmArgumenta';
 import { DynamicStorage } from '@/helpers/storage';
@@ -327,6 +331,7 @@ export default {
     Loading,
     PaintedTitle,
     PointingEditor,
+    PrayerInitial,
     PsalmArgumentum,
     PsalmCycles,
     PsalmSection,
@@ -396,17 +401,28 @@ export default {
     showChant() {
       return this.display.chantMode && this.hasChant && !this.traditional;
     },
-    // With initials on, the psalm opens with one at its first verse, unless
-    // that verse's number is the chant player's "play from here" button.
-    dropCapVerse() {
-      if (!this.display.dropCaps) return null;
+    // With initials on, the psalm opens with one at its first verse, and so
+    // does each section of Psalm 119: an engraving, if it has one (`initial`),
+    // or a woodcut. A verse whose number is the chant player's "play from
+    // here" button has none.
+    openings() {
+      const openings = {};
       // A painted initial is the psalm's only one.
-      if (this.painted) return null;
-      const first = (this.psalm?.verses || []).find((verse) =>
-        this.traditional ? verse.first_half_tle : verse.first_half
-      );
-      if (!first || (this.showChant && first.chant)) return null;
-      return first.number;
+      if (!this.display.dropCaps || this.painted) return openings;
+      const { number, verses = [] } = this.psalm || {};
+      let first = true;
+      for (const verse of verses) {
+        const text = this.traditional ? verse.first_half_tle : verse.first_half;
+        const section = verse.section_heading;
+        if (!text || !(first || section)) continue;
+        first = false;
+        if (this.showChant && verse.chant) continue;
+        openings[verse.number] = {
+          initial: engravedPsalm({ number, section, text }),
+          indented: 'hangingIndent',
+        };
+      }
+      return openings;
     },
     chantVerseNumbers() {
       return (this.psalm?.verses || [])
@@ -450,9 +466,23 @@ export default {
       this.initials = text ? keepRoomBesideInitials(text) : null;
       this.initialsFor = text || null;
     },
+    // The class and, in color, the painted letter of a verse that opens so.
+    woodcut(verse) {
+      const opening = this.openings[verse.number];
+      if (!opening || opening.initial) return null;
+      const letter = paintedLetter(
+        this.traditional ? verse.first_half_tle : verse.first_half
+      );
+      return {
+        class: ['drop-cap', 'drop-cap--woodcut', letter?.class],
+        style: letter?.style,
+      };
+    },
     // The first section's title is the psalm's own, at the top of the page.
     sectionTitle(verse) {
-      if (!this.display.dropCaps || verse.number === 1) return null;
+      if (!this.display.dropCaps || !this.painted || verse.number === 1) {
+        return null;
+      }
       return psalmSection(verse.section_heading);
     },
     setVerseRef(number, el) {

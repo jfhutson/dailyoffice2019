@@ -19,6 +19,7 @@
 </template>
 
 <script setup>
+import { hourTitle } from '@/helpers/hours';
 /*
   Shown in place of an office (or another page) that isn't on the device
   while offline: says why, and offers today's office instead.
@@ -58,7 +59,7 @@ const isToday = computed(() => offsetDays.value === 0);
 
 const message = computed(() => {
   const days = effectiveDays();
-  const name = NAMES[props.office] || 'This office';
+  const name = NAMES[props.office] || hourTitle(props.office) || 'This office';
   const when = props.date
     ? props.date.toLocaleDateString('en-US', {
         weekday: 'long',

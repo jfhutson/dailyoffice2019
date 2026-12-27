@@ -7,7 +7,10 @@
     </div>
     <div class="column right">
       <span :data-line-id="line.id"></span>
-      <p :class="{ 'drop-cap': dropCap, 'drop-cap--dialogue': dropCap }">
+      <p
+        :class="{ 'drop-cap': dropCap, 'drop-cap--dialogue': dropCap }"
+        v-bind="painted"
+      >
         <SignedText :text="shown" />
       </p>
     </div>
@@ -17,6 +20,7 @@
 <script>
 // @ is an alias to /src
 import SignedText from '@/components/SignedText.vue';
+import { paintedLetter } from '@/helpers/paintedLetters';
 import { shownContent } from '@/helpers/signOfTheCross';
 
 export default {
@@ -28,6 +32,10 @@ export default {
     // With ✠ where the sign of the cross is made, when the reader wants it.
     shown() {
       return shownContent(this.line);
+    },
+    // A painted first letter, in color
+    painted() {
+      return this.dropCap ? paintedLetter(this.line.content) : null;
     },
   },
 };

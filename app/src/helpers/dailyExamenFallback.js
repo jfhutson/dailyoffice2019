@@ -3,9 +3,10 @@
   (office/migrations/0040_daily_examen.py, DailyExamen in
   office/api/views/index.py), but the test site talks to the live server,
   which doesn't have it yet. Until it does, this adds the setting in the app
-  and, after Evening Prayer or Compline loads, puts the examen in place of the
-  Confession of Sin, reading the same text file the server reads. The office
-  audio, made by the live server, still has the confession. Once the server
+  and, after Evening Prayer or Compline loads, puts the examen before the
+  Confession of Sin, or in its place, reading the same text file the server
+  reads. The office audio, made by the live server, has the confession and not
+  the examen. Once the server
   sends the setting itself, none of this runs.
 */
 import examenText from '../../../site/office/api/texts/daily_examen.csv?raw';
@@ -16,30 +17,29 @@ const NAME = 'daily_examen';
 const SETTING = {
   title: 'Daily Examen',
   description:
-    'Replace the Confession of Sin at Evening Prayer, Compline, or both with a daily examen: a review of the day in thanksgiving, repentance and resolve, compiled by Fr. Ben Jefferies for the St. Bernard Breviary and published by <a href="https://anglicancompass.com/a-daily-examen/" target="_blank" rel="noopener noreferrer">Anglican Compass</a>.',
+    'Add a daily examen to Evening Prayer, Compline, or both, before the Confession of Sin or in its place: a review of the day in thanksgiving, repentance and resolve, compiled by Fr. Ben Jefferies for the St. Bernard Breviary and published by <a href="https://anglicancompass.com/a-daily-examen/" target="_blank" rel="noopener noreferrer">Anglican Compass</a>.',
   options: [
-    [
-      'Off',
-      'off',
-      'The Confession of Sin at Evening Prayer and Compline, as in the Prayer Book',
-    ],
-    [
-      'Evening Prayer',
-      'evening_prayer',
-      'The examen in place of the Confession of Sin at Evening Prayer',
-    ],
-    [
-      'Compline',
-      'compline',
-      'The examen in place of the Confession of Sin at Compline',
-    ],
+    ['Off', 'off', 'No examen, as in the Prayer Book'],
+    ['Evening Prayer', 'evening_prayer', 'The examen at Evening Prayer'],
+    ['Compline', 'compline', 'The examen at Compline'],
     [
       'Evening Prayer and Compline',
       'both',
-      'The examen in place of the Confession of Sin at both Evening Prayer and Compline',
+      'The examen at both Evening Prayer and Compline',
     ],
   ],
 };
+
+// Shown inside Daily Examen, each under its office.
+const CONFESSION_SETTINGS = {
+  evening_prayer_examen_confession:
+    'Confession after the examen at Evening Prayer',
+  compline_examen_confession: 'Confession after the examen at Compline',
+};
+const CONFESSION_OPTIONS = [
+  ['Include', 'on', 'The examen, then the Confession of Sin'],
+  ['Leave out', 'off', 'The examen in place of the Confession of Sin'],
+];
 
 // The module each office's confession comes in, by the server's name for it.
 const CONFESSION = {
@@ -98,6 +98,44 @@ export function withExamenSetting(available) {
   const rest = available.filter((s) => s.name !== NAME);
   const index = rest.indexOf(absolution);
   return [...rest.slice(0, index + 1), setting, ...rest.slice(index + 1)];
+}
+
+/*
+  The available settings with the two that keep or leave out the confession
+  after the examen. Call it last, so that share links made before they were
+  added still read.
+*/
+export function withExamenConfessionSettings(available) {
+  if (!Array.isArray(available) || serverHasExamen(available)) {
+    return available;
+  }
+  const examen = available.find((s) => s.name === NAME);
+  if (!examen) return available;
+  const others = available.filter((s) => !CONFESSION_SETTINGS[s.name]);
+  const stringOrder = Math.max(
+    ...others.map((s) => s.setting_string_order || 0)
+  );
+  const added = Object.entries(CONFESSION_SETTINGS).map(([name, title], i) => ({
+    ...examen,
+    uuid: `test-site-${name}`,
+    name,
+    title,
+    description: '',
+    setting_string_order: stringOrder + 1 + i,
+    ui_priority: examen.ui_priority + 1 + i,
+    ui_keywords: ['examen', 'confession'],
+    options: CONFESSION_OPTIONS.map(
+      ([optionName, value, description], order) => ({
+        uuid: `test-site-${name}-${value}`,
+        name: optionName,
+        description,
+        value,
+        order,
+        abbreviation: 'AB'[order],
+      })
+    ),
+  }));
+  return [...others, ...added];
 }
 
 // One row of the text file: quoted fields separated by commas.
@@ -163,8 +201,8 @@ export function usesExamen(settings, office) {
 }
 
 /*
-  Evening Prayer's or Compline's modules with the examen in place of the
-  confession, when the reader chose it and the server can't do it; otherwise
+  Evening Prayer's or Compline's modules with the examen before the
+  confession, or in its place if the reader leaves that out there, when the reader chose it and the server can't do it; otherwise
   null.
 */
 export function withDailyExamen(modules, { office, settings, available }) {
@@ -173,7 +211,10 @@ export function withDailyExamen(modules, { office, settings, available }) {
   if (!confession || !usesExamen(settings, office)) return null;
   const index = modules.findIndex((m) => m?.name === confession);
   if (index === -1) return null;
-  const replaced = [...modules];
-  replaced[index] = { name: 'Daily Examen', lines: examenLines() };
-  return replaced;
+  const leftOut = settings[`${office}_examen_confession`] === 'off';
+  return [
+    ...modules.slice(0, index),
+    { name: 'Daily Examen', lines: examenLines() },
+    ...modules.slice(leftOut ? index + 1 : index),
+  ];
 }

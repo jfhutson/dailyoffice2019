@@ -26,6 +26,7 @@ import {
   FAMILY_OFFICES,
   apiDate,
   apiUrl,
+  lectionaryParams,
   officeUrl,
 } from '@/offline/urls';
 
@@ -100,6 +101,7 @@ export async function nativeAudioRequests(
     style: choice.style,
     psalter: choice.psalter,
     position: '0',
+    ...lectionaryParams(settings),
     include_audio_links: 'true',
   });
   return {

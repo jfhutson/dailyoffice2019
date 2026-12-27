@@ -38,10 +38,15 @@ def lectionary_1979_cycle(new_cycle):
     )
     tables = lectionary_1979.data()
     for entry in tables["year_one"] + tables["holy_days"]:
-        for when, office in (("morning", MORNING), ("evening", EVENING)):
+        day = _day_1979(entry)
+        for when, office, on in (
+            ("morning", MORNING, day),
+            ("evening", EVENING, day),
+            ("saturday", EVENING, f"{day}, on a Saturday"),
+        ):
             citations = entry["psalms"].get(when)
             if citations:
-                cycle.add(lectionary_1979.psalms(citations), office, _day_1979(entry))
+                cycle.add(lectionary_1979.psalms(citations), office, on)
     return cycle
 
 
@@ -71,7 +76,7 @@ def historic_cycle(new_cycle, table, description):
         for key, office in (("mp", MORNING), ("ep", EVENING)):
             sets = entry.get(key)
             if sets and sets[0].get("psalms"):
-                cycle.add(sets[0]["psalms"], office, day)
+                cycle.add(historic_lectionaries.psalms(sets[0]["psalms"], "contemporary"), office, day)
     return cycle
 
 
@@ -92,8 +97,8 @@ def lectionary_1928_cycle(new_cycle):
         else:
             days.append((_full_date(entry["title"]) if entry.get("month") else entry["title"], entry))
     for day, psalms in days:
-        cycle.add(psalms["mp"], MORNING, day)
-        cycle.add(psalms["ep"], EVENING, day)
+        for key, office in (("mp", MORNING), ("ep", EVENING)):
+            cycle.add(historic_lectionaries.psalms(psalms[key], "contemporary"), office, day)
     return cycle
 
 

@@ -21,21 +21,38 @@
   Occasional Prayers come last, linked from every office.
 */
 import {
-  OPENING_MARKS,
   markDropCap,
   officeDropCapLines,
   officeWoodcutLines,
 } from '@/helpers/dropCap';
+import { markEngravedInitials } from '@/helpers/engravedInitials';
+import { textInitial } from '@/helpers/initialPictures';
+import {
+  initialPlace,
+  initialSize,
+  markPaintedTitles,
+  paintedInitial,
+} from '@/helpers/paintedInitials';
 import { CROSS, lineWithCross, markCrossLines } from '@/helpers/signOfTheCross';
 import {
   guessedDropCapLines,
   serverMarksNoDropCaps,
 } from '@/helpers/dropCapFallback';
+import { OPENING_MARKS } from '@/helpers/openingMarks';
+import { letterFile, paintedLetterFiles } from '@/helpers/paintedLetters';
+import { markPrayerInitials } from '@/helpers/prayerInitials';
+import {
+  argumentumFor,
+  markIncipits,
+  smallCapsParts,
+} from '@/helpers/psalmArgumenta';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
 import { saintPortraits } from '@/helpers/saintPortrait';
 import { readingFaceCss } from '@/helpers/ebookFonts';
+import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
+import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessionsPlace } from '@/helpers/intercessions';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
@@ -342,12 +359,15 @@ function wait(ms, signal) {
 
 /*
   Download every office in the plan, a few at a time, retrying a failed one
-  twice. `render(item, data)` turns each answer into what the book keeps,
-  so a season's worth of API answers is never all in memory at once. An
+  twice. If it still fails, there is no book, so no more are downloaded.
+  `render(item, data)` turns each answer into what the book keeps, so a
+  season's worth of API answers is never all in memory at once. An
   optional `transform(item, data)` may first change an answer (and return
   it, or a promise of it), as the office page does after it loads. With
   `pictures(url)` (see ebookPictures.js), the first office of each day also
-  gets the day's saints' pictures, as `dayPictures`.
+  gets the day's saints' pictures, as `dayPictures`. With `initials(file)`,
+  each office gets the pictures that open its texts, as `initials`: painted, or
+  with `blackInitials` engraved.
 */
 export async function downloadOffices({
   plan,
@@ -358,6 +378,8 @@ export async function downloadOffices({
   render,
   transform = null,
   pictures = null,
+  initials = null,
+  blackInitials = false,
   onProgress = () => {},
   signal,
   concurrency = 4,
@@ -365,6 +387,7 @@ export async function downloadOffices({
   const results = new Array(plan.length);
   let next = 0;
   let done = 0;
+  let failed = false;
 
   async function fetchOne(item) {
     const url = officeUrl({
@@ -380,14 +403,14 @@ export async function downloadOffices({
         const response = await http.get(url, { signal });
         return response.data;
       } catch (error) {
-        if (signal?.aborted || attempt >= 2) throw error;
+        if (signal?.aborted || failed || attempt >= 2) throw error;
         await wait(1000 * (attempt + 1), signal);
       }
     }
   }
 
   async function worker() {
-    while (next < plan.length) {
+    while (next < plan.length && !failed) {
       if (signal?.aborted) {
         throw new window.DOMException('Cancelled', 'AbortError');
       }
@@ -404,14 +427,26 @@ export async function downloadOffices({
             dayPictures: await dayPictures(item, data, pictures),
           };
         }
+        if (initials) {
+          data = {
+            ...data,
+            initials: await officeInitials(
+              data?.modules,
+              initials,
+              blackInitials
+            ),
+          };
+        }
       } catch (error) {
         if (signal?.aborted) throw error;
+        failed = true;
         const failure = new Error(
           `Couldn't download ${item.label} for ${longDate(item.date)}.`
         );
         failure.cause = error;
         throw failure;
       }
+      if (failed) return;
       results[index] = render(item, data);
       done += 1;
       onProgress(done, plan.length);
@@ -454,44 +489,46 @@ function newDocument(title, lang, stylesheet = '../style.css') {
 */
 const SMALL_CAPITALS = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ';
 const CAPITALS = 'ABCDEFGHIJKLMNOPQRSTUVWYZ';
-const SMALL_CAPITAL_RUN = new RegExp(`[${SMALL_CAPITALS}]+`, 'g');
+const SMALL_CAPITAL_RUN = new RegExp(`([${SMALL_CAPITALS}]+)`);
 
 function smallCapitalsToCapitals(run) {
   return Array.from(run, (c) => CAPITALS[SMALL_CAPITALS.indexOf(c)]).join('');
 }
 
-function setSmallCapitals(doc, root) {
+// Put what `run` (one group) matches in the text of `root` into spans.
+function wrapRuns(doc, root, run, className, change = (text) => text) {
   const walker = doc.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */);
   const nodes = [];
   while (walker.nextNode()) {
-    SMALL_CAPITAL_RUN.lastIndex = 0;
-    if (SMALL_CAPITAL_RUN.test(walker.currentNode.data)) {
-      nodes.push(walker.currentNode);
-    }
+    if (run.test(walker.currentNode.data)) nodes.push(walker.currentNode);
   }
   for (const node of nodes) {
-    const parts = node.data.split(new RegExp(`([${SMALL_CAPITALS}]+)`));
-    const replacement = doc.createDocumentFragment();
-    parts.forEach((part, i) => {
-      if (!part) return;
-      if (i % 2) {
-        replacement.append(
-          el(doc, 'span', {
-            className: 'sc',
-            text: smallCapitalsToCapitals(part),
-          })
-        );
-      } else {
-        replacement.append(doc.createTextNode(part));
-      }
+    const parts = node.data.split(run).map((part, i) => {
+      if (!part) return '';
+      return i % 2
+        ? el(doc, 'span', { className, text: change(part) })
+        : doc.createTextNode(part);
     });
-    node.replaceWith(replacement);
+    node.replaceWith(...parts.filter(Boolean));
   }
 }
 
+/*
+  Titles and citations are all in small capitals (STYLE). The website sets their
+  figures in the old style, as low as the small capitals. Kindle's own fonts
+  can't, so the figures are smaller instead.
+*/
+const TITLES = 'h1, h2, h3.psalm-section, p.citation';
+const FIGURES = /(\d[\d:,.–-]*)/;
+
 function serialize(doc) {
   const body = doc.getElementsByTagNameNS(XHTML, 'body')[0];
-  if (body) setSmallCapitals(doc, body);
+  if (body) {
+    wrapRuns(doc, body, SMALL_CAPITAL_RUN, 'sc', smallCapitalsToCapitals);
+    body
+      .querySelectorAll(TITLES)
+      .forEach((title) => wrapRuns(doc, title, FIGURES, 'figures'));
+  }
   return (
     '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n' +
     new window.XMLSerializer().serializeToString(doc)
@@ -524,6 +561,17 @@ function verseNodes(doc, content) {
   ];
 }
 
+// A heading may have the title of a book in it, in italics.
+function headingNode(doc, content) {
+  const heading = el(doc, 'h2');
+  String(content || '')
+    .split(/<em>(.*?)<\/em>/)
+    .forEach((text, index) => {
+      if (text) heading.append(index % 2 ? el(doc, 'em', { text }) : text);
+    });
+  return heading;
+}
+
 const INDENTS = {
   hangingIndent: 'hanging-indent',
   'hanging-indent': 'hanging-indent',
@@ -544,18 +592,19 @@ function lineClasses(line, base) {
 /*
   Reading and other HTML from the API, made safe and well-formed: no audio
   players, scripts, styles or data- attributes, and only elements an
-  e-reader understands.
+  e-reader understands. A link keeps only its words: some NABRE readings link
+  to notes and passages that aren't in the book, which makes it invalid.
 */
 function appendHtml(
   doc,
   parent,
   html,
-  { dropCaps = false, verseNumbers = true } = {}
+  { dropCaps = false, verseNumbers = true, letters } = {}
 ) {
   const clean = DOMPurify.sanitize(
     String(dropCaps ? markDropCap(html) : html || ''),
     {
-      FORBID_TAGS: ['iframe', 'script', 'style', 'audio', 'video', 'form'],
+      FORBID_TAGS: ['a', 'iframe', 'script', 'style', 'audio', 'video', 'form'],
       FORBID_ATTR: ['style', 'id'],
       ALLOW_DATA_ATTR: false,
     }
@@ -578,7 +627,9 @@ function appendHtml(
       .querySelectorAll(`${VERSE_MARKERS}, sup:not([class])`)
       .forEach((marker) => marker.remove());
   }
-  wrapper.querySelectorAll('.drop-cap').forEach((p) => setInitial(doc, p));
+  wrapper
+    .querySelectorAll('.drop-cap')
+    .forEach((p) => setInitial(doc, p, letters));
   parent.append(wrapper);
 }
 
@@ -593,9 +644,16 @@ const VERSE_MARKERS = '.versenum, .chapternum, .verse-num, .vnumVis';
   unevenly. A verse or chapter number before it is left out, as in the app.
   So is a quotation mark, as printed books often do: the initial floats to
   the margin, which would leave the mark after it ("G“od").
-  A psalm's initial (drop-cap--woodcut) is a woodcut one.
+  A psalm's initial (drop-cap--woodcut) is a woodcut one. Where a picture
+  stands for the letter (drop-cap--pictured), the letter itself is left out:
+  it is the picture's alternative text.
+  In color the initial is a letter of the painted alphabet, a small picture:
+  `letters(letter, woodcut)` gives the one that the book embeds, among flowers
+  for a woodcut's place, or null for a letter from a typeface.
 */
-export function setInitial(doc, p) {
+export function setInitial(doc, p, letters = () => null) {
+  const opensWith = (kind) =>
+    new RegExp(`\\bdrop-cap--${kind}\\b`).test(p.getAttribute('class') || '');
   p.querySelectorAll('.drop-cap-number, .drop-cap-quote').forEach((hidden) =>
     hidden.remove()
   );
@@ -603,8 +661,7 @@ export function setInitial(doc, p) {
   let cross = null;
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node.parentElement?.closest('.who, sup')) continue;
-    // A sign of the cross before the first word stands before the initial
-    // (floated beside it in a paragraph, as in the app's book.css).
+    // A sign of the cross before the first word stands before the initial.
     if (node.parentElement?.closest('.cross')) {
       cross = node.parentElement.closest('.cross');
       continue;
@@ -618,19 +675,48 @@ export function setInitial(doc, p) {
     if (at === -1) continue;
     const rest = node.splitText(at);
     rest.splitText(1);
-    const woodcut = /\bdrop-cap--woodcut\b/.test(p.getAttribute('class') || '');
-    const initial = el(doc, 'span', {
-      className: woodcut ? 'initial woodcut' : 'initial',
-      text: rest.data,
+    if (opensWith('pictured')) {
+      rest.remove();
+      return true;
+    }
+    const woodcut = opensWith('woodcut');
+    const painted = letters(rest.data, woodcut);
+    // Outside its paragraph, except in a versicle or after a cross: Kindle has
+    // no ::first-line in a paragraph with a picture.
+    const crossed = cross?.getAttribute('class') === 'cross leading';
+    const outside = painted && !crossed && !p.matches('.versicle');
+    const initial = el(doc, outside ? 'div' : 'span', {
+      className: [
+        painted ? 'painted-letter' : 'initial',
+        ...(woodcut ? ['woodcut'] : []),
+      ].join(' '),
+      text: painted ? undefined : rest.data,
     });
-    rest.replaceWith(initial);
-    // Before a woodcut, the cross and the initial float as one, the cross
-    // raised to the block's middle: as two floats side by side, e-readers
-    // set the block lower than the first line.
-    if (woodcut && cross?.getAttribute('class') === 'cross leading') {
-      const set = el(doc, 'span', { className: 'initial-set' });
-      initial.replaceWith(set);
-      set.append(cross, initial);
+    if (painted) {
+      const img = el(doc, 'img');
+      img.setAttribute('src', `../${painted.href}`);
+      img.setAttribute('alt', rest.data);
+      initial.append(img);
+    }
+    if (outside) {
+      p.before(initial);
+      rest.remove();
+    } else {
+      rest.replaceWith(initial);
+    }
+    // After a cross, a Lombardic capital is raised, as in the preces: Kindle
+    // leaves wide gaps around two floats side by side.
+    // So is a painted letter, whichever its size.
+    if (crossed && painted) {
+      initial.setAttribute('class', 'painted-letter raised');
+    } else if (crossed && !woodcut) {
+      initial.setAttribute('class', 'initial raised');
+    } else if (crossed) {
+      // Before a woodcut the cross floats alone, halfway down it. In one float
+      // with the woodcut, or in the paragraph, it moves that down on Kindle.
+      const before = el(doc, 'div', { className: 'initial-cross' });
+      before.append(cross);
+      p.before(before);
     }
     return true;
   }
@@ -671,50 +757,228 @@ function appendFeast(doc, parent, html) {
   parent.append(p);
 }
 
-/** Append an office's lines to `body`, as OfficeLines.vue draws them. */
+// Speaker lines are for the audio only. Those that take the sign of the cross
+// are marked (helpers/signOfTheCross.js), and so are the psalms' incipits
+// (helpers/psalmArgumenta.js).
+function spokenLines(module) {
+  return markIncipits(
+    markCrossLines(
+      (module.lines || []).filter(
+        (line) => String(line.line_type || '').trim() !== 'speaker'
+      ),
+      module.name
+    )
+  );
+}
+
+// A psalm's argumentum, as PsalmArgumentum.vue sets it, on a line of its own
+// under the incipit: Kindle can't run a heading on into a paragraph.
+function argumentumNode(doc, { text, source, url }) {
+  const p = el(doc, 'p', { className: 'argumentum' });
+  const words = el(doc, 'em');
+  for (const part of smallCapsParts(text)) {
+    words.append(
+      part.smallCaps
+        ? el(doc, 'span', { className: 'small-caps', text: part.text })
+        : part.text
+    );
+  }
+  const link = el(doc, 'a', { text: source });
+  link.setAttribute('href', url);
+  p.append(words, ' (', link, ')');
+  return p;
+}
+
+// The lines of a module that open a text, as in the app (helpers/dropCap.js).
+function openingLines(lines, module, modules) {
+  const opening = officeDropCapLines(lines, module, modules);
+  // TEST SITE ONLY (helpers/dropCapFallback.js).
+  if (!serverMarksNoDropCaps(modules)) return opening;
+  return new Set([...opening, ...guessedDropCapLines(lines, module?.name)]);
+}
+
+/*
+  The picture that a line brings, or null: it stands for the first letter of
+  the text there, or for that of the Latin `title` (markPaintedTitles).
+*/
+function linePicture(line, black) {
+  if (line.initial) return textInitial(line.initial, black);
+  const { picture, title } = line.section || {
+    picture: line.picture,
+    title: line.content,
+  };
+  const initial = paintedInitial(picture, title);
+  if (!initial) return null;
+  const { letter, width, height, scene, file, about } = initial;
+  return {
+    letter,
+    width,
+    height,
+    title,
+    file: file || `painted/psalms/${picture}.webp`,
+    size: initialSize(initial),
+    about: `${about || scene}. ${initialPlace(initial).source}`,
+  };
+}
+
+// markPaintedTitles, for the pictures that the book has. A title without its
+// picture stays as it was, and its text opens with a letter.
+function withPaintedTitles(lines, has) {
+  let painted = false;
+  return markPaintedTitles(lines).map((line, index) => {
+    const picture = linePicture(line);
+    if (picture) painted = has(picture.file);
+    return painted ? line : lines[index];
+  });
+}
+
+/*
+  Mark the lines beside a picture that opens a text at its first words, as
+  markPaintedTitles does under a title: the text's own, up to the next text,
+  title or rubric. Of the Great Litany that is the first petition.
+*/
+function withTextBeside(lines, openings) {
+  let after = -1; // how many lines after the picture, or -1 for no picture
+  return lines.map((line, index) => {
+    if (line.initial) {
+      after = 0;
+    } else if (after >= 0) {
+      const goesOn =
+        ['leader', 'reader', 'congregation'].includes(line.line_type) &&
+        !openings.has(index) &&
+        !(line.extra_space_before && after > 0);
+      after = goesOn ? after + 1 : -1;
+    }
+    return after >= 0 ? { ...line, beside: 'text' } : line;
+  });
+}
+
+/*
+  The initials of an office (the Display option), as OfficeLines.vue has them.
+  Each module comes back with its lines and, by their indexes, the `pictures`
+  that open some of its texts, the `openings`, where another text starts with a
+  letter from a typeface, and the `woodcuts`, the openings that take a woodcut
+  and not a Lombardic capital. In color the pictures are painted, and stand at
+  a psalm's or canticle's Latin title or at a prayer's first words. In black
+  and white they are engraved, and stand at the first words of all of these.
+  `has(file)` says whether the book has a picture; a text without its picture
+  opens with a letter.
+*/
+function markInitials(modules, black, has = () => true) {
+  const shown = (modules || []).map((module) => {
+    const spoken = spokenLines(module);
+    const lines = black ? spoken : withPaintedTitles(spoken, has);
+    const openings = openingLines(lines, module, modules);
+    // Beside a title's picture the text has no initial of its own.
+    lines.forEach((line, index) => {
+      if (line.beside === 'text') openings.delete(index);
+    });
+    return { name: module.name, lines, openings };
+  });
+  const woodcuts = officeWoodcutLines(shown);
+  const markPictures = black ? markEngravedInitials : markPrayerInitials;
+  return shown.map(({ lines, openings }, at) => {
+    const marked = withTextBeside(
+      markPictures({ lines, dropCaps: openings }).lines.map((line, index) =>
+        line.initial && has(linePicture(line, black).file) ? line : lines[index]
+      ),
+      openings
+    );
+    const pictures = marked.map((line) =>
+      line.beside === 'text' ? linePicture(line, black) : null
+    );
+    pictures.forEach((picture, index) => {
+      if (picture) openings.delete(index);
+    });
+    return { lines: marked, pictures, openings, woodcuts: woodcuts[at] };
+  });
+}
+
+/*
+  Fetch the pictures that open an office's texts, with `load(file)`: a map from
+  each one's file to what the book embeds, without those that fail.
+*/
+async function officeInitials(modules, load, black) {
+  const files = new Set([
+    ...markInitials(modules, black)
+      .flatMap(({ pictures }) => pictures)
+      .filter(Boolean)
+      .map(({ file }) => file),
+    // The painted alphabet, for all the other texts. The loader fetches each
+    // letter once for the whole book.
+    ...(black ? [] : paintedLetterFiles()),
+  ]);
+  const fetched = new Map();
+  await Promise.all(
+    [...files].map(async (file) => {
+      const image = await load(file).catch(() => null);
+      if (image) fetched.set(file, image);
+    })
+  );
+  return fetched;
+}
+
+/*
+  Append an office's lines to `body`, as OfficeLines.vue draws them. Returns
+  the pictures used, for the book to embed.
+*/
 export function appendLines(
   doc,
   body,
   modules,
   {
     dropCaps = false,
+    // With drop caps: whether they are the black ones, and the pictures that
+    // were fetched (officeInitials).
+    blackInitials = false,
+    initials = new Map(),
     verseNumbers = true,
     signOfTheCross = false,
+    // Whether each psalm has its argumentum (the setting "Psalm Argumenta")
+    argumenta = false,
     // The reader's own intercessions due in this office (see
     // helpers/intercessions.js), set where the office page shows them.
     myIntercessions = [],
     // Link to the Occasional Prayers at the back of the book, above them.
     occasionalPrayers = false,
+    // The cycles of prayer to pray above the list (cyclesFor).
+    cycles = [],
   } = {}
 ) {
   const place =
-    occasionalPrayers || myIntercessions.length
+    occasionalPrayers || cycles.length || myIntercessions.length
       ? intercessionsPlace(modules)
       : { module: -1, line: -1 };
   const appendIntercessions = () => {
     if (occasionalPrayers) appendOccasionalPrayersLink(doc, body);
+    cycles.forEach((cycle) => appendCycle(doc, body, cycle));
     if (myIntercessions.length) {
       appendMyIntercessions(doc, body, myIntercessions);
     }
   };
-  const shown = (modules || []).map((module) => {
-    const lines = markCrossLines(
-      (module.lines || []).filter(
-        (line) => String(line.line_type || '').trim() !== 'speaker'
-      ),
-      module.name
-    );
-    return {
-      name: module.name,
-      lines,
-      openings: dropCaps ? openingLines(lines, module, modules) : null,
-    };
-  });
-  // The openings that take a woodcut initial, as in the app.
-  const woodcuts = dropCaps ? officeWoodcutLines(shown) : [];
-  shown.forEach(({ lines, openings: opening }, at) => {
+  const shown = dropCaps
+    ? markInitials(modules, blackInitials, (file) => initials.has(file))
+    : (modules || []).map((module) => ({ lines: spokenLines(module) }));
+  const used = new Set();
+  const letters = (letter, woodcut) => {
+    const image = initials.get(letterFile(letter, woodcut)) || null;
+    if (image) used.add(image);
+    return image;
+  };
+  // Where the lines go: the page, or the block beside a picture.
+  let into = body;
+  shown.forEach(({ lines, pictures, openings, woodcuts }, at) => {
     lines.forEach((line, index) => {
-      const start = body.childNodes.length;
+      const picture = pictures?.[index];
+      if (picture) {
+        const image = initials.get(picture.file);
+        used.add(image);
+        into = appendPictured(doc, body, picture, image, line);
+      } else if (line.beside !== 'text') {
+        into = body;
+      }
+      const titled = Boolean(picture?.title);
+      const start = into.childNodes.length;
       const type = String(line.line_type || 'congregation').trim();
       // The Display option "Sign of the cross" (helpers/signOfTheCross.js).
       const content = signOfTheCross
@@ -725,16 +989,21 @@ export function appendLines(
         case 'audio':
           break;
         case 'heading':
-          body.append(el(doc, 'h2', { text: content }));
+          if (!titled) into.append(headingNode(doc, content));
           break;
-        case 'subheading':
-          body.append(
-            el(doc, 'h3', {
-              className: line.psalm_section ? 'psalm-section' : undefined,
-              text: content,
-            })
-          );
+        case 'subheading': {
+          if (!titled || line.section) {
+            into.append(
+              el(doc, 'h3', {
+                className: line.psalm_section ? 'psalm-section' : undefined,
+                text: content,
+              })
+            );
+          }
+          const argumentum = line.psalm && argumentumFor(line.psalm, argumenta);
+          if (argumentum) into.append(argumentumNode(doc, argumentum));
           break;
+        }
         case 'citation': {
           const p = el(doc, 'p', { className: 'citation' });
           if (line.source_url) {
@@ -744,17 +1013,17 @@ export function appendLines(
           } else {
             p.textContent = content;
           }
-          body.append(p);
+          into.append(p);
           break;
         }
         case 'rubric':
-          body.append(el(doc, 'p', { className: 'rubric', text: content }));
+          into.append(el(doc, 'p', { className: 'rubric', text: content }));
           break;
         case 'spacer':
-          body.append(el(doc, 'div', { className: 'spacer' }));
+          into.append(el(doc, 'div', { className: 'spacer' }));
           break;
         case 'html':
-          appendHtml(doc, body, content, { dropCaps, verseNumbers });
+          appendHtml(doc, into, content, { dropCaps, verseNumbers, letters });
           break;
         case 'leader_dialogue':
         case 'congregation_dialogue': {
@@ -762,17 +1031,18 @@ export function appendLines(
           const p = el(doc, 'p', {
             className: people ? 'versicle response' : 'versicle',
           });
-          p.append(
+          const who = el(doc, 'span', { className: 'who' });
+          who.append(
             el(doc, 'span', {
-              className: 'who',
+              className: 'label',
               text: people ? 'People' : 'Officiant',
-            }),
-            ' '
+            })
           );
+          p.append(who, ' ');
           const words = el(doc, people ? 'strong' : 'span');
           words.append(...signedText(doc, content));
           p.append(words);
-          body.append(p);
+          into.append(p);
           break;
         }
         default: {
@@ -795,11 +1065,14 @@ export function appendLines(
           } else {
             p.append(...words);
           }
-          body.append(p);
+          into.append(p);
         }
       }
-      if (opening?.has(index)) {
-        markOpening(doc, body, start, woodcuts[at].has(index));
+      if (picture && !titled) {
+        markOpening(doc, into, start, 'pictured');
+      } else if (openings?.has(index)) {
+        const kind = woodcuts.has(index) ? 'woodcut' : null;
+        markOpening(doc, into, start, kind, letters);
       }
       if (at === place.module && index === place.line) {
         appendIntercessions();
@@ -809,7 +1082,9 @@ export function appendLines(
       appendIntercessions();
     }
   });
-  keepWoodcutsWithText(doc, body);
+  keepLettersWithText(doc, body);
+  keepPicturesWithText(doc, body);
+  return [...used];
 }
 
 // The offices and the Occasional Prayers are in the same folder.
@@ -819,6 +1094,32 @@ function appendOccasionalPrayersLink(doc, body) {
   link.setAttribute('href', OCCASIONAL_PRAYERS_FILE);
   p.append(link);
   body.append(p);
+}
+
+/*
+  The cycles of prayer turned on in the reader's `intercessions`, for `date`, in
+  the order of MyIntercessions.vue: the ACNA's, then a diocese's. A day that a
+  cycle doesn't cover goes without it.
+*/
+function cyclesFor({ acnaCycle, dioceseCycle }, date) {
+  const bidding = acnaCycle ? acnaCycleFor(date) : null;
+  return [
+    bidding && {
+      title: 'ACNA Cycle of Prayer',
+      bidding,
+      prayer: ACNA_CYCLE_PRAYER,
+    },
+    dioceseCycleFor(dioceseCycle, date),
+  ].filter(Boolean);
+}
+
+function appendCycle(doc, body, { title, bidding, prayer }) {
+  const section = el(doc, 'section', { className: 'my-intercessions' });
+  // The title stays on one page with the bidding.
+  const start = el(doc, 'div', { className: 'start' });
+  start.append(el(doc, 'h3', { text: title }), el(doc, 'p', { text: bidding }));
+  section.append(start, el(doc, 'p', { text: prayer }));
+  body.append(section);
 }
 
 // The reader's own intercessions, as MyIntercessions.vue shows them.
@@ -838,35 +1139,92 @@ function appendMyIntercessions(doc, body, items) {
   body.append(section);
 }
 
-/*
-  A woodcut initial floats three lines deep. Near the foot of a page an
-  e-reader moves a float that does not fit to the next page and leaves the
-  text where it was, so the initial lands below the words it opens. A short
-  opening (a psalm verse) is kept on one page with the lines that follow it,
-  enough to run beside the initial; a long one (a reading's paragraph) keeps
-  its own first three lines together (orphans, in the style sheet).
-*/
-const WOODCUT_KEEP_CHARS = 160;
+// The height of a square picture, in em, and that of the tallest. WebKit moves
+// a picture that does not fit to the next page before it measures its block,
+// and counts the space that it skipped. With a picture taller than about half a
+// page the block then seems longer than a page, and WebKit parts the picture
+// from its words.
+const PICTURE_EM = 6.5;
+const TALLEST_EM = 8.4;
 
-function keepWoodcutsWithText(doc, root) {
-  root.querySelectorAll('p.drop-cap--woodcut').forEach((p) => {
-    if (p.parentElement?.classList.contains('woodcut-keep')) return;
-    let length = p.textContent.trim().length;
-    const kept = [];
-    for (
-      let next = p.nextElementSibling;
-      next && length < WOODCUT_KEEP_CHARS && kept.length < 3;
-      next = next.nextElementSibling
-    ) {
-      if (next.nodeName.toLowerCase() !== 'p') break;
-      if (/\bdrop-cap\b/.test(next.getAttribute('class') || '')) break;
-      kept.push(next);
-      length += next.textContent.trim().length;
-    }
-    if (!kept.length) return;
-    const keep = el(doc, 'div', { className: 'woodcut-keep' });
-    p.replaceWith(keep);
-    keep.append(p, ...kept);
+/*
+  The block for a text that a picture opens: the picture, floated, and the rest
+  of the Latin title if it stands there. The lines of the text are added to it.
+*/
+function appendPictured(doc, body, picture, image, line) {
+  const { letter, title, about, size, width, height } = picture;
+  const em = Math.min(size * PICTURE_EM, TALLEST_EM);
+  const canticle = Boolean(title) && line.line_type === 'heading';
+  const block = el(doc, 'div', {
+    className: [
+      'pictured',
+      ...(title || line.indented ? ['pictured-verses'] : []),
+      ...(canticle ? ['pictured-canticle'] : []),
+    ].join(' '),
+  });
+  const frame = el(doc, 'div', { className: 'picture-initial' });
+  frame.setAttribute('style', `width: ${((em * width) / height).toFixed(2)}em`);
+  const img = el(doc, 'img');
+  img.setAttribute('src', `../${image.href}`);
+  img.setAttribute('alt', letter);
+  img.setAttribute('title', about);
+  frame.append(img);
+  block.append(frame);
+  if (title) {
+    block.append(el(doc, canticle ? 'h2' : 'h3', { text: title.slice(1) }));
+  }
+  block.setAttribute('data-em', em);
+  body.append(block);
+  return block;
+}
+
+/*
+  An initial more than two lines deep floats beside its text. Near the foot of a
+  page an e-reader moves a float that does not fit to the next page and leaves
+  the text where it was, so the initial lands below the words it opens. So the
+  initial is kept on one page with enough of its lines to reach its foot, and
+  with the headings above it, in a block that does not break. The block ends
+  below the initial, even if a line there holds more than BESIDE_CHARS letters
+  and the lines turn out too few.
+*/
+const LINE_EM = 1.55;
+const BESIDE_CHARS = 60;
+
+const ABOVE_OPENING =
+  'h2, h3, p.argumentum, p.rubric, div.painted-letter, div.initial-cross';
+
+const linesOf = (node) =>
+  Math.ceil(node.textContent.trim().length / BESIDE_CHARS);
+
+// The block for `first`, put in its place, with its painted letter and the
+// headings and rubrics right above it. What else it is to hold is appended to it.
+function openingBlock(doc, first) {
+  const opening = el(doc, 'div', { className: 'opening' });
+  first.replaceWith(opening);
+  opening.append(first);
+  while (opening.previousElementSibling?.matches(ABOVE_OPENING)) {
+    opening.prepend(opening.previousElementSibling);
+  }
+  return opening;
+}
+
+const openingFoot = (doc) => el(doc, 'div', { className: 'opening-foot' });
+
+// A second, shorter block inside this one for narrow screens is no help: WebKit
+// misplaces the pictures in it while they load.
+function keepPicturesWithText(doc, root) {
+  root.querySelectorAll('div.pictured').forEach((block) => {
+    let room = Math.ceil(block.getAttribute('data-em') / LINE_EM);
+    block.removeAttribute('data-em');
+    const [, ...lines] = block.children;
+    const beside = lines.findIndex((node) => {
+      room -= linesOf(node);
+      return room <= 0;
+    });
+    // The rest of the text follows the block.
+    if (beside !== -1) block.after(...lines.slice(beside + 1));
+    block.append(openingFoot(doc));
+    openingBlock(doc, block);
   });
 }
 
@@ -880,24 +1238,79 @@ function signedText(doc, text) {
     ]);
 }
 
-// The lines of a module that open a text, as in the app (helpers/dropCap.js).
-function openingLines(lines, module, modules) {
-  const opening = officeDropCapLines(lines, module, modules);
-  // TEST SITE ONLY (helpers/dropCapFallback.js).
-  if (!serverMarksNoDropCaps(modules)) return opening;
-  return new Set([...opening, ...guessedDropCapLines(lines, module?.name)]);
+// A woodcut is three lines tall and a little more, a small painted letter two,
+// and one more, as the first line of a Gloria may count for two (linesOf). A long
+// paragraph keeps its own first lines together instead (orphans, in the style
+// sheet).
+const WOODCUT_LINES = 4;
+const PAINTED_LINES = 3;
+const LONG_PARAGRAPH = 300;
+
+function keepLettersWithText(doc, root) {
+  const opened = 'p.drop-cap--woodcut, div.painted-letter + p';
+  root.querySelectorAll(opened).forEach((p) => {
+    if (p.textContent.trim().length > LONG_PARAGRAPH) return;
+    const opening = openingBlock(doc, p);
+    const woodcut = p.matches('.drop-cap--woodcut');
+    let room = (woodcut ? WOODCUT_LINES : PAINTED_LINES) - linesOf(p);
+    while (room > 0) {
+      const next = opening.nextElementSibling;
+      if (
+        !next?.matches('p:not(.drop-cap):not(.versicle-opening):not(.rubric)')
+      )
+        break;
+      room -= linesOf(next);
+      opening.append(next);
+    }
+    opening.append(openingFoot(doc));
+  });
 }
 
-function markOpening(doc, body, start, woodcut = false) {
-  const p = Array.from(body.childNodes)
+/*
+  Kindle sets the speaker of a versicle and its words as two boxes side by side.
+  When the words take more than one line it lines up the tops of the boxes, so
+  a raised initial, which makes the first line of words taller, would leave
+  "Officiant" above them. A blank from the initials' font (not from the
+  reader's, whose height is unknown) makes the first line of the speaker's box
+  as tall. Elsewhere it changes nothing.
+*/
+function levelSpeaker(doc, p) {
+  const painted = p.querySelector('.painted-letter');
+  p.querySelector('.who').append(
+    el(doc, 'span', {
+      className: painted ? 'level painted' : 'level',
+      text: '\u00a0',
+    })
+  );
+}
+
+// Set the initial of the text that starts at node `start` of `parent`: of the
+// `kind` 'woodcut' or 'pictured', or else a Lombardic one.
+function markOpening(doc, parent, start, kind = null, letters = undefined) {
+  const p = Array.from(parent.childNodes)
     .slice(start)
     .find((node) => node.nodeName?.toLowerCase() === 'p');
   if (!p) return;
-  // A psalm's opening verse number gives way to the initial.
-  p.querySelectorAll(':scope > sup').forEach((sup) => sup.remove());
-  const classes = woodcut ? 'drop-cap drop-cap--woodcut' : 'drop-cap';
-  p.setAttribute('class', `${p.getAttribute('class') || ''} ${classes}`.trim());
-  setInitial(doc, p);
+  // A psalm's opening verse number, and the space after it, give way to the
+  // initial.
+  p.querySelectorAll(':scope > sup').forEach((sup) => {
+    sup.nextSibling?.remove();
+    sup.remove();
+  });
+  const versicle = p.matches('.versicle');
+  const classes = [
+    versicle ? 'versicle-opening' : 'drop-cap',
+    ...(kind ? [`drop-cap--${kind}`] : []),
+  ];
+  p.setAttribute(
+    'class',
+    [p.getAttribute('class'), ...classes].filter(Boolean).join(' ')
+  );
+  setInitial(doc, p, letters);
+  if (versicle) levelSpeaker(doc, p);
+  // A cross before the first word stands before its picture, as in the app.
+  const cross = kind === 'pictured' && p.querySelector('.cross.leading');
+  if (cross) parent.prepend(cross);
 }
 
 /** One office of one day, as an XHTML file of the book. */
@@ -907,13 +1320,18 @@ export function officePage(
   lang = 'en',
   {
     dropCaps = false,
+    blackInitials = false,
     verseNumbers = true,
     signOfTheCross = false,
+    argumenta = false,
     // The reader's list (helpers/intercessions.js), or none: each page shows
     // the items due on its day and chosen for its office.
     intercessions = null,
     // Whether the book ends with the Occasional Prayers, to link to them.
     occasionalPrayers = false,
+    // The cycles of prayer that are on: { acnaCycle, dioceseCycle }, as in the
+    // reader's list.
+    cycles = {},
   } = {}
 ) {
   const card = data?.calendar_day || {};
@@ -940,14 +1358,18 @@ export function officePage(
   const images = item.firstOfDay
     ? appendDaySaints(doc, body, item, data, feast)
     : [];
-  appendLines(doc, body, data?.modules, {
+  const initials = appendLines(doc, body, data?.modules, {
     dropCaps,
+    blackInitials,
+    initials: data?.initials,
     verseNumbers,
     signOfTheCross,
+    argumenta,
     myIntercessions: intercessions
       ? dueOn(intercessions, item.date, item.key)
       : [],
     occasionalPrayers,
+    cycles: cyclesFor(cycles, item.date),
   });
   return {
     id: `${isoDate(item.date)}-${item.serviceType}-${item.office}`.replace(
@@ -958,7 +1380,7 @@ export function officePage(
     title: item.label,
     date: item.date,
     feast,
-    images,
+    images: [...images, ...initials],
     xhtml: serialize(doc),
   };
 }
@@ -1090,25 +1512,22 @@ span.initial, span.cross { font-family: 'Junicode Lombardic', serif; }
 const WOODCUT_FONT_FACE = `/* Woodcut initials traced from Henry Shaw, Alphabets, Numerals & Devices of the Middle Ages (1843). Public domain. */
 @font-face { font-family: 'Shaw Woodcut'; src: url(fonts/ShawWoodcut.ttf) format('truetype'); }
 span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif; font-size: 5.9em; line-height: 0.6; margin: 0.175em 0.15em 0 0; }
-/* A cross and woodcut that float as one (setInitial): the set takes the
-   woodcut's margins (in its own em), and the cross stands on the block's
-   middle line, raised by position, not vertical-align (Kindle). */
-span.initial-set { float: left; line-height: 0; margin: 1.03em 0.885em 0 0; }
-span.initial-set span.initial.woodcut { float: none; margin: 0; }
-p.drop-cap span.initial-set span.cross.leading { float: none; margin: 0 0.25em 0 0; line-height: 0; position: relative; top: -1.7em; }
-/* The woodcut stays on the page with the words beside it (keepWoodcutsWithText). */
-div.woodcut-keep { page-break-inside: avoid; break-inside: avoid; }
-p.drop-cap--woodcut { orphans: 3; }
+/* A cross before a woodcut, at its middle (setInitial). */
+.initial-cross { float: left; margin: 0 0.2em 0 0; padding-top: 1.4em; }
+.drop-cap--woodcut { orphans: 4; }
 `;
 
 const STYLE = `
 @charset "utf-8";
-body { font-family: serif; line-height: 1.55; margin: 0 0.5em; }
+body { font-family: serif; line-height: 1.55; margin: 0 0.5em; text-align: left; }
 h1, h2, h3 { font-weight: normal; text-align: center; page-break-after: avoid; }
-h1 { font-size: 1.5em; margin: 1em 0 0.2em; font-variant: small-caps; letter-spacing: 0.08em; }
-h2 { font-size: 1.05em; margin: 1.6em 0 0.4em; font-variant: small-caps; letter-spacing: 0.1em; }
+/* All in small capitals: Kindle has no all-small-caps. */
+h1, h2, h3.psalm-section, p.citation { font-variant: small-caps; text-transform: lowercase; }
+h1 { font-size: 1.6em; margin: 1em 0 0.2em; letter-spacing: 0.08em; }
+h2 { font-size: 1.15em; margin: 1.5em 0 0.4em; letter-spacing: 0.12em; }
 h3 { font-size: 1em; margin: 0.6em 0 0.4em; font-style: italic; }
-h3.psalm-section { font-style: normal; font-variant: small-caps; }
+h3.psalm-section { font-size: 1.1em; font-style: normal; letter-spacing: 0.12em; }
+span.figures { font-size: 0.8em; }
 .office-title { margin-bottom: 1.2em; }
 .office-title .date, .office-title .feast { text-align: center; margin: 0; }
 .office-title .feast { font-style: italic; }
@@ -1117,14 +1536,19 @@ h3.psalm-section { font-style: normal; font-variant: small-caps; }
 p { margin: 0; text-indent: 0; }
 .html p { margin: 0 0 0.8em; }
 .html p + p { margin-top: 0.15em; }
+.html .opening { margin-bottom: 0.8em; }
 p.rubric { font-style: italic; font-size: 0.85em; margin: 0.6em 0; }
-p.citation { text-align: right; font-variant: small-caps; margin: 0.3em 0 0.6em; }
+p.argumentum { font-size: 0.85em; text-align: center; margin: 0 0 0.6em; page-break-before: avoid; page-break-after: avoid; }
+p.argumentum a { color: inherit; }
+p.citation { text-align: right; letter-spacing: 0.08em; margin: 0.3em 0 0.6em; }
 p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
 p.indent { margin-left: 1.2em; }
 p.space-before { margin-top: 0.7em; }
 p.versicle { margin-left: 5em; text-indent: -5em; }
-p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }
-p.versicle .who { display: inline-block; width: 5em; text-indent: 0; font-style: italic; font-size: 0.85em; }
+/* The box has the size of the words, and only the speaker in it is smaller:
+   Kindle would set a smaller box higher than the words (levelSpeaker). */
+p.versicle .who { display: inline-block; width: 5em; text-indent: 0; font-style: italic; }
+p.versicle .label { font-size: 0.85em; }
 /* Raised by position, not vertical-align, which spreads the line on Kindle. */
 sup, .versenum, .verse-num { font-size: 0.6em; vertical-align: baseline; position: relative; top: -0.6em; line-height: 0; }
 .spacer { height: 0.8em; }
@@ -1137,24 +1561,33 @@ span.sc { font-size: 0.78em; }
 .title-page .note { font-size: 0.85em; font-style: italic; margin-top: 2em; }
 nav ol { list-style-type: none; padding-left: 1em; }
 p.drop-cap { text-indent: 0; margin-left: 0; }
-/* A versicle that opens its set keeps its hanging indent, so a wrapped line
-   stays under the words, not under the speaker. */
-p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }
-p.drop-cap::first-line { font-variant: small-caps; }
+p.drop-cap::first-line { font-variant: small-caps; letter-spacing: 0.04em; }
+/* A versicle that opens its set is no .drop-cap: on Kindle, ::first-line would
+   reach its speaker too, and take the color from it. */
+p.versicle-opening > span, p.versicle-opening > strong { font-variant: small-caps; letter-spacing: 0.04em; }
+p.versicle-opening > span.who { font-variant: normal; letter-spacing: 0; }
 span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
 /* The initial that opens the preces is raised: it stands on the line and rises
    above it (line-height 0), so a one-line versicle keeps its response close. */
-p.versicle span.initial { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
-/* A versicle that opens the preces sets its words in small capitals, but
-   not its speaker: on Kindle, ::first-line and the initials' font reach the
-   "Officiant" label and garble it. */
-p.versicle.drop-cap::first-line { font-variant: normal; }
-p.versicle.drop-cap span, p.versicle.drop-cap strong { font-variant: small-caps; }
-p.versicle span.who { font-family: serif; font-variant: normal; font-weight: normal; }
+p.versicle span.initial, span.initial.raised { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
+/* In color the initials are small pictures, with some room around their frames.
+   As with the larger ones, the space above is padding. */
+div.painted-letter { float: left; width: 2.4em; margin: 0 0.25em 0 0; padding-top: 0.2em; line-height: 0; }
+div.painted-letter.woodcut { width: 4.4em; }
+div.painted-letter img { width: 100%; height: auto; }
+/* As many lines as stand beside it: with more, a letter that fits at the foot of
+   a page would stay there without its words. */
+div.painted-letter.woodcut + p { orphans: 3; }
+/* After a cross they are raised, as in the preces (setInitial). */
+p.versicle span.painted-letter, span.painted-letter.raised { margin: 0 0.2em 0 0; line-height: 0; }
+p.versicle span.painted-letter img, span.painted-letter.raised img { width: 2.2em; vertical-align: baseline; }
+/* As tall on Kindle as a raised initial, or a painted one (levelSpeaker). */
+span.level { font-family: 'Junicode Lombardic', serif; font-size: 2.3em; line-height: 0; }
+span.level.painted { font-size: 2.5em; }
 .drop-cap-number { display: none; }
 span.cross { color: #a3201d; font-weight: normal; font-style: normal; font-variant: normal; }
-/* A cross before an initial is centered on the initial's height. */
-p.drop-cap span.cross.leading { float: left; margin: 0.3em 0.25em 0 0; }
+/* A cross before an initial, which is raised after it (setInitial). */
+span.cross.leading { margin: 0 0.15em 0 0; }
 .day-saints { margin: 0 0 1.4em; padding-bottom: 0.8em; border-bottom: 1px solid #999; }
 .day-saints .saint { margin: 0 0 1em; text-align: center; page-break-inside: avoid; }
 .saint-pictures { text-align: center; }
@@ -1167,16 +1600,46 @@ p.drop-cap span.cross.leading { float: left; margin: 0.3em 0.25em 0 0; }
 p.saint-name { font-variant: small-caps; letter-spacing: 0.05em; margin: 0.2em 0 0; }
 p.saint-note { font-size: 0.85em; margin: 0.2em 1em 0; }
 p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
-.my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; page-break-inside: avoid; }
+.my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; }
 .my-intercessions h3 { margin: 0 0 0.3em; text-align: left; font-style: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #a3201d; }
 .my-intercessions ul { list-style-type: none; margin: 0; padding: 0; }
 .my-intercessions li { margin: 0 0 0.3em; }
+.my-intercessions .start, .my-intercessions li { page-break-inside: avoid; }
 .my-intercessions .name { font-weight: bold; }
 .my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
 p.occasional-prayers-link { margin: 0.6em 0; }
 .prayer-sections { list-style-type: none; margin: 0 0 1.5em; padding: 0; }
 .prayer-sections li { margin: 0 0 0.4em; }
 p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; }
+/* The lines beside an initial stay with it: these are the Lombardic two. */
+.drop-cap { orphans: 2; }
+/* A woodcut or picture on one page with its headings and the text beside it
+   (openingBlock). Margins don't collapse past its foot, so its lines have
+   theirs above them only. */
+.opening { clear: left; page-break-inside: avoid; break-inside: avoid; }
+.opening-foot { clear: left; }
+.opening p { margin-bottom: 0; }
+.opening p.rubric { margin-bottom: 0.4em; }
+/* Beside a woodcut the lines start where the first one does. */
+.opening p.hanging-indent { margin-left: 0; text-indent: 0; }
+/* The space above the picture is padding: Kindle moves a float that has a top
+   margin, however small, down a whole line. */
+.picture-initial { float: left; max-width: 45%; margin: 0 0.6em 0 0; padding-top: 0.3em; line-height: 0; }
+.picture-initial img { width: 100%; height: auto; }
+/* Beside verses the picture's right margin is a gap and the lines' hanging
+   indent (1.2em), which a float would otherwise swallow: a verse's first line
+   hangs back into it. */
+.pictured { margin-top: 0.4em; }
+/* A cross before a picture stands at its middle. */
+.pictured > span.cross.leading { float: left; margin: 0 0.25em 0 0; padding-top: 2.8em; }
+.pictured-canticle { margin-top: 1.6em; }
+.pictured-verses .picture-initial { margin-right: 1.8em; }
+.pictured-verses p, .pictured-verses p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
+.pictured-verses p.indent { text-indent: 0; }
+.pictured-verses p.rubric { margin-left: 1.41em; text-indent: -1.41em; }
+/* Under the title and level with it, whose letters are larger. */
+.pictured p.argumentum { text-align: left; margin: 0 0 0.4em 1.41em; text-indent: -1.41em; }
+.pictured h2, .pictured h3 { text-align: left; margin: 0 0 0.2em 1.2em; text-indent: -1.2em; }
 `;
 
 /*
@@ -1186,9 +1649,15 @@ p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; 
   (h1) stays black.
 */
 const RED_RUBRICS = `/* Red rubrics */
-p.rubric, p.rubric em, p.versicle .who { font-style: normal; }
-h2, h3, p.citation, p.rubric, p.versicle .who, .verse-asterisk,
+p.rubric, p.rubric em, p.argumentum em, p.versicle .who { font-style: normal; }
+h2, h3, p.citation, p.argumentum, p.rubric, p.versicle .who, .verse-asterisk,
 sup, .versenum, .chapternum, .verse-num, .vnumVis { color: #a3201d; }
+`;
+
+/* The Display option "Initials", in black and white: the woodcuts and capitals
+   in the color of the text. */
+const BLACK_INITIALS = `/* Black initials */
+span.initial { color: inherit; }
 `;
 
 function escapeXml(text) {
@@ -1476,11 +1945,13 @@ export function buildEpub({
   readingFace = null,
   // All that is not said in red, when the reader has red rubrics.
   redRubrics = false,
+  // Whether the initials are black, not red.
+  blackInitials = false,
 }) {
   const lang = LANGUAGE_CODES[language] || 'en';
   const id = uuid();
   const modified = now.toISOString().replace(/\.\d{3}Z$/, 'Z');
-  // The day's pictures, each once, however many pages show it.
+  // The pictures, each once, however many pages show it.
   const images = [
     ...new Map(
       pages
@@ -1513,6 +1984,7 @@ export function buildEpub({
         STYLE +
         readingFaceCss(readingFace) +
         (redRubrics ? RED_RUBRICS : '') +
+        (blackInitials ? BLACK_INITIALS : '') +
         (woodcutFont ? WOODCUT_FONT_FACE : '')
     ),
     'OEBPS/title.xhtml': strToU8(

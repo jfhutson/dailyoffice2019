@@ -129,74 +129,104 @@
   margin-top: 2rem;
 }
 
-/* The title and the text under it stand beside the initial, from the left. A
-   verse is a block of its own, to keep its indents beside the picture, and
-   goes below it where it would be too narrow. This is for the page (#main):
-   the book view's narrow columns keep the title on its own. */
-#main .beside-initial .painted-title {
+/* The title and the text under it stand beside the initial, from the left, and
+   go on below it, as beside the prayers' letters. A float ends the lines'
+   indents, so the picture's margin has room for a hanging one: the first line of
+   a verse hangs back into it. The titles inherit the indent, since their own em
+   is another size. */
+:is(#main, .book) .beside-initial {
+  text-indent: -1em;
+}
+
+:is(#main, .book) .beside-initial :is(p.indent, h5) {
+  text-indent: 0;
+}
+
+:is(#main, .book) .beside-initial .painted-title {
   clear: left;
   display: block;
   margin-bottom: 0;
 }
 
-#main .beside-initial .painted-title__link {
-  float: left;
-  margin: 0.35rem var(--space-4) 0.4rem 0;
+/* Takes up the picture's height and gives it back, in one piece, so that the
+   end of a page in the book view can't part the picture from its title. */
+:is(#main, .book) .beside-initial .painted-title::before {
+  content: '';
+  display: block;
+  contain: size;
+  break-inside: avoid;
+  /* With the margins of the picture's link, below */
+  --room: calc(var(--initial-height) + 0.75rem);
+  height: var(--room);
+  margin-bottom: calc(-1 * var(--room));
 }
 
-#main .beside-initial .painted-title__words {
+:is(#main, .book) .beside-initial .painted-title__link {
+  float: left;
+  margin: 0.35rem calc(var(--space-4) + 1em) 0.4rem 0;
+}
+
+/* All the lines of the title and the argumentum start there. */
+:is(#main, .book) .beside-initial .painted-title__words {
+  position: relative;
+  left: -1em;
   max-width: none;
+  margin-right: -1em;
+  padding-left: 1em;
+  text-indent: 0;
 }
 
 /* An argumentum has the line under the title. */
-#main .beside-initial .painted-title .painted-title__words,
-#main .beside-initial .painted-title .argumentum {
+:is(#main, .book) .beside-initial .painted-title .painted-title__words,
+:is(#main, .book) .beside-initial .painted-title .argumentum {
   display: block;
 }
 
-#main .beside-initial .painted-title .argumentum {
+:is(#main, .book) .beside-initial .painted-title .argumentum {
   margin-bottom: 0.5rem;
   text-align: start;
 }
 
-#main .beside-initial .painted-title__latin,
-#main .beside-initial .painted-title + h4,
-#main .beside-initial:has(.painted-title) ~ .beside-initial h4 {
+:is(#main, .book) .beside-initial .painted-title__latin,
+:is(#main, .book) .beside-initial .painted-title + h4,
+:is(#main, .book) .beside-initial:has(.painted-title) ~ .beside-initial h4 {
   margin-inline: 0;
   text-align: start;
 }
 
-#main .beside-initial p.painted-title__latin {
+:is(#main, .book) .beside-initial .painted-title + h4,
+:is(#main, .book) .beside-initial:has(.painted-title) ~ .beside-initial h4 {
+  padding-inline-start: 1em;
+}
+
+:is(#main, .book) .beside-initial p.painted-title__latin {
   font-style: italic;
 }
 
-#main .beside-initial p {
-  display: flow-root;
-  min-width: min(100%, 8em);
+/* Lines without an indent of their own (some canticles) */
+:is(#main, .book)
+  .beside-initial
+  p:not(.hangingIndent, .hanging-indent, .indent) {
+  padding-left: 1em;
 }
 
-#main
+:is(#main, .book)
   .beside-initial:has(.painted-title)
   + .beside-initial
   h4.psalm-section {
   margin-top: 0.5rem;
 }
 
-#main .beside-initial p:is(.hangingIndent, .hanging-indent, .indent) {
-  margin-left: 0;
-  padding-left: 1em;
-}
-
 /* The Gloria Patri may still stand beside a long initial; what follows it
    may not. */
-#main
+:is(#main, .book)
   .beside-initial
   ~ :not(.beside-initial, .beside-initial-gloria),
-:is(#main, #main *):has(> .beside-initial)::after {
+:is(#main, .book, #main *, .book *):has(> .beside-initial)::after {
   clear: left;
 }
 
-:is(#main, #main *):has(> .beside-initial)::after {
+:is(#main, .book, #main *, .book *):has(> .beside-initial)::after {
   content: '';
   display: block;
 }
@@ -378,7 +408,11 @@
   font-size: 3.1em;
   font-weight: 400;
   line-height: 0.8;
-  color: var(--season-red);
+  color: var(--initial-color, var(--season-red));
+}
+
+:root[data-initials='black'] {
+  --initial-color: var(--ink);
 }
 
 @supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
@@ -451,8 +485,8 @@
 }
 
 /* A psalm opens with a woodcut initial three lines tall, a white letter cut
-   into a red block, as in the St. Bernard Breviary; the Gloria Patri and the
-   other texts keep the two-line Lombardic one. The block's edge is straight,
+   into a colored block, as in the St. Bernard Breviary; the Gloria Patri and
+   the other texts keep the two-line Lombardic one. The block's edge is straight,
    so it needs less room beside it than the Lombardic letters' serifs. The
    lines beside it give up their hanging indent (makeRoomBesideInitials in
    src/helpers/dropCap.js). Marked drop-cap--woodcut by src/helpers/dropCap.js
@@ -470,6 +504,145 @@
     -webkit-initial-letter: 3;
     initial-letter: 3;
   }
+}
+
+/* In color, the letters of a painted alphabet take the place of both: gold
+   letters that of the Lombardic ones, letters among flowers that of the
+   woodcuts. The text's own first letter is a clear square, and the letter is
+   drawn behind it, from a row of all 26 (src/helpers/paintedLetters.js). As
+   its size is known it can float in every browser: with initial-letter, Chrome
+   sets some second lines over the letter. ".drop-cap" is repeated so that this
+   outranks the rules above. */
+:is(#main, .book)
+  :is(p, .poetry).drop-cap.drop-cap.drop-cap--painted::first-letter {
+  float: left;
+  margin: 0.15em 0.2em 0 0;
+  background: url('/painted/letters/gold.webp') var(--painted-letter) 0 / 2600%
+    100% no-repeat;
+  color: transparent;
+  font-size: 2.35em;
+  font-family: 'Painted Letters';
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  line-height: 1;
+  -webkit-initial-letter: normal;
+  initial-letter: normal;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+:is(#main, .book)
+  :is(p, .poetry).drop-cap.drop-cap--woodcut.drop-cap--painted::first-letter {
+  margin: 0.09em 0.12em 0 0;
+  background-image: url('/painted/letters/flowers.webp');
+  font-size: 3.95em;
+}
+
+/* On the line and rising above it, before a versicle: the line grows to
+   hold it. */
+:is(#main, .book)
+  :is(p, .poetry).drop-cap.drop-cap--dialogue.drop-cap--painted::first-letter {
+  float: none;
+  margin: 0 0.12em 0 0;
+  font-size: 2.2em;
+  line-height: 0.8;
+}
+
+/* A text shorter than its letter: what follows it starts below. */
+:is(#main, .book)
+  div:not(.beside-initial-gloria)
+  > :is(p, .poetry).drop-cap--painted,
+:is(#main, .book)
+  div:has(> .drop-cap--painted)
+  ~ div:not(.beside-initial):has(> :is(h2, h3, h4, .rubric)) {
+  clear: left;
+}
+
+/* A letter from an old book, painted or engraved (PrayerInitial.vue). A square
+   one is as tall as five lines of text, from the top of the first line's
+   letters to the foot of the fifth's; on a phone, a little less. */
+:is(#main, .book) .prayer-initial {
+  float: left;
+  margin: 0.4em 0.6em 0.25em 0;
+  border-radius: var(--radius-sm);
+}
+
+/* An engraving starts a little above the first line's capitals: most are faint
+   at their upper edge, and would look too low beside them. The first verse on
+   a psalm's own page has space above it, which a float doesn't see. */
+:is(#main, .book) .prayer-initial--engraved {
+  margin-top: 0;
+}
+
+:is(#main, .book) .prayer-initial--engraved:has(+ .extra-space-before) {
+  margin-top: 0.7em;
+}
+
+/* Beside lines with a hanging indent there is room for it. */
+:is(#main, .book) .prayer-initial--hanging {
+  margin-right: 1.6em;
+}
+
+:is(#main, .book) .prayer-initial:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+:is(#main, .book) .prayer-initial__picture {
+  display: block;
+  width: auto;
+  height: calc(var(--size) * min(6.8em, 32vw));
+}
+
+/* Engravings are ink on clear paper: light ink, on a dark page. */
+@media screen {
+  :root.dark .prayer-initial--engraved .prayer-initial__picture {
+    filter: brightness(0) invert(0.9);
+  }
+}
+
+/* The paragraph has its first letter still, but the picture stands for it.
+   (With a size of 0, Safari fills the book view with blank pages.) */
+:is(#main, .book) .prayer-initial + p::first-letter,
+:is(#main, .book) .prayer-initial + span + p::first-letter {
+  font-size: 0.1px;
+  color: transparent;
+}
+
+:is(#main, .book) .prayer-initial + p::first-line,
+:is(#main, .book) .prayer-initial + span + p::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* The Amen of a short prayer may stand beside the letter too, but not what
+   comes after it, nor the litany's second petition. */
+:is(#main, .book)
+  div:has(> .prayer-initial:not(.prayer-initial--lines))
+  + div
+  + div,
+:is(#main, .book)
+  div:has(> .prayer-initial)
+  + div
+  + div:has(> .extra-space-before) {
+  clear: left;
+}
+
+/* Nor does the next psalm, or section of one, start beside the letter of a
+   short one. */
+:is(#main, .book)
+  div:has(> .prayer-initial--engraved)
+  ~ div:has(> :is(h2, h3, h4, .rubric, .psalm-section-head)),
+:is(#main, .book)
+  span:has(> span > .prayer-initial--engraved)
+  ~ span
+  > .psalm-section-head {
+  clear: left;
+}
+
+:is(#main, .book) div:has(> div > .prayer-initial),
+:is(#main, .book) div:has(> span > span > .prayer-initial) {
+  display: flow-root;
 }
 
 /* Officiant / People call and response */
@@ -570,6 +743,22 @@
   }
 }
 
+/* Before a painted or engraved letter (PrayerInitial.vue): halfway down a
+   square one, or on the first line if the letter isn't there. */
+:is(#main, .book) .prayer-initial-cross {
+  float: left;
+  margin-right: 0.25em;
+}
+
+:is(#main, .book) .prayer-initial-cross:has(+ .prayer-initial) {
+  margin-top: calc(0.4em + min(3.4em, 16vw) - 0.5lh);
+}
+
+/* An engraving stands higher than a painted letter. */
+:is(#main, .book) .prayer-initial-cross:has(+ .prayer-initial--engraved) {
+  margin-top: calc(min(3.4em, 16vw) - 0.5lh);
+}
+
 /* Safari finds no first letter in a line whose words are wrapped for the
    audio player when a cross comes before them. There the cross is drawn
    after the text instead, in the same place. (Only Safari knows the prefixed
@@ -619,6 +808,33 @@
   :is(#main, .book)
     p.drop-cap.drop-cap:has(.sign-of-the-cross--leading)::first-letter {
     margin-left: 1.1em;
+  }
+}
+
+/* The painted letters are set larger than their paragraph, not by
+   initial-letter, so the same room is less in their own em. */
+@supports (initial-letter: 2) {
+  :is(#main, .book)
+    p.drop-cap.drop-cap.drop-cap--painted:not(.drop-cap--dialogue):has(
+      .sign-of-the-cross--leading
+    )::first-letter {
+    margin-left: 0.47em;
+  }
+
+  :is(#main, .book)
+    p.drop-cap--woodcut.drop-cap.drop-cap.drop-cap--painted:has(
+      .sign-of-the-cross--leading
+    )::first-letter {
+    margin-left: 0.28em;
+  }
+}
+
+@supports (-webkit-initial-letter: 2) {
+  :is(#main, .book)
+    p.drop-cap.drop-cap.drop-cap--painted.drop-cap--dialogue:has(
+      .sign-of-the-cross--leading
+    )::first-letter {
+    margin-left: 0.5em;
   }
 }
 

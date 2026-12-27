@@ -1,27 +1,28 @@
 <!--
   A psalm's or canticle's Latin title, opened by a painted initial: a letter
-  from the Lewis Psalter (Paris, about 1220-1245), with a small scene inside
-  it, that links to its page of the manuscript. The letters belong to the
-  Latin words, so they stand here and not at the English text. Without a
-  picture (see helpers/paintedInitials.js), when it can't be loaded, or with
-  the Initials setting off, the title stands alone.
+  from the Lewis Psalter (Paris, about 1220-1245) or another manuscript, with
+  a small scene inside it, that links to its page. A title without such a
+  picture has a letter among flowers. The letters belong to the Latin words, so
+  they stand here and not at the English text. In the other styles of initials,
+  when the picture can't be loaded, or with the Initials setting off, the title
+  stands alone (see helpers/paintedInitials.js).
 -->
 <template>
   <div
     v-if="initial"
     class="painted-title"
     :class="{ 'painted-title--followed': followed }"
+    :style="{ '--size': size }"
   >
     <a
       class="painted-title__link"
-      :href="`${SCANS}#a${initial.folio}`"
+      :href="place.link"
       :title="about"
       target="_blank"
       rel="noopener"
       ><img
         class="painted-title__initial"
-        :style="{ '--size': size }"
-        :src="source"
+        :src="address"
         :width="initial.width"
         :height="initial.height"
         :alt="about"
@@ -51,9 +52,11 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { displayState } from '@/helpers/displayPreferences';
-import { paintedInitial } from '@/helpers/paintedInitials';
-
-const SCANS = 'https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html';
+import {
+  initialPlace,
+  initialSize,
+  paintedInitial,
+} from '@/helpers/paintedInitials';
 
 const props = defineProps({
   // The picture's name in psalmInitials.json: "130", "te-deum"
@@ -80,26 +83,26 @@ const initial = computed(() =>
     ? paintedInitial(props.picture, props.title)
     : null
 );
+const place = computed(() => initialPlace(initial.value));
 // The tooltip, and what screen readers call the link: the library's name for
 // the letter (the scribe's J is an I), what it shows, and where it is.
 const about = computed(() => {
-  const { letter, scene, folio } = initial.value;
+  const { letter, scene, about: own } = initial.value;
+  if (own) return `${own}. ${place.value.source}`;
   const name = `Historiated initial ${letter === 'J' ? 'I' : letter}`;
-  return `${name}: ${scene}. Lewis Psalter, fol. ${folio}`;
+  return `${name}: ${scene}. ${place.value.source}`;
 });
-// How much taller than a square initial: a letter with a long stem or tail
-// has its own size, and the letter I is a strip beside several lines.
-const size = computed(() => {
-  const { size: own, width, height } = initial.value;
-  return own || (height > 2 * width ? 1.62 : 1);
-});
-const source = computed(
-  () => `${import.meta.env.BASE_URL}psalm-initials/${props.picture}.webp`
+const size = computed(() => initialSize(initial.value));
+const address = computed(
+  () =>
+    import.meta.env.BASE_URL +
+    (initial.value.file || `painted/psalms/${props.picture}.webp`)
 );
 </script>
 
 <style scoped>
 .painted-title {
+  --initial-height: calc(var(--size) * clamp(6rem, 30vw, 9.25rem));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,7 +124,7 @@ const source = computed(
 .painted-title__initial {
   display: block;
   width: auto;
-  height: calc(var(--size) * clamp(6rem, 30vw, 9.25rem));
+  height: var(--initial-height);
   border-radius: var(--radius-sm);
 }
 

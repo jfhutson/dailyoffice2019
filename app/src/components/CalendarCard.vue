@@ -10,7 +10,7 @@
       <span
         class="swatch office-title__swatch"
         :class="`swatch--${color}`"
-        :title="`Liturgical color: ${color}`"
+        :title="`Liturgical color: ${colorNames}`"
       />
       <span v-html="feast" />
     </p>
@@ -20,6 +20,12 @@
       :commemoration="feastCommemoration"
       centered
       small
+    />
+    <Commemoration
+      v-if="feastCommemoration"
+      :commemoration="feastCommemoration"
+      :titled="false"
+      class="office-title__life"
     />
     <p
       v-if="card && card.fast && card.fast.fast_day"
@@ -39,6 +45,8 @@
 <script>
 import Commemoration from '@/components/Commemoration.vue';
 import SaintPortraits from '@/components/SaintPortraits.vue';
+import { hourTitle, isEveningOffice } from '@/helpers/hours';
+import { colorsForFeast, describeColors } from '@/helpers/liturgicalColors';
 
 const DAILY_OFFICES = {
   morning_prayer: 'Daily Morning Prayer',
@@ -75,13 +83,13 @@ export default {
   },
   computed: {
     isEvening() {
-      return this.office === 'evening_prayer' || this.office === 'compline';
+      return isEveningOffice(this.office);
     },
     officeName() {
       if (this.serviceType === 'readings') return 'Readings';
       const offices =
         this.serviceType === 'family' ? FAMILY_OFFICES : DAILY_OFFICES;
-      return offices[this.office] || null;
+      return offices[this.office] || hourTitle(this.office);
     },
     feast() {
       if (!this.card) return '';
@@ -96,7 +104,7 @@ export default {
         : this.card.primary_color;
       return (value || 'green').toLowerCase();
     },
-    // The observance named as the day's feast, for its picture.
+    // The observance named as the day's feast, for its picture and life.
     feastCommemoration() {
       if (!this.card || !this.feast) return null;
       const list = this.isEvening
@@ -113,6 +121,15 @@ export default {
     feastNote() {
       return (
         (this.showFeastNote && this.feastCommemoration?.observance_note) || ''
+      );
+    },
+    // The day's color with its alternates: "purple or red".
+    colorNames() {
+      const commemorations = this.isEvening
+        ? this.card?.evening_commemorations
+        : this.card?.commemorations;
+      return describeColors(
+        colorsForFeast(this.feast, this.color, commemorations)
       );
     },
     // Other observances of the day, skipping the one already named as the
@@ -189,6 +206,11 @@ export default {
   font-style: italic;
   color: var(--ink-soft);
   text-wrap: balance;
+}
+
+.office-title__life {
+  margin: 0.4em auto 0;
+  max-width: 32em;
 }
 
 .office-title__swatch {

@@ -29,6 +29,12 @@ class AlternativePsalmCyclesTests(SimpleTestCase):
         self.assertIn("The First Sunday of Advent", self.days("1979", 146, "Morning Prayer"))
         self.assertIn("Saint Mark the Evangelist", self.days("1979", 145, "Morning Prayer"))
         self.assertIn("Eve of All Saints", {day for days in self.cycles["1979"].psalms[34].values() for day in days})
+        self.assertIn("December 29, on a Saturday", self.days("1979", 27, "Evening Prayer"))
+
+    def test_the_verses_are_those_of_the_contemporary_psalter(self):
+        self.assertIn("December 25", self.days("1928", 89, "Evening Prayer", "1-29"))
+        self.assertIn("Week of Epiphany 5, Thursday", self.days("1945", 89, "Morning Prayer", "1-18"))
+        self.assertIn("Week of Lent 5, Tuesday", self.days("rec-2005", 74, "Morning Prayer", "1-10, 11-23"))
 
     def test_1945_reads_the_first_set(self):
         self.assertIn("First Sunday in Advent", self.days("1945", 50, "Morning Prayer"))

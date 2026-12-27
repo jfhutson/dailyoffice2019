@@ -354,6 +354,51 @@ await step('E-book', async () => {
   note('E-book, sharing cancelled', !complaint && front().includes(`${PKG}/`), complaint || 'back in the app, no error shown');
 });
 
+// Text stands at the top of a painted letter, not at its middle, and goes on
+// below it, on the page and in the book view.
+await step('Painted letters', async () => {
+  const measure = (scope) => {
+    const root = document.querySelector(scope);
+    const picture = [...root.querySelectorAll('.beside-initial .painted-title__initial')].find((i) => i.naturalWidth);
+    if (!picture) return null;
+    const box = picture.getBoundingClientRect();
+    const title = picture.closest('.painted-title').querySelector('.painted-title__latin').getBoundingClientRect();
+    const words = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let blank = Infinity;
+    for (let text = words.nextNode(); text; text = words.nextNode()) {
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      for (const line of range.getClientRects()) {
+        if (line.width > 4 && line.left < box.right - 5 && line.right > box.left && line.top > box.bottom - 8) blank = Math.min(blank, line.top - box.bottom);
+      }
+    }
+    return { width: window.innerWidth, letter: Math.round(box.height), titleBelowTop: Math.round(title.top - box.top), blankUnder: Math.round(blank) };
+  };
+  await open('/psalm/1');
+  const psalm = await until('the letter of Psalm 1', 60, measure, '#main');
+  await photograph('14-psalm-1', '.painted-title__initial');
+  await open(`/office/evening_prayer/${DAY}`);
+  await until('a letter in the office', 60, measure, '#main');
+  await photograph('15-office-psalm', '.painted-title__initial');
+  await press('Book view');
+  await sleep(6000);
+  const book = await until('a letter in the book view', 30, measure, '.reader__flow');
+  for (let i = 0; i < 12; i += 1) {
+    const shown = await evaluate(() => [...document.querySelectorAll('.reader__flow .painted-title__initial')].some((image) => {
+      const { left, right } = image.getBoundingClientRect();
+      return left >= 0 && right <= window.innerWidth;
+    }));
+    if (shown) break;
+    await evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
+    await sleep(1500);
+  }
+  const argumenta = await evaluate(() => document.querySelectorAll('.reader__flow .argumentum').length);
+  await sleep(2500);
+  await shot('16-book-view');
+  const good = (m) => m.titleBelowTop < 25 && m.blankUnder < 45;
+  note('Painted letters', good(psalm) && good(book) && argumenta > 0, JSON.stringify({ psalm, book, argumenta }));
+});
+
 await step('Icon shortcuts', async () => {
   // The phone lists every app's; ours and the real app's are the ones that matter.
   const theirs = [...new Set(sh('dumpsys shortcut').match(/cmp=com\.dailyoffice2019\.[\w.]+\/[\w.]+/g) || [])];

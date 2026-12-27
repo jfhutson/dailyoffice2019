@@ -1,9 +1,14 @@
 /*
-  Which painted initial opens which title. The pictures come from a psalter,
-  the Lewis Psalter (scripts/make-psalm-initials.py), which has most of the
-  canticles after the psalms.
+  Which painted initial opens which title. Most of the pictures come from the
+  Lewis Psalter (scripts/make-psalm-initials.py), which has most of the
+  canticles after the psalms. Others replace those of its letters that show God
+  the Father as a man: no picture here may do that. A title without a picture
+  has a letter among flowers (paintedLetters.js). Only the painted style has
+  these: for black and white see engravedInitials.js.
 */
 import initials from '@/data/psalmInitials.json';
+import { displayState } from '@/helpers/displayPreferences';
+import { flowerLetter } from '@/helpers/paintedLetters';
 
 // By the canticle's Latin name, in small letters and without its commas. A
 // canticle that is a psalm has the psalm's picture.
@@ -24,12 +29,18 @@ const CANTICLES = {
   'benedictus es domine': 'benedicite',
   jubilate: '66',
   'kyrie pantokrator': 'kyrie',
-  // The right letter, from another text that suits: a prophet, Christ
-  // enthroned, the Father and the Son, and the Trinity.
+  // The right letter, from another text that suits: a prophet, a bishop who
+  // teaches, two men in prayer, the Ascension, and the angel's trumpet for
+  // "Arise, shine".
   'ecce deus': 'ego-dixi',
   'quaerite dominum': 'quicumque',
   'magna et mirabilia': '89',
   'dignus es': '110',
+  'surge illuminare': '12',
+  // No picture: these have a letter among flowers.
+  'gloria in excelsis': 'gloria-in-excelsis',
+  'pascha nostrum': 'pascha-nostrum',
+  'phos hilaron': 'phos-hilaron',
 };
 
 // The Latin titles that the prayer book sets above the Hebrew letters of
@@ -69,27 +80,41 @@ export function psalmSection(letter) {
   return { title, picture: letter === 'Aleph' ? '119' : letter.toLowerCase() };
 }
 
-/** The picture for a canticle's Latin name, or null. */
-export function canticlePicture(latinName) {
-  const name = String(latinName || '')
+/** A canticle's Latin name in small letters, without its commas. */
+export const canticleName = (latinName) =>
+  String(latinName || '')
     .toLowerCase()
     .replace(/[^a-z ]/g, '')
     .trim();
-  return CANTICLES[name] || null;
+
+/** The picture for a canticle's Latin name, or null. */
+export function canticlePicture(latinName) {
+  return CANTICLES[canticleName(latinName)] || null;
 }
 
 /**
- * A picture's details, or null if it can't open this title: the picture
- * stands for the title's first letter, so it must be that one.
+ * The details of the picture that opens this title: the one named, if it is of
+ * the title's first letter, or else that letter among flowers. Null in the
+ * other styles, and for a title that can't have either.
  */
 export function paintedInitial(picture, title) {
+  if (displayState.initialStyle !== 'color' || !picture) return null;
   const found = initials[picture];
-  return found && found.letter === title?.[0] ? found : null;
+  return found && found.letter === title?.[0] ? found : flowerLetter(title);
+}
+
+/**
+ * How much taller than a square initial: a letter with a long stem or tail
+ * has its own size, and the letter I is a strip beside several lines.
+ */
+export function initialSize({ size, width, height }) {
+  return size || (height > 2 * width ? 1.62 : 1);
 }
 
 const PSALM_HEADING = /^(?:Psalm|Salmo|詩篇) (\d+)(?::|$)/;
 
-const psalmNumber = (line) =>
+/** The psalm that a line is the heading of, as a string, or null. */
+export const psalmNumber = (line) =>
   line?.line_type === 'heading' ? PSALM_HEADING.exec(line.content)?.[1] : null;
 const sectionOf = (line) =>
   line?.psalm_section ? psalmSection(line.content) : null;
@@ -144,4 +169,13 @@ function nameTitles(lines) {
     }
     return picture ? { ...line, picture } : line;
   });
+}
+
+const SCANS = 'https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html';
+
+// The page that a letter comes from: of the Lewis Psalter, or of the
+// manuscript that it names itself.
+export function initialPlace({ folio, source, link }) {
+  if (source) return { source, link };
+  return { source: `Lewis Psalter, fol. ${folio}`, link: `${SCANS}#a${folio}` };
 }

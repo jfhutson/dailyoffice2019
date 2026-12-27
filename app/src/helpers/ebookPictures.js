@@ -1,11 +1,11 @@
 /*
   E-book pictures
   ===============
-  The saints' pictures at the head of each day of an e-book, fetched once each
-  and made into small JPEGs (no wider or taller than MAX_SIDE), so the book
-  stays small and every e-reader, Kindle included, can show them. A picture
-  that can't be fetched or decoded is left out (null), and the book is made
-  without it.
+  The pictures of an e-book: the saints' at the head of each day, and the painted
+  and engraved initials. Each is fetched once and made into a small JPEG on white
+  (no wider or taller than MAX_SIDE), so the book stays small and every e-reader,
+  Kindle included, can show it: Kindle has no transparency. A picture that can't
+  be fetched or decoded is left out (null), and the book is made without it.
 */
 
 const MAX_SIDE = 600;

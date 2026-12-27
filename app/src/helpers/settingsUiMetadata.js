@@ -68,7 +68,6 @@ export const SETTING_TABS = [
           'midday_prayer_lectionary',
           'midday_prayer_psalms',
           'additional_readings',
-          'matins_homilies_office',
           'christian_year_office',
           'rule_of_benedict_office',
           'compline_reading',
@@ -85,7 +84,7 @@ export const SETTING_TABS = [
       {
         key: 'throughout',
         label: 'Throughout the service',
-        names: ['sign_of_the_cross'],
+        names: ['daily_hours', 'sign_of_the_cross'],
       },
       {
         key: 'opening',
@@ -96,6 +95,8 @@ export const SETTING_TABS = [
           'confession',
           'absolution',
           'daily_examen',
+          'evening_prayer_examen_confession',
+          'compline_examen_confession',
           'morning_prayer_invitatory',
         ],
       },
@@ -149,7 +150,11 @@ export const SETTING_TABS = [
 */
 export const NESTED_SETTINGS = {
   hymn_music: { within: 'office_hymns', when: 'on' },
-  matins_homilies_office: { within: 'additional_readings', when: 'homilies' },
+  evening_prayer_examen_confession: {
+    within: 'daily_examen',
+    when: 'evening_prayer',
+  },
+  compline_examen_confession: { within: 'daily_examen', when: 'compline' },
   christian_year_office: { within: 'additional_readings', when: 'keble' },
   rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
 };
@@ -321,8 +326,6 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     keywords: [
       'patristic',
       'church fathers',
-      'catena aurea',
-      'commentary',
       'homily',
       'gospel',
       'matins',
@@ -334,11 +337,6 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'oblate',
       'monastic',
     ],
-  },
-  matins_homilies_office: {
-    category: 'Readings',
-    priority: 226,
-    keywords: ['homily', 'matins', 'breviary'],
   },
   christian_year_office: {
     category: 'Readings',
@@ -386,6 +384,16 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'confession',
       'examination of conscience',
     ],
+  },
+  evening_prayer_examen_confession: {
+    category: 'Prayer',
+    priority: 206,
+    keywords: ['examen', 'evening prayer', 'confession'],
+  },
+  compline_examen_confession: {
+    category: 'Prayer',
+    priority: 207,
+    keywords: ['examen', 'compline', 'confession'],
   },
   morning_prayer_invitatory: {
     category: 'Prayer',
@@ -686,7 +694,7 @@ const MULTI_CHOICE_SETTINGS = {
     compline: ['compline'],
     both: ['evening_prayer', 'compline'],
   },
-  additional_readings: everyChoice(['fathers', 'homilies', 'keble', 'rule']),
+  additional_readings: everyChoice(['homilies', 'keble', 'rule']),
   // reading_length with family_readings (helpers/readingLengths.js).
   reading_lengths: everyChoice(['daily_office', 'family_prayer']),
   // mp_great_litany with ep_great_litany (helpers/combinedSettings.js).
@@ -734,6 +742,15 @@ export function settingChoices(setting, value) {
       );
       return { option, selected, next };
     });
+}
+
+// How many rows a search finds: a nested setting is in its parent's row.
+export function countMatchingRows(settings, query) {
+  return new Set(
+    settings
+      .filter((setting) => matchesSettingSearch(setting, query))
+      .map(({ name }) => NESTED_SETTINGS[name]?.within ?? name)
+  ).size;
 }
 
 export function slugifyLabel(value) {

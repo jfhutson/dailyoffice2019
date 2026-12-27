@@ -5,7 +5,7 @@
     :title="line.content"
     tag="h2"
   />
-  <h2 v-else>{{ line.content }}</h2>
+  <h2 v-else v-html="line.content" />
 </template>
 
 <script>

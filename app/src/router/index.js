@@ -191,6 +191,14 @@ const routes = [
       import(/* webpackChunkName: "about" */ '../views/About.vue'),
   },
   {
+    path: '/hours',
+    name: 'Hours',
+    meta: {
+      title: 'The Eight Hours | The Daily Office',
+    },
+    component: () => import('../views/Hours.vue'),
+  },
+  {
     path: '/voice',
     name: 'VoiceAndWidgets',
     meta: {

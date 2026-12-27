@@ -45,8 +45,9 @@
         <legend class="section-title">My intercessions</legend>
         <UiCheckbox v-model="withIntercessions" label="Include my list" />
         <p class="ebook-settings">
-          Each office lists the names due on its day and chosen for it, as the
-          office page does. Anyone who reads the book will see them.
+          Each office lists the intercessions on your list that are due on its
+          day and chosen for it, as the office page does. Anyone who reads the
+          book will see them.
           <router-link to="/intercessions">Edit my list</router-link>
         </p>
       </fieldset>
@@ -155,9 +156,9 @@ import { displayState } from '@/helpers/displayPreferences';
 import { intercessions, isExpired } from '@/helpers/intercessions';
 import { loadOccasionalPrayers } from '@/helpers/occasionalPrayers';
 
-// With drop caps or the sign of the cross on, the book embeds the Lombardic
-// capitals and cross the app uses, and with drop caps the psalms' woodcut
-// initials, as TrueType, the one format Kindle takes.
+// With the Initials setting or the sign of the cross on, the book embeds the
+// Lombardic capitals and cross the app uses, and with initials the woodcut ones
+// too, as TrueType, the one format Kindle takes.
 async function loadFont(file) {
   try {
     const response = await window.fetch(
@@ -229,12 +230,12 @@ const groups = ['Daily Office', 'Family Prayer'].map((name) => ({
 const chosen = ref(['office/morning_prayer', 'office/evening_prayer']);
 
 // My intercessions (helpers/intercessions.js): offered when the list has an
-// item still prayed for, but only put in when the reader ticks it, since a
-// book may be passed on.
+// item still prayed for. As a book may be passed on, the reader can untick it.
+// It starts as the office page does: with the list, unless it is hidden there.
 const hasIntercessions = computed(() =>
   intercessions.items.some((item) => !item.answered && !isExpired(item))
 );
-const withIntercessions = ref(false);
+const withIntercessions = ref(intercessions.show);
 
 const plannedCount = computed(
   () => (season.value?.days.length || 0) * chosen.value.length
@@ -302,6 +303,12 @@ async function build() {
     withIntercessions.value && hasIntercessions.value
       ? intercessions.items.map((item) => ({ ...item }))
       : null;
+  // The Initials setting, one for the whole book
+  const { dropCaps } = displayState;
+  const blackInitials = displayState.initialStyle === 'black';
+  const argumenta = displayState.psalmArgumenta;
+  // The cycles of prayer are public, and go in when they are on.
+  const { acnaCycle, dioceseCycle } = intercessions;
   try {
     await store.dispatch('initializeSettings');
     const settings = { ...(store.state.settings || {}) };
@@ -317,6 +324,7 @@ async function build() {
       calendarDays
     );
     const prayers = await occasionalPrayers(signal);
+    const loadPicture = pictureLoader();
     const pages = await downloadOffices({
       plan,
       http: axios,
@@ -403,14 +411,22 @@ async function build() {
         return shown ? { ...data, modules: shown } : data;
       },
       // Each day opens with its saints' pictures, embedded in the book.
-      pictures: pictureLoader(),
+      pictures: loadPicture,
+      // The pictures that open the texts, with Initials on.
+      initials: dropCaps
+        ? (file) => loadPicture(`${import.meta.env.BASE_URL}${file}`)
+        : null,
+      blackInitials,
       render: (item, data) =>
         officePage(item, data, undefined, {
-          dropCaps: displayState.dropCaps,
+          dropCaps,
+          blackInitials,
           verseNumbers: displayState.verseNumbers,
           signOfTheCross: displayState.signOfTheCross,
+          argumenta,
           intercessions: bookIntercessions,
           occasionalPrayers: true,
+          cycles: { acnaCycle, dioceseCycle },
         }),
       onProgress: (done) => {
         progress.done = done;
@@ -462,6 +478,7 @@ async function build() {
       redRubrics:
         displayState.rubricStyle === 'red' ||
         displayState.readingFont === 'blackletter',
+      blackInitials,
     });
     book.value = {
       bytes,

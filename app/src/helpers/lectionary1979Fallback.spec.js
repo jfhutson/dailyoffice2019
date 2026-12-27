@@ -10,9 +10,15 @@ import {
   cleanReading,
   FEASTS_2019,
   feastsFromCalendar,
+  keepVerses,
+  keptFeasts,
+  longerPassage,
+  madeUp,
   middayPassages,
   migratedLectionarySettings,
   passage,
+  passageLines,
+  psalms1979,
   withLectionary1979,
   serverHasLectionary,
   withLectionarySettings,
@@ -84,6 +90,38 @@ describe('1979 lectionary stand-in', () => {
     expect(
       title(date(2026, 11, 26), 'mp', day('Thanksgiving Day (United States)'))
     ).toBe('Thanksgiving Day');
+  });
+
+  it('reads the lessons and psalms marked for the evening', () => {
+    const evening = (...day) => appointed(date(...day), 'ep');
+    const last = (...day) => passage(evening(...day).lessons.at(-1));
+    // Good Friday's own Gospel, and Holy Saturday's third reading, in both years.
+    expect(last(2027, 3, 26)).toBe('John 19:38-42');
+    expect(last(2028, 4, 14)).toBe('I Peter 1:10-20');
+    expect(last(2027, 3, 27)).toBe('Romans 8:1-11');
+    expect(last(2028, 4, 15)).toBe('Romans 8:1-11');
+    // The psalms of December 29 "if today is Saturday".
+    expect(evening(2029, 12, 29).psalms).toEqual(['23', '27']);
+    expect(evening(2028, 12, 29).psalms).toEqual(['18:21–50']);
+    // The Fourth Sunday of Advent gives way to Christmas Eve in the evening.
+    expect(appointed(date(2028, 12, 24), 'mp').title).toBe(
+      'The Fourth Sunday of Advent'
+    );
+    expect(evening(2028, 12, 24).title).toBe('Christmas Eve');
+    expect(middayPassages(date(2028, 12, 24))).toEqual(['Luke 1:57-80']);
+  });
+
+  it('numbers the psalms as the psalter of the translation does', () => {
+    const numbered = (portion, translation) => {
+      const [{ from, to }] = psalms1979([portion], translation);
+      return [from, to];
+    };
+    expect(numbered('18:21–50')).toEqual([21, 52]);
+    expect(numbered('40:1–14(15–19)')).toEqual([1, 21]);
+    expect(numbered('119:1–24')).toEqual([1, 24]);
+    expect(numbered('89:1–18', 'contemporary')).toEqual([1, 18]);
+    expect(numbered('89:1–18', 'traditional')).toEqual([1, 19]);
+    expect(numbered('89:19–52', 'traditional')).toEqual([20, 51]);
   });
 
   it('reads all three lessons with the Two Year cycle', () => {
@@ -325,6 +363,47 @@ describe('1979 lectionary stand-in', () => {
     expect(middayPassages(date(2026, 12, 21))).toEqual([]); // 4 Advent
   });
 
+  it('knows the days the BCP 2019 calendar keeps the holy days on', () => {
+    const feastOn = (year, day) => keptFeasts(year).get(day)?.feast;
+    expect(feastOn(2026, '2026-11-30')).toBe('Nov 30');
+    expect(feastOn(2026, '2026-12-28')).toBe('Dec 27'); // after a Sunday
+    expect(feastOn(2026, '2026-12-29')).toBe('Dec 28');
+    expect(feastOn(2026, '2027-04-05')).toBe('Mar 25'); // after Holy Week
+    expect(feastOn(2010, '2011-05-02')).toBe('Apr 25'); // after Easter Week
+    expect(feastOn(2010, '2011-05-03')).toBe('May 1');
+    expect(feastOn(2007, '2008-05-02')).toBe('May 1'); // after Ascension Day
+    expect(feastOn(2026, '2027-07-05')).toBeUndefined(); // July 4, a Sunday
+    expect(feastOn(2025, '2026-11-26')).toBe('thanksgiving');
+    expect(keptFeasts(2026).get('2027-02-01')).toEqual({
+      eveningFeast: 'Feb 2',
+    });
+  });
+
+  it('makes up the lessons that a holy day displaced', () => {
+    const lessons = (...args) =>
+      madeUp(...args).map((l) => passage(l.citation));
+    expect(lessons(date(2027, 3, 21))).toEqual([
+      'Jeremiah 29:1, 4-13',
+      'Romans 11:13-24',
+      'John 11:1-27',
+    ]);
+    // The eve took only the evening's lessons.
+    expect(lessons(date(2027, 2, 7))).toEqual([
+      'Mark 7:24-37',
+      'Isaiah 52:1-12',
+      'Galatians 4:12-20',
+    ]);
+    expect(lessons(date(2027, 2, 7), true)).toEqual([
+      'Isaiah 52:1-12',
+      'Galatians 4:12-20',
+      'Mark 8:1-10',
+    ]);
+    // Thanksgiving Day's wait past Advent.
+    expect(lessons(date(2027, 11, 28))[0]).toBe('Zephaniah 3:1-13');
+    expect(lessons(date(2027, 3, 22))).toEqual([]); // has its own reading
+    expect(lessons(date(2027, 3, 28))).toEqual([]); // Easter Day
+  });
+
   it('announces the Apocrypha read at Midday', () => {
     expect(announcement('Tobit 1')).toBe(
       'A reading from the Book of Tobit, beginning with the first chapter, the first verse'
@@ -368,6 +447,51 @@ describe('1979 lectionary stand-in', () => {
       'Philemon 1-7',
       'Philemon 10',
     ]);
+  });
+
+  it('asks for more where the live server would misread a passage', async () => {
+    const text = (part) => longerPassage(part)?.text;
+    expect(text('Sirach 24:13-34')).toBe('Sirach 24:13-25:1');
+    expect(text('Sirach 16')).toBe('Sirach 16:1-17:1');
+    expect(text('Sirach 12-13')).toBe('Sirach 12:1-14:1');
+    expect(text('II Esdras 7:132-8:19')).toBe('II Esdras 7:35-9:1');
+    for (const right of ['Sirach 24:13-31', 'II Esdras 6:55-7:16', 'Luke 3']) {
+      expect(text(right)).toBeUndefined();
+    }
+
+    // The server leaves blocks open, and numbers II Esdras 7:106-140 as 36-70.
+    const verses = (...numbers) =>
+      numbers.map((n) => `<sup class="verse-num">${n}</sup> v${n}`).join(' ');
+    const html = `<h3>A</h3><div><p>${verses(105, 36)}</p><h3>B</h3><p>${verses(37, 70)}</p><h3>C</h3><p>${verses(1)}</p>`;
+    const kept = keepVerses(html, longerPassage('II Esdras 7:107-140'));
+    expect(kept.replace(/<[^>]*>/g, ' ').match(/\S+/g)).toEqual([
+      'B',
+      '107',
+      'v37',
+      '140',
+      'v70',
+    ]);
+
+    const fetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({
+        html: `<h3>A</h3><p>${verses(21, 27, 28)}</p><h3>B</h3><p>${verses(1)}</p>`,
+        text: 'Text',
+      }),
+    }));
+    vi.stubGlobal('fetch', fetch);
+    window.fetch = fetch;
+    const lines = await passageLines(
+      'Sirach 34:21-27',
+      { reading_headings: 'on' },
+      'https://api.example/'
+    );
+    expect(fetch).toHaveBeenCalledWith(
+      'https://api.example/api/v1/bible/Sirach%2034%3A21-35%3A1/esv_xml'
+    );
+    expect(lines[0].content).toBe('Sirach 34:21-27');
+    expect(lines[3].content.trim()).toBe(`<h3>A</h3><p>${verses(21, 27)} </p>`);
+    vi.unstubAllGlobals();
   });
 
   it('cleans the text as the server does', () => {
@@ -420,6 +544,23 @@ describe('1979 lectionary stand-in', () => {
     expect(lines[1]).toBe('II Esdras 1:24-2:14');
     expect(lines).toContain('<p>The second book of the prophet Ezra</p>');
     expect(lines).toContain('Here ends the Reading.');
+    const sunday = await withLectionary1979(modules, {
+      office: 'midday_prayer',
+      date: new Date(2027, 1, 7),
+      settings: { ...settings, bible_translation: 'esv' },
+      apiUrl: 'https://api.example/',
+      available: [],
+    });
+    const madeUpLines = sunday[1].lines.map((l) => l.content);
+    expect(madeUpLines.slice(0, 3)).toEqual([
+      'The Reading',
+      'Appointed on Monday, February 1, and displaced by a holy day.',
+      'Mark 7:24-37',
+    ]);
+    expect(madeUpLines.filter((l) => l?.startsWith('Appointed on'))).toEqual([
+      'Appointed on Monday, February 1, and displaced by a holy day.',
+      'Appointed on Tuesday, February 2, and displaced by a holy day.',
+    ]);
     vi.unstubAllGlobals();
     expect(
       await withLectionary1979(modules, {

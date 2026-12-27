@@ -28,7 +28,7 @@
           ><span v-if="rankName && colorName" aria-hidden="true">&nbsp;· </span>
           <span v-if="colorName" class="saint-header__color">
             <span class="visually-hidden">Liturgical color:</span>
-            {{ colorName }}
+            {{ colorNames }}
           </span>
         </p>
 
@@ -249,6 +249,7 @@
 import Loading from '@/components/Loading.vue';
 import DOMPurify from 'dompurify';
 import { saintPortraits } from '@/helpers/saintPortrait';
+import { describeColors } from '@/helpers/liturgicalColors';
 
 const LITURGICAL_COLORS = [
   'red',
@@ -411,6 +412,10 @@ export default {
       const color = Array.isArray(colors) && colors[0];
       const normalized = String(color || '').toLowerCase();
       return LITURGICAL_COLORS.includes(normalized) ? normalized : '';
+    },
+    // With the alternates: "purple or red".
+    colorNames() {
+      return describeColors(this.commemoration?.colors);
     },
     // The saint's liturgical color, used for the swatch, initial and rules.
     markStyle() {

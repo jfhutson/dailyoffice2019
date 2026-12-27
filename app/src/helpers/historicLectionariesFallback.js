@@ -30,7 +30,7 @@ const DATA = {
   1945: lectionary1945,
   1928: lectionary1928,
 };
-const SUBHEADINGS = {
+export const SUBHEADINGS = {
   'rec-2005': 'Reformed Episcopal Church Lectionary',
   1945: '1928 Prayer Book Lectionary (1945)',
   1928: '1928 Prayer Book Table of Lessons',
@@ -182,14 +182,19 @@ export function key(table, date) {
 }
 
 // The Sunday after the Epiphany whose lessons a 25th or 26th Sunday after Trinity reads (1928).
-function omittedEpiphanySunday(date, week) {
+export function omittedEpiphanySunday(date, week) {
   const extra = sundaysAfterTrinity(date.getUTCFullYear()) - 1 - 24;
   const position = Number(week.split(' ')[1]) - 24;
   return `Epiphany ${6 - extra + position}`;
 }
 
+// Printed among the days of Christmas, by date, but the calendar may keep them on a later day.
+const CHRISTMAS_HOLY_DAYS = ['Dec 26', 'Dec 27', 'Dec 28'];
+
 function holyDay(table, feast) {
   if (!feast) return null;
+  if (CHRISTMAS_HOLY_DAYS.includes(feast))
+    return entryFor(table, 'Christmas', feast);
   return (
     DATA[table].holy_days.find((e) =>
       feast === 'thanksgiving'
@@ -200,18 +205,56 @@ function holyDay(table, feast) {
 }
 
 function properPsalms1928(date, week, weekday, feast) {
-  const md = monthDay(date);
+  // A holy day's psalms are for the day the calendar keeps it; Christmas and the like never move.
+  const isToday = (own) => own === (holyDay('1928', own) ? feast : dated(date));
   return (
     lectionary1928.proper_psalms.find(
       (e) =>
         (e.special && e.special === feast) ||
-        (e.month && e.month * 100 + e.day === md) ||
+        (e.month && isToday(`${MONTHS[e.month - 1]} ${e.day}`)) ||
         (e.week && e.week === week && e.weekday === weekday)
     ) || null
   );
 }
 
 const asPassages = (lesson) => (Array.isArray(lesson) ? lesson : [lesson]);
+
+// As CONDITIONS in office/historic_lectionaries.py: the days, counted from
+// Easter Day, on which a holy day has another lesson.
+const CONDITIONS = {
+  'after Septuagesima': [-62, -1],
+  'after Easter': [1, Infinity],
+  'in the week after Trinity': [57, 62],
+  'in the week of Trinity I': [63, 69],
+  'before Trinity III': [1, 76],
+  'after Trinity III': [78, Infinity],
+};
+
+function applies(condition, date) {
+  if (condition === 'on January 13') return monthDay(date) === 113;
+  const days = diffDays(date, easter(date.getUTCFullYear()));
+  const [first, last] = CONDITIONS[condition];
+  return days >= first && days <= last;
+}
+
+// As PSALTER_2019 in office/historic_lectionaries.py: portions that have other
+// numbers in the contemporary psalter.
+const PSALTER_2019 = {
+  '74:1-11': '74:1-10',
+  '74:12-24': '74:11-23',
+  '89:1-18': '89:1-17',
+  '89:1-19': '89:1-18',
+  '89:1-30': '89:1-29',
+  '89:19-37': '89:18-37',
+  '89:19-38': '89:18-38',
+};
+
+export function historicPsalms(citations, translation) {
+  return psalmList(
+    citations,
+    translation === 'traditional' ? {} : PSALTER_2019
+  );
+}
 
 /*
   As historic_lectionaries.appointed. feast and eveningFeast ("Nov 30", or
@@ -244,11 +287,14 @@ export function appointed(table, date, office, { feast, eveningFeast } = {}) {
     sets = entryFor(table, omittedEpiphanySunday(date, week), 'Sunday')[office];
   }
   const first = (sets || [{}])[0];
+  const condition = Object.keys(first.when || {}).find((c) => applies(c, date));
+  const lessons = condition ? first.when[condition] : first.lessons || [];
   const result = {
     title,
     psalms: first.psalms || null,
-    lessons: (first.lessons || []).map(asPassages),
+    lessons: lessons.map(asPassages),
     psalmsFrom: SUBHEADINGS[table],
+    occasion: { eve: 'eve', 'holy day': 'feast' }[source] || '',
   };
   if (table === '1928') {
     const proper =
@@ -266,12 +312,6 @@ export function appointed(table, date, office, { feast, eveningFeast } = {}) {
   return result;
 }
 
-// The holy days of the 2019 calendar by name, as lectionary1979Fallback.js, with Independence Day.
-const FEASTS = {
-  ...FEASTS_2019,
-  'independence day (united states)': 'Jul 4',
-};
-
 function feastOf(commemoration) {
   if (!commemoration?.name) return null;
   const name = commemoration.name
@@ -281,7 +321,7 @@ function feastOf(commemoration) {
     .trim()
     .toLowerCase();
   if (name.includes('thanksgiving day')) return 'thanksgiving';
-  return FEASTS[name] || null;
+  return FEASTS_2019[name] || null;
 }
 
 export function feastsFromCalendar(calendarDay) {
@@ -401,7 +441,7 @@ export async function withHistoricLectionaries(
       !thirtyDays && which === 'mp' && psalms[0] === '95' && psalms.length > 1
         ? psalms.slice(1)
         : psalms;
-    const list = psalmList(citations);
+    const list = historicPsalms(citations, settings.psalm_translation);
     const gloria = module.lines.findIndex((l) =>
       /^Glory be to the Father/.test(l.content || '')
     );

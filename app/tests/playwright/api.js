@@ -73,12 +73,13 @@ export const OFFICE = {
       ],
     },
     {
-      name: 'Reading from the Fathers',
+      name: 'Homily on the Gospel',
       lines: [
         {
-          content: 'On Luke 6:12-16, from the Catena Aurea',
+          content: 'On Luke 21:25-33, from the Breviary',
           line_type: 'citation',
-          source_url: 'https://isidore.co/aquinas/english/CALuke.htm#6',
+          source_url:
+            'https://archive.org/details/romanbreviaryref01cathuoft/page/n299',
         },
       ],
     },

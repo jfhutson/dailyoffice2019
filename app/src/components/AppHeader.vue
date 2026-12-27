@@ -83,6 +83,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { Browser } from '@capacitor/browser';
 import { discoveryState as discovery } from '@/helpers/discovery';
+import { COMPOSED_HOURS } from '@/helpers/hours';
 import { openPanel, panels } from '@/helpers/panels';
 import OfflineStatus from '@/components/OfflineStatus.vue';
 import { network } from '@/offline';
@@ -110,6 +111,7 @@ const OFFICES = [
   'compline',
   'early_evening_prayer',
   'close_of_day_prayer',
+  ...COMPOSED_HOURS,
 ];
 
 function isPrayPage(r) {

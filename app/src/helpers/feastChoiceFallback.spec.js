@@ -166,8 +166,8 @@ describe('the test site imitating the choice of feast', () => {
   });
 
   it('reads the daily lessons on a day left without a feast', async () => {
-    // Nothing is kept here once the feast is kept on the day before.
-    kept.dates = ['2026-12-27'];
+    // The feast is kept on the day before, its own Sunday.
+    kept.dates = [];
     const get = context().get;
     const result = await withFeastChoice(
       office([

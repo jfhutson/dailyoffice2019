@@ -154,6 +154,9 @@
             class="readings-service"
             v-html="serviceTitle.subtitle"
           />
+          <div v-if="lectionary" class="readings-lectionary">
+            {{ lectionary }}
+          </div>
           <CitationGroup
             v-for="(readings, number) in groupedReadings"
             :key="number"
@@ -251,7 +254,7 @@
 </template>
 
 <script>
-import { alternatesNear, readingsUrl } from '@/offline/urls';
+import { alternatesNear, lectionaryParams, readingsUrl } from '@/offline/urls';
 import { network } from '@/offline';
 import { isNetworkFailure } from '@/offline/network';
 // @ is an alias to /src
@@ -259,6 +262,7 @@ import CalendarCard from '@/components/CalendarCard.vue';
 import FeastChoice from '@/components/FeastChoice.vue';
 import { getKept, keepFeast, keptAlternates } from '@/helpers/feastChoice';
 import { withReadingsKept } from '@/helpers/feastChoiceFallback';
+import { withReadingsLectionary } from '@/helpers/readingsLectionaryFallback';
 import DayLine from '@/components/DayLine.vue';
 import PrayModeSwitch from '@/components/PrayModeSwitch.vue';
 import PageNotFound from '@/views/PageNotFound.vue';
@@ -273,6 +277,7 @@ import { discoveryState } from '@/helpers/discovery';
 import { DynamicStorage } from '@/helpers/storage';
 import { resolveColorFromCard, setSeasonAccent } from '@/helpers/seasonAccent';
 import { onBookViewRequest, openPanel } from '@/helpers/panels';
+import { plainText } from '@/helpers/plainText';
 import { nextTick } from 'vue';
 import AudioPlayer from '@/components/AudioPlayer.vue';
 import AudioPlayerMessage from '@/components/AudoPlayerMessage.vue';
@@ -433,7 +438,7 @@ export default {
       return { kind: service_name, position: Math.max(position, 0) };
     },
     audioTitle() {
-      return `Readings for ${this.serviceTitle.title || 'the day'}`;
+      return `Readings for ${plainText(this.serviceTitle.title) || 'the day'}`;
     },
     // Changing any of these asks for different audio.
     audioKey() {
@@ -483,11 +488,15 @@ export default {
         selected: name === this.service,
       }));
       if (!this.feastChoices.length) return services;
-      const [kept, ...others] = services;
+      const kept = this.keptService(services);
       const feasts = this.feastChoices.map((choice) =>
         choice.selected ? { ...choice, ...kept, name: choice.name } : choice
       );
-      return [...feasts, ...others];
+      const names = feasts.map(({ name }) => name);
+      return [
+        ...feasts,
+        ...services.filter((s) => s !== kept && !names.includes(s.name)),
+      ];
     },
     // Morning Prayer, Evening Prayer, and Holy Eucharist, as tabs
     serviceGroups() {
@@ -513,6 +522,10 @@ export default {
         };
       }
       return { title: sanitizeHtml(name), subtitle: '' };
+    },
+    // The alternative lectionary these readings are from, if one is chosen.
+    lectionary() {
+      return this.services?.[this.service]?.lectionary || '';
     },
     versionsSummary() {
       const translation = this.translations.find(
@@ -758,7 +771,12 @@ export default {
       ) {
         return;
       }
-      if (!this.isEsvOrKjv || !this.isWithinAudioDates) {
+      if (
+        !this.isEsvOrKjv ||
+        !this.isWithinAudioDates ||
+        // TEST SITE ONLY: the live server reads the 2019 lessons aloud.
+        this.services[this.service]?.imitated
+      ) {
         this.audioReady = true;
         return;
       }
@@ -769,6 +787,7 @@ export default {
         style: this.psalmStyle,
         psalter: this.psalmCycle,
         position: String(this.audioService.position),
+        ...lectionaryParams(this.$store.state.settings),
         include_audio_links: 'true',
       });
       const alternates = alternatesNear(await keptAlternates(), date);
@@ -837,13 +856,23 @@ export default {
         setSeasonAccent(liturgicalColor);
       }
     },
+    // The service of the feast kept, usually the first: on a weekday, a
+    // commemoration may come before it.
+    keptService(services) {
+      const feast = this.feastChoices.find(({ selected }) => selected)?.name;
+      return (
+        services.find(({ name }) => name.replace(/<[^>]*>/g, '') === feast) ||
+        services[0]
+      );
+    },
     async choose(value) {
       if (this.services[value]) return this.changeService(value);
-      // Another feast: this group's readings of it, which come first.
+      // Another feast: this group's readings of it.
       const group = this.currentGroup;
       await keepFeast(this.calendarDate, value);
       await this.initialize();
-      await this.changeGroup(group);
+      const kept = this.keptService(this[group] || []);
+      if (kept) await this.changeService(kept.name);
       this.loadAudio();
     },
     initialize: async function () {
@@ -879,6 +908,15 @@ export default {
               }),
           }),
         };
+        // TEST SITE ONLY (helpers/readingsLectionaryFallback.js).
+        data.data = await withReadingsLectionary(data.data, {
+          date: this.calendarDate,
+          settings,
+          translation: this.translation,
+          psalms: this.psalmsTranslation,
+          style: this.psalmStyle,
+          apiUrl: import.meta.env.VITE_API_URL,
+        });
       } catch (error) {
         this.networkError = isNetworkFailure(error);
         this.error =
@@ -915,7 +953,8 @@ export default {
             .toLowerCase()
             .replace('-', '_');
           const position = parseInt(this.$route.params.position || 0);
-          // With one feast of two kept, there may be fewer services.
+          // With one feast of two kept, or an alternative lectionary, there
+          // may be fewer services.
           const at = (services) => (services[position] || services[0]).name;
           if (service == 'morning_prayer') {
             this.service = at(this.morning_prayer);
@@ -1242,6 +1281,13 @@ export default {
 
 .readings-service {
   text-wrap: balance;
+}
+
+.readings-lectionary {
+  margin-bottom: 0.4em;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+  text-align: center;
 }
 
 .readings-credit {

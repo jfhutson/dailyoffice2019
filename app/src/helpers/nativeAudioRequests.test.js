@@ -81,6 +81,19 @@ describe('nativeAudioRequests', () => {
     );
   });
 
+  it('asks for the readings of the lectionary chosen', async () => {
+    const requests = await nativeAudioRequests(
+      {
+        alternative_lectionaries: 'on',
+        morning_evening_prayer_lectionary: '1945',
+      },
+      { extraCollects: null }
+    );
+    expect(requests.readings).toContain(
+      '&position=0&alternative_lectionaries=on&morning_evening_prayer_lectionary=1945&'
+    );
+  });
+
   it('reads the readings choices the page saved', async () => {
     store.readings_translation = 'esv';
     store.psalms_translation = 'traditional';

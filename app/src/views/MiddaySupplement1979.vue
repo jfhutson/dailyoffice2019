@@ -18,10 +18,10 @@
           reads most, but not all, of Scripture. This supplement appoints at
           Midday Prayer every verse of the Old and New Testaments, and of the
           Apocrypha listed in Article VI of the Articles of Religion, that the
-          lectionary never appoints, or appoints only in the weeks that some
-          years skip. Read beside the 1979 lectionary and its psalms at Morning
-          and Evening Prayer, it brings you through the entire Bible in any two
-          years in a row, apart from lessons that a holy day displaces.
+          lectionary never appoints, or appoints only on days that some years
+          skip. Read beside the 1979 lectionary and its psalms at Morning and
+          Evening Prayer, it brings you through the entire Bible in any two
+          years in a row.
         </p>
       </section>
 
@@ -50,8 +50,10 @@
             lectionary.
           </li>
           <li>
-            A few verses that the lectionary skips beside one of its lessons are
-            read with that lesson's verses as one continuous passage.
+            Readings begin and end at natural breaks in the text. To allow this,
+            there is sometimes a little overlap: where a lesson of the
+            lectionary stops or starts in the middle of a paragraph, Midday
+            Prayer repeats some of that lesson's verses.
           </li>
           <li>
             The lessons for Morning and Evening Prayer are listed as the Prayer
@@ -61,9 +63,16 @@
             the Old Testament lesson of the other year.
           </li>
           <li>
-            On Sundays, and on the few days without a supplementary reading,
-            Midday Prayer keeps one of its own three short passages, divided
-            across the week as the
+            Sundays, and a few days around Christmas and Epiphany, have no
+            supplementary reading. There Midday Prayer makes up the lessons of
+            the 1979 lectionary that a holy day or its eve displaced at Morning
+            and Evening Prayer: up to three on the first such day that follows,
+            most often the next Sunday, and any others on the next. Holy days,
+            Easter Day, Pentecost and Trinity Sunday are passed over.
+          </li>
+          <li>
+            When there is nothing to make up on those days, Midday Prayer keeps
+            one of its own three short passages, divided across the week as the
             <a
               href="https://saint-aelfric-customary.org/customary-midday-prayer/"
               target="_blank"
@@ -151,12 +160,13 @@ function lessonLine({
   third,
   gospel,
   altGospel,
+  eveningGospel,
 }) {
-  return [
-    [first, altFirst],
-    [second, altSecond],
-    [gospel || third, altGospel],
-  ]
+  // Good Friday has a Gospel for the morning and another for the evening.
+  const gospels = eveningGospel
+    ? [`${gospel} (morning), ${eveningGospel} (evening)`]
+    : [gospel || third, altGospel];
+  return [[first, altFirst], [second, altSecond], gospels]
     .map((choices) => choices.filter(Boolean).map(printed).join(' or '))
     .filter(Boolean)
     .join('; ');

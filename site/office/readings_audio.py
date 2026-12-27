@@ -25,6 +25,7 @@ from django.http import Http404
 from num2words import num2words
 
 from churchcal.calculations import get_church_year
+from office import lectionary_1979
 from office.alternate_readings import scripture_translation
 from office.api.line import Line
 from office.api.views import Module
@@ -34,6 +35,7 @@ from office.api.views.index import (
     Office,
     OfficeAPIView,
     ReadingModule,
+    eucharist_readings,
     get_collects_for_readings,
     get_reading_name_from_reading_number,
 )
@@ -104,16 +106,19 @@ def first_per_reading_number(readings):
     return [chosen[number] for number in sorted(chosen)]
 
 
-def eucharist_services(calendar_date, mass_year):
+def eucharist_services(calendar_date, mass_year, settings=None):
     """The Readings page's Holy Eucharist services, in its order.
 
     Mirrors ``ReadingsSerializer.get_services``: each commemoration's readings
-    grouped by service, those of ranked days before those of ferias.
+    grouped by service, those of ranked days before those of ferias, from the
+    alternative lectionary that the settings choose, if any.
     """
+    settings = settings or {}
+    psalms = settings.get("psalm_translation", "contemporary")
     ranked, ferias = {}, {}
     for commemoration in calendar_date.morning_and_evening:
         grouped = {}
-        for reading in commemoration.get_all_mass_readings_for_year(mass_year):
+        for reading in eucharist_readings(commemoration, mass_year, calendar_date, settings, psalms):
             grouped.setdefault(reading.service or "-", []).append(reading)
         for service, readings in grouped.items():
             name = f"{commemoration.name} ({service}) " if service not in ["", "-"] else f"{commemoration.name}"
@@ -145,7 +150,7 @@ class Lesson(ReadingModule):
         self.name = name
 
     def get_lines(self):
-        heading = "The First Lesson" if self.number == 1 else "The Second Lesson"
+        heading = f"The {('First', 'Second', 'Third')[self.number - 1]} Lesson"
         return [Line(heading, "heading")] + (self.get_lines_for_reading(self.office_code, self.number) or [])
 
 
@@ -191,7 +196,8 @@ class EucharistReading(ReadingModule):
         return self.office.settings.get("language_style") == "traditional"
 
     def psalm_lines(self, citation):
-        psalms = citation.replace("Psalms", "").replace("Psalm", "").strip()
+        psalms = getattr(self.reading, "long_psalms", None)
+        psalms = psalms or citation.replace("Psalms", "").replace("Psalm", "").strip()
         lines = get_psalms(
             psalms,
             api=True,
@@ -256,6 +262,7 @@ class ReadingsAudioOffice(Office):
     """The readings of one service (or of the whole Daily Office), read aloud."""
 
     tag = "readings"
+    has_invitatory = False
 
     def __init__(self, request, year, month, day, kind="morning_prayer", position=0):
         super().__init__(request, year, month, day)
@@ -281,7 +288,6 @@ class ReadingsAudioOffice(Office):
             psalm_style=style,
             psalter=psalter if psalter in ("30", "60") else "60",
             lectionary="daily-office-readings",
-            alternative_lectionaries="off",
             reading_cycle="1",
             reading_length="full",
             reading_headings="off",
@@ -302,7 +308,7 @@ class ReadingsAudioOffice(Office):
             service = readings[0].service if readings else "-"
             return {"commemoration": self.date.primary, "service": service, "readings": readings}
         mass_year = get_church_year(self.date.date.strftime("%Y-%m-%d")).mass_year
-        services = eucharist_services(self.date, mass_year)
+        services = eucharist_services(self.date, mass_year, self.settings)
         try:
             return services[int(self.position or 0)]
         except (IndexError, TypeError, ValueError):
@@ -327,11 +333,14 @@ class ReadingsAudioOffice(Office):
     def office_modules(self, code, prefix=""):
         psalms_class = MPPsalms if code == "mp" else EPPsalms
         label = f"{prefix}: " if prefix else ""
-        return [
+        modules = [
             AnnouncedPsalms(self, psalms_class, f"{label}The Psalms"),
             Lesson(self, code, 1, f"{label}The First Lesson"),
             Lesson(self, code, 2, f"{label}The Second Lesson"),
         ]
+        if lectionary_1979.uses(self.settings, code) and len(self.appointed_1979(code).lessons) > 2:
+            modules.append(Lesson(self, code, 3, f"{label}The Third Lesson"))
+        return modules
 
     def get_modules(self):
         if self.kind == "morning_prayer":
@@ -357,7 +366,8 @@ class ReadingsAudioView(OfficeAPIView):
     """``/api/v1/readings_audio/<kind>/<date>?include_audio_links=true``
 
     Takes the Readings page's ``translation``, ``psalms``, ``style`` and
-    ``psalter`` choices and a ``position`` (which of the day's services).
+    ``psalter`` choices, a ``position`` (which of the day's services), and the
+    settings that choose an alternative lectionary.
     """
 
     def get(self, request, kind, year, month, day):

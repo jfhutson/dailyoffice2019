@@ -17,8 +17,8 @@ REMOVED = ("evening_prayer_lectionary", "lectionary_1979_psalms", "historic_lect
 ALTERNATIVES = "alternative_lectionaries"
 ALTERNATIVES_DESCRIPTION = (
     "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning "
-    "and Evening Prayer, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer, and the "
-    "readings and psalms for Midday Prayer."
+    "and Evening Prayer, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), and "
+    "the readings and psalms for Midday Prayer."
 )
 ALTERNATIVES_ON = "Choose the lectionaries below"
 

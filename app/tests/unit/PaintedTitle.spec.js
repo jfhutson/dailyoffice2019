@@ -9,12 +9,14 @@ import {
   markPaintedTitles,
   psalmSection,
 } from '../../src/helpers/paintedInitials';
+import engravedInitials from '../../src/data/engravedInitials.json';
+import prayerInitials from '../../src/data/prayerInitials.json';
 import initials from '../../src/data/psalmInitials.json';
 import library from './canticles.fixture.json';
 import crops from '../../scripts/psalm-initials.json';
 
 const { canticles } = library;
-const FOLDER = 'public/psalm-initials';
+const FOLDER = 'public/painted/psalms';
 
 const mountTitle = (picture, title) =>
   mount(PaintedTitle, {
@@ -26,13 +28,14 @@ beforeEach(() => {
 });
 afterEach(() => {
   displayState.dropCaps = false;
+  displayState.initialStyle = 'color';
 });
 
 describe('PaintedTitle', () => {
   it('opens the Latin title with its painted initial and links to its page', () => {
     const wrapper = mountTitle(130, 'De profundis');
     expect(wrapper.get('img').attributes('src')).toBe(
-      '/psalm-initials/130.webp'
+      '/painted/psalms/130.webp'
     );
     // The picture is the D; screen readers hear the whole title.
     expect(wrapper.get('[aria-hidden="true"]').attributes('data-rest')).toBe(
@@ -50,13 +53,19 @@ describe('PaintedTitle', () => {
     expect(link.attributes('href')).toMatch(/lewis_e_185\.html#a159r$/);
   });
 
+  it('names the manuscript of a letter from another one', () => {
+    const link = mountTitle(4, 'Cum invocarem').get('a');
+    expect(link.attributes('title')).toBe(
+      'Historiated initial C: A king asleep in bed. Bute Psalter, fol. 3'
+    );
+    expect(link.attributes('href')).toBe(
+      'https://www.getty.edu/art/collection/object/109CV2'
+    );
+  });
+
   it('sets the letter I, a tall strip, taller than the others', () => {
     const size = (...title) =>
-      Number(
-        mountTitle(...title)
-          .get('img')
-          .element.style.getPropertyValue('--size')
-      );
+      Number(mountTitle(...title).element.style.getPropertyValue('--size'));
     expect(size(130, 'De profundis')).toBe(1);
     expect(size(43, 'Judica me, Deus')).toBeGreaterThan(1.5);
     // So is a letter with a long stem.
@@ -71,10 +80,23 @@ describe('PaintedTitle', () => {
     expect(tooltip(43, 'Judica me, Deus')).toMatch(/^Historiated initial I: /);
   });
 
-  it('shows the title alone for a psalm without an initial', () => {
+  it('gives a psalm without a scene its letter among flowers', () => {
     const wrapper = mountTitle(100, 'Jubilate Deo');
-    expect(wrapper.find('img').exists()).toBe(false);
+    const about =
+      'Painted initial I, with pink flowers. ' +
+      'Alphabet Book, 16th century, Walters Art Museum W.200, fol. 15v';
+    expect(wrapper.get('img').attributes('src')).toBe(
+      '/painted/letters/flowers/J.webp'
+    );
+    expect(wrapper.get('img').attributes('alt')).toBe(about);
     expect(wrapper.text()).toBe('Jubilate Deo');
+  });
+
+  it.each(['woodcut', 'black'])('shows the title alone for %s', (style) => {
+    displayState.initialStyle = style;
+    const wrapper = mountTitle(130, 'De profundis');
+    expect(wrapper.find('img').exists()).toBe(false);
+    expect(wrapper.text()).toBe('De profundis');
   });
 
   it('shows the title alone with the Initials setting off', async () => {
@@ -112,8 +134,8 @@ describe('the psalms of an office', () => {
       subheading('Attendite, popule')
     );
     expect(wrapper.findAll('img').map((i) => i.attributes('src'))).toEqual([
-      '/psalm-initials/130.webp',
-      '/psalm-initials/78.webp',
+      '/painted/psalms/130.webp',
+      '/painted/psalms/78.webp',
     ]);
     expect(wrapper.findAll('h4.subheading')).toHaveLength(3);
     expect(wrapper.findAll('h4')[0].text()).toBe('Sixty Day Cycle');
@@ -128,8 +150,8 @@ describe('the psalms of an office', () => {
       verse,
       gloria,
       { ...verse, content: 'as it was in the beginning' },
-      heading('Psalm 100'), // has no initial
-      subheading('Jubilate Deo'),
+      heading('Psalm 100'), // stands alone, as in another language
+      subheading('詩篇'),
       verse,
     ];
     expect(markPaintedTitles(lines).map(({ beside }) => beside)).toEqual([
@@ -147,9 +169,11 @@ describe('the psalms of an office', () => {
     expect(wrapper.findAll('.beside-initial-gloria')).toHaveLength(2);
   });
 
-  it('keep a title that the picture is not the first letter of', () => {
+  it('have a plain letter if the picture is not the title’s first', () => {
     const wrapper = mountLines(heading('Psalm 130'), subheading('Another'));
-    expect(wrapper.find('img').exists()).toBe(false);
+    expect(wrapper.get('img').attributes('src')).toBe(
+      '/painted/letters/flowers/A.webp'
+    );
     expect(wrapper.get('h4').text()).toBe('Another');
   });
 
@@ -244,7 +268,7 @@ describe('the canticles', () => {
       props: { modules: [{ name: 'First Canticle', lines }] },
     });
     expect(wrapper.get('img').attributes('src')).toBe(
-      '/psalm-initials/te-deum.webp'
+      '/painted/psalms/te-deum.webp'
     );
     expect(wrapper.get('h2').text()).toBe('TE DEUM LAUDAMUS');
     expect(wrapper.get('h4').text()).toBe('We Praise You, O God');
@@ -254,14 +278,14 @@ describe('the canticles', () => {
     const without = [];
     for (const { latin_name: name } of canticles) {
       const picture = canticlePicture(name);
-      if (picture) expect(initials[picture].letter, name).toBe(name[0]);
-      else without.push(name);
+      expect(picture, name).toBeTruthy();
+      if (!initials[picture]) without.push(name);
+      else expect(initials[picture].letter, name).toBe(name[0]);
     }
     expect(without.sort()).toEqual([
       'Gloria in excelsis',
       'Pascha nostrum',
       'Phos hilaron',
-      'Surge, illuminare',
     ]);
   });
 
@@ -282,6 +306,23 @@ describe('the painted initials', () => {
     );
     const made = Object.keys(crops).filter((n) => !crops[n].left_out);
     expect(Object.keys(initials)).toEqual(made);
+  });
+
+  // The psalter shows God the Father as a man in many letters. Those are
+  // replaced: only signs may stand for him or for the Holy Spirit.
+  it('show neither the Father nor the Holy Spirit as a man', () => {
+    const scenes = [initials, prayerInitials, engravedInitials]
+      .flatMap((list) => Object.values(list))
+      .map(({ scene }) => scene);
+    // These two scenes show only the people who pray.
+    const signs = /hand of God|dove of the Holy Spirit/g;
+    const named = scenes.filter((scene) =>
+      /God|Father|Holy Spirit|Trinity|Creator/.test(scene.replace(signs, ''))
+    );
+    expect(named).toEqual([
+      'An old man praising God upon the harp (verse 20)',
+      'Zacharias blessing God',
+    ]);
   });
 
   it('describes every scene', () => {
@@ -307,11 +348,17 @@ describe('what follows the title', () => {
   });
 
   it.each([
-    ['130', 'De profundis', '.painted-title--followed'],
-    ['100', 'Jubilate Deo', '.psalm-incipit'],
-  ])('is no part of the heading in an office (%s)', (picture, title, box) => {
-    const wrapper = mountFollowed(picture, title, 'h4', 'subheading');
-    expect(wrapper.get('h4').text()).toBe(title);
-    expect(wrapper.find(`${box} .after`).exists()).toBe(true);
-  });
+    ['color', '130', 'De profundis', '.painted-title--followed'],
+    ['color', '100', 'Jubilate Deo', '.painted-title--followed'],
+    ['woodcut', '100', 'Jubilate Deo', '.psalm-incipit'],
+  ])(
+    'is no part of an office heading (%s, %s)',
+    (style, picture, title, box) => {
+      displayState.initialStyle = style;
+      const wrapper = mountFollowed(picture, title, 'h4', 'subheading');
+      expect(wrapper.get('h4').text()).toBe(title);
+      expect(wrapper.find(`${box} .after`).exists()).toBe(true);
+      displayState.initialStyle = 'color';
+    }
+  );
 });

@@ -192,9 +192,9 @@ import {
   DAILY_OFFICE,
   FAMILY_PRAYER,
   SETTING_TABS,
+  countMatchingRows,
   createNormalizedApiSetting,
   isUsedIn,
-  matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
 import { DynamicStorage } from '@/helpers/storage';
 import { confirm, toast } from '@/ui/feedback';
@@ -252,6 +252,11 @@ const DISPLAY_TERMS = [
   'contents',
   'margin',
   'sections',
+  'initials',
+  'painted',
+  'woodcuts',
+  'black and white',
+  'color',
 ];
 
 export default {
@@ -324,18 +329,20 @@ export default {
     // While searching, the other tabs that also have matches.
     otherTabMatches() {
       const countFor = (tab) =>
-        withCombinedSettings(
-          withReadingLengths(
-            withGreatLitany(
-              settingsOf(tab, this.availableSettings, this.service).map(
-                ({ normalized }) => normalized
-              )
+        countMatchingRows(
+          withCombinedSettings(
+            withReadingLengths(
+              withGreatLitany(
+                settingsOf(tab, this.availableSettings, this.service).map(
+                  ({ normalized }) => normalized
+                )
+              ),
+              { service: this.service }
             ),
-            { service: this.service }
+            ({ active }) => active
           ),
-          ({ active }) => active
-        ).filter((setting) => matchesSettingSearch(setting, this.searchQuery))
-          .length;
+          this.searchQuery
+        );
       return (
         TABS.map((tab) => ({
           ...tab,

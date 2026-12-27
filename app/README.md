@@ -85,6 +85,289 @@ a dependency update.
 The native apps keep the splash up until the first page renders (`main.js`
 hides it; `capacitor.config.ts` hides it after four seconds regardless).
 
+## Initials
+
+The **Initials** setting, in the Display panel and in Settings, opens each psalm,
+canticle, reading and prayer with a large letter, as old prayer books do. It is off
+by default. Switched on, it offers three styles, each with an example and a word on
+where its letters come from: Painted, Woodcuts, and Black and white. This section is
+for whoever works on it next.
+
+### What opens with what
+
+| Text | Painted (`color`) | Woodcuts (`woodcut`) | Black and white (`black`) |
+| --- | --- | --- | --- |
+| A psalm, or a section of Psalm 119 | Scene, or a letter among flowers if it has none, at the Latin title | Red woodcut, at the first verse | Engraving, at the first verse |
+| A canticle | The same, at the Latin name | Red woodcut, at the first verse | Engraving, at the first verse |
+| 19 fixed prayers, such as the Creed and the Lord's Prayer | Scene, beside the first words | Red woodcut | Engraving, for 14 of them |
+| A reading, another prayer, or any of the above without a picture | Letter among flowers, three lines tall | Red woodcut, three lines tall | Black woodcut |
+| The Gloria Patri, versicles, opening sentences, absolutions without a picture, dismissals, later paragraphs of a reading | Gold letter, two lines tall | Red Lombardic capital, two lines tall | Black Lombardic capital |
+
+- A picture stands for the first letter of the words beside it, so it is used only
+  where it is that letter. The engravings come from an English book, and the painted
+  letters from Latin ones: those of the psalms and canticles stand at their Latin titles.
+  Those of the prayers open other texts in the manuscripts. Each was chosen because it is
+  the English prayer's first letter and its scene suits the prayer.
+- Each text has one initial. The Gloria Patri after a psalm or canticle has its own.
+- Of prayers that follow one another only the first gets the larger letter. The others get
+  the smaller one, or their picture.
+- On the Readings page psalms open as readings do, without scenes.
+- With woodcuts, no text has a picture.
+- The painted alphabet has A to Z. A text in another script, or one that opens with an
+  accented letter, keeps the woodcut or Lombardic initial.
+- E-books follow the setting too, with the same pictures as the offices' pages.
+
+### Pictures and fonts
+
+| In `public/` | From | Made by, in `scripts/` |
+| --- | --- | --- |
+| `painted/psalms/`, 170 painted letters | Lewis Psalter, Paris, about 1220 to 1245, 120; Bute Psalter, about 1285, 44; Ruskin Hours, about 1300, 4; two Bibles from Bologna, 1250 to 1290, 2 | `make-psalm-initials.py` |
+| `painted/prayers/`, 19 painted letters | Lewis Psalter, 7; French and Flemish manuscripts of about 1270 to 1325, 10; Flemish, 1450s, 1; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
+| `painted/letters/`, two painted alphabets: `flowers` and `gold` | Alphabet Book, 16th century, perhaps Paris, Walters Art Museum W.200 | `make-painted-letters.py` |
+| `engraved-initials/`, 195 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
+| `assets/fonts/PaintedLetters.*` | Made for this: a square for each letter | `make-painted-letters-font.py` |
+| `assets/fonts/ShawWoodcut.*` | Henry Shaw's Alphabets, 1843 | `make-woodcut-font.py` |
+| `assets/fonts/JunicodeLombardic.*` | Junicode (SIL Open Font License) | `make-lombardic-font.py` |
+
+Everything but Junicode is out of copyright. The scans of the Alphabet Book may have terms
+of their own: the museum's [older page for it](https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W200/description.html)
+says CC BY-SA 3.0. Its newer policy is said to be CC0, which nobody has checked on its own
+site, so keep the credit to the museum.
+
+Each script says at its top where the scans are and how to run it. For the pictures, a JSON file beside the script says
+where each letter is in the scan, and one in `src/data/` tells the app about it.
+
+To add or change an engraving:
+
+1. Find the letter in [the scan](https://archive.org/details/illustratedbooko00prot).
+   Leaves n12 to n16 list all of them with their subjects. A page of the book is the
+   leaf 35 further on: page 439 is n474.
+2. On the full-size leaf, `https://archive.org/download/illustratedbooko00prot/page/n474.jpg`,
+   measure its box in pixels: top, left, bottom, right. Enter the leaf and the box in
+   `scripts/engraved-initials.json`. Where a border or text comes close, `fade` or an
+   `outline` keeps it out; the script explains both.
+3. From `app/`, run `python scripts/make-engraved-initials.py public/engraved-initials NAME`
+   (needs `pip install pillow`). It prints the size. It keeps files that are there
+   already, so delete a picture to make it again.
+4. Describe it in `src/data/engravedInitials.json`: the letter, what it opens in the old
+   book, the scene, the page and leaf that it links to, and the size. The tooltip, which
+   screen readers read too, is made from these.
+5. Say which text it opens. A psalm's picture is named by the psalm's number, and that
+   of a section of Psalm 119 by the Hebrew letter (`119-beth`; Aleph has the psalm's
+   own, `119`). The canticles are listed in `src/helpers/engravedInitials.js`, and the
+   prayers in `src/helpers/prayerInitials.js`, by their first words and not by the day.
+   That list serves both styles: a prayer in it that has no painted letter has one of
+   the painted alphabet in that style.
+6. Run the tests below, which compare the lists with the pictures.
+
+The painted letters work much the same way. Those of Psalm 119's sections are named by
+the Hebrew letter alone (`beth`), and those of the canticles are listed in
+`src/helpers/paintedInitials.js`. Those of the prayers come from several books, so
+`src/data/prayerInitials.json` gives each its source and link. Each is cut along its
+paint, by an outline in `scripts/prayer-initials.json`.
+
+Look at what a letter shows before using it.
+
+**No letter may show God the Father or the Holy Spirit as a man.** The hand of God, the
+dove, the eye of Providence, a cloud or rays of light may stand for them, and Christ may be
+shown. About a third of the Lewis Psalter's letters have a face in a cloud above the
+person who prays. Its catalog calls it God in one letter and Christ in the next, though
+they are painted alike, so none of these is used. In their places stand 50 letters from
+manuscripts of the Getty Museum, most of them painted for the same psalm. A few letters
+do show Christ beside David, by the catalog and by his cross-shaped halo (39, 69, 76, 91,
+95, 99, 102). A test reads the descriptions for this rule, but only your eyes can check the
+pictures.
+
+The painted letters of seven psalms are
+left out because of how they show Jews; `left_out` in `scripts/psalm-initials.json` gives
+each reason. That of Ayin, in Psalm 119, was left out at first too, and then put in.
+
+A letter from the Getty Museum has the number of its page's `image` in the script's JSON
+file, an `outline` in pixels of the full-size page, and in `src/data/` its own `source` and
+`link`. The museum's record of each page names the scene, and gives the number.
+
+### Where the code is
+
+| File | What it does |
+| --- | --- |
+| `line.py` and `views/index.py`, in `site/office/api/` | `drop_cap()` flags the line that opens each text of an office and of the Great Litany. The app finds psalms, the Gloria Patri and readings itself, and `Canticle.vue` flags its own text |
+| `src/helpers/displayPreferences.js` | Keeps the setting as `dropCaps` (its first name; on or off) and `initialStyle` (`color` for painted, `woodcut` or `black`). Black and white also sets `data-initials` on `<html>`, for the styles |
+| `src/components/InitialsSettings.vue` | The setting: a switch, and the three styles with their examples and sources |
+| `src/helpers/dropCap.js` | Finds the lines that open a text, and which of them take a woodcut; marks readings, which come as HTML; makes room beside an initial |
+| `src/helpers/paintedLetters.js` | Gives a paragraph its letter from the painted alphabet, or a Latin title one among flowers |
+| `src/helpers/paintedInitials.js` | Chooses the painted letters for the Latin titles |
+| `src/helpers/prayerInitials.js` | Knows the prayers by their first words, and gives them painted letters |
+| `src/helpers/engravedInitials.js` | Chooses the engravings for psalms, canticles and prayers |
+| `src/components/OfficeLines.vue` | Brings these together for the offices, a canticle's page and the Great Litany's book view |
+| `src/views/Psalm.vue` | Does the same for a psalm's own page, in `openings` |
+| `src/components/PaintedTitle.vue` | Draws a Latin title with its painted letter |
+| `src/components/PrayerInitial.vue` | Draws a prayer's painted letter, or an engraving, beside its text |
+| `src/helpers/initialPictures.js` | Gives a prayer's painted letter or an engraving its file, size, source and tooltip, for the pages and the e-books |
+| `src/helpers/ebook.js` | Chooses and sets the initials of an e-book, in `markInitials` and `appendLines` |
+| `src/helpers/ebookPictures.js` | Loads a picture for an e-book |
+| `src/styles/book.css` | Sets all the initials |
+| `src/components/BookReader.vue` | Keeps a picture on one page with its text in the book view (the last rules of its styles) |
+
+In `OfficeLines.vue`, `shownModules` goes through these steps:
+
+1. In the painted style, `markPaintedTitles` gives each Latin title its picture and marks the
+   text that stands beside it.
+2. `officeDropCapLines` finds the lines that open a text, and
+   `withoutPaintedOpenings` drops those under a painted letter.
+3. `officeWoodcutLines` picks the lines for the larger letter: a woodcut, or a painted
+   one among flowers. The rest are Lombardic, or gold.
+4. `markPrayerInitials` (painted) or `markEngravedInitials` (black and white) gives a
+   line its picture instead, as `initial`.
+
+A further style needs its value in `INITIAL_STYLES`, a choice in
+`InitialsSettings.vue`, a helper like `engravedInitials.js` in `markPictures` of
+`OfficeLines.vue`, and its folder and book in `initialPictures.js`.
+
+### In e-books
+
+`Ebook.vue` reads the setting once for the whole book. `downloadOffices` loads the
+pictures that the offices need, and `buildEpub` puts each in the book once. A picture
+that can't be loaded gives way to a letter from the typefaces.
+
+- The pictures are JPEG on white, because Kindle has no transparency.
+- The letters of the painted alphabet are small pictures too, not characters
+  (`setInitial`). Each stands before its paragraph, not in it, as Kindle has no
+  `::first-line` in a paragraph with a picture. The page's `letters` have the file of each, and the book embeds those
+  that it uses.
+- `PICTURE_EM` is the height of a square picture, and `TALLEST_EM` that of the tallest
+  ones, which are smaller than on the pages. `BLACK_INITIALS` makes the typefaces'
+  letters black.
+- An initial, the headings above it and the lines beside it are in a block that doesn't
+  break (`openingBlock`). Otherwise an e-reader moves the letter to the next page and
+  leaves its words behind. Safari's engine does so all the same with a picture taller
+  than about half a page, so don't raise `TALLEST_EM`. The taller the block, too, the
+  more of a page it can leave empty above it. On a very small screen with
+  large type it still can, where a prayer's first paragraph nearly fills the page.
+- Kindle moves a float that has a top margin, however small, down a whole line: give it
+  padding instead. A floated letter becomes Kindle's own drop cap, three lines deep.
+- Kindle sets a versicle as two boxes, the speaker's and the words', and lines up their
+  tops when the words wrap. `levelSpeaker` keeps "Officiant" level with a raised initial,
+  by a blank as tall in the speaker's box. If you change the size of raised initials,
+  change that of `span.level`, and look at versicles of one line and of two.
+- With Psalm Argumenta on, each psalm's stands under its Latin title, beside the
+  picture if there is one, and in the same `openingBlock` (`argumentumNode`).
+- Kindle has no `all-small-caps` and no old-style figures. Titles and citations are small
+  capitals in lower case (`text-transform`), with smaller figures (`FIGURES`).
+- To check a change, make a book in each style, validate it with EPUBCheck and look at
+  it in an e-reader. Kindle Previewer shows what a Kindle does (`kindlepreviewer4
+  book.epub --showpreview`). It was checked there and in the engines of Chrome and
+  Safari, not in Apple Books.
+
+### What to look out for
+
+- **The server's flags.** Without them only psalms, readings, the Gloria Patri and a
+  canticle's own page have initials, and in the painted style an office's canticles. The public API
+  did not send them yet on December 26, 2026. To see every initial, run Django from the
+  same branch.
+- **Off is the default.** With the setting off, the page looks as it would without this
+  feature, and no picture or typeface of it is downloaded.
+- **Whole words.** The text keeps its first letter, which CSS hides beside a picture:
+  the audio player, the office's contents, the book view and screen readers take the
+  words from the page. If the picture can't be loaded, that letter shows.
+- **The place of the picture.** `book.css` finds the text by its place after the
+  picture (`.prayer-initial + span + p`, `div:has(> .prayer-initial) + div`). If you
+  change the elements around a line, change these rules too.
+- **The top of an engraving.** It stands a little above the first line's capitals, because
+  most engravings are faint at their upper edge. On a psalm's own page the first verse has
+  a margin above it, which `book.css` repeats for the engraving: change both together.
+- **Text under a painted letter.** Beside the scene at a Latin title the text goes on
+  below the picture, as beside a prayer's. Don't make the lines blocks that keep to
+  their column (`flow-root`): on a phone a long verse then leaves a blank under the
+  picture. The picture's margin holds the lines' hanging indent.
+- **One paragraph to a line.** Each line of a psalm, canticle or creed is a paragraph.
+  The browser keeps the ones below clear of a font's initial (`initial-letter`), but
+  their hanging indent pulls the first words back over it. `makeRoomBesideInitials`
+  measures and moves them, again whenever the page reflows. Firefox has no
+  `initial-letter`; there the letter floats.
+- **New pictures, new names.** The web app's service worker answers with the picture that
+  it has kept under a name. One replaced under the same name may never reach those who
+  have seen the old one, so change its name or its folder's.
+- **Sizes.** The height of an engraving or of a prayer's letter is a size in `book.css`
+  (6.8em) times its own height divided by 320, the height of a square one. The book view
+  reserves room for a picture and the headings above it, so if you change that size,
+  change `--letter` and `--tall-letter` in `BookReader.vue` too: a little more than the
+  tallest picture up to 1.4 times a square one, and than the tallest of all. The first
+  pair is for the painted style, the second for black and white. No unit test notices.
+- **Safari.** The hidden first letter is 0.1px, not 0, which filled the book view with
+  blank pages. A quotation mark before an initial is drawn after the text, because
+  one placed before it hid the first letter from Safari during audio.
+- **The painted alphabet.** Its letters are backgrounds of `::first-letter`, set in a
+  typeface of transparent squares. An empty glyph would not do: Chrome and Firefox
+  measure the ink. The letter floats in every browser, since with `initial-letter`
+  Chrome sets some second lines over it, depending on their words. The Lombardic capitals
+  still have that fault, in Chrome, in the later paragraphs of a reading.
+- **The letters that the Alphabet Book lacks.** J is its I and V its U, as scribes wrote
+  them, and W is its round M upside down.
+- **iOS 15.** The app still runs there, and one regular expression with a lookbehind
+  would keep all of it from opening.
+- **Chant.** Sung verses on a psalm's page have no initial, as their numbers are
+  buttons.
+
+### Checking a change
+
+From `app/`, and from `site/` for the server's flags:
+
+```bash
+npx vitest run DropCap PaintedTitle PsalmSections PrayerInitial EngravedInitials displayPreferences Ebook
+python manage.py test office.test_drop_caps
+```
+
+These tests see no layout. Look at the page and the book view too, at a phone's and a
+desktop's width, in Chrome, Firefox and Safari, on the light, sepia and dark themes.
+Worth a look each time:
+
+- Psalm 117, the shortest, and Psalms 120 to 134, whose letters come close together:
+  with the 30-day psalter, the psalms of the 27th and the morning of the 28th.
+- The tall letters: Psalm 6, the Magnificat, and painted the Creed and the confession.
+- Psalm 119, for its sections, and Psalm 129, which opens with a quotation mark.
+- The Great Litany in an office or in its book view, whose second petition starts close
+  under its letter.
+
+### Not done yet
+
+- The Collect of the Day and the readings have no pictures, in either style. The book of
+  1843 has a letter with a scene for the Collects, Epistles and Gospels of the year, which
+  could open those that begin with the same letter.
+- The Great Litany's own page has no initials, though its book view has: `Litany.vue`
+  draws the page's lines without `OfficeLines.vue`.
+- In contemporary English 25 psalms begin with another letter than in 1843, and so have
+  a woodcut in black and white: 5, 20, 29, 35, 38, 42, 49, 58, 62, 65, 66, 67, 81, 84,
+  87, 105, 111, 112, 118, 127, 131, 147, 148, 149 and 150. So do the sections Beth,
+  Heth, Yodh, Nun and Pe of Psalm 119, and in traditional English Psalms 29 and 116. A
+  letter from another page of that book could open them, as it does some canticles, or
+  one already cut for another psalm. The code gives a psalm only one name now, in
+  `engravedPsalm` and in `markEngravedInitials`. A picture that is not a psalm's own
+  needs a name that is not a number and doesn't begin with `119-`, since a test counts
+  those.
+- Without a scene, and so with a letter among flowers, are Psalms 10, 100 and 115, which have none in the
+  manuscript, the seven left out, and Pascha nostrum, Phos hilaron and Gloria in
+  excelsis. "Lighten our darkness" and Compline's confession ("Almighty God
+  and Father, we confess to you") have no engraving.
+- The Lewis Psalter's letters are cut as boxes for the psalms, and most keep slivers of
+  parchment at their edges, which show on the dark theme. Outlines, as the prayers' letters have,
+  would remove them.
+- The scene of the Grace's letter, a saint speaking with a king, suits it least.
+- In the book view on a phone held sideways, the page is too short for a prayer's heading,
+  rubric and letter together, so the heading can stand on the page before.
+- On the web, offices saved for offline use don't bring their pictures: the service
+  worker keeps only the last 80 files that it fetched. The iOS and Android apps carry
+  all the pictures, 12 MB.
+- Some of the server's texts have `hangingIdent` for `hangingIndent` (the Benedictus,
+  the evening hymn, the Supplication, the traditional Venite, a line of the traditional
+  Te Deum), so their long lines don't hang, with initials or without.
+- The scene of Psalm 36 is described in the old book's words, "An Arab robber". A
+  neutral description would be better.
+- `book.css` still has rules from an earlier form of this feature, for `.collect__text`
+  and for images at the start of a paragraph (`> img:first-child`). Nothing in the app
+  seems to match them now.
+- The engravings were checked in Safari's engine, not on an iPhone, and not with a
+  screen reader.
+
 ## Store listings and release
 
 `store/` holds everything for the App Store and Google Play: listing text

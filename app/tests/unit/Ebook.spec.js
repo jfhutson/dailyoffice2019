@@ -1,3 +1,4 @@
+import { displayState } from '../../src/helpers/displayPreferences';
 import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -219,6 +220,18 @@ describe('office pages', () => {
     expect(doc.body.textContent).not.toContain('audio only');
   });
 
+  it('sets the title of a book in a heading in italics', () => {
+    const content = 'Poem from the <em>Christian Year</em>';
+    const lines = [{ content, line_type: 'heading' }];
+    const page = officePage(
+      { ...MP, date: new Date(2026, 11, 27) },
+      { ...OFFICE, modules: [{ name: 'Poem', lines }] }
+    );
+    const heading = parseXhtml(page.xhtml).querySelector('h2');
+    expect(heading.textContent).toBe('Poem from the Christian Year');
+    expect(heading.querySelector('em').textContent).toBe('Christian Year');
+  });
+
   it('links a citation that has a source', () => {
     const source_url = 'https://isidore.co/aquinas/english/CALuke.htm#6';
     const lines = [
@@ -229,7 +242,7 @@ describe('office pages', () => {
       { ...MP, date: new Date(2026, 11, 21) },
       {
         ...OFFICE,
-        modules: [{ name: 'Reading from the Fathers', lines }],
+        modules: [{ name: 'Homily on the Gospel', lines }],
       }
     );
     const [linked, plain] = parseXhtml(page.xhtml).querySelectorAll(
@@ -237,7 +250,54 @@ describe('office pages', () => {
     );
     expect(linked.querySelector('a').getAttribute('href')).toBe(source_url);
     expect(linked.textContent).toBe('On Luke 6:12-16');
-    expect(plain.innerHTML).toBe('MATTHEW 3:2');
+    expect(plain.querySelector('a')).toBeNull();
+  });
+
+  it('sets the figures in titles and citations as low as small capitals', () => {
+    const page = officePage(
+      { ...MP, date: new Date(2026, 11, 21) },
+      {
+        modules: [
+          {
+            name: 'Psalms',
+            lines: [
+              { content: 'Psalm 134', line_type: 'heading' },
+              { content: 'LUKE 2:10-11', line_type: 'citation' },
+              { content: 'Lord 134', line_type: 'leader' },
+            ],
+          },
+        ],
+      }
+    );
+    const doc = parseXhtml(page.xhtml);
+    const figures = [...doc.querySelectorAll('.figures')];
+    expect(figures.map((span) => span.textContent)).toEqual(['134', '2:10-11']);
+    expect(doc.querySelector('.citation').textContent).toBe('LUKE 2:10-11');
+  });
+
+  it('keeps the words of a link in a reading, but not the link', () => {
+    const html =
+      '<p>Lo, the day<sup class="crossreference">(<a href="#cen-NABRE-27459A" title="See cross-reference A">A</a>)</sup> is coming. <a class="bibleref" href="/passage/?search=Mal.4&amp;version=NABRE">Malachi 4</a></p>';
+    const page = officePage(
+      { ...MP, date: new Date(2027, 0, 1) },
+      {
+        ...OFFICE,
+        modules: [
+          {
+            name: 'First Reading',
+            lines: [{ content: html, line_type: 'html' }],
+          },
+        ],
+      }
+    );
+    const doc = new window.DOMParser().parseFromString(
+      page.xhtml,
+      'application/xhtml+xml'
+    );
+    expect(doc.querySelector('a')).toBeNull();
+    expect(doc.querySelector('.html').textContent).toBe(
+      'Lo, the day(A) is coming. Malachi 4'
+    );
   });
 
   it('names the evening feast in the evening offices', () => {
@@ -319,11 +379,11 @@ describe('the EPUB', () => {
     expect(strFromU8(bytes.slice(38, 58))).toBe('application/epub+zip');
   });
 
-  it('keeps hanging indents on versicles with drop caps', () => {
+  it('keeps hanging indents on versicles', () => {
     const { bytes } = book();
     const css = strFromU8(unzipSync(bytes)['OEBPS/style.css']);
     expect(css).toContain(
-      'p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }'
+      'p.versicle { margin-left: 5em; text-indent: -5em; }'
     );
   });
 
@@ -458,6 +518,38 @@ describe('downloading', () => {
     expect(page.xhtml).toContain(`<p class="note">${note}</p>`);
   });
 
+  it('downloads no more once an office cannot be had', async () => {
+    vi.useFakeTimers();
+    const http = {
+      get: vi.fn(async (url) => {
+        await new Promise((resolve) => window.setTimeout(resolve, 100));
+        if (url.includes('/2027-1-2?')) throw new Error('Server error');
+        return { data: OFFICE };
+      }),
+    };
+    const progress = vi.fn();
+    const plan = planBook(daysOf(2027, 1, 200), ['office/morning_prayer']);
+    const caught = downloadOffices({
+      plan,
+      http,
+      settings: {},
+      render: () => null,
+      onProgress: progress,
+    }).catch((error) => error);
+    // The office is asked for three times, over 3.3 seconds.
+    await vi.advanceTimersByTimeAsync(3400);
+    expect((await caught).message).toContain(
+      "Couldn't download Morning Prayer for Saturday, January 2, 2027."
+    );
+    const asked = http.get.mock.calls.length;
+    const reported = progress.mock.calls.length;
+    await vi.runAllTimersAsync();
+    vi.useRealTimers();
+    expect(asked).toBeLessThan(plan.length);
+    expect(http.get).toHaveBeenCalledTimes(asked);
+    expect(progress).toHaveBeenCalledTimes(reported);
+  });
+
   it('names the office it could not download', async () => {
     vi.useFakeTimers();
     const http = { get: vi.fn().mockRejectedValue(new Error('offline')) };
@@ -548,15 +640,20 @@ describe('drop caps in the e-book', () => {
     const woodcuts = [...doc.querySelectorAll('span.initial.woodcut')];
     expect(woodcuts.map((span) => span.textContent)).toEqual(['T', 'B']);
     const verse = doc.querySelector('p.drop-cap.leader');
-    expect(verse.textContent).toContain('he Lord is my shepherd');
+    expect(verse.textContent).toMatch(/^The Lord is my shepherd/);
     expect(verse.querySelector('sup')).toBeNull();
-    // The psalm's short first line stays on its page with the next one, so
-    // an e-reader cannot push the woodcut below them; the reading has no
-    // next paragraph to keep.
-    const keeps = [...doc.querySelectorAll('div.woodcut-keep')];
-    expect(keeps).toHaveLength(1);
-    expect(keeps[0].firstElementChild).toBe(verse);
-    expect(keeps[0].textContent).toContain('therefore can I lack nothing');
+    // Each woodcut stays on one page with its text, so that an e-reader cannot
+    // push it below its words: the psalm's with the heading above it and the
+    // next line, and the reading's alone in a block that reaches its foot.
+    const [psalm, reading] = doc.querySelectorAll('div.opening');
+    expect([...psalm.children].map((node) => node.textContent)).toEqual([
+      'Psalm 23',
+      verse.textContent,
+      'therefore can I lack nothing.',
+      '',
+    ]);
+    expect(psalm.lastElementChild.getAttribute('class')).toBe('opening-foot');
+    expect(reading.children).toHaveLength(2);
     expect(doc.body.textContent).not.toContain('59');
     expect(doc.querySelector('parsererror')).toBeNull();
   });
@@ -607,6 +704,36 @@ describe('drop caps in the e-book', () => {
       ['P', 'Peace be with you”'],
     ]);
     expect(page.xhtml).not.toContain('drop-cap-quote');
+  });
+
+  it("levels a versicle's speaker with its raised initial, for Kindle", () => {
+    const versicle = {
+      content: 'O Lord, open our lips;',
+      line_type: 'leader_dialogue',
+    };
+    const page = officePage(
+      { ...MP, date: new Date(2026, 11, 21) },
+      {
+        modules: [
+          {
+            name: 'Preces',
+            lines: [{ ...versicle, drop_cap: true }, versicle],
+          },
+        ],
+      },
+      'en',
+      { dropCaps: true }
+    );
+    const [opening, next] = parseXhtml(page.xhtml).querySelectorAll(
+      'p.versicle'
+    );
+    // Not a .drop-cap, whose ::first-line would reach the speaker.
+    expect(opening.getAttribute('class')).toBe('versicle versicle-opening');
+    expect(opening.querySelector('.initial').textContent).toBe('O');
+    expect(opening.querySelector('.label').textContent).toBe('Officiant');
+    // A blank as tall as the initial stands in the speaker's box only there.
+    expect(opening.querySelector('.who > .level').textContent).toBe('\u00a0');
+    expect(next.querySelector('.level')).toBeNull();
   });
 
   it('leaves the pages plain with drop caps off', () => {
@@ -722,8 +849,11 @@ describe('the sign of the cross in the e-book', () => {
     expect(cross.getAttribute('class')).toBe('cross leading');
     expect(canticle.querySelector('span.initial').textContent).toBe('M');
     expect(canticle.textContent).toMatch(/^✠My soul magnifies the Lord,\s\*$/);
-    // Before a Lombardic initial, each floats on its own.
-    expect(canticle.querySelector('span.initial-set')).toBeNull();
+    // The Lombardic initial after it is raised, not floated.
+    expect(canticle.querySelector('span.initial').getAttribute('class')).toBe(
+      'initial raised'
+    );
+    expect(canticle.querySelector('.initial-cross')).toBeNull();
     // Within a versicle, the cross is not the line's first mark.
     const versicle = doc.querySelector('p.versicle');
     expect(versicle.querySelector('span.initial').textContent).toBe('O');
@@ -732,7 +862,7 @@ describe('the sign of the cross in the e-book', () => {
     );
   });
 
-  it('floats a leading cross and a woodcut initial as one', () => {
+  it('floats a leading cross before a woodcut initial', () => {
     const doc = new DOMParser().parseFromString(
       officePage(
         { ...MP, date: new Date(2026, 11, 21) },
@@ -756,11 +886,15 @@ describe('the sign of the cross in the e-book', () => {
       'application/xhtml+xml'
     );
     const canticle = doc.querySelector('p.drop-cap--woodcut');
-    const set = canticle.querySelector('span.initial-set');
-    expect([...set.children].map((span) => span.getAttribute('class'))).toEqual(
-      ['cross leading', 'initial woodcut']
+    // Before the paragraph, not in it, for Kindle's sake.
+    const cross = canticle.previousElementSibling;
+    expect(cross.getAttribute('class')).toBe('initial-cross');
+    expect(cross.textContent).toBe('✠');
+    expect(canticle.querySelector('.cross')).toBeNull();
+    expect(canticle.querySelector('span.initial.woodcut').textContent).toBe(
+      'M'
     );
-    expect(canticle.textContent).toMatch(/^✠My soul magnifies the Lord,\s\*$/);
+    expect(canticle.textContent).toMatch(/^My soul magnifies the Lord,\s\*$/);
   });
 
   it('leaves the pages unmarked with the option off', () => {
@@ -1018,6 +1152,405 @@ describe('the saints at the head of each day', () => {
   });
 });
 
+describe('pictures for initials in the e-book', () => {
+  const date = new Date(2026, 11, 21);
+  const heading = (content) => ({ content, line_type: 'heading' });
+  const subheading = (content, more) => ({
+    content,
+    line_type: 'subheading',
+    ...more,
+  });
+  const verse = (content, preface) => ({
+    content,
+    preface,
+    line_type: 'leader',
+    indented: preface === undefined ? 'indent' : 'hangingIndent',
+  });
+  const opening = (content, more) => ({
+    content,
+    line_type: 'leader',
+    drop_cap: true,
+    ...more,
+  });
+  const people = (content, indented) => ({
+    content,
+    indented,
+    line_type: 'congregation',
+  });
+  const DAY = {
+    modules: [
+      {
+        name: 'Psalms',
+        lines: [
+          heading('Psalm 121'),
+          subheading('Levavi oculos'),
+          verse('I will lift up my eyes unto the hills; *', 1),
+          verse('from whence comes my help?'),
+          ...[2, 3, 4, 5, 6, 7].flatMap((number) => [
+            verse(`The first half of verse ${number}, *`, number),
+            verse(`and the second half of verse ${number}.`),
+          ]),
+          people(
+            'Glory be to the Father, and to the Son, and to the Holy Spirit; *',
+            'hangingIndent'
+          ),
+          people('as it was in the beginning, is now, and ever shall be.'),
+          heading('Psalm 119:89-104'),
+          subheading('Lucerna'),
+          subheading('Lamedh', { psalm_section: true }),
+          verse('O Lord, your word is everlasting; *', 89),
+          subheading('Mem', { psalm_section: true }),
+          verse('Lord, what love have I for your law! *', 97),
+        ],
+      },
+      {
+        name: 'First Canticle',
+        lines: [
+          heading('Magnificat'),
+          subheading('The Song of Mary'),
+          opening('My soul magnifies the Lord, *', {
+            indented: 'hangingIndent',
+          }),
+        ],
+      },
+      {
+        name: "The Apostle's Creed",
+        lines: [
+          heading("The Apostles' Creed"),
+          { content: 'All standing', line_type: 'rubric' },
+          opening('I believe in God, the Father almighty,', {
+            indented: 'hangingIndent',
+          }),
+          people('creator of heaven and earth.', 'indent'),
+        ],
+      },
+      {
+        name: 'Additional Collects',
+        lines: [
+          subheading('A Collect for Grace'),
+          opening('O Lord, our heavenly Father, almighty and everlasting God,'),
+          people('Amen.'),
+          subheading('A Collect for Mission'),
+          opening('Almighty God, you sent your Son Jesus Christ to reconcile'),
+        ],
+      },
+    ],
+  };
+  const PAINTED = [
+    'painted/psalms/121.webp',
+    'painted/psalms/lamedh.webp',
+    'painted/psalms/mem.webp',
+    'painted/psalms/magnificat.webp',
+    'painted/prayers/creed.webp',
+    'painted/prayers/grace.webp',
+  ];
+  const ENGRAVED = [
+    'engraved-initials/121.webp',
+    'engraved-initials/119-lamedh.webp',
+    'engraved-initials/119-mem.webp',
+    'engraved-initials/magnificat.webp',
+    'engraved-initials/creed.webp',
+    'engraved-initials/grace.webp',
+  ];
+
+  const image = (file) => ({
+    href: `images/${file.replace(/\W/g, '-')}.jpg`,
+    bytes: new Uint8Array([0xff, 0xd8, 0xff, 0xd9]),
+    mediaType: 'image/jpeg',
+  });
+  // The page of an office whose pictures `load` fetched, and its document
+  async function make({
+    dropCaps = true,
+    blackInitials = false,
+    argumenta = false,
+    load,
+  } = {}) {
+    const [page] = await downloadOffices({
+      plan: planBook([date], ['office/morning_prayer']),
+      http: { get: vi.fn().mockResolvedValue({ data: DAY }) },
+      settings: {},
+      initials: dropCaps ? load || (async (file) => image(file)) : null,
+      blackInitials,
+      render: (item, data) =>
+        officePage(item, data, 'en', { dropCaps, blackInitials, argumenta }),
+    });
+    return { page, doc: parseXhtml(page.xhtml) };
+  }
+  // The letters from the typefaces, the woodcuts in brackets
+  const letters = (doc) =>
+    [...doc.querySelectorAll('span.initial')].map((span) =>
+      span.classList.contains('woodcut')
+        ? `[${span.textContent}]`
+        : span.textContent
+    );
+  // Each picture's file and letter, and the words beside it
+  const pictures = (doc) =>
+    [...doc.querySelectorAll('.pictured')].map((block) => {
+      const img = block.querySelector('img');
+      return [
+        img.getAttribute('src'),
+        img.getAttribute('alt'),
+        block.children[1].textContent,
+      ];
+    });
+  const src = (file) => `../${image(file).href}`;
+  // The letters of the painted alphabet: for the Gloria Patri, and for a
+  // prayer that has no scene
+  const LETTERS = [
+    'painted/letters/gold/G.webp',
+    'painted/letters/gold/A.webp',
+  ];
+  const alphabet = (doc) =>
+    [...doc.querySelectorAll('.painted-letter img')].map((img) => [
+      img.getAttribute('src'),
+      img.getAttribute('alt'),
+    ]);
+
+  it('are painted, at the Latin titles and at the prayers, in color', async () => {
+    const load = vi.fn(async (file) => image(file));
+    const { page, doc } = await make({ load });
+    const scenes = (files) =>
+      files.filter((file) => !file.includes('painted/letters'));
+    expect(scenes(load.mock.calls.flat())).toEqual(PAINTED);
+    // The book embeds only the letters of the alphabet that it uses.
+    expect(new Set(page.images.map(({ href }) => href))).toEqual(
+      new Set([...PAINTED, ...LETTERS].map((file) => image(file).href))
+    );
+    expect(pictures(doc)).toEqual([
+      [src(PAINTED[0]), 'L', 'evavi oculos'],
+      [src(PAINTED[1]), 'I', 'n æternum, Domine'],
+      [src(PAINTED[2]), 'Q', 'uomodo dilexi!'],
+      [src(PAINTED[3]), 'M', 'agnificat'],
+      [src(PAINTED[4]), 'I', ' believe in God, the Father almighty,'],
+      [
+        src(PAINTED[5]),
+        'O',
+        ' Lord, our heavenly Father, almighty and everlasting God,',
+      ],
+    ]);
+    expect(doc.querySelector('.pictured img').getAttribute('title')).toMatch(
+      /^.+\. (Lewis|Bute) Psalter, fol\. \d+[rv]?$/
+    );
+    // The text under a painted title has no second initial, and keeps the
+    // number of its first verse. The Gloria Patri has its own, and so has a
+    // prayer without a picture.
+    const [psalm, section] = doc.querySelectorAll('.pictured');
+    expect(psalm.querySelector('p').textContent).toMatch(/^1\s+I will lift/);
+    expect(letters(doc)).toEqual([]);
+    expect(alphabet(doc)).toEqual([
+      [src(LETTERS[0]), 'G'],
+      [src(LETTERS[1]), 'A'],
+    ]);
+    // Each title once, and a section's letter after its title
+    expect(page.xhtml).not.toContain('Lucerna');
+    expect(section.textContent).toMatch(/Domine\s*Lamedh\s*89/);
+  });
+
+  it('are engraved, at the first words of all of them, in black', async () => {
+    const load = vi.fn(async (file) => image(file));
+    const { page, doc } = await make({ load, blackInitials: true });
+    expect(load.mock.calls.flat()).toEqual(ENGRAVED);
+    expect(page.images).toEqual(ENGRAVED.map(image));
+    expect(pictures(doc)).toEqual([
+      [src(ENGRAVED[0]), 'I', ' will lift up my eyes unto the hills;\u00a0*'],
+      [src(ENGRAVED[1]), 'O', ' Lord, your word is everlasting;\u00a0*'],
+      [src(ENGRAVED[2]), 'L', 'ord, what love have I for your law!\u00a0*'],
+      [src(ENGRAVED[3]), 'M', 'y soul magnifies the Lord,\u00a0*'],
+      [src(ENGRAVED[4]), 'I', ' believe in God, the Father almighty,'],
+      [
+        src(ENGRAVED[5]),
+        'O',
+        ' Lord, our heavenly Father, almighty and everlasting God,',
+      ],
+    ]);
+    expect(doc.querySelector('.pictured img').getAttribute('title')).toMatch(
+      /^Initial I of Psalm 121: .+\. Illustrated Book of Common Prayer, 1843, p\. \d+$/
+    );
+    expect(letters(doc)).toEqual(['G', 'A']);
+    // The titles stand as they came, above their pictures.
+    expect(page.xhtml).toContain('Levavi oculos');
+    expect(page.xhtml).toContain('Lucerna');
+  });
+
+  it('stay on one page with their headings and the text beside them', async () => {
+    const { page, doc } = await make({ blackInitials: true });
+    const [psalm, , , , creed, grace] = doc.querySelectorAll('.opening');
+    expect(psalm.children[0].textContent).toBe('Psalm 121');
+    expect(psalm.children[1].textContent).toBe('Levavi oculos');
+    const block = psalm.children[2];
+    expect(block.getAttribute('class')).toBe('pictured pictured-verses');
+    expect(block.lastElementChild.getAttribute('class')).toBe('opening-foot');
+    // As wide as the height of 6.5 em allows, by its own proportions
+    expect(
+      block.querySelector('.picture-initial').getAttribute('style')
+    ).toMatch(/^width: \d\.\d\dem$/);
+    // Five lines reach the foot of a square letter; the rest may go on to the
+    // next page.
+    expect(block.textContent).toContain('The first half of verse 3');
+    expect(block.textContent).not.toContain('the second half of verse 3');
+    expect(psalm.nextElementSibling.textContent).toBe(
+      'and the second half of verse 3.'
+    );
+    expect(page.xhtml).not.toContain('data-em');
+    // The rubric above a prayer goes with it. Prose does not hang like verses.
+    expect(creed.children[1].textContent).toBe('All standing');
+    expect(grace.lastElementChild.getAttribute('class')).toBe('pictured');
+    expect(grace.textContent).toContain('Amen.');
+    expect(grace.textContent).not.toContain('Mission');
+  });
+
+  it('give way to letters where they could not be fetched', async () => {
+    const without = (...files) => ({
+      load: async (file) => {
+        if (files.includes(file)) return null;
+        if (file.includes('creed')) throw new Error('offline');
+        if (file.includes('painted/letters')) return null;
+        return image(file);
+      },
+    });
+    const color = await make(without(PAINTED[0], PAINTED[2], PAINTED[3]));
+    expect(color.page.images).toEqual([PAINTED[1], PAINTED[5]].map(image));
+    expect(letters(color.doc)).toEqual(['[I]', 'G', '[L]', '[M]', '[I]', 'A']);
+    expect(color.page.xhtml).toContain('Levavi oculos');
+    const black = await make({
+      ...without(ENGRAVED[0], ENGRAVED[5]),
+      blackInitials: true,
+    });
+    expect(black.page.images).toEqual([1, 2, 3].map((i) => image(ENGRAVED[i])));
+    expect(letters(black.doc)).toEqual(['[I]', 'G', '[I]', '[O]', 'A']);
+  });
+
+  it('have the sign of the cross before them, not over their text', () => {
+    const file = 'engraved-initials/magnificat.webp';
+    const [, canticle] = DAY.modules;
+    const doc = parseXhtml(
+      officePage(
+        { office: 'morning_prayer', label: 'Morning Prayer', date },
+        { modules: [canticle], initials: new Map([[file, image(file)]]) },
+        'en',
+        { dropCaps: true, blackInitials: true, signOfTheCross: true }
+      ).xhtml
+    );
+    const block = doc.querySelector('.pictured');
+    expect(
+      [...block.children].slice(0, 2).map(({ className }) => className)
+    ).toEqual(['cross leading', 'picture-initial']);
+    expect(block.querySelector('p').textContent).toMatch(/^y soul/);
+  });
+
+  it('give way to painted letters among flowers for want of a scene', async () => {
+    const { doc } = await make({
+      load: async (file) => (file === PAINTED[4] ? null : image(file)),
+    });
+    const creed = doc.querySelector('.painted-letter.woodcut');
+    // Before its paragraph, for Kindle's sake.
+    expect(creed.nextElementSibling.textContent).toBe(
+      ' believe in God, the Father almighty,'
+    );
+    expect(creed.querySelector('img').getAttribute('src')).toBe(
+      src('painted/letters/flowers/I.webp')
+    );
+    // A small one, too, stays on one page with a short paragraph.
+    const small = doc.querySelector('div.painted-letter:not(.woodcut)');
+    expect(small.closest('.opening')).not.toBeNull();
+    // So does the line after it, which may stand beside it.
+    expect(small.closest('.opening').textContent).toContain('as it was');
+  });
+
+  it('are left out with the woodcuts, which open every text', async () => {
+    displayState.initialStyle = 'woodcut';
+    const load = vi.fn(async (file) => image(file));
+    const { page, doc } = await make({ load });
+    displayState.initialStyle = 'color';
+    expect(load).not.toHaveBeenCalled();
+    expect(page.images).toEqual([]);
+    expect(letters(doc)).toHaveLength(8);
+    expect(page.xhtml).toContain('Levavi oculos');
+  });
+
+  it('are left out with the setting off', async () => {
+    const { page, doc } = await make({ dropCaps: false });
+    expect(page.images).toEqual([]);
+    expect(doc.querySelector('img, .initial, .pictured, .opening')).toBeNull();
+    expect(page.xhtml).toContain('Levavi oculos');
+  });
+
+  it('are in the book once each, with black letters in black and white', async () => {
+    const { page } = await make({ blackInitials: true });
+    const book = (options) =>
+      unzipSync(
+        buildEpub({
+          title: 'T',
+          offices: ['Morning Prayer'],
+          pages: [page, { ...page, id: 'again', href: 'text/again.xhtml' }],
+          ...options,
+        })
+      );
+    const files = book({ blackInitials: true });
+    // Kindle moves a float with a top margin down a line.
+    expect(strFromU8(files['OEBPS/style.css'])).toMatch(
+      /\.picture-initial \{[^}]*margin: 0 [^}]*padding-top: 0\.3em/
+    );
+    expect(Object.keys(files).filter((name) => /images/.test(name))).toEqual(
+      ENGRAVED.map((file) => `OEBPS/${image(file).href}`)
+    );
+    const opf = strFromU8(files['OEBPS/content.opf']);
+    expect(opf.match(/media-type="image\/jpeg"/g)).toHaveLength(6);
+    expect(opf).toContain(
+      `<item id="image-1" href="${image(ENGRAVED[0]).href}" media-type="image/jpeg"/>`
+    );
+    const black = 'span.initial { color: inherit; }';
+    expect(strFromU8(files['OEBPS/style.css'])).toContain(black);
+    expect(strFromU8(book()['OEBPS/style.css'])).not.toContain(black);
+  });
+
+  describe('with the argumenta', () => {
+    const argumentum = (doc) => doc.querySelectorAll('p.argumentum');
+
+    it('has each under its psalm’s title, linked to the book', async () => {
+      const { page, doc } = await make({ dropCaps: false, argumenta: true });
+      // One for each psalm, and none for the canticle or the prayers
+      expect(argumentum(doc)).toHaveLength(2);
+      const [first] = argumentum(doc);
+      expect(first.previousElementSibling.textContent).toBe('Levavi oculos');
+      expect(first.textContent).toMatch(/^\S.+ \(\w[\w ]+\)$/);
+      expect(first.querySelector('a').getAttribute('href')).toMatch(
+        /^https:\/\/www\.ecatholic2000\.com\/neale\/untitled-\d+\.shtml$/
+      );
+      // Names are in small capitals, not in capitals as in the data.
+      expect(first.textContent).not.toMatch(/CHRIST|LORD|GOD/);
+      expect(page.xhtml).toContain('class="small-caps"');
+    });
+
+    it('has them beside a painted letter, under the title', async () => {
+      const { doc } = await make({ argumenta: true });
+      const [psalm, section] = doc.querySelectorAll('.pictured');
+      for (const block of [psalm, section]) {
+        expect(block.children[1].localName).toBe('h3');
+        expect(block.children[2].className).toBe('argumentum');
+      }
+    });
+
+    it.each([
+      ['a woodcut', { load: async () => null, blackInitials: true }],
+      ['an engraving', { blackInitials: true }],
+    ])('keeps them on one page with %s and the title', async (_, options) => {
+      const { doc } = await make({ ...options, argumenta: true });
+      const [first] = argumentum(doc);
+      const block = first.closest('.opening');
+      expect([...block.children].map(({ localName }) => localName)).toEqual(
+        expect.arrayContaining(['h2', 'h3', 'p'])
+      );
+      expect(block.textContent).toContain('will lift up my eyes');
+    });
+
+    it('leaves them out with the setting off', async () => {
+      const { doc } = await make();
+      expect(argumentum(doc)).toHaveLength(0);
+    });
+  });
+});
+
 describe('my intercessions in the e-book', () => {
   const PRAYERS = {
     calendar_day: { primary_feast: 'Thomas the Apostle' },
@@ -1083,6 +1616,34 @@ describe('my intercessions in the e-book', () => {
       /^The Officiant may invite/
     );
     expect(section.nextElementSibling.textContent).toBe('A Prayer for Mission');
+  });
+
+  it('has the cycles of prayer that are on above the list, or without one', () => {
+    const cycles = { acnaCycle: true, dioceseCycle: 'fort-worth' };
+    const boxes = (date, options) =>
+      [
+        ...parseXhtml(
+          officePage({ ...monday, date }, PRAYERS, 'en', options).xhtml
+        ).querySelectorAll('.my-intercessions'),
+      ].map((box) =>
+        [...box.querySelectorAll('h3, p')].map((child) => child.textContent)
+      );
+    const both = boxes(monday.date, { intercessions: LIST, cycles });
+    expect(both.map(([title]) => title)).toEqual([
+      'ACNA Cycle of Prayer',
+      'Diocese of Fort Worth Cycle of Prayer',
+      'My intercessions',
+    ]);
+    expect(both[0][1]).toMatch(
+      /this week, we pray for the Diocese of All Saints/
+    );
+    expect(both[0][2]).toMatch(/^Almighty Father/);
+    expect(both[1][1]).toMatch(/today, we pray for St\. Alban, Hubbard/);
+    expect(both[1][2]).toContain('Bless our Bishop Ryan');
+    const { acnaCycle } = cycles;
+    expect(boxes(monday.date, { cycles: { acnaCycle } })).toHaveLength(1);
+    // Outside the published cycles
+    expect(boxes(new Date(2030, 0, 7), { cycles })).toEqual([]);
   });
 
   it('keeps items chosen for another office to that office', () => {

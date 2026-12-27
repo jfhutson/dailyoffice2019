@@ -120,26 +120,13 @@
       />
     </section>
 
-    <section class="display-row display-row--inline">
-      <div class="display-row__copy">
-        <h3 class="display-row__label">Initials</h3>
-        <p class="display-row__hint">
-          Open each psalm, canticle, reading and prayer with a large initial, as
-          in old prayer books: letters painted in a medieval psalter, woodcuts,
-          and red capitals.
-        </p>
-      </div>
-      <UiSwitch
-        :model-value="state.dropCaps"
-        label="Open psalms, readings and prayers with initials"
-        @update:model-value="setDropCaps"
-      />
-    </section>
+    <InitialsSettings />
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
+import InitialsSettings from '@/components/InitialsSettings.vue';
 import TextSizeControl from '@/components/TextSizeControl.vue';
 import {
   DEFAULT_FONT_SIZE,
@@ -149,7 +136,6 @@ import {
   displayState as state,
   fontSizePercent,
   setChantMode,
-  setDropCaps,
   setVerseNumbers,
   setFontSize,
   setReadingFont,

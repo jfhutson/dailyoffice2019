@@ -132,6 +132,7 @@ describe('the tabs of the Settings page', () => {
     ]);
     await tab(wrapper, 'Prayers').trigger('click');
     expect(titles(wrapper)).toEqual([
+      'Hours of Prayer',
       'Sign of the Cross',
       'Office Hymns',
       'family-creed at Family Prayer',
@@ -151,7 +152,9 @@ describe('the tabs of the Settings page', () => {
 
   it('offers the places for the sign of the cross once it is on', async () => {
     const { wrapper } = await mountSettings('prayers');
-    const row = wrapper.find('.setting-row');
+    const row = wrapper
+      .findAll('.setting-row')
+      .find((each) => each.text().includes('Sign of the Cross'));
     await row.find('button').trigger('click');
     expect(row.find('.cross-places').exists()).toBe(false);
     await row.find('input[value="on"]').trigger('change');
@@ -253,7 +256,11 @@ describe('the tabs of the Settings page', () => {
       'family-creed at Family Prayer',
     ]);
     await show('Daily Office');
-    expect(titles(wrapper)).toEqual(['Sign of the Cross', 'Office Hymns']);
+    expect(titles(wrapper)).toEqual([
+      'Hours of Prayer',
+      'Sign of the Cross',
+      'Office Hymns',
+    ]);
     await tab(wrapper, 'Readings').trigger('click');
     expect(titles(wrapper)).toEqual([
       'psalter',
@@ -293,6 +300,16 @@ describe('the tabs of the Settings page', () => {
       'Readings (1)'
     );
   });
+
+  it.each(['initials', 'black and white', 'painted', 'woodcuts'])(
+    'finds the choice of initials by "%s"',
+    async (words) => {
+      const { wrapper } = await mountSettings('prayers');
+      expect(wrapper.find('[aria-label="Show initials"]').exists()).toBe(false);
+      await wrapper.find('#settings-search').setValue(words);
+      expect(wrapper.find('[aria-label="Show initials"]').exists()).toBe(true);
+    }
+  );
 });
 
 describe('the Display settings', () => {

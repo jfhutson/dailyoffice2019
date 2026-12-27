@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { displayState } from '@/helpers/displayPreferences';
 import {
+  keepRoomBesideInitials,
   makeRoomBesideInitials,
   markDropCap,
   officeDropCapLines,
@@ -608,23 +610,125 @@ describe('makeRoomBesideInitials', () => {
     expect(third.style.paddingInlineStart).toBe('35px');
   });
 
-  it('keeps the halves of a verse together where a painted initial ends', () => {
-    const verse = (left, second) =>
-      `<p class="hangingIndent" data-left="${left}">I will lift up my eyes *</p>` +
-      `<p class="indent" data-left="${second}">from whence comes my help?</p>`;
-    const root = parse(
-      `<div class="beside-initial">${verse(100, 100)}${verse(100, 0)}${verse(0, 0)}</div>`
-    );
-    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
-      function () {
-        return { left: Number(this.dataset.left) };
-      }
-    );
-    makeRoomBesideInitials(root);
-    const paddings = [...root.querySelectorAll('.indent')].map(
-      (half) => half.style.paddingInlineStart
-    );
-    expect(paddings).toEqual(['', '100px', '']);
+  describe('beside a painted initial', () => {
+    // Verses whose lines are at the left edges given (data-lines), a line being
+    // 20px high, with a hanging indent of 10px. `onceMoved(half)` gives the
+    // lines of a second half that has been moved under the first.
+    function verses(html, onceMoved = (half) => half.dataset.lines) {
+      const root = parse(`<div class="beside-initial">${html}</div>`);
+      const lines = (paragraph) =>
+        (paragraph.style.paddingInlineStart
+          ? onceMoved(paragraph)
+          : paragraph.dataset.lines
+        )
+          .split(' ')
+          .map(Number);
+      const top = (paragraph) =>
+        Number(
+          (paragraph.style.paddingInlineStart && paragraph.dataset.moved) ||
+            paragraph.dataset.top ||
+            0
+        );
+      const boxes = (paragraph) =>
+        lines(paragraph).map((left, index) => ({
+          left,
+          width: 50,
+          top: top(paragraph) + index * 20,
+          bottom: top(paragraph) + index * 20 + 20,
+        }));
+      const paragraphOf = (range) => {
+        const node = range.startContainer;
+        return (node.closest ? node : node.parentElement).closest('p');
+      };
+      window.Range.prototype.getClientRects = function () {
+        return boxes(paragraphOf(this));
+      };
+      window.Range.prototype.getBoundingClientRect = function () {
+        return boxes(paragraphOf(this))[0];
+      };
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+        function () {
+          return { top: top(this), height: 20 * lines(this).length };
+        }
+      );
+      const real = window.getComputedStyle;
+      vi.spyOn(window, 'getComputedStyle').mockImplementation((el) => ({
+        ...real(el),
+        lineHeight: '20px',
+        textIndent: el.matches('.hangingIndent') ? '-10px' : '0px',
+      }));
+      return root;
+    }
+    const verse = (first, second, more = '') =>
+      `<p class="hangingIndent" data-lines="${first}">I will lift up my eyes *</p>` +
+      `<p class="indent" data-lines="${second}" ${more}>from whence comes my help?</p>`;
+    const paddings = (root) =>
+      [...root.querySelectorAll('.indent')].map(
+        (half) => half.style.paddingInlineStart
+      );
+
+    it('keeps a second half of one line under the first where it ends', () => {
+      const root = verses(verse(90, 100) + verse(90, 10) + verse(0, 10));
+      makeRoomBesideInitials(root);
+      // To where the first half's further lines would begin
+      expect(paddings(root)).toEqual(['', '90px', '']);
+      // Measured again, it must not still be moving from the old padding.
+      const [, moved] = root.querySelectorAll('.indent');
+      expect(moved.style.getPropertyValue('transition-property')).toBe('none');
+    });
+
+    it('lets a longer one go on below it, without a blank there', () => {
+      const root = verses(verse(90, '10 10'));
+      makeRoomBesideInitials(root);
+      expect(paddings(root)).toEqual(['']);
+    });
+
+    it('lets one that would take a second line there go on below it', () => {
+      const root = verses(verse(90, 10), () => '100 100');
+      makeRoomBesideInitials(root);
+      expect(paddings(root)).toEqual(['']);
+    });
+
+    it('leaves the second half alone when the first ends below it', () => {
+      const root = verses(verse('90 10', 10));
+      makeRoomBesideInitials(root);
+      expect(paddings(root)).toEqual(['']);
+    });
+
+    it('starts the next page of a book from the margin', () => {
+      const root = verses(verse(90, 10, 'data-top="640" data-moved="-600"'));
+      makeRoomBesideInitials(root);
+      expect(paddings(root)).toEqual(['']);
+    });
+  });
+
+  it("loads the initials' typefaces only for those who use them", () => {
+    const load = vi.fn(() => Promise.resolve([]));
+    const fonts = Object.getOwnPropertyDescriptor(document, 'fonts');
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { ready: Promise.resolve(), load },
+    });
+    try {
+      keepRoomBesideInitials(layout()).stop();
+      expect(load).not.toHaveBeenCalled();
+      displayState.dropCaps = true;
+      vi.restoreAllMocks();
+      keepRoomBesideInitials(layout()).stop();
+      expect(load.mock.calls).toEqual([['1em "Painted Letters"']]);
+      load.mockClear();
+      displayState.initialStyle = 'woodcut';
+      keepRoomBesideInitials(layout()).stop();
+      expect(load.mock.calls).toEqual([
+        ['1em "Junicode Lombardic"'],
+        ['1em "Shaw Woodcut"'],
+      ]);
+    } finally {
+      displayState.dropCaps = false;
+      displayState.initialStyle = 'color';
+      if (fonts) Object.defineProperty(document, 'fonts', fonts);
+      else delete document.fonts;
+    }
   });
 
   it('undoes its room when the initial is floated instead', () => {

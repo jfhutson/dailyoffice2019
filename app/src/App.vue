@@ -32,7 +32,10 @@ import {
   migratedLectionarySettings,
   withLectionarySettings,
 } from '@/helpers/lectionary1979Fallback';
-import { withExamenSetting } from '@/helpers/dailyExamenFallback';
+import {
+  withExamenConfessionSettings,
+  withExamenSetting,
+} from '@/helpers/dailyExamenFallback';
 import { withHistoricLectionarySettings } from '@/helpers/historicLectionariesFallback';
 import {
   migratedCustomarySettings,
@@ -161,14 +164,16 @@ export default {
       // helpers/additionalReadingsFallback.js, helpers/gloriaPatriFallback.js).
       await this.$store.commit(
         'saveAvailableSettings',
-        withMoreCustomarySettings(
-          withGloriaPatriSetting(
-            withAdditionalReadingsSettings(
-              withCustomarySettings(
-                withExamenSetting(
-                  withHistoricLectionarySettings(
-                    withLectionarySettings(
-                      withBiographyLinksOption(settingsData.data)
+        withExamenConfessionSettings(
+          withMoreCustomarySettings(
+            withGloriaPatriSetting(
+              withAdditionalReadingsSettings(
+                withCustomarySettings(
+                  withExamenSetting(
+                    withHistoricLectionarySettings(
+                      withLectionarySettings(
+                        withBiographyLinksOption(settingsData.data)
+                      )
                     )
                   )
                 )
