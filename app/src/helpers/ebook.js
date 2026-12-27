@@ -45,6 +45,8 @@ import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
 import { saintPortraits } from '@/helpers/saintPortrait';
 import { readingFaceCss } from '@/helpers/ebookFonts';
+import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
+import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessionsPlace } from '@/helpers/intercessions';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
@@ -635,8 +637,7 @@ export function setInitial(doc, p) {
   let cross = null;
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node.parentElement?.closest('.who, sup')) continue;
-    // A sign of the cross before the first word stands before the initial
-    // (floated beside it in a paragraph, as in the app's book.css).
+    // A sign of the cross before the first word stands before the initial.
     if (node.parentElement?.closest('.cross')) {
       cross = node.parentElement.closest('.cross');
       continue;
@@ -659,13 +660,16 @@ export function setInitial(doc, p) {
       text: rest.data,
     });
     rest.replaceWith(initial);
+    const crossed = cross?.getAttribute('class') === 'cross leading';
+    // After a cross, a Lombardic capital is raised, as in the preces: Kindle
+    // leaves wide gaps around two floats side by side.
+    if (crossed && !opensWith('woodcut')) {
+      initial.setAttribute('class', 'initial raised');
+    }
     // Before a woodcut, the cross and the initial float as one, the cross
     // raised to the block's middle: as two floats side by side, e-readers
     // set the block lower than the first line.
-    if (
-      opensWith('woodcut') &&
-      cross?.getAttribute('class') === 'cross leading'
-    ) {
+    if (crossed && opensWith('woodcut')) {
       const set = el(doc, 'span', { className: 'initial-set' });
       initial.replaceWith(set);
       set.append(cross, initial);
@@ -867,14 +871,17 @@ export function appendLines(
     myIntercessions = [],
     // Link to the Occasional Prayers at the back of the book, above them.
     occasionalPrayers = false,
+    // The cycles of prayer to pray above the list (cyclesFor).
+    cycles = [],
   } = {}
 ) {
   const place =
-    occasionalPrayers || myIntercessions.length
+    occasionalPrayers || cycles.length || myIntercessions.length
       ? intercessionsPlace(modules)
       : { module: -1, line: -1 };
   const appendIntercessions = () => {
     if (occasionalPrayers) appendOccasionalPrayersLink(doc, body);
+    cycles.forEach((cycle) => appendCycle(doc, body, cycle));
     if (myIntercessions.length) {
       appendMyIntercessions(doc, body, myIntercessions);
     }
@@ -1006,6 +1013,33 @@ function appendOccasionalPrayersLink(doc, body) {
   link.setAttribute('href', OCCASIONAL_PRAYERS_FILE);
   p.append(link);
   body.append(p);
+}
+
+/*
+  The cycles of prayer turned on in the reader's `intercessions`, for `date`, in
+  the order of MyIntercessions.vue: the ACNA's, then a diocese's. A day that a
+  cycle doesn't cover goes without it.
+*/
+function cyclesFor({ acnaCycle, dioceseCycle }, date) {
+  const bidding = acnaCycle ? acnaCycleFor(date) : null;
+  return [
+    bidding && {
+      title: 'ACNA Cycle of Prayer',
+      bidding,
+      prayer: ACNA_CYCLE_PRAYER,
+    },
+    dioceseCycleFor(dioceseCycle, date),
+  ].filter(Boolean);
+}
+
+function appendCycle(doc, body, { title, bidding, prayer }) {
+  const section = el(doc, 'section', { className: 'my-intercessions' });
+  section.append(
+    el(doc, 'h3', { text: title }),
+    el(doc, 'p', { text: bidding }),
+    el(doc, 'p', { text: prayer })
+  );
+  body.append(section);
 }
 
 // The reader's own intercessions, as MyIntercessions.vue shows them.
@@ -1177,6 +1211,9 @@ export function officePage(
     intercessions = null,
     // Whether the book ends with the Occasional Prayers, to link to them.
     occasionalPrayers = false,
+    // The cycles of prayer that are on: { acnaCycle, dioceseCycle }, as in the
+    // reader's list.
+    cycles = {},
   } = {}
 ) {
   const card = data?.calendar_day || {};
@@ -1213,6 +1250,7 @@ export function officePage(
       ? dueOn(intercessions, item.date, item.key)
       : [],
     occasionalPrayers,
+    cycles: cyclesFor(cycles, item.date),
   });
   return {
     id: `${isoDate(item.date)}-${item.serviceType}-${item.office}`.replace(
@@ -1406,7 +1444,7 @@ p.drop-cap::first-line { font-variant: small-caps; }
 span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
 /* The initial that opens the preces is raised: it stands on the line and rises
    above it (line-height 0), so a one-line versicle keeps its response close. */
-p.versicle span.initial { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
+p.versicle span.initial, span.initial.raised { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
 /* A versicle that opens the preces sets its words in small capitals, but
    not its speaker: on Kindle, ::first-line and the initials' font reach the
    "Officiant" label and garble it. */
@@ -1415,8 +1453,8 @@ p.versicle.drop-cap span, p.versicle.drop-cap strong { font-variant: small-caps;
 p.versicle span.who { font-family: serif; font-variant: normal; font-weight: normal; }
 .drop-cap-number { display: none; }
 span.cross { color: #a3201d; font-weight: normal; font-style: normal; font-variant: normal; }
-/* A cross before an initial is centered on the initial's height. */
-p.drop-cap span.cross.leading { float: left; margin: 0.3em 0.25em 0 0; }
+/* A cross before an initial, which is raised after it (setInitial). */
+span.cross.leading { margin: 0 0.15em 0 0; }
 .day-saints { margin: 0 0 1.4em; padding-bottom: 0.8em; border-bottom: 1px solid #999; }
 .day-saints .saint { margin: 0 0 1em; text-align: center; page-break-inside: avoid; }
 .saint-pictures { text-align: center; }
@@ -1429,10 +1467,10 @@ p.drop-cap span.cross.leading { float: left; margin: 0.3em 0.25em 0 0; }
 p.saint-name { font-variant: small-caps; letter-spacing: 0.05em; margin: 0.2em 0 0; }
 p.saint-note { font-size: 0.85em; margin: 0.2em 1em 0; }
 p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
-.my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; page-break-inside: avoid; }
+.my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; }
 .my-intercessions h3 { margin: 0 0 0.3em; text-align: left; font-style: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #a3201d; }
 .my-intercessions ul { list-style-type: none; margin: 0; padding: 0; }
-.my-intercessions li { margin: 0 0 0.3em; }
+.my-intercessions li { margin: 0 0 0.3em; page-break-inside: avoid; }
 .my-intercessions .name { font-weight: bold; }
 .my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
 p.occasional-prayers-link { margin: 0.6em 0; }
@@ -1458,7 +1496,7 @@ p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; 
    hangs back into it. */
 .pictured { margin-top: 0.4em; }
 /* A cross before a picture stands at its middle. */
-.pictured > span.cross.leading { float: left; margin: 2.8em 0.25em 0 0; }
+.pictured > span.cross.leading { float: left; margin: 0 0.25em 0 0; padding-top: 2.8em; }
 .pictured-canticle { margin-top: 1.6em; }
 .pictured-verses .picture-initial { margin-right: 1.8em; }
 .pictured-verses p, .pictured-verses p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
