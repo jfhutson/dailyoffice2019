@@ -54,7 +54,7 @@ Still to be cut out of `reading-length` as a small branch: when the Sunday lesso
 
 | Branch | What it does | Needs first | Test site | State |
 |---|---|---|---|---|
-| [`daily-examen`](https://github.com/jfhutson/dailyoffice2019/compare/master...daily-examen) | A Daily Examen in place of the Confession at Evening Prayer or Compline |  | Yes | Ready |
+| [`daily-examen`](https://github.com/jfhutson/dailyoffice2019/compare/master...daily-examen) | A Daily Examen at Evening Prayer or Compline, before the Confession or, by choice at each office, in its place |  | Yes, but not yet the choice to keep the Confession (`daily-examen-test-site`) | Ready, tested on December 26 |
 | [`patristic-readings`](https://github.com/jfhutson/dailyoffice2019/compare/daily-examen...patristic-readings) | Readings from the Fathers, the Rule of St. Benedict and others beside Scripture ([issue 30](https://github.com/blocher/dailyoffice2019/issues/30)) | `daily-examen` | Yes | Ready |
 | [`gloria-patri`](https://github.com/jfhutson/dailyoffice2019/compare/master...gloria-patri) | The Gloria Patri after each psalm, by choice |  | Yes | Ready |
 | [`aelfric-customary`](https://github.com/jfhutson/dailyoffice2019/compare/gloria-patri...aelfric-customary) | The Saint Aelfric Customary as an option for every office | `gloria-patri` | Yes | To finish: a test still expects 16 audio variants and there are now 15; [fork issue 19](https://github.com/jfhutson/dailyoffice2019/issues/19) lists parts not yet added; overlaps [#346](https://github.com/blocher/dailyoffice2019/pull/346), [#356](https://github.com/blocher/dailyoffice2019/pull/356) |
