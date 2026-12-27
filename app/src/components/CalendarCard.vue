@@ -10,7 +10,7 @@
       <span
         class="swatch office-title__swatch"
         :class="`swatch--${color}`"
-        :title="`Liturgical color: ${color}`"
+        :title="`Liturgical color: ${colorNames}`"
       />
       <span v-html="feast" />
     </p>
@@ -31,6 +31,7 @@
 
 <script>
 import Commemoration from '@/components/Commemoration.vue';
+import { colorsForFeast, describeColors } from '@/helpers/liturgicalColors';
 
 const DAILY_OFFICES = {
   morning_prayer: 'Daily Morning Prayer',
@@ -80,6 +81,15 @@ export default {
         ? this.card.primary_evening_color
         : this.card.primary_color;
       return (value || 'green').toLowerCase();
+    },
+    // The day's color with its alternates: "purple or red".
+    colorNames() {
+      const commemorations = this.isEvening
+        ? this.card?.evening_commemorations
+        : this.card?.commemorations;
+      return describeColors(
+        colorsForFeast(this.feast, this.color, commemorations)
+      );
     },
     // Other observances of the day, skipping the one already named as the
     // day's feast.

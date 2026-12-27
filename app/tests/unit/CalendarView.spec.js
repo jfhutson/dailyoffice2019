@@ -237,6 +237,49 @@ describe('Calendar view', () => {
     expect(links).toContain('/day/2026/10/1/');
   });
 
+  it('names every color of the chosen day, not a lesser saint’s', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 2, 1));
+    getItemMock.mockResolvedValue(null);
+    const advent = {
+      date: '2026-12-01',
+      season: { name: 'Advent', colors: ['purple', 'blue'] },
+      fast: { fast_day: 0 },
+      primary_feast: 'Tuesday after the First Sunday in Advent',
+      primary_color: 'purple',
+      major_feast: null,
+      major_or_minor_feast: 'Charles de Foucauld',
+      commemorations: [
+        {
+          name: 'Tuesday after the First Sunday in Advent',
+          rank: { name: 'FERIA' },
+          colors: ['purple', 'blue'],
+        },
+        {
+          uuid: 'charles',
+          name: 'Charles de Foucauld',
+          rank: { name: 'COMMEMORATION_ECUMENICAL' },
+          colors: ['white'],
+        },
+      ],
+    };
+    const wrapper = mountCalendar({ params: { year: '2026', month: '12' } }, [
+      advent,
+    ]);
+    await flushPromises();
+    await wrapper.vm.setIncludeMinorFeasts(true);
+
+    const swatch = wrapper.find('.day-detail__feast .swatch');
+    expect(swatch.classes()).toContain('swatch--purple');
+    expect(swatch.attributes('title')).toBe('Liturgical color: purple or blue');
+    expect(wrapper.find('.day-detail__season').text()).toContain(
+      'purple or blue'
+    );
+    expect(wrapper.find('.day-detail__also .swatch').classes()).toContain(
+      'swatch--white'
+    );
+  });
+
   it('starts on today in the current month', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 9, 19, 9));

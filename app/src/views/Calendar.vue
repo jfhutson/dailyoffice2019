@@ -138,12 +138,15 @@
           <span
             class="swatch day-detail__swatch"
             :class="`swatch--${selectedColor}`"
-            :title="`Liturgical color: ${selectedColor}`"
+            :title="`Liturgical color: ${selectedColorNames}`"
           />
           <span v-html="selectedDay.primary_feast" />
         </h2>
         <p v-if="selectedDay.season" class="day-detail__season">
           {{ selectedDay.season.name }}
+          <span aria-hidden="true">· </span>
+          <span class="visually-hidden">Liturgical color:</span>
+          {{ selectedColorNames }}
         </p>
 
         <ul v-if="selectedCommemorations.length" class="day-detail__also">
@@ -206,6 +209,7 @@ import Loading from '@/components/Loading.vue';
 import { getCalendarWizardDefaultScope } from '@/helpers/calendarSubscription';
 import { DynamicStorage } from '@/helpers/storage';
 import { SessionStore } from '@/helpers/sessionStore';
+import { colorsForFeast, describeColors } from '@/helpers/liturgicalColors';
 
 // 'all' (the default) or 'major'.
 const FEAST_FILTER_KEY = 'calendarFeastFilter';
@@ -378,11 +382,24 @@ export default {
         day: 'numeric',
       });
     },
+    // The color of the feast in the heading, as in the office. The day's cell
+    // may show a lesser commemoration's instead, when it names that.
     selectedColor() {
       return (
-        normalizeColor(this.getColorForDate(this.selectedKey)) ||
         normalizeColor(this.selectedDay?.primary_color) ||
+        normalizeColor(this.getColorForDate(this.selectedKey)) ||
         'green'
+      );
+    },
+    // The day's color with its alternates: "purple or red".
+    selectedColorNames() {
+      const day = this.selectedDay;
+      return describeColors(
+        colorsForFeast(
+          day?.primary_feast,
+          this.selectedColor,
+          day?.commemorations
+        )
       );
     },
     // Other observances of the day, skipping ferias and the day's title.
