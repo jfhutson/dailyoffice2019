@@ -51,7 +51,6 @@ from office import (
 )
 from office.additional_readings import (
     christian_year_poem,
-    comment_on_lesson,
     homily_on_lesson,
     readings_at,
     rule_of_benedict_for,
@@ -1676,10 +1675,10 @@ class EPThirdReading(ReadingModule):
         return None
 
 
-class PatristicReading(Module):
-    """A Church Father's comment on the lesson just read, when that lesson is from a Gospel."""
+class MatinsHomily(Module):
+    """The homily read at Matins with the lesson just read, when that lesson is from a Gospel."""
 
-    name = "Reading from the Fathers"
+    name = "Homily on the Gospel"
 
     def __init__(self, office, lesson):
         super().__init__(office)
@@ -1689,23 +1688,6 @@ class PatristicReading(Module):
     def passage(self):
         lines = self.lesson.json["lines"] or []
         return next((line["content"] for line in lines if line["line_type"] == "subheading"), "")
-
-    def get_lines(self):
-        comment = comment_on_lesson(self.passage, self.office.date.date.year)
-        if not comment:
-            return None
-        return [
-            Line(f"A Reading from {comment['father']}", "subheading"),
-            Line(f"A reading from {comment['father']}.", "speaker"),
-            Line(comment["text"], "reader"),
-            Line(f"On {comment['citation']}, from the Catena Aurea", "citation", source_url=comment["source_url"]),
-        ]
-
-
-class MatinsHomily(PatristicReading):
-    """The homily read at Matins with the lesson just read, when that lesson is from a Gospel."""
-
-    name = "Homily on the Gospel"
 
     def get_lines(self):
         homily = homily_on_lesson(self.passage, self.office.date.date.year)
@@ -1722,16 +1704,16 @@ class MatinsHomily(PatristicReading):
 
 
 class ChristianYear(Module):
-    """John Keble's poem for a Sunday or holy day."""
+    """John Keble's poem for the Sunday or holy day kept."""
 
-    name = "Poems by John Keble"
+    name = "Poem from the Christian Year"
 
     def get_lines(self):
-        poem = christian_year_poem(self.office.date.date)
+        poem = christian_year_poem(self.office.date.date, self.office.date.primary.name)
         if not poem:
             return None
         lines = [
-            Line("Poems by John Keble", "heading"),
+            Line("Poem from the <em>Christian Year</em>", "heading"),
             Line(poem["day"], "subheading"),
             Line(poem["epigraph"], "reader"),
         ]
@@ -1763,15 +1745,12 @@ class RuleOfBenedict(Module):
 def with_additional_readings(office, modules):
     """Add the readings from outside Scripture that the reader has chosen, if any."""
     chosen = readings_at(office.settings, office.name.lower().replace(" ", "_"))
-    on_lessons = [
-        cls for source, cls in (("fathers", PatristicReading), ("homilies", MatinsHomily)) if source in chosen
-    ]
-    if on_lessons:
+    if "homilies" in chosen:
         lessons = (MPFirstReading, EPFirstReading, MPSecondReading, EPSecondReading, MPThirdReading, EPThirdReading)
         modules = [
             added
             for module in modules
-            for added in [module] + [cls(office, module) for cls in on_lessons if isinstance(module, lessons)]
+            for added in ([module, MatinsHomily(office, module)] if isinstance(module, lessons) else [module])
         ]
     if "rule" in chosen:
         modules = modules + [RuleOfBenedict(office)]
@@ -5578,8 +5557,6 @@ SETTING_UI_METADATA = {
         "ui_keywords": [
             "patristic",
             "church fathers",
-            "catena aurea",
-            "commentary",
             "homily",
             "gospel",
             "matins",
@@ -5591,11 +5568,6 @@ SETTING_UI_METADATA = {
             "oblate",
             "monastic",
         ],
-    },
-    "matins_homilies_office": {
-        "ui_category": "Readings",
-        "ui_priority": 226,
-        "ui_keywords": ["homily", "matins", "breviary"],
     },
     "christian_year_office": {
         "ui_category": "Readings",

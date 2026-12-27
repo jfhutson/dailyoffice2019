@@ -220,6 +220,18 @@ describe('office pages', () => {
     expect(doc.body.textContent).not.toContain('audio only');
   });
 
+  it('sets the title of a book in a heading in italics', () => {
+    const content = 'Poem from the <em>Christian Year</em>';
+    const lines = [{ content, line_type: 'heading' }];
+    const page = officePage(
+      { ...MP, date: new Date(2026, 11, 27) },
+      { ...OFFICE, modules: [{ name: 'Poem', lines }] }
+    );
+    const heading = parseXhtml(page.xhtml).querySelector('h2');
+    expect(heading.textContent).toBe('Poem from the Christian Year');
+    expect(heading.querySelector('em').textContent).toBe('Christian Year');
+  });
+
   it('links a citation that has a source', () => {
     const source_url = 'https://isidore.co/aquinas/english/CALuke.htm#6';
     const lines = [
@@ -230,7 +242,7 @@ describe('office pages', () => {
       { ...MP, date: new Date(2026, 11, 21) },
       {
         ...OFFICE,
-        modules: [{ name: 'Reading from the Fathers', lines }],
+        modules: [{ name: 'Homily on the Gospel', lines }],
       }
     );
     const [linked, plain] = parseXhtml(page.xhtml).querySelectorAll(

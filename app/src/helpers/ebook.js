@@ -556,6 +556,17 @@ function verseNodes(doc, content) {
   ];
 }
 
+// A heading may have the title of a book in it, in italics.
+function headingNode(doc, content) {
+  const heading = el(doc, 'h2');
+  String(content || '')
+    .split(/<em>(.*?)<\/em>/)
+    .forEach((text, index) => {
+      if (text) heading.append(index % 2 ? el(doc, 'em', { text }) : text);
+    });
+  return heading;
+}
+
 const INDENTS = {
   hangingIndent: 'hanging-indent',
   'hanging-indent': 'hanging-indent',
@@ -950,7 +961,7 @@ export function appendLines(
         case 'audio':
           break;
         case 'heading':
-          if (!titled) into.append(el(doc, 'h2', { text: content }));
+          if (!titled) into.append(headingNode(doc, content));
           break;
         case 'subheading':
           if (titled && !line.section) break;

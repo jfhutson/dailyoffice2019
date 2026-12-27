@@ -5,7 +5,7 @@
     @click="followInternalLink"
   >
     <p v-if="nested" :id="`${baseId}-toggle`" class="setting-row__nested-title">
-      {{ setting.title }}
+      <span v-html="setting.title" />
       <span v-if="saved" class="setting-row__saved">
         <UiIcon name="check" /> Saved
       </span>
@@ -30,7 +30,7 @@
       @click="$emit('update:open', !open)"
     >
       <span class="setting-row__title">
-        {{ setting.title }}
+        <span v-html="setting.title" />
         <span
           v-if="isChanged"
           class="setting-row__changed"
@@ -50,7 +50,7 @@
           <span v-if="saved" key="saved" class="setting-row__saved">
             <UiIcon name="check" /> Saved
           </span>
-          <span v-else key="value">{{ currentLabel }}</span>
+          <span v-else key="value" v-html="currentLabel" />
         </Transition>
       </span>
       <UiIcon name="chevron-down" class="setting-row__chevron" />
@@ -92,7 +92,7 @@
         v-else
         class="setting-options"
         :role="multiple ? 'group' : 'radiogroup'"
-        :aria-label="setting.title"
+        :aria-label="plainText(setting.title)"
       >
         <template
           v-for="({ option, selected, next }, index) in choices"
@@ -118,7 +118,7 @@
             <span class="setting-option__mark" aria-hidden="true" />
             <span class="setting-option__text">
               <span class="setting-option__name">
-                {{ option.name }}
+                <span v-html="option.name" />
                 <span
                   v-if="index === 0 && !multiple"
                   class="setting-option__default"
@@ -176,6 +176,9 @@ const props = defineProps({
   unavailable: { type: Array, default: () => [] },
 });
 defineEmits(['update:open', 'change']);
+
+// Titles and names may have italics, for the title of a book.
+const plainText = (html) => String(html || '').replace(/<[^>]*>/g, '');
 
 const baseId = `setting-${useId()}`;
 const router = useRouter();
@@ -275,6 +278,10 @@ const isChanged = computed(
   font-style: italic;
   color: var(--ink-soft);
   text-align: right;
+}
+
+.setting-row__value :deep(em) {
+  font-style: normal;
 }
 
 @media (max-width: 479px) {

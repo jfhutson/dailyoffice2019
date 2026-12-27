@@ -1,9 +1,4 @@
-"""Optional readings from outside Scripture: the Church Fathers, John Keble and the Rule of St. Benedict.
-
-data/patristic_readings.json: comments on the Gospels from the Catena Aurea, compiled by St. Thomas Aquinas and
-translated at Oxford (1841-45, public domain). Each is one Father's words on the verses named, chosen so that nearly
-every Gospel lesson of the daily office lectionary has one. Only scanning errors, references in brackets, and opening
-or closing words that point outside the comment have been changed.
+"""Optional readings from outside Scripture: homilies of the Church Fathers, John Keble and the Rule of St. Benedict.
 
 data/matins_homilies.json: the homilies on the Gospel read at Matins in the Roman Breviary, in the Marquess of Bute's
 translation (1908, public domain), from Divinum Officium's transcription. Only homilies found in the 1908 book are
@@ -32,16 +27,12 @@ SPAN = re.compile(r"(?:(\d+):)?(\d+)[a-z]?(?:-(?:(\d+):)?(\d+)[a-z]?)?")
 END_OF_CHAPTER = 999
 # The portion for February 24 in leap years; in other years it is read with the one before it.
 LEAP_YEAR_PORTION = 54
-SOURCES = ("fathers", "homilies", "keble", "rule")
-# The setting with the office each source is read at. The comments of the Fathers follow a Gospel lesson at any office.
+SOURCES = ("homilies", "keble", "rule")
+# The setting with the office each source is read at. The homilies follow a Gospel lesson at any office.
 OFFICE_SETTINGS = {
-    "homilies": "matins_homilies_office",
     "keble": "christian_year_office",
     "rule": "rule_of_benedict_office",
 }
-ROMAN = (
-    "i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx xxi xxii xxiii xxiv xxv xxvi xxvii xxviii"
-)
 
 
 @lru_cache(maxsize=None)
@@ -87,52 +78,14 @@ def readings_at(settings, office):
     return [
         source
         for source in chosen_readings(settings)
-        if source not in OFFICE_SETTINGS
-        or (settings.get(OFFICE_SETTINGS[source]) or "morning_prayer") in (office, "both")
+        if source not in OFFICE_SETTINGS or (settings.get(OFFICE_SETTINGS[source]) or "morning_prayer") == office
     ]
-
-
-def gospel_source_url(book, chapter):
-    """Where the Catena Aurea's comments on a chapter of a Gospel can be read."""
-    if book in ("Matthew", "Mark"):
-        part = {"Matthew": "catena1/catena1.ii", "Mark": "catena2/catena2.iii"}[book]
-        return f"https://ccel.org/ccel/aquinas/{part}.{ROMAN.split()[chapter - 1]}.html"
-    return f"https://isidore.co/aquinas/english/CA{book}.htm#{chapter}"
 
 
 def rule_source_url(title):
     """Where a chapter of the Rule can be read, from its title: "Prologue" or "Chapter 7: On Humility"."""
     anchor = title.split(":")[0].lower().replace(" ", "-")
     return f"https://www.gutenberg.org/cache/epub/50040/pg50040-images.html#{anchor}"
-
-
-def comment_on_lesson(passage, year):
-    """A Father's comment on this lesson, or None when it is not from a Gospel or has no comment.
-
-    A comment on verses wholly within the lesson is preferred to one that only overlaps it. Where there are several,
-    they take turns by year.
-    """
-    book, spans = gospel_spans(passage)
-    within, overlapping = [], []
-    for comment in _load("patristic_readings.json") if book else []:
-        if comment["book"] != book:
-            continue
-        first, last = ((comment["chapter"], verse) for verse in comment["verses"])
-        if any(start <= first and last <= end for start, end in spans):
-            within.append(comment)
-        elif any(first <= end and start <= last for start, end in spans):
-            overlapping.append(comment)
-    choices = within or overlapping
-    if not choices:
-        return None
-    comment = choices[year % len(choices)]
-    first, last = comment["verses"]
-    verses = str(first) if first == last else f"{first}-{last}"
-    return {
-        **comment,
-        "citation": f"{book} {comment['chapter']}:{verses}",
-        "source_url": gospel_source_url(book, comment["chapter"]),
-    }
 
 
 def homily_on_lesson(passage, year):
@@ -170,7 +123,7 @@ ORDINALS = (
     "Fifteenth Sixteenth Seventeenth Eighteenth Nineteenth Twentieth Twenty-first Twenty-second Twenty-third "
     "Twenty-fourth Twenty-fifth"
 ).split()
-# Days counted from Easter which take the place of a holy day, and Sundays which give place to one.
+# Days counted from Easter: the great days, and the Sundays that stand among the numbered ones.
 GREAT_DAYS = {
     -46: "Ash Wednesday",
     -42: "First Sunday in Lent",
@@ -205,54 +158,59 @@ SUNDAYS = {
     35: "Fifth Sunday after Easter",
     42: "Sunday after Ascension",
 }
+# How the names of the feasts in our calendar start, without "The", with those of The Christian Year.
 HOLY_DAYS = {
-    (1, 1): "The Circumcision of Christ",
-    (1, 6): "The Epiphany",
-    (1, 25): "The Conversion of St. Paul",
-    (2, 2): "The Purification",
-    (2, 24): "St. Matthias’s Day",
-    (3, 25): "The Annunciation of the Blessed Virgin Mary",
-    (4, 25): "St. Mark’s Day",
-    (5, 1): "St. Philip and St. James’s Day",
-    (6, 11): "St. Barnabas’s Day",
-    (6, 24): "St. John Baptist’s Day",
-    (6, 29): "St. Peter’s Day",
-    (7, 25): "St. James’s Day",
-    (8, 24): "St. Bartholomew’s Day",
-    (9, 21): "St. Matthew’s Day",
-    (9, 29): "St. Michael and All Angels",
-    (10, 18): "St. Luke’s Day",
-    (10, 28): "St. Simon and St. Jude’s Day",
-    (11, 1): "All Saints’ Day",
-    (11, 30): "St. Andrew’s Day",
-    (12, 21): "St. Thomas’s Day",
-    (12, 25): "Christmas Day",
-    (12, 26): "St. Stephen’s Day",
-    (12, 27): "St. John’s Day",
-    (12, 28): "The Holy Innocents’ Day",
+    "Circumcision": "The Circumcision of Christ",
+    "Epiphany": "The Epiphany",
+    "Conversion of Paul": "The Conversion of St. Paul",
+    "Presentation": "The Purification",
+    "Matthias the Apostle": "St. Matthias’s Day",
+    "Annunciation": "The Annunciation of the Blessed Virgin Mary",
+    "Mark the Evangelist": "St. Mark’s Day",
+    "Philip and James": "St. Philip and St. James’s Day",
+    "Barnabas the Apostle": "St. Barnabas’s Day",
+    "Nativity of John the Baptist": "St. John Baptist’s Day",
+    "Peter and Paul": "St. Peter’s Day",
+    "James the Elder": "St. James’s Day",
+    "Bartholomew the Apostle": "St. Bartholomew’s Day",
+    "Matthew, Apostle": "St. Matthew’s Day",
+    "Holy Michael": "St. Michael and All Angels",
+    "Luke the Evangelist": "St. Luke’s Day",
+    "Simon and Jude": "St. Simon and St. Jude’s Day",
+    "All Saints": "All Saints’ Day",
+    "Andrew the Apostle": "St. Andrew’s Day",
+    "Thomas the Apostle": "St. Thomas’s Day",
+    "Nativity of our Lord": "Christmas Day",
+    "Stephen, Deacon": "St. Stephen’s Day",
+    "John, Apostle": "St. John’s Day",
+    "Holy Innocents": "The Holy Innocents’ Day",
 }
 
 
-def christian_year_day(date):
+def christian_year_day(date, feast=""):
     """The Sunday or holy day of the 1662 Prayer Book on a date, as The Christian Year names it, or None.
+
+    `feast` is the name of the observance kept on the date in our calendar. It decides between a Sunday and a holy
+    day, and moves a holy day's poem with the day when it is transferred. A feast without a poem leaves a Sunday its own.
 
     Sundays are counted after Trinity, a week behind those after Pentecost. A 26th takes the Sixth Sunday after
     Epiphany, as the 1662 rubric has it.
     """
+    feast = feast.lower().removeprefix("the ")
+    for start, day in HOLY_DAYS.items():
+        if feast.startswith(start.lower()):
+            return day
     from_easter = (date - easter(date.year)).days
     to_advent = (advent(date.year) - date).days
-    sunday = date.weekday() == 6
     if from_easter in GREAT_DAYS:
         return GREAT_DAYS[from_easter]
-    if sunday and to_advent <= 0 and date.month * 100 + date.day < 1225:
-        return "Advent Sunday" if to_advent == 0 else f"{ORDINALS[-to_advent // 7]} Sunday in Advent"
-    if (date.month, date.day) in HOLY_DAYS:
-        return HOLY_DAYS[(date.month, date.day)]
-    if not sunday:
+    if date.weekday() != 6:
         return None
+    if to_advent <= 0 and date.month * 100 + date.day < 1225:
+        return "Advent Sunday" if to_advent == 0 else f"{ORDINALS[-to_advent // 7]} Sunday in Advent"
     if from_easter in SUNDAYS:
         return SUNDAYS[from_easter]
-    if date.month == 12:
+    if date.month == 12 or (date.month, date.day) == (1, 1):
         return "First Sunday after Christmas"
     if from_easter < 0:
         after_epiphany = (date - datetime.date(date.year, 1, 6)).days
@@ -267,9 +225,9 @@ def christian_year_day(date):
     )
 
 
-def christian_year_poem(date):
-    """John Keble's poem for a date, or None when it is not a Sunday or holy day."""
-    day = christian_year_day(date)
+def christian_year_poem(date, feast=""):
+    """John Keble's poem for a date and the observance kept on it, or None when it is not a Sunday or holy day."""
+    day = christian_year_day(date, feast)
     poem = next((poem for poem in _load("christian_year.json") if poem["day"] == day), None)
     return poem and {**poem, "source_url": f"https://ccel.org/ccel/keble/year/year.{poem['page']}.html"}
 

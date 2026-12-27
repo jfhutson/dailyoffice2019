@@ -20,12 +20,11 @@ function panel(values, searchQuery = '') {
         setting(
           'additional_readings',
           'Additional Readings',
-          ['off', 'fathers', 'homilies', 'keble', 'rule', 'homilies-rule'],
+          ['off', 'homilies', 'keble', 'rule', 'homilies-rule'],
           1
         ),
-        setting('matins_homilies_office', 'Homilies office', OFFICES, 2),
-        setting('christian_year_office', 'Poems office', OFFICES, 3),
-        setting('rule_of_benedict_office', 'Rule office', OFFICES, 4),
+        setting('christian_year_office', 'Poems office', OFFICES, 2),
+        setting('rule_of_benedict_office', 'Rule office', OFFICES, 3),
       ],
       tab: 'readings',
       values,
@@ -42,11 +41,11 @@ describe('the office for each of the Additional Readings', () => {
     const wrapper = panel({ additional_readings: 'homilies-rule' });
     expect(wrapper.findAll('.setting-row')).toHaveLength(1);
     await wrapper.find('.setting-row__summary').trigger('click');
-    expect(nested(wrapper)).toEqual(['Homilies office', 'Rule office']);
+    expect(nested(wrapper)).toEqual(['Rule office']);
 
     await wrapper.setProps({ values: { additional_readings: 'keble' } });
     expect(nested(wrapper)).toEqual(['Poems office']);
-    await wrapper.setProps({ values: { additional_readings: 'fathers' } });
+    await wrapper.setProps({ values: { additional_readings: 'homilies' } });
     expect(nested(wrapper)).toEqual([]);
   });
 
@@ -56,14 +55,7 @@ describe('the office for each of the Additional Readings', () => {
     const shown = wrapper
       .findAll('.setting-row__nested-title, .is-multiple .setting-option__name')
       .map((each) => each.text());
-    expect(shown).toEqual([
-      'fathers',
-      'homilies',
-      'Homilies office',
-      'keble',
-      'rule',
-      'Rule office',
-    ]);
+    expect(shown).toEqual(['homilies', 'keble', 'rule', 'Rule office']);
   });
 
   it('is Morning Prayer by default, and changes only its own setting', async () => {

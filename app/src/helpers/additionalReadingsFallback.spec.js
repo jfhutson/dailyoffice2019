@@ -2,11 +2,9 @@
 // office/test_additional_readings.py.
 import { describe, expect, it } from 'vitest';
 import portions from '../../../site/office/data/rule_of_benedict.json';
-import comments from '../../../site/office/data/patristic_readings.json';
 import homilies from '../../../site/office/data/matins_homilies.json';
 import {
   christianYearDay,
-  commentOnLesson,
   gospelSpans,
   homilyOnLesson,
   migratedReadingsSettings,
@@ -53,28 +51,26 @@ describe('settings', () => {
       'psalter',
       'reading_headings',
       'additional_readings',
-      'matins_homilies_office',
       'christian_year_office',
       'rule_of_benedict_office',
       'grace',
     ]);
-    expect(settings.slice(2, 6).map((s) => s.setting_string_order)).toEqual([
-      4, 5, 6, 7,
+    expect(settings.slice(2, 5).map((s) => s.setting_string_order)).toEqual([
+      4, 5, 6,
     ]);
-    for (const { options } of settings.slice(3, 6)) {
+    for (const { options } of settings.slice(3, 5)) {
       expect(options[0].value).toBe('morning_prayer');
     }
     const [, , added] = settings;
     expect(added).toMatchObject({ site: 1, setting_string_order: 4 });
-    expect(added.options.slice(0, 5).map((o) => o.value)).toEqual([
+    expect(added.options.slice(0, 4).map((o) => o.value)).toEqual([
       'off',
-      'fathers',
       'homilies',
       'keble',
       'rule',
     ]);
-    expect(new Set(added.options.map((o) => o.abbreviation)).size).toBe(16);
-    expect(added.options.at(-1).value).toBe('fathers-homilies-keble-rule');
+    expect(new Set(added.options.map((o) => o.abbreviation)).size).toBe(8);
+    expect(added.options.at(-1).value).toBe('homilies-keble-rule');
   });
 
   it("leaves the server's own setting alone", () => {
@@ -96,7 +92,7 @@ describe('settings', () => {
       })
     ).toEqual({
       psalter: '60',
-      additional_readings: 'fathers-rule',
+      additional_readings: 'rule',
       rule_of_benedict_office: 'compline',
     });
     expect(
@@ -107,9 +103,23 @@ describe('settings', () => {
       })
     ).toEqual({ additional_readings: 'keble' });
   });
+
+  it.each([
+    ['fathers', 'off'],
+    ['fathers-homilies-keble', 'homilies-keble'],
+    ['homilies', 'homilies'],
+  ])('leaves out what %s no longer has', (additional_readings, now) => {
+    expect(
+      migratedReadingsSettings({
+        additional_readings,
+        matins_homilies_office: 'both',
+      })
+    ).toEqual({ additional_readings: now });
+    expect(migratedReadingsSettings({ additional_readings: now })).toBeNull();
+  });
 });
 
-describe('comments', () => {
+describe('Gospel lessons', () => {
   it.each([
     [
       'John 20',
@@ -179,14 +189,8 @@ describe('comments', () => {
 
   it('passes over other books', () => {
     for (const passage of ['1 John 4:7-21', 'I John 4', 'Acts 2', undefined]) {
-      expect(commentOnLesson(comments, passage, 2026)).toBeNull();
+      expect(homilyOnLesson(homilies, passage, 2026)).toBeNull();
     }
-  });
-
-  it('takes turns by year on a long lesson', () => {
-    const years = Array.from({ length: 10 }, (_, i) => 2026 + i);
-    const found = years.map((y) => commentOnLesson(comments, 'John 6', y).text);
-    expect(new Set(found).size).toBeGreaterThan(1);
   });
 });
 
@@ -222,6 +226,8 @@ describe('homilies and poems', () => {
   });
 
   it.each([
+    [[2026, 12, 27], 'First Sunday after Christmas'],
+    [[2023, 1, 1], 'First Sunday after Christmas'],
     [[2026, 11, 29], 'Advent Sunday'],
     [[2027, 1, 24], 'Septuagesima Sunday'],
     [[2027, 5, 30], 'First Sunday after Trinity'],
@@ -229,6 +235,18 @@ describe('homilies and poems', () => {
     [[2027, 6, 2], null],
   ])('names %s as %s', ([year, month, day], name) => {
     expect(christianYearDay(new Date(year, month - 1, day))).toBe(name);
+  });
+
+  it.each([
+    [[2026, 12, 28], 'John, Apostle and Evangelist', 'St. John’s Day'],
+    [
+      [2026, 6, 24],
+      'The Nativity of John the Baptist',
+      'St. John Baptist’s Day',
+    ],
+    [[2026, 7, 22], 'Mary Magdalene', null],
+  ])('on %s has the poem of %s', ([year, month, day], feast, name) => {
+    expect(christianYearDay(new Date(year, month - 1, day), feast)).toBe(name);
   });
 });
 
@@ -243,25 +261,55 @@ describe('the office', () => {
     ).toBeNull();
   });
 
-  it('has a comment and a homily after a Gospel lesson only', async () => {
-    const settings = context({ additional_readings: 'fathers-homilies' });
-    const gospel = await withAdditionalReadings(
-      office('Luke 6:12-19'),
-      settings
+  it('has a homily after a Gospel lesson only, at any office', async () => {
+    for (const name of ['morning_prayer', 'evening_prayer']) {
+      const settings = context(
+        { additional_readings: 'homilies' },
+        { office: name }
+      );
+      const gospel = await withAdditionalReadings(
+        office('Luke 6:12-19'),
+        settings
+      );
+      expect(names(gospel)).toEqual([
+        'Psalms',
+        'Second Reading',
+        'Homily on the Gospel',
+        'Dismissal',
+      ]);
+      const epistle = await withAdditionalReadings(
+        office('Romans 8'),
+        settings
+      );
+      expect(names(epistle)).toEqual(names(office('Romans 8')));
+    }
+  });
+
+  it('has the poem for the feast the reader keeps', async () => {
+    const poem = async (name) =>
+      (
+        await withAdditionalReadings(
+          office('Romans 8'),
+          context(
+            { additional_readings: 'keble' },
+            {
+              date: new Date(2026, 11, 27),
+              calendarDay: { commemorations: [{ name }] },
+            }
+          )
+        )
+      ).at(-1);
+    const sunday = await poem('The First Sunday of Christmas');
+    expect(sunday.lines[0].content).toBe(
+      'Poem from the <em>Christian Year</em>'
     );
-    expect(names(gospel)).toEqual([
-      'Psalms',
-      'Second Reading',
-      'Reading from the Fathers',
-      'Homily on the Gospel',
-      'Dismissal',
-    ]);
-    expect(gospel[2].lines.at(-1)).toMatchObject({
-      content: 'On Luke 6:12-16, from the Catena Aurea',
-      source_url: 'https://isidore.co/aquinas/english/CALuke.htm#6',
+    expect(sunday.lines[1].content).toBe('First Sunday after Christmas');
+    expect(sunday.lines.at(-1)).toMatchObject({
+      content: 'John Keble, The Christian Year',
+      source_url: expect.stringContaining('https://ccel.org/ccel/keble/year/'),
     });
-    const epistle = await withAdditionalReadings(office('Romans 8'), settings);
-    expect(names(epistle)).toEqual(names(office('Romans 8')));
+    const john = await poem('John, Apostle and Evangelist');
+    expect(john.lines[1].content).toBe('St. John’s Day');
   });
 
   it('ends with the Rule and the poem, each at the office chosen', async () => {
@@ -283,7 +331,7 @@ describe('the office', () => {
       (await last('morning_prayer', rule)).lines.at(-1).source_url
     ).toContain('#chapter-');
     const poem = await last('morning_prayer', both);
-    expect(poem.name).toBe('Poems by John Keble');
+    expect(poem.name).toBe('Poem from the Christian Year');
     expect(poem.lines[1].content).toBe('Fourth Sunday in Advent');
     expect(poem.lines[3]).toMatchObject({
       extra_space_before: true,
@@ -298,7 +346,7 @@ describe('the office', () => {
     };
     expect(await last('morning_prayer', moved)).toBeUndefined();
     expect((await last('evening_prayer', moved)).name).toBe(
-      'Poems by John Keble'
+      'Poem from the Christian Year'
     );
     expect((await last('compline', moved)).name).toBe(
       'The Rule of St. Benedict'
@@ -309,28 +357,8 @@ describe('the office', () => {
     ).toBeUndefined();
   });
 
-  it.each([
-    [undefined, true, false],
-    ['evening_prayer', false, true],
-    ['both', true, true],
-  ])('has the homilies at the office chosen (%s)', async (chosen, am, pm) => {
-    const settings = {
-      additional_readings: 'homilies',
-      matins_homilies_office: chosen,
-    };
-    const has = async (name) =>
-      (
-        await withAdditionalReadings(
-          office('Luke 6:12-19'),
-          context(settings, { office: name })
-        )
-      )?.some((m) => m.name === 'Homily on the Gospel') || false;
-    expect(await has('morning_prayer')).toBe(am);
-    expect(await has('evening_prayer')).toBe(pm);
-  });
-
   it('is left to the server once it has the setting, and to family prayer', async () => {
-    const settings = { additional_readings: 'fathers-homilies-keble-rule' };
+    const settings = { additional_readings: 'homilies-keble-rule' };
     const server = [{ uuid: 'd', name: 'additional_readings' }];
     for (const extra of [{ available: server }, { office: null }]) {
       expect(

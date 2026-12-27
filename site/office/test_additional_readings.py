@@ -26,10 +26,10 @@ class Other(Module):
         return [Line("Other", "heading")]
 
 
-def office(cls=index.MorningPrayer, date=datetime.date(2026, 12, 22), **settings):
+def office(cls=index.MorningPrayer, date=datetime.date(2026, 12, 22), feast="", **settings):
     instance = object.__new__(cls)
     instance.settings = settings
-    instance.date = SimpleNamespace(date=date)
+    instance.date = SimpleNamespace(date=date, primary=SimpleNamespace(name=feast))
     return instance
 
 
@@ -54,41 +54,7 @@ class GospelSpanTests(SimpleTestCase):
                 self.assertEqual(readings.gospel_spans(passage), (None, []))
 
 
-class CommentTests(SimpleTestCase):
-    def test_the_comment_is_on_the_lesson(self):
-        comment = readings.comment_on_lesson("Luke 6:12-16", 2026)
-        self.assertEqual(
-            (comment["father"], comment["citation"]),
-            ("St. John Chrysostom", "Luke 6:12-16"),
-        )
-
-    def test_comments_on_a_long_lesson_take_turns_by_year(self):
-        found = {readings.comment_on_lesson("John 6", year)["text"] for year in range(2026, 2036)}
-        self.assertGreater(len(found), 1)
-
-    def test_a_lesson_from_another_book_has_none(self):
-        self.assertIsNone(readings.comment_on_lesson("Romans 8", 2026))
-
-    def test_every_comment_is_complete_and_clean(self):
-        for comment in readings._load("patristic_readings.json"):
-            with self.subTest(text=comment["text"][:40]):
-                self.assertLessEqual(*comment["verses"])
-                self.assertRegex(comment["text"], r"^[A-Z“].*[.?!”]$")
-                self.assertNotRegex(comment["text"], r"[\[\]<>\ufffd]|  ")
-                self.assertEqual(comment["text"].count("“"), comment["text"].count("”"))
-
-
 class SourceTests(SimpleTestCase):
-    def test_each_gospel_links_to_the_chapter(self):
-        for book, chapter, end in (
-            ("Matthew", 28, "catena1/catena1.ii.xxviii.html"),
-            ("Mark", 9, "catena2/catena2.iii.ix.html"),
-            ("Luke", 24, "CALuke.htm#24"),
-            ("John", 1, "CAJohn.htm#1"),
-        ):
-            with self.subTest(book=book):
-                self.assertTrue(readings.gospel_source_url(book, chapter).endswith(end))
-
     def test_the_rule_links_to_the_prologue_or_the_chapter(self):
         self.assertTrue(readings.rule_source_url("Prologue").endswith("#prologue"))
         self.assertTrue(readings.rule_source_url("Chapter 7: On Humility").endswith("#chapter-7"))
@@ -131,15 +97,13 @@ class OfficeTests(SimpleTestCase):
         for settings in ({}, {"additional_readings": "off"}, {"additional_readings": "other"}):
             self.assertEqual(self.names(office(**settings)), ["Second Reading", "Other"])
 
-    def test_the_fathers_follow_a_gospel_lesson_only(self):
-        instance = office(additional_readings="fathers-homilies")
-        self.assertEqual(
-            self.names(instance),
-            ["Second Reading", "Reading from the Fathers", "Homily on the Gospel", "Other"],
-        )
-        self.assertEqual(self.names(instance, "Romans 8"), ["Second Reading", "Other"])
-        self.assertIn("Homily on the Gospel", self.names(office(additional_readings="homilies")))
-        self.assertNotIn("Homily on the Gospel", self.names(office(additional_readings="fathers")))
+    def test_a_homily_follows_a_gospel_lesson_only_at_whichever_office_has_it(self):
+        for cls in (index.MorningPrayer, index.EveningPrayer):
+            # The setting once chose the office, and other sources were offered.
+            instance = office(cls, additional_readings="fathers-homilies", matins_homilies_office="midday_prayer")
+            with self.subTest(office=cls.__name__):
+                self.assertEqual(self.names(instance), ["Second Reading", "Homily on the Gospel", "Other"])
+                self.assertEqual(self.names(instance, "Romans 8"), ["Second Reading", "Other"])
 
     def test_each_is_read_at_the_office_chosen_for_it(self):
         sunday = datetime.date(2026, 12, 20)
@@ -149,7 +113,7 @@ class OfficeTests(SimpleTestCase):
             "evening_prayer": index.EveningPrayer,
             "compline": index.Compline,
         }
-        for source, name in (("keble", "Poems by John Keble"), ("rule", "The Rule of St. Benedict")):
+        for source, name in (("keble", "Poem from the Christian Year"), ("rule", "The Rule of St. Benedict")):
             for chosen in (None, *classes):
                 settings = {"additional_readings": source}
                 if chosen:
@@ -158,31 +122,33 @@ class OfficeTests(SimpleTestCase):
                 with self.subTest(source=source, chosen=chosen):
                     self.assertEqual(found, [chosen or "morning_prayer"])
 
-    def test_the_homilies_follow_the_lessons_of_the_office_chosen(self):
-        for chosen, expected in {
-            None: [True, False],
-            "morning_prayer": [True, False],
-            "evening_prayer": [False, True],
-            "both": [True, True],
-        }.items():
-            settings = {"additional_readings": "fathers-homilies", "matins_homilies_office": chosen}
-            names = [self.names(office(cls, **settings)) for cls in (index.MorningPrayer, index.EveningPrayer)]
-            with self.subTest(chosen=chosen):
-                self.assertEqual(["Homily on the Gospel" in each for each in names], expected)
-                self.assertTrue(all("Reading from the Fathers" in each for each in names))
-
     def test_there_is_a_poem_on_sundays_and_holy_days_only(self):
         instance = office(date=datetime.date(2026, 12, 22), additional_readings="keble")
         self.assertEqual(self.names(instance), ["Second Reading", "Other"])
 
     def test_a_poem_keeps_its_stanzas_and_indents(self):
-        poem = readings.christian_year_poem(datetime.date(2026, 12, 25))
-        lines = index.ChristianYear(office(date=datetime.date(2026, 12, 25))).json["lines"]
-        self.assertEqual([line["content"] for line in lines[:2]], ["Poems by John Keble", "Christmas Day"])
+        poem = readings.christian_year_poem(datetime.date(2026, 12, 25), "The Nativity of our Lord Jesus Christ")
+        lines = index.ChristianYear(
+            office(date=datetime.date(2026, 12, 25), feast="The Nativity of our Lord Jesus Christ: Christmas Day")
+        ).json["lines"]
+        self.assertEqual(
+            [line["content"] for line in lines[:2]],
+            ["Poem from the <em>Christian Year</em>", "Christmas Day"],
+        )
         verses = lines[3:-1]
         self.assertEqual(sum(line["extra_space_before"] for line in verses), len(poem["stanzas"]))
         self.assertIn("indent", [line["indented"] for line in verses])
+        self.assertEqual(lines[-1]["content"], "John Keble, The Christian Year")
         self.assertEqual(lines[-1]["source_url"], "https://ccel.org/ccel/keble/year/year.ix.html")
+
+    def test_the_poem_is_for_the_feast_kept(self):
+        for feast, day in {
+            "The First Sunday of Christmas": "First Sunday after Christmas",
+            "John, Apostle and Evangelist": "St. John’s Day",
+        }.items():
+            instance = office(date=datetime.date(2026, 12, 27), feast=feast)
+            with self.subTest(feast=feast):
+                self.assertEqual(index.ChristianYear(instance).json["lines"][1]["content"], day)
 
     def test_a_homily_names_its_author_and_links_to_its_page(self):
         instance = office(date=datetime.date(2026, 11, 29))
@@ -195,14 +161,6 @@ class OfficeTests(SimpleTestCase):
     def test_two_portions_of_one_chapter_share_its_title(self):
         lines = index.RuleOfBenedict(office(date=datetime.date(2026, 2, 23))).json["lines"]
         self.assertEqual([line["line_type"] for line in lines].count("subheading"), 1)
-
-    def test_a_comment_names_its_author_in_print_and_in_audio(self):
-        instance = office()
-        lines = index.PatristicReading(instance, Lesson(instance, "Luke 6:12-16")).json["lines"]
-        self.assertEqual([line["line_type"] for line in lines], ["subheading", "speaker", "reader", "citation"])
-        self.assertEqual(lines[0]["content"], "A Reading from St. John Chrysostom")
-        self.assertEqual(lines[-1]["content"], "On Luke 6:12-16, from the Catena Aurea")
-        self.assertEqual(lines[-1]["source_url"], "https://isidore.co/aquinas/english/CALuke.htm#6")
 
     def test_the_rule_ends_with_a_link_to_its_chapter(self):
         lines = index.RuleOfBenedict(office(date=datetime.date(2026, 2, 23))).json["lines"]
@@ -230,18 +188,19 @@ class HomilyTests(SimpleTestCase):
 
 
 class ChristianYearTests(SimpleTestCase):
-    def test_days_are_named_as_in_the_1662_prayer_book(self):
+    def test_sundays_are_named_as_in_the_1662_prayer_book(self):
         for date, day in {
             (2026, 11, 29): "Advent Sunday",
             (2026, 12, 20): "Fourth Sunday in Advent",
-            (2026, 12, 27): "St. John’s Day",
+            (2026, 12, 27): "First Sunday after Christmas",
+            (2023, 1, 1): "First Sunday after Christmas",
             (2027, 1, 3): "Second Sunday after Christmas",
             (2027, 1, 10): "First Sunday after Epiphany",
             (2027, 1, 24): "Septuagesima Sunday",
             (2027, 2, 10): "Ash Wednesday",
             (2027, 3, 25): "Thursday before Easter",
             (2027, 3, 28): "Easter Day",
-            (2027, 4, 25): "St. Mark’s Day",
+            (2027, 4, 25): "Fourth Sunday after Easter",
             (2027, 5, 6): "Ascension Day",
             (2027, 5, 23): "Trinity Sunday",
             (2027, 5, 30): "First Sunday after Trinity",
@@ -252,13 +211,29 @@ class ChristianYearTests(SimpleTestCase):
             with self.subTest(date=date):
                 self.assertEqual(readings.christian_year_day(datetime.date(*date)), day)
 
+    def test_a_feast_brings_its_poem_to_the_day_it_is_kept(self):
+        for date, feast, day in (
+            ((2026, 12, 27), "John, Apostle and Evangelist", "St. John’s Day"),
+            ((2026, 12, 28), "John, Apostle and Evangelist", "St. John’s Day"),
+            ((2026, 11, 1), "All Saints' Day", "All Saints’ Day"),
+            ((2026, 6, 24), "The Nativity of John the Baptist", "St. John Baptist’s Day"),
+            ((2026, 7, 25), "James the Elder, Apostle", "St. James’s Day"),
+            # Feasts The Christian Year has no poem for.
+            ((2026, 10, 23), "James of Jerusalem, Bishop and Martyr, Brother of our Lord", None),
+            ((2026, 7, 22), "Mary Magdalene", None),
+            ((2028, 8, 6), "The Transfiguration of Our Lord Jesus Christ", "Eighth Sunday after Trinity"),
+        ):
+            with self.subTest(date=date, feast=feast):
+                self.assertEqual(readings.christian_year_day(datetime.date(*date), feast), day)
+
     def test_every_sunday_has_a_poem_and_every_poem_a_day(self):
-        found = set()
+        found = set(readings.HOLY_DAYS.values())
         day = datetime.date(2000, 1, 1)
         while day.year < 2040:
-            name = readings.christian_year_day(day)
+            # The Epiphany is always kept, on a Sunday too.
+            name = readings.christian_year_day(day, "The Epiphany" if (day.month, day.day) == (1, 6) else "")
             if name or day.weekday() == 6:
-                self.assertIsNotNone(readings.christian_year_poem(day), (day, name))
+                self.assertIn(name, {poem["day"] for poem in readings._load("christian_year.json")}, day)
                 found.add(name)
             day += datetime.timedelta(days=1)
         self.assertEqual(found, {poem["day"] for poem in readings._load("christian_year.json")})
@@ -271,14 +246,14 @@ class SettingTests(TestCase):
 
     def test_it_is_off_by_default_with_an_option_for_every_choice(self):
         values = [option.value for option in self.options]
-        self.assertEqual(values[:5], ["off", *readings.SOURCES])
-        self.assertEqual(len(set(values)), 16)
-        self.assertEqual(len({option.abbreviation for option in self.options}), 16)
+        self.assertEqual(values[:4], ["off", *readings.SOURCES])
+        self.assertEqual(len(set(values)), 8)
+        self.assertEqual(len({option.abbreviation for option in self.options}), 8)
         for value in values[1:]:
             self.assertEqual("-".join(readings.chosen_readings({"additional_readings": value})), value)
 
     def test_each_source_is_linked(self):
-        for option, count in zip(self.options[1:5], (4, 1, 1, 1)):
+        for option, count in zip(self.options[1:4], (1, 1, 1)):
             with self.subTest(option=option.value):
                 self.assertEqual(option.description.count('<a href="https://'), count)
                 self.assertEqual(option.description.count("</a>"), count)
