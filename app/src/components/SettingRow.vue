@@ -1,6 +1,13 @@
 <template>
-  <div class="setting-row" :class="{ 'is-open': open }">
+  <div class="setting-row" :class="{ 'is-open': open, 'is-nested': nested }">
+    <p v-if="nested" :id="`${baseId}-toggle`" class="setting-row__nested-title">
+      {{ setting.title }}
+      <span v-if="saved" class="setting-row__saved">
+        <UiIcon name="check" /> Saved
+      </span>
+    </p>
     <button
+      v-else
       :id="`${baseId}-toggle`"
       type="button"
       class="setting-row__summary"
@@ -36,7 +43,7 @@
     </button>
 
     <div
-      v-if="open"
+      v-if="open || nested"
       :id="`${baseId}-panel`"
       class="setting-row__panel"
       role="region"
@@ -67,47 +74,51 @@
         :role="multiple ? 'group' : 'radiogroup'"
         :aria-label="setting.title"
       >
-        <label
+        <template
           v-for="({ option, selected, next }, index) in choices"
           :key="option.uuid || option.value"
-          class="setting-option"
-          :class="{
-            'is-selected': selected,
-            'is-multiple': multiple,
-            'is-unavailable': isUnavailable(next),
-          }"
         >
-          <input
-            :type="multiple ? 'checkbox' : 'radio'"
-            class="setting-option__input"
-            :name="baseId"
-            :value="option.value"
-            :checked="selected"
-            :disabled="isUnavailable(next)"
-            @change="$emit('change', next)"
-          />
-          <span class="setting-option__mark" aria-hidden="true" />
-          <span class="setting-option__text">
-            <span class="setting-option__name">
-              {{ option.name }}
-              <span
-                v-if="index === 0 && !multiple"
-                class="setting-option__default"
-                >default</span
-              >
-              <span
-                v-if="offline && !isUnavailable(next) && !selected"
-                class="setting-option__default setting-option__ready"
-                >downloaded</span
-              >
-            </span>
-            <span
-              v-if="option.description"
-              class="setting-option__description"
-              v-html="option.description"
+          <label
+            class="setting-option"
+            :class="{
+              'is-selected': selected,
+              'is-multiple': multiple,
+              'is-unavailable': isUnavailable(next),
+            }"
+          >
+            <input
+              :type="multiple ? 'checkbox' : 'radio'"
+              class="setting-option__input"
+              :name="baseId"
+              :value="option.value"
+              :checked="selected"
+              :disabled="isUnavailable(next)"
+              @change="$emit('change', next)"
             />
-          </span>
-        </label>
+            <span class="setting-option__mark" aria-hidden="true" />
+            <span class="setting-option__text">
+              <span class="setting-option__name">
+                {{ option.name }}
+                <span
+                  v-if="index === 0 && !multiple"
+                  class="setting-option__default"
+                  >default</span
+                >
+                <span
+                  v-if="offline && !isUnavailable(next) && !selected"
+                  class="setting-option__default setting-option__ready"
+                  >downloaded</span
+                >
+              </span>
+              <span
+                v-if="option.description"
+                class="setting-option__description"
+                v-html="option.description"
+              />
+            </span>
+          </label>
+          <slot v-if="selected" name="within" :option="option" />
+        </template>
       </div>
     </div>
   </div>
@@ -121,12 +132,15 @@ import { isMultiChoice, settingChoices } from '@/helpers/settingsUiMetadata';
   One setting on the Settings page. Closed, it shows the title and the
   current choice; open, it explains the setting and lists every option.
   The first option is the default (the store initializes settings that way).
-  A setting made office by office lists a checkbox for each office instead.
+  Nested, it is part of another setting's open panel, under the option it
+  belongs to (the "within" slot): always open, under a plain title.
+  A setting that takes several choices lists a checkbox for each instead.
 */
 const props = defineProps({
   setting: { type: Object, required: true },
   value: { type: [String, Number, Boolean], default: null },
   open: { type: Boolean, default: false },
+  nested: { type: Boolean, default: false },
   saved: { type: Boolean, default: false },
   // Offline: the choices that would leave nothing downloaded to pray.
   offline: { type: Boolean, default: false },
@@ -275,6 +289,29 @@ const isChanged = computed(() => {
 .setting-row__panel {
   padding: var(--space-2) var(--space-4) var(--space-4);
   background-color: var(--paper-sunken);
+}
+
+/* A setting inside another's panel, under one of its options */
+.setting-row.is-nested {
+  margin: var(--space-1) 0 var(--space-3) var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--rule-strong);
+}
+
+.setting-row.is-nested .setting-row__panel {
+  padding: 0;
+}
+
+.setting-row__nested-title {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.setting-row__nested-title .setting-row__saved {
+  font-size: var(--text-sm);
 }
 
 .setting-row__description,

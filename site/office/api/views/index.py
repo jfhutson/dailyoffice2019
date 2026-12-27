@@ -508,7 +508,7 @@ class Confession(Module):
 
 
 def uses_daily_examen(settings, office):
-    """Whether the reader's Daily Examen setting replaces the confession at this office.
+    """Whether the reader's Daily Examen setting adds the examen to this office.
 
     office is "evening_prayer" or "compline"; the setting is "off", one of those, or "both".
     """
@@ -516,8 +516,21 @@ def uses_daily_examen(settings, office):
     return choice == "both" or choice == office
 
 
+def examen_and_confession(office, name, confession):
+    """The modules for the confession's place in the office, by the reader's settings.
+
+    That is the confession alone, or the examen with the confession after it unless
+    the reader leaves it out there. name is "evening_prayer" or "compline".
+    """
+    if not uses_daily_examen(office.settings, name):
+        return [confession]
+    if office.settings.get(f"{name}_examen_confession", "on") == "off":
+        return [DailyExamen(office)]
+    return [DailyExamen(office), confession]
+
+
 class DailyExamen(Module):
-    """A daily examen in place of the Confession of Sin at Evening Prayer or Compline.
+    """A daily examen before the Confession of Sin, or in its place, at Evening Prayer or Compline.
 
     Compiled by Fr. Ben Jefferies (St. Bernard Breviary), as published at
     https://anglicancompass.com/a-daily-examen/.
@@ -2464,7 +2477,7 @@ class EveningPrayer(Office):
         litany = EPGreatLitany(self)
         modules = [
             EPOpeningSentence(self),
-            DailyExamen(self) if uses_daily_examen(self.settings, "evening_prayer") else Confession(self),
+            *examen_and_confession(self, "evening_prayer", Confession(self)),
             Preces(self),
             EPInvitatory(self),
             EPPsalms(self),
@@ -3066,7 +3079,7 @@ class Compline(Office):
     def get_modules(self):
         return [
             ComplineOpeningSentence(self),
-            DailyExamen(self) if uses_daily_examen(self.settings, "compline") else ComplineConfession(self),
+            *examen_and_confession(self, "compline", ComplineConfession(self)),
             ComplineInvitatory(self),
             ComplinePsalms(self),
             ComplineScripture(self),
@@ -4854,6 +4867,16 @@ SETTING_UI_METADATA = {
         "ui_category": "Prayer",
         "ui_priority": 205,
         "ui_keywords": ["examen", "evening prayer", "compline", "confession", "examination of conscience"],
+    },
+    "evening_prayer_examen_confession": {
+        "ui_category": "Prayer",
+        "ui_priority": 206,
+        "ui_keywords": ["examen", "evening prayer", "confession"],
+    },
+    "compline_examen_confession": {
+        "ui_category": "Prayer",
+        "ui_priority": 207,
+        "ui_keywords": ["examen", "compline", "confession"],
     },
     "morning_prayer_invitatory": {
         "ui_category": "Prayer",

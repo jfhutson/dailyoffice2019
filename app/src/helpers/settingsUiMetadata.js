@@ -20,6 +20,18 @@ export const SETTING_CATEGORIES = [
   { key: 'Expert', label: 'Advanced' },
 ];
 
+/*
+  Settings that refine a choice of another setting: shown inside that
+  setting's open panel, under the choice they wait for, once it is made.
+*/
+export const NESTED_SETTINGS = {
+  evening_prayer_examen_confession: {
+    within: 'daily_examen',
+    when: 'evening_prayer',
+  },
+  compline_examen_confession: { within: 'daily_examen', when: 'compline' },
+};
+
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
     category: 'Language',
@@ -117,6 +129,16 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'confession',
       'examination of conscience',
     ],
+  },
+  evening_prayer_examen_confession: {
+    category: 'Prayer',
+    priority: 206,
+    keywords: ['examen', 'evening prayer', 'confession'],
+  },
+  compline_examen_confession: {
+    category: 'Prayer',
+    priority: 207,
+    keywords: ['examen', 'compline', 'confession'],
   },
   morning_prayer_invitatory: {
     category: 'Prayer',
