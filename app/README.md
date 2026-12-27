@@ -231,7 +231,8 @@ that can't be loaded gives way to a letter from the typefaces.
 
 - The pictures are JPEG on white, because Kindle has no transparency.
 - The letters of the painted alphabet are small pictures too, not characters
-  (`setInitial`). The page's `letters` have the file of each, and the book embeds those
+  (`setInitial`). Each stands before its paragraph, not in it, as Kindle has no
+  `::first-line` in a paragraph with a picture. The page's `letters` have the file of each, and the book embeds those
   that it uses.
 - `PICTURE_EM` is the height of a square picture, and `TALLEST_EM` that of the tallest
   ones, which are smaller than on the pages. `BLACK_INITIALS` makes the typefaces'

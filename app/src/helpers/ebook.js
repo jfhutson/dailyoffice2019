@@ -554,7 +554,10 @@ export function setInitial(doc, p, letters = () => null) {
     }
     const woodcut = opensWith('woodcut');
     const painted = letters(rest.data, woodcut);
-    const initial = el(doc, 'span', {
+    // Outside its paragraph, except in a versicle: Kindle has no ::first-line
+    // in a paragraph with a picture.
+    const outside = painted && !p.matches('.versicle');
+    const initial = el(doc, outside ? 'div' : 'span', {
       className: [
         painted ? 'painted-letter' : 'initial',
         ...(woodcut ? ['woodcut'] : []),
@@ -567,7 +570,12 @@ export function setInitial(doc, p, letters = () => null) {
       img.setAttribute('alt', rest.data);
       initial.append(img);
     }
-    rest.replaceWith(initial);
+    if (outside) {
+      p.before(initial);
+      rest.remove();
+    } else {
+      rest.replaceWith(initial);
+    }
     return true;
   }
   return false;
@@ -914,16 +922,18 @@ function appendPictured(doc, body, picture, image, line) {
 const LINE_EM = 1.4;
 const BESIDE_CHARS = 60;
 
+const ABOVE_OPENING = 'h2, h3, p.rubric, div.painted-letter';
+
 const linesOf = (node) =>
   Math.ceil(node.textContent.trim().length / BESIDE_CHARS);
 
-// The block for `first`, put in its place, with the headings and rubrics right
-// above it. What else it is to hold is appended to it.
+// The block for `first`, put in its place, with its painted letter and the
+// headings and rubrics right above it. What else it is to hold is appended to it.
 function openingBlock(doc, first) {
   const opening = el(doc, 'div', { className: 'opening' });
   first.replaceWith(opening);
   opening.append(first);
-  while (opening.previousElementSibling?.matches('h2, h3, p.rubric')) {
+  while (opening.previousElementSibling?.matches(ABOVE_OPENING)) {
     opening.prepend(opening.previousElementSibling);
   }
   return opening;
@@ -1125,10 +1135,13 @@ span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 
 p.versicle span.initial { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
 /* In color the initials are small pictures, with some room around their frames.
    As with the larger ones, the space above is padding. */
-span.painted-letter { float: left; width: 2.4em; margin: 0 0.25em 0 0; padding-top: 0.2em; line-height: 0; }
-span.painted-letter.woodcut { width: 4.4em; }
-span.painted-letter img { width: 100%; height: auto; }
-p.versicle span.painted-letter { float: none; padding: 0; margin: 0 0.2em 0 0; }
+div.painted-letter { float: left; width: 2.4em; margin: 0 0.25em 0 0; padding-top: 0.2em; line-height: 0; }
+div.painted-letter.woodcut { width: 4.4em; }
+div.painted-letter img { width: 100%; height: auto; }
+/* As many lines as stand beside it: with more, a letter that fits at the foot of
+   a page would stay there without its words. */
+div.painted-letter.woodcut + p { orphans: 3; }
+p.versicle span.painted-letter { margin: 0 0.2em 0 0; line-height: 0; }
 p.versicle span.painted-letter img { width: 2.2em; vertical-align: baseline; }
 /* As tall on Kindle as a raised initial, or a painted one (levelSpeaker). */
 span.level { font-family: 'Junicode Lombardic', serif; font-size: 2.3em; line-height: 0; }
@@ -1142,7 +1155,7 @@ span.level.painted { font-size: 2.5em; }
 .opening { clear: left; page-break-inside: avoid; break-inside: avoid; }
 .opening-foot { clear: left; }
 .opening p { margin-bottom: 0; }
-.opening p.rubric + p { margin-top: 0.4em; }
+.opening p.rubric { margin-bottom: 0.4em; }
 /* Beside a woodcut the lines start where the first one does. */
 .opening p.hanging-indent { margin-left: 0; text-indent: 0; }
 /* The space above the picture is padding: Kindle moves a float that has a top

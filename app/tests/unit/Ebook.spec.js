@@ -1017,7 +1017,8 @@ describe('pictures for initials in the e-book', () => {
       load: async (file) => (file === PAINTED[4] ? null : image(file)),
     });
     const creed = doc.querySelector('.painted-letter.woodcut');
-    expect(creed.parentElement.textContent).toBe(
+    // Before its paragraph, for Kindle's sake.
+    expect(creed.nextElementSibling.textContent).toBe(
       ' believe in God, the Father almighty,'
     );
     expect(creed.querySelector('img').getAttribute('src')).toBe(
