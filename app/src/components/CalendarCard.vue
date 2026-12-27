@@ -21,6 +21,12 @@
       centered
       small
     />
+    <Commemoration
+      v-if="feastCommemoration"
+      :commemoration="feastCommemoration"
+      :titled="false"
+      class="office-title__life"
+    />
     <p
       v-if="card && card.fast && card.fast.fast_day"
       class="office-title__fast"
@@ -98,7 +104,7 @@ export default {
         : this.card.primary_color;
       return (value || 'green').toLowerCase();
     },
-    // The observance named as the day's feast, for its picture.
+    // The observance named as the day's feast, for its picture and life.
     feastCommemoration() {
       if (!this.card || !this.feast) return null;
       const list = this.isEvening
@@ -200,6 +206,11 @@ export default {
   font-style: italic;
   color: var(--ink-soft);
   text-wrap: balance;
+}
+
+.office-title__life {
+  margin: 0.4em auto 0;
+  max-width: 32em;
 }
 
 .office-title__swatch {

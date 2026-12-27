@@ -118,16 +118,18 @@ async function workOut(first, last, getDay, alternates) {
     ].sort((a, b) => a.rank.precedence - b.rank.precedence);
     let optional = own.filter((c) => !REQUIRED.includes(rank(c)));
 
-    const [primary, second] = required;
-    let alternate = null;
-    if (
-      rank(second) === 'HOLY_DAY' &&
-      rank(primary) !== 'PRINCIPAL_FEAST' &&
-      !NO_ALTERNATE.includes(raw.season?.name)
-    ) {
-      alternate = { ...second };
-      if (date.getDay() === 0) alternate.observance_note ||= SUNDAY_NOTE;
-    }
+    const offers =
+      rank(required[1]) === 'HOLY_DAY' &&
+      rank(required[0]) !== 'PRINCIPAL_FEAST' &&
+      !NO_ALTERNATE.includes(raw.season?.name);
+    // A holy day is kept on its own Sunday, unless the reader keeps the Sunday.
+    const onItsSunday =
+      offers && rank(required[0]) === 'SUNDAY' && !required[1].observance_note;
+    if (onItsSunday) required.unshift(...required.splice(1, 1));
+    const primary = onItsSunday
+      ? { ...required[0], observance_note: SUNDAY_NOTE }
+      : required[0];
+    const alternate = offers ? { ...required[1] } : null;
     // An optional commemoration may be kept instead of a lone holy day.
     let commemoration = null;
     if (required.length === 1 && rank(primary) === 'HOLY_DAY') {
@@ -143,7 +145,7 @@ async function workOut(first, last, getDay, alternates) {
     const place = date;
     moved = (
       keepsAlternate || givesWay
-        ? [primary, ...required.slice(2)]
+        ? [required[0], ...required.slice(2)]
         : required.slice(1)
     )
       .filter((c) => rank(c) !== 'SUNDAY')
@@ -174,7 +176,10 @@ async function workOut(first, last, getDay, alternates) {
       alternate: offered,
       kept,
       keepsAlternate: keepsAlternate || givesWay,
-      others: required.slice(1).filter((c) => rank(c) === 'SUNDAY'),
+      // A Sunday offered as the alternate is listed only if it is kept.
+      others: alternate
+        ? []
+        : required.slice(1).filter((c) => rank(c) === 'SUNDAY'),
       optional,
     });
   }
@@ -199,7 +204,9 @@ function asTheServerSends(result, next) {
       ...raw.evening_commemorations.find((c) => c.name === name),
       name,
     };
-    const dropFeria = rank(next.primary) === 'SUNDAY';
+    const dropFeria = [next.primary, next.alternate].some(
+      (c) => rank(c) === 'SUNDAY'
+    );
     evening = [
       ...required.filter((c) => rank(c) !== 'PRIVILEGED_OBSERVANCE'),
       ...(eve ? [eve] : []),

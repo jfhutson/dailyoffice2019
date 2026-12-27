@@ -1,15 +1,22 @@
 <template>
-  <article class="commemoration">
+  <article
+    class="commemoration"
+    :class="{ 'commemoration--untitled': !titled }"
+  >
     <SaintPortraits
+      v-if="titled"
       :commemoration="commemoration"
       small
       class="commemoration__portraits"
     />
-    <h2 class="commemoration__name">
+    <h2 v-if="titled" class="commemoration__name">
       <span class="swatch" :class="`swatch--${colorName}`" aria-hidden="true" />
       <span v-html="commemoration.name" />
     </h2>
-    <p v-if="commemoration.observance_note" class="commemoration__note">
+    <p
+      v-if="titled && commemoration.observance_note"
+      class="commemoration__note"
+    >
       {{ commemoration.observance_note }}
     </p>
     <p v-if="commemoration.ai_one_sentence" class="commemoration__bio">
@@ -61,7 +68,11 @@ import { fallbackBiographyLinks } from '@/helpers/biographyLinksFallback';
 
 export default {
   components: { SaintPortraits },
-  props: ['commemoration'],
+  props: {
+    commemoration: { type: Object, required: true },
+    // False below a heading that already names it: only its life and links.
+    titled: { type: Boolean, default: true },
+  },
   computed: {
     link() {
       return `/commemorations/${this.commemoration.uuid}`;
@@ -199,5 +210,17 @@ ul.commemoration__links {
     max-width: none;
     margin: 0.3em 0 0.6em;
   }
+}
+
+/* Below the centered name of the day's feast */
+.commemoration--untitled {
+  text-align: center;
+}
+
+.commemoration--untitled .commemoration__bio,
+.commemoration--untitled .commemoration__links {
+  justify-content: center;
+  padding-left: 0;
+  text-wrap: pretty;
 }
 </style>
