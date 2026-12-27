@@ -306,6 +306,7 @@ async function build() {
   // The Initials setting, one for the whole book
   const { dropCaps } = displayState;
   const blackInitials = displayState.initialStyle === 'black';
+  const argumenta = displayState.psalmArgumenta;
   // The cycles of prayer are public, and go in when they are on.
   const { acnaCycle, dioceseCycle } = intercessions;
   try {
@@ -422,6 +423,7 @@ async function build() {
           blackInitials,
           verseNumbers: displayState.verseNumbers,
           signOfTheCross: displayState.signOfTheCross,
+          argumenta,
           intercessions: bookIntercessions,
           occasionalPrayers: true,
           cycles: { acnaCycle, dioceseCycle },

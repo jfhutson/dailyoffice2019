@@ -249,6 +249,8 @@ that can't be loaded gives way to a letter from the typefaces.
   tops when the words wrap. `levelSpeaker` keeps "Officiant" level with a raised initial,
   by a blank as tall in the speaker's box. If you change the size of raised initials,
   change that of `span.level`, and look at versicles of one line and of two.
+- With Psalm Argumenta on, each psalm's stands under its Latin title, beside the
+  picture if there is one, and in the same `openingBlock` (`argumentumNode`).
 - Kindle has no `all-small-caps` and no old-style figures. Titles and citations are small
   capitals in lower case (`text-transform`), with smaller figures (`FIGURES`).
 - To check a change, make a book in each style, validate it with EPUBCheck and look at
@@ -273,6 +275,10 @@ that can't be loaded gives way to a letter from the typefaces.
 - **The top of an engraving.** It stands a little above the first line's capitals, because
   most engravings are faint at their upper edge. On a psalm's own page the first verse has
   a margin above it, which `book.css` repeats for the engraving: change both together.
+- **Text under a painted letter.** Beside the scene at a Latin title the text goes on
+  below the picture, as beside a prayer's. Don't make the lines blocks that keep to
+  their column (`flow-root`): on a phone a long verse then leaves a blank under the
+  picture. The picture's margin holds the lines' hanging indent.
 - **One paragraph to a line.** Each line of a psalm, canticle or creed is a paragraph.
   The browser keeps the ones below clear of a font's initial (`initial-letter`), but
   their hanging indent pulls the first words back over it. `makeRoomBesideInitials`

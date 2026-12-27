@@ -41,6 +41,11 @@ import {
 import { OPENING_MARKS } from '@/helpers/openingMarks';
 import { letterFile, paintedLetterFiles } from '@/helpers/paintedLetters';
 import { markPrayerInitials } from '@/helpers/prayerInitials';
+import {
+  argumentumFor,
+  markIncipits,
+  smallCapsParts,
+} from '@/helpers/psalmArgumenta';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
@@ -753,14 +758,35 @@ function appendFeast(doc, parent, html) {
 }
 
 // Speaker lines are for the audio only. Those that take the sign of the cross
-// are marked (helpers/signOfTheCross.js).
+// are marked (helpers/signOfTheCross.js), and so are the psalms' incipits
+// (helpers/psalmArgumenta.js).
 function spokenLines(module) {
-  return markCrossLines(
-    (module.lines || []).filter(
-      (line) => String(line.line_type || '').trim() !== 'speaker'
-    ),
-    module.name
+  return markIncipits(
+    markCrossLines(
+      (module.lines || []).filter(
+        (line) => String(line.line_type || '').trim() !== 'speaker'
+      ),
+      module.name
+    )
   );
+}
+
+// A psalm's argumentum, as PsalmArgumentum.vue sets it, on a line of its own
+// under the incipit: Kindle can't run a heading on into a paragraph.
+function argumentumNode(doc, { text, source, url }) {
+  const p = el(doc, 'p', { className: 'argumentum' });
+  const words = el(doc, 'em');
+  for (const part of smallCapsParts(text)) {
+    words.append(
+      part.smallCaps
+        ? el(doc, 'span', { className: 'small-caps', text: part.text })
+        : part.text
+    );
+  }
+  const link = el(doc, 'a', { text: source });
+  link.setAttribute('href', url);
+  p.append(words, ' (', link, ')');
+  return p;
 }
 
 // The lines of a module that open a text, as in the app (helpers/dropCap.js).
@@ -908,6 +934,8 @@ export function appendLines(
     initials = new Map(),
     verseNumbers = true,
     signOfTheCross = false,
+    // Whether each psalm has its argumentum (the setting "Psalm Argumenta")
+    argumenta = false,
     // The reader's own intercessions due in this office (see
     // helpers/intercessions.js), set where the office page shows them.
     myIntercessions = [],
@@ -963,15 +991,19 @@ export function appendLines(
         case 'heading':
           if (!titled) into.append(headingNode(doc, content));
           break;
-        case 'subheading':
-          if (titled && !line.section) break;
-          into.append(
-            el(doc, 'h3', {
-              className: line.psalm_section ? 'psalm-section' : undefined,
-              text: content,
-            })
-          );
+        case 'subheading': {
+          if (!titled || line.section) {
+            into.append(
+              el(doc, 'h3', {
+                className: line.psalm_section ? 'psalm-section' : undefined,
+                text: content,
+              })
+            );
+          }
+          const argumentum = line.psalm && argumentumFor(line.psalm, argumenta);
+          if (argumentum) into.append(argumentumNode(doc, argumentum));
           break;
+        }
         case 'citation': {
           const p = el(doc, 'p', { className: 'citation' });
           if (line.source_url) {
@@ -1158,7 +1190,8 @@ function appendPictured(doc, body, picture, image, line) {
 const LINE_EM = 1.55;
 const BESIDE_CHARS = 60;
 
-const ABOVE_OPENING = 'h2, h3, p.rubric, div.painted-letter, div.initial-cross';
+const ABOVE_OPENING =
+  'h2, h3, p.argumentum, p.rubric, div.painted-letter, div.initial-cross';
 
 const linesOf = (node) =>
   Math.ceil(node.textContent.trim().length / BESIDE_CHARS);
@@ -1290,6 +1323,7 @@ export function officePage(
     blackInitials = false,
     verseNumbers = true,
     signOfTheCross = false,
+    argumenta = false,
     // The reader's list (helpers/intercessions.js), or none: each page shows
     // the items due on its day and chosen for its office.
     intercessions = null,
@@ -1330,6 +1364,7 @@ export function officePage(
     initials: data?.initials,
     verseNumbers,
     signOfTheCross,
+    argumenta,
     myIntercessions: intercessions
       ? dueOn(intercessions, item.date, item.key)
       : [],
@@ -1503,6 +1538,8 @@ p { margin: 0; text-indent: 0; }
 .html p + p { margin-top: 0.15em; }
 .html .opening { margin-bottom: 0.8em; }
 p.rubric { font-style: italic; font-size: 0.85em; margin: 0.6em 0; }
+p.argumentum { font-size: 0.85em; text-align: center; margin: 0 0 0.6em; page-break-before: avoid; page-break-after: avoid; }
+p.argumentum a { color: inherit; }
 p.citation { text-align: right; letter-spacing: 0.08em; margin: 0.3em 0 0.6em; }
 p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
 p.indent { margin-left: 1.2em; }
@@ -1600,6 +1637,8 @@ p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; 
 .pictured-verses p, .pictured-verses p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
 .pictured-verses p.indent { text-indent: 0; }
 .pictured-verses p.rubric { margin-left: 1.41em; text-indent: -1.41em; }
+/* Under the title and level with it, whose letters are larger. */
+.pictured p.argumentum { text-align: left; margin: 0 0 0.4em 1.41em; text-indent: -1.41em; }
 .pictured h2, .pictured h3 { text-align: left; margin: 0 0 0.2em 1.2em; text-indent: -1.2em; }
 `;
 
@@ -1610,8 +1649,8 @@ p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; 
   (h1) stays black.
 */
 const RED_RUBRICS = `/* Red rubrics */
-p.rubric, p.rubric em, p.versicle .who { font-style: normal; }
-h2, h3, p.citation, p.rubric, p.versicle .who, .verse-asterisk,
+p.rubric, p.rubric em, p.argumentum em, p.versicle .who { font-style: normal; }
+h2, h3, p.citation, p.argumentum, p.rubric, p.versicle .who, .verse-asterisk,
 sup, .versenum, .chapternum, .verse-num, .vnumVis { color: #a3201d; }
 `;
 

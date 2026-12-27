@@ -1259,7 +1259,12 @@ describe('pictures for initials in the e-book', () => {
     mediaType: 'image/jpeg',
   });
   // The page of an office whose pictures `load` fetched, and its document
-  async function make({ dropCaps = true, blackInitials = false, load } = {}) {
+  async function make({
+    dropCaps = true,
+    blackInitials = false,
+    argumenta = false,
+    load,
+  } = {}) {
     const [page] = await downloadOffices({
       plan: planBook([date], ['office/morning_prayer']),
       http: { get: vi.fn().mockResolvedValue({ data: DAY }) },
@@ -1267,7 +1272,7 @@ describe('pictures for initials in the e-book', () => {
       initials: dropCaps ? load || (async (file) => image(file)) : null,
       blackInitials,
       render: (item, data) =>
-        officePage(item, data, 'en', { dropCaps, blackInitials }),
+        officePage(item, data, 'en', { dropCaps, blackInitials, argumenta }),
     });
     return { page, doc: parseXhtml(page.xhtml) };
   }
@@ -1497,6 +1502,52 @@ describe('pictures for initials in the e-book', () => {
     const black = 'span.initial { color: inherit; }';
     expect(strFromU8(files['OEBPS/style.css'])).toContain(black);
     expect(strFromU8(book()['OEBPS/style.css'])).not.toContain(black);
+  });
+
+  describe('with the argumenta', () => {
+    const argumentum = (doc) => doc.querySelectorAll('p.argumentum');
+
+    it('has each under its psalm’s title, linked to the book', async () => {
+      const { page, doc } = await make({ dropCaps: false, argumenta: true });
+      // One for each psalm, and none for the canticle or the prayers
+      expect(argumentum(doc)).toHaveLength(2);
+      const [first] = argumentum(doc);
+      expect(first.previousElementSibling.textContent).toBe('Levavi oculos');
+      expect(first.textContent).toMatch(/^\S.+ \(\w[\w ]+\)$/);
+      expect(first.querySelector('a').getAttribute('href')).toMatch(
+        /^https:\/\/www\.ecatholic2000\.com\/neale\/untitled-\d+\.shtml$/
+      );
+      // Names are in small capitals, not in capitals as in the data.
+      expect(first.textContent).not.toMatch(/CHRIST|LORD|GOD/);
+      expect(page.xhtml).toContain('class="small-caps"');
+    });
+
+    it('has them beside a painted letter, under the title', async () => {
+      const { doc } = await make({ argumenta: true });
+      const [psalm, section] = doc.querySelectorAll('.pictured');
+      for (const block of [psalm, section]) {
+        expect(block.children[1].localName).toBe('h3');
+        expect(block.children[2].className).toBe('argumentum');
+      }
+    });
+
+    it.each([
+      ['a woodcut', { load: async () => null, blackInitials: true }],
+      ['an engraving', { blackInitials: true }],
+    ])('keeps them on one page with %s and the title', async (_, options) => {
+      const { doc } = await make({ ...options, argumenta: true });
+      const [first] = argumentum(doc);
+      const block = first.closest('.opening');
+      expect([...block.children].map(({ localName }) => localName)).toEqual(
+        expect.arrayContaining(['h2', 'h3', 'p'])
+      );
+      expect(block.textContent).toContain('will lift up my eyes');
+    });
+
+    it('leaves them out with the setting off', async () => {
+      const { doc } = await make();
+      expect(argumentum(doc)).toHaveLength(0);
+    });
   });
 });
 
