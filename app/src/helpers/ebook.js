@@ -959,11 +959,12 @@ function keepPicturesWithText(doc, root) {
   });
 }
 
-// A woodcut is three lines tall and a little more, a small painted letter two. A
-// long paragraph keeps its own first lines together instead (orphans, in the
-// style sheet).
+// A woodcut is three lines tall and a little more, a small painted letter two,
+// and one more, as the first line of a Gloria may count for two (linesOf). A long
+// paragraph keeps its own first lines together instead (orphans, in the style
+// sheet).
 const WOODCUT_LINES = 4;
-const PAINTED_LINES = 2;
+const PAINTED_LINES = 3;
 const LONG_PARAGRAPH = 300;
 
 function keepLettersWithText(doc, root) {

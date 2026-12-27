@@ -791,7 +791,11 @@ describe('pictures for initials in the e-book', () => {
             verse(`The first half of verse ${number}, *`, number),
             verse(`and the second half of verse ${number}.`),
           ]),
-          people('Glory be to the Father, and to the Son, *', 'hangingIndent'),
+          people(
+            'Glory be to the Father, and to the Son, and to the Holy Spirit; *',
+            'hangingIndent'
+          ),
+          people('as it was in the beginning, is now, and ever shall be.'),
           heading('Psalm 119:89-104'),
           subheading('Lucerna'),
           subheading('Lamedh', { psalm_section: true }),
@@ -1027,6 +1031,8 @@ describe('pictures for initials in the e-book', () => {
     // A small one, too, stays on one page with a short paragraph.
     const small = doc.querySelector('div.painted-letter:not(.woodcut)');
     expect(small.closest('.opening')).not.toBeNull();
+    // So does the line after it, which may stand beside it.
+    expect(small.closest('.opening').textContent).toContain('as it was');
   });
 
   it('are left out with the woodcuts, which open every text', async () => {
