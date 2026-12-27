@@ -17,6 +17,25 @@
         <h2 class="faq__question" v-html="item.question"></h2>
         <div class="faq__answer" v-html="item.answer"></div>
       </section>
+      <section id="liturgical-colors" class="faq">
+        <h2 class="faq__question">How are the liturgical colors chosen?</h2>
+        <div class="faq__answer">
+          <p>
+            <em>The Book of Common Prayer (2019)</em> does not appoint
+            liturgical colors, so the colors shown here follow common Western
+            custom. A day takes the color of its chief feast or, when it has
+            none, of its season.
+          </p>
+          <p>
+            Where customs differ, every color is named and the first is the one
+            shown. The Holy Innocents, for example, are “purple or red”: purple
+            for mourning, red for martyrs. On some days of Holy Week the colors
+            also belong to different services, such as white for the Eucharist
+            on Maundy Thursday.
+          </p>
+          <p>Your own church’s custom may be different.</p>
+        </div>
+      </section>
     </div>
 
     <div v-if="!loading && !error" class="divider">
