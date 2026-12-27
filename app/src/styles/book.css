@@ -129,9 +129,19 @@
   margin-top: 2rem;
 }
 
-/* The title and the text under it stand beside the initial, from the left. A
-   verse is a block of its own, to keep its indents beside the picture, and
-   goes below it where it would be too narrow. */
+/* The title and the text under it stand beside the initial, from the left, and
+   go on below it, as beside the prayers' letters. A float ends the lines'
+   indents, so the picture's margin has room for a hanging one: the first line of
+   a verse hangs back into it. The titles inherit the indent, since their own em
+   is another size. */
+:is(#main, .book) .beside-initial {
+  text-indent: -1em;
+}
+
+:is(#main, .book) .beside-initial :is(p.indent, h5) {
+  text-indent: 0;
+}
+
 :is(#main, .book) .beside-initial .painted-title {
   clear: left;
   display: block;
@@ -153,11 +163,17 @@
 
 :is(#main, .book) .beside-initial .painted-title__link {
   float: left;
-  margin: 0.35rem var(--space-4) 0.4rem 0;
+  margin: 0.35rem calc(var(--space-4) + 1em) 0.4rem 0;
 }
 
+/* All the lines of the title and the argumentum start there. */
 :is(#main, .book) .beside-initial .painted-title__words {
+  position: relative;
+  left: -1em;
   max-width: none;
+  margin-right: -1em;
+  padding-left: 1em;
+  text-indent: 0;
 }
 
 /* An argumentum has the line under the title. */
@@ -178,19 +194,20 @@
   text-align: start;
 }
 
+:is(#main, .book) .beside-initial .painted-title + h4,
+:is(#main, .book) .beside-initial:has(.painted-title) ~ .beside-initial h4 {
+  padding-inline-start: 1em;
+}
+
 :is(#main, .book) .beside-initial p.painted-title__latin {
   font-style: italic;
 }
 
-:is(#main, .book) .beside-initial p {
-  display: flow-root;
-  min-width: min(100%, 8em);
-}
-
-/* The book view's pages are narrower than the page on the same phone; the
-   text stands beside the same initials in both. */
-.book:not(#main) .beside-initial p {
-  min-width: min(100%, 6.5em);
+/* Lines without an indent of their own (some canticles) */
+:is(#main, .book)
+  .beside-initial
+  p:not(.hangingIndent, .hanging-indent, .indent) {
+  padding-left: 1em;
 }
 
 :is(#main, .book)
@@ -198,13 +215,6 @@
   + .beside-initial
   h4.psalm-section {
   margin-top: 0.5rem;
-}
-
-:is(#main, .book)
-  .beside-initial
-  p:is(.hangingIndent, .hanging-indent, .indent) {
-  margin-left: 0;
-  padding-left: 1em;
 }
 
 /* The Gloria Patri may still stand beside a long initial; what follows it

@@ -413,31 +413,57 @@ function initialLines(paragraph) {
   return Number.isFinite(lines) ? lines : 0;
 }
 
+// The left edge of the last line of a paragraph's text, or null
+function lastLineLeft(paragraph) {
+  const range = paragraph.ownerDocument.createRange();
+  range.selectNodeContents(paragraph);
+  const boxes = Array.from(range.getClientRects?.() || []).filter(
+    ({ width }) => width > 0
+  );
+  const last = boxes[boxes.length - 1];
+  if (!last) return null;
+  return Math.min(
+    ...boxes.filter(({ bottom }) => bottom > last.top).map(({ left }) => left)
+  );
+}
+
+function isOneLine(paragraph) {
+  const { lineHeight } = window.getComputedStyle(paragraph);
+  const { height } = paragraph.getBoundingClientRect();
+  return height < 1.5 * parseFloat(lineHeight);
+}
+
 /*
-  Beside a painted initial (.beside-initial, book.css) each half of a verse is
-  a block of its own. Where the picture ends between the halves, the second
-  one would go back to the margin: keep it under the first. In the book view
-  that can make it too long for the page: it then opens the next one, where
-  there is no picture, from the margin.
+  The text beside a painted initial (.beside-initial, book.css) goes on below
+  it. Where the picture ends between the halves of a verse, a second half of
+  one line stays under the first. A longer one would leave a blank under the
+  picture, so it goes back to the margin. So does one that in the book view no
+  longer fits on the page with its first half.
 */
 function keepVersesTogether(root) {
-  let edge = 0;
-  let above = 0;
+  let first = null;
   for (const half of root.querySelectorAll('.beside-initial p')) {
-    const { left, top } = half.getBoundingClientRect();
+    const start = firstCharacter(half);
     if (!half.classList.contains('indent')) {
-      edge = left;
-      above = top;
-    } else if (edge > left + 0.5) {
-      const padding = parseFloat(
-        window.getComputedStyle(half).paddingInlineStart
-      );
+      const { textIndent } = window.getComputedStyle(half);
+      first = start && {
+        // Where the lines after a verse's first one begin
+        edge: start.left - (parseFloat(textIndent) || 0),
+        end: lastLineLeft(half),
+        left: start.left,
+        top: start.top,
+      };
+    } else if (
+      start &&
+      first &&
+      first.end >= first.left - 0.5 &&
+      first.edge > start.left + 0.5 &&
+      isOneLine(half)
+    ) {
       adjust(half);
-      half.style.paddingInlineStart = `${edge - left + (padding || 0)}px`;
-      // On the next page, or partly so
-      if (half.getBoundingClientRect().top < above) {
+      half.style.paddingInlineStart = `${first.edge - start.left}px`;
+      if (!isOneLine(half) || firstCharacter(half).top < first.top) {
         half.style.removeProperty('padding-inline-start');
-        half.style.setProperty('break-before', 'column');
       }
     }
   }
@@ -448,7 +474,6 @@ export function makeRoomBesideInitials(root) {
   for (const line of root.querySelectorAll(`[${ROOM}]`)) {
     line.style.removeProperty('text-indent');
     line.style.removeProperty('padding-inline-start');
-    line.style.removeProperty('break-before');
     line.removeAttribute(ROOM);
   }
   keepVersesTogether(root);
