@@ -866,7 +866,7 @@ export function appendLines(
       }
     });
   });
-  keepWoodcutsWithText(doc, body);
+  keepLettersWithText(doc, body);
   keepPicturesWithText(doc, body);
   return [...used];
 }
@@ -959,16 +959,20 @@ function keepPicturesWithText(doc, root) {
   });
 }
 
-// A woodcut is three lines tall and a little more. A long paragraph keeps its
-// own first lines together instead (orphans, in the style sheet).
+// A woodcut is three lines tall and a little more, a small painted letter two. A
+// long paragraph keeps its own first lines together instead (orphans, in the
+// style sheet).
 const WOODCUT_LINES = 4;
+const PAINTED_LINES = 2;
 const LONG_PARAGRAPH = 300;
 
-function keepWoodcutsWithText(doc, root) {
-  root.querySelectorAll('p.drop-cap--woodcut').forEach((p) => {
+function keepLettersWithText(doc, root) {
+  const opened = 'p.drop-cap--woodcut, div.painted-letter + p';
+  root.querySelectorAll(opened).forEach((p) => {
     if (p.textContent.trim().length > LONG_PARAGRAPH) return;
     const opening = openingBlock(doc, p);
-    let room = WOODCUT_LINES - linesOf(p);
+    const woodcut = p.matches('.drop-cap--woodcut');
+    let room = (woodcut ? WOODCUT_LINES : PAINTED_LINES) - linesOf(p);
     while (room > 0) {
       const next = opening.nextElementSibling;
       if (

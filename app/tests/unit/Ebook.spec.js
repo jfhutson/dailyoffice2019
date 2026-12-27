@@ -1024,6 +1024,9 @@ describe('pictures for initials in the e-book', () => {
     expect(creed.querySelector('img').getAttribute('src')).toBe(
       src('painted/letters/flowers/I.webp')
     );
+    // A small one, too, stays on one page with a short paragraph.
+    const small = doc.querySelector('div.painted-letter:not(.woodcut)');
+    expect(small.closest('.opening')).not.toBeNull();
   });
 
   it('are left out with the woodcuts, which open every text', async () => {
