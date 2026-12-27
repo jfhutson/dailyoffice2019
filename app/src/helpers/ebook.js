@@ -484,44 +484,46 @@ function newDocument(title, lang, stylesheet = '../style.css') {
 */
 const SMALL_CAPITALS = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ';
 const CAPITALS = 'ABCDEFGHIJKLMNOPQRSTUVWYZ';
-const SMALL_CAPITAL_RUN = new RegExp(`[${SMALL_CAPITALS}]+`, 'g');
+const SMALL_CAPITAL_RUN = new RegExp(`([${SMALL_CAPITALS}]+)`);
 
 function smallCapitalsToCapitals(run) {
   return Array.from(run, (c) => CAPITALS[SMALL_CAPITALS.indexOf(c)]).join('');
 }
 
-function setSmallCapitals(doc, root) {
+// Put what `run` (one group) matches in the text of `root` into spans.
+function wrapRuns(doc, root, run, className, change = (text) => text) {
   const walker = doc.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */);
   const nodes = [];
   while (walker.nextNode()) {
-    SMALL_CAPITAL_RUN.lastIndex = 0;
-    if (SMALL_CAPITAL_RUN.test(walker.currentNode.data)) {
-      nodes.push(walker.currentNode);
-    }
+    if (run.test(walker.currentNode.data)) nodes.push(walker.currentNode);
   }
   for (const node of nodes) {
-    const parts = node.data.split(new RegExp(`([${SMALL_CAPITALS}]+)`));
-    const replacement = doc.createDocumentFragment();
-    parts.forEach((part, i) => {
-      if (!part) return;
-      if (i % 2) {
-        replacement.append(
-          el(doc, 'span', {
-            className: 'sc',
-            text: smallCapitalsToCapitals(part),
-          })
-        );
-      } else {
-        replacement.append(doc.createTextNode(part));
-      }
+    const parts = node.data.split(run).map((part, i) => {
+      if (!part) return '';
+      return i % 2
+        ? el(doc, 'span', { className, text: change(part) })
+        : doc.createTextNode(part);
     });
-    node.replaceWith(replacement);
+    node.replaceWith(...parts.filter(Boolean));
   }
 }
 
+/*
+  Titles and citations are all in small capitals (STYLE). The website sets their
+  figures in the old style, as low as the small capitals. Kindle's own fonts
+  can't, so the figures are smaller instead.
+*/
+const TITLES = 'h1, h2, h3.psalm-section, p.citation';
+const FIGURES = /(\d[\d:,.–-]*)/;
+
 function serialize(doc) {
   const body = doc.getElementsByTagNameNS(XHTML, 'body')[0];
-  if (body) setSmallCapitals(doc, body);
+  if (body) {
+    wrapRuns(doc, body, SMALL_CAPITAL_RUN, 'sc', smallCapitalsToCapitals);
+    body
+      .querySelectorAll(TITLES)
+      .forEach((title) => wrapRuns(doc, title, FIGURES, 'figures'));
+  }
   return (
     '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n' +
     new window.XMLSerializer().serializeToString(doc)
@@ -980,13 +982,14 @@ export function appendLines(
           const p = el(doc, 'p', {
             className: people ? 'versicle response' : 'versicle',
           });
-          p.append(
+          const who = el(doc, 'span', { className: 'who' });
+          who.append(
             el(doc, 'span', {
-              className: 'who',
+              className: 'label',
               text: people ? 'People' : 'Officiant',
-            }),
-            ' '
+            })
           );
+          p.append(who, ' ');
           const words = el(doc, people ? 'strong' : 'span');
           words.append(...signedText(doc, content));
           p.append(words);
@@ -1195,12 +1198,33 @@ function keepWoodcutsWithText(doc, root) {
     let room = WOODCUT_LINES - linesOf(p);
     while (room > 0) {
       const next = opening.nextElementSibling;
-      if (!next?.matches('p:not(.drop-cap):not(.rubric)')) break;
+      if (
+        !next?.matches('p:not(.drop-cap):not(.versicle-opening):not(.rubric)')
+      )
+        break;
       room -= linesOf(next);
       opening.append(next);
     }
     opening.append(openingFoot(doc));
   });
+}
+
+/*
+  Kindle sets the speaker of a versicle and its words as two boxes side by side.
+  When the words take more than one line it lines up the tops of the boxes, so
+  a raised initial, which makes the first line of words taller, would leave
+  "Officiant" above them. A blank from the initials' font (not from the
+  reader's, whose height is unknown) makes the first line of the speaker's box
+  as tall. Elsewhere it changes nothing.
+*/
+function levelSpeaker(doc, p) {
+  const painted = p.querySelector('.painted-letter');
+  p.querySelector('.who').append(
+    el(doc, 'span', {
+      className: painted ? 'level painted' : 'level',
+      text: '\u00a0',
+    })
+  );
 }
 
 // Set the initial of the text that starts at node `start` of `parent`: of the
@@ -1216,9 +1240,17 @@ function markOpening(doc, parent, start, kind = null, letters = undefined) {
     sup.nextSibling?.remove();
     sup.remove();
   });
-  const classes = kind ? `drop-cap drop-cap--${kind}` : 'drop-cap';
-  p.setAttribute('class', `${p.getAttribute('class') || ''} ${classes}`.trim());
+  const versicle = p.matches('.versicle');
+  const classes = [
+    versicle ? 'versicle-opening' : 'drop-cap',
+    ...(kind ? [`drop-cap--${kind}`] : []),
+  ];
+  p.setAttribute(
+    'class',
+    [p.getAttribute('class'), ...classes].filter(Boolean).join(' ')
+  );
   setInitial(doc, p, letters);
+  if (versicle) levelSpeaker(doc, p);
   // A cross before the first word stands before its picture, as in the app.
   const cross = kind === 'pictured' && p.querySelector('.cross.leading');
   if (cross) parent.prepend(cross);
@@ -1432,12 +1464,15 @@ p.drop-cap span.initial-set span.cross.leading { float: none; margin: 0 0.25em 0
 
 const STYLE = `
 @charset "utf-8";
-body { font-family: serif; line-height: 1.55; margin: 0 0.5em; }
+body { font-family: serif; line-height: 1.55; margin: 0 0.5em; text-align: left; }
 h1, h2, h3 { font-weight: normal; text-align: center; page-break-after: avoid; }
-h1 { font-size: 1.5em; margin: 1em 0 0.2em; font-variant: small-caps; letter-spacing: 0.08em; }
-h2 { font-size: 1.05em; margin: 1.6em 0 0.4em; font-variant: small-caps; letter-spacing: 0.1em; }
+/* All in small capitals: Kindle has no all-small-caps. */
+h1, h2, h3.psalm-section, p.citation { font-variant: small-caps; text-transform: lowercase; }
+h1 { font-size: 1.6em; margin: 1em 0 0.2em; letter-spacing: 0.08em; }
+h2 { font-size: 1.15em; margin: 1.5em 0 0.4em; letter-spacing: 0.12em; }
 h3 { font-size: 1em; margin: 0.6em 0 0.4em; font-style: italic; }
-h3.psalm-section { font-style: normal; font-variant: small-caps; }
+h3.psalm-section { font-size: 1.1em; font-style: normal; letter-spacing: 0.12em; }
+span.figures { font-size: 0.8em; }
 .office-title { margin-bottom: 1.2em; }
 .office-title .date, .office-title .feast { text-align: center; margin: 0; }
 .office-title .feast { font-style: italic; }
@@ -1447,12 +1482,15 @@ p { margin: 0; text-indent: 0; }
 .html p { margin: 0 0 0.8em; }
 .html p + p { margin-top: 0.15em; }
 p.rubric { font-style: italic; font-size: 0.85em; margin: 0.6em 0; }
-p.citation { text-align: right; font-variant: small-caps; margin: 0.3em 0 0.6em; }
+p.citation { text-align: right; letter-spacing: 0.08em; margin: 0.3em 0 0.6em; }
 p.hanging-indent { margin-left: 1.2em; text-indent: -1.2em; }
 p.indent { margin-left: 1.2em; }
 p.space-before { margin-top: 0.7em; }
 p.versicle { margin-left: 5em; text-indent: -5em; }
-p.versicle .who { display: inline-block; width: 5em; text-indent: 0; font-style: italic; font-size: 0.85em; }
+/* The box has the size of the words, and only the speaker in it is smaller:
+   Kindle would set a smaller box higher than the words (levelSpeaker). */
+p.versicle .who { display: inline-block; width: 5em; text-indent: 0; font-style: italic; }
+p.versicle .label { font-size: 0.85em; }
 /* Raised by position, not vertical-align, which spreads the line on Kindle. */
 sup, .versenum, .verse-num { font-size: 0.6em; vertical-align: baseline; position: relative; top: -0.6em; line-height: 0; }
 .spacer { height: 0.8em; }
@@ -1465,20 +1503,15 @@ span.sc { font-size: 0.78em; }
 .title-page .note { font-size: 0.85em; font-style: italic; margin-top: 2em; }
 nav ol { list-style-type: none; padding-left: 1em; }
 p.drop-cap { text-indent: 0; margin-left: 0; }
-/* A versicle that opens its set keeps its hanging indent, so a wrapped line
-   stays under the words, not under the speaker. */
-p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }
-p.drop-cap::first-line { font-variant: small-caps; }
+p.drop-cap::first-line { font-variant: small-caps; letter-spacing: 0.04em; }
+/* A versicle that opens its set is no .drop-cap: on Kindle, ::first-line would
+   reach its speaker too, and take the color from it. */
+p.versicle-opening > span, p.versicle-opening > strong { font-variant: small-caps; letter-spacing: 0.04em; }
+p.versicle-opening > span.who { font-variant: normal; letter-spacing: 0; }
 span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: #a3201d; font-weight: normal; font-style: normal; }
 /* The initial that opens the preces is raised: it stands on the line and rises
    above it (line-height 0), so a one-line versicle keeps its response close. */
 p.versicle span.initial, span.initial.raised { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
-/* A versicle that opens the preces sets its words in small capitals, but
-   not its speaker: on Kindle, ::first-line and the initials' font reach the
-   "Officiant" label and garble it. */
-p.versicle.drop-cap::first-line { font-variant: normal; }
-p.versicle.drop-cap span, p.versicle.drop-cap strong { font-variant: small-caps; }
-p.versicle span.who { font-family: serif; font-variant: normal; font-weight: normal; }
 /* In color the initials are small pictures, with some room around their frames.
    As with the larger ones, the space above is padding. */
 span.painted-letter { float: left; width: 2.4em; margin: 0 0.25em 0 0; padding-top: 0.2em; line-height: 0; }
@@ -1487,6 +1520,9 @@ span.painted-letter img { width: 100%; height: auto; }
 /* After a cross they are raised, as in the preces (setInitial). */
 p.versicle span.painted-letter, span.painted-letter.raised { float: none; padding: 0; margin: 0 0.2em 0 0; }
 p.versicle span.painted-letter img, span.painted-letter.raised img { width: 2.2em; vertical-align: baseline; }
+/* As tall on Kindle as a raised initial, or a painted one (levelSpeaker). */
+span.level { font-family: 'Junicode Lombardic', serif; font-size: 2.3em; line-height: 0; }
+span.level.painted { font-size: 2.5em; }
 .drop-cap-number { display: none; }
 span.cross { color: #a3201d; font-weight: normal; font-style: normal; font-variant: normal; }
 /* A cross before an initial, which is raised after it (setInitial). */
@@ -1522,6 +1558,7 @@ p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; 
 .opening { clear: left; page-break-inside: avoid; break-inside: avoid; }
 .opening-foot { clear: left; }
 .opening p { margin-bottom: 0; }
+.opening p.rubric + p { margin-top: 0.4em; }
 /* Beside a woodcut the lines start where the first one does. */
 .opening p.hanging-indent { margin-left: 0; text-indent: 0; }
 /* The space above the picture is padding: Kindle moves a float that has a top

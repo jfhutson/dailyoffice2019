@@ -238,7 +238,29 @@ describe('office pages', () => {
     );
     expect(linked.querySelector('a').getAttribute('href')).toBe(source_url);
     expect(linked.textContent).toBe('On Luke 6:12-16');
-    expect(plain.innerHTML).toBe('MATTHEW 3:2');
+    expect(plain.querySelector('a')).toBeNull();
+  });
+
+  it('sets the figures in titles and citations as low as small capitals', () => {
+    const page = officePage(
+      { ...MP, date: new Date(2026, 11, 21) },
+      {
+        modules: [
+          {
+            name: 'Psalms',
+            lines: [
+              { content: 'Psalm 134', line_type: 'heading' },
+              { content: 'LUKE 2:10-11', line_type: 'citation' },
+              { content: 'Lord 134', line_type: 'leader' },
+            ],
+          },
+        ],
+      }
+    );
+    const doc = parseXhtml(page.xhtml);
+    const figures = [...doc.querySelectorAll('.figures')];
+    expect(figures.map((span) => span.textContent)).toEqual(['134', '2:10-11']);
+    expect(doc.querySelector('.citation').textContent).toBe('LUKE 2:10-11');
   });
 
   it('keeps the words of a link in a reading, but not the link', () => {
@@ -345,11 +367,11 @@ describe('the EPUB', () => {
     expect(strFromU8(bytes.slice(38, 58))).toBe('application/epub+zip');
   });
 
-  it('keeps hanging indents on versicles with drop caps', () => {
+  it('keeps hanging indents on versicles', () => {
     const { bytes } = book();
     const css = strFromU8(unzipSync(bytes)['OEBPS/style.css']);
     expect(css).toContain(
-      'p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }'
+      'p.versicle { margin-left: 5em; text-indent: -5em; }'
     );
   });
 
@@ -670,6 +692,36 @@ describe('drop caps in the e-book', () => {
       ['P', 'Peace be with you”'],
     ]);
     expect(page.xhtml).not.toContain('drop-cap-quote');
+  });
+
+  it("levels a versicle's speaker with its raised initial, for Kindle", () => {
+    const versicle = {
+      content: 'O Lord, open our lips;',
+      line_type: 'leader_dialogue',
+    };
+    const page = officePage(
+      { ...MP, date: new Date(2026, 11, 21) },
+      {
+        modules: [
+          {
+            name: 'Preces',
+            lines: [{ ...versicle, drop_cap: true }, versicle],
+          },
+        ],
+      },
+      'en',
+      { dropCaps: true }
+    );
+    const [opening, next] = parseXhtml(page.xhtml).querySelectorAll(
+      'p.versicle'
+    );
+    // Not a .drop-cap, whose ::first-line would reach the speaker.
+    expect(opening.getAttribute('class')).toBe('versicle versicle-opening');
+    expect(opening.querySelector('.initial').textContent).toBe('O');
+    expect(opening.querySelector('.label').textContent).toBe('Officiant');
+    // A blank as tall as the initial stands in the speaker's box only there.
+    expect(opening.querySelector('.who > .level').textContent).toBe('\u00a0');
+    expect(next.querySelector('.level')).toBeNull();
   });
 
   it('leaves the pages plain with drop caps off', () => {

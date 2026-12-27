@@ -244,6 +244,12 @@ that can't be loaded gives way to a letter from the typefaces.
   large type it still can, where a prayer's first paragraph nearly fills the page.
 - Kindle moves a float that has a top margin, however small, down a whole line: give it
   padding instead. A floated letter becomes Kindle's own drop cap, three lines deep.
+- Kindle sets a versicle as two boxes, the speaker's and the words', and lines up their
+  tops when the words wrap. `levelSpeaker` keeps "Officiant" level with a raised initial,
+  by a blank as tall in the speaker's box. If you change the size of raised initials,
+  change that of `span.level`, and look at versicles of one line and of two.
+- Kindle has no `all-small-caps` and no old-style figures. Titles and citations are small
+  capitals in lower case (`text-transform`), with smaller figures (`FIGURES`).
 - To check a change, make a book in each style, validate it with EPUBCheck and look at
   it in an e-reader. Kindle Previewer shows what a Kindle does (`kindlepreviewer4
   book.epub --showpreview`). It was checked there and in the engines of Chrome and
