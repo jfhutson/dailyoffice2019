@@ -88,11 +88,13 @@ async function mountPsalm(data = PSALM) {
 
 afterEach(() => {
   displayState.dropCaps = false;
+  displayState.initialStyle = 'color';
 });
 
 describe('drop caps on psalms', () => {
   it('opens an office psalm and its Gloria Patri with drop caps', () => {
     displayState.dropCaps = true;
+    displayState.initialStyle = 'woodcut';
     const wrapper = mount(OfficeLines, { props: { modules: MODULES } });
     const opened = wrapper.findAll('p.drop-cap');
     expect(opened).toHaveLength(2);
@@ -139,6 +141,7 @@ describe('drop caps on psalms', () => {
 
   it("opens the psalm page at the psalm's first verse", async () => {
     displayState.dropCaps = true;
+    displayState.initialStyle = 'woodcut';
     const wrapper = await mountPsalm();
     const opened = wrapper.findAll('p.drop-cap');
     expect(opened).toHaveLength(1);
@@ -166,10 +169,12 @@ describe('drop caps on psalms', () => {
   });
 
   it.each([
-    ['MAGNIFICAT', 0],
-    ['SURGE, ILLUMINARE', 1],
-  ])('opens %s with only one initial', (title, count) => {
+    ['MAGNIFICAT', 'color', 0],
+    ['PHOS HILARON', 'color', 0],
+    ['PHOS HILARON', 'woodcut', 1],
+  ])('opens %s with only one initial (%s)', (title, style, count) => {
     displayState.dropCaps = true;
+    displayState.initialStyle = style;
     const lines = [
       { content: title, line_type: 'heading' },
       { content: 'A Song', line_type: 'subheading' },

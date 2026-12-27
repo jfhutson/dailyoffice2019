@@ -1,3 +1,4 @@
+import { displayState } from '../../src/helpers/displayPreferences';
 import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -833,12 +834,28 @@ describe('pictures for initials in the e-book', () => {
       ];
     });
   const src = (file) => `../${image(file).href}`;
+  // The letters of the painted alphabet: for the Gloria Patri, and for a
+  // prayer that has no scene
+  const LETTERS = [
+    'painted/letters/gold/G.webp',
+    'painted/letters/gold/A.webp',
+  ];
+  const alphabet = (doc) =>
+    [...doc.querySelectorAll('.painted-letter img')].map((img) => [
+      img.getAttribute('src'),
+      img.getAttribute('alt'),
+    ]);
 
   it('are painted, at the Latin titles and at the prayers, in color', async () => {
     const load = vi.fn(async (file) => image(file));
     const { page, doc } = await make({ load });
-    expect(load.mock.calls.flat()).toEqual(PAINTED);
-    expect(page.images).toEqual(PAINTED.map(image));
+    const scenes = (files) =>
+      files.filter((file) => !file.includes('painted/letters'));
+    expect(scenes(load.mock.calls.flat())).toEqual(PAINTED);
+    // The book embeds only the letters of the alphabet that it uses.
+    expect(new Set(page.images.map(({ href }) => href))).toEqual(
+      new Set([...PAINTED, ...LETTERS].map((file) => image(file).href))
+    );
     expect(pictures(doc)).toEqual([
       [src(PAINTED[0]), 'L', 'evavi oculos'],
       [src(PAINTED[1]), 'I', 'n æternum, Domine'],
@@ -859,7 +876,11 @@ describe('pictures for initials in the e-book', () => {
     // prayer without a picture.
     const [psalm, section] = doc.querySelectorAll('.pictured');
     expect(psalm.querySelector('p').textContent).toMatch(/^1\s+I will lift/);
-    expect(letters(doc)).toEqual(['G', 'A']);
+    expect(letters(doc)).toEqual([]);
+    expect(alphabet(doc)).toEqual([
+      [src(LETTERS[0]), 'G'],
+      [src(LETTERS[1]), 'A'],
+    ]);
     // Each title once, and a section's letter after its title
     expect(page.xhtml).not.toContain('Lucerna');
     expect(section.textContent).toMatch(/Domine\s*Lamedh\s*89/);
@@ -923,6 +944,7 @@ describe('pictures for initials in the e-book', () => {
       load: async (file) => {
         if (files.includes(file)) return null;
         if (file.includes('creed')) throw new Error('offline');
+        if (file.includes('painted/letters')) return null;
         return image(file);
       },
     });
@@ -936,6 +958,30 @@ describe('pictures for initials in the e-book', () => {
     });
     expect(black.page.images).toEqual([1, 2, 3].map((i) => image(ENGRAVED[i])));
     expect(letters(black.doc)).toEqual(['[I]', 'G', '[I]', '[O]', 'A']);
+  });
+
+  it('give way to painted letters among flowers for want of a scene', async () => {
+    const { doc } = await make({
+      load: async (file) => (file === PAINTED[4] ? null : image(file)),
+    });
+    const creed = doc.querySelector('.painted-letter.woodcut');
+    expect(creed.parentElement.textContent).toBe(
+      ' believe in God, the Father almighty,'
+    );
+    expect(creed.querySelector('img').getAttribute('src')).toBe(
+      src('painted/letters/flowers/I.webp')
+    );
+  });
+
+  it('are left out with the woodcuts, which open every text', async () => {
+    displayState.initialStyle = 'woodcut';
+    const load = vi.fn(async (file) => image(file));
+    const { page, doc } = await make({ load });
+    displayState.initialStyle = 'color';
+    expect(load).not.toHaveBeenCalled();
+    expect(page.images).toEqual([]);
+    expect(letters(doc)).toHaveLength(8);
+    expect(page.xhtml).toContain('Levavi oculos');
   });
 
   it('are left out with the setting off', async () => {

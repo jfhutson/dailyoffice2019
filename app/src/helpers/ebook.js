@@ -20,7 +20,6 @@
   e-reader, and the contents list goes month, then day, then office.
 */
 import {
-  OPENING_MARKS,
   markDropCap,
   officeDropCapLines,
   officeWoodcutLines,
@@ -33,6 +32,8 @@ import {
   markPaintedTitles,
   paintedInitial,
 } from '@/helpers/paintedInitials';
+import { OPENING_MARKS } from '@/helpers/openingMarks';
+import { letterFile, paintedLetterFiles } from '@/helpers/paintedLetters';
 import { markPrayerInitials } from '@/helpers/prayerInitials';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
@@ -490,7 +491,7 @@ function lineClasses(line, base) {
   e-reader understands. A link keeps only its words: some NABRE readings link
   to notes and passages that aren't in the book, which makes it invalid.
 */
-function appendHtml(doc, parent, html, { dropCaps = false } = {}) {
+function appendHtml(doc, parent, html, { dropCaps = false, letters } = {}) {
   const clean = DOMPurify.sanitize(
     String(dropCaps ? markDropCap(html) : html || ''),
     {
@@ -512,7 +513,9 @@ function appendHtml(doc, parent, html, { dropCaps = false } = {}) {
   wrapper.querySelectorAll('span').forEach((span) => {
     if (!span.childNodes.length && !span.attributes.length) span.remove();
   });
-  wrapper.querySelectorAll('.drop-cap').forEach((p) => setInitial(doc, p));
+  wrapper
+    .querySelectorAll('.drop-cap')
+    .forEach((p) => setInitial(doc, p, letters));
   parent.append(wrapper);
 }
 
@@ -525,8 +528,11 @@ function appendHtml(doc, parent, html, { dropCaps = false } = {}) {
   A psalm's initial (drop-cap--woodcut) is a woodcut one. Where a picture
   stands for the letter (drop-cap--pictured), the letter itself is left out:
   it is the picture's alternative text.
+  In color the initial is a letter of the painted alphabet, a small picture:
+  `letters(letter, woodcut)` gives the one that the book embeds, among flowers
+  for a woodcut's place, or null for a letter from a typeface.
 */
-export function setInitial(doc, p) {
+export function setInitial(doc, p, letters = () => null) {
   const opensWith = (kind) =>
     new RegExp(`\\bdrop-cap--${kind}\\b`).test(p.getAttribute('class') || '');
   p.querySelectorAll('.drop-cap-number, .drop-cap-quote').forEach((hidden) =>
@@ -544,10 +550,21 @@ export function setInitial(doc, p) {
       rest.remove();
       return true;
     }
+    const woodcut = opensWith('woodcut');
+    const painted = letters(rest.data, woodcut);
     const initial = el(doc, 'span', {
-      className: opensWith('woodcut') ? 'initial woodcut' : 'initial',
-      text: rest.data,
+      className: [
+        painted ? 'painted-letter' : 'initial',
+        ...(woodcut ? ['woodcut'] : []),
+      ].join(' '),
+      text: painted ? undefined : rest.data,
     });
+    if (painted) {
+      const img = el(doc, 'img');
+      img.setAttribute('src', `../${painted.href}`);
+      img.setAttribute('alt', rest.data);
+      initial.append(img);
+    }
     rest.replaceWith(initial);
     return true;
   }
@@ -612,15 +629,15 @@ function linePicture(line, black) {
   };
   const initial = paintedInitial(picture, title);
   if (!initial) return null;
-  const { letter, width, height, scene } = initial;
+  const { letter, width, height, scene, file, about } = initial;
   return {
     letter,
     width,
     height,
     title,
-    file: `painted/psalms/${picture}.webp`,
+    file: file || `painted/psalms/${picture}.webp`,
     size: initialSize(initial),
-    about: `${scene}. ${initialPlace(initial).source}`,
+    about: `${about || scene}. ${initialPlace(initial).source}`,
   };
 }
 
@@ -702,12 +719,15 @@ function markInitials(modules, black, has = () => true) {
   each one's file to what the book embeds, without those that fail.
 */
 async function officeInitials(modules, load, black) {
-  const files = new Set(
-    markInitials(modules, black)
+  const files = new Set([
+    ...markInitials(modules, black)
       .flatMap(({ pictures }) => pictures)
       .filter(Boolean)
-      .map(({ file }) => file)
-  );
+      .map(({ file }) => file),
+    // The painted alphabet, for all the other texts. The loader fetches each
+    // letter once for the whole book.
+    ...(black ? [] : paintedLetterFiles()),
+  ]);
   const fetched = new Map();
   await Promise.all(
     [...files].map(async (file) => {
@@ -738,6 +758,11 @@ export function appendLines(
     ? markInitials(modules, blackInitials, (file) => initials.has(file))
     : (modules || []).map((module) => ({ lines: spokenLines(module) }));
   const used = new Set();
+  const letters = (letter, woodcut) => {
+    const image = initials.get(letterFile(letter, woodcut)) || null;
+    if (image) used.add(image);
+    return image;
+  };
   // Where the lines go: the page, or the block beside a picture.
   let into = body;
   shown.forEach(({ lines, pictures, openings, woodcuts }) => {
@@ -780,7 +805,7 @@ export function appendLines(
           into.append(el(doc, 'div', { className: 'spacer' }));
           break;
         case 'html':
-          appendHtml(doc, into, content, { dropCaps });
+          appendHtml(doc, into, content, { dropCaps, letters });
           break;
         case 'leader_dialogue':
         case 'congregation_dialogue': {
@@ -825,7 +850,8 @@ export function appendLines(
       if (picture && !titled) {
         markOpening(doc, into, start, 'pictured');
       } else if (openings?.has(index)) {
-        markOpening(doc, into, start, woodcuts.has(index) ? 'woodcut' : null);
+        const kind = woodcuts.has(index) ? 'woodcut' : null;
+        markOpening(doc, into, start, kind, letters);
       }
     });
   });
@@ -942,7 +968,7 @@ function keepWoodcutsWithText(doc, root) {
 
 // Set the initial of the text that starts at node `start` of `parent`: of the
 // `kind` 'woodcut' or 'pictured', or else a Lombardic one.
-function markOpening(doc, parent, start, kind = null) {
+function markOpening(doc, parent, start, kind = null, letters = undefined) {
   const p = Array.from(parent.childNodes)
     .slice(start)
     .find((node) => node.nodeName?.toLowerCase() === 'p');
@@ -955,7 +981,7 @@ function markOpening(doc, parent, start, kind = null) {
   });
   const classes = kind ? `drop-cap drop-cap--${kind}` : 'drop-cap';
   p.setAttribute('class', `${p.getAttribute('class') || ''} ${classes}`.trim());
-  setInitial(doc, p);
+  setInitial(doc, p, letters);
 }
 
 /** One office of one day, as an XHTML file of the book. */
@@ -1058,6 +1084,13 @@ span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 
 /* The initial that opens the preces is raised: it stands on the line and rises
    above it (line-height 0), so a one-line versicle keeps its response close. */
 p.versicle span.initial { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
+/* In color the initials are small pictures, with some room around their frames.
+   As with the larger ones, the space above is padding. */
+span.painted-letter { float: left; width: 2.4em; margin: 0 0.25em 0 0; padding-top: 0.2em; line-height: 0; }
+span.painted-letter.woodcut { width: 4.4em; }
+span.painted-letter img { width: 100%; height: auto; }
+p.versicle span.painted-letter { float: none; padding: 0; margin: 0 0.2em 0 0; }
+p.versicle span.painted-letter img { width: 2.2em; vertical-align: baseline; }
 .drop-cap-number { display: none; }
 /* The lines beside an initial stay with it: these are the Lombardic two. */
 .drop-cap { orphans: 2; }

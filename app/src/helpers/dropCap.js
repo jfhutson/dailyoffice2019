@@ -22,7 +22,9 @@
   picks the openings among them that take a woodcut.
 */
 import { displayState } from '@/helpers/displayPreferences';
+import { OPENING_MARKS } from '@/helpers/openingMarks';
 import { GLORIA_PATRI, paintedInitial } from '@/helpers/paintedInitials';
+import { paintedLetter } from '@/helpers/paintedLetters';
 
 const WOODCUT = ['drop-cap', 'drop-cap--woodcut'];
 
@@ -33,10 +35,6 @@ const NUMBER_CLASSES = [
   'chapternum',
   'vnumVis',
 ];
-
-// Quotation marks and brackets before a text's first word.
-export const OPENING_MARKS =
-  /^\s*[\p{Ps}\p{Pi}\p{Pf}"'¿¡][\p{Ps}\p{Pi}\p{Pf}"'¿¡\s]*/u;
 
 /*
   What stands before the paragraph's first word: its number markers, and the
@@ -70,6 +68,22 @@ function beforeFirstWord(paragraph) {
   return null;
 }
 
+// In color the first letter is a painted one (paintedLetters.js).
+function paintFirstLetter(paragraph, markers) {
+  const words = paragraph.cloneNode(true);
+  if (markers.length) {
+    words
+      .querySelectorAll('.drop-cap-number')
+      .forEach((marker) => marker.remove());
+  }
+  const painted = paintedLetter(words.textContent);
+  if (!painted) return;
+  paragraph.classList.add(painted.class);
+  for (const [name, value] of Object.entries(painted.style)) {
+    paragraph.style.setProperty(name, value);
+  }
+}
+
 /*
   Mark one paragraph for an initial, with the `classes` given, and set aside
   what stands before its first word.
@@ -77,6 +91,7 @@ function beforeFirstWord(paragraph) {
 function markParagraph(paragraph, { markers, quotes }, classes) {
   paragraph.classList.add(...classes);
   markers.forEach((marker) => marker.classList.add('drop-cap-number'));
+  paintFirstLetter(paragraph, markers);
   if (!quotes.length) return;
   const marks = quotes.map((node) => {
     const [mark] = node.data.match(OPENING_MARKS);
@@ -334,6 +349,14 @@ export function withoutPaintedOpenings(openings, lines, painted = false) {
 */
 const ROOM = 'data-initial-room';
 
+// The typefaces that the initials of each style need for sure
+const TYPEFACES = ['Junicode Lombardic', 'Shaw Woodcut'];
+const INITIAL_FONTS = {
+  color: ['Painted Letters'],
+  woodcut: TYPEFACES,
+  black: TYPEFACES,
+};
+
 function firstCharacter(paragraph, after = 0) {
   const walker = paragraph.ownerDocument.createTreeWalker(
     paragraph,
@@ -363,13 +386,17 @@ function firstCharacter(paragraph, after = 0) {
       // Text that is not drawn (a verse number hidden by the reader's
       // settings) has no box, and would measure as the window's left edge.
       if (range.getClientRects && !range.getClientRects().length) break;
-      return range.getBoundingClientRect();
+      return range.getBoundingClientRect?.() || null;
     }
   }
   return null;
 }
 
 function initialLines(paragraph) {
+  // A painted letter floats beside as many lines as the one it replaces.
+  if (paragraph.classList.contains('drop-cap--painted')) {
+    return paragraph.classList.contains('drop-cap--woodcut') ? 3 : 2;
+  }
   const style = window.getComputedStyle(paragraph, '::first-letter');
   const value = style.initialLetter || style.webkitInitialLetter || '';
   const lines = parseFloat(value);
@@ -466,7 +493,7 @@ export function keepRoomBesideInitials(element) {
   // drawn; measure again once it (or any other typeface) arrives.
   document.fonts?.ready.then(arrange);
   if (displayState.dropCaps) {
-    for (const family of ['Junicode Lombardic', 'Shaw Woodcut']) {
+    for (const family of INITIAL_FONTS[displayState.initialStyle]) {
       document.fonts?.load?.(`1em "${family}"`).then(arrange, () => {});
     }
   }

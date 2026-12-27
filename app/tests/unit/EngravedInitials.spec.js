@@ -378,14 +378,16 @@ describe('the page of a canticle', () => {
     expect(pictures(wrapper)).toEqual(['benedicite']);
   });
 
-  it('opens in color with one initial, painted or not', async () => {
+  it('opens in color with one initial, a scene or a letter', async () => {
     displayState.initialStyle = 'color';
     const painted = await mountCanticle('te-deum');
     expect(painted.findAll('.painted-title img')).toHaveLength(1);
     expect(painted.find('.drop-cap').exists()).toBe(false);
     const plain = await mountCanticle('phos-hilaron');
-    expect(plain.find('.painted-title img').exists()).toBe(false);
-    expect(plain.findAll('.drop-cap')).toHaveLength(1);
+    expect(plain.get('.painted-title img').attributes('src')).toBe(
+      '/painted/letters/flowers/P.webp'
+    );
+    expect(plain.find('.drop-cap').exists()).toBe(false);
   });
 });
 

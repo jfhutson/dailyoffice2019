@@ -1,10 +1,11 @@
 <!--
   A psalm's or canticle's Latin title, opened by a painted initial: a letter
   from the Lewis Psalter (Paris, about 1220-1245) or another manuscript, with
-  a small scene inside it, that links to its page. The letters belong to the
-  Latin words, so they stand here and not at the English text. Without a
-  picture (see helpers/paintedInitials.js), when it can't be loaded, or with
-  the Initials setting off, the title stands alone.
+  a small scene inside it, that links to its page. A title without such a
+  picture has a letter among flowers. The letters belong to the Latin words, so
+  they stand here and not at the English text. In the other styles of initials,
+  when the picture can't be loaded, or with the Initials setting off, the title
+  stands alone (see helpers/paintedInitials.js).
 -->
 <template>
   <div v-if="initial" class="painted-title">
@@ -70,13 +71,16 @@ const place = computed(() => initialPlace(initial.value));
 // The tooltip, and what screen readers call the link: the library's name for
 // the letter (the scribe's J is an I), what it shows, and where it is.
 const about = computed(() => {
-  const { letter, scene } = initial.value;
+  const { letter, scene, about: own } = initial.value;
+  if (own) return `${own}. ${place.value.source}`;
   const name = `Historiated initial ${letter === 'J' ? 'I' : letter}`;
   return `${name}: ${scene}. ${place.value.source}`;
 });
 const size = computed(() => initialSize(initial.value));
 const address = computed(
-  () => `${import.meta.env.BASE_URL}painted/psalms/${props.picture}.webp`
+  () =>
+    import.meta.env.BASE_URL +
+    (initial.value.file || `painted/psalms/${props.picture}.webp`)
 );
 </script>
 
