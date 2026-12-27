@@ -1031,7 +1031,7 @@ function appendMyIntercessions(doc, body, items) {
 // page the block then seems longer than a page, and WebKit parts the picture
 // from its words.
 const PICTURE_EM = 6.5;
-const TALLEST_EM = 12;
+const TALLEST_EM = 8.4;
 
 /*
   The block for a text that a picture opens: the picture, floated, and the rest
@@ -1449,7 +1449,9 @@ p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; 
 .opening p { margin-bottom: 0; }
 /* Beside a woodcut the lines start where the first one does. */
 .opening p.hanging-indent { margin-left: 0; text-indent: 0; }
-.picture-initial { float: left; max-width: 45%; margin: 0.3em 0.6em 0 0; line-height: 0; }
+/* The space above the picture is padding: Kindle moves a float that has a top
+   margin, however small, down a whole line. */
+.picture-initial { float: left; max-width: 45%; margin: 0 0.6em 0 0; padding-top: 0.3em; line-height: 0; }
 .picture-initial img { width: 100%; height: auto; }
 /* Beside verses the picture's right margin is a gap and the lines' hanging
    indent (1.2em), which a float would otherwise swallow: a verse's first line

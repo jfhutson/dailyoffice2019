@@ -225,11 +225,15 @@ that can't be loaded gives way to a letter from the typefaces.
 - An initial, the headings above it and the lines beside it are in a block that doesn't
   break (`openingBlock`). Otherwise an e-reader moves the letter to the next page and
   leaves its words behind. Safari's engine does so all the same with a picture taller
-  than about half a page, so don't raise `TALLEST_EM`. On a very small screen with
+  than about half a page, so don't raise `TALLEST_EM`. The taller the block, too, the
+  more of a page it can leave empty above it. On a very small screen with
   large type it still can, where a prayer's first paragraph nearly fills the page.
+- Kindle moves a float that has a top margin, however small, down a whole line: give it
+  padding instead. A floated letter becomes Kindle's own drop cap, three lines deep.
 - To check a change, make a book in each style, validate it with EPUBCheck and look at
-  it in an e-reader. It was checked in the engines of Chrome and Safari, not on a Kindle
-  or in Apple Books.
+  it in an e-reader. Kindle Previewer shows what a Kindle does (`kindlepreviewer4
+  book.epub --showpreview`). It was checked there and in the engines of Chrome and
+  Safari, not in Apple Books.
 
 ### What to look out for
 
