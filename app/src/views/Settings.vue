@@ -156,8 +156,8 @@ import SettingsPanel from '@/components/SettingsPanel.vue';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
 import {
+  countMatchingRows,
   createNormalizedApiSetting,
-  matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
 import { DynamicStorage } from '@/helpers/storage';
 import { confirm, toast } from '@/ui/feedback';
@@ -258,11 +258,12 @@ export default {
     // While searching, the other tabs that also have matches.
     otherTabMatches() {
       const countFor = (site) =>
-        (this.availableSettings || [])
-          .filter((setting) => setting.site_name === site)
-          .map((setting) => createNormalizedApiSetting(setting, () => {}))
-          .filter((setting) => matchesSettingSearch(setting, this.searchQuery))
-          .length;
+        countMatchingRows(
+          (this.availableSettings || [])
+            .filter((setting) => setting.site_name === site)
+            .map((setting) => createNormalizedApiSetting(setting, () => {})),
+          this.searchQuery
+        );
       return (
         [
           {

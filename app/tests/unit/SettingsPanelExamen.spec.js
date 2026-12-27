@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import SettingsPanel from '@/components/SettingsPanel.vue';
+import { countMatchingRows } from '@/helpers/settingsUiMetadata';
 
 const setting = (name, title, values, order) => ({
   uuid: name,
@@ -85,5 +86,16 @@ describe('the confession after the Daily Examen', () => {
     expect(wrapper.emitted('update:values')).toEqual([
       [{ daily_examen: 'both', compline_examen_confession: 'off' }],
     ]);
+  });
+
+  it('counts with the Daily Examen as one result of a search', () => {
+    const settings = [
+      setting('daily_examen', 'Daily Examen', ['off'], 1),
+      setting('evening_prayer_examen_confession', 'After the examen', [], 2),
+      setting('compline_examen_confession', 'After the examen', [], 3),
+      setting('confession', 'Confession', [], 4),
+    ];
+    expect(countMatchingRows(settings, 'examen')).toBe(1);
+    expect(countMatchingRows(settings, '')).toBe(2);
   });
 });
