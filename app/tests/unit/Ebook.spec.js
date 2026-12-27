@@ -957,6 +957,10 @@ describe('pictures for initials in the e-book', () => {
         })
       );
     const files = book({ blackInitials: true });
+    // Kindle moves a float with a top margin down a line.
+    expect(strFromU8(files['OEBPS/style.css'])).toMatch(
+      /\.picture-initial \{[^}]*margin: 0 [^}]*padding-top: 0\.3em/
+    );
     expect(Object.keys(files).filter((name) => /images/.test(name))).toEqual(
       ENGRAVED.map((file) => `OEBPS/${image(file).href}`)
     );
