@@ -41,6 +41,7 @@ from churchcal.models import Commemoration
 from office import (
     aelfric_customary,
     audio_builds,
+    eucharistic_lectionaries,
     gloria_patri,
     historic_lectionaries,
     lectionary_1979,
@@ -5057,6 +5058,8 @@ def scripture_or_notice(scripture, translation):
 
 
 def get_reading_name_from_reading_number(reading):
+    if isinstance(reading, eucharistic_lectionaries.Reading):
+        return reading.name
     reading_number = reading.reading_number
     service = reading.service
     book = reading.book
@@ -5127,33 +5130,55 @@ def service_readings_to_citations(readings):
     return groups
 
 
+def eucharist_readings(commemoration, mass_year, calendar_date, settings, psalm_style="contemporary"):
+    """The commemoration's readings at the Eucharist, in the lectionary chosen for Morning and Evening Prayer.
+
+    The 1979 and the older Prayer Books' own (see ``eucharistic_lectionaries``), or else the BCP 2019's.
+    """
+    lectionary = eucharistic_lectionaries.chosen(settings)
+    if not lectionary:
+        return commemoration.get_all_mass_readings_for_year(mass_year)
+    readings = eucharistic_lectionaries.readings(lectionary, commemoration, calendar_date.date, psalm_style)
+    return eucharistic_lectionaries.with_scriptures(readings)
+
+
 def mass_readings(
-    commemoration, mass_year, calendar_date, translation="esv", psalm_style="contemporary", display_language="english"
+    commemoration,
+    mass_year,
+    calendar_date,
+    translation="esv",
+    psalm_style="contemporary",
+    display_language="english",
+    settings=None,
 ):
-    readings = commemoration.get_all_mass_readings_for_year(mass_year)
-    passages = []
-    for reading in readings:
-        passages.append(reading.long_citation)
-        if reading.short_citation:
-            passages.append(reading.short_citation)
+    settings = settings or {}
+    alternative = eucharistic_lectionaries.chosen(settings)
+    readings = eucharist_readings(commemoration, mass_year, calendar_date, settings, psalm_style)
+
+    def passage_text(citation, scripture, psalms):
+        if "psalm" in citation.lower():
+            return get_psalms(
+                psalms or citation.replace("Psalms", ""),
+                simplified_citations=True,
+                language_style=psalm_style,
+                headings="none",
+                display_language=display_language,
+            )
+        if alternative:
+            return scripture_or_notice(scripture, translation)
+        return getattr(scripture, translation)
+
+    def shown(citation):
+        return citation.replace(", ", ",") if alternative else citation  # reading_format puts the spaces back
+
     final_readings = {}
     for reading in readings:
         service_name = reading.service or "-"
         name = get_reading_name_from_reading_number(reading)
         full = reading_format(
             name=name,
-            citation=reading.long_citation,
-            text=(
-                getattr(reading.long_scripture, translation)
-                if "psalm" not in reading.long_citation.lower()
-                else get_psalms(
-                    reading.long_citation.replace("Psalms", ""),
-                    simplified_citations=True,
-                    language_style=psalm_style,
-                    headings="none",
-                    display_language=display_language,
-                )
-            ),
+            citation=shown(reading.long_citation),
+            text=passage_text(reading.long_citation, reading.long_scripture, getattr(reading, "long_psalms", None)),
             testament=reading.testament,
             reading_number=reading.reading_number,
         )
@@ -5161,17 +5186,9 @@ def mass_readings(
         if reading.short_citation:
             abbreviated = reading_format(
                 name=name,
-                citation=reading.short_citation,
-                text=(
-                    getattr(reading.short_scripture, translation)
-                    if "psalm" not in reading.short_citation.lower()
-                    else get_psalms(
-                        reading.short_citation.replace("Psalms", ""),
-                        simplified_citations=True,
-                        language_style=psalm_style,
-                        headings="none",
-                        display_language=display_language,
-                    )
+                citation=shown(reading.short_citation),
+                text=passage_text(
+                    reading.short_citation, reading.short_scripture, getattr(reading, "short_psalms", None)
                 ),
                 testament=reading.testament,
             )
@@ -5193,6 +5210,8 @@ def mass_readings(
             "readings": final_readings[service],
             "citations": service_readings_to_citations(final_readings[service]),
             "type": "mass",
+            # The alternative lectionary these are from, or None.
+            "lectionary": eucharistic_lectionaries.NAMES[alternative] if alternative else None,
         }
     return result
 
@@ -5275,6 +5294,7 @@ class ReadingsSerializer(serializers.Serializer):
                 obj.translation,
                 obj.psalms,
                 display_language=obj.settings.get("display_language", "english"),
+                settings=obj.settings,
             )
             for mass, readings in masses.items():
                 name = f"{commemoration.name} ({mass}) " if mass not in ["", "-"] else f"{commemoration.name}"

@@ -33,7 +33,7 @@ def fake(cls, date, lectionary, primary=FERIA, evening=None, alternatives="on"):
         "lectionary": "daily-office-readings",
         "psalter": "60",
     }
-    # Weekdays have no Eucharist of their own here: only the Office is tested.
+    # No commemorations, so no Eucharist (see test_eucharistic_lectionaries.py): only the Office is tested.
     obj.date = SimpleNamespace(
         date=date, primary=primary, primary_evening=evening or primary, morning_and_evening=[], proper=None
     )

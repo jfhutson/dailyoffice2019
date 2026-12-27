@@ -35,6 +35,7 @@ from office.api.views.index import (
     Office,
     OfficeAPIView,
     ReadingModule,
+    eucharist_readings,
     get_collects_for_readings,
     get_reading_name_from_reading_number,
 )
@@ -105,16 +106,19 @@ def first_per_reading_number(readings):
     return [chosen[number] for number in sorted(chosen)]
 
 
-def eucharist_services(calendar_date, mass_year):
+def eucharist_services(calendar_date, mass_year, settings=None):
     """The Readings page's Holy Eucharist services, in its order.
 
     Mirrors ``ReadingsSerializer.get_services``: each commemoration's readings
-    grouped by service, those of ranked days before those of ferias.
+    grouped by service, those of ranked days before those of ferias, from the
+    alternative lectionary that the settings choose, if any.
     """
+    settings = settings or {}
+    psalms = settings.get("psalm_translation", "contemporary")
     ranked, ferias = {}, {}
     for commemoration in calendar_date.morning_and_evening:
         grouped = {}
-        for reading in commemoration.get_all_mass_readings_for_year(mass_year):
+        for reading in eucharist_readings(commemoration, mass_year, calendar_date, settings, psalms):
             grouped.setdefault(reading.service or "-", []).append(reading)
         for service, readings in grouped.items():
             name = f"{commemoration.name} ({service}) " if service not in ["", "-"] else f"{commemoration.name}"
@@ -192,7 +196,8 @@ class EucharistReading(ReadingModule):
         return self.office.settings.get("language_style") == "traditional"
 
     def psalm_lines(self, citation):
-        psalms = citation.replace("Psalms", "").replace("Psalm", "").strip()
+        psalms = getattr(self.reading, "long_psalms", None)
+        psalms = psalms or citation.replace("Psalms", "").replace("Psalm", "").strip()
         lines = get_psalms(
             psalms,
             api=True,
@@ -303,7 +308,7 @@ class ReadingsAudioOffice(Office):
             service = readings[0].service if readings else "-"
             return {"commemoration": self.date.primary, "service": service, "readings": readings}
         mass_year = get_church_year(self.date.date.strftime("%Y-%m-%d")).mass_year
-        services = eucharist_services(self.date, mass_year)
+        services = eucharist_services(self.date, mass_year, self.settings)
         try:
             return services[int(self.position or 0)]
         except (IndexError, TypeError, ValueError):
