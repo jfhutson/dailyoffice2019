@@ -8,7 +8,7 @@
 */
 import initials from '@/data/engravedInitials.json';
 import { displayState } from '@/helpers/displayPreferences';
-import { OPENING_MARKS } from '@/helpers/dropCap';
+import { OPENING_MARKS } from '@/helpers/openingMarks';
 import {
   GLORIA_PATRI,
   canticleName,

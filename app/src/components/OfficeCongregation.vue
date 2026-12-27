@@ -6,6 +6,7 @@
       indentClass,
       { 'drop-cap': dropCap, 'drop-cap--woodcut': dropCap && woodcut },
     ]"
+    v-bind="painted"
   >
     <sup
       v-if="line.preface"
@@ -28,6 +29,7 @@
 import ChantText from '@/components/ChantText.vue';
 import PrayerInitial from '@/components/PrayerInitial.vue';
 import { displayState } from '@/helpers/displayPreferences';
+import { paintedLetter } from '@/helpers/paintedLetters';
 
 export default {
   name: 'Office Congregation',
@@ -36,6 +38,10 @@ export default {
   // woodcut: it opens a psalm, with a woodcut initial.
   props: ['line', 'dropCap', 'woodcut'],
   computed: {
+    // A painted first letter, in color
+    painted() {
+      return this.dropCap ? paintedLetter(this.line.content) : null;
+    },
     // Psalm lines carry plainsong pointing when the verse has been pointed.
     chant() {
       return displayState.chantMode && this.line.chant ? this.line.chant : null;

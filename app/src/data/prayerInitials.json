@@ -14,5 +14,8 @@
   "thanksgiving": {"letter": "A", "opens": "Psalm 78", "scene": "Moses strikes water from the rock", "source": "Lewis Psalter, fol. 101v", "link": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a101v", "width": 316, "height": 320},
   "chrysostom": {"letter": "A", "opens": "the Book of Daniel", "scene": "Daniel prays in the lions' den", "source": "Marquette Bible, fol. 145", "link": "https://www.getty.edu/art/collection/object/105V00", "width": 344, "height": 320},
   "the-grace": {"letter": "T", "opens": "a reading on the Trinity", "scene": "A saint speaks with a king and others", "source": "Ruskin Hours, fol. 30", "link": "https://www.getty.edu/art/collection/object/105VCB", "width": 364, "height": 320},
-  "litany": {"letter": "O", "opens": "a hymn to the Virgin Mary", "scene": "The Virgin Mary with the Christ Child", "source": "Ruskin Hours, fol. 73", "link": "https://www.getty.edu/art/collection/object/105VDD", "width": 383, "height": 320}
+  "litany": {"letter": "O", "opens": "a hymn to the Virgin Mary", "scene": "The Virgin Mary with the Christ Child", "source": "Ruskin Hours, fol. 73", "link": "https://www.getty.edu/art/collection/object/105VDD", "width": 383, "height": 320},
+  "rest": {"letter": "A", "opens": "Psalm 119, verse 25", "scene": "David asleep in bed", "source": "Lewis Psalter, fol. 147r", "link": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a147r", "width": 362, "height": 272},
+  "presence": {"letter": "L", "opens": "Psalm 119, verse 33", "scene": "Two men talking", "source": "Lewis Psalter, fol. 147v", "link": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a147v", "width": 271, "height": 406},
+  "watch": {"letter": "K", "opens": "the Litany", "scene": "A priest at the altar", "source": "Lewis Psalter, fol. 188v", "link": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html#a188v", "width": 249, "height": 384}
 }

@@ -2,11 +2,13 @@
   Which painted initial opens which title. Most of the pictures come from the
   Lewis Psalter (scripts/make-psalm-initials.py), which has most of the
   canticles after the psalms. Others replace those of its letters that show God
-  the Father as a man: no picture here may do that. In black and white there
-  are none: see engravedInitials.js.
+  the Father as a man: no picture here may do that. A title without a picture
+  has a letter among flowers (paintedLetters.js). Only the painted style has
+  these: for black and white see engravedInitials.js.
 */
 import initials from '@/data/psalmInitials.json';
 import { displayState } from '@/helpers/displayPreferences';
+import { flowerLetter } from '@/helpers/paintedLetters';
 
 // By the canticle's Latin name, in small letters and without its commas. A
 // canticle that is a psalm has the psalm's picture.
@@ -28,11 +30,17 @@ const CANTICLES = {
   jubilate: '66',
   'kyrie pantokrator': 'kyrie',
   // The right letter, from another text that suits: a prophet, a bishop who
-  // teaches, two men in prayer, and the Ascension.
+  // teaches, two men in prayer, the Ascension, and the angel's trumpet for
+  // "Arise, shine".
   'ecce deus': 'ego-dixi',
   'quaerite dominum': 'quicumque',
   'magna et mirabilia': '89',
   'dignus es': '110',
+  'surge illuminare': '12',
+  // No picture: these have a letter among flowers.
+  'gloria in excelsis': 'gloria-in-excelsis',
+  'pascha nostrum': 'pascha-nostrum',
+  'phos hilaron': 'phos-hilaron',
 };
 
 // The Latin titles that the prayer book sets above the Hebrew letters of
@@ -85,13 +93,14 @@ export function canticlePicture(latinName) {
 }
 
 /**
- * A picture's details, or null if it can't open this title: the picture
- * stands for the title's first letter, so it must be that one.
+ * The details of the picture that opens this title: the one named, if it is of
+ * the title's first letter, or else that letter among flowers. Null in the
+ * other styles, and for a title that can't have either.
  */
 export function paintedInitial(picture, title) {
-  if (displayState.initialStyle === 'black') return null;
+  if (displayState.initialStyle !== 'color' || !picture) return null;
   const found = initials[picture];
-  return found && found.letter === title?.[0] ? found : null;
+  return found && found.letter === title?.[0] ? found : flowerLetter(title);
 }
 
 const PSALM_HEADING = /^(?:Psalm|Salmo|詩篇) (\d+)(?::|$)/;
