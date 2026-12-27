@@ -90,6 +90,7 @@ async function workOut(first, last, getDay, alternates) {
   const choices = new Set(); // feasts the live calendar offers, then moves on
   let moved = [];
   let waiting = [];
+  let mondayOffer = null; // a holy day kept on its Sunday, offered on Monday
   for (; date <= addDays(last, 1); date = addDays(date, 1)) {
     const raw = await getDay(date);
     const own = [];
@@ -130,15 +131,28 @@ async function workOut(first, last, getDay, alternates) {
       ? { ...required[0], observance_note: SUNDAY_NOTE }
       : required[0];
     const alternate = offers ? { ...required[1] } : null;
+    const picked = alternates.includes(iso(date));
+    const sundayFeast = mondayOffer;
+    mondayOffer =
+      onItsSunday && !picked
+        ? {
+            ...required[0],
+            observance_note: transferredFrom(date, required[1]),
+          }
+        : null;
+    // Chosen on Monday, it leaves the Sunday to be kept.
+    const movedToMonday =
+      mondayOffer && alternates.includes(iso(addDays(date, 1)));
     // An optional commemoration may be kept instead of a lone holy day.
     let commemoration = null;
-    if (required.length === 1 && rank(primary) === 'HOLY_DAY') {
+    if (required.length === 1 && rank(primary) === 'HOLY_DAY' && !sundayFeast) {
       commemoration = optional.find(isCommemoration) || null;
       if (commemoration && !(await freeDayAfter(date, getDay)))
         commemoration = null;
     }
-    const picked = alternates.includes(iso(date));
-    const keepsAlternate = Boolean(alternate && picked);
+    const keepsAlternate = Boolean(
+      alternate && !sundayFeast && (picked || movedToMonday)
+    );
     const givesWay = Boolean(commemoration && picked);
     let kept = keepsAlternate ? alternate : primary;
     if (givesWay) kept = null;
@@ -169,13 +183,19 @@ async function workOut(first, last, getDay, alternates) {
       optional = [...optional, ...waiting];
       waiting = [];
     }
+    // What is kept on Monday if Sunday's holy day isn't moved there.
+    const instead =
+      sundayFeast && (picked ? alternate || optional[0] : kept || optional[0]);
+    let offer = offered && [primary, offered, keepsAlternate || givesWay];
+    if (instead && rank(instead) !== 'PRINCIPAL_FEAST')
+      offer = [instead, sundayFeast, picked];
     days.push({
       date,
       raw,
       primary,
       alternate: offered,
       kept,
-      keepsAlternate: keepsAlternate || givesWay,
+      choices: offer,
       // A Sunday offered as the alternate is listed only if it is kept.
       others: alternate
         ? []
@@ -190,7 +210,7 @@ async function workOut(first, last, getDay, alternates) {
 }
 
 function asTheServerSends(result, next) {
-  const { date, raw, primary, alternate, kept, keepsAlternate } = result;
+  const { date, raw, primary, alternate, kept, choices } = result;
   const required = [kept, ...result.others].filter(Boolean);
   const all = [...required, ...result.optional];
   let evening = all;
@@ -229,15 +249,12 @@ function asTheServerSends(result, next) {
       primary_evening_color: color(evening[0]),
       major_feast: required[0]?.name || null,
       major_or_minor_feast: all.find((c) => !isFeria(c))?.name || null,
-      feast_choices: alternate
-        ? [
-            ['primary', primary, !keepsAlternate],
-            ['alternate', alternate, Boolean(keepsAlternate)],
-          ].map(([value, c, selected]) => ({
+      feast_choices: choices
+        ? ['primary', 'alternate'].map((value, index) => ({
             value,
-            name: plain(c.name),
-            note: c.observance_note,
-            selected,
+            name: plain(choices[index].name),
+            note: choices[index].observance_note,
+            selected: choices[2] === (value === 'alternate'),
           }))
         : [],
     },
