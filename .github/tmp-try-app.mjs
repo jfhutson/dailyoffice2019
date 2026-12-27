@@ -6,7 +6,8 @@ import fs from 'node:fs';
 
 const [apk, out] = process.argv.slice(2);
 const PKG = 'com.dailyoffice2019.app.test';
-const DAY = '2026/12/24';
+// Today: past days aren't kept offline.
+const DAY = new Date().toISOString().slice(0, 10).split('-').map(Number).join('/');
 const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
 const sh = (command) => adb('shell', command);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -225,7 +226,7 @@ await step('Reminder can be set', async () => {
   });
   await until('its time', 15, () => document.querySelector('.reminder__time'));
   reminderAt = await evaluate(() => {
-    const when = new Date(Date.now() + 4 * 60000);
+    const when = new Date(Date.now() + 9 * 60000);
     const time = `${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')}`;
     const field = document.querySelector('.reminder__time');
     field.value = time;
@@ -374,6 +375,9 @@ await step('Painted letters', async () => {
     }
     return { width: window.innerWidth, letter: Math.round(box.height), titleBelowTop: Math.round(title.top - box.top), blankUnder: Math.round(blank) };
   };
+  // Titles are centered when the text is pointed for chant.
+  const chant = (value) => evaluate((v) => window.Capacitor.Plugins.Preferences.set({ key: 'chantMode', value: v }).then(() => true), value);
+  await chant('false');
   await open('/psalm/1');
   const psalm = await until('the letter of Psalm 1', 60, measure, '#main');
   await photograph('14-psalm-1', '.painted-title__initial');
@@ -396,6 +400,7 @@ await step('Painted letters', async () => {
   await sleep(2500);
   await shot('16-book-view');
   const good = (m) => m.titleBelowTop < 25 && m.blankUnder < 45;
+  await chant('true');
   note('Painted letters', good(psalm) && good(book) && argumenta > 0, JSON.stringify({ psalm, book, argumenta }));
 });
 
