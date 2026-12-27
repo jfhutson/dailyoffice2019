@@ -301,13 +301,13 @@ describe('the tabs of the Settings page', () => {
     );
   });
 
-  it.each(['initials', 'black and white', 'color'])(
+  it.each(['initials', 'black and white', 'painted', 'woodcuts'])(
     'finds the choice of initials by "%s"',
     async (words) => {
       const { wrapper } = await mountSettings('prayers');
-      expect(wrapper.find('[aria-label="Initials"]').exists()).toBe(false);
+      expect(wrapper.find('[aria-label="Show initials"]').exists()).toBe(false);
       await wrapper.find('#settings-search').setValue(words);
-      expect(wrapper.find('[aria-label="Initials"]').exists()).toBe(true);
+      expect(wrapper.find('[aria-label="Show initials"]').exists()).toBe(true);
     }
   );
 });

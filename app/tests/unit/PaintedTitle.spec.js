@@ -28,6 +28,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   displayState.dropCaps = false;
+  displayState.initialStyle = 'color';
 });
 
 describe('PaintedTitle', () => {
@@ -79,10 +80,23 @@ describe('PaintedTitle', () => {
     expect(tooltip(43, 'Judica me, Deus')).toMatch(/^Historiated initial I: /);
   });
 
-  it('shows the title alone for a psalm without an initial', () => {
+  it('gives a psalm without a scene its letter among flowers', () => {
     const wrapper = mountTitle(100, 'Jubilate Deo');
-    expect(wrapper.find('img').exists()).toBe(false);
+    const about =
+      'Painted initial I, with pink flowers. ' +
+      'Alphabet Book, 16th century, Walters Art Museum W.200, fol. 15v';
+    expect(wrapper.get('img').attributes('src')).toBe(
+      '/painted/letters/flowers/J.webp'
+    );
+    expect(wrapper.get('img').attributes('alt')).toBe(about);
     expect(wrapper.text()).toBe('Jubilate Deo');
+  });
+
+  it.each(['woodcut', 'black'])('shows the title alone for %s', (style) => {
+    displayState.initialStyle = style;
+    const wrapper = mountTitle(130, 'De profundis');
+    expect(wrapper.find('img').exists()).toBe(false);
+    expect(wrapper.text()).toBe('De profundis');
   });
 
   it('shows the title alone with the Initials setting off', async () => {
@@ -136,8 +150,8 @@ describe('the psalms of an office', () => {
       verse,
       gloria,
       { ...verse, content: 'as it was in the beginning' },
-      heading('Psalm 100'), // has no initial
-      subheading('Jubilate Deo'),
+      heading('Psalm 100'), // stands alone, as in another language
+      subheading('詩篇'),
       verse,
     ];
     expect(markPaintedTitles(lines).map(({ beside }) => beside)).toEqual([
@@ -155,9 +169,11 @@ describe('the psalms of an office', () => {
     expect(wrapper.findAll('.beside-initial-gloria')).toHaveLength(2);
   });
 
-  it('keep a title that the picture is not the first letter of', () => {
+  it('have a plain letter if the picture is not the title’s first', () => {
     const wrapper = mountLines(heading('Psalm 130'), subheading('Another'));
-    expect(wrapper.find('img').exists()).toBe(false);
+    expect(wrapper.get('img').attributes('src')).toBe(
+      '/painted/letters/flowers/A.webp'
+    );
     expect(wrapper.get('h4').text()).toBe('Another');
   });
 
@@ -262,14 +278,14 @@ describe('the canticles', () => {
     const without = [];
     for (const { latin_name: name } of canticles) {
       const picture = canticlePicture(name);
-      if (picture) expect(initials[picture].letter, name).toBe(name[0]);
-      else without.push(name);
+      expect(picture, name).toBeTruthy();
+      if (!initials[picture]) without.push(name);
+      else expect(initials[picture].letter, name).toBe(name[0]);
     }
     expect(without.sort()).toEqual([
       'Gloria in excelsis',
       'Pascha nostrum',
       'Phos hilaron',
-      'Surge, illuminare',
     ]);
   });
 
@@ -301,9 +317,7 @@ describe('the painted initials', () => {
     // These two scenes show only the people who pray.
     const signs = /hand of God|dove of the Holy Spirit/g;
     const named = scenes.filter((scene) =>
-      /God|Father|Holy Spirit|Trinity|Creator/.test(
-        scene.replace(signs, '')
-      )
+      /God|Father|Holy Spirit|Trinity|Creator/.test(scene.replace(signs, ''))
     );
     expect(named).toEqual([
       'An old man praising God upon the harp (verse 20)',
@@ -334,11 +348,17 @@ describe('what follows the title', () => {
   });
 
   it.each([
-    ['130', 'De profundis', '.painted-title--followed'],
-    ['100', 'Jubilate Deo', '.psalm-incipit'],
-  ])('is no part of the heading in an office (%s)', (picture, title, box) => {
-    const wrapper = mountFollowed(picture, title, 'h4', 'subheading');
-    expect(wrapper.get('h4').text()).toBe(title);
-    expect(wrapper.find(`${box} .after`).exists()).toBe(true);
-  });
+    ['color', '130', 'De profundis', '.painted-title--followed'],
+    ['color', '100', 'Jubilate Deo', '.painted-title--followed'],
+    ['woodcut', '100', 'Jubilate Deo', '.psalm-incipit'],
+  ])(
+    'is no part of an office heading (%s, %s)',
+    (style, picture, title, box) => {
+      displayState.initialStyle = style;
+      const wrapper = mountFollowed(picture, title, 'h4', 'subheading');
+      expect(wrapper.get('h4').text()).toBe(title);
+      expect(wrapper.find(`${box} .after`).exists()).toBe(true);
+      displayState.initialStyle = 'color';
+    }
+  );
 });

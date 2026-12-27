@@ -201,7 +201,7 @@
               />
               <p
                 class="hangingIndent extra-space-before"
-                :class="woodcut(verse)"
+                v-bind="woodcut(verse)"
               >
                 <sup
                   v-if="!(showChant && verse.chant)"
@@ -252,7 +252,7 @@
               />
               <p
                 class="hangingIndent extra-space-before"
-                :class="woodcut(verse)"
+                v-bind="woodcut(verse)"
               >
                 <sup :class="{ 'drop-cap-number': openings[verse.number] }">{{
                   verse.number
@@ -317,6 +317,7 @@ import PsalmCycles from '@/components/PsalmCycles.vue';
 import PsalmSection from '@/components/PsalmSection.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
 import { keepRoomBesideInitials } from '@/helpers/dropCap';
+import { paintedLetter } from '@/helpers/paintedLetters';
 import { engravedPsalm } from '@/helpers/engravedInitials';
 import { paintedInitial, psalmSection } from '@/helpers/paintedInitials';
 import { argumentumFor } from '@/helpers/psalmArgumenta';
@@ -465,9 +466,17 @@ export default {
       this.initials = text ? keepRoomBesideInitials(text) : null;
       this.initialsFor = text || null;
     },
+    // The class and, in color, the painted letter of a verse that opens so.
     woodcut(verse) {
       const opening = this.openings[verse.number];
-      return opening && !opening.initial ? 'drop-cap drop-cap--woodcut' : null;
+      if (!opening || opening.initial) return null;
+      const letter = paintedLetter(
+        this.traditional ? verse.first_half_tle : verse.first_half
+      );
+      return {
+        class: ['drop-cap', 'drop-cap--woodcut', letter?.class],
+        style: letter?.style,
+      };
     },
     // The first section's title is the psalm's own, at the top of the page.
     sectionTitle(verse) {

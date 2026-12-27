@@ -58,8 +58,9 @@ For the fork:
 
 - **No initial may show God the Father or the Holy Spirit as a man** (decided 2026-12-26). Signs such as the hand of
   God, the dove or the eye of Providence are fine, and so is Christ. Look at the picture itself, not only its title.
-- **Continue on `engraved-initials`**, then merge it into `test-site`. It adds black and white, the prayers' painted
-  letters, and that documentation to `prayer-initials`. That branch gave the prayers Owen Jones's printed letters, which
+- **Continue on `engraved-initials`**, then merge it into `ebook-initials`, and that into `test-site`. It adds black and
+  white, the prayers' painted letters, the painted alphabet with the three styles (painted, woodcuts, black and white),
+  and that documentation to `prayer-initials`. That branch gave the prayers Owen Jones's printed letters, which
   the painted ones replaced, and builds on `drop-caps` (the typefaces, the psalms' painted letters, the server's flags;
   upstream pull request #346).
 - Two more branches, both on the test site, start from earlier commits of `drop-caps`. `initials-beside-text` sets text
@@ -75,8 +76,9 @@ For the fork:
   how each was made: 581970c9e (the sign of the cross, in `PrayerInitial.vue` and `helpers/signOfTheCross.js`),
   f443f082e (e-books, in `helpers/ebook.js`), df72429ef (the argumenta, in `PaintedTitle.vue`) and 6636c754c (chant, in
   `OfficeLines.vue`). The cross before a picture stands halfway down a square letter (`.prayer-initial-cross` in
-  `book.css`), so if you change the size of the letters, change that too.
-- The browser tests are `dropCap`, `prayerInitial` and `engravedInitial` in `app/tests/playwright/`.
+  `book.css`), so if you change the size of the letters, change that too. In an e-book a letter of the painted alphabet
+  after a cross is raised, as a Lombardic capital is (`setInitial` in `ebook.js`).
+- The browser tests are `dropCap`, `paintedLetter`, `prayerInitial` and `engravedInitial` in `app/tests/playwright/`.
 
 ## Approach
 - Read existing files before writing. Don't re-read unless changed.

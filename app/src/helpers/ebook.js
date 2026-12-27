@@ -21,7 +21,6 @@
   Occasional Prayers come last, linked from every office.
 */
 import {
-  OPENING_MARKS,
   markDropCap,
   officeDropCapLines,
   officeWoodcutLines,
@@ -39,6 +38,8 @@ import {
   guessedDropCapLines,
   serverMarksNoDropCaps,
 } from '@/helpers/dropCapFallback';
+import { OPENING_MARKS } from '@/helpers/openingMarks';
+import { letterFile, paintedLetterFiles } from '@/helpers/paintedLetters';
 import { markPrayerInitials } from '@/helpers/prayerInitials';
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
@@ -580,7 +581,7 @@ function appendHtml(
   doc,
   parent,
   html,
-  { dropCaps = false, verseNumbers = true } = {}
+  { dropCaps = false, verseNumbers = true, letters } = {}
 ) {
   const clean = DOMPurify.sanitize(
     String(dropCaps ? markDropCap(html) : html || ''),
@@ -608,7 +609,9 @@ function appendHtml(
       .querySelectorAll(`${VERSE_MARKERS}, sup:not([class])`)
       .forEach((marker) => marker.remove());
   }
-  wrapper.querySelectorAll('.drop-cap').forEach((p) => setInitial(doc, p));
+  wrapper
+    .querySelectorAll('.drop-cap')
+    .forEach((p) => setInitial(doc, p, letters));
   parent.append(wrapper);
 }
 
@@ -626,8 +629,11 @@ const VERSE_MARKERS = '.versenum, .chapternum, .verse-num, .vnumVis';
   A psalm's initial (drop-cap--woodcut) is a woodcut one. Where a picture
   stands for the letter (drop-cap--pictured), the letter itself is left out:
   it is the picture's alternative text.
+  In color the initial is a letter of the painted alphabet, a small picture:
+  `letters(letter, woodcut)` gives the one that the book embeds, among flowers
+  for a woodcut's place, or null for a letter from a typeface.
 */
-export function setInitial(doc, p) {
+export function setInitial(doc, p, letters = () => null) {
   const opensWith = (kind) =>
     new RegExp(`\\bdrop-cap--${kind}\\b`).test(p.getAttribute('class') || '');
   p.querySelectorAll('.drop-cap-number, .drop-cap-quote').forEach((hidden) =>
@@ -655,21 +661,35 @@ export function setInitial(doc, p) {
       rest.remove();
       return true;
     }
+    const woodcut = opensWith('woodcut');
+    const painted = letters(rest.data, woodcut);
     const initial = el(doc, 'span', {
-      className: opensWith('woodcut') ? 'initial woodcut' : 'initial',
-      text: rest.data,
+      className: [
+        painted ? 'painted-letter' : 'initial',
+        ...(woodcut ? ['woodcut'] : []),
+      ].join(' '),
+      text: painted ? undefined : rest.data,
     });
+    if (painted) {
+      const img = el(doc, 'img');
+      img.setAttribute('src', `../${painted.href}`);
+      img.setAttribute('alt', rest.data);
+      initial.append(img);
+    }
     rest.replaceWith(initial);
     const crossed = cross?.getAttribute('class') === 'cross leading';
     // After a cross, a Lombardic capital is raised, as in the preces: Kindle
     // leaves wide gaps around two floats side by side.
-    if (crossed && !opensWith('woodcut')) {
+    // So is a painted letter, whichever its size.
+    if (crossed && painted) {
+      initial.setAttribute('class', 'painted-letter raised');
+    } else if (crossed && !woodcut) {
       initial.setAttribute('class', 'initial raised');
     }
     // Before a woodcut, the cross and the initial float as one, the cross
     // raised to the block's middle: as two floats side by side, e-readers
     // set the block lower than the first line.
-    if (crossed && opensWith('woodcut')) {
+    if (crossed && !painted && woodcut) {
       const set = el(doc, 'span', { className: 'initial-set' });
       initial.replaceWith(set);
       set.append(cross, initial);
@@ -744,15 +764,15 @@ function linePicture(line, black) {
   };
   const initial = paintedInitial(picture, title);
   if (!initial) return null;
-  const { letter, width, height, scene } = initial;
+  const { letter, width, height, scene, file, about } = initial;
   return {
     letter,
     width,
     height,
     title,
-    file: `painted/psalms/${picture}.webp`,
+    file: file || `painted/psalms/${picture}.webp`,
     size: initialSize(initial),
-    about: `${scene}. ${initialPlace(initial).source}`,
+    about: `${about || scene}. ${initialPlace(initial).source}`,
   };
 }
 
@@ -834,12 +854,15 @@ function markInitials(modules, black, has = () => true) {
   each one's file to what the book embeds, without those that fail.
 */
 async function officeInitials(modules, load, black) {
-  const files = new Set(
-    markInitials(modules, black)
+  const files = new Set([
+    ...markInitials(modules, black)
       .flatMap(({ pictures }) => pictures)
       .filter(Boolean)
-      .map(({ file }) => file)
-  );
+      .map(({ file }) => file),
+    // The painted alphabet, for all the other texts. The loader fetches each
+    // letter once for the whole book.
+    ...(black ? [] : paintedLetterFiles()),
+  ]);
   const fetched = new Map();
   await Promise.all(
     [...files].map(async (file) => {
@@ -890,6 +913,11 @@ export function appendLines(
     ? markInitials(modules, blackInitials, (file) => initials.has(file))
     : (modules || []).map((module) => ({ lines: spokenLines(module) }));
   const used = new Set();
+  const letters = (letter, woodcut) => {
+    const image = initials.get(letterFile(letter, woodcut)) || null;
+    if (image) used.add(image);
+    return image;
+  };
   // Where the lines go: the page, or the block beside a picture.
   let into = body;
   shown.forEach(({ lines, pictures, openings, woodcuts }, at) => {
@@ -944,7 +972,7 @@ export function appendLines(
           into.append(el(doc, 'div', { className: 'spacer' }));
           break;
         case 'html':
-          appendHtml(doc, into, content, { dropCaps, verseNumbers });
+          appendHtml(doc, into, content, { dropCaps, verseNumbers, letters });
           break;
         case 'leader_dialogue':
         case 'congregation_dialogue': {
@@ -991,7 +1019,8 @@ export function appendLines(
       if (picture && !titled) {
         markOpening(doc, into, start, 'pictured');
       } else if (openings?.has(index)) {
-        markOpening(doc, into, start, woodcuts.has(index) ? 'woodcut' : null);
+        const kind = woodcuts.has(index) ? 'woodcut' : null;
+        markOpening(doc, into, start, kind, letters);
       }
       if (at === place.module && index === place.line) {
         appendIntercessions();
@@ -1176,7 +1205,7 @@ function keepWoodcutsWithText(doc, root) {
 
 // Set the initial of the text that starts at node `start` of `parent`: of the
 // `kind` 'woodcut' or 'pictured', or else a Lombardic one.
-function markOpening(doc, parent, start, kind = null) {
+function markOpening(doc, parent, start, kind = null, letters = undefined) {
   const p = Array.from(parent.childNodes)
     .slice(start)
     .find((node) => node.nodeName?.toLowerCase() === 'p');
@@ -1189,7 +1218,7 @@ function markOpening(doc, parent, start, kind = null) {
   });
   const classes = kind ? `drop-cap drop-cap--${kind}` : 'drop-cap';
   p.setAttribute('class', `${p.getAttribute('class') || ''} ${classes}`.trim());
-  setInitial(doc, p);
+  setInitial(doc, p, letters);
   // A cross before the first word stands before its picture, as in the app.
   const cross = kind === 'pictured' && p.querySelector('.cross.leading');
   if (cross) parent.prepend(cross);
@@ -1450,6 +1479,14 @@ p.versicle span.initial, span.initial.raised { float: none; font-size: 2em; line
 p.versicle.drop-cap::first-line { font-variant: normal; }
 p.versicle.drop-cap span, p.versicle.drop-cap strong { font-variant: small-caps; }
 p.versicle span.who { font-family: serif; font-variant: normal; font-weight: normal; }
+/* In color the initials are small pictures, with some room around their frames.
+   As with the larger ones, the space above is padding. */
+span.painted-letter { float: left; width: 2.4em; margin: 0 0.25em 0 0; padding-top: 0.2em; line-height: 0; }
+span.painted-letter.woodcut { width: 4.4em; }
+span.painted-letter img { width: 100%; height: auto; }
+/* After a cross they are raised, as in the preces (setInitial). */
+p.versicle span.painted-letter, span.painted-letter.raised { float: none; padding: 0; margin: 0 0.2em 0 0; }
+p.versicle span.painted-letter img, span.painted-letter.raised img { width: 2.2em; vertical-align: baseline; }
 .drop-cap-number { display: none; }
 span.cross { color: #a3201d; font-weight: normal; font-style: normal; font-variant: normal; }
 /* A cross before an initial, which is raised after it (setInitial). */

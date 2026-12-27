@@ -62,6 +62,9 @@ const OPENINGS = {
   ],
   'the-grace': ['The grace of our Lord Jesus Christ, and the love of God, and'],
   litany: ['O God the Father, Creator of heaven and earth,'],
+  rest: ['Almighty God, who after the creation of the world rested from all'],
+  presence: ['Lord Jesus, stay with us, for evening is at hand and the day'],
+  watch: ['Keep watch, dear Lord, with those who work, or watch, or weep'],
 };
 
 const leader = (content, more) => ({ line_type: 'leader', content, ...more });
@@ -121,7 +124,7 @@ describe('the prayers of an office', () => {
     expect(anchor.element.nextElementSibling).toBe(paragraph.element);
   });
 
-  it('keep the woodcut or Lombardic initial when they have no letter', () => {
+  it('have a letter of the alphabet when they have no picture', () => {
     const wrapper = mountLines(
       heading('Collect of the Day'),
       opening('Stir up your power, O Lord, and with great might come among us')
@@ -248,7 +251,7 @@ describe('the letters of the prayers', () => {
       Object.values(psalmCrops).map(({ folio, page }) => [folio, page])
     );
     const cut = Object.entries(crops).filter(([, { page }]) => page);
-    expect(cut).toHaveLength(4);
+    expect(cut).toHaveLength(7);
     for (const [name, { page }] of cut) {
       const [, folio] = initials[name].link.split('#a');
       expect(pages.get(folio), name).toBe(page);

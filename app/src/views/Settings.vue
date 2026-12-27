@@ -238,6 +238,8 @@ const DISPLAY_TERMS = [
   'margin',
   'sections',
   'initials',
+  'painted',
+  'woodcuts',
   'black and white',
   'color',
 ];

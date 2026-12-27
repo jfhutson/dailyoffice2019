@@ -100,7 +100,7 @@ async function save(key, value) {
 
 const THEME_VALUES = THEMES.map((t) => t.value);
 const RUBRIC_VALUES = RUBRIC_STYLES.map((r) => r.value);
-const INITIAL_STYLES = ['black', 'color'];
+const INITIAL_STYLES = ['color', 'woodcut', 'black'];
 const FONT_VALUES = READING_FONTS.map((f) => f.value);
 
 export const displayState = reactive({
@@ -113,8 +113,8 @@ export const displayState = reactive({
   audioEnabled: true,
   // Mark psalms for singing to plainsong tones (where they are pointed).
   chantMode: false,
-  // Open each psalm, canticle, reading and prayer with an initial: 'color', or
-  // 'black' for black and white.
+  // Open each psalm, canticle, reading and prayer with an initial: painted
+  // ('color'), a red woodcut, or 'black' and white.
   dropCaps: false,
   initialStyle: 'color',
   // Verse and chapter numbers in Bible readings and psalms.
@@ -407,7 +407,7 @@ export async function setDropCaps(enabled) {
   );
 }
 
-/** Show the initials in color, or in black and white ('black'). */
+/** Show painted initials ('color'), woodcuts, or black and white ones. */
 export async function setInitialStyle(style) {
   if (!INITIAL_STYLES.includes(style)) return;
   displayState.initialStyle = style;

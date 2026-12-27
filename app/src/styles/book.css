@@ -496,6 +496,58 @@
   }
 }
 
+/* In color, the letters of a painted alphabet take the place of both: gold
+   letters that of the Lombardic ones, letters among flowers that of the
+   woodcuts. The text's own first letter is a clear square, and the letter is
+   drawn behind it, from a row of all 26 (src/helpers/paintedLetters.js). As
+   its size is known it can float in every browser: with initial-letter, Chrome
+   sets some second lines over the letter. ".drop-cap" is repeated so that this
+   outranks the rules above. */
+:is(#main, .book)
+  :is(p, .poetry).drop-cap.drop-cap.drop-cap--painted::first-letter {
+  float: left;
+  margin: 0.15em 0.2em 0 0;
+  background: url('/painted/letters/gold.webp') var(--painted-letter) 0 / 2600%
+    100% no-repeat;
+  color: transparent;
+  font-size: 2.35em;
+  font-family: 'Painted Letters';
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  line-height: 1;
+  -webkit-initial-letter: normal;
+  initial-letter: normal;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+:is(#main, .book)
+  :is(p, .poetry).drop-cap.drop-cap--woodcut.drop-cap--painted::first-letter {
+  margin: 0.09em 0.12em 0 0;
+  background-image: url('/painted/letters/flowers.webp');
+  font-size: 3.95em;
+}
+
+/* On the line and rising above it, before a versicle: the line grows to
+   hold it. */
+:is(#main, .book)
+  :is(p, .poetry).drop-cap.drop-cap--dialogue.drop-cap--painted::first-letter {
+  float: none;
+  margin: 0 0.12em 0 0;
+  font-size: 2.2em;
+  line-height: 0.8;
+}
+
+/* A text shorter than its letter: what follows it starts below. */
+:is(#main, .book)
+  div:not(.beside-initial-gloria)
+  > :is(p, .poetry).drop-cap--painted,
+:is(#main, .book)
+  div:has(> .drop-cap--painted)
+  ~ div:not(.beside-initial):has(> :is(h2, h3, h4, .rubric)) {
+  clear: left;
+}
+
 /* A letter from an old book, painted or engraved (PrayerInitial.vue). A square
    one is as tall as five lines of text, from the top of the first line's
    letters to the foot of the fifth's; on a phone, a little less. */
@@ -730,6 +782,33 @@
   :is(#main, .book)
     p.drop-cap.drop-cap:has(.sign-of-the-cross--leading)::first-letter {
     margin-left: 1.1em;
+  }
+}
+
+/* The painted letters are set larger than their paragraph, not by
+   initial-letter, so the same room is less in their own em. */
+@supports (initial-letter: 2) {
+  :is(#main, .book)
+    p.drop-cap.drop-cap.drop-cap--painted:not(.drop-cap--dialogue):has(
+      .sign-of-the-cross--leading
+    )::first-letter {
+    margin-left: 0.47em;
+  }
+
+  :is(#main, .book)
+    p.drop-cap--woodcut.drop-cap.drop-cap.drop-cap--painted:has(
+      .sign-of-the-cross--leading
+    )::first-letter {
+    margin-left: 0.28em;
+  }
+}
+
+@supports (-webkit-initial-letter: 2) {
+  :is(#main, .book)
+    p.drop-cap.drop-cap.drop-cap--painted.drop-cap--dialogue:has(
+      .sign-of-the-cross--leading
+    )::first-letter {
+    margin-left: 0.5em;
   }
 }
 

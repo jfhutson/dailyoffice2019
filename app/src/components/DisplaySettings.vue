@@ -120,27 +120,13 @@
       />
     </section>
 
-    <section class="display-row">
-      <h3 class="display-row__label">Initials</h3>
-      <p class="display-row__hint">
-        Open each psalm, canticle, reading and prayer with a large initial, as
-        in old prayer books. In black and white, scenes engraved for a Prayer
-        Book of 1843; in color, scenes painted in old manuscripts.
-      </p>
-      <UiSegmented
-        class="display-row__choice"
-        :model-value="initials"
-        :options="initialOptions"
-        block
-        aria-label="Initials"
-        @update:model-value="setInitials"
-      />
-    </section>
+    <InitialsSettings />
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
+import InitialsSettings from '@/components/InitialsSettings.vue';
 import TextSizeControl from '@/components/TextSizeControl.vue';
 import {
   DEFAULT_FONT_SIZE,
@@ -150,10 +136,8 @@ import {
   displayState as state,
   fontSizePercent,
   setChantMode,
-  setDropCaps,
   setVerseNumbers,
   setFontSize,
-  setInitialStyle,
   setReadingFont,
   setRubricStyle,
   setShowContents,
@@ -189,20 +173,6 @@ const rubricOptions = RUBRIC_STYLES.map((r) => ({
 const rubricNote = computed(
   () => RUBRIC_STYLES.find((r) => r.value === state.rubricStyle)?.note || ''
 );
-
-// One choice for two preferences: whether there are initials, and their style.
-const initialOptions = [
-  { value: 'off', label: 'Off' },
-  { value: 'black', label: 'Black and white' },
-  { value: 'color', label: 'Color', style: { color: 'var(--season-red)' } },
-];
-
-const initials = computed(() => (state.dropCaps ? state.initialStyle : 'off'));
-
-function setInitials(choice) {
-  if (choice !== 'off') setInitialStyle(choice);
-  setDropCaps(choice !== 'off');
-}
 
 const fontLabel = computed(
   () => fonts.find((f) => f.value === state.readingFont)?.label || ''
@@ -265,15 +235,6 @@ const fontLabel = computed(
   font-size: var(--text-sm);
   color: var(--ink-soft);
   line-height: 1.35;
-}
-
-.display-row__choice {
-  margin-top: var(--space-2);
-}
-
-/* One of the labels is long: each option is as wide as its own needs. */
-.display-row__choice.ui-segmented :deep(.ui-segmented__option) {
-  flex: 1 1 auto;
 }
 
 /* Typeface tiles */

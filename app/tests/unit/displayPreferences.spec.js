@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 // @vitest-environment jsdom
 
 import { mount } from '@vue/test-utils';
@@ -147,42 +148,62 @@ describe('display preferences', () => {
     expect(displayState.initialStyle).toBe('color');
   });
 
-  it('offers initials off, in black and white, and in color', async () => {
+  it('turns initials on, and then offers three styles of them', async () => {
     stubStorage({});
     await loadDisplayPreferences();
     const wrapper = mount(DisplaySettings, { global: { plugins: [UiKit] } });
-    const options = wrapper
-      .get('[role="radiogroup"][aria-label="Initials"]')
-      .findAll('[role="radio"]');
-    const chosen = () =>
-      options.filter((o) => o.attributes('aria-checked') === 'true');
-    const choose = async (label) => {
-      await options.find((o) => o.text() === label).trigger('click');
-      expect(chosen().map((o) => o.text())).toEqual([label]);
-      const { dropCaps, initialStyle } = displayState;
-      return { dropCaps, initialStyle };
-    };
-    expect(options.map((o) => o.text())).toEqual([
-      'Off',
+    const styles = () => wrapper.find('[aria-label="Style of initials"]');
+    const toggle = wrapper.get('[role="switch"][aria-label="Show initials"]');
+    expect(styles().exists()).toBe(false);
+
+    await toggle.trigger('click');
+    expect(displayState.dropCaps).toBe(true);
+    expect(DynamicStorage.setItem).toHaveBeenCalledWith('dropCaps', 'true');
+    const options = styles().findAll('[role="radio"]');
+    const name = (option) => option.get('.initials__name').text();
+    expect(options.map(name)).toEqual([
+      'Painted',
+      'Woodcuts',
       'Black and white',
-      'Color',
     ]);
-    expect(chosen()[0].text()).toBe('Off');
-    expect(await choose('Black and white')).toEqual({
-      dropCaps: true,
+    const { dataset } = document.documentElement;
+    for (const [index, style] of ['color', 'woodcut', 'black'].entries()) {
+      await options[index].trigger('click');
+      expect(displayState.initialStyle).toBe(style);
+      expect(DynamicStorage.setItem).toHaveBeenCalledWith(
+        'initialStyle',
+        style
+      );
+      expect(options.map((o) => o.attributes('aria-checked'))).toEqual(
+        [0, 1, 2].map((i) => String(i === index))
+      );
+      expect(dataset.initials).toBe(style === 'black' ? 'black' : undefined);
+    }
+
+    // Off keeps the style for the next time.
+    await toggle.trigger('click');
+    expect(styles().exists()).toBe(false);
+    expect(displayState).toMatchObject({
+      dropCaps: false,
       initialStyle: 'black',
     });
-    expect(DynamicStorage.setItem).toHaveBeenCalledWith('dropCaps', 'true');
-    expect(DynamicStorage.setItem).toHaveBeenCalledWith(
-      'initialStyle',
-      'black'
-    );
-    expect(await choose('Color')).toEqual({
-      dropCaps: true,
-      initialStyle: 'color',
-    });
-    expect((await choose('Off')).dropCaps).toBe(false);
-    expect(DynamicStorage.setItem).toHaveBeenCalledWith('dropCaps', 'false');
+  });
+
+  it('shows an example of each style, and says where it comes from', async () => {
+    stubStorage({ dropCaps: 'true' });
+    await loadDisplayPreferences();
+    const wrapper = mount(DisplaySettings, { global: { plugins: [UiKit] } });
+    const cards = wrapper.findAll('.initials__card');
+    expect(cards).toHaveLength(3);
+    for (const card of cards) {
+      expect(card.get('.initials__example').element.children).toHaveLength(3);
+      for (const picture of card.findAll('img')) {
+        const file = picture.attributes('src').replace(/^\//, 'public/');
+        expect(existsSync(file), file).toBe(true);
+      }
+      expect(card.get('.initials__origin').text()).toMatch(/century|1843/);
+      expect(card.findAll('.initials__origin a').length).toBeGreaterThan(0);
+    }
   });
 
   it('steps text size along fixed notches and reports it against the default', () => {

@@ -235,7 +235,8 @@ describe('the initials of the e-book', () => {
 
   it.each([
     ['Off', false, 'color', null],
-    ['Color', true, 'color', 'painted/psalms/121.webp'],
+    ['Painted', true, 'color', 'painted/psalms/121.webp'],
+    ['Woodcuts', true, 'woodcut', null],
     ['Black and white', true, 'black', 'engraved-initials/121.webp'],
   ])('follow the setting: %s', async (_, dropCaps, initialStyle, picture) => {
     Object.assign(displayState, { dropCaps, initialStyle });
@@ -264,7 +265,14 @@ describe('the initials of the e-book', () => {
       .trigger('click');
     const files = unzipSync(saveMock.mock.calls[0][0]);
     const asked = [...new Set(pictureMock.mock.calls.flat())];
-    expect(asked).toEqual(picture ? [`/${picture}`] : []);
+    const alphabet = asked.filter((url) => url.startsWith('/painted/letters/'));
+    expect(asked.filter((url) => !alphabet.includes(url))).toEqual(
+      picture ? [`/${picture}`] : []
+    );
+    // Two painted alphabets, for the texts without a scene
+    expect(alphabet).toHaveLength(
+      dropCaps && initialStyle === 'color' ? 52 : 0
+    );
     expect('OEBPS/images/letter.jpg' in files).toBe(Boolean(picture));
     const black = 'span.initial { color: inherit; }';
     expect(strFromU8(files['OEBPS/style.css']).includes(black)).toBe(

@@ -189,11 +189,13 @@ function withGuesses(opening, lines, name) {
 // canticle, prayer and set of versicles opens with one (see
 // helpers/dropCap.js): a woodcut initial for each psalm, reading, canticle,
 // creed, confession and run of prayers, a Lombardic one for the rest. In
-// color, psalms and canticles that have a painted initial open with that
-// instead, and so do some prayers. In black and white, engravings open all of
-// these.
+// color, painted letters take their places, and psalms, canticles and some
+// prayers open with a painted scene. In black and white, engravings open all
+// of these. With woodcuts, no text has a picture.
 const shownModules = computed(() => {
-  const black = displayState.initialStyle === 'black';
+  const style = displayState.initialStyle;
+  const markPictures =
+    style === 'black' ? markEngravedInitials : markPrayerInitials;
   const shown = props.modules.map((module) => {
     const spoken = markIncipits(
       markCrossLines(
@@ -202,7 +204,9 @@ const shownModules = computed(() => {
       )
     );
     const lines =
-      displayState.dropCaps && !black ? markPaintedTitles(spoken) : spoken;
+      displayState.dropCaps && style === 'color'
+        ? markPaintedTitles(spoken)
+        : spoken;
     return {
       name: module.name,
       title: module.title,
@@ -224,7 +228,7 @@ const shownModules = computed(() => {
     }))
   );
   return shown.map((module, index) => ({
-    ...(black ? markEngravedInitials(module) : markPrayerInitials(module)),
+    ...markPictures(module),
     woodcuts: displayState.dropCaps ? woodcuts[index] : NO_DROP_CAPS,
   }));
 });
