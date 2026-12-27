@@ -51,7 +51,6 @@ BASE_SETTINGS = {
     "apocrypha_readings": "appointed",
     "reading_audio": "off",
     "additional_readings": "off",
-    "matins_homilies_office": "morning_prayer",
     "christian_year_office": "morning_prayer",
     "rule_of_benedict_office": "morning_prayer",
     "canticle_rotation": "1979",
