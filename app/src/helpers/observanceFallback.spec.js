@@ -117,6 +117,115 @@ describe('the test site imitating transfers and their notes', () => {
     ]);
   });
 
+  it("offers Sunday's holy day again on Monday", async () => {
+    const days = async (...keys) =>
+      Promise.all(
+        keys.map(async (key) => {
+          const day = await observe(key);
+          return [
+            day.primary_feast,
+            day.feast_choices.map((c) => [c.name, c.selected]),
+          ];
+        })
+      );
+    const [monday, tuesday] = ['2026-12-28', '2026-12-29'];
+    expect(await days(monday)).toEqual([
+      [
+        INNOCENTS,
+        [
+          [INNOCENTS, true],
+          [JOHN, false],
+        ],
+      ],
+    ]);
+    // As the live server has them.
+    kept = [monday];
+    expect(await days('2026-12-27', monday, tuesday)).toEqual([
+      [
+        SUNDAY,
+        [
+          [JOHN, false],
+          [SUNDAY, true],
+        ],
+      ],
+      [
+        JOHN,
+        [
+          [INNOCENTS, false],
+          [JOHN, true],
+        ],
+      ],
+      [
+        INNOCENTS,
+        [
+          [INNOCENTS, true],
+          [BECKET, false],
+        ],
+      ],
+    ]);
+    const saturday = await observe('2026-12-26');
+    expect(names(saturday.evening_commemorations)).toContain(
+      `Eve of ${SUNDAY}`
+    );
+    const { note } = (await observe(monday)).feast_choices[1];
+    expect(note).toBe(
+      'transferred from December 27th, the First Sunday of Christmas'
+    );
+  });
+
+  it('offers it on an ordinary Monday, with no third choice', async () => {
+    const LUKE = 'Luke the Evangelist';
+    const week = {
+      '2026-10-17': [feast('Saturday', 'FERIA')],
+      '2026-10-18': [
+        feast('The Sunday (Proper 24)', 'SUNDAY'),
+        feast(LUKE, 'ALTERNATE_SUNDAY', 'October 18'),
+      ],
+      '2026-10-19': [
+        feast(LUKE, 'HOLY_DAY', 'October 18'),
+        feast('Monday', 'FERIA'),
+        feast('Henry Martyn', 'COMMEMORATION_ANGLICAN', 'October 19'),
+      ],
+      '2026-10-20': [feast('Tuesday', 'FERIA')],
+      '2026-10-21': [feast('Wednesday', 'FERIA')],
+    };
+    const day = (key) => ({
+      season: { name: 'Season After Pentecost' },
+      commemorations: week[key],
+      evening_commemorations: week[key],
+    });
+    const on = async (key) =>
+      (
+        await observedDay(day(key), {
+          date: at(key),
+          get: async (url) => ({ data: day(keyOf(url)) }),
+        })
+      ).day;
+    const choices = async () =>
+      (await on('2026-10-19')).feast_choices.map((c) => [c.name, c.selected]);
+    expect(names((await on('2026-10-19')).commemorations)).toEqual([
+      'Monday',
+      'Henry Martyn',
+    ]);
+    expect(await choices()).toEqual([
+      ['Monday', true],
+      [LUKE, false],
+    ]);
+    kept = ['2026-10-19'];
+    expect(names((await on('2026-10-19')).commemorations)).toEqual([
+      LUKE,
+      'Monday',
+    ]);
+    expect(await choices()).toEqual([
+      ['Monday', false],
+      [LUKE, true],
+    ]);
+    expect(names((await on('2026-10-20')).commemorations)).toEqual([
+      'Tuesday',
+      'Henry Martyn',
+    ]);
+  });
+
   it.each(['Advent', 'Lent', 'Holy Week', 'Eastertide'])(
     'keeps a Sunday of %s',
     async (season) => {
