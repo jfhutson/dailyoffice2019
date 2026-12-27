@@ -129,10 +129,12 @@ for whoever works on it next.
 | `assets/fonts/ShawWoodcut.*` | Henry Shaw's Alphabets, 1843 | `make-woodcut-font.py` |
 | `assets/fonts/JunicodeLombardic.*` | Junicode (SIL Open Font License) | `make-lombardic-font.py` |
 
-Everything but Junicode is out of copyright. (The Walters Art Museum gives its pictures
-freely, CC0, by the [terms on its site](https://thewalters.org/?p=83). Its older page for
-the Alphabet Book still says CC BY-SA 3.0, so keep the credit to the museum.) Each script says at its top where the
-scans are and how to run it. For the pictures, a JSON file beside the script says
+Everything but Junicode is out of copyright. The scans of the Alphabet Book may have terms
+of their own: the museum's [older page for it](https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W200/description.html)
+says CC BY-SA 3.0. Its newer policy is said to be CC0, which nobody has checked on its own
+site, so keep the credit to the museum.
+
+Each script says at its top where the scans are and how to run it. For the pictures, a JSON file beside the script says
 where each letter is in the scan, and one in `src/data/` tells the app about it.
 
 To add or change an engraving:

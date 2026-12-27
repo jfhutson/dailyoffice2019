@@ -3,7 +3,8 @@ r"""Build the painted alphabet: the letters that open every text without a pictu
 They come from an alphabet book of the sixteenth century, perhaps made in Paris as a model for
 illuminators: Walters Art Museum, Baltimore, W.200. It has the alphabet twice, a letter to a
 page: blue and rose letters on gold, among flowers ("flowers"), and gold letters on blue, red
-and green ("gold"). The museum gives its pictures of works out of copyright freely (CC0):
+and green ("gold"). The book is out of copyright; the museum's page for its scans says CC BY-SA
+3.0, so keep the credit to the museum:
 https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W200/description.html
 
 The scribe used I for J and U for V, as was usual, and the book has no W. Its place is taken by
