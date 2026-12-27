@@ -700,7 +700,9 @@ describe('my intercessions in the e-book', () => {
         ...parseXhtml(
           officePage({ ...monday, date }, PRAYERS, 'en', options).xhtml
         ).querySelectorAll('.my-intercessions'),
-      ].map((box) => [...box.children].map((child) => child.textContent));
+      ].map((box) =>
+        [...box.querySelectorAll('h3, p')].map((child) => child.textContent)
+      );
     const both = boxes(monday.date, { intercessions: LIST, cycles });
     expect(both.map(([title]) => title)).toEqual([
       'ACNA Cycle of Prayer',
