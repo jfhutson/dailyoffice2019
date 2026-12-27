@@ -462,6 +462,17 @@
   border-radius: var(--radius-sm);
 }
 
+/* An engraving starts a little above the first line's capitals: most are faint
+   at their upper edge, and would look too low beside them. The first verse on
+   a psalm's own page has space above it, which a float doesn't see. */
+:is(#main, .book) .prayer-initial--engraved {
+  margin-top: 0;
+}
+
+:is(#main, .book) .prayer-initial--engraved:has(+ .extra-space-before) {
+  margin-top: 0.7em;
+}
+
 /* Beside lines with a hanging indent there is room for it. */
 :is(#main, .book) .prayer-initial--hanging {
   margin-right: 1.6em;
