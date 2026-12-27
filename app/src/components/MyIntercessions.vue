@@ -1,5 +1,27 @@
 <template>
   <section
+    v-if="cycle"
+    class="my-intercessions"
+    aria-labelledby="acna-cycle-title"
+  >
+    <h3 id="acna-cycle-title" class="my-intercessions__title">
+      ACNA Cycle of Prayer
+    </h3>
+    <p class="my-intercessions__cycle">{{ cycle }}</p>
+    <p class="my-intercessions__cycle">{{ ACNA_CYCLE_PRAYER }}</p>
+  </section>
+  <section
+    v-if="diocese"
+    class="my-intercessions"
+    aria-labelledby="diocese-cycle-title"
+  >
+    <h3 id="diocese-cycle-title" class="my-intercessions__title">
+      {{ diocese.title }}
+    </h3>
+    <p class="my-intercessions__cycle">{{ diocese.bidding }}</p>
+    <p class="my-intercessions__cycle">{{ diocese.prayer }}</p>
+  </section>
+  <section
     v-if="intercessions.show"
     class="my-intercessions"
     aria-labelledby="my-intercessions-title"
@@ -34,10 +56,14 @@
 /*
   The reader's own intercessions, under the office's Intercessions,
   Thanksgivings, and Praise: those due on the office's day and chosen for
-  this office. See helpers/intercessions.js.
+  this office. See helpers/intercessions.js. The ACNA Cycle of Prayer
+  (helpers/acnaCycle.js) and then a diocese's (helpers/dioceseCycles.js) come
+  before them when they are turned on.
 */
 import { computed } from 'vue';
 
+import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
+import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessions } from '@/helpers/intercessions';
 
 const props = defineProps({
@@ -49,6 +75,12 @@ const props = defineProps({
 
 const day = computed(() => props.date || new Date());
 const due = computed(() => dueOn(intercessions.items, day.value, props.office));
+const cycle = computed(() =>
+  intercessions.acnaCycle ? acnaCycleFor(day.value) : null
+);
+const diocese = computed(() =>
+  dioceseCycleFor(intercessions.dioceseCycle, day.value)
+);
 </script>
 
 <style scoped>
@@ -70,6 +102,14 @@ const due = computed(() => dueOn(intercessions.items, day.value, props.office));
   font-variant-caps: all-small-caps;
   letter-spacing: 0.04em;
   color: var(--accent);
+}
+
+:is(#main, .book) .my-intercessions__cycle {
+  margin: 0;
+}
+
+:is(#main, .book) .my-intercessions__cycle + .my-intercessions__cycle {
+  margin-top: 0.5em;
 }
 
 .my-intercessions__list {
