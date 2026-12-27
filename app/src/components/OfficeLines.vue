@@ -94,10 +94,8 @@ const NO_DROP_CAPS = new Set();
 // of these. With woodcuts, no text has a picture.
 const shownModules = computed(() => {
   const style = displayState.initialStyle;
-  const markPictures = {
-    color: markPrayerInitials,
-    black: markEngravedInitials,
-  }[style];
+  const markPictures =
+    style === 'black' ? markEngravedInitials : markPrayerInitials;
   const shown = props.modules.map((module) => {
     const spoken = module.lines.filter((l) => l.line_type !== 'speaker');
     const lines =
@@ -125,7 +123,7 @@ const shownModules = computed(() => {
     }))
   );
   return shown.map((module, index) => ({
-    ...(markPictures?.(module) || module),
+    ...markPictures(module),
     woodcuts: displayState.dropCaps ? woodcuts[index] : NO_DROP_CAPS,
   }));
 });

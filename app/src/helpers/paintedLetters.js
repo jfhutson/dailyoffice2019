@@ -10,7 +10,7 @@ import { displayState } from '@/helpers/displayPreferences';
 import { OPENING_MARKS } from '@/helpers/openingMarks';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const FOLDER = `${import.meta.env.BASE_URL}painted/letters`;
+const FOLDER = 'painted/letters'; // in public/
 
 // Whether the two files are there; without them the typefaces' letters show.
 const files = reactive({ asked: false, missing: false });
@@ -23,7 +23,7 @@ function askForFiles() {
     picture.onerror = () => {
       files.missing = true;
     };
-    picture.src = `${FOLDER}/${style}.webp`;
+    picture.src = `${import.meta.env.BASE_URL}${FOLDER}/${style}.webp`;
   }
 }
 

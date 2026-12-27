@@ -88,8 +88,8 @@ const size = computed(() => {
 });
 const address = computed(
   () =>
-    initial.value.file ||
-    `${import.meta.env.BASE_URL}painted/psalms/${props.picture}.webp`
+    import.meta.env.BASE_URL +
+    (initial.value.file || `painted/psalms/${props.picture}.webp`)
 );
 </script>
 

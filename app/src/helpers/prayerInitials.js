@@ -5,6 +5,7 @@
   each was chosen for its scene, among those with the prayer's first letter.
 */
 import initials from '@/data/prayerInitials.json';
+import { displayState } from '@/helpers/displayPreferences';
 
 // Each picture's name in prayerInitials.json, and how its prayer begins in
 // contemporary and traditional English. A prayer in another language, whose
@@ -41,9 +42,13 @@ export function prayerPicture(text) {
 /**
  * Name the picture for each prayer that opens among an office module's lines,
  * as `initial`. `dropCaps`, the indexes of the lines that open with an
- * initial, comes back without them, so that a prayer has only the one.
+ * initial, comes back without them, so that a prayer has only the one. In the
+ * other styles the module comes back as it was.
  */
 export function markPrayerInitials({ lines, dropCaps, ...module }) {
+  if (displayState.initialStyle !== 'color') {
+    return { ...module, lines, dropCaps };
+  }
   const others = new Set(dropCaps);
   const marked = lines.map((line, index) => {
     const spoken = ['leader', 'congregation'].includes(line.line_type);

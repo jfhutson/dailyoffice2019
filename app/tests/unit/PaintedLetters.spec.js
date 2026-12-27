@@ -78,8 +78,8 @@ describe('the painted alphabet', () => {
   it('has a file, and a page of the book, for each letter', () => {
     for (const letter of ALPHABET) {
       const { file, about, source } = flowerLetter(letter);
-      expect(existsSync(`public${file}`), file).toBe(true);
-      expect(existsSync(`public${file.replace('flowers', 'gold')}`)).toBe(true);
+      expect(existsSync(`public/${file}`), file).toBe(true);
+      expect(existsSync(`public/${file.replace('flowers', 'gold')}`)).toBe(true);
       expect(`${about} ${source}`).not.toContain('undefined');
     }
     expect(Object.keys(crops.flowers)).toEqual(Object.keys(letters));
