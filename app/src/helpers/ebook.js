@@ -27,6 +27,8 @@ import {
 import DOMPurify from 'dompurify';
 import { strToU8, zipSync } from 'fflate';
 import { officeUrl } from '@/offline/urls';
+import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
+import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessionsPlace } from '@/helpers/intercessions';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
@@ -574,11 +576,20 @@ export function appendLines(
     // The reader's own intercessions due in this office (see
     // helpers/intercessions.js), set where the office page shows them.
     myIntercessions = [],
+    // The cycles of prayer to pray above them (cyclesFor).
+    cycles = [],
   } = {}
 ) {
-  const place = myIntercessions.length
-    ? intercessionsPlace(modules)
-    : { module: -1, line: -1 };
+  const place =
+    cycles.length || myIntercessions.length
+      ? intercessionsPlace(modules)
+      : { module: -1, line: -1 };
+  const appendIntercessions = () => {
+    cycles.forEach((cycle) => appendCycle(doc, body, cycle));
+    if (myIntercessions.length) {
+      appendMyIntercessions(doc, body, myIntercessions);
+    }
+  };
   const shown = (modules || []).map((module) => {
     const lines = (module.lines || []).filter(
       (line) => String(line.line_type || '').trim() !== 'speaker'
@@ -667,14 +678,41 @@ export function appendLines(
         markOpening(doc, body, start, woodcuts[at].has(index));
       }
       if (at === place.module && index === place.line) {
-        appendMyIntercessions(doc, body, myIntercessions);
+        appendIntercessions();
       }
     });
     if (at === place.module && place.line === -1) {
-      appendMyIntercessions(doc, body, myIntercessions);
+      appendIntercessions();
     }
   });
   keepWoodcutsWithText(doc, body);
+}
+
+/*
+  The cycles of prayer turned on in the reader's `intercessions`, for `date`, in
+  the order of MyIntercessions.vue: the ACNA's, then a diocese's. A day that a
+  cycle doesn't cover goes without it.
+*/
+function cyclesFor({ acnaCycle, dioceseCycle }, date) {
+  const bidding = acnaCycle ? acnaCycleFor(date) : null;
+  return [
+    bidding && {
+      title: 'ACNA Cycle of Prayer',
+      bidding,
+      prayer: ACNA_CYCLE_PRAYER,
+    },
+    dioceseCycleFor(dioceseCycle, date),
+  ].filter(Boolean);
+}
+
+function appendCycle(doc, body, { title, bidding, prayer }) {
+  const section = el(doc, 'section', { className: 'my-intercessions' });
+  section.append(
+    el(doc, 'h3', { text: title }),
+    el(doc, 'p', { text: bidding }),
+    el(doc, 'p', { text: prayer })
+  );
+  body.append(section);
 }
 
 // The reader's own intercessions, as MyIntercessions.vue shows them.
@@ -754,6 +792,9 @@ export function officePage(
     // The reader's list (helpers/intercessions.js), or none: each page shows
     // the items due on its day and chosen for its office.
     intercessions = null,
+    // The cycles of prayer that are on: { acnaCycle, dioceseCycle }, as in the
+    // reader's list.
+    cycles = {},
   } = {}
 ) {
   const card = data?.calendar_day || {};
@@ -778,6 +819,7 @@ export function officePage(
     myIntercessions: intercessions
       ? dueOn(intercessions, item.date, item.key)
       : [],
+    cycles: cyclesFor(cycles, item.date),
   });
   return {
     id: `${isoDate(item.date)}-${item.serviceType}-${item.office}`.replace(
@@ -850,10 +892,10 @@ span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 
    above it (line-height 0), so a one-line versicle keeps its response close. */
 p.versicle span.initial { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
 .drop-cap-number { display: none; }
-.my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; page-break-inside: avoid; }
+.my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; }
 .my-intercessions h3 { margin: 0 0 0.3em; text-align: left; font-style: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #a3201d; }
 .my-intercessions ul { list-style-type: none; margin: 0; padding: 0; }
-.my-intercessions li { margin: 0 0 0.3em; }
+.my-intercessions li { margin: 0 0 0.3em; page-break-inside: avoid; }
 .my-intercessions .name { font-weight: bold; }
 .my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
 `;

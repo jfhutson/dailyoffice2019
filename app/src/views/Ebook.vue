@@ -197,12 +197,12 @@ const groups = ['Daily Office', 'Family Prayer'].map((name) => ({
 const chosen = ref(['office/morning_prayer', 'office/evening_prayer']);
 
 // My intercessions (helpers/intercessions.js): offered when the list has an
-// item still prayed for, but only put in when the reader ticks it, since a
-// book may be passed on.
+// item still prayed for. As a book may be passed on, the reader can untick it.
+// It starts as the office page does: with the list, unless it is hidden there.
 const hasIntercessions = computed(() =>
   intercessions.items.some((item) => !item.answered && !isExpired(item))
 );
-const withIntercessions = ref(false);
+const withIntercessions = ref(intercessions.show);
 
 const plannedCount = computed(
   () => (season.value?.days.length || 0) * chosen.value.length
@@ -256,6 +256,8 @@ async function build() {
     withIntercessions.value && hasIntercessions.value
       ? intercessions.items.map((item) => ({ ...item }))
       : null;
+  // The cycles of prayer are public, and go in when they are on.
+  const { acnaCycle, dioceseCycle } = intercessions;
   try {
     await store.dispatch('initializeSettings');
     const settings = { ...(store.state.settings || {}) };
@@ -274,6 +276,7 @@ async function build() {
           dropCaps: displayState.dropCaps,
           verseNumbers: displayState.verseNumbers,
           intercessions: bookIntercessions,
+          cycles: { acnaCycle, dioceseCycle },
         }),
       onProgress: (done) => {
         progress.done = done;

@@ -6,6 +6,7 @@ import Ebook from '../../src/views/Ebook.vue';
 import {
   addIntercession,
   removeIntercession,
+  setShowInOffice,
 } from '../../src/helpers/intercessions';
 import UiKit from '../../src/ui';
 import { calendarMonth } from './ebookCalendar';
@@ -135,17 +136,22 @@ describe('the e-book page', () => {
 });
 
 describe('my intercessions', () => {
-  it('are left out unless the reader ticks the box', async () => {
+  it.each([
+    ['are ticked to go in the book', true],
+    ['are not ticked when the office page hides them', false],
+  ])('%s', async (_, shown) => {
     getMock.mockReset();
     getMock.mockImplementation(api);
     const mom = addIntercession({ name: 'Mom' });
+    setShowInOffice(shown);
     const wrapper = mountPage();
     await flushPromises();
     const include = wrapper
       .findAll('fieldset')
       .find((fieldset) => fieldset.text().includes('Include my list'));
-    expect(include.get('input').element.checked).toBe(false);
+    expect(include.get('input').element.checked).toBe(shown);
     removeIntercession(mom.id);
+    setShowInOffice(true);
   });
 });
 

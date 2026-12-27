@@ -693,6 +693,32 @@ describe('my intercessions in the e-book', () => {
     expect(section.nextElementSibling.textContent).toBe('A Prayer for Mission');
   });
 
+  it('has the cycles of prayer that are on above the list, or without one', () => {
+    const cycles = { acnaCycle: true, dioceseCycle: 'fort-worth' };
+    const boxes = (date, options) =>
+      [
+        ...parseXhtml(
+          officePage({ ...monday, date }, PRAYERS, 'en', options).xhtml
+        ).querySelectorAll('.my-intercessions'),
+      ].map((box) => [...box.children].map((child) => child.textContent));
+    const both = boxes(monday.date, { intercessions: LIST, cycles });
+    expect(both.map(([title]) => title)).toEqual([
+      'ACNA Cycle of Prayer',
+      'Diocese of Fort Worth Cycle of Prayer',
+      'My intercessions',
+    ]);
+    expect(both[0][1]).toMatch(
+      /this week, we pray for the Diocese of All Saints/
+    );
+    expect(both[0][2]).toMatch(/^Almighty Father/);
+    expect(both[1][1]).toMatch(/today, we pray for St\. Alban, Hubbard/);
+    expect(both[1][2]).toContain('Bless our Bishop Ryan');
+    const { acnaCycle } = cycles;
+    expect(boxes(monday.date, { cycles: { acnaCycle } })).toHaveLength(1);
+    // Outside the published cycles
+    expect(boxes(new Date(2030, 0, 7), { cycles })).toEqual([]);
+  });
+
   it('keeps items chosen for another office to that office', () => {
     const page = officePage(
       {
