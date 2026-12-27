@@ -1,32 +1,33 @@
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 from office.api.views.index import (
     Compline,
     ComplineConfession,
+    ComplineInvitatory,
     Confession,
     DailyExamen,
     EveningPrayer,
+    Preces,
     uses_daily_examen,
 )
+from office.models import Setting
 
 
-def office(cls, choice):
+def opening(cls, choice, **settings):
+    """The modules between the opening sentence and what follows the confession."""
     instance = object.__new__(cls)
-    instance.settings = {"daily_examen": choice, "language_style": "contemporary"}
-    return instance
-
-
-def first_module(instance, index):
+    instance.settings = {"daily_examen": choice, "language_style": "contemporary", **settings}
     litany = SimpleNamespace(show_great_litany=False)
     with patch("office.api.views.index.EPGreatLitany", return_value=litany):
-        return instance.get_modules()[index]
+        modules = [type(module) for module in instance.get_modules()]
+    return modules[1 : modules.index(Preces if cls is EveningPrayer else ComplineInvitatory)]
 
 
 class DailyExamenSettingTests(SimpleTestCase):
-    def test_each_choice_replaces_the_confession_only_where_chosen(self):
+    def test_each_choice_adds_the_examen_only_where_chosen(self):
         cases = {
             "off": (False, False),
             "evening_prayer": (True, False),
@@ -42,15 +43,33 @@ class DailyExamenSettingTests(SimpleTestCase):
         self.assertFalse(uses_daily_examen({}, "evening_prayer"))
         self.assertFalse(uses_daily_examen({}, "compline"))
 
-    def test_evening_prayer_uses_the_examen_in_place_of_the_confession(self):
-        self.assertIsInstance(first_module(office(EveningPrayer, "evening_prayer"), 1), DailyExamen)
-        self.assertIsInstance(first_module(office(EveningPrayer, "both"), 1), DailyExamen)
-        self.assertIsInstance(first_module(office(EveningPrayer, "compline"), 1), Confession)
+    def test_the_confession_follows_the_examen_by_default(self):
+        self.assertEqual(opening(EveningPrayer, "evening_prayer"), [DailyExamen, Confession])
+        self.assertEqual(opening(Compline, "compline"), [DailyExamen, ComplineConfession])
 
-    def test_compline_uses_the_examen_in_place_of_the_confession(self):
-        self.assertIsInstance(office(Compline, "compline").get_modules()[1], DailyExamen)
-        self.assertIsInstance(office(Compline, "both").get_modules()[1], DailyExamen)
-        self.assertIsInstance(office(Compline, "evening_prayer").get_modules()[1], ComplineConfession)
+    def test_the_confession_is_left_out_only_at_the_office_chosen(self):
+        evening = {"evening_prayer_examen_confession": "off", "compline_examen_confession": "on"}
+        self.assertEqual(opening(EveningPrayer, "both", **evening), [DailyExamen])
+        self.assertEqual(opening(Compline, "both", **evening), [DailyExamen, ComplineConfession])
+        compline = {"evening_prayer_examen_confession": "on", "compline_examen_confession": "off"}
+        self.assertEqual(opening(EveningPrayer, "both", **compline), [DailyExamen, Confession])
+        self.assertEqual(opening(Compline, "both", **compline), [DailyExamen])
+
+    def test_without_the_examen_the_confession_always_stays(self):
+        left_out = {"evening_prayer_examen_confession": "off", "compline_examen_confession": "off"}
+        self.assertEqual(opening(EveningPrayer, "compline", **left_out), [Confession])
+        self.assertEqual(opening(Compline, "evening_prayer", **left_out), [ComplineConfession])
+        self.assertEqual(opening(EveningPrayer, "off", **left_out), [Confession])
+
+
+class DailyExamenMigrationTests(TestCase):
+    def test_the_confession_is_included_by_default(self):
+        names = ["daily_examen", "evening_prayer_examen_confession", "compline_examen_confession"]
+        settings = [Setting.objects.get(name=name) for name in names]
+        defaults = [setting.settingoption_set.order_by("order").first().value for setting in settings]
+        self.assertEqual(defaults, ["off", "on", "on"])
+        orders = [setting.setting_string_order for setting in settings]
+        self.assertEqual(orders, [orders[0], orders[0] + 1, orders[0] + 2])
 
 
 class DailyExamenTextTests(SimpleTestCase):

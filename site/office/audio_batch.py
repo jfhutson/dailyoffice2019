@@ -61,6 +61,8 @@ BASE_SETTINGS = {
     "confession": "long-on-fast",
     "absolution": "lay",
     "daily_examen": "off",
+    "evening_prayer_examen_confession": "on",
+    "compline_examen_confession": "on",
     "morning_prayer_invitatory": "invitatory_traditional",
     "reading_headings": "off",
     "language_style_for_our_father": "traditional",
