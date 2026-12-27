@@ -753,6 +753,15 @@ export function settingChoices(setting, value) {
     });
 }
 
+// How many rows a search finds: a nested setting is in its parent's row.
+export function countMatchingRows(settings, query) {
+  return new Set(
+    settings
+      .filter((setting) => matchesSettingSearch(setting, query))
+      .map(({ name }) => NESTED_SETTINGS[name]?.within ?? name)
+  ).size;
+}
+
 export function slugifyLabel(value) {
   return String(value || '')
     .toLowerCase()
