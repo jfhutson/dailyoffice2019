@@ -954,11 +954,10 @@ function cyclesFor({ acnaCycle, dioceseCycle }, date) {
 
 function appendCycle(doc, body, { title, bidding, prayer }) {
   const section = el(doc, 'section', { className: 'my-intercessions' });
-  section.append(
-    el(doc, 'h3', { text: title }),
-    el(doc, 'p', { text: bidding }),
-    el(doc, 'p', { text: prayer })
-  );
+  // The title stays on one page with the bidding.
+  const start = el(doc, 'div', { className: 'start' });
+  start.append(el(doc, 'h3', { text: title }), el(doc, 'p', { text: bidding }));
+  section.append(start, el(doc, 'p', { text: prayer }));
   body.append(section);
 }
 
@@ -1260,7 +1259,8 @@ span.level.painted { font-size: 2.5em; }
 .my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; }
 .my-intercessions h3 { margin: 0 0 0.3em; text-align: left; font-style: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #a3201d; }
 .my-intercessions ul { list-style-type: none; margin: 0; padding: 0; }
-.my-intercessions li { margin: 0 0 0.3em; page-break-inside: avoid; }
+.my-intercessions li { margin: 0 0 0.3em; }
+.my-intercessions .start, .my-intercessions li { page-break-inside: avoid; }
 .my-intercessions .name { font-weight: bold; }
 .my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
 `;
