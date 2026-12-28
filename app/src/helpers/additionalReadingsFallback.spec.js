@@ -4,10 +4,12 @@ import { describe, expect, it } from 'vitest';
 import portions from '../../../site/office/data/rule_of_benedict.json';
 import homilies from '../../../site/office/data/matins_homilies.json';
 import sermons from '../../../site/office/data/matins_sermons.json';
+import common from '../../../site/office/data/common_sermons.json';
 import lives from '../../../site/office/data/saints_lives.json';
 import {
   breviarySunday,
   christianYearDay,
+  commonSermon,
   gospelSpans,
   homilyModule,
   homilyOnLesson,
@@ -357,6 +359,48 @@ describe('sermons', () => {
     [[2026, 11, 29], null],
   ])('count the Sunday %s by the month', ([year, month, day], name) => {
     expect(breviarySunday(new Date(year, month - 1, day))).toBe(name);
+  });
+});
+
+// As CommonSermonTests in office/test_additional_readings.py.
+describe('sermons for any saint of a class', () => {
+  it.each([
+    [[2026, 1, 30], 'Charles, King and Martyr, 1649', 'Martyrs'],
+    [[2026, 4, 23], 'George, Martyr, c. 304', 'Martyrs in Eastertide'],
+    [[2026, 3, 17], 'Patrick, Bishop and Apostle to the Irish, 461', 'Bishops'],
+    [[2026, 11, 19], 'Hilda, Abbess of Whitby, 680', 'Virgins'],
+  ])('on %s for %s', ([year, month, day], feast, name) => {
+    const date = new Date(year, month - 1, day);
+    const weekday = 'Monday after the First Sunday';
+    for (const sermon of [
+      commonSermon(common, date, feast),
+      commonSermon(common, date, weekday, [weekday, feast]),
+    ]) {
+      expect(sermon.occasion).toBe(`the common of ${name}`);
+      expect(sermon.paragraphs.join(' ')).not.toContain('N.');
+    }
+    expect(commonSermon(common, date, 'Easter Day', [feast])).toBeNull();
+  });
+
+  it('are read with a note, where there is none for the saint', async () => {
+    const lines = async (primary_feast) =>
+      (
+        await withAdditionalReadings(
+          office('Romans 8'),
+          context(
+            { additional_readings: 'sermons' },
+            { calendarDay: { primary_feast } }
+          )
+        )
+      )
+        .at(-1)
+        .lines.map((line) => line.content);
+    expect((await lines('Patrick, Bishop and Apostle, 461'))[1]).toMatch(
+      /^This sermon is the same for any bishop\.$/
+    );
+    expect((await lines('Laurence, Deacon and Martyr, 258')).at(-1)).toContain(
+      'St. Laurence'
+    );
   });
 });
 

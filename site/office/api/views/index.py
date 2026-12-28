@@ -1729,14 +1729,14 @@ class MatinsSermon(Module):
         if not sermon:
             return None
         title = "sermon of" if sermon["kind"] == "sermon" else "reading from"
-        octave = (
-            f"This {sermon['kind']} is for the Octave of {sermon['octave']}, the eight days for which the feast was kept."
-            if "octave" in sermon
-            else None
-        )
+        note = None
+        if "octave" in sermon:
+            note = f"for the Octave of {sermon['octave']}, the eight days for which the feast was kept"
+        elif "for" in sermon:
+            note = f"the same for {sermon['for']}"
         return (
             [Line(f"A {title.capitalize()} {sermon['father']}", "heading")]
-            + ([Line(octave, "rubric")] if octave else [])
+            + ([Line(f"This {sermon['kind']} is {note}.", "rubric")] if note else [])
             + [Line(f"A {title} {sermon['father']}.", "speaker")]
             + paragraph_lines(sermon["paragraphs"])
             + [Line(f"For {sermon['occasion']}, from the Breviary", "citation", source_url=sermon["source_url"])]

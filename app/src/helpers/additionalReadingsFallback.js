@@ -515,12 +515,9 @@ export function breviarySunday(date) {
 const ORDINARY_DAY =
   /^([A-Z][a-z]+day after |(Ember|Rogation|Memorial|Canada|Independence|Thanksgiving|Remembrance) Day)/;
 
-/*
-  As sermon_for and saints_life_for in office/additional_readings.py: `feast`
-  is the name shown at the office, and `commemorations` the names listed with
-  it.
-*/
-export function readingFor(readings, localDate, feast, commemorations = []) {
+// As _day_shown in office/additional_readings.py: `feast` is the name shown at
+// the office, and `commemorations` the names listed with it.
+function dayShown(localDate, feast, commemorations) {
   let date = localDate;
   let shown = feast || '';
   if (shown.startsWith('Eve of ')) {
@@ -537,11 +534,47 @@ export function readingFor(readings, localDate, feast, commemorations = []) {
     // "The Fourth Sunday of Epiphany, or Septuagesima"
     names = shown.split(', or ');
   }
-  names = names.map((name) => name.replace(/^The /, ''));
+  return { date, names: names.map((name) => name.replace(/^The /, '')) };
+}
+
+// As _reading_for in office/additional_readings.py.
+export function readingFor(readings, localDate, feast, commemorations = []) {
+  const { date, names } = dayShown(localDate, feast, commemorations);
   const found = readings.filter(({ days }) =>
     names.some((name) => days.some((day) => name.startsWith(day)))
   );
   return found.length ? found[date.getFullYear() % found.length] : null;
+}
+
+// As _common_sermon in office/additional_readings.py.
+export function commonSermon(common, localDate, feast, commemorations = []) {
+  const { date, names } = dayShown(localDate, feast, commemorations);
+  const year = date.getFullYear();
+  for (const shown of names) {
+    for (const [kind, saints] of Object.entries(common.saints)) {
+      const starts = Object.keys(saints);
+      const position = starts.findIndex((start) => shown.startsWith(start));
+      if (position === -1) continue;
+      const today = Date.UTC(year, date.getMonth(), date.getDate());
+      const fromEaster = Math.round(
+        (today - easter(year).getTime()) / 86400000
+      );
+      const eastertide = fromEaster >= 0 && fromEaster < 56;
+      const found = common.sermons.filter(
+        (sermon) =>
+          sermon.classes.includes(kind) &&
+          (sermon.eastertide ?? eastertide) === eastertide
+      );
+      const sermon = found[(year + position) % found.length];
+      return {
+        ...sermon,
+        paragraphs: sermon.paragraphs.map((text) =>
+          text.replace(/\bN\./g, saints[starts[position]] || '')
+        ),
+      };
+    }
+  }
+  return null;
 }
 
 // As rule_of_benedict_for in office/additional_readings.py.
@@ -611,16 +644,15 @@ export function sermonModule(sermon) {
     sermon.kind === 'sermon'
       ? ['A Sermon of', 'A sermon of']
       : ['A Reading from', 'A reading from'];
+  let note = null;
+  if (sermon.octave) {
+    note = `for the Octave of ${sermon.octave}, the eight days for which the feast was kept`;
+  } else if (sermon.for) {
+    note = `the same for ${sermon.for}`;
+  }
   return module('Sermon from Matins', [
     [`${title} ${sermon.father}`, 'heading'],
-    ...(sermon.octave
-      ? [
-          [
-            `This ${sermon.kind} is for the Octave of ${sermon.octave}, the eight days for which the feast was kept.`,
-            'rubric',
-          ],
-        ]
-      : []),
+    ...(note ? [[`This ${sermon.kind} is ${note}.`, 'rubric']] : []),
     [`${spoken} ${sermon.father}.`, 'speaker'],
     ...paragraphLines(sermon.paragraphs),
     [
@@ -720,8 +752,8 @@ export async function withAdditionalReadings(
   const evening = ['evening_prayer', 'compline'].includes(office);
   const day = calendarDay || {};
   const listed = evening ? day.evening_commemorations : day.commemorations;
-  const forTheDay = (readings) =>
-    readingFor(
+  const forTheDay = (readings, find = readingFor) =>
+    find(
       readings,
       date,
       evening ? day.primary_evening_feast : day.primary_feast,
@@ -744,7 +776,9 @@ export async function withAdditionalReadings(
     if (wants('sermons')) {
       const { default: sermons } =
         await import('../../../site/office/data/matins_sermons.json');
-      const sermon = forTheDay(sermons);
+      const { default: common } =
+        await import('../../../site/office/data/common_sermons.json');
+      const sermon = forTheDay(sermons) || forTheDay(common, commonSermon);
       if (sermon) result = [...result, sermonModule(sermon)];
     }
     if (wants('lives')) {

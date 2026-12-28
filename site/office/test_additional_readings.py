@@ -1,4 +1,5 @@
 import datetime
+import re
 from types import SimpleNamespace
 
 from django.test import SimpleTestCase, TestCase
@@ -272,7 +273,8 @@ class HomilyTests(SimpleTestCase):
 
     def test_every_homily_sermon_and_life_is_complete_and_clean(self):
         names = ("matins_homilies.json", "matins_sermons.json", "saints_lives.json")
-        for reading in [reading for name in names for reading in readings._load(name)]:
+        common = readings._load("common_sermons.json")["sermons"]
+        for reading in [reading for name in names for reading in readings._load(name)] + common:
             with self.subTest(volume=reading["volume"], page=reading["page"]):
                 self.assertIn(reading["volume"], (1, 2, 3, 4))
                 for paragraph in reading["paragraphs"]:
@@ -322,7 +324,7 @@ class SermonTests(SimpleTestCase):
 
     def test_a_weekday_has_the_sermon_of_its_season_or_of_a_commemoration_shown_with_it(self):
         weekday = "Thursday after the Fourth Sunday of Epiphany, or Septuagesima"
-        self.assertIsNone(self.occasion((2024, 2, 1), weekday, [weekday, "Brigid, Abbess of Kildare, 523"]))
+        self.assertIsNone(self.occasion((2024, 2, 1), weekday, [weekday]))
         self.assertEqual(
             self.occasion(
                 (2026, 1, 21), "Wednesday after the Second Sunday of Epiphany", ["Agnes, Martyr at Rome, 304"]
@@ -373,8 +375,57 @@ class SermonTests(SimpleTestCase):
             with self.subTest(day=day):
                 self.assertEqual(self.occasion((2026, 12, day), weekday, becket), "a day in the Octave of Christmas")
         # A saint kept instead of the weekday does not take it, nor does an ordinary day in another month.
-        self.assertIsNone(self.occasion((2026, 12, 29), becket[1]))
+        self.assertEqual(self.occasion((2026, 12, 29), becket[1]), "the common of Martyrs")
         self.assertIsNone(self.occasion((2026, 10, 29), "Thursday after the Twenty-Second Sunday after Pentecost"))
+
+
+class CommonSermonTests(SimpleTestCase):
+    def sermon(self, date, feast, commemorations=()):
+        return readings.sermon_for(datetime.date(*date), feast, commemorations)
+
+    def test_a_saint_without_a_sermon_has_one_for_any_of_the_class(self):
+        for date, feast, occasion in (
+            ((2026, 1, 30), "Charles, King and Martyr, 1649", "the common of Martyrs"),
+            ((2026, 4, 23), "George, Martyr, c. 304", "the common of Martyrs in Eastertide"),
+            ((2026, 9, 2), "The Martyrs of Papua New Guinea, 1901 and 1942", "the common of many Martyrs"),
+            ((2026, 3, 17), "Patrick, Bishop and Apostle to the Irish, 461", "the common of Bishops"),
+            (
+                (2026, 11, 3),
+                "Richard Hooker, Priest and Teacher of the Faith, 1600",
+                "the common of Doctors of the Church",
+            ),
+            ((2026, 2, 27), "George Herbert, Priest and Poet, 1633", "the common of Confessors"),
+            ((2026, 11, 19), "Hilda, Abbess of Whitby, 680", "the common of Virgins"),
+            ((2026, 8, 27), "Monica, Mother of Augustine of Hippo, 387", "the common of Holy Women"),
+            # One of their own comes first.
+            ((2026, 8, 10), "Laurence, Deacon and Martyr at Rome, 258", "the second day of St. Laurence"),
+        ):
+            weekday = "Monday after the First Sunday of Something"
+            for shown, below in ((feast, []), (weekday, [weekday, feast]), (f"Eve of {feast}", [])):
+                with self.subTest(feast=shown, below=below):
+                    self.assertEqual(self.sermon(date, shown, below)["occasion"], occasion)
+            self.assertIsNone(self.sermon(date, "Easter Day", [feast]))
+
+    def test_the_name_is_put_in_and_a_note_says_it_is_for_any(self):
+        notes = set()
+        for year in (2026, 2027):
+            date = datetime.date(year, 2, 27)
+            lines = index.MatinsSermon(office(date=date, feast="George Herbert, Priest and Poet, 1633")).json["lines"]
+            text = " ".join(line["content"] for line in lines)
+            self.assertNotIn("N.", text)
+            notes.add((lines[1]["content"], "The blessed George, whose Feast" in text))
+        end = " is the same for any holy man who was neither a bishop nor a martyr."
+        self.assertEqual(notes, {(f"This sermon{end}", True), (f"This reading{end}", False)})
+
+    def test_each_saint_is_in_one_class_and_has_a_name_where_one_is_wanted(self):
+        common = readings._load("common_sermons.json")
+        starts = [start for saints in common["saints"].values() for start in saints]
+        self.assertEqual(len(set(starts)), len(starts))
+        for sermon in common["sermons"]:
+            if any(re.search(r"\bN\.", paragraph) for paragraph in sermon["paragraphs"]):
+                for kind in sermon["classes"]:
+                    with self.subTest(kind=kind):
+                        self.assertTrue(all(common["saints"][kind].values()))
 
 
 class SaintsLifeTests(SimpleTestCase):
