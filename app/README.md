@@ -24,6 +24,7 @@ npm run test:unit
 ```
 npm run test:e2e
 ```
+The only Cypress spec is a placeholder, so this checks nothing yet. Cover changes with unit tests.
 
 ### Lints and fixes files
 ```
@@ -115,11 +116,7 @@ Native iOS and Android builds use [`@capacitor-firebase/analytics`](https://www.
 
    > The provided `GoogleService-Info.plist` sets `IS_ANALYTICS_ENABLED` to `false`. This is the value supplied by Firebase and does not prevent Analytics from working.
 
-3. For iOS projects using CocoaPods, ensure the following line is present in `ios/App/Podfile`:
-   ```ruby
-   pod 'CapacitorFirebaseAnalytics/Analytics', :path => '../../node_modules/@capacitor-firebase/analytics'
-   ```
-4. After installation, run Capacitor sync to copy native assets:
+3. After installation, run Capacitor sync to copy native assets and update the Swift package list (`ios/App/CapApp-SPM/`; there is no Podfile):
    ```bash
    npx cap sync
    ```

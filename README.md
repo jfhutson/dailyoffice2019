@@ -1,8 +1,8 @@
 # Daily Office, Book of Common Prayer 2019 (https://www.dailyoffice2019.com)
 
-This project is used to build the website https://www.dailyoffice2019.com. It is a Django application written in
-Python (to be installed in a development environment). It is used to produce a static html and javascript site which
-can then be deployed to the production environment.
+This project is used to build the website https://www.dailyoffice2019.com and its iOS and Android apps. It has two
+halves: a Django API written in Python (`site/`), which puts together the offices, the calendar and the readings, and a
+Vue app (`app/`), which shows them.
 
 ## WHAT IS THE SITE FOR?
 
@@ -575,6 +575,18 @@ If you are using macOS, all the above requirements may be installed with Homebre
 - Grant permissions `grant all privileges on database dailyoffice to dailyoffice;`
 - Exit postgres `\q`
 - Import `unzip -p site/dailyoffice_2024_01_30.sql.zip dailyoffice_2024_01_30.sql | psql -U dailyoffice dailyoffice`
+  (one error, about `standrew_moviedetails`, is expected)
+- Reset the ID sequences, which the dump leaves at 1. Without this, `migrate` stops with "duplicate key value violates
+  unique constraint". Open `psql -U dailyoffice dailyoffice` and run:
+
+  ```sql
+  SELECT format('SELECT setval(%L, (SELECT COALESCE(MAX(%I), 0) + 1 FROM %I), false);',
+                substring(column_default FROM '''([^'']+)'''), column_name, table_name)
+  FROM information_schema.columns
+  WHERE table_schema = 'public' AND column_default LIKE 'nextval(%' \gexec
+  ```
+
+The dump is from January 2024. Changes made in the production admin since then are not in it.
 
 #### Setup up python environment
 
@@ -582,6 +594,8 @@ If you are using macOS, all the above requirements may be installed with Homebre
 - Create a Python virtual environment `python3 -m venv env`
 - Load virtual environment `source env/bin/activate`
 - Install Python Requirements `pip install -r requirements.txt`
+- Bring the imported database up to date `python manage.py migrate --fake-initial` (some tables in the dump exist
+  without their migration rows, which `--fake-initial` allows for)
 
 #### Run API server (in separate terminal)
 
@@ -596,7 +610,7 @@ If you are using macOS, all the above requirements may be installed with Homebre
 
 - Go to the project's `/app` directory
 - Follow the setup instructions in the client README: [app/README.md](app/README.md)
-- The frontend will be accessible locally at `http://127.0.0.1:8080`
+- The frontend will be accessible locally at `http://localhost:5176`
 
 ### Patrons and Twilio setup
 
@@ -652,8 +666,8 @@ Both sides report errors to Bugsnag, on by default in production and off in deve
 
 ### Code formatting standard
 
-- Please use `black` to format code with a line length of 119 beore submitting a pull request
-- `find . -iname "*.py" | xargs black --target-version=py311 --line-length=119` from the `site` directory
+- Please use `black` to format code with a line length of 119 before submitting a pull request
+- `find . -iname "*.py" | xargs black --target-version=py313 --line-length=119` from the `site` directory
 
 ## Deploying
 
@@ -846,12 +860,12 @@ to the owner's accounts. After approval nothing more is needed: every directory 
 The application is built around several Django "apps". The most important are:
 
 - *website*: This is the base site. All settings are defined in `website\settings.py` and all paths are defined
-  in `website\routes.py`. Start here.
+  in `website\urls.py` (the API's in `website\api_urls.py`). Start here.
 - *office*: This is where the bulk of the work is down to generate each Office.
 - *churchcal*: This is used to build the church calendar. It currently supports both the Anglican Church in North
   America and the Episcopal Church calendars (though only ACNA is currently used for this project)
-- *bible*: This is used to retrieve bible passages from various sources (currently only Bible Gateway, but others such
-  as the ESV API are coming soon)
+- *bible*: This is used to retrieve bible passages from various sources (Bible Gateway, the Oremus Bible Browser,
+  ccreadbible.org and the ESV as XML; see `bible/passage.py`)
 - *psalter*: This is used to retrieve passages from the Psalms (currently only the renewed Coverdale translation in the
   Book of Common Prayer 2019)
 - *podcasts*: The podcast feeds built from the office audio (see "Podcasts" above).
