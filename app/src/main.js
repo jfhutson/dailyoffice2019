@@ -30,6 +30,7 @@ import { Capacitor } from '@capacitor/core';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { installOffline } from './offline';
 import { installCalendarCorrections } from './helpers/calendarCorrectionsFallback';
+import { installWidgetDays } from './helpers/widgetDaysFallback';
 import { installPwa } from './offline/pwa';
 
 // Stabilize viewport units on mobile browsers (notably iOS Chrome) where
@@ -250,6 +251,7 @@ const bootstrap = async () => {
   // Pages that voice assistants and shortcuts open the app at.
   installVoiceLaunch(router);
   tellWidget(await keptAlternates());
+  installWidgetDays(); // TEST SITE ONLY (helpers/widgetDaysFallback.js).
   // Sync settings for a reader who has signed in.
   installAccount({ store });
 };

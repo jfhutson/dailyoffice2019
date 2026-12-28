@@ -87,6 +87,18 @@ class VoiceLaunchPlugin : Plugin() {
         call.resolve()
     }
 
+    /** TEST SITE ONLY (app/src/helpers/widgetDaysFallback.js). */
+    @PluginMethod
+    fun showDays(call: PluginCall) {
+        val days = call.getObject("days")
+        if (days == null) {
+            call.reject("No days given")
+            return
+        }
+        TodayWidget.showDays(context, days)
+        call.resolve()
+    }
+
     private fun shortLabel(office: Office): String = when (office) {
         Office.FAMILY_MORNING -> "Family Morning"
         Office.FAMILY_MIDDAY -> "Family Midday"

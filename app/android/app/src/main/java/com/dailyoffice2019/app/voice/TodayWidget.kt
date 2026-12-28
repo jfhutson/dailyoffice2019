@@ -53,6 +53,7 @@ class TodayWidget : AppWidgetProvider() {
         private const val PREFERENCES = "TodayWidget"
         private const val EVENING_HOUR = 15
         private const val ALTERNATES = "alternates"
+        private const val APP_DAYS = "app_days"
 
         /** One refresh at a time, so that the last to start, with the newest choices, is the one shown. */
         private val refreshing = Any()
@@ -82,6 +83,21 @@ class TodayWidget : AppWidgetProvider() {
         fun keepFeasts(context: Context, alternates: List<String>) {
             preferences(context).edit { putString(ALTERNATES, alternates.joinToString(",")) }
             refreshAll(context)
+        }
+
+        /**
+         * TEST SITE ONLY: the coming days by date, as the app works them out while the server can't
+         * (app/src/helpers/widgetDaysFallback.js). None once it can.
+         */
+        fun showDays(context: Context, days: JSONObject) {
+            preferences(context).edit { putString(APP_DAYS, days.toString()) }
+            refreshAll(context)
+        }
+
+        private fun appDay(context: Context, now: Calendar): CalendarDay? {
+            val days = preferences(context).getString(APP_DAYS, null) ?: return null
+            val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(now.time)
+            return JSONObject(days).optJSONObject(date)?.let { CalendarDay(it) }
         }
 
         /** Those that bear on this day, by the same rule as alternatesNear in app/src/offline/urls.js. */
@@ -117,6 +133,7 @@ class TodayWidget : AppWidgetProvider() {
 
         /** Today, from the calendar, or as last read today. */
         private fun load(context: Context, now: Calendar): CalendarDay? {
+            appDay(context, now)?.let { return it }
             val key = "day_${CalendarApi.apiDate(now)}"
             val store = preferences(context)
             return try {
