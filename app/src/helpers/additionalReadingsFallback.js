@@ -7,7 +7,8 @@
   setting in the app and, after an office loads, the readings chosen, from the
   same data files the server reads. The office audio, made by the live server,
   has none of them. Once the server sends the setting itself, none of this
-  runs.
+  runs. The office hymns, chosen in the same setting, are the app's own
+  (helpers/officeHymns.js).
 */
 import { advent, easter } from './lectionary1979Fallback';
 
@@ -72,6 +73,33 @@ export const OPTIONS = [
   ),
 ];
 
+// As in office/migrations/0042_hymns_with_additional_readings.py: hymns with
+// every choice of readings, after the choices without them.
+const ALL_OPTIONS = [
+  ...OPTIONS,
+  ...[0, 1, 2, 3, 4].flatMap((count) =>
+    choices(count).map((chosen) => [
+      [...chosen.map((source) => source[2]), 'Office hymns'].join(', '),
+      [...chosen.map((source) => source[0]), 'hymns'].join('-'),
+      count === 0
+        ? 'A hymn at each office, where the Prayer Book allows one'
+        : '',
+    ])
+  ),
+];
+const HYMNS_OPTIONS = [
+  [
+    'Sarum hymns',
+    'sarum',
+    `The old office hymns, which change with the hour, the day, the season and the feast, from ${link('https://archive.org/details/englishhymnal00unse', 'The English Hymnal (1906)')} and ${link('https://archive.org/details/TheHymner', 'The Hymner (1905)')}`,
+  ],
+  [
+    'Bishop Ken’s hymns',
+    'ken',
+    `His ${link('https://archive.org/details/amanualprayersf03kengoog', 'three hymns')} for morning, evening and midnight, the same every day. He wrote none for the middle of the day, which keeps its Sarum hymn`,
+  ],
+];
+
 const LESSONS = ['First Reading', 'Second Reading', 'Third Reading'];
 const END_OF_CHAPTER = 999;
 // The portion for February 24 in leap years; in other years it is read with
@@ -103,10 +131,10 @@ const ALL_OFFICES = officeOptions(
 export const SETTINGS = [
   {
     name: NAME,
-    title: 'Additional Readings',
+    title: 'Additional Readings and Hymns',
     description:
-      'Add readings from outside Scripture to the offices. Choose any of them. They are in English.',
-    options: OPTIONS,
+      'Add hymns, and readings from outside Scripture, to the offices. Choose any of them. They are in English.',
+    options: ALL_OPTIONS,
     keywords: [
       'patristic',
       'church fathers',
@@ -151,6 +179,13 @@ export const SETTINGS = [
     ],
     keywords: ['benedict', 'oblate', 'monastic'],
   },
+  {
+    name: 'office_hymns',
+    title: 'Which hymns',
+    description: '',
+    options: HYMNS_OPTIONS,
+    keywords: ['hymnal', 'sing', 'sarum', 'ken', 'breviary'],
+  },
 ];
 
 /*
@@ -181,7 +216,7 @@ export function withAdditionalReadingsSettings(available) {
         description: optionDescription,
         value,
         order: i,
-        abbreviation: 'ABCDEFGHIJKLMNOP'[i],
+        abbreviation: 'ABCDEFGHIJKLMNOPabcdefghijklmnop'[i],
       })),
     })
   );
@@ -194,8 +229,30 @@ export function withAdditionalReadingsSettings(available) {
 
 // Settings saved by earlier versions, or null if there are none: this was two
 // settings, had comments of the Church Fathers, and chose the homilies' office.
-export function migratedReadingsSettings(settings) {
+// Hymns had a switch of their own, on this device (takeHymnsSwitch).
+export function migratedReadingsSettings(settings, hymnsWereOn = false) {
   if (!settings) return null;
+  const readings = migratedReadings(settings);
+  const chosen = ((readings || settings)[NAME] || 'off').split('-');
+  if (!hymnsWereOn || chosen.includes('hymns')) return readings;
+  return {
+    ...(readings || settings),
+    [NAME]: [...chosen.filter((each) => each !== 'off'), 'hymns'].join('-'),
+  };
+}
+
+/** Whether the old switch for hymns was on. It is asked, and gone, once. */
+export function takeHymnsSwitch() {
+  try {
+    const on = window.localStorage.getItem('officeHymns') === 'true';
+    window.localStorage.removeItem('officeHymns');
+    return on;
+  } catch {
+    return false;
+  }
+}
+
+function migratedReadings(settings) {
   const {
     patristic_readings: fathers,
     rule_of_benedict: rule,

@@ -5,11 +5,22 @@
     </p>
     <h3 class="office-hymn__title">{{ firstLine }}</h3>
     <p class="office-hymn__source">
-      <span class="office-hymn__latin">{{ hymn.latin }}</span>
+      <span class="office-hymn__latin">{{ hymn.latin || hymn.title }}</span>
     </p>
     <HymnTune v-if="tune" :key="`${tune.lines} ${tune.words}`" :tune="tune" />
+    <!-- A hymn printed without verses: each line hangs, as in the book. -->
+    <template v-if="hymn.verses.length === 1">
+      <p
+        v-for="line in hymn.verses[0]"
+        :key="line"
+        class="office-hymn__verse office-hymn__verse--line"
+      >
+        {{ line }}
+      </p>
+    </template>
     <p
       v-for="(verse, index) in hymn.verses"
+      v-else
       :key="index"
       class="office-hymn__verse"
     >
@@ -21,9 +32,9 @@
       >
     </p>
     <p class="office-hymn__credit">
-      {{ hymn.author }}; tr. {{ hymn.translator }}.
+      {{ writers }}
       <a :href="hymnPageUrl(hymn)" target="_blank" rel="noopener noreferrer"
-        >The English Hymnal (1906), no. {{ hymn.number }}</a
+        >{{ hymnBookName(hymn) }}{{ number ? `, no. ${number}` : '' }}</a
       >{{ part }}.
     </p>
   </section>
@@ -31,14 +42,15 @@
 
 <script setup>
 /*
-  An office hymn from The English Hymnal (1906), set as the hymn book sets
-  it: its chant or tune, as the reader chooses, then numbered verses, a line
-  to each line of the hymn. See helpers/officeHymns.js for when it is shown.
+  An office hymn from The English Hymnal (1906) or another book (hymn.book),
+  set as the hymn book sets it: its chant or tune, as the reader chooses, then
+  numbered verses, a line to each line of the hymn. Only The English Hymnal's
+  have music. See helpers/officeHymns.js for when it is shown.
 */
 import { computed } from 'vue';
 import HymnTune from '@/components/HymnTune.vue';
 import { hymnChantFor, hymnTuneFor } from '@/helpers/hymnTunes';
-import { hymnPageUrl, officeHymns } from '@/helpers/officeHymns';
+import { hymnBookName, hymnPageUrl, officeHymns } from '@/helpers/officeHymns';
 
 const props = defineProps({
   hymn: { type: Object, required: true },
@@ -52,20 +64,47 @@ const firstLine = computed(() =>
 );
 
 const tune = computed(() => {
-  const { number, verseNumbers, feria } = props.hymn;
+  const { book, number, verseNumbers, feria } = props.hymn;
+  if (book) return null;
   const verse = verseNumbers?.[0];
   return officeHymns.music === 'tune'
     ? hymnTuneFor(number, verse)
     : hymnChantFor(number, { verse, feria });
 });
 
+const writers = computed(() => {
+  const { author, translator } = props.hymn;
+  return translator
+    ? `${author}; tr. ${translator}.`
+    : 'Bishop Thomas Ken, 1637–1711.';
+});
+
+const number = computed(() => props.hymn.numberInBook ?? props.hymn.number);
+
+// Verse numbers, a run of them shortened: "1, 4, and 5"; "7–13".
+function verseList(numbers) {
+  const runs = [];
+  for (const n of numbers) {
+    const run = runs.at(-1);
+    if (run && n === run.at(-1) + 1) run.push(n);
+    else runs.push([n]);
+  }
+  const names = runs.flatMap((run) =>
+    run.length > 2 ? [`${run[0]}–${run.at(-1)}`] : run
+  );
+  if (names.length < 3) return names.join(' and ');
+  return `${names.slice(0, -1).join(', ')}, and ${names.at(-1)}`;
+}
+
 // Where the book appoints only some of the hymn: ", part 2", or its verses.
 const part = computed(() => {
-  const { part: name, verseNumbers } = props.hymn;
+  const { part: name, verseNumbers, doxologyFrom } = props.hymn;
+  if (doxologyFrom) {
+    return `, with a doxology from ${hymnBookName({ book: doxologyFrom })}`;
+  }
   if (name) return `, part ${name}`;
   if (!verseNumbers) return '';
-  const last = verseNumbers.at(-1);
-  return `, verses ${verseNumbers.slice(0, -1).join(', ')}, and ${last}`;
+  return `, verses ${verseList(verseNumbers)}`;
 });
 </script>
 
@@ -100,6 +139,10 @@ const part = computed(() => {
   margin: 0 0 0.8em 1.6em;
   text-indent: -1.6em;
   padding-left: 0;
+}
+
+.office-hymn__verse--line {
+  margin-bottom: 0;
 }
 
 .office-hymn__number {

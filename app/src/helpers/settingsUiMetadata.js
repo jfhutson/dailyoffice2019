@@ -70,6 +70,8 @@ export const SETTING_TABS = [
           'additional_readings',
           'christian_year_office',
           'rule_of_benedict_office',
+          'office_hymns',
+          'hymn_music',
           'compline_reading',
           'reading_headings',
         ],
@@ -102,8 +104,8 @@ export const SETTING_TABS = [
       },
       {
         key: 'canticles',
-        label: 'Canticles & hymns',
-        names: ['canticle_rotation', 'office_hymns', 'hymn_music'],
+        label: 'Canticles',
+        names: ['canticle_rotation'],
       },
       {
         key: 'prayers',
@@ -149,7 +151,6 @@ export const SETTING_TABS = [
   setting's open panel, under the choice they wait for, once it is made.
 */
 export const NESTED_SETTINGS = {
-  hymn_music: { within: 'office_hymns', when: 'on' },
   evening_prayer_examen_confession: {
     within: 'daily_examen',
     when: 'evening_prayer',
@@ -158,6 +159,8 @@ export const NESTED_SETTINGS = {
   matins_sermons_office: { within: 'additional_readings', when: 'sermons' },
   christian_year_office: { within: 'additional_readings', when: 'keble' },
   rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
+  office_hymns: { within: 'additional_readings', when: 'hymns' },
+  hymn_music: { within: 'additional_readings', when: 'hymns' },
 };
 
 const GROUPS = SETTING_TABS.flatMap((tab) =>
@@ -357,6 +360,11 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Readings',
     priority: 228,
     keywords: ['benedict', 'oblate', 'monastic'],
+  },
+  office_hymns: {
+    category: 'Readings',
+    priority: 229,
+    keywords: ['hymnal', 'sing', 'sarum', 'ken', 'breviary'],
   },
   reading_audio: {
     category: 'Audio',
@@ -705,7 +713,13 @@ const MULTI_CHOICE_SETTINGS = {
     compline: ['compline'],
     both: ['evening_prayer', 'compline'],
   },
-  additional_readings: everyChoice(['homilies', 'sermons', 'keble', 'rule']),
+  additional_readings: everyChoice([
+    'homilies',
+    'sermons',
+    'keble',
+    'rule',
+    'hymns',
+  ]),
   // reading_length with family_readings (helpers/readingLengths.js).
   reading_lengths: everyChoice(['daily_office', 'family_prayer']),
   // mp_great_litany with ep_great_litany (helpers/combinedSettings.js).

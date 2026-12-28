@@ -4,11 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import DisplaySettings from '@/components/DisplaySettings.vue';
 import { displayState } from '@/helpers/displayPreferences';
-import {
-  officeHymns,
-  setHymnMusic,
-  setShowOfficeHymns,
-} from '@/helpers/officeHymns';
+import { officeHymns, setHymnMusic } from '@/helpers/officeHymns';
 import {
   SETTING_TABS,
   createNormalizedApiSetting,
@@ -135,7 +131,6 @@ describe('the tabs of the Settings page', () => {
     expect(titles(wrapper)).toEqual([
       'Hours of Prayer',
       'Sign of the Cross',
-      'Office Hymns',
       'family-creed at Family Prayer',
       'Holy Days on Sundays',
     ]);
@@ -262,7 +257,6 @@ describe('the tabs of the Settings page', () => {
     expect(titles(wrapper)).toEqual([
       'Hours of Prayer',
       'Sign of the Cross',
-      'Office Hymns',
       'Holy Days on Sundays',
     ]);
     await tab(wrapper, 'Readings').trigger('click');
@@ -276,32 +270,43 @@ describe('the tabs of the Settings page', () => {
     expect(titles(wrapper)).toContain('family-creed at Family Prayer');
   });
 
-  it('offers the hymn music once hymns are on, plainsong first', async () => {
-    setShowOfficeHymns(false);
-    const { wrapper } = await mountSettings('prayers');
-    await wrapper
-      .findAll('.setting-row__summary')
-      .find((button) => button.text().includes('Office Hymns'))
-      .trigger('click');
-    expect(wrapper.text()).not.toContain('Hymn Music');
-    setShowOfficeHymns(true);
-    await flushPromises();
-    expect(wrapper.find('.is-nested').text()).toContain('Hymn Music');
-    const [chant, tune] = wrapper.findAll('.is-nested input');
+  it('offers which hymns, and their music, once hymns are chosen', async () => {
+    const { wrapper, store } = await mountSettings('readings');
+    store.state.availableSettings.push(
+      setting('additional_readings', 'Daily Office', ['off', 'rule', 'hymns']),
+      setting('office_hymns', 'Daily Office', ['sarum', 'ken'])
+    );
+    const open = async (additional_readings) => {
+      store.state.settings = { ...store.state.settings, additional_readings };
+      const again = mount(Settings, {
+        global: { plugins: [UiKit], mocks: { $store: store } },
+      });
+      await flushPromises();
+      await again
+        .findAll('.setting-row__summary')
+        .find((button) => button.text().includes('additional_readings'))
+        .trigger('click');
+      return again;
+    };
+    expect(titles(wrapper)).not.toContain('Hymn Music');
+    expect((await open('rule')).findAll('.is-nested')).toHaveLength(0);
+    const [which, music] = (await open('rule-hymns')).findAll('.is-nested');
+    expect(which.text()).toContain('office_hymns');
+    expect(music.text()).toContain('Hymn Music');
+    const [chant, tune] = music.findAll('input');
     expect(chant.element.value).toBe('chant');
     expect(chant.element.checked).toBe(true);
     await tune.trigger('change');
     await flushPromises();
     expect(officeHymns.music).toBe('tune');
     setHymnMusic('chant');
-    setShowOfficeHymns(false);
   });
 
   it('points a search to the other tabs', async () => {
     const { wrapper } = await mountSettings('prayers');
     await wrapper.find('#settings-search').setValue('chant');
     expect(wrapper.find('.settings-elsewhere').text()).toContain(
-      'Readings (1)'
+      'Readings (2)'
     );
   });
 
