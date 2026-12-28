@@ -177,6 +177,7 @@ import { withAelfricCustomary } from '@/helpers/aelfricCustomaryFallback';
 import { withAdditionalReadings } from '@/helpers/additionalReadingsFallback';
 import { withLectionaryOf } from '@/helpers/principalLiturgyFallback';
 import { withFeastChoice } from '@/helpers/feastChoiceFallback';
+import { withEucharistOfDay } from '@/helpers/eucharistAtMorningPrayerFallback';
 import { withGloriaPatri } from '@/helpers/gloriaPatriFallback';
 import { withEucharistLessons } from '@/helpers/readingLengthFallback';
 import { withOtherIntercessions } from '@/helpers/otherIntercessionsFallback';
@@ -555,7 +556,8 @@ export default {
           this.officeUrlKeeping(alternates)
         );
         // TEST SITE ONLY (helpers/feastChoiceFallback.js,
-        // helpers/readingLengthFallback.js).
+        // helpers/readingLengthFallback.js,
+        // helpers/eucharistAtMorningPrayerFallback.js).
         const context = {
           office,
           date: this.calendarDate,
@@ -573,8 +575,11 @@ export default {
             }),
         };
         data = {
-          data: await withFeastChoice(
-            await withEucharistLessons(kept.response.data, context),
+          data: await withEucharistOfDay(
+            await withFeastChoice(
+              await withEucharistLessons(kept.response.data, context),
+              context
+            ),
             context
           ),
         };

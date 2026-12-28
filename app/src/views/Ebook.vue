@@ -140,6 +140,7 @@ import { pictureLoader } from '@/helpers/ebookPictures';
 import { loadReadingFace } from '@/helpers/ebookFonts';
 import { dayUrl, monthUrl, officeUrl } from '@/offline/urls';
 import { bookFeastChoice } from '@/helpers/feastChoiceFallback';
+import { withEucharistOfDay } from '@/helpers/eucharistAtMorningPrayerFallback';
 import { withGloriaPatri } from '@/helpers/gloriaPatriFallback';
 import { withEucharistLessons } from '@/helpers/readingLengthFallback';
 import { withLectionaryOf } from '@/helpers/principalLiturgyFallback';
@@ -359,9 +360,10 @@ async function build() {
               extraCollects: collects,
             }),
         };
-        // helpers/readingLengthFallback.js, helpers/feastChoiceFallback.js
-        const data = await keepFeasts(
-          await withEucharistLessons(live, context),
+        // helpers/readingLengthFallback.js, helpers/feastChoiceFallback.js,
+        // helpers/eucharistAtMorningPrayerFallback.js
+        const data = await withEucharistOfDay(
+          await keepFeasts(await withEucharistLessons(live, context), context),
           context
         );
         const lectionaryContext = {

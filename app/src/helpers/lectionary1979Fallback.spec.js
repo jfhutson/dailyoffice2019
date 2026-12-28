@@ -28,6 +28,23 @@ import lectionaryData from '../../../site/office/data/lectionary_1979.json';
 const date = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
 
 describe('1979 lectionary stand-in', () => {
+  it('has the Eves of Apostles and Evangelists', () => {
+    const eve = (date, eveningFeast) =>
+      appointed(date, 'ep', false, { feast: null, eveningFeast });
+    const matthias = eve(new Date(Date.UTC(2027, 1, 23)), 'Feb 24');
+    expect(matthias.title).toBe('Eve of Saint Matthias the Apostle');
+    expect(matthias.psalms).toEqual(['48', '122']);
+    expect(matthias.lessons.map((l) => passage(l))).toEqual([
+      'Isaiah 43:10-15',
+      'Revelation 21:1-4, 9-14',
+    ]);
+    const thomas = eve(new Date(Date.UTC(2027, 11, 20)), 'Dec 21');
+    expect(passage(thomas.lessons[0])).toBe('Isaiah 52:7-10');
+    // James of Jerusalem is neither.
+    const ordinary = eve(new Date(Date.UTC(2027, 9, 22)), 'Oct 23');
+    expect(ordinary.occasion).toBeUndefined();
+  });
+
   it('appoints the lessons by the rubric', () => {
     const mp = appointed(date(2026, 12, 17), 'mp').lessons.map((c) =>
       passage(c)

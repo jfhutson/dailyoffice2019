@@ -8,7 +8,7 @@ from django.test import SimpleTestCase, TestCase
 
 from office import eucharistic_lectionaries as eucharist
 from office import lectionary_1979
-from office.api.views.index import mass_readings
+from office.api.views.index import MPPsalms, ReadingModule, mass_readings
 from office.models import Scripture
 from office.readings_audio import EucharistReading, eucharist_services
 
@@ -152,6 +152,77 @@ class Table1979Tests(SimpleTestCase):
 
         walk(eucharist.data("1979"))
         self.assertEqual(set(eucharist.PSALTER_TRADITIONAL) - portions, set())
+
+
+class MorningPrayerTests(SimpleTestCase):
+    """The 1979 Eucharist at Morning Prayer as the principal liturgy."""
+
+    def appointed(self, commemoration, date):
+        psalm, lessons = eucharist.at_morning_prayer("1979-2", commemoration, date)
+        return [psalm.long_citation, *(lesson.long_citation for lesson in lessons)]
+
+    def test_the_first_of_alternatives(self):
+        self.assertEqual(
+            self.appointed(day("Justin", "COMMEMORATION_ECUMENICAL", 6, 1, saint_type="MARTYR"), D(2027, 6, 1)),
+            ["Psalm 126", "II Esdras 2:42-48", "I Peter 3:14-18, 22", "Matthew 10:16-22"],
+        )
+        self.assertEqual(
+            self.appointed(day("Andrew the Apostle", "HOLY_DAY", 11, 30), D(2026, 11, 30)),
+            ["Psalm 19", "Deuteronomy 30:11-14", "Romans 10:8-18", "Matthew 4:18-22"],
+        )
+
+    def test_the_principal_service(self):
+        christmas = day("The Nativity of Our Lord Jesus Christ: Christmas Day", "PRINCIPAL_FEAST", 12, 25)
+        table = eucharist.data("1979")["years"]
+        for commemoration, date, year, key, service in (
+            (christmas, D(2026, 12, 25), "B", "Christmas", "II"),
+            (day("Palm Sunday"), D(2027, 3, 21), "B", "Palm Sunday", "Liturgy of the Word"),
+            (day("Easter Day", "PRINCIPAL_FEAST"), D(2027, 3, 28), "B", "Easter Day", "Principal Service"),
+            (day("The Day of Pentecost", "PRINCIPAL_FEAST"), D(2027, 5, 16), "B", "Pentecost", "Principal Service"),
+        ):
+            gospel = eucharist.passage(table[year][key][service][-1][1][0])
+            self.assertEqual(self.appointed(commemoration, date)[-1], gospel)
+
+    def test_every_day_has_a_psalm_and_lessons(self):
+        for offset in range(3 * 366):
+            date = D(2026, 11, 29) + datetime.timedelta(days=offset)
+            psalm, lessons = eucharist.at_morning_prayer("1979-2", SUNDAY if date.weekday() == 6 else FERIA, date)
+            self.assertIsNotNone(psalm, date)
+            self.assertIn(len(lessons), (2, 3), date)
+
+    def office(self, primary, *saints, **settings):
+        date = SimpleNamespace(date=D(2027, 6, 1), primary=primary, all=[primary, *saints], mass_readings=["2019"])
+        settings = {**SETTINGS, "reading_length": "full", "reading_cycle": "1", "bible_translation": "esv", **settings}
+        settings |= {"lectionary": "mass-readings", "psalter": "60"}
+        return SimpleNamespace(settings=settings, date=date)
+
+    def test_the_office_follows_the_lectionary_chosen(self):
+        weekday = SimpleNamespace(name="Tuesday", rank=SimpleNamespace(name="FERIA", precedence_rank=7))
+        justin = day("Justin", "COMMEMORATION_ECUMENICAL", 6, 1, saint_type="MARTYR")
+        justin.get_mass_readings_for_year = lambda year: ["2019"]
+        office = self.office(weekday, justin)
+        module = MPPsalms(office)
+        with (
+            patch("office.api.views.index.get_psalms", side_effect=lambda psalms, **kwargs: [psalms]),
+            patch.object(module, "heading", return_value=""),
+            patch.object(ReadingModule, "passage_lines", side_effect=lambda passage, scripture: passage),
+            patch.object(eucharist, "with_scriptures", side_effect=lambda lessons: lessons),
+        ):
+            self.assertEqual(module.get_psalm_lines()[-1], "126")
+            self.assertEqual(
+                [module.get_lines_for_reading("mp", number) for number in (1, 2, 3)],
+                ["II Esdras 2:42-48", "I Peter 3:14-18, 22", "Matthew 10:16-22"],
+            )
+        for table in ("2019", "1928"):
+            module = ReadingModule(self.office(weekday, justin, morning_evening_prayer_lectionary=table))
+            self.assertEqual(module.eucharist_1979, (None, []))
+
+    def test_a_feast_without_1979_readings_keeps_the_2019_ones(self):
+        feast = SimpleNamespace(
+            name="A feast", rank=SimpleNamespace(name="HOLY_DAY", precedence_rank=3), month=2, day=30
+        )
+        with patch.object(eucharist, "readings", return_value=[]):
+            self.assertEqual(ReadingModule(self.office(feast)).eucharist_1979, (None, []))
 
 
 class Table1928Tests(SimpleTestCase):

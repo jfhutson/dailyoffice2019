@@ -31,7 +31,7 @@ of the book (episcopalchurch.org) and page images of it, which corrected Year
 One, January 2 (John 6:35-42, 48-51), 7 Epiphany Saturday (Matt 6:1-6), 8
 Epiphany Wednesday (Deut 4:25-31), Proper 9 Wednesday (Luke 24:12-35), Proper 24
 Saturday (Philemon 1-25); Year Two, January 9 (Col 1:24-2:7); and added
-Independence Day (p. 998). Where that text itself is misprinted, the page images
+Independence Day (p. 998) and the Eves of Apostles and Evangelists (p. 1001). Where that text itself is misprinted, the page images
 were followed: Year One, 1 Advent Sunday (Matt 25:1-13), Proper 20 Sunday (Acts
 9:10-31).
 
@@ -504,13 +504,21 @@ def feast(commemoration):
 
 
 def eve_of(month, day):
-    """The evening-only entry for the eve of the feast on month/day, if any."""
+    """The evening-only entry for the eve of the feast on month/day, if any: its own, or that of every apostle."""
     eve = datetime.date(2000, month, day) - datetime.timedelta(days=1)
     key = eve.strftime("%b ") + str(eve.day)
     for entry in data()["holy_days"]:
         if entry.get("day") == key and entry["title"].startswith("Eve of"):
             return entry
-    return None
+    feast_entry = holy_day(month, day)
+    if not feast_entry or not re.search("Apostle|Evangelist", feast_entry["title"]):
+        return None
+    entry = holy_day(title="Eves of Apostles and Evangelists")
+    lessons = entry["lessons"]["evening"]
+    if (month, day) == (12, 21):
+        # "Except on the Eve of St. Thomas", whose feast has nearly the same lesson from Isaiah 43.
+        lessons = dict(lessons, first=lessons["altFirst"])
+    return dict(entry, title=f"Eve of {feast_entry['title']}", lessons={"evening": lessons})
 
 
 # An office's appointed psalms and lessons ---------------------------------

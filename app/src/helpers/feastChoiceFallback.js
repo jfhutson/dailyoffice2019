@@ -62,7 +62,7 @@ async function collectsFor(lines, before, after, sources, getOffice) {
 }
 
 // The psalms and lessons of the Eucharist of this feast.
-async function eucharistModules(
+export async function eucharistModules(
   modules,
   name,
   { date, settings, apiUrl, get }
