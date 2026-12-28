@@ -41,6 +41,7 @@ Still to be cut out of `reading-length` as a small branch: when the Sunday lesso
 | [`creed-confession-offices`](https://github.com/jfhutson/dailyoffice2019/compare/master...creed-confession-offices) | Chooses the offices at which the Confession and the Creed are said ([issue 2](https://github.com/blocher/dailyoffice2019/issues/2)) |  | No | Ready |
 | [`split-lessons`](https://github.com/jfhutson/dailyoffice2019/compare/master...split-lessons) | Divides the two lessons between Morning and Evening Prayer ([issue 17](https://github.com/blocher/dailyoffice2019/issues/17)) |  | No | Ready |
 | [`commemoration-collects`](https://github.com/jfhutson/dailyoffice2019/compare/master...commemoration-collects) | Leaves out the collects of lesser commemorations (part of [issue 3](https://github.com/blocher/dailyoffice2019/issues/3)) |  | No | Ready |
+| [`morning-prayer-principal-liturgy`](https://github.com/jfhutson/dailyoffice2019/compare/master...morning-prayer-principal-liturgy) | The Eucharistic lectionary is substituted only at Morning Prayer, when it is the principal liturgy: on holy days alone, or on holy days and Sundays |  | Not yet; ready on `principal-liturgy-test-site` | Ready, tested on December 28 |
 
 ## 3. Older lectionaries
 
@@ -135,7 +136,7 @@ The usual deployment also runs the database changes. These branches need somethi
 
 ## Database changes with the same number
 
-These branches each add an office database change numbered 0040, and so does [#361](https://github.com/blocher/dailyoffice2019/pull/361): `lectionary-2019-corrections`, `commemoration-collects`, `creed-confession-offices`, `split-lessons`, `daily-examen`, `gloria-patri`, `aelfric-customary` and `lectionary-1979`. After one of them is merged, the next has to be renumbered. That is a small job and belongs to sending it.
+These branches each add an office database change numbered 0040, and so does [#361](https://github.com/blocher/dailyoffice2019/pull/361): `lectionary-2019-corrections`, `commemoration-collects`, `morning-prayer-principal-liturgy`, `creed-confession-offices`, `split-lessons`, `daily-examen`, `gloria-patri`, `aelfric-customary` and `lectionary-1979`. After one of them is merged, the next has to be renumbered. That is a small job and belongs to sending it.
 
 ## Keeping this list
 
