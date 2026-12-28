@@ -28,7 +28,7 @@ When you start sending again, go down the page: corrections first, then the smal
 | [`intercessions-rubric`](https://github.com/jfhutson/dailyoffice2019/compare/master...intercessions-rubric) | Adds the book's rubric for other intercessions at Midday Prayer and Compline (pp. 38 and 64) |  | Yes | Ready |
 | [`typeface-note-tec`](https://github.com/jfhutson/dailyoffice2019/compare/master...typeface-note-tec) | Marks the 1979 Prayer Book as TEC in the note on typefaces |  | No | Ready; one line, no test |
 | [`docs-corrections`](https://github.com/jfhutson/dailyoffice2019/compare/master...docs-corrections) | Corrects the setup instructions in the README files, adds two missing database steps, and replaces the outdated Copilot instructions with a pointer to `AGENTS.md` |  | No, documentation only | Ready; the database steps were tested on December 28 |
-| [`calendar-rules`](https://github.com/jfhutson/dailyoffice2019/compare/master...calendar-rules) | Explains how the calendar is made, with the prayer book page or other source for each rule, and lists where it differs from the book | `holy-days-on-sunday`, which it describes | No, documentation only | Waiting for your check |
+| [`calendar-rules`](https://github.com/jfhutson/dailyoffice2019/compare/master...calendar-rules) | Explains how the calendar is made, with the prayer book page or other source for each rule, and lists where it differs from the book | [#360](https://github.com/blocher/dailyoffice2019/pull/360), which it describes | No, documentation only | Waiting for your check |
 
 Still to be cut out of `reading-length` as a small branch: when the Sunday lessons are read in the Office, "Full" gives the short form and "Abbreviated" the long one ([the fix](https://github.com/jfhutson/dailyoffice2019/commit/dc875e74d)).
 
@@ -82,7 +82,7 @@ Each of these builds on one of the eleven, so it can only be sent after that one
 
 | Branch | What it does | Waits for | Test site | State |
 |---|---|---|---|---|
-| [`holy-days-on-sunday`](https://github.com/jfhutson/dailyoffice2019/compare/feast-choice...holy-days-on-sunday) | Keeps a holy day on its own Sunday unless the reader chooses the Sunday, or moves it to Monday from Monday's page, except in Advent, Lent and Easter, and shows the short life of the feast kept | [#360](https://github.com/blocher/dailyoffice2019/pull/360) | Yes | Ready, tested on December 27 |
+| [`sunday-holy-days-setting`](https://github.com/jfhutson/dailyoffice2019/compare/test-site...sunday-holy-days-setting) | A setting, Holy Days on Sundays: on (the default) keeps a holy day on its Sunday, off keeps the Sunday and moves the holy day to Monday. The branch starts from the test site, so for a pull request the last commit has to be moved to a branch of its own | [#360](https://github.com/blocher/dailyoffice2019/pull/360), `settings-tabs` | Yes | Ready, tested on December 28 |
 | [`sign-of-the-cross-options`](https://github.com/jfhutson/dailyoffice2019/compare/sign-of-the-cross...sign-of-the-cross-options) | Chooses the places where the sign of the cross is shown | [#348](https://github.com/blocher/dailyoffice2019/pull/348) | Yes | Ready |
 | [`engraved-initials`](https://github.com/jfhutson/dailyoffice2019/compare/drop-caps...engraved-initials) | Initials on or off, in three styles, each shown with an example and its source in the setting: painted (scenes from old manuscripts for psalms, canticles and 19 fixed prayers, and a painted alphabet for every other text), red woodcuts, or black and white (scenes engraved for a Prayer Book of 1843) | [#346](https://github.com/blocher/dailyoffice2019/pull/346) | Yes | Ready |
 | [`initials-beside-text`](https://github.com/jfhutson/dailyoffice2019/compare/drop-caps...initials-beside-text) | Sets titles and text beside their painted initials in the book view | [#346](https://github.com/blocher/dailyoffice2019/pull/346) | Yes | Ready |
@@ -111,7 +111,7 @@ Open on the production repository since December 16 to 23. Anything pushed to on
 | [#353](https://github.com/blocher/dailyoffice2019/pull/353) | `intercessions` | My intercessions, a personal prayer list in the office |
 | [#356](https://github.com/blocher/dailyoffice2019/pull/356) | `canticle-psalm-98` | Skips the Cantate Domino when Psalm 98 is appointed |
 | [#359](https://github.com/blocher/dailyoffice2019/pull/359) | `fix/html-em-readings` | Italics in the titles of readings |
-| [#360](https://github.com/blocher/dailyoffice2019/pull/360) | `feast-choice` | Chooses which feast to keep when two fall on one day |
+| [#360](https://github.com/blocher/dailyoffice2019/pull/360) | `feast-choice` | Keeps holy days on their Sundays, and chooses which feast to keep when two fall on one day |
 | [#361](https://github.com/blocher/dailyoffice2019/pull/361) | `biography-links` | Links to biographies in Commemoration Info |
 | [#364](https://github.com/blocher/dailyoffice2019/pull/364) | `family-psalms-translation` | Family Prayer uses the Psalms Translation setting |
 
