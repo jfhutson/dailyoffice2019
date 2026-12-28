@@ -410,6 +410,45 @@ await step('Painted letters', async () => {
   note('Painted letters', good(psalm) && good(book) && argumenta > 0, JSON.stringify({ psalm, book, argumenta }));
 });
 
+// New on 28 December.
+await step('Newest features', async () => {
+  await open('/settings');
+  await until('the search field', 60, () => document.querySelector('#settings-search'));
+  // Searches, goes to the tab that has the setting, and opens it.
+  const show = async (title, words) => {
+    await evaluate((text) => {
+      const field = document.querySelector('#settings-search');
+      field.value = text;
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    }, title);
+    await until(`the setting ${title}`, 30, (text) => {
+      const row = [...document.querySelectorAll('.setting-row')].find((r) => r.querySelector('.setting-row__title')?.textContent.trim().startsWith(text));
+      if (!row) {
+        document.querySelector('.settings-elsewhere__tab')?.click();
+        return false;
+      }
+      if (!row.classList.contains('is-open')) row.querySelector('.setting-row__summary').click();
+      row.scrollIntoView({ block: 'center' });
+      return true;
+    }, title);
+    await until(`"${words}" in ${title}`, 15, (text) => document.body.innerText.includes(text), words);
+    await sleep(1500);
+  };
+  await show('Holy Days on Sundays', 'the holy day moves to Monday');
+  await shot('17-holy-days-on-sundays');
+  await show('Substitute Sunday/Holy Day', 'Holy Days & Sundays');
+  await shot('18-eucharistic-lectionary');
+  await open(`/office/evening_prayer/${DAY}`);
+  const at = await until('the day and its name', 60, () => {
+    const top = (s) => document.querySelector(s)?.getBoundingClientRect().top;
+    const [date, feast, office] = ['.day-line__date', '.office-title__feast', '.office-title__name'].map(top);
+    return feast !== undefined && office !== undefined && { date, feast, office };
+  });
+  await sleep(2000);
+  await shot('19-day-name');
+  note('Newest features', at.date < at.feast && at.feast < at.office, JSON.stringify(at));
+});
+
 await step('Icon shortcuts', async () => {
   // The phone lists every app's; ours and the real app's are the ones that matter.
   const theirs = [...new Set(sh('dumpsys shortcut').match(/cmp=com\.dailyoffice2019\.[\w.]+\/[\w.]+/g) || [])];
