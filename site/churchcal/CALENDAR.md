@@ -20,14 +20,18 @@ says so. That does not mean the source was the reason for it.
 - **BCP 2019**: [fifth printing, May 2022][bcp]. Page numbers are the printed ones; add 10 for the page of the PDF. The
   rules of the calendar are on pages 687 to 690, the tables on 691 to 715, and the collects with their rubrics on 598
   to 640.
-- **ACNA 2019-2020**: the [Anglican Church in North America's dated calendar][acna] for the first year of the book,
-  with a color for most days. It says that "the colour for any given Sunday may vary according to local custom".
+- **ACNA 2019-2020**: the [ACNA dated calendar][acna] for the first year of the book, with a color for most days. It says
+  that "the colour for any given Sunday may vary according to local custom". Canon Tom Carman of the Anglican Diocese of
+  Canada compiles one each year. They are widely used, but they are not official rulings. **ACNA 2026-2027** is the
+  [newest][acna2026].
 - **BCP 1662**: the Church of England's book ([text][1662]).
 - **BCP 1979**: The Episcopal Church's book, [pages 15 to 18][1979]. It has no authority for the 2019 calendar, but it
   states several rules that the 2019 book leaves out.
 
 [bcp]: https://bcp2019.anglicanchurch.net/wp-content/uploads/2022/10/BCP-2019-MASTER-5th-PRINTING-05022022-3.pdf#page=697
 [acna]: https://vulcanhammer.org/wp-content/uploads/2022/04/8517e-acnaliturgicalcalendarforyeara-2019-2020.pdf
+[acna2026]: https://static1.squarespace.com/static/5925e7646a49636041956a8d/t/6ace3fb7f78c4a6e23b4248e/1791901623678/ACNA+Liturgical+Calendar+2026-2027%2C+Year+B.pdf
+[adots]: https://adots.org/the-lectionary-on-your-phone-or-computer/
 [1662]: https://www.gutenberg.org/cache/epub/29622/pg29622-images.html
 [1979]: https://www.bcponline.org/General/calendar.html
 
@@ -118,15 +122,28 @@ Sunday as the other choice. In 2027 James (July 25) is kept on that Sunday, unle
 after Pentecost. Monday offers the holy day again. A reader who chooses it on either page keeps the Sunday on Sunday and
 the holy day on Monday. A reader or a parish can follow either practice.
 
-The ACNA's own calendar for 2019-2020 has the same order. For February 2 and October 18, 2020 it prints the holy day
-first, "or" on the Monday "if transferred", with the Sunday marked "optional".
+The book prefers neither day, and the ACNA calendars are divided on which comes first:
+
+- **The Sunday first:** ACNA 2026-2027 offers John (December 27), James (July 25) and Mary (August 15) on their Sundays,
+  but as "Option 2", in the color it uses for "an optional Sunday observance". The Sunday is "Option 1". In the eight
+  editions from 2018 to 2027 that could be checked (all but 2020-2021), the Sunday comes first on 17 days of this kind,
+  including all 13 since December 2024.
+- **The holy day first:** the same editions put the holy day first on 6 days: Michael in 2019 and 2024, the Presentation
+  and Luke in 2020, and the Holy Name and the Transfiguration in 2023. For the two in 2020, the Sunday is "optional".
+- **Both:** the [online calendar][adots] of the Anglican Diocese of the South lists the two together. For December 27,
+  2020 it says that John's feast "may be observed on this Sunday, or it may be transferred to the next day". It leaves
+  the Holy Innocents on December 28, as ACNA 2026-2027 and the site do.
+
+So the site's order is a permitted choice, not a rule. Putting the Sunday first would be as faithful to the book.
 
 **The feasts of our Lord have no rule of their own.** The Holy Name, the Presentation and the Transfiguration outrank a
 Sunday in the 1979 book (p. 16). The 2019 book makes no such exception, so the site treats them like the other holy
 days: they too are kept on their Sunday by default.
 
 **All Saints' Day** is a principal feast, so it is kept even on a Sunday, as in 2026. When November 1 is a weekday,
-"All Saints' Sunday" is also listed, second, on the Sunday after, since the feast "may also be observed" then (p. 688).
+the site keeps the ordinary Sunday after it, and offers "All Saints' Sunday" as the other choice (Option), since the
+feast "may also be observed" then (p. 688). Nothing moves, because All Saints' Day has been kept on November 1. The ACNA
+calendars for 2023-2024 and 2024-2025 have the same order.
 
 ## 5. Moving a holy day
 
