@@ -35,7 +35,7 @@ from rest_framework.viewsets import ViewSet
 
 from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
-from churchcal.calculations import get_calendar_date, get_church_year
+from churchcal.calculations import get_calendar_date, get_church_year, is_pentecost
 from churchcal.models import Commemoration
 from office import audio_builds, response_cache
 from office.alternate_readings import alternate_first_lesson, scripture_translation
@@ -330,7 +330,7 @@ class MPOpeningSentence(Module):
                 "citation": "HEBREWS 4:14, 16",
             }
 
-        if self.office.date.primary.name == "The Day of Pentecost":
+        if is_pentecost(self.office.date.primary):
             return {
                 "sentence": "You will receive power when the Holy Spirit has come upon you, and you will be my witnesses in Jerusalem and in all Judea and Samaria, and to the end of the earth.",
                 "traditional": "Ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth.",
@@ -529,7 +529,7 @@ class MPInvitatory(Module):
                 "second_line_traditional": "O come, let us adore him.",
             }
 
-        if self.office.date.primary.name == "The Day of Pentecost":
+        if is_pentecost(self.office.date.primary):
             return {
                 "first_line": "Alleluia. The Spirit of the Lord renews the face of the earth:",
                 "second_line": "O come, let us adore him. Alleluia.",
@@ -573,11 +573,11 @@ class MPInvitatory(Module):
                 "second_line_traditional": "O come, let us adore him.",
             }
 
-        if self.office.date.primary.name == "All Saints’ Day":
+        if self.office.date.primary.name == "All Saints' Day":
             return {
                 "first_line": "The Lord is glorious in his saints:",
                 "second_line": "O come, let us adore him.",
-                "first_line_traditional": "The Lord hath manifested forth his glory: * ",
+                "first_line_traditional": "The Lord is glorious in his saints: *",
                 "second_line_traditional": "O come, let us adore him.",
             }
 

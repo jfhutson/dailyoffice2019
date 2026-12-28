@@ -15,6 +15,11 @@ from .utils import advent, week_days, easter
 logger = logging.getLogger(__name__)
 
 
+def is_pentecost(commemoration):
+    """Whether this is the Day of Pentecost, named "The Day of Pentecost: Whitsunday", or its eve."""
+    return "The Day of Pentecost" in commemoration.name
+
+
 class CalendarDate(object):
     def __init__(self, date, calendar, year):
         self.date = date
@@ -63,10 +68,7 @@ class CalendarDate(object):
 
     @cached_property
     def proper(self):
-        if self.season.name != "Season After Pentecost" and self.primary.name not in [
-            "The Day of Pentecost",
-            "Trinity Sunday",
-        ]:
+        if self.season.name != "Season After Pentecost" and not is_pentecost(self.primary):
             return None
 
         return self._find_proper()
@@ -461,13 +463,14 @@ class ChurchYear(object):
         if not self.seasons:
             self._get_seasons()
 
-        if "The Day of Pentecost" in possible_days:
-            calendar_date.season = self.season_tracker
+        # The Easter season includes the Day of Pentecost (BCP 2019, page 614);
+        # the next one begins on the day after.
+        pentecost = any(is_pentecost(feast) for feast in calendar_date.required)
 
         for match in self.seasons.keys():
             if match in possible_days:
                 self.season_tracker = self.seasons[match]
-                if "The Day of Pentecost" not in possible_days:
+                if not pentecost:
                     calendar_date.season = self.season_tracker
 
         calendar_date.evening_season = calendar_date.season
@@ -644,7 +647,11 @@ class SetNamesAndCollects(object):
             commemoration.morning_prayer_collect = commemoration.evening_prayer_collect = (
                 calendar_date.proper.collect_1
             )
-            if commemoration.rank.name == "SUNDAY" or commemoration.name in ["The Day of Pentecost", "Trinity Sunday"]:
+            if (
+                commemoration.rank.name == "SUNDAY"
+                or commemoration.name == "Trinity Sunday"
+                or is_pentecost(commemoration)
+            ):
                 proper_string = " (Proper {})".format(calendar_date.proper.number)
                 commemoration.name = "{}{}".format(commemoration.name, proper_string)
 
@@ -724,7 +731,7 @@ class SetNamesAndCollects(object):
                 )
 
             if calendar_date.date.day == 20:
-                commemoration.name = mark_safe("{} <em>(O Oriens / O Daypsring)</em>".format(commemoration.name))
+                commemoration.name = mark_safe("{} <em>(O Oriens / O Dayspring)</em>".format(commemoration.name))
 
             if calendar_date.date.day == 21:
                 commemoration.name = mark_safe(
@@ -833,10 +840,9 @@ class SetNamesAndCollects(object):
     def is_pentecost_or_trinity(calendar_date):
         if calendar_date.date.weekday() == 6:
             for commemoration in calendar_date.all:
-                if commemoration.rank.name == "PRINCIPAL_FEAST" and commemoration.name in [
-                    "The Day of Pentecost",
-                    "Trinity Sunday",
-                ]:
+                if commemoration.rank.name == "PRINCIPAL_FEAST" and (
+                    commemoration.name == "Trinity Sunday" or is_pentecost(commemoration)
+                ):
                     commemoration = commemoration.copy()
                     commemoration.name = f"{commemoration.name} (Proper {calendar_date.proper.number})"
                     return commemoration
