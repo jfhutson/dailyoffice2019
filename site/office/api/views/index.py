@@ -45,6 +45,7 @@ from office.additional_readings import (
     readings_at,
     rule_of_benedict_for,
     rule_source_url,
+    sermon_for,
 )
 from office.alternate_readings import alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
@@ -1379,6 +1380,30 @@ class MatinsHomily(Module):
         )
 
 
+class MatinsSermon(Module):
+    """The sermon read at Matins on the feast shown at the head of the office."""
+
+    name = "Sermon from Matins"
+
+    def get_lines(self):
+        date = self.office.date
+        # The page shows these too: see primary_evening_feast in CalendarCard.vue.
+        evening = isinstance(self.office, (EveningPrayer, Compline))
+        feast, observances = (date.primary_evening, date.all_evening) if evening else (date.primary, date.all)
+        sermon = sermon_for(date.date, feast.name, [observance.name for observance in observances])
+        if not sermon:
+            return None
+        title = "sermon of" if sermon["kind"] == "sermon" else "reading from"
+        return (
+            [
+                Line(f"A {title.capitalize()} {sermon['father']}", "heading"),
+                Line(f"A {title} {sermon['father']}.", "speaker"),
+            ]
+            + [Line(paragraph, "reader") for paragraph in sermon["paragraphs"]]
+            + [Line(f"For {sermon['occasion']}, from the Breviary", "citation", source_url=sermon["source_url"])]
+        )
+
+
 class ChristianYear(Module):
     """John Keble's poem for the Sunday or holy day kept."""
 
@@ -1428,6 +1453,8 @@ def with_additional_readings(office, modules):
             for module in modules
             for added in ([module, MatinsHomily(office, module)] if isinstance(module, lessons) else [module])
         ]
+    if "sermons" in chosen:
+        modules = modules + [MatinsSermon(office)]
     if "rule" in chosen:
         modules = modules + [RuleOfBenedict(office)]
     if "keble" in chosen:
@@ -4933,6 +4960,7 @@ SETTING_UI_METADATA = {
             "patristic",
             "church fathers",
             "homily",
+            "sermon",
             "gospel",
             "matins",
             "breviary",
@@ -4943,6 +4971,11 @@ SETTING_UI_METADATA = {
             "oblate",
             "monastic",
         ],
+    },
+    "matins_sermons_office": {
+        "ui_category": "Readings",
+        "ui_priority": 226,
+        "ui_keywords": ["sermon", "church fathers", "patristic", "matins", "breviary"],
     },
     "christian_year_office": {
         "ui_category": "Readings",

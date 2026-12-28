@@ -21,6 +21,15 @@ SOURCES = [
         + ", where there is one",
     ),
     (
+        "sermons",
+        "Sermons from Matins",
+        "Sermons",
+        "At the end of an office, the sermon or other writing of one of the Church Fathers that was read at Matins on the "
+        "Sunday, holy day or commemoration kept, from the "
+        + LINK.format("https://archive.org/details/romanbreviaryref01cathuoft", "Roman Breviary")
+        + ", where there is one",
+    ),
+    (
         "keble",
         "Poem from the <em>Christian Year</em>",
         "Poem from the <em>Christian Year</em>",
@@ -54,6 +63,12 @@ COMPLINE = ("Compline", "compline", "")
 # app/src/helpers/settingsUiMetadata.js).
 SETTINGS = [
     (NAME, "Additional Readings", DESCRIPTION, OPTIONS),
+    (
+        "matins_sermons_office",
+        "Office for the sermons from Matins",
+        "",
+        [MORNING, MIDDAY, EVENING, COMPLINE],
+    ),
     (
         "christian_year_office",
         "Office for the poem from the <em>Christian Year</em>",

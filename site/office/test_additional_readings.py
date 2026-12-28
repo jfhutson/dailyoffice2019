@@ -26,10 +26,13 @@ class Other(Module):
         return [Line("Other", "heading")]
 
 
-def office(cls=index.MorningPrayer, date=datetime.date(2026, 12, 22), feast="", **settings):
+def office(cls=index.MorningPrayer, date=datetime.date(2026, 12, 22), feast="", evening="", **settings):
     instance = object.__new__(cls)
     instance.settings = settings
-    instance.date = SimpleNamespace(date=date, primary=SimpleNamespace(name=feast))
+    primary, primary_evening = SimpleNamespace(name=feast), SimpleNamespace(name=evening or feast)
+    instance.date = SimpleNamespace(
+        date=date, primary=primary, primary_evening=primary_evening, all=[primary], all_evening=[primary_evening]
+    )
     return instance
 
 
@@ -113,12 +116,19 @@ class OfficeTests(SimpleTestCase):
             "evening_prayer": index.EveningPrayer,
             "compline": index.Compline,
         }
-        for source, name in (("keble", "Poem from the Christian Year"), ("rule", "The Rule of St. Benedict")):
+        for source, name in (
+            ("sermons", "Sermon from Matins"),
+            ("keble", "Poem from the Christian Year"),
+            ("rule", "The Rule of St. Benedict"),
+        ):
             for chosen in (None, *classes):
                 settings = {"additional_readings": source}
                 if chosen:
                     settings[readings.OFFICE_SETTINGS[source]] = chosen
-                found = [each for each, cls in classes.items() if name in self.names(office(cls, sunday, **settings))]
+                feast = "The Fourth Sunday in Advent"
+                found = [
+                    each for each, cls in classes.items() if name in self.names(office(cls, sunday, feast, **settings))
+                ]
                 with self.subTest(source=source, chosen=chosen):
                     self.assertEqual(found, [chosen or "morning_prayer"])
 
@@ -158,6 +168,34 @@ class OfficeTests(SimpleTestCase):
         self.assertEqual(lines[-1]["content"], "On Luke 21:25-33, from the Breviary")
         self.assertEqual(lines[-1]["source_url"], "https://archive.org/details/romanbreviaryref01cathuoft/page/n299")
 
+    def test_a_sermon_is_for_the_feast_shown_at_the_office(self):
+        for cls, line in (
+            (index.MorningPrayer, "For the Fourth Sunday in Advent, from the Breviary"),
+            (index.MiddayPrayer, "For the Fourth Sunday in Advent, from the Breviary"),
+            (index.EveningPrayer, "For the common of Apostles, from the Breviary"),
+            (index.Compline, "For the common of Apostles, from the Breviary"),
+        ):
+            instance = office(
+                cls, datetime.date(2026, 12, 20), "The Fourth Sunday in Advent", "Eve of Thomas the Apostle"
+            )
+            with self.subTest(office=cls.__name__):
+                self.assertEqual(index.MatinsSermon(instance).json["lines"][-1]["content"], line)
+
+    def test_a_sermon_names_its_author_and_links_to_its_page(self):
+        for feast, title in (
+            ("The First Sunday in Advent", "A Sermon of St. Leo the Great"),
+            ("The Second Sunday in Advent", "A Reading from St. Jerome"),
+        ):
+            with self.subTest(feast=feast):
+                lines = index.MatinsSermon(office(feast=feast)).json["lines"]
+                self.assertEqual(
+                    [line["content"] for line in lines[:2]],
+                    [title, f"A {title[2:].replace(title[2], title[2].lower(), 1)}."],
+                )
+                self.assertRegex(
+                    lines[-1]["source_url"], r"^https://archive\.org/details/romanbreviaryref01cathuoft/page/n\d+$"
+                )
+
     def test_two_portions_of_one_chapter_share_its_title(self):
         lines = index.RuleOfBenedict(office(date=datetime.date(2026, 2, 23))).json["lines"]
         self.assertEqual([line["line_type"] for line in lines].count("subheading"), 1)
@@ -177,14 +215,105 @@ class HomilyTests(SimpleTestCase):
             with self.subTest(passage=passage):
                 self.assertIsNone(readings.homily_on_lesson(passage, 2026))
 
-    def test_every_homily_is_complete_and_clean(self):
+    def test_every_homily_has_a_gospel_passage(self):
         for homily in readings._load("matins_homilies.json"):
             with self.subTest(passage=homily["passage"], father=homily["father"]):
                 self.assertTrue(readings.gospel_spans(f"{homily['book']} {homily['passage']}")[1])
-                self.assertIn(homily["volume"], (1, 2, 3, 4))
-                for paragraph in homily["paragraphs"]:
+
+    def test_every_homily_and_sermon_is_complete_and_clean(self):
+        for reading in readings._load("matins_homilies.json") + readings._load("matins_sermons.json"):
+            with self.subTest(father=reading["father"], volume=reading["volume"], page=reading["page"]):
+                self.assertIn(reading["volume"], (1, 2, 3, 4))
+                for paragraph in reading["paragraphs"]:
                     self.assertRegex(paragraph, r"^[A-Z“(].*[.?!”)]$")
                     self.assertNotRegex(paragraph, r"[\[\]<>{}@&~_\ufffd]|  ")
+
+
+class SermonTests(SimpleTestCase):
+    def occasion(self, date, feast, commemorations=()):
+        sermon = readings.sermon_for(datetime.date(*date), feast, commemorations)
+        return sermon and sermon["occasion"]
+
+    def test_the_sermon_is_for_the_feast_shown_and_not_for_the_date(self):
+        for date, feast, occasion in (
+            # A holy day and the Sunday it falls on, whichever is kept.
+            ((2026, 12, 27), "John, Apostle and Evangelist", "St. John’s Day"),
+            ((2026, 12, 27), "The First Sunday of Christmas", "the Sunday after Christmas"),
+            ((2028, 8, 6), "The Transfiguration of Our Lord Jesus Christ", "the Transfiguration"),
+            ((2028, 8, 6), "The Ninth Sunday after Pentecost (Proper 13)", "the Second Sunday of August"),
+            ((2026, 11, 1), "All Saints' Day", "the seventh day of All Saints"),
+            ((2026, 11, 8), "All Saints' Sunday", "the seventh day of All Saints"),
+            # Holy days kept on another day.
+            ((2024, 4, 8), "The Annunciation of our Lord Jesus Christ to the Virgin Mary", "the Annunciation"),
+            # Commemorations chosen in place of the weekday or the Sunday.
+            ((2025, 8, 10), "Laurence, Deacon and Martyr at Rome, 258", "St. Laurence’s Day"),
+            ((2025, 7, 26), "The Parents of the Virgin Mary", "St. Joachim’s Day"),
+            ((2026, 1, 21), "Agnes, Martyr at Rome, 304", "St. Agnes’s Day"),
+            # Days without one of their own.
+            ((2026, 4, 5), "Easter Day", None),
+            ((2026, 9, 14), "Holy Cross Day", None),
+            ((2026, 1, 18), "The Second Sunday of Epiphany", None),
+        ):
+            with self.subTest(date=date, feast=feast):
+                self.assertEqual(self.occasion(date, feast), occasion)
+
+    def test_the_eve_of_a_feast_has_the_sermon_of_the_feast(self):
+        for year in (2025, 2026):
+            feast = "The Circumcision and Holy Name of our Lord Jesus Christ"
+            with self.subTest(year=year):
+                self.assertEqual(
+                    self.occasion((year - 1, 12, 31), f"Eve of {feast}"), self.occasion((year, 1, 1), feast)
+                )
+        self.assertEqual(
+            self.occasion((2026, 8, 1), "Eve of The Tenth Sunday after Pentecost (Proper 13)"),
+            "the First Sunday of August",
+        )
+
+    def test_a_weekday_has_the_sermon_of_its_season_or_of_a_commemoration_shown_with_it(self):
+        weekday = "Thursday after the Fourth Sunday of Epiphany, or Septuagesima"
+        self.assertIsNone(self.occasion((2024, 2, 1), weekday, [weekday, "Brigid, Abbess of Kildare, 523"]))
+        self.assertEqual(
+            self.occasion(
+                (2026, 1, 21), "Wednesday after the Second Sunday of Epiphany", ["Agnes, Martyr at Rome, 304"]
+            ),
+            "St. Agnes’s Day",
+        )
+        self.assertEqual(
+            self.occasion((2026, 1, 8), "Thursday after the Epiphany: the Manifestation of Christ to the Gentiles"),
+            "the third day of the Epiphany",
+        )
+        self.assertEqual(self.occasion((2026, 5, 15), "Friday after Ascension Day"), "the Friday after Ascension Day")
+        # Not on a Sunday, or its eve, which show the commemoration below their own name.
+        for feast in ("The Second Sunday of Epiphany", "Eve of The Second Sunday of Epiphany"):
+            self.assertIsNone(self.occasion((2029, 1, 21), feast, ["Agnes, Martyr at Rome, 304"]))
+
+    def test_a_sunday_with_two_names_has_the_sermons_of_both(self):
+        feast = "The Fourth Sunday of Epiphany, or Septuagesima"
+        self.assertEqual(
+            {self.occasion((year, 1, 28), feast) for year in (2024, 2025)},
+            {"the Fourth Sunday after Epiphany", "Septuagesima"},
+        )
+
+    def test_sundays_from_august_are_counted_by_the_month(self):
+        for date, name in {
+            (2026, 7, 26): None,
+            (2028, 7, 30): "First Sunday of August",
+            (2026, 8, 2): "First Sunday of August",
+            (2026, 8, 30): "First Sunday of September",
+            (2027, 8, 29): "First Sunday of September",
+            (2026, 9, 27): "Fifth Sunday of September",
+            (2026, 10, 25): "Fourth Sunday of October",
+            (2026, 11, 1): "First Sunday of November",
+            (2026, 11, 8): "Third Sunday of November",
+            (2026, 11, 22): "Fifth Sunday of November",
+            (2028, 10, 29): "First Sunday of November",
+            (2028, 11, 5): "Second Sunday of November",
+            (2028, 11, 26): "Fifth Sunday of November",
+            (2026, 11, 29): None,
+            (2026, 8, 3): None,
+        }.items():
+            with self.subTest(date=date):
+                self.assertEqual(readings.breviary_sunday(datetime.date(*date)), name)
 
 
 class ChristianYearTests(SimpleTestCase):
@@ -246,14 +375,14 @@ class SettingTests(TestCase):
 
     def test_it_is_off_by_default_with_an_option_for_every_choice(self):
         values = [option.value for option in self.options]
-        self.assertEqual(values[:4], ["off", *readings.SOURCES])
-        self.assertEqual(len(set(values)), 8)
-        self.assertEqual(len({option.abbreviation for option in self.options}), 8)
+        self.assertEqual(values[:5], ["off", *readings.SOURCES])
+        self.assertEqual(len(set(values)), 16)
+        self.assertEqual(len({option.abbreviation for option in self.options}), 16)
         for value in values[1:]:
             self.assertEqual("-".join(readings.chosen_readings({"additional_readings": value})), value)
 
     def test_each_source_is_linked(self):
-        for option, count in zip(self.options[1:4], (1, 1, 1)):
+        for option, count in zip(self.options[1:5], (1, 1, 1, 1)):
             with self.subTest(option=option.value):
                 self.assertEqual(option.description.count('<a href="https://'), count)
                 self.assertEqual(option.description.count("</a>"), count)
