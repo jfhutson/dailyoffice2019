@@ -90,6 +90,7 @@ const computed = (name, office) =>
     calendarDate: day,
     card: { primary_feast: 'Day', primary_evening_feast: 'Eve' },
     hasPrayers: Office.computed.hasPrayers.call({ office }),
+    $store: { state: { settings: { additional_readings: 'hymns' } } },
   });
 
 describe('the eight hours beside the test site’s other features', () => {
@@ -114,22 +115,26 @@ describe('the eight hours beside the test site’s other features', () => {
     expect(text(await load('sext'))).toContain('other intercessions');
   });
 
-  it('gives an office’s hymn and intercessions to one of its hours', () => {
-    const hymnAt = (office) => computed('hymnFor', office)?.office;
-    expect(
-      ['matins', 'lauds', 'prime', 'terce', 'sext', 'none', 'vespers'].map(
-        hymnAt
-      )
-    ).toEqual([
-      undefined,
-      'morning_prayer',
-      undefined,
-      undefined,
-      'midday_prayer',
-      undefined,
-      'evening_prayer',
+  it('gives each hour its hymn, and an office’s intercessions to one of its hours', () => {
+    const HOURS = [
+      'matins',
+      'lauds',
+      'prime',
+      'terce',
+      'sext',
+      'none',
+      'vespers',
+      'compline',
+    ];
+    expect(HOURS.map((office) => computed('hymnFor', office).office)).toEqual(
+      HOURS
+    );
+    expect(HOURS.filter((office) => computed('hasPrayers', office))).toEqual([
+      'lauds',
+      'sext',
+      'vespers',
+      'compline',
     ]);
-    expect(hymnAt('compline')).toBe('compline');
     expect(computed('hymnFor', 'lauds').feast).toBe('Day');
     expect(computed('hymnFor', 'vespers').feast).toBe('Eve');
     expect(computed('intercessionsOffice', 'lauds')).toBe(

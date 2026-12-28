@@ -15,6 +15,7 @@ import {
   rulePortions,
   sermonFor,
   sermonModule,
+  takeHymnsSwitch,
   withAdditionalReadings,
   withAdditionalReadingsSettings,
 } from './additionalReadingsFallback';
@@ -60,6 +61,7 @@ describe('settings', () => {
       'matins_sermons_office',
       'christian_year_office',
       'rule_of_benedict_office',
+      'office_hymns',
       'grace',
     ]);
     expect(settings.slice(2, 6).map((s) => s.setting_string_order)).toEqual([
@@ -77,8 +79,13 @@ describe('settings', () => {
       'keble',
       'rule',
     ]);
-    expect(new Set(added.options.map((o) => o.abbreviation)).size).toBe(16);
-    expect(added.options.at(-1).value).toBe('homilies-sermons-keble-rule');
+    expect(new Set(added.options.map((o) => o.abbreviation)).size).toBe(32);
+    expect(added.options[15].value).toBe('homilies-sermons-keble-rule');
+    expect(added.options[16].value).toBe('hymns');
+    expect(added.options.at(-1).value).toBe(
+      'homilies-sermons-keble-rule-hymns'
+    );
+    expect(settings[6].options.map((o) => o.value)).toEqual(['sarum', 'ken']);
   });
 
   it("leaves the server's own setting alone", () => {
@@ -110,6 +117,21 @@ describe('settings', () => {
         additional_readings: 'keble',
       })
     ).toEqual({ additional_readings: 'keble' });
+  });
+
+  it('keeps the hymns of a reader who had them on, asking once', () => {
+    window.localStorage.setItem('officeHymns', 'true');
+    expect(takeHymnsSwitch()).toBe(true);
+    expect(takeHymnsSwitch()).toBe(false);
+    const now = (settings) =>
+      migratedReadingsSettings(settings, true)?.additional_readings;
+    expect(now({ psalter: '60' })).toBe('hymns');
+    expect(now({ additional_readings: 'off' })).toBe('hymns');
+    expect(now({ additional_readings: 'homilies-rule' })).toBe(
+      'homilies-rule-hymns'
+    );
+    expect(now({ additional_readings: 'fathers-keble' })).toBe('keble-hymns');
+    expect(now({ additional_readings: 'rule-hymns' })).toBeUndefined();
   });
 
   it.each([

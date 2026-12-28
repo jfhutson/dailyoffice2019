@@ -25,7 +25,6 @@
 
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { officeHymns } from '@/helpers/officeHymns';
 
 /*
   A margin index of the office's headings for wide screens, like a ribbon in
@@ -98,7 +97,7 @@ function jump(id) {
 }
 
 watch(
-  () => [props.source, officeHymns.show],
+  () => props.source,
   async () => {
     await nextTick();
     collect();

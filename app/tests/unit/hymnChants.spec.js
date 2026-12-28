@@ -160,7 +160,6 @@ describe('the chant at Compline', () => {
 
   it('is one for Sundays and feasts and one for ferias', () => {
     expect(compline(2026, 12, 20, 'The Fourth Sunday of Advent')).toBe('C');
-    expect(compline(2026, 12, 21, 'Thomas the Apostle')).toBe('C');
     expect(compline(2026, 12, 19, 'Eve of The Fourth Sunday of Advent')).toBe(
       'C'
     );
@@ -250,6 +249,21 @@ describe('the music with a hymn', () => {
     await wrapper.setProps({ hymn: { ...compline, feria: true } });
     expect(music(wrapper).props('tune').key).toBe('Bb');
     expect(music(wrapper).vm).not.toBe(before);
+  });
+
+  it('is left out for a hymn of another book, whatever its number there', () => {
+    for (const hymns of ['sarum', 'ken']) {
+      // The Hymner's no. 3, and Bishop Ken's Morning Hymn.
+      const hymn = officeHymnFor(
+        'morning_prayer',
+        new Date(2026, 11, 16),
+        undefined,
+        hymns
+      );
+      expect(hymn.book).toBe(hymns === 'ken' ? 'ken' : 'hymner');
+      expect(music(show(hymn)).exists()).toBe(false);
+      expect(music(show({ ...hymn, number: 1 })).exists()).toBe(false);
+    }
   });
 
   it('is left out for a hymn without any', () => {

@@ -5634,6 +5634,11 @@ SETTING_UI_METADATA = {
         "ui_priority": 228,
         "ui_keywords": ["benedict", "oblate", "monastic"],
     },
+    "office_hymns": {
+        "ui_category": "Readings",
+        "ui_priority": 229,
+        "ui_keywords": ["hymnal", "sing", "sarum", "ken", "breviary"],
+    },
     "reading_audio": {
         "ui_category": "Audio",
         "ui_priority": 40,

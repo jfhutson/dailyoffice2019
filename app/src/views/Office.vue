@@ -203,6 +203,7 @@ import { resolveColorFromCard, setSeasonAccent } from '@/helpers/seasonAccent';
 import { trackEvent } from '@/helpers/analytics';
 import { fetchAudioTrack, isWithinAudioWindow } from '@/helpers/officeAudio';
 import { isLocalTrackUrl } from '@/helpers/audioTrack';
+import { chosenHymns } from '@/helpers/officeHymns';
 import { donateActivity, takeAutoplayRequest } from '@/helpers/voice';
 import { saveNativeAudioRequests } from '@/helpers/nativeAudioRequests';
 import { getKept, keepFeast } from '@/helpers/feastChoice';
@@ -281,20 +282,20 @@ export default {
     };
   },
   computed: {
-    // The office hymn (Settings → Office Hymns), for the Daily Office in
-    // English; see helpers/officeHymns.js.
+    // For the office hymn (Settings, Additional Readings and Hymns), in the
+    // Daily Office in English; see helpers/officeHymns.js.
     hymnFor() {
-      if (this.serviceType !== 'office' || !this.isEnglish) return null;
-      if (!this.hasPrayers) return null;
-      const office = sourceOffice(this.office);
-      const feast =
-        office === 'morning_prayer'
-          ? this.card?.primary_feast
-          : this.card?.primary_evening_feast;
-      return { office, date: this.calendarDate, feast };
+      const hymns = chosenHymns(this.$store.state.settings);
+      if (!hymns || this.serviceType !== 'office' || !this.isEnglish) {
+        return null;
+      }
+      const feast = isEveningOffice(this.office)
+        ? this.card?.primary_evening_feast
+        : this.card?.primary_feast;
+      return { office: this.office, date: this.calendarDate, feast, hymns };
     },
-    // Of the hours made from one office, only one has its hymn and the
-    // reader's intercessions: Lauds, Sext (whose hymn Midday's is) or Vespers.
+    // Of the hours made from one office, only one has the reader's
+    // intercessions: Lauds, Sext or Vespers.
     hasPrayers() {
       return (
         !isComposedHour(this.office) ||
