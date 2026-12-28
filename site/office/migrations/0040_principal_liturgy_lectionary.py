@@ -14,9 +14,14 @@ OPTIONS = [
         "Holy Days",
         "mass-readings-holy-days",
         "C",
-        "The Eucharistic psalm and lessons on holy days, but those of the Daily Office on every Sunday",
+        "The Eucharistic psalm and lessons on holy days and the days of lesser saints, but those of the Daily Office on every Sunday",
     ),
-    ("Holy Days & Sundays", "mass-readings", "B", "The Eucharistic psalm and lessons on holy days and Sundays"),
+    (
+        "Holy Days & Sundays",
+        "mass-readings",
+        "B",
+        "The Eucharistic psalm and lessons on holy days, the days of lesser saints and Sundays",
+    ),
 ]
 
 PREVIOUS_DESCRIPTION = (
