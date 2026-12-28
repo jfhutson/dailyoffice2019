@@ -213,6 +213,7 @@ import {
   composeHour,
   hourTitle,
   isComposedHour,
+  withPointing,
   isEveningOffice,
   sourceOffice,
 } from '@/helpers/hours';
@@ -282,6 +283,7 @@ export default {
     };
   },
   computed: {
+    chantMode: () => displayState.chantMode,
     // For the office hymn (Settings, Additional Readings and Hymns), in the
     // Daily Office in English; see helpers/officeHymns.js.
     hymnFor() {
@@ -366,6 +368,10 @@ export default {
     },
   },
   watch: {
+    // An hour's psalms are pointed as it loads (getPsalter).
+    chantMode(on) {
+      if (on && this.modules && isComposedHour(this.office)) this.loadOffice();
+    },
     // Back online: load what couldn't be had offline.
     online(isOnline) {
       if (!isOnline || !this.officeSettings) return;
@@ -484,6 +490,19 @@ export default {
       this.audioLinks = [];
       await this.loadOffice();
     },
+    // For an hour's psalms, pointed when the reader chants them.
+    async getPsalter(settings) {
+      const { data } = await this.$http.get(apiUrl('psalms'));
+      if (!displayState.chantMode) return data;
+      if (settings?.psalm_translation === 'traditional') return data;
+      return withPointing(
+        data,
+        this.office,
+        this.calendarDate,
+        async (number) =>
+          (await this.$http.get(apiUrl(`psalms/${number}/`))).data
+      );
+    },
     async loadOffice() {
       // Only the latest load of a mounted page may change it (and the
       // document title and accent color, which outlive it).
@@ -561,7 +580,7 @@ export default {
         };
         office_url = kept.url;
         if (isComposedHour(this.office)) {
-          psalter = (await this.$http.get(apiUrl('psalms'))).data;
+          psalter = await this.getPsalter(settings);
         }
         whole = withExamen(withRubric(data.data.modules));
         shown = show(whole);

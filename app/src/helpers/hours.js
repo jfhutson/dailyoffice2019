@@ -195,6 +195,27 @@ export function hourPsalms(hour, weekday) {
   return LITTLE_HOURS[hour]?.[Math.min(weekday, 2)] || null;
 }
 
+/*
+  The Psalter with the hour's psalms pointed for chant. The API's list of
+  psalms leaves the pointing out; `getPsalm(number)` gets a psalm with it. One
+  that can't be had (offline, say) stays as it is, without pointing.
+*/
+export async function withPointing(psalms, hour, date, getPsalm) {
+  const citations = hourPsalms(hour, date.getDay()) || [];
+  const numbers = [...new Set(citations.map((c) => parseInt(c, 10)))];
+  const pointed = new Map();
+  await Promise.all(
+    numbers.map(async (number) => {
+      try {
+        pointed.set(number, await getPsalm(number));
+      } catch {
+        // Shown without pointing.
+      }
+    })
+  );
+  return psalms.map((psalm) => pointed.get(psalm.number) || psalm);
+}
+
 /* The texts of the little hours. Each is [contemporary, traditional]. */
 
 const LESSONS = {
@@ -292,6 +313,8 @@ function verseLines(verses, settings) {
   // The two texts divide some psalms differently, so one can have a verse fewer.
   const present = verses.filter((verse) => verse[`first_half${suffix}`]);
   return present.flatMap((verse, index) => {
+    // Only the contemporary text is pointed for chant.
+    const chant = suffix ? null : verse.chant;
     const whole =
       style === 'none' || style === 'unison' || index % 2
         ? 'congregation'
@@ -301,12 +324,16 @@ function verseLines(verses, settings) {
       line(
         half ? 'leader' : whole,
         `${verse[`first_half${suffix}`].trim()} *`,
-        { preface: verse.number, indented: 'hangingIndent' }
+        {
+          preface: verse.number,
+          indented: 'hangingIndent',
+          ...(chant && { chant: chant.first_half }),
+        }
       ),
       line(
         half ? 'congregation' : whole,
         (verse[`second_half${suffix}`] || '').trim(),
-        { indented: 'indent' }
+        { indented: 'indent', ...(chant && { chant: chant.second_half }) }
       ),
     ];
     return verse.section_heading
