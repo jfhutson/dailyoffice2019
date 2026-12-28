@@ -8,10 +8,13 @@ import {
   breviarySunday,
   christianYearDay,
   gospelSpans,
+  homilyModule,
   homilyOnLesson,
   migratedReadingsSettings,
+  ruleModule,
   rulePortions,
   sermonFor,
+  sermonModule,
   withAdditionalReadings,
   withAdditionalReadingsSettings,
 } from './additionalReadingsFallback';
@@ -470,5 +473,19 @@ describe('the office', () => {
         )
       ).toBeNull();
     }
+  });
+});
+
+describe('the paragraphs of long readings', () => {
+  it.each([
+    ['homily', homilyModule(homilies[0])],
+    ['sermon', sermonModule(sermons[0])],
+    ['Rule', ruleModule(rulePortions(portions, new Date(2026, 1, 23)))],
+  ])('have a space between them: %s', (_, { lines }) => {
+    const spaces = lines
+      .filter((line) => line.line_type === 'reader')
+      .map((line) => line.extra_space_before);
+    expect(spaces.length).toBeGreaterThan(1);
+    expect(spaces).toEqual(spaces.map((space, index) => index > 0));
   });
 });
