@@ -23,12 +23,29 @@ const LESSONS = [
   ['Third Reading', 'The Third Lesson'],
 ];
 
-// Of the day's services, the principal one (eucharistic_lectionaries.py _principal).
-function principal(name, services) {
+const isLesserSaint = ({ rank }) => rank.name.startsWith('COMMEMORATION');
+
+// Grows by one from day to day, and from year to year on the same day of the
+// month (eucharistic_lectionaries.py _turn).
+function turn(date) {
+  const month = date.getUTCMonth();
+  const inLeapYear = Date.UTC(2000, month, date.getUTCDate());
+  return (
+    date.getUTCFullYear() + (inLeapYear - Date.UTC(1999, 11, 31)) / 86400000
+  );
+}
+
+// Of the day's services, the principal one; the sets of a common take turns
+// (eucharistic_lectionaries.py _principal).
+function principal(commemoration, services, date) {
+  const { name } = commemoration;
+  const sets = Object.values(services);
+  if (isLesserSaint(commemoration) && sets.length)
+    return sets[turn(date) % sets.length];
   for (const service of ['Principal Service', 'Liturgy of the Word'])
     if (services[service]) return services[service];
   if (name.includes('Christmas Day') && services.II) return services.II;
-  return Object.values(services)[0] || [];
+  return sets[0] || [];
 }
 
 /*
@@ -40,8 +57,9 @@ export function appointed1979(commemoration, date, psalter) {
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
   );
   const readings = principal(
-    commemoration.name,
-    eucharistReadings('1979-2', commemoration, utc, psalter)
+    commemoration,
+    eucharistReadings('1979-2', commemoration, utc, psalter),
+    utc
   );
   const lessons = readings.filter(
     ({ name, number }, index) =>
@@ -120,9 +138,7 @@ export async function withEucharistOfDay(data, context) {
   )
     return data;
   const feast = commemorations[0].rank.precedence <= 4 && commemorations[0];
-  const saint =
-    !feast &&
-    commemorations.find(({ rank }) => rank.name.startsWith('COMMEMORATION'));
+  const saint = !feast && commemorations.find(isLesserSaint);
   if (!feast && !saint) return data;
   try {
     if (

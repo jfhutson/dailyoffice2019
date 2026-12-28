@@ -122,17 +122,42 @@ describe('the Eucharist at Morning Prayer', () => {
       context(ON_1979)
     );
     expect(cited(result)).toEqual([
-      'II Esdras 2:42-48',
-      'I Peter 3:14-18, 22',
-      'Matthew 10:16-22',
+      'Jeremiah 15:15-21',
+      'I Peter 4:12-19',
+      'Mark 8:34-38',
     ]);
-    expect(psalms(result)).toEqual(['Psalm 126']);
+    expect(psalms(result)).toEqual(['Psalm 124']);
     expect(hasEucharistLessons(result.modules, settings)).toBe(true);
     const feast = await withEucharistOfDay(
       office(ANDREW, WEEKDAY),
       context(ON_1979, { date: new Date(2026, 10, 30) })
     );
     expect(cited(feast)[2]).toBe('Matthew 4:18-22');
+  });
+
+  it('takes the sets of a common in turn', () => {
+    const gospels = (dates) =>
+      dates.map(
+        ([y, m, d]) =>
+          appointed1979(JUSTIN, new Date(y, m - 1, d)).lessons.at(-1).full
+      );
+    const [one, two, three] = [
+      'Matthew 10:16-22',
+      'Luke 12:2-12',
+      'Mark 8:34-38',
+    ];
+    // As test_the_sets_of_a_common_take_turns on the server.
+    expect(gospels([1, 2, 3].map((d) => [2027, 6, d]))).toEqual([
+      three,
+      one,
+      two,
+    ]);
+    expect(gospels([2027, 2028, 2029, 2030].map((y) => [y, 6, 1]))).toEqual([
+      three,
+      one,
+      two,
+      three,
+    ]);
   });
 
   it('chooses the principal service, and one lesson of alternatives', () => {
