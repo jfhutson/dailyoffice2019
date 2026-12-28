@@ -4,12 +4,15 @@ import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { nextTick } from 'vue';
 
+import DisplaySettings from '@/components/DisplaySettings.vue';
 import OfficeContents from '@/components/OfficeContents.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
-import { COMPLINE_HYMNS } from '@/data/complineHymns';
+import { HYMNER_HYMNS } from '@/data/hymnerHymns';
+import { KEN_HYMNS } from '@/data/kenHymns';
 import { OFFICE_HYMNS } from '@/data/officeHymns';
 import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 import {
+  CHOICE_KEY,
   STORAGE_KEY,
   adventSunday,
   easterDay,
@@ -19,8 +22,10 @@ import {
   officeHymnNumber,
   officeHymns,
   reloadOfficeHymns,
+  setHymnChoice,
   setShowOfficeHymns,
 } from '@/helpers/officeHymns';
+import ui from '@/ui';
 
 const d = (iso) => {
   const [y, m, day] = iso.split('-').map(Number);
@@ -68,19 +73,19 @@ describe('the hymn for each office', () => {
     expect(ep('2026-12-17')).toBe(1);
     // The Saturday before Advent Sunday: Trinity season in the morning, the
     // first Evensong of Advent at night.
-    expect(mp('2026-11-28')).toBe(165);
+    expect(mp('2026-11-28')).toBe(57);
     expect(ep('2026-11-28')).toBe(1);
-    expect(mp('2026-12-24')).toBe(2);
+    expect(mp('2026-12-24')).toBe('H3');
     expect(ep('2026-12-24')).toBe(14);
     expect(mp('2026-12-25')).toBe(17);
     expect(ep('2026-12-25')).toBe(18);
     expect(ep('2027-01-05')).toBe(38);
-    expect(mp('2027-01-06')).toBe(38);
+    expect(mp('2027-01-06')).toBe('H9');
   });
 
   it('gives each day its own hymn from the Epiphany till Lent', () => {
     // Thursday 14 January 2027
-    expect(mp('2027-01-14')).toBe(55);
+    expect(mp('2027-01-14')).toBe('H23');
     expect(ep('2027-01-14')).toBe(61);
     expect(ep('2027-01-16')).toBe(49); // Saturday
     expect(mp('2027-01-17')).toBe(50); // Sunday
@@ -95,9 +100,9 @@ describe('the hymn for each office', () => {
 
   it('follows Lent and Passiontide, with none from Maundy Thursday', () => {
     expect(ep('2027-02-27')).toBe(67); // first Evensong of Lent III
-    expect(mp('2027-02-28')).toBe(68);
+    expect(mp('2027-02-28')).toBe('H36');
     expect(ep('2027-03-13')).toBe(94); // first Evensong of Passion Sunday
-    expect(mp('2027-03-14')).toBe(95);
+    expect(mp('2027-03-14')).toBe(96);
     expect(ep('2027-03-24')).toBe(94); // Wednesday in Holy Week
     expect(mp('2027-03-25')).toBeNull(); // Maundy Thursday
     expect(ep('2027-03-26')).toBeNull(); // Good Friday
@@ -116,15 +121,68 @@ describe('the hymn for each office', () => {
     expect(ep('2027-05-22')).toBe(159); // first Evensong of Trinity Sunday
     expect(mp('2027-05-23')).toBe(160);
     expect(ep('2027-05-23')).toBe(159);
-    expect(mp('2027-05-24')).toBe(165);
+    expect(mp('2027-05-24')).toBe(52);
     expect(ep('2027-05-24')).toBe(51);
     expect(ep('2027-05-29')).toBe(164); // Saturday
   });
 
-  it('gives Midday Prayer its own hymn every day', () => {
-    for (const iso of ['2026-12-17', '2027-03-26', '2027-07-04']) {
-      expect(officeHymnNumber('midday_prayer', d(iso))).toBe(261);
+  const run = (office, first, days) =>
+    Array.from({ length: days }, (_, i) => {
+      const day = d(first);
+      day.setDate(day.getDate() + i);
+      return officeHymnNumber(office, day);
+    });
+
+  it('has the hymns of Mattins and Lauds day about in a season of its own', () => {
+    expect(run('morning_prayer', '2026-12-15', 4)).toEqual([2, 'H3', 2, 'H3']);
+    expect(run('morning_prayer', '2027-02-15', 3)).toEqual(['H32', 66, 'H32']);
+    expect(run('morning_prayer', '2027-05-17', 3)).toEqual(['H47', 150, 'H47']);
+  });
+
+  it('leaves the morning a hymn the evening does not have', () => {
+    let day = d('2026-01-01');
+    while (day < d('2028-01-01')) {
+      const morning = officeHymnNumber('morning_prayer', day);
+      if (morning !== null) {
+        expect(morning, day.toDateString()).not.toBe(
+          officeHymnNumber('evening_prayer', day)
+        );
+      }
+      day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
     }
+  });
+
+  it('goes through Mattins, Lauds and Prime in three weeks of other days', () => {
+    const hymns = run('morning_prayer', '2027-06-06', 21);
+    expect(new Set(hymns)).toEqual(
+      new Set([
+        ...[165, 'H14', 'H17', 'H20', 'H23', 'H26', 'H29'],
+        ...['H56', 52, 53, 54, 55, 56, 57],
+        'H101',
+      ])
+    );
+    expect(hymns.filter((hymn) => hymn === 'H101')).toHaveLength(7);
+    // A weekday's hymn comes only on its own day.
+    const mondays = [1, 8, 15].map((i) => hymns[i]);
+    expect(new Set(mondays)).toEqual(new Set(['H14', 52, 'H101']));
+  });
+
+  it('gives Midday Prayer the hymns of Terce, Sext and None in turn', () => {
+    expect(run('midday_prayer', '2026-12-16', 4)).toEqual([
+      261,
+      'H105',
+      'H102',
+      261,
+    ]);
+    // Whitsun Day and the three days after have Veni Creator.
+    expect(run('midday_prayer', '2027-05-16', 5)).toEqual([
+      ...Array(4).fill('H103'),
+      'H102',
+    ]);
+    // None from Maundy Thursday till Low Sunday.
+    expect(run('midday_prayer', '2027-03-25', 10)).toEqual(
+      Array(10).fill(null)
+    );
     expect(officeHymnNumber('family_morning_prayer', d('2026-12-17'))).toBe(
       null
     );
@@ -142,8 +200,9 @@ describe('the hymn for each office', () => {
         const number = officeHymnNumber(office, day);
         if (number === null) continue;
         const hymn = officeHymnFor(office, day);
-        const words = hymn.book ? COMPLINE_HYMNS : OFFICE_HYMNS;
-        expect(words[number]).toBeTruthy();
+        expect(
+          `${hymn.book ? 'H' : ''}${hymn.numberInBook ?? hymn.number}`
+        ).toBe(String(number));
         expect(hymn.verses.at(-1).at(-1)).toMatch(/Amen\.$/);
       }
       day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
@@ -257,7 +316,7 @@ describe("the hymns of saints' days", () => {
 
   it("give way to the season's on other days, and to a Sunday", () => {
     expect(evening('2026-11-29', 'The First Sunday in Advent')).toBe(1);
-    expect(morning('2026-11-30', undefined)).toBe(2);
+    expect(morning('2026-11-30', undefined)).toBe('H3');
     expect(
       evening(
         '2026-12-24',
@@ -278,7 +337,7 @@ describe("the hymns of saints' days", () => {
   it('leave Midday Prayer its own hymn', () => {
     expect(
       officeHymnNumber('midday_prayer', d('2026-11-30'), 'Andrew the Apostle')
-    ).toBe(261);
+    ).toBe('H102');
   });
 
   it('have words for every hymn and verse the table names', () => {
@@ -346,11 +405,13 @@ describe('the hymns at Compline', () => {
     ['2027-05-24', 264],
     ['2027-11-28', 264], // Advent Sunday
   ])('%s: %s', (iso, number) => {
-    expect(compline(iso)?.number).toBe(number);
+    const hymn = compline(iso);
+    expect(hymn?.numberInBook ?? hymn?.number).toBe(number);
   });
 
   it('take Salvator mundi on holy days and their eves, but not in Lent or Eastertide', () => {
-    const number = (iso, feast) => compline(iso, feast)?.number;
+    const number = (iso, feast) =>
+      compline(iso, feast).numberInBook ?? compline(iso, feast).number;
     expect(number('2026-11-29', 'Eve of Andrew the Apostle')).toBe(107);
     expect(number('2026-11-30', 'Andrew the Apostle')).toBe(107);
     expect(number('2026-12-01', 'Tuesday after the First Sunday')).toBe(264);
@@ -385,7 +446,7 @@ describe('the hymns at Compline', () => {
     ]);
     expect(ending('2027-05-23')).toEqual(ordinary);
     // The hymn itself is left as it was.
-    expect(COMPLINE_HYMNS[107].verses).toHaveLength(4);
+    expect(HYMNER_HYMNS[107].verses).toHaveLength(4);
   });
 
   it('keep the Feast of the Holy Name with its own ending', () => {
@@ -394,7 +455,7 @@ describe('the hymns at Compline', () => {
       'The Holy Name of Our Lord Jesus Christ',
     ]) {
       const hymn = compline('2027-01-01', feast);
-      expect(hymn.number).toBe(112);
+      expect(hymn.numberInBook).toBe(112);
       expect(hymn.verses[0].at(-1)).toMatch(/^These be thy titles, Jesu/);
     }
     const whitsun = compline('2027-05-16').verses[0];
@@ -402,10 +463,13 @@ describe('the hymns at Compline', () => {
     expect(whitsun.at(-1)).toMatch(/^O may he save us/);
   });
 
-  it('keep each verse whole', () => {
-    for (const [number, hymn] of Object.entries(COMPLINE_HYMNS)) {
+  it('and the others from The Hymner keep each verse whole', () => {
+    for (const [number, hymn] of Object.entries(HYMNER_HYMNS)) {
       if (number === '112') continue;
-      for (const verse of hymn.verses) expect(verse, number).toHaveLength(4);
+      const lines = hymn.verses[0].length;
+      for (const verse of hymn.verses) {
+        expect(verse, number).toHaveLength(lines);
+      }
     }
   });
 
@@ -430,6 +494,126 @@ describe('the hymns at Compline', () => {
     expect(whitsun.findAll('.office-hymn__verse')).toHaveLength(12);
     expect(whitsun.find('.office-hymn__number').exists()).toBe(false);
     expect(show('2027-03-26').find('.office-hymn').exists()).toBe(false);
+  });
+});
+
+describe('the doxology of the day hours', () => {
+  const lastVerses = (office, iso, feast) =>
+    officeHymnFor(office, d(iso), feast)
+      .verses.slice(2)
+      .map(([first]) => first);
+
+  it('is the ordinary one on ordinary days', () => {
+    expect(lastVerses('midday_prayer', '2026-12-18')).toEqual([
+      'O Father, that we ask be done,',
+    ]);
+    expect(lastVerses('midday_prayer', '2026-12-16')).toEqual([
+      OFFICE_HYMNS[261].verses.at(-1)[0],
+    ]);
+    expect(lastVerses('morning_prayer', '2027-06-08').at(-1)).toMatch(/^All/);
+  });
+
+  it('changes with the season and on feasts of the Virgin Mary', () => {
+    const virginBorn = 'All honour, laud, and glory be,';
+    // Terce, Sext and None alike: the three days have one each.
+    for (const iso of ['2026-12-28', '2026-12-29', '2026-12-30']) {
+      expect(lastVerses('midday_prayer', iso)).toEqual([virginBorn]);
+    }
+    for (const iso of ['2027-04-05', '2027-04-06', '2027-04-07']) {
+      expect(lastVerses('midday_prayer', iso)).toEqual([
+        "We pray thee, King with glory deck'd,",
+        'To thee who, dead, again dost live,',
+      ]);
+    }
+    expect(
+      lastVerses('midday_prayer', '2027-08-15', 'The Virgin Mary, Mother')
+    ).toEqual([virginBorn]);
+    // The hymns themselves are left as they were.
+    expect(OFFICE_HYMNS[261].verses).toHaveLength(3);
+    expect(HYMNER_HYMNS[102].verses).toHaveLength(2);
+  });
+});
+
+describe("Bishop Ken's hymns", () => {
+  const hymn = (office, iso = '2026-12-17', feast) =>
+    officeHymnFor(office, d(iso), feast);
+  const firstLine = (office, iso, feast) =>
+    hymn(office, iso, feast).verses[0][0];
+
+  beforeEach(() => setHymnChoice('ken'));
+
+  it('take the place of the appointed ones, the same every day', () => {
+    for (const [iso, feast] of [
+      ['2026-12-17'],
+      ['2027-03-26'], // Good Friday
+      ['2026-11-30', 'Andrew the Apostle'],
+    ]) {
+      expect(firstLine('morning_prayer', iso, feast)).toBe(
+        'Awake, my soul, and with the sun'
+      );
+      expect(firstLine('evening_prayer', iso, feast)).toBe(
+        'All praise to thee, my God, this night,'
+      );
+      expect(firstLine('compline', iso, feast)).toBe(
+        "All praise to thee, in light array'd,"
+      );
+    }
+    // He wrote none for the day.
+    expect(hymn('midday_prayer').numberInBook).toBe(105);
+  });
+
+  it('are whole, but for the first half of the one for midnight', () => {
+    expect(hymn('morning_prayer').verses).toHaveLength(14);
+    expect(hymn('evening_prayer').verses).toHaveLength(12);
+    expect(KEN_HYMNS.midnight.verses).toHaveLength(13);
+    expect(hymn('compline').verseNumbers).toEqual([7, 8, 9, 10, 11, 12, 13]);
+    for (const { verses } of Object.values(KEN_HYMNS)) {
+      for (const verse of verses) expect(verse).toHaveLength(4);
+      expect(verses.at(-1)[0]).toBe(
+        'Praise God, from whom all blessings flow,'
+      );
+    }
+  });
+
+  it('name him and his book', () => {
+    setShowOfficeHymns(true);
+    const page = mount(OfficeLines, {
+      props: {
+        modules: MODULES.compline,
+        hymnFor: { office: 'compline', date: d('2026-12-17') },
+      },
+    });
+    expect(page.get('.office-hymn__latin').text()).toBe('A Midnight Hymn');
+    expect(page.get('.office-hymn__number').text()).toBe('7');
+    const credit = page.get('.office-hymn__credit');
+    expect(credit.text().replace(/\s+/g, ' ')).toBe(
+      'Bishop Thomas Ken, 1637–1711. A Manual of Prayers (1725), verses 7–13.'
+    );
+    expect(credit.get('a').attributes('href')).toBe(
+      'https://archive.org/details/amanualprayersf03kengoog/page/n138/mode/1up'
+    );
+  });
+
+  it('are remembered on this device, the appointed ones being the default', () => {
+    expect(window.localStorage.getItem(CHOICE_KEY)).toBe('ken');
+    officeHymns.choice = 'appointed';
+    reloadOfficeHymns();
+    expect(officeHymns.choice).toBe('ken');
+    window.localStorage.setItem(CHOICE_KEY, 'other');
+    reloadOfficeHymns();
+    expect(officeHymns.choice).toBe('appointed');
+  });
+});
+
+describe('the choice of hymns in the Display panel', () => {
+  it('is offered while hymns are on', async () => {
+    const panel = mount(DisplaySettings, { global: { plugins: [ui] } });
+    const choice = () => panel.find('[aria-label="Which hymns"]');
+    expect(choice().exists()).toBe(false);
+    setShowOfficeHymns(true);
+    await nextTick();
+    await choice().findAll('button')[1].trigger('click');
+    expect(officeHymns.choice).toBe('ken');
   });
 });
 
@@ -549,9 +733,9 @@ describe('in the office', () => {
     expect(midday.indexOf('O God, make speed')).toBeLessThan(
       midday.indexOf('A suitable hymn may be sung.')
     );
-    expect(midday.indexOf('O God of truth, O Lord of might')).toBeLessThan(
-      midday.indexOf('The Psalms')
-    );
+    const hymn = midday.indexOf("O God, Creation's secret force");
+    expect(hymn).toBeGreaterThan(midday.indexOf('A suitable hymn'));
+    expect(hymn).toBeLessThan(midday.indexOf('The Psalms'));
     const compline = officeText('compline', '2026-12-17');
     expect(compline.indexOf('Thanks be to God.')).toBeLessThan(
       compline.indexOf('Before the ending of the day')

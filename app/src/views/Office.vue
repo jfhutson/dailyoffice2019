@@ -244,10 +244,9 @@ export default {
     // English; see helpers/officeHymns.js.
     hymnFor() {
       if (this.serviceType !== 'office' || !this.isEnglish) return null;
-      const feast =
-        this.office === 'morning_prayer'
-          ? this.card?.primary_feast
-          : this.card?.primary_evening_feast;
+      const feast = ['evening_prayer', 'compline'].includes(this.office)
+        ? this.card?.primary_evening_feast
+        : this.card?.primary_feast;
       return { office: this.office, date: this.calendarDate, feast };
     },
     audioEnabled() {

@@ -5,7 +5,7 @@
     </p>
     <h3 class="office-hymn__title">{{ firstLine }}</h3>
     <p class="office-hymn__source">
-      <span class="office-hymn__latin">{{ hymn.latin }}</span>
+      <span class="office-hymn__latin">{{ hymn.latin || hymn.title }}</span>
     </p>
     <!-- A hymn printed without verses: each line hangs, as in the book. -->
     <template v-if="hymn.verses.length === 1">
@@ -31,9 +31,9 @@
       >
     </p>
     <p class="office-hymn__credit">
-      {{ hymn.author }}; tr. {{ hymn.translator }}.
+      {{ writers }}
       <a :href="hymnPageUrl(hymn)" target="_blank" rel="noopener noreferrer"
-        >{{ hymnBookName(hymn) }}, no. {{ hymn.number }}</a
+        >{{ hymnBookName(hymn) }}{{ number ? `, no. ${number}` : '' }}</a
       >{{ part }}.
     </p>
   </section>
@@ -41,10 +41,9 @@
 
 <script setup>
 /*
-  An office hymn from The English Hymnal (1906), or at Compline from The
-  Hymner (1905), set as the hymn book sets
-  it: numbered verses, a line to each line of the hymn. See
-  helpers/officeHymns.js for when it is shown.
+  An office hymn from The English Hymnal (1906) or another book (hymn.book),
+  set as the hymn book sets it: numbered verses, a line to each line of the
+  hymn. See helpers/officeHymns.js for when it is shown.
 */
 import { computed } from 'vue';
 import { hymnBookName, hymnPageUrl } from '@/helpers/officeHymns';
@@ -60,13 +59,39 @@ const firstLine = computed(() =>
   String(props.hymn.verses?.[0]?.[0] || '').replace(/[,;:.!?]+$/, '')
 );
 
+const writers = computed(() => {
+  const { author, translator } = props.hymn;
+  return translator
+    ? `${author}; tr. ${translator}.`
+    : 'Bishop Thomas Ken, 1637–1711.';
+});
+
+const number = computed(() => props.hymn.numberInBook ?? props.hymn.number);
+
+// Verse numbers, a run of them shortened: "1, 4, and 5"; "7–13".
+function verseList(numbers) {
+  const runs = [];
+  for (const n of numbers) {
+    const run = runs.at(-1);
+    if (run && n === run.at(-1) + 1) run.push(n);
+    else runs.push([n]);
+  }
+  const names = runs.flatMap((run) =>
+    run.length > 2 ? [`${run[0]}–${run.at(-1)}`] : run
+  );
+  if (names.length < 3) return names.join(' and ');
+  return `${names.slice(0, -1).join(', ')}, and ${names.at(-1)}`;
+}
+
 // Where the book appoints only some of the hymn: ", part 2", or its verses.
 const part = computed(() => {
-  const { part: name, verseNumbers } = props.hymn;
+  const { part: name, verseNumbers, doxologyFrom } = props.hymn;
+  if (doxologyFrom) {
+    return `, with a doxology from ${hymnBookName({ book: doxologyFrom })}`;
+  }
   if (name) return `, part ${name}`;
   if (!verseNumbers) return '';
-  const last = verseNumbers.at(-1);
-  return `, verses ${verseNumbers.slice(0, -1).join(', ')}, and ${last}`;
+  return `, verses ${verseList(verseNumbers)}`;
 });
 </script>
 

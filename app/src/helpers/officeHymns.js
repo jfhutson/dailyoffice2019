@@ -11,17 +11,32 @@
   - Midday Prayer: "A suitable hymn may be sung" after the opening versicles.
   - Compline: "A suitable hymn may be sung" after the reading.
 
-  Which hymn follows the book's own scheme. Its "Office Hymn" headings give
-  E. for Evensong and M. for Mattins, "the first Evensong being that on the
-  day before the festival" (Explanatory Notes). Morning Prayer takes the M.
-  hymn and Evening Prayer the E. hymn; the evening before a season or feast
-  that has a first Evensong takes that season's hymn. The book has "No
-  Office Hymns from Maundy Thursday till Low Sunday". Midday Prayer takes the
-  hymn for Sext (261).
+  One hymn for each office
+  ------------------------
+  The hymns are those of the old hours, in The English Hymnal and in The Hymner
+  (1905), both from the Sarum Breviary. Morning Prayer was made from Mattins,
+  Lauds and Prime, and Midday Prayer stands for Terce, Sext and None, so each
+  has several hymns to choose from. The choice depends only on the day, so that
+  it is the same for everyone praying the office, and again on opening it:
 
-  Compline takes that book's hymn for Compline (264) on ordinary days, and at
-  other times the hymn the Sarum Breviary appoints, from The Hymner (1905); see
-  complineHymn() below.
+  1. A holy day has its own hymn.
+  2. A season with hymns of its own has those of Mattins and Lauds, day about,
+     leaving out one that Evening Prayer has on the same day.
+  3. Other days, from the Epiphany to Lent and from Trinity to Advent, have the
+     hymns of Mattins, Lauds and Prime in turn. The weekdays have their own at
+     Mattins and Lauds, seven of each, so three weeks go by before all have
+     been sung. The Sarum books keep one pair for every day after Trinity; here
+     its weekdays have the weekday hymns, as in the Roman Breviary.
+  4. Midday Prayer has the hymns of Terce, Sext and None in turn, and at
+     Whitsuntide Veni Creator, Terce's own hymn then.
+
+  Evening Prayer has The English Hymnal's hymn for Evensong, "the first Evensong
+  being that on the day before the festival" (Explanatory Notes): the evening
+  before a season or feast that has a first Evensong takes that season's hymn.
+  Compline follows The Hymner; see complineHymn() below. There are "No Office
+  Hymns from Maundy Thursday till Low Sunday".
+
+  A reader can choose Bishop Ken's three hymns instead (KEN below).
 
   On a saint's day or other holy day Morning and Evening Prayer take its hymns
   (data/saintsDayHymns.js). Which feast is kept, and whether the evening before
@@ -32,36 +47,49 @@
 */
 import { reactive } from 'vue';
 
-import {
-  COMPLINE_HYMNS,
-  DOXOLOGIES,
-  HOLY_NAME_ENDING,
-} from '@/data/complineHymns';
+import { DOXOLOGIES, HOLY_NAME_ENDING, HYMNER_HYMNS } from '@/data/hymnerHymns';
+import { KEN_HYMNS } from '@/data/kenHymns';
 import { OFFICE_HYMNS } from '@/data/officeHymns';
 import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 
 export const STORAGE_KEY = 'officeHymns';
+export const CHOICE_KEY = 'officeHymnChoice';
+
+/** Which hymns a reader can have, the default first. */
+export const HYMN_CHOICES = [
+  { value: 'appointed', label: 'Of the day' },
+  { value: 'ken', label: 'Bishop Ken’s' },
+];
 
 /** The hymn book, scanned at archive.org. */
 export const HYMN_BOOK_URL = 'https://archive.org/details/englishhymnal00unse';
 
-/** Where the seasonal hymns at Compline come from. */
-export const COMPLINE_BOOK_URL = 'https://archive.org/details/TheHymner';
+/** The other books: the hymns' own (hymn.book), and where they are scanned. */
+export const HYMNER_URL = 'https://archive.org/details/TheHymner';
+export const KEN_BOOK_URL =
+  'https://archive.org/details/amanualprayersf03kengoog';
+
+const BOOKS = {
+  hymner: { name: 'The Hymner (1905)', url: HYMNER_URL },
+  ken: { name: 'A Manual of Prayers (1725)', url: KEN_BOOK_URL },
+};
+const ENGLISH_HYMNAL = {
+  name: 'The English Hymnal (1906)',
+  url: HYMN_BOOK_URL,
+};
 
 /** The name of the book a hymn is from. */
 export function hymnBookName(hymn) {
-  return hymn.book === 'hymner'
-    ? 'The Hymner (1905)'
-    : 'The English Hymnal (1906)';
+  return (BOOKS[hymn.book] || ENGLISH_HYMNAL).name;
 }
 
 /** The page of the hymn book where a hymn starts. */
 export function hymnPageUrl(hymn) {
-  const book = hymn.book === 'hymner' ? COMPLINE_BOOK_URL : HYMN_BOOK_URL;
-  return `${book}/page/n${hymn.leaf}/mode/1up`;
+  const { url } = BOOKS[hymn.book] || ENGLISH_HYMNAL;
+  return `${url}/page/n${hymn.leaf}/mode/1up`;
 }
 
-export const officeHymns = reactive({ show: false });
+export const officeHymns = reactive({ show: false, choice: 'appointed' });
 
 function readShow() {
   try {
@@ -71,8 +99,28 @@ function readShow() {
   }
 }
 
+function readChoice() {
+  try {
+    return window.localStorage.getItem(CHOICE_KEY) === 'ken'
+      ? 'ken'
+      : 'appointed';
+  } catch {
+    return 'appointed';
+  }
+}
+
 export function reloadOfficeHymns() {
   officeHymns.show = readShow();
+  officeHymns.choice = readChoice();
+}
+
+export function setHymnChoice(choice) {
+  officeHymns.choice = choice === 'ken' ? 'ken' : 'appointed';
+  try {
+    window.localStorage.setItem(CHOICE_KEY, officeHymns.choice);
+  } catch {
+    // As below, the choice lasts the visit.
+  }
 }
 
 export function setShowOfficeHymns(show) {
@@ -127,44 +175,80 @@ export function adventSunday(year) {
   return addDays(december3, -december3.getDay());
 }
 
+// A hymn of The Hymner; the others are numbers in The English Hymnal.
+const hymner = (number) => ({ book: 'hymner', number });
+
 /*
   The book's seasons for its office hymns, by day. Each season's hymns:
-  morning and evening (by weekday, 0 = Sunday, where they change through the
-  week), and firstEvensong for the evening before it begins, where the book
-  gives one.
+  mattins and lauds, and evening (by weekday, 0 = Sunday, where they change
+  through the week), and firstEvensong for the evening before it begins, where
+  the book gives one. ordinary marks the seasons without hymns of their own.
 */
+const WEEKDAY_HYMNS = {
+  mattins: [14, 17, 20, 23, 26, 29].map(hymner),
+  lauds: [52, 53, 54, 55, 56, 57],
+};
+
 const SEASONS = {
-  advent: { morning: 2, evening: 1, firstEvensong: 1 },
+  advent: { mattins: 2, lauds: hymner(3), evening: 1, firstEvensong: 1 },
   // Christmas Eve's Evensong takes 14; Christmas Day to the Epiphany, 17 and 18.
-  christmas: { morning: 17, evening: 18, firstEvensong: 14 },
+  christmas: { mattins: 17, lauds: 18, evening: 18, firstEvensong: 14 },
   // The Epiphany and its octave.
-  epiphany: { morning: 38, evening: 38, firstEvensong: 38 },
+  epiphany: { mattins: 38, lauds: hymner(9), evening: 38, firstEvensong: 38 },
   // "From the octave of the Epiphany till Lent": a hymn for each day.
   epiphanyToLent: {
-    morning: [50, 52, 53, 54, 55, 56, 57],
+    ordinary: true,
+    mattins: [50, ...WEEKDAY_HYMNS.mattins],
+    lauds: [hymner(12), ...WEEKDAY_HYMNS.lauds],
     evening: [51, 58, 59, 60, 61, 62, 49],
   },
   // Ash Wednesday till the Third Sunday in Lent.
-  lent: { morning: 66, evening: 65 },
+  lent: { mattins: hymner(32), lauds: 66, evening: 65 },
   // The Third Sunday in Lent till Passion Sunday.
-  midLent: { morning: 68, evening: 67, firstEvensong: 67 },
+  midLent: { mattins: 68, lauds: hymner(36), evening: 67, firstEvensong: 67 },
   // Passion Sunday "and daily till Maundy Thursday".
-  passiontide: { morning: 95, evening: 94, firstEvensong: 94 },
+  passiontide: { mattins: 95, lauds: 96, evening: 94, firstEvensong: 94 },
   // "No Office Hymns from Maundy Thursday till Low Sunday."
-  triduum: { morning: null, evening: null },
+  triduum: { evening: null },
   // Low Sunday till the Ascension.
-  easter: { morning: 123, evening: 125, firstEvensong: 125 },
+  easter: { mattins: 123, lauds: 124, evening: 125, firstEvensong: 125 },
   // The Ascension till Whitsun Eve.
-  ascension: { morning: 142, evening: 141, firstEvensong: 141 },
+  ascension: { mattins: 141, lauds: 142, evening: 141, firstEvensong: 141 },
   // Whitsun Eve's Evensong, then daily till Trinity Sunday.
-  whitsun: { morning: 150, evening: 151, firstEvensong: 150 },
-  trinitySunday: { morning: 160, evening: 159, firstEvensong: 159 },
-  // "From Trinity Sunday till Advent": 165 every morning; 51 every evening
-  // but Saturday, which has 164.
+  whitsun: {
+    mattins: 150,
+    lauds: hymner(47),
+    evening: 151,
+    firstEvensong: 150,
+  },
+  trinitySunday: { mattins: 159, lauds: 160, evening: 159, firstEvensong: 159 },
+  // "From Trinity Sunday till Advent": 51 every evening but Saturday, which has
+  // 164.
   trinity: {
-    morning: [165, 165, 165, 165, 165, 165, 165],
+    ordinary: true,
+    mattins: [165, ...WEEKDAY_HYMNS.mattins],
+    lauds: [hymner(56), ...WEEKDAY_HYMNS.lauds],
     evening: [51, 51, 51, 51, 51, 51, 164],
   },
+};
+
+const PRIME = hymner(101);
+const TERCE = hymner(102);
+const TERCE_AT_WHITSUN = hymner(103);
+const SEXT = 261;
+const NONE = hymner(105);
+
+/*
+  Bishop Ken wrote for the morning, the evening, and waking at midnight.
+  Compline has the second half of the last, from "All praise to thee, in light
+  array'd" to "And make my very dreams devout"; the first half is for one who
+  has just woken. He wrote nothing for the day, so Midday Prayer keeps the hymn
+  it would have.
+*/
+const KEN = {
+  morning_prayer: { hymn: 'morning' },
+  evening_prayer: { hymn: 'evening' },
+  compline: { hymn: 'midnight', verses: [7, 8, 9, 10, 11, 12, 13] },
 };
 
 /** The book's season for its office hymns on a given day. */
@@ -224,16 +308,37 @@ const FEASTS_OF_MARY = [
 ];
 
 /*
+  The Hymner's "Special Doxology" for a day (pp. 109-110), or undefined on an
+  ordinary day. The day is taken as a whole: the evening before a season has
+  the doxology of its own day, but a feast's begins on its eve.
+*/
+function specialDoxology(date, feast) {
+  const bySeason = {
+    christmas: 'virginBorn',
+    epiphany: 'epiphany',
+    easter: 'easter',
+    ascension: 'ascension',
+    whitsun: 'whitsun',
+  }[hymnSeason(date)];
+  if (bySeason) return bySeason;
+  const month = date.getMonth();
+  const toCandlemas = month === 0 || (month === 1 && date.getDate() <= 2);
+  const { name } = readFeast(feast);
+  const ofMary = FEASTS_OF_MARY.some((day) => name.startsWith(day));
+  return toCandlemas || ofMary ? 'virginBorn' : undefined;
+}
+
+/*
   The hymn at Compline, by the rubrics of The Hymner (pp. 113-119), with which
   Palmer's Order of Compline throughout the Year (1899) agrees:
 
   - Te lucis: ordinary days from the octave of the Epiphany to the First Sunday
     in Lent, and from Trinity Sunday to Christmas.
-  - Salvator mundi (107): Christmas Eve to the octave of the Epiphany; Whitsun
-    Eve, and Thursday to Saturday in Whitsun week; and "all Double Feasts" of
-    the two times that have Te lucis. Those are here Trinity Sunday and the
-    holy days of data/saintsDayHymns.js, each from its eve, as its first
-    Evensong is.
+  - Salvator mundi (107), its doxology changing with the day: Christmas Eve to
+    the octave of the Epiphany; Whitsun Eve, and Thursday to Saturday in Whitsun
+    week; and "all Double Feasts" of the two times that have Te lucis. Those are
+    here Trinity Sunday and the holy days of data/saintsDayHymns.js, each from
+    its eve, as its first Evensong is.
   - Christe, qui Lux es (108): the First Sunday in Lent till Passion Sunday.
   - Cultor Dei (109): Passion Sunday to the Wednesday in Holy Week.
   - None from Maundy Thursday till Low Sunday.
@@ -246,79 +351,83 @@ const FEASTS_OF_MARY = [
   the Dedication are left out, as the Prayer Book does not keep them.
 */
 function complineHymn(date, feast) {
-  const fromHymner = (number, doxology) => ({
-    book: 'hymner',
-    number,
-    doxology,
-  });
   const { name } = readFeast(feast);
-  if (name.includes('Holy Name')) return fromHymner(112, 'holyName');
+  if (name.includes('Holy Name')) return { ...hymner(112), ofHolyName: true };
 
   const season = hymnSeason(date);
-  const isChristmasEve = date.getMonth() === 11 && date.getDate() === 24;
-  if (season === 'christmas' || isChristmasEve) {
-    return fromHymner(107, 'virginBorn');
+  if (season === 'christmas' || season === 'epiphany') return hymner(107);
+  if (date.getMonth() === 11 && date.getDate() === 24) {
+    return { ...hymner(107), doxology: 'virginBorn' };
   }
   const fromEaster = daysFromEaster(date);
   switch (season) {
-    case 'epiphany':
-      return fromHymner(107, 'epiphany');
     case 'lent':
       // Ash Wednesday and the days after it still have Te lucis.
-      if (fromEaster >= -42) return fromHymner(108);
+      if (fromEaster >= -42) return hymner(108);
       break;
     case 'midLent':
-      return fromHymner(108);
+      return hymner(108);
     case 'passiontide':
-      return fromHymner(109);
+      return hymner(109);
     case 'triduum':
       return null;
     case 'easter':
-      return fromHymner(110);
+      return hymner(110);
     case 'ascension':
-      return fromEaster === 48 ? fromHymner(107, 'ascension') : fromHymner(111);
+      return hymner(fromEaster === 48 ? 107 : 111);
     case 'whitsun':
-      return fromEaster <= 52 ? fromHymner(112) : fromHymner(107, 'whitsun');
+      return hymner(fromEaster <= 52 ? 112 : 107);
     case 'trinitySunday':
-      return fromHymner(107, 'ordinary');
+      return hymner(107);
   }
-
-  if (!SAINTS_DAY_HYMNS.some(({ day }) => name.startsWith(day))) return 264;
-  const beforeCandlemas = date.getMonth() === 0;
-  const ofMary = FEASTS_OF_MARY.some((day) => name.startsWith(day));
-  return fromHymner(107, beforeCandlemas || ofMary ? 'virginBorn' : 'ordinary');
+  const isHolyDay = SAINTS_DAY_HYMNS.some(({ day }) => name.startsWith(day));
+  return isHolyDay ? hymner(107) : 264;
 }
 
-// The hymn itself for what complineHymn() appoints from The Hymner.
-function hymnFromHymner({ number, doxology }) {
-  const hymn = COMPLINE_HYMNS[number];
-  let { verses } = hymn;
-  if (doxology === 'holyName') {
-    verses = [[...verses[0].slice(0, -1), HOLY_NAME_ENDING]];
-  } else if (doxology) {
-    verses = [...verses, ...DOXOLOGIES[doxology]];
+// Each of a list of hymns in turn, a day to each.
+function inTurn(hymns, date) {
+  const dayNumber =
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+  return hymns[dayNumber % hymns.length];
+}
+
+/** The hymn at Morning Prayer on a day without one of its own. */
+function morningHymn(season, date) {
+  if (season === 'triduum') return null;
+  const { mattins, lauds, evening, ordinary } = SEASONS[season];
+  const hymns = [forWeekday(mattins, date), forWeekday(lauds, date)];
+  if (ordinary) return inTurn([...hymns, PRIME], date);
+  return inTurn(
+    hymns.filter((hymn) => hymn !== evening),
+    date
+  );
+}
+
+function middayHymn(season, date) {
+  if (season === 'triduum') return null;
+  if (season === 'whitsun' && daysFromEaster(date) <= 52) {
+    return TERCE_AT_WHITSUN;
   }
-  return { book: 'hymner', number, ...hymn, verses };
+  return inTurn([TERCE, SEXT, NONE], date);
 }
 
 /*
-  The hymn the book appoints for an office: its number, or its number and
-  verses, or null where the book has none. feast is the name of the day (or,
-  in the evening, of the evening) in the app's calendar.
+  The hymn appointed for an office: its number in The English Hymnal, or its
+  number and verses, or its book and number, or null where there is none. feast
+  is the name of the day (or, in the evening, of the evening) in the app's
+  calendar.
 */
 function appointedHymn(office, date, feast) {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) return null;
-  if (office === 'midday_prayer') return 261;
   if (office === 'compline') return complineHymn(date, feast);
 
+  const season = hymnSeason(date);
+  if (office === 'midday_prayer') return middayHymn(season, date);
   if (office !== 'morning_prayer' && office !== 'evening_prayer') return null;
 
-  const season = hymnSeason(date);
   const ofSaint = season !== 'triduum' && saintsDayHymn(office, season, feast);
   if (ofSaint) return ofSaint;
-  if (office === 'morning_prayer') {
-    return forWeekday(SEASONS[season].morning, date);
-  }
+  if (office === 'morning_prayer') return morningHymn(season, date);
 
   // The evening before a season or feast with a first Evensong.
   const tomorrow = addDays(date, 1);
@@ -330,38 +439,76 @@ function appointedHymn(office, date, feast) {
 }
 
 /**
- * The number of the office hymn for an office on a day, or null where there is
- * none: in The English Hymnal (1906), or for the seasonal hymns at Compline
- * (107 to 112) in The Hymner (1905). office is 'morning_prayer',
- * 'midday_prayer', 'evening_prayer' or 'compline'; feast is the name the app's
- * calendar gives the day, or the evening ("Eve of Andrew the Apostle").
+ * Which hymn is appointed for an office on a day: its number in The English
+ * Hymnal, as "H" and its number for one in The Hymner, or null where there is
+ * none. office is 'morning_prayer', 'midday_prayer', 'evening_prayer' or
+ * 'compline'; feast is the name the app's calendar gives the day, or the
+ * evening ("Eve of Andrew the Apostle").
  */
 export function officeHymnNumber(office, date, feast) {
   const appointed = appointedHymn(office, date, feast);
+  if (appointed?.book === 'hymner') return `H${appointed.number}`;
   return appointed?.number ?? appointed;
 }
 
-/**
- * The hymn itself: its number and its entry in OFFICE_HYMNS, or null. One from
- * The Hymner has book: 'hymner', and the doxology of the day. Where
- * the book appoints only some of its verses, verses has those alone,
- * verseNumbers their numbers in the book, and part the book's name for them.
- */
-export function officeHymnFor(office, date, feast) {
-  const appointed = appointedHymn(office, date, feast);
-  if (appointed?.book === 'hymner') return hymnFromHymner(appointed);
-  const number = officeHymnNumber(office, date, feast);
-  const hymn = number && OFFICE_HYMNS[number];
-  if (!hymn) return null;
-  const { verses: verseNumbers, part } = appointedHymn(office, date, feast);
-  if (!verseNumbers) return { number, ...hymn };
+function onlyVerses(hymn, verseNumbers) {
+  if (!verseNumbers) return hymn;
   return {
-    number,
     ...hymn,
-    part,
     verseNumbers,
     verses: verseNumbers.map((n) => hymn.verses[n - 1]),
   };
+}
+
+// The hymn itself, for what is appointed from The Hymner.
+function hymnFromHymner({ number, doxology, ofHolyName }, date, feast) {
+  const hymn = HYMNER_HYMNS[number];
+  let { verses } = hymn;
+  if (ofHolyName) {
+    verses = [[...verses[0].slice(0, -1), HOLY_NAME_ENDING]];
+  } else if (hymn.doxology) {
+    const ending = doxology || specialDoxology(date, feast) || hymn.doxology;
+    verses = [...verses, ...DOXOLOGIES[ending]];
+  }
+  return { ...hymn, book: 'hymner', numberInBook: number, verses };
+}
+
+function kenHymn(office) {
+  const { hymn, verses } = KEN[office];
+  return onlyVerses({ ...KEN_HYMNS[hymn], book: 'ken' }, verses);
+}
+
+/**
+ * The hymn for an office on a day, or null where there is none: Bishop Ken's,
+ * if the reader has chosen them, or the one appointed.
+ *
+ * One of The English Hymnal has number, its number there; one of another book
+ * has book, and numberInBook if it is numbered. Where only some of its verses
+ * are sung, verses has those alone, verseNumbers their numbers in the book, and
+ * part the book's name for them. doxologyFrom names the book its last verse is
+ * from, when that is another one.
+ */
+export function officeHymnFor(office, date, feast) {
+  if (officeHymns.choice === 'ken' && KEN[office]) return kenHymn(office);
+  const appointed = appointedHymn(office, date, feast);
+  if (appointed?.book === 'hymner') {
+    return hymnFromHymner(appointed, date, feast);
+  }
+  const number = appointed?.number ?? appointed;
+  const words = number && OFFICE_HYMNS[number];
+  if (!words) return null;
+  const hymn = { number, ...words };
+  // The hymns of Terce, Sext and None change their doxology together.
+  const doxology = number === SEXT && specialDoxology(date, feast);
+  if (doxology) {
+    return {
+      ...hymn,
+      verses: [...hymn.verses.slice(0, -1), ...DOXOLOGIES[doxology]],
+      doxologyFrom: 'hymner',
+    };
+  }
+  if (!appointed.verses) return hymn;
+  return { ...onlyVerses(hymn, appointed.verses), part: appointed.part };
 }
 
 // Where the hymn goes: the heading of its section; the rubric it follows
@@ -401,6 +548,6 @@ export function hymnPlace(office) {
 reloadOfficeHymns();
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (event) => {
-    if (event.key === STORAGE_KEY) reloadOfficeHymns();
+    if ([STORAGE_KEY, CHOICE_KEY].includes(event.key)) reloadOfficeHymns();
   });
 }

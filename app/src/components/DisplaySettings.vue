@@ -123,13 +123,14 @@
       <div class="display-row__copy">
         <h3 class="display-row__label">Office hymns</h3>
         <p class="display-row__hint">
-          Include the hymn assigned to each office by
+          Include a hymn at each office where the Prayer Book allows one, from
           <a :href="HYMN_BOOK_URL" target="_blank" rel="noopener noreferrer"
             >The English Hymnal (1906)</a
-          >, and at Compline by
-          <a :href="COMPLINE_BOOK_URL" target="_blank" rel="noopener noreferrer"
+          >
+          and
+          <a :href="HYMNER_URL" target="_blank" rel="noopener noreferrer"
             >The Hymner (1905)</a
-          >, where the Prayer Book allows a hymn.
+          >.
         </p>
       </div>
       <UiSwitch
@@ -138,15 +139,36 @@
         @update:model-value="setShowOfficeHymns"
       />
     </section>
+
+    <section v-if="officeHymns.show" class="display-row">
+      <h3 class="display-row__label">Which hymns</h3>
+      <UiSegmented
+        :model-value="officeHymns.choice"
+        block
+        aria-label="Which hymns"
+        :options="HYMN_CHOICES"
+        @update:model-value="setHymnChoice"
+      />
+      <p class="display-row__hint">
+        The hymn of the day changes with the season and the feast.
+        <a :href="KEN_BOOK_URL" target="_blank" rel="noopener noreferrer"
+          >Bishop Ken’s three</a
+        >, for morning, evening and midnight, are the same every day; Midday
+        Prayer keeps the hymn of the day.
+      </p>
+    </section>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
 import {
-  COMPLINE_BOOK_URL,
+  HYMNER_URL,
   HYMN_BOOK_URL,
+  HYMN_CHOICES,
+  KEN_BOOK_URL,
   officeHymns,
+  setHymnChoice,
   setShowOfficeHymns,
 } from '@/helpers/officeHymns';
 import TextSizeControl from '@/components/TextSizeControl.vue';
