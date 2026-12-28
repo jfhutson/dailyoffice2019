@@ -288,9 +288,16 @@ await step('Chant plays', async () => {
 });
 
 await step('Office audio plays', async () => {
-  // An office that has a recording; today's may not.
-  await open('/office/evening_prayer/2026/12/24');
-  await until('the player', 60, () => /Play audio/i.test([...document.querySelectorAll('.audio-player button')].map((b) => `${b.textContent} ${b.getAttribute('aria-label')}`).join(' ')));
+  // Recordings reach from three days ago to nine days ahead, and a day whose
+  // feast the test site imitates (feast_imitated in Office.vue) has none.
+  let found = null;
+  for (const offset of [2, -2, 3, 1]) {
+    const day = new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10).split('-').map(Number).join('/');
+    await open(`/office/evening_prayer/${day}`);
+    found = await until('the player', 45, () => /Play audio/i.test([...document.querySelectorAll('.audio-player button')].map((b) => `${b.textContent} ${b.getAttribute('aria-label')}`).join(' '))).then(() => day, () => null);
+    if (found) break;
+  }
+  if (!found) throw new Error('no day near today has a player');
   await press('Play audio', '.audio-player button');
   const playing = () => {
     const text = sh('dumpsys media_session');
@@ -300,7 +307,7 @@ await step('Office audio plays', async () => {
   for (let i = 0; i < 20 && !playing(); i += 1) await sleep(1000);
   const heard = playing();
   await press('Pause audio', '.audio-player button').catch(() => {});
-  note('Office audio plays', heard, heard ? 'the phone says it is playing' : 'the phone never said it was playing');
+  note('Office audio plays', heard, heard ? `the phone says it is playing ${found}` : 'the phone never said it was playing');
 });
 
 await step('Hymn tune plays', async () => {
