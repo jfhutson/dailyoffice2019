@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import portions from '../../../site/office/data/rule_of_benedict.json';
 import homilies from '../../../site/office/data/matins_homilies.json';
 import sermons from '../../../site/office/data/matins_sermons.json';
+import lives from '../../../site/office/data/saints_lives.json';
 import {
   breviarySunday,
   christianYearDay,
@@ -11,9 +12,9 @@ import {
   homilyModule,
   homilyOnLesson,
   migratedReadingsSettings,
+  readingFor,
   ruleModule,
   rulePortions,
-  sermonFor,
   sermonModule,
   takeHymnsSwitch,
   withAdditionalReadings,
@@ -62,6 +63,7 @@ describe('settings', () => {
       'christian_year_office',
       'rule_of_benedict_office',
       'office_hymns',
+      'saints_lives_office',
       'grace',
     ]);
     expect(settings.slice(2, 6).map((s) => s.setting_string_order)).toEqual([
@@ -79,11 +81,18 @@ describe('settings', () => {
       'keble',
       'rule',
     ]);
-    expect(new Set(added.options.map((o) => o.abbreviation)).size).toBe(32);
+    expect(new Set(added.options.map((o) => o.abbreviation)).size).toBe(64);
     expect(added.options[15].value).toBe('homilies-sermons-keble-rule');
-    expect(added.options[16].value).toBe('hymns');
+    // Share links made before the lives were added keep their meaning.
+    const letter = (value) =>
+      added.options.find((o) => o.value === value).abbreviation;
+    expect(letter('homilies-sermons-keble-rule')).toBe('P');
+    expect(letter('hymns')).toBe('a');
+    expect(letter('homilies-sermons-keble-rule-hymns')).toBe('p');
+    expect(added.options[16].value).toBe('lives');
+    expect(added.options[32].value).toBe('hymns');
     expect(added.options.at(-1).value).toBe(
-      'homilies-sermons-keble-rule-hymns'
+      'homilies-sermons-keble-rule-lives-hymns'
     );
     expect(settings[6].options.map((o) => o.value)).toEqual(['sarum', 'ken']);
   });
@@ -282,16 +291,23 @@ describe('homilies and poems', () => {
 
 describe('sermons', () => {
   const occasion = ([year, month, day], feast, listed) =>
-    sermonFor(sermons, new Date(year, month - 1, day), feast, listed)?.occasion;
+    readingFor(sermons, new Date(year, month - 1, day), feast, listed)
+      ?.occasion;
 
   // As SermonTests in office/test_additional_readings.py.
   it.each([
-    [[2026, 12, 27], 'John, Apostle and Evangelist', 'St. John’s Day'],
+    [[2026, 12, 27], 'John, Apostle and Evangelist', 'the Octave of St. John'],
     [
       [2026, 12, 27],
       'The First Sunday of Christmas',
-      'the Sunday after Christmas',
+      'a day in the Octave of Christmas',
     ],
+    [
+      [2026, 12, 30],
+      'Wednesday after Christmas Day',
+      'a day in the Octave of Christmas',
+    ],
+    [[2026, 10, 29], 'Thursday after the Twenty-Second Sunday', undefined],
     [
       [2028, 8, 6],
       'The Ninth Sunday after Pentecost (Proper 13)',
@@ -341,6 +357,49 @@ describe('sermons', () => {
     [[2026, 11, 29], null],
   ])('count the Sunday %s by the month', ([year, month, day], name) => {
     expect(breviarySunday(new Date(year, month - 1, day))).toBe(name);
+  });
+});
+
+describe('lives of the saints', () => {
+  // As SaintsLifeTests in office/test_additional_readings.py.
+  it.each([
+    [
+      'Thursday after the Fourth Sunday of Epiphany, or Septuagesima',
+      'Brigid, Abbess of Kildare, 523',
+      'The Life of St. Brigid',
+    ],
+    [
+      'Ember Day',
+      'Ninian, Bishop in Galloway, c. 430',
+      'The Life of St. Ninian',
+    ],
+    ['Thomas the Apostle', '', 'The Life of St. Thomas'],
+    ['Christ the King', 'Cecilia, Martyr at Rome, c. 230', undefined],
+  ])('on %s with %s', (feast, listed, title) => {
+    expect(
+      readingFor(lives, new Date(2026, 8, 16), feast, [listed])?.title
+    ).toBe(title);
+  });
+
+  it('is read at the office chosen for it, for the feast shown there', async () => {
+    const settings = {
+      additional_readings: 'lives-hymns',
+      saints_lives_office: 'evening_prayer',
+    };
+    const extra = {
+      date: new Date(2026, 10, 29),
+      calendarDay: { primary_evening_feast: 'Eve of Andrew the Apostle' },
+    };
+    const evening = await withAdditionalReadings(
+      office('Romans 8'),
+      context(settings, { ...extra, office: 'evening_prayer' })
+    );
+    expect(evening.at(-1).name).toBe('Life of the Saint');
+    expect(evening.at(-1).lines[0].content).toBe('The Life of St. Andrew');
+    expect(evening.at(-1).lines.at(-1).source_url).toContain('/page/n');
+    expect(
+      await withAdditionalReadings(office('Romans 8'), context(settings, extra))
+    ).toBeNull();
   });
 });
 

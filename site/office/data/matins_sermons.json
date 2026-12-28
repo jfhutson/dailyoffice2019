@@ -138,6 +138,21 @@
   },
   {
     "days": [
+      "John, Apostle"
+    ],
+    "occasion": "the feast of St. John before the Latin Gate",
+    "kind": "reading",
+    "father": "St. Jerome",
+    "volume": 2,
+    "page": 901,
+    "paragraphs": [
+      "The Apostle John was one of the disciples of the Lord. There is a tradition that he was the youngest of the Apostles. He was a virgin when the Faith of Christ found him, and he hath remained a virgin for ever. This is why he was “the disciple whom Jesus loved” more than any of the others, and why he “leaned on Jesus’ Breast.” When Peter, who had been married, wished to ask the Lord who it was that was about to betray Him, he dared not ask for himself, but beckoned to John, that he should ask it. After the Resurrection, when “Mary Magdalene came and told the disciples that the Lord was risen, Peter and John ran both together to the sepulchre, but John did outrun Peter.” Later on, when the Apostles were on the Sea of Galilee, in a ship, fishing, “Jesus stood on the shore, but the disciples knew not that it was Jesus,” till virgin knew Virgin, and “that disciple whom Jesus loved saith unto Peter: It is the Lord.”",
+      "John was both an Apostle, and an Evangelist, and a Prophet. He was an Apostle, in that he wrote to the Churches, as their Teacher. He was an Evangelist, in that he wrote one of the Gospels, the like whereto was not done by any other of the twelve Apostles, save Matthew. He was a Prophet, in that when he was in the isle of Patmos, whither he had been banished by Domitian on account of his uplifting of his testimony for the Lord, he saw there that Apocalypse which containeth such unfathomable mysteries concerning “things which shall be hereafter.” Tertullian also saith that when he was at Rome, he was put into a vessel of boiling oil, but that he came out cleaner and healthier than he went in.",
+      "There is a great difference between his Gospel and the three others. Matthew beginneth to write as of a man “The Book of the Generation of Jesus Christ, the Son of David, the son of Abraham.” Luke’s first words of history relate to the priesthood of Zacharias: Mark commenceth with the prophecies of Malachi and Isaiah. The first hath the face of a man, with an human genealogy; the second hath the face of a calf, being a victim offered by priests; the third hath the face of a lion, even “the voice of one crying in the wilderness, Prepare ye the way of the Lord, make His paths straight” but the John of whom I write is like a flying eagle, whose kingly flight beareth him up above earth-gathered clouds, an eagle that wingeth his way toward the Father Himself, and which crieth: “In the beginning was the Word, and the Word was with God, and the Word was God.”"
+    ]
+  },
+  {
+    "days": [
       "Holy Innocents"
     ],
     "occasion": "the Holy Innocents’ Day",
@@ -169,9 +184,12 @@
   },
   {
     "days": [
-      "First Sunday of Christmas"
+      "First Sunday of Christmas",
+      "December 29",
+      "December 30",
+      "December 31"
     ],
-    "occasion": "the Sunday after Christmas",
+    "occasion": "a day in the Octave of Christmas",
     "octave": "Christmas",
     "kind": "sermon",
     "father": "St. Leo the Great",
@@ -1356,6 +1374,22 @@
     "days": [
       "Nativity of John the Baptist"
     ],
+    "occasion": "the fourth day of St. John the Baptist",
+    "octave": "the Nativity of St. John the Baptist",
+    "kind": "sermon",
+    "father": "St. Basil",
+    "volume": 3,
+    "page": 700,
+    "paragraphs": [
+      "The voice of the Lord is upon the waters. What voice is this What are these waters? Let us take that which is here said as a prophecy. Thou rememberest how that this is the record of John, when the Jews (sent Priests and Levites from Jerusalem to ask him, Who art thou? And he confessed and denied not, but confessed, I am not the Christ. And they asked him, What then? Art thou Elias? And he saith, I am not. Art thou that Prophet? And he answered, No. Then said they unto him, Who art thou? that we may give an answer to them that sent us. (What sayest thou of thyself?) He said, I am the voice of one crying in the wilderness. Therefore, John is the voice of the Lord. This is he, of whom it is written, Behold, I send My messenger before Thy face to make ready a people prepared for the Lord This voice upon the waters was heard upon those of Jordan, wherein he baptized, preaching the baptism of repentance for the remission of sins Nor was this voice heard upon the waters of Jordan only, but also, in Enon near to Salim, because there was much water there.",
+      "The voice of the Lord upon the waters, then, is John upon baptism. Then also the God of glory thundereth. For (when Jesus came from Nazareth of Galilee, and was baptized of John in Jordan.) there came a voice from heaven, saying, This is My Beloved Son, in Whom I am well pleased. Then also was it true that The Lord is upon many waters when He was pleased to come from Galilee to Jordan unto John, to be baptized of him, to fulfil all righteousness which is of the law. The voice of the Lord is powerful: powerful to heal the weaknesses of the people through the baptism of repentance, baptizing through John with water unto repentance. The voice of the Lord is powerful, which saith: Repent ye, for the kingdom of heaven is at hand, and Bring forth fruits meet for repentance.",
+      "The voice of the Lord breaketh the cedars. This may well be said of him who, being sent as a messenger before the face of the Lord, to make ready for Him a prepared people, made the crooked places straight, by breaking down and treading flat the haughty growths of ungodliness that had lifted themselves up to block out the acknowledgment of God. He by whom every valley was exalted, and every mountain and hill was made low, the same was he who broke the cedars, and made straight in the desert an highway for our God, by laying low in repentance the hearts that were haughty, and proud, and lifted up. The Lord availing Himself of that preparation, smote down at His coming every power that withstood Him, which are spoken of under a similitude as the cedars of Lebanon. For the Lord must reign till He hath put all enemies under His feet, and trodden down these cedars."
+    ]
+  },
+  {
+    "days": [
+      "Nativity of John the Baptist"
+    ],
     "occasion": "the Octave of St. John the Baptist",
     "octave": "the Nativity of St. John the Baptist",
     "kind": "sermon",
@@ -1381,6 +1415,21 @@
       "Dearly beloved brethren, in the joy of all the holy Feast-days the whole world is partaker. There is but one love of God, and whatsoever is solemnly called to memory, if it hath been done for the salvation of all, must needs be worth the honour of a joyful memorial at the hands of all. Nevertheless, this feast which we are keeping today, besides that world-wide worship which it doth of right get throughout all the earth, doth deserve from this city of ours an outburst of gladness altogether special and our own. In this place it was that the two chiefest of the Apostles did so right gloriously finish their race. And upon this day whereon they lifted up that their last testimony, let it be in this place that the memory thereof receiveth the chiefest of jubilant celebrations. O Rome, these twain are the men who brought the light of the Gospel of Christ to shine upon thee! These are they by whom thou, from being the teacher of lies, wast turned into a learner of the truth.",
       "These twain be thy fathers, these be in good sooth thy shepherds, these twain be they who laid for thee, as touching the kingdom of heaven, better and happier foundations, than did they that first planned thine earthly ramparts, wherefrom he that gave thee thy name took occasion to pollute thee with a brother’s blood. These are they who have set on thine head this thy glorious crown, that thou art become an holy nation, a chosen people, a city both Priestly and Kingly, whom the Sacred Throne of blessed Peter hath exalted till thou art become the Lady of the world, unto whom the world-wide love for God hath conceded a broader lordship than is the possession of any mere earthly empire. Thou wast once waxen great by victories, until thy power was spread haughtily over land and sea, but thy power was narrower then which the toils of war had won for thee, than that thou now hast which hath been laid at thy feet by the peace of Christ.",
       "It well suited for the doing of the work which God had decreed that the multitude of kingdoms should be bound together under one rule, and that so the universal preaching of the Gospel should find easier entry into all peoples, since all were governed by the empire of one city. But this city, knowing not Him, Who had been pleased to make her great, used her lordship over almost all nations to make herself the minister of all their falsehoods; and seemed to herself exceeding godly because there was no false god whom she rejected. But the tighter that Satan had bound her, the more wondrous was the work of Christ in setting her free."
+    ]
+  },
+  {
+    "days": [
+      "Peter and Paul, Apostles"
+    ],
+    "occasion": "the Commemoration of St. Paul",
+    "kind": "reading",
+    "father": "St. Augustine",
+    "volume": 3,
+    "page": 712,
+    "paragraphs": [
+      "The Apostle Paul was a man, who, when we first hear of him, had not only no merits, but a great many demerits. That man received the grace of God, Who returneth good for evil, and let us see in what sort of language, when the hour of his last sufferings was at hand, he wrote to Timothy. He saith: I am now ready to be offered, and the time of my departure is at hand. I have fought a good fight, I have finished my course, I have kept the faith. Here he counteth his merits, whereon a crown was immediately to follow, just as grace had followed immediately on his demerits. Listen to what cometh next: Henceforth there is laid up for me a crown of righteousness, which the Lord, the righteous Judge, shall give me at that day. Unto whom would the Lord give a crown as a righteous Judge, if He had not first given grace, as a merciful Father? And how would that crown be a crown of righteousness, if there had not first come grace which justifieth the ungodly? How could a reward have been earned unless the power to earn had first been given unearned?",
+      "Let us now consider what were the merits of the Apostle Paul, which entitled him to look for a crown of righteousness from the Lord, the righteous Judge, and let us see whether these merits sprang from himself or were God’s gifts to him. He saith: I have fought a good fight, I have finished my course, I have kept the faith. To begin with, these good works would have been nothing worth, unless they had come from good thoughts. Listen therefore to what this same Paul saith concerning good thoughts. He writeth to the Corinthians: Not that we are sufficient of ourselves to think anything, as of ourselves; but our sufficiency is of God. Now let us take point by point.",
+      "He saith: I have fought a good fight. I should like to know in whose strength he fought; in his own strength? or in strength given him from above? God forbid that this great teacher should be supposed not to have known the Law of his God, Who saith in the Book of Deuteronomy: Say not in thine heart: My power and the might of mine hand hath gotten me this wealth. But thou shalt remember the Lord thy God, for it is He That giveth thee power to get wealth. And, again, what is the good of a fight except it end in victory? And who is he that giveth victory save He of Whom this very same Paul saith: Thanks be to God, Which giveth us the victory, through our Lord Jesus Christ!"
     ]
   },
   {
@@ -1463,6 +1512,21 @@
   },
   {
     "days": [
+      "Helena, Mother"
+    ],
+    "occasion": "St. Helena’s Day",
+    "kind": "sermon",
+    "father": "St. Ambrose",
+    "volume": 3,
+    "page": 875,
+    "paragraphs": [
+      "Helen therefore cometh and beginneth to visit the holy places. The Holy Ghost hath inspired into her that she should seek the Wood of the Cross. She hath come to Golgotha, and she saith, Behold the battlefield! Where is the victory? I seek the Standard of Salvation and I find it not. Am I, saith she, upon a throne, and the Lord’s Cross in the dust? Am I in kingly halls, and Christ’s triumph in ruins? There it still lieth hid, and still lieth hid the palm of life eternal. Why should I think myself redeemed if the redemption itself is unseen? I see what thou hast done, O devil, to hide the sword wherewith thou hast been slain. But “Isaac digged again the wells of water which they had digged in the days of Abraham his father; for the Philistines had stopped them after the death of Abraham; and he called their names after the names by which his father had called them. And Isaac’s servants digged in the valley and found there a well of living water.” Therefore let the ruins be cleared away, that the life may be seen. Let the sword wherewith the true Goliath’s head hath been cut off be drawn from its sheath. Let the earth be opened that salvation may flash forth. Hast thou not hid the Tree, O devil, that thou mayest just be conquered again?",
+      "Mary conquered thee, Mary who brought forth the Victor, Mary who remaining always a virgin brought forth Him Who was to conquer thee by His Crucifixion and crush thee by His death; thou shalt be conquered in this day also, that a woman may detect thy tricks. Mary in her holiness bore the Lord, I will search out His Cross; she carried Him when He was born, I will carry Him now that He is risen from the dead. She caused God to be seen among men, I will raise up His standard from these ruins for the healing of sinners. She openeth therefore the ground, she putteth away the dust, she findeth lying heaped together the three crosses which the enemy had hidden and the ruin had covered. But the triumph of Christ cannot be obscured. As a mere woman she is at a loss, but the Holy Ghost inspireth her to a search that can leave no doubt.",
+      "She seeketh for the nails wherewith the Lord had been crucified, and she findeth them. With one nail she commandeth to make a horse’s bit, another she hath worked up into a crown; of the one she maketh an ornament, of the other an object for godliness. Mary was visited to set Eve free, Helen was visited to redeem Emperors. She sendeth unto her son Constantine the crown set with gems, wherewith, herself a gem, she had joined the more precious iron with the cross of God’s redemption of man; she sendeth the bit also. Constantine used them both, and hath bequeathed his faith unto the monarchs that have followed him. In time, therefore, the beginning of the believing Emperors which was on the bit of the horse was holy, from him began the faith whereby persecution ended and godliness took its place. Wisely hath Helen done in setting the Cross above kings’ heads, that on kings Christ’s Cross may be adored; to bow down to the holy (sign of) Redemption is not a novelty but an act of godliness. Good therefore is the nail of the Roman Empire which ruleth the whole globe and clotheth the brows of princes, that they who once were persecutors may now be preachers."
+    ]
+  },
+  {
+    "days": [
       "Virgin Mary"
     ],
     "occasion": "the seventh day of the Assumption",
@@ -1527,6 +1591,22 @@
     "days": [
       "Holy Michael and All Angels"
     ],
+    "occasion": "the Octave of St. Michael and All Angels",
+    "octave": "St. Michael and All Angels",
+    "kind": "sermon",
+    "father": "St. Bernard",
+    "volume": 4,
+    "page": 924,
+    "paragraphs": [
+      "To-day we make Commemoration of the Angels, and on account of the solemn nature of the Feast, ye will have it as due to you that I preach. It is true that we believe and hold with undoubting faith that these beings are blessed in the presence and sight of God, and rejoice for ever in the good things of the Lord. Nevertheless, although it would be far beyond any powers of ours to tell of the love and glory which the holy angels have, not only in themselves but also in their God, let us speak of the grace and love which they show toward us. And that they should show such grace and love toward us, we may well believe, “even as the Son of man,” Who is the Maker and the King of Angels, “came not to be ministered unto, but to minister and to give His life a ransom for many.”",
+      "And therefore we cannot wonder that for their love of the Great Minister the holy angels should be even glad to minister unto us, for they love us because Christ hath loved us. Thus I speak, brethren, that ye may feel a freer confidence in the blessed angels, and be henceforward more ready to call on them to help you in all your needs; but beyond this that ye may be careful ever to walk more worthily as in their presence, ever more and more to win their favour, to secure their goodwill, and to gain their loving-kindness.",
+      "We must be careful not to do such things as offend them, and to occupy ourselves chiefly in such things as we know to be well-pleasing unto them. There are a great many things which are well-pleasing unto them and which it is a delight to them to find in us. Among such things are soberness, chastity, voluntary poverty, and groanings and prayers oftentimes raised to heaven, with tears and heart’s devotion. But over all these things the angels of peace demand from us unity and peace. Why should they not delight in those things which constitute an earthly shadow of their own heavenly home, and to see therein a new Jerusalem descended out of heaven from God and finding a place upon earth?"
+    ]
+  },
+  {
+    "days": [
+      "Holy Michael and All Angels"
+    ],
     "occasion": "the Guardian Angels",
     "kind": "sermon",
     "father": "St. Bernard",
@@ -1536,6 +1616,21 @@
       "He hath given His Angels charge over thee. A wonderful graciousness, and a wonderful outpouring of love. For who hath given charge? And what charge? Unto whom? And over whom? Let us carefully consider, my brethren, let us carefully hold in mind this great charge. For who hath given this charge? To Whom belong the Angels? Whose commandments do they obey, and Whose will do they do? He hath given His Angels charge over thee, to keep thee in all thy ways, and that not carelessly, for they shall bear thee up in their hands. The Highest Majesty, therefore, hath given charge unto Angels, even His Angels. Unto these beings so excellently exalted, so blessed, so near to Himself, even as His own household, unto these hath He given charge over thee. Who art thou? What is man, that Thou art mindful of him? or the son of man, that Thou visitest him? Even as though man were not rottenness, and the son of man, a worm. But what charge hath He given them over thee? To keep thee in all thy ways.",
       "What respect, what thankfulness, what trust, ought this word to work in thee! Respect for their presence, thankfulness for their kindness, trust in their safe keeping. Walk carefully, as one with whom are Angels, as hath been laid in charge upon them, in all thy ways. In every lodging, in every nook, have reverence for thine Angel. Dare not to do in his presence what thou wouldst not dare to do in mine. Or dost thou doubt whether he be indeed present, because thou seest him not? What if thou heardest him? What if thou touchedst him? What if thou smelledst him? Behold, not by sight alone is the presence of things made manifest.",
       "Let us also, brethren, dearly love His Angels, as them with whom we are one day to be co-heirs, and who in the meanwhile are leaders and guardians set over us by the Father. With such guardians, whereof shall we be afraid? They that keep us in all our ways, can neither be conquered nor corrupted, far less can they corrupt. They are trusty, they are wary, they are mighty. Whereof shall we be afraid? Only let us follow them, only let us cleave unto them, and we shall abide under the shadow of the God of heaven. As often then as the gloom of temptation threateneth thee, or the sharpness of tribulation hangeth over thee, call upon Him That keepeth thee, thy Shepherd, thy Refuge in times of trouble, call upon Him, and say: “Lord, save us, we perish.”"
+    ]
+  },
+  {
+    "days": [
+      "Francis of Assisi"
+    ],
+    "occasion": "the Stigmata of St. Francis",
+    "kind": "reading",
+    "father": "St. Bonaventure",
+    "volume": 4,
+    "page": 602,
+    "paragraphs": [
+      "Francis being indeed a faithful servant and minister of Christ, about the space of two years before he gave back his spirit to heaven, withdrew himself into an high mountain apart, even that mountain which is called Mount Alverno, and began to fast for forty days to the honour of the Archangel Michael. To think of the things above gave him sweeter comfort than beforetime he was wont, and the hot longing for heaven was kindled in him, so that he began to feel that the gifts from above were poured forth upon him in such fulness as he had never felt before. The burning of his desire made his heart rise towards God like the heart of a seraph, and his tender answering love yearned to be changed into the likeness of Him Who hath so loved us that He was content to bear the Cross. And it was so that one morning early, about the time of the Feast of the Exaltation of the Holy Cross, he was praying upon the side of the mountain, and there appeared unto him as it had been one of the Seraphim, having six wings, glorious and fiery, flying to him from heaven. It came therefore very swiftly, and stood in the air, hard by the man of God. He beheld then the appearance thereof that it was not winged only, but crucified also. His hands and feet were stretched forth and nailed to a Cross. Twain of his wings were lifted up and joined one to the other over his head, and twain were stretched forth to fly withal, and with twain he wrapped around his body. When Francis saw it, he was sore amazed, and his soul was filled with sorrow and gladness, for the eyes of him that appeared were full of strange love and tenderness, so that he conceived great rejoicing thereat, but the nailing to the Cross was so exceedingly dreadful, that as he saw it, a sword of sorrow pierced his soul.",
+      "Then He Whom he beheld with his bodily eyes, began to speak silently unto him in his heart, and he understood that albeit the deathless Seraphim cannot suffer or faint, this vision was nevertheless therefore set before him, that he might know that as a friend of Christ he was to be all changed into the likeness of Christ Jesus crucified, not by the martyrdom of the body, but by the fervour of the soul. Then they held together some sweet converse, as of a man with his friend, and the vision passed from him, but his heart was kindled inwardly with the fire of the Seraphim, and his body was outwardly changed into the likeness of Him Who was crucified, even as wax is softened by the fire and taketh the impression of the seal. From thenceforth there were in his hands and feet the marks of the nails. The heads of the nails were seen in the palms of his hands and on the insteps of his feet, and the points came out on the backs of his hands and the soles of his feet. In his right side also was a long raw wound, as though he had been pierced with a spear, from which wound his holy blood oftentimes ran and stained his shirt and breeches.",
+      "Thereafter Francis was a new creature, famous for a new and awful sign. The holy marks of the Lord Jesus, whereon living man for twelve centuries had not been allowed to look, were his adornment. He came down from the mount bearing in himself the form of Jesus Crucified, not portrayed upon tables of stone or wood by the hand of any earthly craftsman, but drawn upon his flesh by the finger of the living God. The dying Seraph knew well that it is good to keep close the secret of a king, and knowing the secret of his King, he strove as far as in him lay to keep the sacred marks hidden from men. Nevertheless, forasmuch as it is the will of the Lord God for His Own glory to make manifest the greatness of His Own works, He openly showed forth diverse wonders through these wounds which He had Himself made in secret, so that the hidden and wondrous power of the marks might become known by the fame of the miracles. The foregoing marvellous but thoroughly witnessed facts, which were already spoken of in Papal documents with especial praise and joy, were made, by the pleasure of Pope Benedict XI, the subject of a yearly memorial, which was afterwards extended by Paul V. to the whole Church, in the hope of fanning in the hearts of the faithful the love of Christ Crucified."
     ]
   },
   {
@@ -1566,6 +1661,38 @@
       "Dearly beloved brethren: This day we keep, with one great cry of joy, a Feast in memory of all God’s holy children; His children, whose presence is a gladness to heaven; His children, whose prayers are a blessing to earth; His children, whose victories are the crown of the Holy Church; His chosen, whose testifying is the more glorious in honour, as the agony in which it was given was the sterner in intensity, for as the dreader grew the battle, so the grander grew the fighters, and the triumph of martyrdom waxed the more incisive by the multiplicity of suffering, and the heavier the torment the heavier the prize. And it is our Mother, the Catholic Church, spread far and wide throughout all this planet, it is she that hath learnt, in Christ Jesus her Head, not to fear shame, nor cross, nor death, but hath waxed lealer and lealer, and, not by fighting, but by enduring, hath breathed into all that noble band who have come up to the bitter starting-post the hope of conquest and glory which hath warmed them manfully to accept the race.",
       "Of a verity thou art blessed, O my Mother the Church! The blaze of God’s mercy beateth full upon thee; thine adornment is the glorious blood of victorious Martyrs, and thy raiment the virgin whiteness of untarnished orthodoxy. Thy garlands lack neither roses nor lilies. And now, dearly beloved brethren, let each one of us strive to gain the goodly crown of one sort or the other, either the glistening whiteness of purity, or the red dye of suffering. In the army in heaven peace and war have both chaplets of their own, to crown Christ’s soldiers withal.",
       "Moreover, to this also hath the unutterable and boundless goodness of God seen, that He spreadeth not the time of working and wrestling, neither maketh it long, nor everlasting, and, as it were, but for a moment, so that in this short and scanty life there is wrestling and working, but the crown and the prize is in a life which is eternal. So the work is soon over, but the wage is paid for ever. And when the night of this world is over, the Saints are to see the clearness of the essential light, and to receive a blessedness outweighing the pangs of any torment, as testifieth the Apostle Paul, where he saith: The sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us."
+    ]
+  },
+  {
+    "days": [
+      "All Saints"
+    ],
+    "occasion": "the second day of All Saints",
+    "octave": "All Saints",
+    "kind": "sermon",
+    "father": "St. Bede",
+    "volume": 4,
+    "page": 748,
+    "paragraphs": [
+      "With what a passion of welcome doth the land above receive them that are coming home from the battle, and go forth to meet them that bear the spoils of the down-trodden foe! The men who walk in the procession of victory are mingled with women, who have conquered world and weakness together, and there also are damsels and lads who have understood more than the ancients, because they have kept the precepts of the Eternal. But besides these there is another great host, who will have entry into the everlasting Palace, even they who have kept pure the unity of the faith in the bond of peace, and the unshaken observance of the commandments given us from heaven.",
+      "Home now, therefore, my brethren, and let us enter upon the way; let us turn our faces homeward and heavenward, toward that land wherein our names are written down and we are citizens elect. We are no more strangers and foreigners, but fellow-citizens with the Saints, and of the household of God, yea, heirs of God, and joint-heirs with Christ. Bravery can open, and lealty keep wide the entry for us into that city. Let us think then for awhile what is the brilliant happiness of that city that is to say, as well as we can, for what it really is, no words can utter.",
+      "Concerning that city it is written in a certain place: Sorrow and mourning shall flee away. What can be more blessed than that life wherein poverty will not threaten, nor sickness weaken? There, there will be no hurts and no angering. There, there will be no envying; there, will burn no covetousness; no ambition of honour nor seeking of power will give trouble, there. There, the devil will be no more an object of fear; there, no evil spirits lie in wait; the dread of hell will be gone, there. There, there will be no death either for the body or for the soul, but life glorious in the gift of immortality."
+    ]
+  },
+  {
+    "days": [
+      "All Saints"
+    ],
+    "occasion": "the fifth day of All Saints",
+    "octave": "All Saints",
+    "kind": "sermon",
+    "father": "St. Bede",
+    "volume": 4,
+    "page": 755,
+    "paragraphs": [
+      "Therefore, may it be our delight to go on unto this prize of good living. Freely and cheerfully let us strive in the race, running under the eyes of God and of Christ. We have already taken a station above floating and earthly things, and let us allow no love for things fleeting to hamper our running. If the last day shall find us lithe and speedful in the race of good living, we shall never have to complain that our Master is a scanty rewarder of our works.",
+      "He That giveth a red crown for suffering under persecution, the same giveth a white crown to them that under peace, prevail in battles of righteousness. Neither Abraham, nor Isaac, nor Jacob, were slain, and nevertheless in honour for faith and righteousness, they have gained the first place among the Patriarchs, and it is to sit down with them in the kingdom of God that are gathered the faithful, the righteous, and the praiseworthy. We must remember that it is God’s will, and not our own will, that we must do, for he that doeth His will abideth for ever, even as He abideth for ever.",
+      "Therefore, dearly beloved brethren, with mind clear, faith firm, courage true, love thorough, let us be ready to do whatever God willeth, keeping stoutly all the commandments of the Lord, having innocency in simplicity, peaceableness in love, modesty in lowliness, in ministering diligence, in helping them that toil watchfulness, in succouring the poor mercifulness, in standing up for the truth firmness, in keeping of discipline sternness, lest we be found wanting in any good work. These are the steps which the Saints who have already gone home have left marked for us, that we may be able to keep in their footprints, and so to follow them into their joy."
     ]
   },
   {
@@ -1785,6 +1912,22 @@
     "days": [
       "Laurence, Deacon"
     ],
+    "occasion": "the fourth day of St. Laurence",
+    "octave": "St. Laurence",
+    "kind": "reading",
+    "father": "St. Ambrose",
+    "volume": 3,
+    "page": 856,
+    "paragraphs": [
+      "Let us not pass by the holy Lawrence, who began to weep when he saw Sixtus his Bishop being led to martyrdom, not because Sixtus was going to suffer, but because he himself was going to remain behind. And so he began to say to him such words as these: Father, whither goest thou without thy son? Holy Priest, dost thou fare hence without a Deacon? It hath never been thy use to offer sacrifice without a minister. What therefore in me hath displeased thee, my Father? Hast thou tried me and found me unworthy to be called thy son? Make trial if I am indeed an useless servant, even I, whom thou didst choose to commit unto me the administration of the cup of the Blood of the Lord; unto me, to whom thou gavest part in the celebration of the Sacraments, dost thou refuse part with thee in thy blood-shedding.",
+      "When he was asked for the treasures of the Church, he answered that he would show them. The next day he brought the poor. When he was asked where were the treasures which he had promised, he pointed to the poor and said: These are the treasures of the Church. And in good sooth, he was right. They are treasures indeed, in whom Christ is, and in whom the belief in Christ is. The Apostle saith: We have this treasure in earthen vessels. What better treasures hath Christ than they in whom He hath said that He Himself is? For thus is it written: I was an hungered, and ye gave Me meat; I was thirsty, and ye gave Me drink; I was a stranger, and ye took Me in, and then: Inasmuch as ye have done it unto one of the least of these My brethren, ye have done it unto Me. These were the treasures which Lawrence showed, and he had the better of his persecutors, for these were treasures which they could not take away.",
+      "Was it not said to blessed Lawrence: Thou hadst no right to disperse the riches of the Church, or to sell the vessels which were used for the Sacraments? If any man is to do thus, it is a thing which must be done with the most upright honesty and the most wise discretion. If any man do it for his own profit, it is surely a sin, but if it be done to help the poor or redeem slaves, it is a work of mercy. For no man can say, Why doth the needy live? or, Why ought we to ransom slaves? No man can challenge it, if it be done to build the temple of God. No man can rebuke it, if a rule be stretched to bury the remains of the faithful. No man can grieve that the departed find rest in Christian burial-places. For these three objects it is lawful to break, melt down, or sell the vessels of the Church, even after they have been in use."
+    ]
+  },
+  {
+    "days": [
+      "Laurence, Deacon"
+    ],
     "occasion": "the fifth day of St. Laurence",
     "octave": "St. Laurence",
     "kind": "sermon",
@@ -1795,6 +1938,22 @@
       "It is an holy thing, brethren, and a thing well-pleasing in the sight of God, to venerate with special earnestness the Birth-day of blessed Lawrence, in the radiance of whose flames the victorious Church of Christ doth, even unto this day, shine splendidly throughout all the world. He discharged the office of a Deacon at the seat of the most glorious of the Patriarchates, and by the purity of his stainless life, and the brilliant victory of his noble death, hath gained himself a place in the fellowship of the Apostles. It is not an exaggeration to claim something in common with the Apostles for one whose purity of soul gave him the ministry of a Levite, and whose fulness of faith hath crowned him with the dignity of Martyrdom.",
       "When the worshipful Sixtus, Bishop of the city of Rome, was overcoming through suffering the wickedness of a frantic world, and was now drawing very nigh to the kingdom of heaven, he saw Lawrence very sorrowful at the death of his ghostly father, and he is said to have addressed to him, in the spirit of prophecy, these words—Be not sorrowful, my son; yet three days, and thou shalt follow me. Hence it appeareth, dearly beloved brethren, that the blessed Lawrence was not sorrowful because of his Bishop’s victory, but because he was not going to equal his Bishop in conquering the world. Be not sorrowful, my son, said Sixtus, yet three days, and thou shalt follow me, that is to say—Be not sorrowful, as though thou wert left alone in the world; thy faith and thy life will not suffer thee to go without such a death as thou wouldest.",
       "When, therefore, Lawrence learned from the mouth of the Priest and Martyr that he also was to be taken away, he called together the multitudes of the needy, and dispersed among them with godly bounty the treasures of the Church. This was a deep and heavenly thought of this spiritual-minded man, that he might care for the poor, and also that, at the same time, by the multitude consuming what he had given them, the persecutor might not be able to find anything to plunder. Herein he followed that which is written—He hath dispersed, he hath given to the poor; his righteousness endureth for ever."
+    ]
+  },
+  {
+    "days": [
+      "Laurence, Deacon"
+    ],
+    "occasion": "the Octave of St. Laurence",
+    "octave": "St. Laurence",
+    "kind": "reading",
+    "father": "St. Augustine",
+    "volume": 3,
+    "page": 873,
+    "paragraphs": [
+      "Brethren, we know that all we who are in the body of the Lord, and abide in Him that He also may abide in us, must needs in this world live even unto the end among the wicked; by the wicked I mean not such as blaspheme Christ, for it is now but few who are found who blaspheme Him with their tongue, but many there be who do it by their lives. Among such we must needs live, even unto the end. But what is it that He said, He that abideth in Me and I in him? Is it not that whereunto the Martyrs gave ear, He that endureth to the end shall be saved?",
+      "In what wise abode in Him the holy Lawrence whose Feast-day we keep to-day? He abode in Him until trial came; he abode in Him until He was browbeaten by the tyrant; he abode in Him until his fearful sentence came; he abode in Him even unto death. That is saying but a little of him; he abode in Him even in savage torture. He was not slain quickly, but tortured in the fire. He was allowed to remain long alive, and yet not allowed to remain long alive, but slowly put to death. During that long death, in all that agony, since he had well eaten and well drunk, filled with that Food, and drunken with that Cup, he felt not the torture.",
+      "Nor the holy Martyr Xystus, whose day we kept five days ago, had said unto him: Be not sorrowful, my son (for he was the Bishop and Lawrence the Deacon) be not sorrowful, said he, yet three days and thou shalt follow me. These three days of which he spake were the three clear days which elapse between the day of the passion of holy Xystus, and this day, the day of the passion of holy Lawrence. The three days are those between. O what a strange comfort! He saith not: Be not sorrowful, my son; the persecution will come to an end, and thou wilt be safe, but Be not sorrowful, whither I go, thither shalt thou follow me, and the time will not be long. Three clear days shall pass, and then thou shalt be with me. Lawrence received the prophecy, conquered the devil, and entered into his triumph."
     ]
   },
   {

@@ -70,6 +70,7 @@ export const SETTING_TABS = [
           'additional_readings',
           'christian_year_office',
           'rule_of_benedict_office',
+          'saints_lives_office',
           'office_hymns',
           'hymn_music',
           'compline_reading',
@@ -159,6 +160,7 @@ export const NESTED_SETTINGS = {
   matins_sermons_office: { within: 'additional_readings', when: 'sermons' },
   christian_year_office: { within: 'additional_readings', when: 'keble' },
   rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
+  saints_lives_office: { within: 'additional_readings', when: 'lives' },
   office_hymns: { within: 'additional_readings', when: 'hymns' },
   hymn_music: { within: 'additional_readings', when: 'hymns' },
 };
@@ -335,6 +337,7 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'church fathers',
       'homily',
       'sermon',
+      'saints',
       'gospel',
       'matins',
       'breviary',
@@ -361,9 +364,14 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 228,
     keywords: ['benedict', 'oblate', 'monastic'],
   },
-  office_hymns: {
+  saints_lives_office: {
     category: 'Readings',
     priority: 229,
+    keywords: ['saints', 'lives', 'legends', 'biography', 'matins', 'breviary'],
+  },
+  office_hymns: {
+    category: 'Readings',
+    priority: 230,
     keywords: ['hymnal', 'sing', 'sarum', 'ken', 'breviary'],
   },
   reading_audio: {
@@ -718,6 +726,7 @@ const MULTI_CHOICE_SETTINGS = {
     'sermons',
     'keble',
     'rule',
+    'lives',
     'hymns',
   ]),
   // reading_length with family_readings (helpers/readingLengths.js).
