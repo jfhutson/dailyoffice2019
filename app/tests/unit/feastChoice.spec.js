@@ -14,12 +14,18 @@ import {
 } from '@/helpers/feastChoice';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import { createNormalizedApiSetting } from '@/helpers/settingsUiMetadata';
+import { tellWidget } from '@/helpers/voice';
 import { dayUrl, monthUrl, officeUrl, readingsUrl } from '@/offline/urls';
 import { buildPlan } from '@/offline/sync';
 
 vi.mock('@/offline/sync', async (original) => ({
   ...(await original()),
   requestSync: vi.fn(),
+}));
+
+vi.mock('@/helpers/voice', async (original) => ({
+  ...(await original()),
+  tellWidget: vi.fn(),
 }));
 
 const date = new Date(2026, 11, 28);
@@ -52,6 +58,13 @@ describe('choosing between two feasts', () => {
     expect(await keptAlternates()).toEqual(['2026-10-18', '2026-12-28']);
     await keepFeast(new Date(2026, 9, 18), 'primary');
     expect(await keptAlternates()).toEqual(['2026-12-28']);
+  });
+
+  it('tells the calendar widget', async () => {
+    await keepFeast(date, 'alternate');
+    expect(tellWidget).toHaveBeenLastCalledWith(['2026-12-28']);
+    await keepFeast(date, 'primary');
+    expect(tellWidget).toHaveBeenLastCalledWith([]);
   });
 
   it('lets a choice on Sunday take the place of one made on Monday', async () => {
