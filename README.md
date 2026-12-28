@@ -4,7 +4,7 @@ Finished work for the production site, [dailyoffice2019.com](https://www.dailyof
 
 **On hold since December 24, 2026: no new pull requests on the production repository for now.** Eleven are open there and waiting for a first review.
 
-The corrections to the 2019 lectionary have a checklist of their own: [2019-lectionary-corrections.md](2019-lectionary-corrections.md).
+The corrections to the 2019 lectionary have a checklist of their own: [2019-lectionary-corrections.md](2019-lectionary-corrections.md). New wording for the About page, which only the production admin can change, is in [about-page-corrections.md](about-page-corrections.md).
 
 ## Reading the tables
 
@@ -27,6 +27,8 @@ When you start sending again, go down the page: corrections first, then the smal
 | [`stale-tab-navigation`](https://github.com/jfhutson/dailyoffice2019/compare/master...stale-tab-navigation) | Finishes the first click after the site is updated, instead of only reloading the page |  | No | Ready |
 | [`intercessions-rubric`](https://github.com/jfhutson/dailyoffice2019/compare/master...intercessions-rubric) | Adds the book's rubric for other intercessions at Midday Prayer and Compline (pp. 38 and 64) |  | Yes | Ready |
 | [`typeface-note-tec`](https://github.com/jfhutson/dailyoffice2019/compare/master...typeface-note-tec) | Marks the 1979 Prayer Book as TEC in the note on typefaces |  | No | Ready; one line, no test |
+| [`docs-corrections`](https://github.com/jfhutson/dailyoffice2019/compare/master...docs-corrections) | Corrects the setup instructions in the README files, adds two missing database steps, and replaces the outdated Copilot instructions with a pointer to `AGENTS.md` |  | No, documentation only | Ready; the database steps were tested on December 28 |
+| [`calendar-rules`](https://github.com/jfhutson/dailyoffice2019/compare/master...calendar-rules) | Explains how the calendar is made, with the prayer book page or other source for each rule, and lists where it differs from the book |  | No, documentation only | Waiting for your check |
 
 Still to be cut out of `reading-length` as a small branch: when the Sunday lessons are read in the Office, "Full" gives the short form and "Abbreviated" the long one ([the fix](https://github.com/jfhutson/dailyoffice2019/commit/dc875e74d)).
 
@@ -141,4 +143,4 @@ These branches each add an office database change numbered 0040, and so does [#3
 - To send one: bring it up to the latest production version, run its tests, look at it once more, then open the pull request. Its row moves to section 6, and goes away when it is merged.
 - Review with the branch links, not with pull requests inside the fork. Merging one there would put the feature on `master`, which has to stay a copy of the production repository's.
 - When the production code changes, update `test-site` first, and a waiting branch only when its turn comes.
-- This branch holds only these two files and shares no history with the others, so it can't be merged into one of them by accident.
+- This branch holds only these three files and shares no history with the others, so it can't be merged into one of them by accident.
