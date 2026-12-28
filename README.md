@@ -28,7 +28,7 @@ When you start sending again, go down the page: corrections first, then the smal
 | [`intercessions-rubric`](https://github.com/jfhutson/dailyoffice2019/compare/master...intercessions-rubric) | Adds the book's rubric for other intercessions at Midday Prayer and Compline (pp. 38 and 64) |  | Yes | Ready |
 | [`typeface-note-tec`](https://github.com/jfhutson/dailyoffice2019/compare/master...typeface-note-tec) | Marks the 1979 Prayer Book as TEC in the note on typefaces |  | No | Ready; one line, no test |
 | [`docs-corrections`](https://github.com/jfhutson/dailyoffice2019/compare/master...docs-corrections) | Corrects the setup instructions in the README files, adds two missing database steps, and replaces the outdated Copilot instructions with a pointer to `AGENTS.md` |  | No, documentation only | Ready; the database steps were tested on December 28 |
-| [`calendar-rules`](https://github.com/jfhutson/dailyoffice2019/compare/master...calendar-rules) | Explains how the calendar is made, with the prayer book page or other source for each rule, and lists where it differs from the book |  | No, documentation only | Waiting for your check |
+| [`calendar-rules`](https://github.com/jfhutson/dailyoffice2019/compare/master...calendar-rules) | Explains how the calendar is made, with the prayer book page or other source for each rule, and lists where it differs from the book | `holy-days-on-sunday`, which it describes | No, documentation only | Waiting for your check |
 
 Still to be cut out of `reading-length` as a small branch: when the Sunday lessons are read in the Office, "Full" gives the short form and "Abbreviated" the long one ([the fix](https://github.com/jfhutson/dailyoffice2019/commit/dc875e74d)).
 
