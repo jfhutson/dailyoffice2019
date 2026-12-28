@@ -14,6 +14,7 @@ import { getClientId } from './helpers/clientId';
 import { identifyUser, startErrorReporting } from './helpers/errorReporting';
 import { loadDisplayPreferences } from './helpers/displayPreferences';
 import { loadHours } from './helpers/hours';
+import { loadSundayHolyDays } from './helpers/feastChoice';
 import { loadDiscovery } from './helpers/discovery';
 import { watchFold } from './helpers/fold';
 import { takeBookViewQuery, takePanelQuery } from './helpers/panels';
@@ -24,6 +25,7 @@ import { FirebaseAnalytics } from '@capacitor-firebase/analytics';
 import { Capacitor } from '@capacitor/core';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { installOffline } from './offline';
+import { installCalendarCorrections } from './helpers/calendarCorrectionsFallback';
 import { installPwa } from './offline/pwa';
 
 // Stabilize viewport units on mobile browsers (notably iOS Chrome) where
@@ -216,6 +218,8 @@ app.config.globalProperties.$gtag = { event };
 // Offline mode: stored answers for every API request, the days-ahead sync,
 // and (on the web) the service worker. See src/offline/index.js.
 installOffline({ store });
+// TEST SITE ONLY (helpers/calendarCorrectionsFallback.js).
+installCalendarCorrections();
 installPwa();
 
 // Report uncaught errors to Bugsnag (production builds with a key only).
@@ -224,6 +228,7 @@ startErrorReporting(app);
 const bootstrap = async () => {
   await loadDisplayPreferences();
   await loadHours();
+  await loadSundayHolyDays();
   loadDiscovery();
   watchFold();
   // The anonymous client id + platform go on POSTs only. A custom header on a

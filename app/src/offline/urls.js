@@ -5,6 +5,7 @@
   their addresses here.
 */
 
+import { withLectionaryOf } from '@/helpers/principalLiturgyFallback';
 import { isoDate } from './keys';
 
 export function apiUrl(path) {
@@ -42,16 +43,22 @@ export function extraCollectsFor(serviceType, office, extraCollects) {
   return Array.isArray(list) ? list.join(',') : '';
 }
 
+// Among the alternates: the reader keeps Sundays, not the holy days on them,
+// unless they choose otherwise.
+export const SUNDAYS_FIRST = 'sundays';
+
 // The dates in `alternates` (helpers/feastChoice.js) that bear on these days: a
 // feast not kept moves to the days after, one moved to Monday leaves the Sunday,
-// and its eve is the day before that.
+// and its eve is the day before that. SUNDAYS_FIRST bears on every day.
 export function alternatesNear(alternates, first, last = first) {
   const from = new Date(first);
   from.setDate(from.getDate() - 7);
   const to = new Date(last);
   to.setDate(to.getDate() + 2);
   const iso = (d) => isoDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
-  return (alternates || []).filter((d) => d >= iso(from) && d <= iso(to));
+  return (alternates || []).filter(
+    (d) => d === SUNDAYS_FIRST || (d >= iso(from) && d <= iso(to))
+  );
 }
 
 function alternatesQuery(separator, alternates, first, last) {
@@ -67,11 +74,16 @@ export function officeUrl({
   extraCollects,
   alternates,
 }) {
+  // TEST SITE ONLY (helpers/principalLiturgyFallback.js).
+  const asked =
+    serviceType === 'office'
+      ? withLectionaryOf(settings, office, date)
+      : settings;
   return (
     apiUrl(`${serviceType}/${office}/`) +
     apiDate(date) +
     '?' +
-    settingsQuery(withDefaultTranslation(settings)) +
+    settingsQuery(withDefaultTranslation(asked)) +
     '&extra_collects=' +
     extraCollectsFor(serviceType, office, extraCollects) +
     alternatesQuery('&', alternates, date)

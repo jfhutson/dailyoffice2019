@@ -142,6 +142,7 @@ import { dayUrl, monthUrl, officeUrl } from '@/offline/urls';
 import { bookFeastChoice } from '@/helpers/feastChoiceFallback';
 import { withGloriaPatri } from '@/helpers/gloriaPatriFallback';
 import { withEucharistLessons } from '@/helpers/readingLengthFallback';
+import { withLectionaryOf } from '@/helpers/principalLiturgyFallback';
 import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 import { withHistoricLectionaries } from '@/helpers/historicLectionariesFallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
@@ -318,6 +319,7 @@ async function build() {
     progress.total = plan.length;
     progress.stage = 'download';
     const signal = controller.signal;
+    const bookSettings = settings;
     const collects = await extraCollects();
     const keepFeasts = bookFeastChoice(
       (url) => axios.get(url, { signal }),
@@ -336,6 +338,11 @@ async function build() {
       // paragraphs the live server doesn't have yet, as the office page does.
       transform: async (item, live) => {
         const apiUrl = import.meta.env.VITE_API_URL;
+        // helpers/principalLiturgyFallback.js
+        const settings =
+          item.serviceType === 'office'
+            ? withLectionaryOf(bookSettings, item.office, item.date)
+            : bookSettings;
         const context = {
           office: item.serviceType === 'office' ? item.office : null,
           date: item.date,

@@ -136,7 +136,7 @@ export const SETTING_TABS = [
         key: 'seasons',
         label: 'Seasons & saints',
         categories: ['Calendar'],
-        names: ['commemoration_info', 'o_antiphons'],
+        names: ['sunday_holy_days', 'commemoration_info', 'o_antiphons'],
       },
       // The last group takes whatever no other does.
       { key: 'more', label: 'More options', names: [] },
@@ -201,6 +201,9 @@ export function settingServices(setting) {
     ? [DAILY_OFFICE, FAMILY_PRAYER]
     : [setting.site_name].filter(Boolean);
 }
+
+// Settings that change only one office, shown in place of the Daily Office.
+const ONE_OFFICE = { lectionary: 'Morning Prayer' };
 
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
@@ -630,6 +633,7 @@ export function createNormalizedApiSetting(setting, persist) {
     ...setting,
     title: familyOnly ? `${setting.title} at ${FAMILY_PRAYER}` : setting.title,
     services,
+    usedIn: ONE_OFFICE[setting.name] || services.join(' and '),
   };
 }
 

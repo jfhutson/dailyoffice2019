@@ -16,6 +16,7 @@
 import data from '../../../site/office/data/lectionary_1979.json';
 import middayData from '../../../site/office/data/midday_1979.json';
 import { middayPsalms } from './middayPsalmsFallback';
+import { hasEucharistLessons } from './principalLiturgyFallback';
 import {
   aelfricPassage,
   aelfricSupplement,
@@ -1591,6 +1592,7 @@ export async function withLectionary1979(
   if (!which || !Array.isArray(modules)) return null;
   const choice = chosen(settings, which);
   if (!['1979-2', '1979-3'].includes(choice)) return null;
+  if (hasEucharistLessons(modules, settings)) return null;
   const once = choice === '1979-3';
   const appointedDay = appointed(
     isoDate(date),
@@ -1599,17 +1601,12 @@ export async function withLectionary1979(
     feastsFromCalendar(calendarDay)
   );
   const replaced = modules.map((m) => ({ ...m }));
-  // Sundays and holy days keep the Mass readings when those are chosen
-  // (the server sends a Third Lesson only then).
-  const massDay =
-    settings.lectionary === 'mass-readings' &&
-    replaced.some((m) => m.name === 'Third Reading' && m.lines?.length);
   for (const [index, name] of [
     [0, 'First Reading'],
     [1, 'Second Reading'],
   ]) {
     const module = replaced.find((m) => m.name === name);
-    if (!module || massDay) continue;
+    if (!module) continue;
     const citation = appointedDay.lessons[index];
     if (!citation) continue;
     module.lines = [
@@ -1619,7 +1616,7 @@ export async function withLectionary1979(
   }
   // With three readings, the third.
   const third = appointedDay.lessons[2];
-  if (third && !massDay) {
+  if (third) {
     const lines = [
       line('The Third Lesson', 'heading'),
       ...(await readingLines(third, settings, apiUrl)),

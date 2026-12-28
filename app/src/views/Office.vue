@@ -175,6 +175,7 @@ import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
 import { withDailyExamen } from '@/helpers/dailyExamenFallback';
 import { withAelfricCustomary } from '@/helpers/aelfricCustomaryFallback';
 import { withAdditionalReadings } from '@/helpers/additionalReadingsFallback';
+import { withLectionaryOf } from '@/helpers/principalLiturgyFallback';
 import { withFeastChoice } from '@/helpers/feastChoiceFallback';
 import { withGloriaPatri } from '@/helpers/gloriaPatriFallback';
 import { withEucharistLessons } from '@/helpers/readingLengthFallback';
@@ -487,7 +488,15 @@ export default {
       // document title and accent color, which outlive it).
       const load = (this.loadCount = (this.loadCount || 0) + 1);
       const current = () => !this.isUnmounted && load === this.loadCount;
-      const settings = this.officeSettings;
+      // TEST SITE ONLY (helpers/principalLiturgyFallback.js).
+      const settings =
+        this.serviceType === 'office'
+          ? withLectionaryOf(
+              this.officeSettings,
+              sourceOffice(this.office),
+              this.calendarDate
+            )
+          : this.officeSettings;
       const today_str =
         this.calendarDate.getFullYear() +
         '-' +

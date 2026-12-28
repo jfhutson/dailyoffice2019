@@ -24,6 +24,7 @@ import {
   psalmLines,
   psalmList,
 } from './lectionary1979Fallback';
+import { hasEucharistLessons } from './principalLiturgyFallback';
 
 const DATA = {
   'rec-2005': rec2005,
@@ -406,13 +407,14 @@ export async function withHistoricLectionaries(
   if (!which || !Array.isArray(modules)) return null;
   const table = chosen(settings, which);
   if (!DATA[table]) return null;
+  if (hasEucharistLessons(modules, settings)) return null;
   const appointedDay = appointed(
     table,
     isoDate(date),
     which,
     feastsFromCalendar(calendarDay)
   );
-  // Two lessons, even where the server sent the Mass readings' three.
+  // Two lessons, even where the server sent three.
   const replaced = modules
     .filter((m) => m.name !== 'Third Reading')
     .map((m) => ({ ...m }));

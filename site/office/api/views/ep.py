@@ -1,3 +1,4 @@
+from churchcal.calculations import is_pentecost
 from office import aelfric_customary
 from office.api.views import Module, Line
 
@@ -132,10 +133,7 @@ class EPOpeningSentence(Module):
         if self.office.date.evening_season.name == "Epiphanytide":
             return self.SENTENCES["ISAIAH 60:3"]
 
-        if (
-            self.office.date.primary_evening.name == "The Day of Pentecost"
-            or self.office.date.primary_evening.name == "Eve of The Day of Pentecost"
-        ):
+        if is_pentecost(self.office.date.primary_evening):
             if self.office.date.date.year % 2 == 0:
                 return self.SENTENCES["REVELATION 22:17"]
 

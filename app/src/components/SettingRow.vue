@@ -73,7 +73,7 @@
       </p>
       <p v-if="setting.note" class="setting-row__help">{{ setting.note }}</p>
       <p v-if="setting.services && !part" class="setting-row__services">
-        Used in: {{ setting.services.join(' and ') }}
+        Used in: {{ setting.usedIn || setting.services.join(' and ') }}
       </p>
 
       <p v-if="offline" class="setting-row__offline-note">

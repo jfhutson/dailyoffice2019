@@ -48,6 +48,7 @@ import {
 } from '@/helpers/additionalReadingsFallback';
 import { withGloriaPatriSetting } from '@/helpers/gloriaPatriFallback';
 import { migratedReadingLength } from '@/helpers/readingLengthFallback';
+import { withPrincipalLiturgyOption } from '@/helpers/principalLiturgyFallback';
 import { withBiographyLinksOption } from '@/helpers/biographyLinksFallback';
 import { defineAsyncComponent } from 'vue';
 import { useActiveMeta, useMeta } from 'vue-meta';
@@ -161,7 +162,8 @@ export default {
       // TEST SITE ONLY (helpers/lectionary1979Fallback.js,
       // helpers/dailyExamenFallback.js, helpers/historicLectionariesFallback.js,
       // helpers/aelfricCustomaryFallback.js, helpers/biographyLinksFallback.js,
-      // helpers/additionalReadingsFallback.js, helpers/gloriaPatriFallback.js).
+      // helpers/additionalReadingsFallback.js, helpers/gloriaPatriFallback.js,
+      // helpers/principalLiturgyFallback.js).
       await this.$store.commit(
         'saveAvailableSettings',
         withExamenConfessionSettings(
@@ -172,7 +174,9 @@ export default {
                   withExamenSetting(
                     withHistoricLectionarySettings(
                       withLectionarySettings(
-                        withBiographyLinksOption(settingsData.data)
+                        withPrincipalLiturgyOption(
+                          withBiographyLinksOption(settingsData.data)
+                        )
                       )
                     )
                   )

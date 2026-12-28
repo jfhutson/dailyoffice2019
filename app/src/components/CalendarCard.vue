@@ -1,11 +1,5 @@
 <template>
   <header class="office-title">
-    <h1 v-if="officeName" class="office-title__name">
-      <Ornament glyph="[" class="office-title__flourish" />&#8202;{{
-        officeName
-      }}&#8202;<Ornament glyph="]" class="office-title__flourish" />
-    </h1>
-
     <p v-if="feast" class="office-title__feast">
       <span
         class="swatch office-title__swatch"
@@ -39,6 +33,12 @@
         <Commemoration :commemoration="commemoration" />
       </li>
     </ul>
+
+    <h1 v-if="officeName" class="office-title__name">
+      <Ornament glyph="[" class="office-title__flourish" />&#8202;{{
+        officeName
+      }}&#8202;<Ornament glyph="]" class="office-title__flourish" />
+    </h1>
   </header>
 </template>
 
@@ -47,6 +47,7 @@ import Commemoration from '@/components/Commemoration.vue';
 import SaintPortraits from '@/components/SaintPortraits.vue';
 import { hourTitle, isEveningOffice } from '@/helpers/hours';
 import { colorsForFeast, describeColors } from '@/helpers/liturgicalColors';
+import { isSeasonDay } from '@/helpers/seasonDay';
 
 const DAILY_OFFICES = {
   morning_prayer: 'Daily Morning Prayer',
@@ -133,7 +134,7 @@ export default {
       );
     },
     // Other observances of the day, skipping the one already named as the
-    // day's feast.
+    // day's feast and the day in the season, which gives way to it.
     commemorations() {
       if (!this.card) return [];
       const list = this.isEvening
@@ -141,7 +142,7 @@ export default {
         : this.card.commemorations;
       if (!Array.isArray(list) || list.length < 2) return [];
       const feast = plainText(this.feast);
-      return list.filter((c) => plainText(c.name) !== feast);
+      return list.filter((c) => plainText(c.name) !== feast && !isSeasonDay(c));
     },
   },
 };
@@ -189,8 +190,13 @@ export default {
   }
 }
 
+/* Below the day's name, and what is told of it */
+.office-title > * + .office-title__name {
+  margin-top: 0.8em;
+}
+
 .office-title__feast {
-  margin: 0.55em auto 0;
+  margin: 0 auto;
   max-width: 30em;
   font-size: 1.12em;
   font-style: italic;
