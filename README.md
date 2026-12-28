@@ -27,6 +27,7 @@ When you start sending again, go down the page: corrections first, then the smal
 | [`stale-tab-navigation`](https://github.com/jfhutson/dailyoffice2019/compare/master...stale-tab-navigation) | Finishes the first click after the site is updated, instead of only reloading the page |  | No | Ready |
 | [`intercessions-rubric`](https://github.com/jfhutson/dailyoffice2019/compare/master...intercessions-rubric) | Adds the book's rubric for other intercessions at Midday Prayer and Compline (pp. 38 and 64) |  | Yes | Ready |
 | [`typeface-note-tec`](https://github.com/jfhutson/dailyoffice2019/compare/master...typeface-note-tec) | Marks the 1979 Prayer Book as TEC in the note on typefaces |  | No | Ready; one line, no test |
+| [`calendar-book-corrections`](https://github.com/jfhutson/dailyoffice2019/compare/master...calendar-book-corrections) | Brings the calendar into line with the book: Pentecost is in the Easter season with its own texts (pp. 28, 30 and 614), All Saints' Day has its antiphon (p. 30), the commemorations are those of pp. 691-712 (six added, two removed, Herman moved, Boniface in the Anglican column), Canada's All Saints' Sunday is offered (p. 688), and O Dayspring is spelled correctly |  | Yes | Ready; tested on December 28. It deletes Adoniram Judson and Elizabeth Fry, with their biographies, from the production database. Overlaps [#360](https://github.com/blocher/dailyoffice2019/pull/360) and `lectionary-2019-corrections`. When it is merged, take "Known differences" out of `calendar-rules` |
 | [`docs-corrections`](https://github.com/jfhutson/dailyoffice2019/compare/master...docs-corrections) | Corrects the setup instructions in the README files, adds two missing database steps, and replaces the outdated Copilot instructions with a pointer to `AGENTS.md` |  | No, documentation only | Ready; the database steps were tested on December 28 |
 | [`calendar-rules`](https://github.com/jfhutson/dailyoffice2019/compare/master...calendar-rules) | Explains how the calendar is made, with the prayer book page or other source for each rule, and lists where it differs from the book | [#360](https://github.com/blocher/dailyoffice2019/pull/360), which it describes | No, documentation only | Waiting for your check |
 
@@ -132,11 +133,14 @@ The usual deployment also runs the database changes. These branches need somethi
 | `esv-last-verses` | `python manage.py reimport_esv_scripture --passage "Sirach 17"`, and the same for `III John 1-15`, `Judith 8`, `Judith 15`, `Sirach 1`, `Sirach 10`, `Sirach 34` and `Wisdom 8` |
 | `lectionary-1979`, `historic-lectionaries`, `midday-supplement-1979`, `eucharist-alternative-lectionary`, `aelfric-customary` | `python manage.py import_scripture`, once for all of them. It fetches only the passages that have no text yet |
 | `lectionary-2019-corrections` | Nothing at once. The next `import_scripture` fills in any translation that the correction couldn't make from the texts already stored |
+| `calendar-book-corrections` | Write the lives of the six commemorations that it adds, in the admin. Until then they show only a name and a collect. Then `python manage.py generate_calendar_feeds`, for the subscribed calendars |
 | `saint-images` | `python manage.py fetch_saint_images`, then approve the pictures in the admin |
 
 ## Database changes with the same number
 
 These branches each add an office database change numbered 0040, and so does [#361](https://github.com/blocher/dailyoffice2019/pull/361): `lectionary-2019-corrections`, `commemoration-collects`, `morning-prayer-principal-liturgy`, `creed-confession-offices`, `split-lessons`, `daily-examen`, `gloria-patri`, `aelfric-customary` and `lectionary-1979`. After one of them is merged, the next has to be renumbered. That is a small job and belongs to sending it.
+
+`calendar-book-corrections` and `saint-images` each add a calendar database change numbered 0017, with the same consequence.
 
 ## Keeping this list
 
