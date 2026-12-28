@@ -36,7 +36,7 @@ from rest_framework.viewsets import ViewSet
 
 from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
-from churchcal.calculations import alternates_near, get_calendar_date, get_church_year
+from churchcal.calculations import alternates_near, get_calendar_date, get_church_year, is_pentecost
 from churchcal.models import Commemoration
 from office import (
     aelfric_customary,
@@ -429,7 +429,7 @@ class MPOpeningSentence(Module):
         ):
             return self.SENTENCES["HEBREWS 4:14, 16"]
 
-        if self.office.date.primary.name == "The Day of Pentecost":
+        if is_pentecost(self.office.date.primary):
             return self.SENTENCES["ACTS 1:8"]
 
         if self.office.date.primary.name == "Trinity Sunday":
@@ -748,7 +748,7 @@ class MPInvitatory(Module):
         "all_saints": {
             "first_line": "The Lord is glorious in his saints:",
             "second_line": "O come, let us adore him.",
-            "first_line_traditional": "The Lord hath manifested forth his glory: * ",
+            "first_line_traditional": "The Lord is glorious in his saints: *",
             "second_line_traditional": "O come, let us adore him.",
         },
         "saints": {
@@ -818,7 +818,7 @@ class MPInvitatory(Module):
         if "Presentation" in self.office.date.primary.name or "Annunciation" in self.office.date.primary.name:
             return self.ANTIPHONS["incarnation"]
 
-        if self.office.date.primary.name == "The Day of Pentecost":
+        if is_pentecost(self.office.date.primary):
             return self.ANTIPHONS["pentecost"]
 
         if self.office.date.primary.name == "Trinity Sunday":
@@ -837,7 +837,7 @@ class MPInvitatory(Module):
         if self.office.date.primary.name == "The Transfiguration of Our Lord Jesus Christ":
             return self.ANTIPHONS["transfiguration"]
 
-        if self.office.date.primary.name == "All Saints’ Day":
+        if self.office.date.primary.name == "All Saints' Day":
             return self.ANTIPHONS["all_saints"]
 
         if self.office.date.primary.rank.name == "HOLY_DAY" and self.office.date.primary.name not in (
