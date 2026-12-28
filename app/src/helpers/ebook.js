@@ -557,18 +557,19 @@ export function setInitial(doc, p, letters = () => null) {
     // Outside its paragraph, except in a versicle: Kindle has no ::first-line
     // in a paragraph with a picture.
     const outside = painted && !p.matches('.versicle');
-    const initial = el(doc, outside ? 'div' : 'span', {
-      className: [
-        painted ? 'painted-letter' : 'initial',
-        ...(woodcut ? ['woodcut'] : []),
-      ].join(' '),
-      text: painted ? undefined : rest.data,
-    });
+    const className = [
+      painted ? 'painted-letter' : 'initial',
+      ...(woodcut ? ['woodcut'] : []),
+    ].join(' ');
+    // The picture itself floats, not a box around it (see appendPictured).
+    const initial = outside
+      ? el(doc, 'img', { className })
+      : el(doc, 'span', { className, text: painted ? undefined : rest.data });
     if (painted) {
-      const img = el(doc, 'img');
+      const img = outside ? initial : el(doc, 'img');
       img.setAttribute('src', `../${painted.href}`);
       img.setAttribute('alt', rest.data);
-      initial.append(img);
+      if (!outside) initial.append(img);
     }
     if (outside) {
       p.before(initial);
@@ -882,6 +883,8 @@ const TALLEST_EM = 8.4;
 /*
   The block for a text that a picture opens: the picture, floated, and the rest
   of the Latin title if it stands there. The lines of the text are added to it.
+  The <img> itself floats: some Kindles and Kindle apps set a floated box with a
+  picture in it alone, centered, with the text below. Kindle Previewer does not.
 */
 function appendPictured(doc, body, picture, image, line) {
   const { letter, title, about, size, width, height } = picture;
@@ -894,14 +897,12 @@ function appendPictured(doc, body, picture, image, line) {
       ...(canticle ? ['pictured-canticle'] : []),
     ].join(' '),
   });
-  const frame = el(doc, 'div', { className: 'picture-initial' });
-  frame.setAttribute('style', `width: ${((em * width) / height).toFixed(2)}em`);
-  const img = el(doc, 'img');
+  const img = el(doc, 'img', { className: 'picture-initial' });
+  img.setAttribute('style', `width: ${((em * width) / height).toFixed(2)}em`);
   img.setAttribute('src', `../${image.href}`);
   img.setAttribute('alt', letter);
   img.setAttribute('title', about);
-  frame.append(img);
-  block.append(frame);
+  block.append(img);
   if (title) {
     block.append(el(doc, canticle ? 'h2' : 'h3', { text: title.slice(1) }));
   }
@@ -922,7 +923,7 @@ function appendPictured(doc, body, picture, image, line) {
 const LINE_EM = 1.4;
 const BESIDE_CHARS = 60;
 
-const ABOVE_OPENING = 'h2, h3, p.rubric, div.painted-letter';
+const ABOVE_OPENING = 'h2, h3, p.rubric, img.painted-letter';
 
 const linesOf = (node) =>
   Math.ceil(node.textContent.trim().length / BESIDE_CHARS);
@@ -968,7 +969,7 @@ const PAINTED_LINES = 3;
 const LONG_PARAGRAPH = 300;
 
 function keepLettersWithText(doc, root) {
-  const opened = 'p.drop-cap--woodcut, div.painted-letter + p';
+  const opened = 'p.drop-cap--woodcut, img.painted-letter + p';
   root.querySelectorAll(opened).forEach((p) => {
     if (p.textContent.trim().length > LONG_PARAGRAPH) return;
     const opening = openingBlock(doc, p);
@@ -1140,12 +1141,11 @@ span.initial { float: left; font-size: 2.6em; line-height: 0.82; margin: 0.06em 
 p.versicle span.initial { float: none; font-size: 2em; line-height: 0; margin: 0 0.04em 0 0; }
 /* In color the initials are small pictures, with some room around their frames.
    As with the larger ones, the space above is padding. */
-div.painted-letter { float: left; width: 2.4em; margin: 0 0.25em 0 0; padding-top: 0.2em; line-height: 0; }
-div.painted-letter.woodcut { width: 4.4em; }
-div.painted-letter img { width: 100%; height: auto; }
+img.painted-letter { float: left; width: 2.4em; height: auto; margin: 0 0.25em 0 0; padding-top: 0.2em; }
+img.painted-letter.woodcut { width: 4.4em; }
 /* As many lines as stand beside it: with more, a letter that fits at the foot of
    a page would stay there without its words. */
-div.painted-letter.woodcut + p { orphans: 3; }
+img.painted-letter.woodcut + p { orphans: 3; }
 p.versicle span.painted-letter { margin: 0 0.2em 0 0; line-height: 0; }
 p.versicle span.painted-letter img { width: 2.2em; vertical-align: baseline; }
 /* As tall on Kindle as a raised initial, or a painted one (levelSpeaker). */
@@ -1165,8 +1165,7 @@ span.level.painted { font-size: 2.5em; }
 .opening p.hanging-indent { margin-left: 0; text-indent: 0; }
 /* The space above the picture is padding: Kindle moves a float that has a top
    margin, however small, down a whole line. */
-.picture-initial { float: left; max-width: 45%; margin: 0 0.6em 0 0; padding-top: 0.3em; line-height: 0; }
-.picture-initial img { width: 100%; height: auto; }
+.picture-initial { float: left; max-width: 45%; height: auto; margin: 0 0.6em 0 0; padding-top: 0.3em; }
 /* Beside verses the picture's right margin is a gap and the lines' hanging
    indent (1.2em), which a float would otherwise swallow: a verse's first line
    hangs back into it. */

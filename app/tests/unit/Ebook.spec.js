@@ -897,10 +897,9 @@ describe('pictures for initials in the e-book', () => {
     'painted/letters/gold/A.webp',
   ];
   const alphabet = (doc) =>
-    [...doc.querySelectorAll('.painted-letter img')].map((img) => [
-      img.getAttribute('src'),
-      img.getAttribute('alt'),
-    ]);
+    [...doc.querySelectorAll('img.painted-letter, .painted-letter img')].map(
+      (img) => [img.getAttribute('src'), img.getAttribute('alt')]
+    );
 
   it('are painted, at the Latin titles and at the prayers, in color', async () => {
     const load = vi.fn(async (file) => image(file));
@@ -1025,11 +1024,11 @@ describe('pictures for initials in the e-book', () => {
     expect(creed.nextElementSibling.textContent).toBe(
       ' believe in God, the Father almighty,'
     );
-    expect(creed.querySelector('img').getAttribute('src')).toBe(
+    expect(creed.getAttribute('src')).toBe(
       src('painted/letters/flowers/I.webp')
     );
     // A small one, too, stays on one page with a short paragraph.
-    const small = doc.querySelector('div.painted-letter:not(.woodcut)');
+    const small = doc.querySelector('img.painted-letter:not(.woodcut)');
     expect(small.closest('.opening')).not.toBeNull();
     // So does the line after it, which may stand beside it.
     expect(small.closest('.opening').textContent).toContain('as it was');
@@ -1065,7 +1064,11 @@ describe('pictures for initials in the e-book', () => {
         })
       );
     const files = book({ blackInitials: true });
-    // Kindle moves a float with a top margin down a line.
+    // Some Kindles set a floated box with a picture in it alone, centered:
+    // the picture itself floats. Kindle moves a float with a top margin down
+    // a line.
+    expect(page.xhtml).toMatch(/<img [^>]*class="picture-initial"/);
+    expect(page.xhtml).not.toMatch(/<(div|span) class="picture-initial/);
     expect(strFromU8(files['OEBPS/style.css'])).toMatch(
       /\.picture-initial \{[^}]*margin: 0 [^}]*padding-top: 0\.3em/
     );
