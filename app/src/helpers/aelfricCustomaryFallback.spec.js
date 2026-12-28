@@ -335,7 +335,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
     ]);
   });
 
-  it('the Venite: to verse 7 on most days, whole on Fridays, with an antiphon on Sundays', async () => {
+  it('the Venite: to verse 7 on most days, whole on Fridays, with its own antiphon on Sundays and the usual one on other days', async () => {
     const venite = [
       l('Venite', 'heading'),
       l('O Come', 'subheading'),
@@ -350,6 +350,7 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
       l('Server antiphon', 'leader'),
       l('O come, let us adore him.'),
     ];
+    const usual = ['Server antiphon', 'O come, let us adore him.'];
     const settings = { morning_prayer_invitatory: 'aelfric' };
     const run = async (day) =>
       contents(
@@ -366,9 +367,11 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
       'Venite',
       'O Come',
       'Officiant and People, all standing',
+      ...usual,
       '',
       'O come, let us sing unto the Lord; *',
       'Psalm 95:1-7',
+      ...usual,
     ]);
     expect(
       await run(calendarDay('2027-09-10', 'Season After Pentecost'))
@@ -376,9 +379,11 @@ describe('Saint Aelfric Customary stand-in: the offices', () => {
       'Venite',
       'O Come',
       'Officiant and People, all standing',
+      ...usual,
       '',
       'O come, let us sing unto the Lord; *',
       'Today, if you will hear his voice',
+      ...usual,
     ]);
     const sunday = await run(
       calendarDay(
