@@ -6,6 +6,7 @@ import { nextTick } from 'vue';
 
 import OfficeContents from '@/components/OfficeContents.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
+import { COMPLINE_HYMNS } from '@/data/complineHymns';
 import { OFFICE_HYMNS } from '@/data/officeHymns';
 import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 import {
@@ -120,10 +121,9 @@ describe('the hymn for each office', () => {
     expect(ep('2027-05-29')).toBe(164); // Saturday
   });
 
-  it('gives Midday Prayer and Compline their own hymns every day', () => {
+  it('gives Midday Prayer its own hymn every day', () => {
     for (const iso of ['2026-12-17', '2027-03-26', '2027-07-04']) {
       expect(officeHymnNumber('midday_prayer', d(iso))).toBe(261);
-      expect(officeHymnNumber('compline', d(iso))).toBe(264);
     }
     expect(officeHymnNumber('family_morning_prayer', d('2026-12-17'))).toBe(
       null
@@ -140,7 +140,11 @@ describe('the hymn for each office', () => {
         'compline',
       ]) {
         const number = officeHymnNumber(office, day);
-        if (number !== null) expect(OFFICE_HYMNS[number]).toBeTruthy();
+        if (number === null) continue;
+        const hymn = officeHymnFor(office, day);
+        const words = hymn.book ? COMPLINE_HYMNS : OFFICE_HYMNS;
+        expect(words[number]).toBeTruthy();
+        expect(hymn.verses.at(-1).at(-1)).toMatch(/Amen\.$/);
       }
       day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
     }
@@ -271,10 +275,10 @@ describe("the hymns of saints' days", () => {
     ).toBe(17);
   });
 
-  it('leave Midday Prayer and Compline their own hymns', () => {
-    const day = [d('2026-11-30'), 'Andrew the Apostle'];
-    expect(officeHymnNumber('midday_prayer', ...day)).toBe(261);
-    expect(officeHymnNumber('compline', ...day)).toBe(264);
+  it('leave Midday Prayer its own hymn', () => {
+    expect(
+      officeHymnNumber('midday_prayer', d('2026-11-30'), 'Andrew the Apostle')
+    ).toBe(261);
   });
 
   it('have words for every hymn and verse the table names', () => {
@@ -304,6 +308,128 @@ describe("the hymns of saints' days", () => {
     ]);
     // The hymn itself is left whole.
     expect(OFFICE_HYMNS[182].verses).toHaveLength(5);
+  });
+});
+
+describe('the hymns at Compline', () => {
+  const compline = (iso, feast) => officeHymnFor('compline', d(iso), feast);
+  const ending = (iso, feast) =>
+    compline(iso, feast)
+      .verses.slice(4)
+      .map(([first]) => first);
+
+  // Easter 2027 is March 28. The first and last days of each hymn.
+  it.each([
+    ['2026-12-23', 264],
+    ['2026-12-24', 107], // Christmas Eve
+    ['2027-01-13', 107], // the octave of the Epiphany
+    ['2027-01-14', 264],
+    ['2027-02-10', 264], // Ash Wednesday
+    ['2027-02-13', 264],
+    ['2027-02-14', 108], // the First Sunday in Lent
+    ['2027-03-13', 108],
+    ['2027-03-14', 109], // Passion Sunday
+    ['2027-03-24', 109], // Wednesday in Holy Week
+    ['2027-03-25', undefined], // Maundy Thursday
+    ['2027-03-28', undefined], // Easter Day
+    ['2027-04-03', undefined],
+    ['2027-04-04', 110], // Low Sunday
+    ['2027-05-05', 110],
+    ['2027-05-06', 111], // Ascension Day
+    ['2027-05-14', 111],
+    ['2027-05-15', 107], // Whitsun Eve
+    ['2027-05-16', 112], // Whitsun Day
+    ['2027-05-19', 112],
+    ['2027-05-20', 107],
+    ['2027-05-22', 107],
+    ['2027-05-23', 107], // Trinity Sunday
+    ['2027-05-24', 264],
+    ['2027-11-28', 264], // Advent Sunday
+  ])('%s: %s', (iso, number) => {
+    expect(compline(iso)?.number).toBe(number);
+  });
+
+  it('take Salvator mundi on holy days and their eves, but not in Lent or Eastertide', () => {
+    const number = (iso, feast) => compline(iso, feast)?.number;
+    expect(number('2026-11-29', 'Eve of Andrew the Apostle')).toBe(107);
+    expect(number('2026-11-30', 'Andrew the Apostle')).toBe(107);
+    expect(number('2026-12-01', 'Tuesday after the First Sunday')).toBe(264);
+    expect(number('2026-03-19', 'Joseph, Husband of the Virgin Mary')).toBe(
+      108
+    );
+    expect(number('2026-05-01', 'Philip and James, Apostles')).toBe(110);
+  });
+
+  it('end with the doxology of the day', () => {
+    const virginBorn = ['All honour, laud, and glory be,'];
+    const ordinary = ['All laud to God the Father be;'];
+    expect(ending('2026-12-24')).toEqual(virginBorn);
+    expect(ending('2027-01-06')).toEqual(['All glory, Lord, to thee we pay']);
+    expect(ending('2027-01-25', 'Conversion of Paul the Apostle')).toEqual(
+      virginBorn
+    );
+    expect(
+      ending('2027-02-02', 'The Presentation of Our Lord Jesus Christ')
+    ).toEqual(virginBorn);
+    expect(ending('2027-08-15', 'The Virgin Mary, Mother of our Lord')).toEqual(
+      virginBorn
+    );
+    expect(ending('2027-08-24', 'Bartholomew the Apostle')).toEqual(ordinary);
+    expect(ending('2027-05-15')).toEqual([
+      'Be thou our Joy, and thou our Guard,',
+      'All glory, Lord, to thee we pay,',
+    ]);
+    expect(ending('2027-05-20')).toEqual([
+      'Thou once in every holy breast',
+      'To God the Father, God the Son,',
+    ]);
+    expect(ending('2027-05-23')).toEqual(ordinary);
+    // The hymn itself is left as it was.
+    expect(COMPLINE_HYMNS[107].verses).toHaveLength(4);
+  });
+
+  it('keep the Feast of the Holy Name with its own ending', () => {
+    for (const feast of [
+      'The Circumcision and Holy Name of our Lord',
+      'The Holy Name of Our Lord Jesus Christ',
+    ]) {
+      const hymn = compline('2027-01-01', feast);
+      expect(hymn.number).toBe(112);
+      expect(hymn.verses[0].at(-1)).toMatch(/^These be thy titles, Jesu/);
+    }
+    const whitsun = compline('2027-05-16').verses[0];
+    expect(whitsun).toHaveLength(12);
+    expect(whitsun.at(-1)).toMatch(/^O may he save us/);
+  });
+
+  it('keep each verse whole', () => {
+    for (const [number, hymn] of Object.entries(COMPLINE_HYMNS)) {
+      if (number === '112') continue;
+      for (const verse of hymn.verses) expect(verse, number).toHaveLength(4);
+    }
+  });
+
+  it('name and link their own book', () => {
+    setShowOfficeHymns(true);
+    const show = (date) =>
+      mount(OfficeLines, {
+        props: {
+          modules: MODULES.compline,
+          hymnFor: { office: 'compline', date: d(date) },
+        },
+      });
+    const lent = show('2027-02-14');
+    const link = lent.get('.office-hymn__credit a');
+    expect(link.text()).toBe('The Hymner (1905), no. 108');
+    expect(link.attributes('href')).toBe(
+      'https://archive.org/details/TheHymner/page/n123/mode/1up'
+    );
+    expect(lent.findAll('.office-hymn__number')).toHaveLength(7);
+    // The sequence has no verses to number.
+    const whitsun = show('2027-05-16');
+    expect(whitsun.findAll('.office-hymn__verse')).toHaveLength(12);
+    expect(whitsun.find('.office-hymn__number').exists()).toBe(false);
+    expect(show('2027-03-26').find('.office-hymn').exists()).toBe(false);
   });
 });
 

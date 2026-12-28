@@ -7,8 +7,19 @@
     <p class="office-hymn__source">
       <span class="office-hymn__latin">{{ hymn.latin }}</span>
     </p>
+    <!-- A hymn printed without verses: each line hangs, as in the book. -->
+    <template v-if="hymn.verses.length === 1">
+      <p
+        v-for="line in hymn.verses[0]"
+        :key="line"
+        class="office-hymn__verse office-hymn__verse--line"
+      >
+        {{ line }}
+      </p>
+    </template>
     <p
       v-for="(verse, index) in hymn.verses"
+      v-else
       :key="index"
       class="office-hymn__verse"
     >
@@ -22,7 +33,7 @@
     <p class="office-hymn__credit">
       {{ hymn.author }}; tr. {{ hymn.translator }}.
       <a :href="hymnPageUrl(hymn)" target="_blank" rel="noopener noreferrer"
-        >The English Hymnal (1906), no. {{ hymn.number }}</a
+        >{{ hymnBookName(hymn) }}, no. {{ hymn.number }}</a
       >{{ part }}.
     </p>
   </section>
@@ -30,12 +41,13 @@
 
 <script setup>
 /*
-  An office hymn from The English Hymnal (1906), set as the hymn book sets
+  An office hymn from The English Hymnal (1906), or at Compline from The
+  Hymner (1905), set as the hymn book sets
   it: numbered verses, a line to each line of the hymn. See
   helpers/officeHymns.js for when it is shown.
 */
 import { computed } from 'vue';
-import { hymnPageUrl } from '@/helpers/officeHymns';
+import { hymnBookName, hymnPageUrl } from '@/helpers/officeHymns';
 
 const props = defineProps({
   hymn: { type: Object, required: true },
@@ -89,6 +101,10 @@ const part = computed(() => {
   margin: 0 0 0.8em 1.6em;
   text-indent: -1.6em;
   padding-left: 0;
+}
+
+.office-hymn__verse--line {
+  margin-bottom: 0;
 }
 
 .office-hymn__number {

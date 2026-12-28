@@ -126,8 +126,10 @@
           Include the hymn assigned to each office by
           <a :href="HYMN_BOOK_URL" target="_blank" rel="noopener noreferrer"
             >The English Hymnal (1906)</a
-          >
-          where the Prayer Book allows a hymn.
+          >, and at Compline by
+          <a :href="COMPLINE_BOOK_URL" target="_blank" rel="noopener noreferrer"
+            >The Hymner (1905)</a
+          >, where the Prayer Book allows a hymn.
         </p>
       </div>
       <UiSwitch
@@ -142,6 +144,7 @@
 <script setup>
 import { computed } from 'vue';
 import {
+  COMPLINE_BOOK_URL,
   HYMN_BOOK_URL,
   officeHymns,
   setShowOfficeHymns,
