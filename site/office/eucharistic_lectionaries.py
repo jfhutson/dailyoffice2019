@@ -496,6 +496,32 @@ def readings(lectionary, commemoration, date, translation="contemporary"):
     return result
 
 
+def _principal(commemoration, services):
+    """Of the day's services, the one for its principal liturgy in the morning, as with the BCP 2019's."""
+    for name in ("Principal Service", "Liturgy of the Word"):
+        if name in services:
+            return name
+    if "Christmas Day" in commemoration.name and "II" in services:
+        return "II"
+    return next(iter(services), None)
+
+
+def at_morning_prayer(lectionary, commemoration, date, translation="contemporary"):
+    """The psalm and the lessons for Morning Prayer as the principal liturgy, or (None, []) if it has none.
+
+    Of alternatives, these are the first: set I of a common, for one.
+    """
+    day_readings = readings(lectionary, commemoration, date, translation)
+    service = _principal(commemoration, dict.fromkeys(reading.service for reading in day_readings))
+    kept = [reading for reading in day_readings if reading.service == service]
+    psalm = next((reading for reading in kept if reading.long_psalms), None)
+    lessons = {}
+    for reading in kept:
+        if reading.reading_type != "psalm":
+            lessons.setdefault(reading.reading_number, reading)
+    return psalm, list(lessons.values())
+
+
 def with_scriptures(day_readings):
     """The readings with their texts from the database, loaded in one query."""
     from office.models import Scripture

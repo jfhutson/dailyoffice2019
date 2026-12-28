@@ -971,6 +971,29 @@ class ReadingModule(Module):
             return self.lesser_saint.get_mass_readings_for_year(date.year.mass_year)
         return date.mass_readings
 
+    @cached_property
+    def eucharist_1979(self):
+        """(psalm, lessons) of the 1979 book's Eucharist today, if its lectionary is chosen, or (None, [])."""
+        settings, date = self.office.settings, self.office.date
+        if not lectionary_1979.uses(settings, "mp"):
+            return None, []
+        psalm, lessons = eucharistic_lectionaries.at_morning_prayer(
+            eucharistic_lectionaries.chosen(settings),
+            self.lesser_saint or date.primary,
+            date.date,
+            settings["psalm_translation"],
+        )
+        return psalm, eucharistic_lectionaries.with_scriptures(lessons)
+
+    def get_1979_eucharist_reading(self, number, abbreviated=False):
+        lessons = self.eucharist_1979[1]
+        if number > len(lessons):
+            return []
+        lesson = lessons[number - 1]
+        if abbreviated and lesson.short_citation:
+            return self.passage_lines(lesson.short_citation, lesson.short_scripture)
+        return self.passage_lines(lesson.long_citation, lesson.long_scripture)
+
     def uses_mass_readings(self, office):
         """
         Whether this office ("mp" or "ep") has the psalm and lessons of the Sunday, holy day or lesser saint today.
@@ -1091,6 +1114,8 @@ class ReadingModule(Module):
         reading_length = self.office.settings["reading_length"]
         translation = self.bible_translation
         if self.uses_mass_readings(office):
+            if self.eucharist_1979[1]:
+                return self.get_1979_eucharist_reading(number, reading_length == "abbreviated")
             return (
                 self.abbreviated_mass_reading(number)
                 if reading_length == "abbreviated"
@@ -1127,8 +1152,10 @@ class ReadingModule(Module):
         if number > len(lessons):
             return [] if number < 3 else None
         passage = lessons[number - 1].passage(self.office.settings["reading_length"] == "abbreviated")
+        return self.passage_lines(passage, self.office.readings_1979.get(passage))
+
+    def passage_lines(self, passage, scripture):
         testament = lectionary_1979.testament(passage)
-        scripture = self.office.readings_1979.get(passage)
         text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
         if text:
             selection = ReadingSelection(scripture, testament, text, translation)
@@ -1368,8 +1395,9 @@ class MPPsalms(CanticleModule, ReadingModule):
         return [Line(heading, "heading"), Line("Sixty Day Cycle", "subheading")] + psalms
 
     def mass_psalms(self):
-        mass_psalm = None
-        for reading in self.mass_readings:
+        psalm_1979 = self.eucharist_1979[0]
+        mass_psalm = psalm_1979.long_psalms if psalm_1979 else None
+        for reading in [] if psalm_1979 else self.mass_readings:
             if reading.reading_type == "psalm":
                 if reading.long_citation == "ISAIAH 12:2-6":
                     return self.get_canticle(S8(), as_psalm=True)
