@@ -223,6 +223,7 @@ import { HOURS, hoursState } from '@/helpers/hours';
 import { DynamicStorage } from '@/helpers/storage';
 import { SessionStore } from '@/helpers/sessionStore';
 import { getKept, keepFeast } from '@/helpers/feastChoice';
+import { isSeasonDay } from '@/helpers/seasonDay';
 import { monthUrl } from '@/offline/urls';
 import { observedMonth } from '@/helpers/observanceFallback';
 import { toast } from '@/ui/feedback';
@@ -436,7 +437,7 @@ export default {
       const title = plainText(day.primary_feast).toLowerCase();
       return day.commemorations.filter(
         (commemoration) =>
-          !String(commemoration.rank?.name || '').includes('FERIA') &&
+          !isSeasonDay(commemoration) &&
           plainText(commemoration.name).toLowerCase() !== title
       );
     },
