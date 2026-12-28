@@ -229,6 +229,15 @@ function explain(error) {
     });
     return;
   }
+  // Android's sign-in window (GoogleSignInPlugin.kt) says what went wrong.
+  if (code === 'failed') {
+    toast.error({
+      title: 'Google couldn’t sign you in',
+      message: error.message,
+      duration: 0,
+    });
+    return;
+  }
   toast.error({
     title: 'That didn’t work',
     message: 'Check your connection and try again.',
