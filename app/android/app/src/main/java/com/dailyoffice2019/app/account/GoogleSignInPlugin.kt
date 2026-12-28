@@ -54,9 +54,11 @@ class GoogleSignInPlugin : Plugin() {
                 }
 
                 override fun onError(e: GetCredentialException) {
-                    // Google also reports an app it doesn't know as cancelled, with a number: "[16] ...".
+                    // Google also reports its refusals (an app it doesn't know) as cancelled, with a
+                    // number: "[16] Account reauth failed." Only "[16] Cancelled by user." is one.
+                    val message = e.message.orEmpty()
                     val cancelled = e is GetCredentialCancellationException &&
-                        e.message?.contains(Regex("""\[\d+]""")) != true
+                        (!message.startsWith("[") || message.contains("cancelled by user", ignoreCase = true))
                     call.reject(e.message ?: e.type, if (cancelled) "cancelled" else "failed", e)
                 }
             },

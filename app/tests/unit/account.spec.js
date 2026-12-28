@@ -109,6 +109,20 @@ describe('account', () => {
     expect(saved('fontSize')).toBeUndefined();
   });
 
+  it('says nothing when sign-in is cancelled, and why when it fails', async () => {
+    const { account, signIn, api, feedbackState } = await openApp();
+    api.signIn.mockRejectedValueOnce({ code: 'cancelled', message: '[16]' });
+    await signIn();
+    expect(feedbackState.toasts).toHaveLength(0);
+    api.signIn.mockRejectedValueOnce({
+      code: 'failed',
+      message: 'Unknown app',
+    });
+    await signIn();
+    expect(feedbackState.toasts[0].message).toBe('Unknown app');
+    expect(account).toMatchObject({ status: 'signedOut', busy: false });
+  });
+
   it('asks before replacing settings, and can use the account’s', async () => {
     cloud.docs.u1 = { 'settings.psalter': { v: '60', t: 1 } };
     const { account, signIn, chooseSettings, store } = await openApp();
