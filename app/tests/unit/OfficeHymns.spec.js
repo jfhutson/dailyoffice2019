@@ -534,6 +534,96 @@ describe('the doxology of the day hours', () => {
   });
 });
 
+describe('the hymns of the eight hours', () => {
+  const HOURS = [
+    'matins',
+    'lauds',
+    'prime',
+    'terce',
+    'sext',
+    'none',
+    'vespers',
+    'compline',
+  ];
+  const day = (iso, feast) =>
+    HOURS.map((hour) => officeHymnNumber(hour, d(iso), feast));
+
+  it.each([
+    ['2026-12-17', [2, 'H3', 'H101', 'H102', 261, 'H105', 1, 264]],
+    ['2026-12-25', [17, 18, 'H101', 'H102', 261, 'H105', 18, 'H107']],
+    ['2027-01-18', ['H14', 52, 'H101', 'H102', 261, 'H105', 58, 264]],
+    ['2027-02-14', ['H32', 66, 'H101', 'H102', 261, 'H105', 65, 'H108']],
+    ['2027-03-26', Array(8).fill(null)], // Good Friday
+    ['2027-05-16', [150, 'H47', 'H101', 'H103', 261, 'H105', 151, 'H112']],
+    ['2027-06-06', [165, 'H56', 'H101', 'H102', 261, 'H105', 51, 264]],
+  ])('%s', (iso, hymns) => {
+    expect(day(iso)).toEqual(hymns);
+  });
+
+  it.each([
+    ['2026-11-30', 'Andrew the Apostle', 175, 176],
+    ['2027-05-01', 'Philip and James, Apostles', 123, 124],
+    ['2027-06-24', 'The Nativity of John the Baptist', 224, 'H81'],
+    ['2027-06-29', 'Peter and Paul, Apostles', 175, 176],
+    ['2027-07-22', 'Mary Magdalene', 'H86', 231],
+    ['2027-08-06', 'The Transfiguration of Our Lord', 'H91', 234],
+    ['2027-08-15', 'The Virgin Mary, Mother of our Lord', 214, 'H73'],
+    ['2027-09-29', 'Holy Michael and All Angels', 241, 242],
+    ['2026-12-26', 'Stephen, Deacon and Martyr', 180, 31],
+  ])('%s: %s has its own at Matins and Lauds', (iso, feast, matins, lauds) => {
+    expect(day(iso, feast).slice(0, 3)).toEqual([matins, lauds, 'H101']);
+    for (const hour of ['matins', 'lauds']) {
+      expect(officeHymnFor(hour, d(iso), feast).verses.length).toBeGreaterThan(
+        1
+      );
+    }
+  });
+
+  it("divide Bishop Ken's between them", () => {
+    setHymnChoice('ken');
+    const starts = HOURS.map(
+      (hour) => officeHymnFor(hour, d('2026-12-17')).verses[0][0]
+    );
+    expect(starts).toEqual([
+      'My God, now I from sleep awake,',
+      'Awake, my soul, and with the sun',
+      'All praise to thee, who safe hast kept,',
+      'Come, holy Ghost, with God the Son,',
+      'O God of truth, O Lord of might,',
+      "O God, Creation's secret force,",
+      'All praise to thee, my God, this night,',
+      "All praise to thee, in light array'd,",
+    ]);
+  });
+
+  it('come after the Invitatory at Matins, whatever its canticle', () => {
+    setShowOfficeHymns(true);
+    const text = mount(OfficeLines, {
+      props: {
+        modules: [
+          {
+            name: 'Invitatory',
+            lines: [{ content: 'Venite', line_type: 'heading' }],
+          },
+          {
+            name: 'Psalms',
+            lines: [{ content: 'The Psalm Appointed', line_type: 'heading' }],
+          },
+        ],
+        hymnFor: { office: 'matins', date: d('2026-12-17') },
+      },
+    }).text();
+    const places = [
+      'Venite',
+      'A suitable hymn may be sung.',
+      'High Word of God',
+      'The Psalm Appointed',
+    ].map((words) => text.indexOf(words));
+    expect(places).not.toContain(-1);
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+  });
+});
+
 describe("Bishop Ken's hymns", () => {
   const hymn = (office, iso = '2026-12-17', feast) =>
     officeHymnFor(office, d(iso), feast);

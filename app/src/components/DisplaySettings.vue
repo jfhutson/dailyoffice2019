@@ -153,8 +153,8 @@
         The hymn of the day changes with the season and the feast.
         <a :href="KEN_BOOK_URL" target="_blank" rel="noopener noreferrer"
           >Bishop Ken’s three</a
-        >, for morning, evening and midnight, are the same every day; Midday
-        Prayer keeps the hymn of the day.
+        >, for morning, evening and midnight, are the same every day. He wrote
+        none for the middle of the day, which keeps the hymn of the day.
       </p>
     </section>
   </div>

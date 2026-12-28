@@ -252,7 +252,7 @@ export default {
     // English; see helpers/officeHymns.js.
     hymnFor() {
       if (this.serviceType !== 'office' || !this.isEnglish) return null;
-      const feast = ['evening_prayer', 'compline'].includes(this.office)
+      const feast = isEveningOffice(this.office)
         ? this.card?.primary_evening_feast
         : this.card?.primary_feast;
       return { office: this.office, date: this.calendarDate, feast };

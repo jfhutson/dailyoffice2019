@@ -102,7 +102,8 @@ function headingOf(module) {
 // may be sung"), otherwise at the end of the section. Without that section
 // it ends the one before the Great Litany.
 const hymnAt = computed(() => {
-  const { after, before } = hymnPlaceFor.value;
+  const { after, before, inModule } = hymnPlaceFor.value;
+  if (inModule) return props.modules.findIndex(({ name }) => name === inModule);
   if (before) return moduleHeaded(before) - 1;
   return after ? moduleHeaded(after) : -1;
 });

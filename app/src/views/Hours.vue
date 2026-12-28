@@ -186,8 +186,9 @@
             confession was said at Prime and Compline.
           </li>
           <li>
-            <strong>The music.</strong> There are no antiphons or responsories,
-            and no hymn fixed for each hour.
+            <strong>The music.</strong> There are no antiphons or responsories.
+            Each hour has its own hymn, in English from the Sarum books, if you
+            turn on Office hymns in Display (Aa).
           </li>
         </ul>
       </section>
