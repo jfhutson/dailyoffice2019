@@ -1,8 +1,10 @@
 # How the calendar is made
 
 This explains the rules behind the calendar of the 2019 Prayer Book on this site: what each rule is, where it comes
-from, and which choices are the site's own. It describes the code on December 28, 2026. The dates used as examples were
-checked against the production calendar on that day.
+from, and which choices are the site's own. It describes the code on December 28, 2026, with the choice of feast from the
+branches `feast-choice` and `holy-days-on-sunday`. Production does not have these yet: until then, it puts the Sunday
+first and keeps the holy day on Monday (sections 3 to 5). The examples were checked against the production calendar on
+that day, and those that depend on the choice of feast against the test site and a local database.
 
 Each rule is marked with its authority:
 
@@ -33,10 +35,10 @@ says so. That does not mean the source was the reason for it.
 
 1. The year begins on the First Sunday in Advent. Easter fixes the movable days; Christmas and the saints have dates.
 2. When days meet, the higher one is kept: principal feasts, Holy Week and Easter Week first, then Sundays, then the
-   other holy days, then everything optional.
+   other holy days (but see 4), then everything optional.
 3. A holy day that gives way moves to the next free day. It is not lost.
-4. In Advent, Lent and Easter, a holy day never appears on a Sunday. In the rest of the year the Sunday comes first,
-   the holy day is shown beside it, and it is kept on Monday.
+4. In Advent, Lent and Easter, a holy day never appears on a Sunday. In the rest of the year it is kept on its Sunday,
+   unless the reader chooses to keep the Sunday, and the holy day on Monday.
 5. A Sunday or a feast begins at Evening Prayer the day before.
 6. A day without a feast takes its collect from the Sunday or feast before it.
 
@@ -85,14 +87,17 @@ Every day has a rank, stored in the database. The lowest number wins.
 | 1 | Ash Wednesday, and the weekdays of Holy Week and Easter Week | Book, p. 689: no holy day "can replace the fixed propers" of these days |
 | 2 | Sundays | Option, see section 4 |
 | 3 | The other holy days (red-letter days) | Book, p. 688 |
-| 4 | A holy day shown beside a Sunday; All Saints' Sunday | Site: a label, so that both can be shown |
+| 4 | The second of two holy days that meet, offered as a choice; All Saints' Sunday | Site: a label, so that both can be offered |
 | 5 | Ember, Rogation and national days | Site: the book gives no order |
 | 6, 7 | Weekdays (ferias): Advent and Lent, then the others | Site |
 | 8 | Commemorations, Anglican and Ecumenical | Book, pp. 690 and 691-712: these are optional |
 
 Ranks 1 to 3 are required, and only one of them is kept as the day's chief observance. The others are optional and
-never displace a required day. They are also never moved, though the book would allow it: commemorations "may be
-transferred or observed as local needs dictate" (p. 690).
+never displace a required day, unless the reader chooses it: on a holy day with a commemoration, either may be kept.
+
+Commemorations "may be transferred or observed as local needs dictate" (p. 690). One that falls on a feast or a holy day
+is moved to the next free weekday (Option). It is not moved in Advent and Lent, or where it would have to wait until
+after Holy Week or Easter Week.
 
 An ordinary weekday ranks above a commemoration. The book does not say so directly, but it advises limiting
 commemorations, "especially in Advent or Lent", and says that they do not usually displace the psalms and lessons of
@@ -108,15 +113,17 @@ The book's rule is one sentence (p. 689):
 **In Advent, Lent, Holy Week and Eastertide (Book).** The Sunday is kept and the holy day moves to the next free day.
 In 2025 Andrew (November 30) fell on the First Sunday in Advent and was kept on Monday, December 1.
 
-**In the rest of the year (Option).** The book allows either day. The site puts the Sunday first, lists the holy day
-beside it, and keeps the holy day on Monday. In 2027 James (July 25) is listed with the Tenth Sunday after Pentecost
-and kept on Monday, July 26. A reader or a parish can follow either practice.
+**In the rest of the year (Option).** The book allows either day. The site puts the holy day first, and offers the
+Sunday as the other choice. In 2027 James (July 25) is kept on that Sunday, unless the reader chooses the Tenth Sunday
+after Pentecost. Monday offers the holy day again. A reader who chooses it on either page keeps the Sunday on Sunday and
+the holy day on Monday. A reader or a parish can follow either practice.
 
-The ACNA's own calendar for 2019-2020 also offers both days, but in the other order. For February 2 and October 18,
-2020 it prints the holy day first, "or" on the Monday "if transferred", with the Sunday marked "optional".
+The ACNA's own calendar for 2019-2020 has the same order. For February 2 and October 18, 2020 it prints the holy day
+first, "or" on the Monday "if transferred", with the Sunday marked "optional".
 
-**The feasts of our Lord have no exception.** The Holy Name, the Presentation and the Transfiguration outrank a Sunday
-in the 1979 book (p. 16). The 2019 book makes no such exception, so the site treats them like the other holy days.
+**The feasts of our Lord have no rule of their own.** The Holy Name, the Presentation and the Transfiguration outrank a
+Sunday in the 1979 book (p. 16). The 2019 book makes no such exception, so the site treats them like the other holy
+days: they too are kept on their Sunday by default.
 
 **All Saints' Day** is a principal feast, so it is kept even on a Sunday, as in 2026. When November 1 is a weekday,
 "All Saints' Sunday" is also listed, second, on the Sunday after, since the feast "may also be observed" then (p. 688).
@@ -131,10 +138,11 @@ passed to the next day, where the same test is made again. Three results follow.
 that these weeks cannot be replaced (p. 689). The 1979 book gives the same result explicitly: such feasts move "to the
 week following the Second Sunday of Easter, in the order of their occurrence" (p. 17).
 
-**A moved day takes the day it moves to (Site).** When Stephen, John or the Holy Innocents falls on a Sunday, the days
-after it move too. In 2026 John's day fell on Sunday, December 27. It was kept on Monday, and the Holy Innocents on
-Tuesday, December 29. This keeps the feasts in order, and follows "the nearest following weekday" literally. The other
-reading would leave the Innocents on December 28 and move John's day to the 29th.
+**A moved day takes the day it moves to (Site).** In 2026 John's day fell on Sunday, December 27. By default it is kept
+then, and nothing moves: the Holy Innocents stay on Monday, December 28. When a reader moves John's day to Monday, the
+Holy Innocents move to Tuesday. This keeps the feasts in order, and follows "the nearest following weekday" literally.
+The other reading would leave the Innocents on December 28 and move John's day to the 29th. A reader who has chosen the
+Sunday on Sunday's page can have that too, by choosing the Innocents on Monday.
 
 **Principal feasts displace holy days too.** In 2026 the Visitation (May 31) fell on Trinity Sunday and was kept on
 June 1. The ACNA calendar did the same in 2020, when it fell on Pentecost.
@@ -149,7 +157,8 @@ puts the holy day first and adds the eve of Sunday after it.
 does not say this. BCP 1662 orders the collect of "any Holy-day that hath a Vigil or Eve" to be said "at the Evening
 Service next before", and lists those with vigils. Stephen, John and the Holy Innocents are not among them, so the site
 goes further than 1662 by including them. When the day before is itself a Sunday, a feast or a holy day, the eve is
-listed after it. A holy day that moved from Sunday to Monday has no eve of its own, because Sunday already shows it.
+listed after it. That includes a holy day moved from a Sunday in Advent, Lent or Easter to Monday, such as Andrew in
+2025. One that a reader moves to Monday has no eve of its own, because Sunday already offers it.
 
 Ash Wednesday and the weekdays of Holy Week and Easter Week have no eves. The evenings of Holy Saturday and of Saturday
 in Easter Week belong to the Sunday that follows.
@@ -220,7 +229,8 @@ A day takes the color of its chief observance. The "Lenten array" named for week
 ## 11. Commemorations and other additions
 
 The list of commemorations follows pages 691 to 712, with the differences listed below. All commemorations of a day are
-shown, even in Holy Week, since the book leaves the choice among them to local use (p. 690).
+shown (for those on a holy day, see section 3), even in Holy Week, since the book leaves the choice among them to local
+use (p. 690).
 
 The O Antiphons are added to the names of December 16 to 23, as in the book (p. 712). This is the English series, which
 begins a day earlier than the Roman one and has an eighth antiphon, *O Virgo Virginum*.
@@ -249,7 +259,8 @@ Found while writing this page, and not corrected here:
 - `utils.py`: Easter and Advent.
 - `models.py`: how each kind of day gets its date (`SanctoraleCommemoration` for fixed dates, `TemporaleCommemoration`
   for days counted from Easter, `SanctoraleBasedCommemoration` for weekdays near a date).
-- `calculations.py`: `CalendarDate.process_transfers` (sections 4 and 5), `fast_day` (9), `ChurchYear._set_season` (2)
+- `calculations.py`: `CalendarDate.process_transfers` (sections 4 and 5), `keep_one_feast` (the choices offered),
+  `ChurchYear._transfer_commemorations` (3), `fast_day` (9), `ChurchYear._set_season` (2)
   and `SetNamesAndCollects` (6 and 7).
 - The admin: ranks, colors, seasons, propers and the days themselves. Changes there are not in the repository.
 
