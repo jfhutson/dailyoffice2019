@@ -58,7 +58,7 @@ import OfficeLeaderDialogue from '@/components/OfficeLeaderDialogue.vue';
 import OfficeRubric from '@/components/OfficeRubric.vue';
 import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
-import { hymnPlace, officeHymnFor, officeHymns } from '@/helpers/officeHymns';
+import { hymnPlace, officeHymnFor } from '@/helpers/officeHymns';
 
 /*
   The lines of an office, drawn with the book styles. Used by the office
@@ -66,9 +66,9 @@ import { hymnPlace, officeHymnFor, officeHymns } from '@/helpers/officeHymns';
 */
 const props = defineProps({
   modules: { type: Array, default: () => [] },
-  // The office, its day, and the feast the calendar names for it ({ office,
-  // date, feast }), for the office hymn when the reader has turned hymns on.
-  // Left out where there is no office hymn.
+  // For a hymn, when the reader has chosen hymns: the office, its day, the
+  // feast the calendar names for it, and which hymns ({ office, date, feast,
+  // hymns }).
   hymnFor: { type: Object, default: null },
 });
 
@@ -81,11 +81,12 @@ const hymnPlaceFor = computed(() => {
 });
 
 const hymn = computed(() =>
-  officeHymns.show && props.hymnFor
+  props.hymnFor
     ? officeHymnFor(
         props.hymnFor.office,
         props.hymnFor.date,
-        props.hymnFor.feast
+        props.hymnFor.feast,
+        props.hymnFor.hymns
       )
     : null
 );

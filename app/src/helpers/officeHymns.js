@@ -1,9 +1,9 @@
 /*
   Office hymns
   ============
-  A reader's option ("Office hymns" in the Display panel, off to start) to
-  print the words of the day's office hymn from The English Hymnal (1906) at
-  the place the 2019 Prayer Book allows a hymn:
+  A reader's option ("Office hymns", one of the choices in the Additional
+  Readings and Hymns setting) to print the words of a hymn at the place the
+  2019 Prayer Book allows one:
 
   - Morning and Evening Prayer: "A hymn or anthem may be sung" in
     Intercessions, Thanksgivings, and Praise. When the Great Litany takes
@@ -44,38 +44,35 @@
   have the two the morning would choose between, Prime, Terce, Sext and None
   theirs, and Vespers the hymn of Evening Prayer.
 
-  A reader can choose Bishop Ken's three hymns instead (KEN below).
+  A reader can choose Bishop Ken's three hymns instead (KEN below), in the
+  office_hymns setting, which is shown once hymns are chosen.
 
   On a saint's day or other holy day Morning and Evening Prayer take its hymns
   (data/saintsDayHymns.js). Which feast is kept, and whether the evening before
   is its eve, is what the app's calendar says at the top of the office, so that
   the two agree when a feast is moved or gives way to a Sunday.
 
-  The setting is kept on this device (localStorage), like My intercessions.
+  The server only keeps these settings: its text is the same with and without
+  hymns, so they are left out of what the app asks it for (offline/urls.js).
 */
-import { reactive } from 'vue';
-
 import { DOXOLOGIES, HOLY_NAME_ENDING, HYMNER_HYMNS } from '@/data/hymnerHymns';
 import { KEN_HYMNS } from '@/data/kenHymns';
 import { OFFICE_HYMNS } from '@/data/officeHymns';
 import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 
-export const STORAGE_KEY = 'officeHymns';
-export const CHOICE_KEY = 'officeHymnChoice';
-
-/** Which hymns a reader can have, the default first. */
-export const HYMN_CHOICES = [
-  { value: 'appointed', label: 'Of the day' },
-  { value: 'ken', label: 'Bishop Ken’s' },
-];
+/** Which hymns a reader has chosen in their settings, 'sarum' or 'ken', or null. */
+export function chosenHymns(settings) {
+  const chosen = String(settings?.additional_readings || '').split('-');
+  if (!chosen.includes('hymns')) return null;
+  return settings.office_hymns === 'ken' ? 'ken' : 'sarum';
+}
 
 /** The hymn book, scanned at archive.org. */
-export const HYMN_BOOK_URL = 'https://archive.org/details/englishhymnal00unse';
+const HYMN_BOOK_URL = 'https://archive.org/details/englishhymnal00unse';
 
 /** The other books: the hymns' own (hymn.book), and where they are scanned. */
-export const HYMNER_URL = 'https://archive.org/details/TheHymner';
-export const KEN_BOOK_URL =
-  'https://archive.org/details/amanualprayersf03kengoog';
+const HYMNER_URL = 'https://archive.org/details/TheHymner';
+const KEN_BOOK_URL = 'https://archive.org/details/amanualprayersf03kengoog';
 
 const BOOKS = {
   hymner: { name: 'The Hymner (1905)', url: HYMNER_URL },
@@ -95,52 +92,6 @@ export function hymnBookName(hymn) {
 export function hymnPageUrl(hymn) {
   const { url } = BOOKS[hymn.book] || ENGLISH_HYMNAL;
   return `${url}/page/n${hymn.leaf}/mode/1up`;
-}
-
-export const officeHymns = reactive({ show: false, choice: 'appointed' });
-
-function readShow() {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'true';
-  } catch {
-    return false;
-  }
-}
-
-function readChoice() {
-  try {
-    return window.localStorage.getItem(CHOICE_KEY) === 'ken'
-      ? 'ken'
-      : 'appointed';
-  } catch {
-    return 'appointed';
-  }
-}
-
-export function reloadOfficeHymns() {
-  officeHymns.show = readShow();
-  officeHymns.choice = readChoice();
-}
-
-export function setHymnChoice(choice) {
-  officeHymns.choice = choice === 'ken' ? 'ken' : 'appointed';
-  try {
-    window.localStorage.setItem(CHOICE_KEY, officeHymns.choice);
-  } catch {
-    // As below, the choice lasts the visit.
-  }
-}
-
-export function setShowOfficeHymns(show) {
-  officeHymns.show = Boolean(show);
-  try {
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      officeHymns.show ? 'true' : 'false'
-    );
-  } catch {
-    // Storage may be unavailable (private browsing); the choice lasts the visit.
-  }
 }
 
 // Dates are local calendar days; times of day are ignored.
@@ -531,7 +482,7 @@ function kenHymn(office) {
 
 /**
  * The hymn for an office on a day, or null where there is none: Bishop Ken's,
- * if the reader has chosen them, or the one appointed.
+ * if hymns is 'ken', or the one appointed.
  *
  * One of The English Hymnal has number, its number there; one of another book
  * has book, and numberInBook if it is numbered. Where only some of its verses
@@ -539,8 +490,8 @@ function kenHymn(office) {
  * part the book's name for them. doxologyFrom names the book its last verse is
  * from, when that is another one.
  */
-export function officeHymnFor(office, date, feast) {
-  if (officeHymns.choice === 'ken' && KEN[office]) return kenHymn(office);
+export function officeHymnFor(office, date, feast, hymns = 'sarum') {
+  if (hymns === 'ken' && KEN[office]) return kenHymn(office);
   const appointed = appointedHymn(office, date, feast);
   if (appointed?.book === 'hymner') {
     return hymnFromHymner(appointed, date, feast);
@@ -601,11 +552,4 @@ const PLACES = {
 
 export function hymnPlace(office) {
   return PLACES[office] || null;
-}
-
-reloadOfficeHymns();
-if (typeof window !== 'undefined') {
-  window.addEventListener('storage', (event) => {
-    if ([STORAGE_KEY, CHOICE_KEY].includes(event.key)) reloadOfficeHymns();
-  });
 }
