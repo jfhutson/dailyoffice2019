@@ -28,6 +28,7 @@ migration = import_module("churchcal.migrations.0017_correct_commemorations")
 RANKS = {
     "PRINCIPAL_FEAST": (1, True),
     "SUNDAY": (2, True),
+    "HOLY_DAY": (3, True),
     "ALTERNATE_SUNDAY": (4, False),
     "FERIA": (7, False),
     "COMMEMORATION_ANGLICAN": (8, False),
