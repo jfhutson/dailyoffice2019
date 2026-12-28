@@ -14,6 +14,7 @@ import { getClientId } from './helpers/clientId';
 import { identifyUser, startErrorReporting } from './helpers/errorReporting';
 import { loadDisplayPreferences } from './helpers/displayPreferences';
 import { loadHours } from './helpers/hours';
+import { loadSundayHolyDays } from './helpers/feastChoice';
 import { loadDiscovery } from './helpers/discovery';
 import { watchFold } from './helpers/fold';
 import { takeBookViewQuery, takePanelQuery } from './helpers/panels';
@@ -222,6 +223,7 @@ startErrorReporting(app);
 const bootstrap = async () => {
   await loadDisplayPreferences();
   await loadHours();
+  await loadSundayHolyDays();
   loadDiscovery();
   watchFold();
   // The anonymous client id + platform go on POSTs only. A custom header on a

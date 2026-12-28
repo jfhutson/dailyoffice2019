@@ -11,6 +11,7 @@ from churchcal import calculations
 from churchcal.calculations import (
     ALL_SAINTS_ALSO_ON_SUNDAY,
     MAY_BE_OBSERVED_ON_SUNDAY,
+    SUNDAYS_FIRST,
     CalendarDate,
     ChurchYear,
     alternates_near,
@@ -185,6 +186,23 @@ class FeastChoiceTests(TestCase):
                     ],
                 )
 
+    def test_a_reader_may_keep_sundays_first(self):
+        sunday, john = "The First Sunday of Christmas", "John, Apostle and Evangelist"
+        for alternates, kept in ((SUNDAYS_FIRST,), sunday), ((SUNDAYS_FIRST, SUNDAY), john):
+            with self.subTest(kept=kept):
+                date = CalendarDate(SUNDAY, self.calendar, SimpleNamespace(mass_year="B", alternates=alternates))
+                date.season = SimpleNamespace(name="Christmastide", rank=self.ranks["FERIA"])
+                date.required = [self.sunday, deepcopy(self.john)]
+                moved = date.apply_rules()
+                self.assertEqual(self.names(moved), [john] if kept == sunday else [])
+                self.assertIsNone(date.monday_offer)
+                date.keep_one_feast()
+                self.assertEqual(self.names(date.all), [kept])
+                self.assertEqual(
+                    [(choice["name"], choice["note"], choice["selected"]) for choice in date.feast_choices],
+                    [(sunday, "", kept == sunday), (john, MAY_BE_OBSERVED_ON_SUNDAY, kept == john)],
+                )
+
     def monday(self, *feasts, alternates=()):
         """A Monday after John, Apostle and Evangelist, on a Sunday."""
         year = SimpleNamespace(mass_year="B", alternates=alternates)
@@ -341,6 +359,10 @@ class FeastChoiceTests(TestCase):
         value = "2026-12-20,2026-12-21,2026-12-30,2026-12-31,2026-2-30,junk"
         self.assertEqual(alternates_near(value, MONDAY), [datetime.date(2026, 12, 21), datetime.date(2026, 12, 30)])
         self.assertEqual(alternates_near(None, MONDAY), [])
+
+    def test_sundays_first_counts_everywhere_and_comes_before_the_dates(self):
+        self.assertEqual(alternates_near("2026-12-27,sundays,x", MONDAY), [SUNDAYS_FIRST, SUNDAY])
+        self.assertEqual(alternates_near("sundays", MONDAY), [SUNDAYS_FIRST])
 
     def test_a_month_that_does_not_exist_has_no_days(self):
         response = self.client.get("/api/v1/calendar/2026-13")
