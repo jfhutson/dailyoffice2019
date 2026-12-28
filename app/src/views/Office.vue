@@ -181,6 +181,7 @@ import {
   composeHour,
   hourTitle,
   isComposedHour,
+  withPointing,
   isEveningOffice,
   sourceOffice,
 } from '@/helpers/hours';
@@ -248,6 +249,7 @@ export default {
     };
   },
   computed: {
+    chantMode: () => displayState.chantMode,
     audioEnabled() {
       return displayState.audioEnabled;
     },
@@ -303,6 +305,10 @@ export default {
     },
   },
   watch: {
+    // An hour's psalms are pointed as it loads (getPsalter).
+    chantMode(on) {
+      if (on && this.modules && isComposedHour(this.office)) this.loadOffice();
+    },
     // Back online: load what couldn't be had offline.
     online(isOnline) {
       if (!isOnline || !this.officeRequestUrl) return;
@@ -409,6 +415,19 @@ export default {
   methods: {
     openPanel,
     setAudioEnabled,
+    // For an hour's psalms, pointed when the reader chants them.
+    async getPsalter(settings) {
+      const { data } = await this.$http.get(apiUrl('psalms'));
+      if (!displayState.chantMode) return data;
+      if (settings?.psalm_translation === 'traditional') return data;
+      return withPointing(
+        data,
+        this.office,
+        this.calendarDate,
+        async (number) =>
+          (await this.$http.get(apiUrl(`psalms/${number}/`))).data
+      );
+    },
     async loadOffice() {
       // Only the latest load of a mounted page may change it (and the
       // document title and accent color, which outlive it).
@@ -428,10 +447,10 @@ export default {
         data = await this.$http.get(office_url);
         modules = data.data.modules;
         if (isComposedHour(this.office)) {
-          const psalter = await this.$http.get(apiUrl('psalms'));
+          const psalms = await this.getPsalter(settings);
           modules = composeHour(this.office, {
             modules,
-            psalms: psalter.data,
+            psalms,
             date: this.calendarDate,
             settings,
           });
