@@ -66,8 +66,9 @@ OPTIONS = [("Off", "off", "Only the appointed lessons")] + [
         key=lambda chosen: SOURCES[-1] in chosen,
     )
 ]
-# A share link has one letter for each setting.
-LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+# A share link has one letter for each setting. The hymns that can be added to this one (branch hymns-with-readings)
+# have the letters a to p.
+LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZqrstuvwxyz"
 MORNING = ("Morning Prayer", "morning_prayer", "")
 MIDDAY = ("Midday Prayer", "midday_prayer", "")
 EVENING = ("Evening Prayer", "evening_prayer", "")
