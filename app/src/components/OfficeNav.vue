@@ -36,6 +36,7 @@
 <script>
 import DayLine from '@/components/DayLine.vue';
 import PrayModeSwitch from '@/components/PrayModeSwitch.vue';
+import { HOURS, hoursState, isComposedHour } from '@/helpers/hours';
 
 const DAILY = [
   { name: 'morning_prayer', text: 'Morning', icon: 'sunrise' },
@@ -113,9 +114,12 @@ export default {
     yesterday.setDate(this.calendarDate.getDate() - 1);
     const today = datePath(this.calendarDate);
 
-    this.dailyLinks = DAILY.map((link) => ({
-      ...link,
-      to: `/${link.name}/${today}`,
+    const eight = hoursState.eight || isComposedHour(this.selectedOffice);
+    this.dailyLinks = (eight ? HOURS : DAILY).map(({ name, text, icon }) => ({
+      name,
+      text,
+      icon,
+      to: `/${name}/${today}`,
     }));
     this.familyLinks = FAMILY.map((link) => ({
       ...link,

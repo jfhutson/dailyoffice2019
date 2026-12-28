@@ -120,11 +120,27 @@
         class="settings-offices"
         aria-label="Office settings"
       >
+        <div
+          v-if="openTab === 'office' && hoursMatch"
+          class="surface settings-hours"
+        >
+          <SettingRow
+            v-model:open="hoursOpen"
+            :setting="hoursSetting"
+            :value="hours.eight ? 'eight' : 'four'"
+            @change="(value) => setEightHours(value === 'eight')"
+          />
+        </div>
         <SettingsPanel
           :key="`${openTab}-${panelVersion}`"
           :available-settings="availableSettings"
           :search-query="searchQuery"
-          :show-empty="!(isFiltering && displayMatches)"
+          :show-empty="
+            !(
+              isFiltering &&
+              (displayMatches || (openTab === 'office' && hoursMatch))
+            )
+          "
           :site="openTab === 'family' ? 'Family Prayer' : 'Daily Office'"
         />
       </section>
@@ -152,8 +168,10 @@
 <script>
 import DisplaySettings from '@/components/DisplaySettings.vue';
 import Loading from '@/components/Loading.vue';
+import SettingRow from '@/components/SettingRow.vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
+import { HOURS_SETTING, hoursState, setEightHours } from '@/helpers/hours';
 import { openPanel } from '@/helpers/panels';
 import {
   createNormalizedApiSetting,
@@ -196,11 +214,15 @@ export default {
   components: {
     DisplaySettings,
     Loading,
+    SettingRow,
     SettingsPanel,
   },
   data() {
     return {
       network,
+      hours: hoursState,
+      hoursSetting: HOURS_SETTING,
+      hoursOpen: false,
       now: Date.now(),
       availableSettings: null,
       loading: true,
@@ -246,6 +268,9 @@ export default {
     isDisplayTab() {
       return this.openTab === 'display';
     },
+    hoursMatch() {
+      return matchesSettingSearch(HOURS_SETTING, this.searchQuery);
+    },
     isFiltering() {
       return Boolean(this.searchQuery.trim());
     },
@@ -268,7 +293,7 @@ export default {
           {
             value: 'office',
             label: 'Daily Office',
-            count: countFor('Daily Office'),
+            count: countFor('Daily Office') + (this.hoursMatch ? 1 : 0),
           },
           {
             value: 'family',
@@ -320,6 +345,7 @@ export default {
   },
   methods: {
     openPanel,
+    setEightHours,
     async initialize() {
       this.loading = true;
       this.availableSettings = this.$store.state.availableSettings || [];
@@ -378,6 +404,7 @@ export default {
           }
         });
       await this.$store.dispatch('saveSettings', updated);
+      if (this.openTab === 'office') await setEightHours(false);
       this.panelVersion += 1;
       toast.success(`${site} settings restored to their defaults.`);
     },
@@ -521,6 +548,10 @@ export default {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+}
+
+.settings-hours {
+  overflow: hidden;
 }
 
 .settings-elsewhere {
