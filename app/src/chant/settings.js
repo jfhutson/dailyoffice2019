@@ -1,9 +1,11 @@
 import { readResponses } from './responses';
 import { ref } from 'vue';
+// Whose parts are pointed: the 'officiant' alone, the people alone ('book'),
+// both ('leader') or neither ('off').
 export const role = ref('off');
 try {
   const saved = window.localStorage.getItem('officeChantRole');
-  if (['leader', 'book'].includes(saved)) role.value = saved;
+  if (['leader', 'book', 'officiant'].includes(saved)) role.value = saved;
 } catch {
   /* Storage may be disabled. */
 }
@@ -14,6 +16,16 @@ export function choose(value) {
   } catch {
     /* Session only. */
   }
+}
+const ROLES = {
+  officiant: ['officiant', 'leader'],
+  people: ['book', 'leader'],
+};
+export const hasPart = (part) => ROLES[part].includes(role.value);
+export function togglePart(part) {
+  const on = (each) => hasPart(each) !== (each === part);
+  if (on('officiant')) choose(on('people') ? 'leader' : 'officiant');
+  else choose(on('people') ? 'book' : 'off');
 }
 import { reactive, watch } from 'vue';
 import { books, choices, psalmModes, songs } from './repertoire';

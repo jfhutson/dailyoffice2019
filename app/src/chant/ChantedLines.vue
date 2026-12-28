@@ -5,7 +5,7 @@
         v-if="group.staff"
         class="chant-group"
         data-chant-group
-        :class="{ 'chant-line': role === 'leader' }"
+        :class="{ 'chant-line': role !== 'book' }"
       >
         <div class="chant-group__staff" :class="{ 'is-sticky': group.sticky }">
           <Staff
@@ -13,7 +13,7 @@
             :local-lines="group.staff.localLines"
             :formula="group.staff.formula"
             :split="
-              role === 'leader' && group.staff.line_type.endsWith('_dialogue')
+              role !== 'book' && group.staff.line_type.endsWith('_dialogue')
             "
             :speaker="
               group.staff.line_type === 'leader_dialogue'
@@ -36,7 +36,7 @@
         v-else
         :data-kind="group.line.line_type"
         :key="`line-${group.line.content}`"
-        :class="{ 'chant-line': group.line.score && role === 'leader' }"
+        :class="{ 'chant-line': group.line.score && role !== 'book' }"
       >
         <ChantLine :line="group.line" />
       </div>

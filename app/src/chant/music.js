@@ -600,7 +600,20 @@ function complete(lines, options) {
   }
   return lines;
 }
-export function prepare(modules, role, options = {}) {
+// Lines the people answer alone. Whatever everyone sings together (psalms,
+// canticles, the Creed, the Lord’s Prayer) belongs to the officiant as well.
+function peopleAnswer(row) {
+  if (row.chantPart === 'father' || row.chantPassage) return false;
+  if (row.line_type === 'congregation_dialogue') return true;
+  return (
+    row.score === 'amen' ||
+    (row.line_type === 'congregation' && row.score && row.score !== 'grace')
+  );
+}
+export function prepare(modules, chosen, options = {}) {
+  // The officiant alone is the full setting without the people’s answers.
+  const alone = chosen === 'officiant';
+  const role = alone ? 'leader' : chosen;
   return modules.map((mod) => {
     const lines = mod.lines
       .filter((l) => l.line_type !== 'speaker')
@@ -614,7 +627,15 @@ export function prepare(modules, role, options = {}) {
     if (id) {
       if (off.has(id)) return { ...mod, lines };
       setChant(lines, id, selection(id, options), role, options);
-      return { ...mod, lines: complete(lines, options) };
+      return {
+        ...mod,
+        lines: complete(
+          lines.map((row, i) =>
+            alone && peopleAnswer(row) ? original[i] : row
+          ),
+          options
+        ),
+      };
     }
     const ps = mod.name === 'Psalms' || /^thepsalms?appointed/.test(head);
     if (
@@ -801,6 +822,15 @@ export function prepare(modules, role, options = {}) {
         ) {
           next.kyrieLines = [{ ...l.kyrieLines[1], strain: 1 }];
           delete l.kyrieLines;
+        } else if (
+          alone &&
+          l.line_type === 'leader' &&
+          next.line_type === 'congregation' &&
+          lines[i + 2].line_type === 'leader'
+        ) {
+          const [first, , last] = l.kyrieLines;
+          l.kyrieLines = [{ ...first, strain: 0 }];
+          lines[i + 2].kyrieLines = [{ ...last, strain: 2 }];
         } else {
           next.inKyrie = lines[i + 2].inKyrie = true;
         }
@@ -951,7 +981,9 @@ export function prepare(modules, role, options = {}) {
       lines: complete(
         lines.map((row, i) => {
           const part = row.chantPart || (row.score && groupOf(row.score));
-          return off.has(part) ? original[i] : row;
+          return off.has(part) || (alone && peopleAnswer(row))
+            ? original[i]
+            : row;
         }),
         options
       ),
