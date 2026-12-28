@@ -849,7 +849,8 @@ The application is built around several Django "apps". The most important are:
   in `website\routes.py`. Start here.
 - *office*: This is where the bulk of the work is down to generate each Office.
 - *churchcal*: This is used to build the church calendar. It currently supports both the Anglican Church in North
-  America and the Episcopal Church calendars (though only ACNA is currently used for this project)
+  America and the Episcopal Church calendars (though only ACNA is currently used for this project).
+  Its rules and their sources are in [site/churchcal/CALENDAR.md](site/churchcal/CALENDAR.md)
 - *bible*: This is used to retrieve bible passages from various sources (currently only Bible Gateway, but others such
   as the ESV API are coming soon)
 - *psalter*: This is used to retrieve passages from the Psalms (currently only the renewed Coverdale translation in the
