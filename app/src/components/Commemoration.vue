@@ -27,23 +27,28 @@
         <UiIcon name="wikipedia" /> Wikipedia
       </a>
     </p>
-    <ul
-      v-if="infoSetting === 'biography_links' && biographyLinks.length"
-      class="commemoration__links"
+    <details
+      v-if="infoSetting === 'biography_links' && furtherReading.length"
+      :key="commemoration.uuid"
+      class="commemoration__reading"
     >
-      <li v-for="life in biographyLinks" :key="life.url">
-        <a
-          :href="life.url"
-          target="_blank"
-          rel="noopener"
-          class="commemoration__more"
-          >{{ life.source }}
-          <span class="commemoration__origin">({{ life.origin }})</span
-          ><template v-if="life.title">: {{ life.title }}</template></a
-        >
-        {{ ' ' }}<UiTag v-if="life.pdf">PDF</UiTag>
-      </li>
-    </ul>
+      <summary>Further reading <UiIcon name="chevron-down" /></summary>
+      <ul>
+        <li v-for="life in furtherReading" :key="life.url">
+          <a
+            :href="life.url"
+            target="_blank"
+            rel="noopener"
+            class="commemoration__more"
+            >{{ life.source
+            }}<span v-if="life.origin" class="commemoration__origin">
+              ({{ life.origin }})</span
+            ><template v-if="life.title">: {{ life.title }}</template></a
+          >
+          {{ ' ' }}<UiTag v-if="life.pdf">PDF</UiTag>
+        </li>
+      </ul>
+    </details>
   </article>
 </template>
 
@@ -70,6 +75,18 @@ export default {
     biographyLinks() {
       return this.commemoration.biography_links || [];
     },
+    // Wikipedia first, naming each article when there are several.
+    furtherReading() {
+      const several = this.wikipediaLinks.length > 1;
+      const articles = this.wikipediaLinks.map((url) => ({
+        source: 'Wikipedia',
+        title: several
+          ? decodeURIComponent(url.split('/').pop()).replaceAll('_', ' ')
+          : '',
+        url,
+      }));
+      return [...articles, ...this.biographyLinks];
+    },
     infoSetting() {
       return (
         this.$store.state.settings?.commemoration_info || 'full_hagiography'
@@ -93,7 +110,8 @@ export default {
 }
 
 .commemoration__bio,
-.commemoration__links {
+.commemoration__links,
+.commemoration__reading {
   margin-top: 0.2em;
   padding-left: 1.05em;
   font-size: 0.94em;
@@ -117,29 +135,51 @@ export default {
   gap: 0.75em;
 }
 
+.commemoration__reading summary {
+  width: fit-content;
+  padding: 0.3em 0;
+  font-style: italic;
+  color: var(--accent);
+  list-style: none;
+  cursor: pointer;
+}
+
+.commemoration__reading summary::-webkit-details-marker {
+  display: none;
+}
+
+.commemoration__reading summary:hover {
+  text-decoration: underline;
+}
+
+.commemoration__reading summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.commemoration__reading summary .ui-icon {
+  font-size: 0.8em;
+  transition: transform var(--duration) var(--ease);
+}
+
+.commemoration__reading[open] summary .ui-icon {
+  transform: rotate(180deg);
+}
+
+.commemoration__reading ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commemoration__reading li {
+  padding: 0.3em 0;
+}
+
 /* These names are long: let them wrap on a phone. */
-.commemoration__links li .commemoration__more {
+.commemoration__reading .commemoration__more {
   white-space: normal;
-}
-
-/* A line between links side by side: the clipping hides it before the first
-   link of each row. */
-ul.commemoration__links {
-  column-gap: 1.5em;
-  clip-path: inset(-0.3em -0.3em -0.3em 0.75em);
-}
-
-.commemoration__links li {
-  position: relative;
-}
-
-.commemoration__links li::before {
-  content: '';
-  position: absolute;
-  left: -0.75em;
-  top: 0.25em;
-  height: 1em;
-  border-left: 1px solid var(--ink-soft);
 }
 
 .commemoration__origin {

@@ -612,7 +612,7 @@ minor_settings_dict = [
                 "hide": [],
                 "show": [],
                 "heading": "Biography links",
-                "text": "Links to biographies in the Episcopal Church's Lesser Feasts and Fasts and A Great Cloud of Witnesses, and in other collections, where available",
+                "text": "Links to biographies on Wikipedia, in the Episcopal Church's Lesser Feasts and Fasts and A Great Cloud of Witnesses, and in other collections, where available",
             },
             {
                 "value": "off",
