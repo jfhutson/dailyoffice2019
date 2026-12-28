@@ -243,6 +243,11 @@ that can't be loaded gives way to a letter from the typefaces.
   than about half a page, so don't raise `TALLEST_EM`. The taller the block, too, the
   more of a page it can leave empty above it. On a very small screen with
   large type it still can, where a prayer's first paragraph nearly fills the page.
+- The `<img>` itself floats, with its width on it, never a box around it. The Kindle app
+  on Android sets a floated box with a picture in it alone, centered, with the text
+  below, though Kindle Previewer shows the text beside it.
+  Kindle turns the em width of such a picture into a share of the page, so it doesn't
+  grow with the size of the type.
 - Kindle moves a float that has a top margin, however small, down a whole line: give it
   padding instead. A floated letter becomes Kindle's own drop cap, three lines deep.
 - Kindle sets a versicle as two boxes, the speaker's and the words', and lines up their
