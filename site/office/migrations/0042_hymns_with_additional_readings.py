@@ -21,17 +21,22 @@ READINGS = [
     ("sermons", "Sermons"),
     ("keble", "Poem from the <em>Christian Year</em>"),
     ("rule", "Rule of St. Benedict"),
+    ("lives", "Lives of the Saints"),
 ]
-# Every choice of readings, with hymns. 0041 gave the choices without them the capital letters.
+# Every choice of readings, with hymns; those with the last of the readings come last, as in 0041.
 OPTIONS = [
     (
         ", ".join([name for _, name in chosen] + [HYMNS_NAME]),
         "-".join([value for value, _ in chosen] + ["hymns"]),
         "" if chosen else HYMNS_DESCRIPTION,
     )
-    for count in range(len(READINGS) + 1)
-    for chosen in combinations(READINGS, count)
+    for chosen in sorted(
+        (chosen for count in range(len(READINGS) + 1) for chosen in combinations(READINGS, count)),
+        key=lambda chosen: READINGS[-1] in chosen,
+    )
 ]
+# 0041 gave the choices without hymns the other letters. These are all that a link can hold as they are.
+LETTERS = "abcdefghijklmnopwxyz0123456789-_"
 # The app shows this inside Additional Readings and Hymns once hymns are chosen (NESTED_SETTINGS in
 # app/src/helpers/settingsUiMetadata.js).
 HYMNS_CHOICES = [
@@ -76,11 +81,11 @@ def forward(apps, schema_editor):
             name=name,
             description=description,
             value=value,
-            abbreviation="abcdefghijklmnopqrstuvwxyz"[index],
+            abbreviation=LETTERS[index],
         )
 
     # After the settings that 0041 put below it, one for the office of each reading.
-    after = settings.filter(name="rule_of_benedict_office").first() or readings
+    after = settings.filter(name="saints_lives_office").first() or readings
     settings.filter(site=after.site, setting_type=after.setting_type, order__gt=after.order).update(
         order=F("order") + 1
     )

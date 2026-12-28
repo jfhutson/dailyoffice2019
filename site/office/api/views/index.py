@@ -55,6 +55,7 @@ from office.additional_readings import (
     readings_at,
     rule_of_benedict_for,
     rule_source_url,
+    saints_life_for,
     sermon_for,
 )
 from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
@@ -1709,17 +1710,22 @@ class MatinsHomily(Module):
         )
 
 
+def day_shown(office):
+    """The date, the feast shown at the head of an office, and the names of all that is kept."""
+    date = office.date
+    # The page shows these too: see primary_evening_feast in CalendarCard.vue.
+    evening = isinstance(office, (EveningPrayer, Compline))
+    feast, observances = (date.primary_evening, date.all_evening) if evening else (date.primary, date.all)
+    return date.date, feast.name, [observance.name for observance in observances]
+
+
 class MatinsSermon(Module):
     """The sermon read at Matins on the feast shown at the head of the office."""
 
     name = "Sermon from Matins"
 
     def get_lines(self):
-        date = self.office.date
-        # The page shows these too: see primary_evening_feast in CalendarCard.vue.
-        evening = isinstance(self.office, (EveningPrayer, Compline))
-        feast, observances = (date.primary_evening, date.all_evening) if evening else (date.primary, date.all)
-        sermon = sermon_for(date.date, feast.name, [observance.name for observance in observances])
+        sermon = sermon_for(*day_shown(self.office))
         if not sermon:
             return None
         title = "sermon of" if sermon["kind"] == "sermon" else "reading from"
@@ -1734,6 +1740,22 @@ class MatinsSermon(Module):
             + [Line(f"A {title} {sermon['father']}.", "speaker")]
             + paragraph_lines(sermon["paragraphs"])
             + [Line(f"For {sermon['occasion']}, from the Breviary", "citation", source_url=sermon["source_url"])]
+        )
+
+
+class SaintsLife(Module):
+    """The life read at Matins of the saint shown at the head of the office."""
+
+    name = "Life of the Saint"
+
+    def get_lines(self):
+        life = saints_life_for(*day_shown(self.office))
+        if not life:
+            return None
+        return (
+            [Line(life["title"], "heading"), Line(f"{life['title']}.", "speaker")]
+            + paragraph_lines(life["paragraphs"])
+            + [Line("From the Breviary", "citation", source_url=life["source_url"])]
         )
 
 
@@ -1788,6 +1810,8 @@ def with_additional_readings(office, modules):
         ]
     if "sermons" in chosen:
         modules = modules + [MatinsSermon(office)]
+    if "lives" in chosen:
+        modules = modules + [SaintsLife(office)]
     if "rule" in chosen:
         modules = modules + [RuleOfBenedict(office)]
     if "keble" in chosen:
@@ -5608,6 +5632,7 @@ SETTING_UI_METADATA = {
             "church fathers",
             "homily",
             "sermon",
+            "saints",
             "gospel",
             "matins",
             "breviary",
@@ -5634,9 +5659,14 @@ SETTING_UI_METADATA = {
         "ui_priority": 228,
         "ui_keywords": ["benedict", "oblate", "monastic"],
     },
-    "office_hymns": {
+    "saints_lives_office": {
         "ui_category": "Readings",
         "ui_priority": 229,
+        "ui_keywords": ["saints", "lives", "legends", "biography", "matins", "breviary"],
+    },
+    "office_hymns": {
+        "ui_category": "Readings",
+        "ui_priority": 230,
         "ui_keywords": ["hymnal", "sing", "sarum", "ken", "breviary"],
     },
     "reading_audio": {
