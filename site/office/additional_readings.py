@@ -1,4 +1,4 @@
-"""Optional readings from outside Scripture: homilies of the Church Fathers, John Keble and the Rule of St. Benedict.
+"""Optional readings from outside Scripture: homilies, sermons, lives of the saints, John Keble and St. Benedict.
 
 data/matins_homilies.json: the homilies on the Gospel read at Matins in the Roman Breviary, in the Marquess of Bute's
 translation (1908, public domain), from Divinum Officium's transcription. Only homilies found in the 1908 book are
@@ -6,6 +6,10 @@ here, with the volume and page of its scan. References in brackets have been rem
 
 data/matins_sermons.json: the sermons and other writings of the Fathers read in the second nocturn of Matins, from the
 same book, with how the names of their days start in our calendar, and the feast whose octave they are for, if any.
+
+data/saints_lives.json: the lives of the saints in our calendar read there on their days, from the same book. Those of
+the saints of Britain and Ireland, and of the Martyrs of Japan, are from its scan. They are as the book has them,
+legends included, but a few names are spelled as in our calendar (Hugh for Hew, Birinus for Brian).
 
 data/christian_year.json: John Keble, The Christian Year (1827, public domain; Project Gutenberg eBook 4272), the poems
 for days that are still kept, with the chapter of the copy at ccel.org.
@@ -29,12 +33,17 @@ SPAN = re.compile(r"(?:(\d+):)?(\d+)[a-z]?(?:-(?:(\d+):)?(\d+)[a-z]?)?")
 END_OF_CHAPTER = 999
 # The portion for February 24 in leap years; in other years it is read with the one before it.
 LEAP_YEAR_PORTION = 54
-SOURCES = ("homilies", "sermons", "keble", "rule")
+# How the names of days start that leave the commemorations below them their readings.
+ORDINARY_DAY = re.compile(
+    r"[A-Z][a-z]+day after |(Ember|Rogation|Memorial|Canada|Independence|Thanksgiving|Remembrance) Day"
+)
+SOURCES = ("homilies", "sermons", "keble", "rule", "lives")
 # The setting with the office each source is read at. The homilies follow a Gospel lesson at any office.
 OFFICE_SETTINGS = {
     "sermons": "matins_sermons_office",
     "keble": "christian_year_office",
     "rule": "rule_of_benedict_office",
+    "lives": "saints_lives_office",
 }
 
 
@@ -92,7 +101,7 @@ def rule_source_url(title):
 
 
 def breviary_url(reading):
-    """The page of the scanned Breviary that a homily or sermon is on."""
+    """The page of the scanned Breviary that a reading is on."""
     return f"https://archive.org/details/romanbreviaryref0{reading['volume']}cathuoft/page/n{reading['page']}"
 
 
@@ -136,32 +145,40 @@ def breviary_sunday(date):
 
 
 def sermon_for(date, feast, commemorations=()):
-    """The sermon read at Matins on the day shown at an office, or None when it has none.
+    """The sermon read at Matins on the day shown at an office, or None when it has none."""
+    return _reading_for("matins_sermons.json", date, feast, commemorations)
 
-    `feast` is the name shown: a feast kept on another day, or chosen over a Sunday, brings its own sermon with it, and
-    "Eve of" one that of the next day. A Sunday or holy day never takes the sermon of another. On a weekday,
-    `commemorations` are the names shown below its own. Where there are several sermons, they take turns by year.
+
+def saints_life_for(date, feast, commemorations=()):
+    """The life of the saint shown at an office, or None when there is none."""
+    return _reading_for("saints_lives.json", date, feast, commemorations)
+
+
+def _reading_for(name, date, feast, commemorations):
+    """The reading in a file for the day shown at an office, or None.
+
+    `feast` is the name shown: a feast kept on another day, or chosen over a Sunday, brings its own reading with it, and
+    "Eve of" one that of the next day. A Sunday or holy day never takes the reading of another. On an ordinary day,
+    `commemorations` are the names shown below its own. Where there are several readings, they take turns by year.
     """
     if feast.startswith("Eve of "):
         date += datetime.timedelta(days=1)
         feast = feast.removeprefix("Eve of ")
-    if re.match(r"[A-Z][a-z]+day after ", feast):
-        names = [*commemorations, feast, f"January {date.day}" if date.month == 1 else ""]
+    if ORDINARY_DAY.match(feast):
+        names = [*commemorations, feast, f"{date:%B} {date.day}"]
     elif "Sunday after Pentecost" in feast and breviary_sunday(date):
         names = [breviary_sunday(date)]
     else:
         # "The Fourth Sunday of Epiphany, or Septuagesima"
         names = feast.split(", or ")
-    names = [name.removeprefix("The ") for name in names]
+    names = [shown.removeprefix("The ") for shown in names]
     choices = [
-        sermon
-        for sermon in _load("matins_sermons.json")
-        if any(name.startswith(day) for name in names for day in sermon["days"])
+        reading for reading in _load(name) if any(shown.startswith(day) for shown in names for day in reading["days"])
     ]
     if not choices:
         return None
-    sermon = choices[date.year % len(choices)]
-    return {**sermon, "source_url": breviary_url(sermon)}
+    reading = choices[date.year % len(choices)]
+    return {**reading, "source_url": breviary_url(reading)}
 
 
 ORDINALS = (

@@ -20,12 +20,13 @@ function panel(values, searchQuery = '') {
         setting(
           'additional_readings',
           'Additional Readings',
-          ['off', 'homilies', 'sermons', 'keble', 'rule', 'homilies-rule'],
+          ['off', 'homilies', 'sermons', 'keble', 'rule', 'homilies-rule', 'lives'],
           1
         ),
         setting('matins_sermons_office', 'Sermons office', OFFICES, 2),
         setting('christian_year_office', 'Poems office', OFFICES, 3),
         setting('rule_of_benedict_office', 'Rule office', OFFICES, 4),
+        setting('saints_lives_office', 'Lives office', OFFICES, 5),
       ],
       site: 'Daily Office',
       values,
@@ -48,6 +49,8 @@ describe('the office for each of the Additional Readings', () => {
     expect(nested(wrapper)).toEqual(['Poems office']);
     await wrapper.setProps({ values: { additional_readings: 'sermons' } });
     expect(nested(wrapper)).toEqual(['Sermons office']);
+    await wrapper.setProps({ values: { additional_readings: 'lives' } });
+    expect(nested(wrapper)).toEqual(['Lives office']);
     await wrapper.setProps({ values: { additional_readings: 'homilies' } });
     expect(nested(wrapper)).toEqual([]);
   });
@@ -64,6 +67,7 @@ describe('the office for each of the Additional Readings', () => {
       'keble',
       'rule',
       'Rule office',
+      'lives',
     ]);
   });
 

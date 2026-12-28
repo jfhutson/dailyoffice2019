@@ -43,18 +43,31 @@ SOURCES = [
         "The day’s portion at the end of an office. The whole Rule is read three times a year, in "
         + LINK.format("https://www.gutenberg.org/ebooks/50040", "Leonard J. Doyle’s translation"),
     ),
+    (
+        "lives",
+        "Lives of the Saints",
+        "Lives of the Saints",
+        "At the end of an office, the life of the saint kept that was read at Matins, from the "
+        + LINK.format("https://archive.org/details/romanbreviaryref01cathuoft", "Roman Breviary")
+        + ", where there is one. Many include legends",
+    ),
 ]
 # A setting holds one value, so there is an option for every choice of sources. The app shows a checkbox for each
 # source (MULTI_CHOICE_SETTINGS in app/src/helpers/settingsUiMetadata.js).
 OPTIONS = [("Off", "off", "Only the appointed lessons")] + [
     (
-        chosen[0][1] if count == 1 else ", ".join(source[2] for source in chosen),
+        chosen[0][1] if len(chosen) == 1 else ", ".join(source[2] for source in chosen),
         "-".join(source[0] for source in chosen),
-        chosen[0][3] if count == 1 else "",
+        chosen[0][3] if len(chosen) == 1 else "",
     )
-    for count in range(1, len(SOURCES) + 1)
-    for chosen in combinations(SOURCES, count)
+    # Those with the last source come last, so the letters of the others stay as they were before it was added.
+    for chosen in sorted(
+        (chosen for count in range(1, len(SOURCES) + 1) for chosen in combinations(SOURCES, count)),
+        key=lambda chosen: SOURCES[-1] in chosen,
+    )
 ]
+# A share link has one letter for each setting.
+LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 MORNING = ("Morning Prayer", "morning_prayer", "")
 MIDDAY = ("Midday Prayer", "midday_prayer", "")
 EVENING = ("Evening Prayer", "evening_prayer", "")
@@ -85,6 +98,12 @@ SETTINGS = [
             EVENING,
             COMPLINE,
         ],
+    ),
+    (
+        "saints_lives_office",
+        "Office for the lives of the saints",
+        "",
+        [MORNING, MIDDAY, EVENING, COMPLINE],
     ),
 ]
 # Shown right below this setting.
@@ -134,7 +153,7 @@ def forward(apps, schema_editor):
                 name=option_name,
                 description=option_description,
                 value=value,
-                abbreviation="ABCDEFGHIJKLMNOPQRSTUVWXYZ"[index],
+                abbreviation=LETTERS[index],
             )
 
 

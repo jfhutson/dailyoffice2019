@@ -98,7 +98,14 @@ it('places alternate Apocrypha readings in Readings and supports discovery', () 
   expect(matchesSettingSearch(setting, 'alternate')).toBe(true);
 });
 
-it.each(['church fathers', 'homily', 'sermon', 'keble', 'oblate'])(
+it.each([
+  'church fathers',
+  'homily',
+  'sermon',
+  'saints',
+  'keble',
+  'oblate',
+])(
   'places Additional Readings in Readings and finds it by "%s"',
   (keyword) => {
     const setting = createNormalizedApiSetting(

@@ -28,6 +28,7 @@ export const NESTED_SETTINGS = {
   matins_sermons_office: { within: 'additional_readings', when: 'sermons' },
   christian_year_office: { within: 'additional_readings', when: 'keble' },
   rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
+  saints_lives_office: { within: 'additional_readings', when: 'lives' },
 };
 
 export const SETTINGS_UI_FALLBACK_METADATA = {
@@ -99,6 +100,7 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'church fathers',
       'homily',
       'sermon',
+      'saints',
       'gospel',
       'matins',
       'breviary',
@@ -124,6 +126,11 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Readings',
     priority: 228,
     keywords: ['benedict', 'oblate', 'monastic'],
+  },
+  saints_lives_office: {
+    category: 'Readings',
+    priority: 229,
+    keywords: ['saints', 'lives', 'legends', 'biography', 'matins', 'breviary'],
   },
   reading_audio: {
     category: 'Audio',
@@ -377,7 +384,13 @@ const MULTI_CHOICE_SETTINGS = {
     compline: ['compline'],
     both: ['evening_prayer', 'compline'],
   },
-  additional_readings: everyChoice(['homilies', 'sermons', 'keble', 'rule']),
+  additional_readings: everyChoice([
+    'homilies',
+    'sermons',
+    'keble',
+    'rule',
+    'lives',
+  ]),
 };
 
 export function isMultiChoice(setting) {

@@ -54,6 +54,7 @@ BASE_SETTINGS = {
     "matins_sermons_office": "morning_prayer",
     "christian_year_office": "morning_prayer",
     "rule_of_benedict_office": "morning_prayer",
+    "saints_lives_office": "morning_prayer",
     "canticle_rotation": "1979",
     "psalm_style": "whole_verse",
     "lectionary": "daily-office-readings",
