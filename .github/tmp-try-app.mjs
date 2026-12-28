@@ -644,14 +644,21 @@ await step('Widget shows the picture', async () => {
   await shot('26-widget-picture');
   const [x1, y1, x2, y2] = bounds('widget_root');
   const x = Math.round((x1 + x2) / 2);
-  sh(`input swipe ${x} ${y1 + 60} ${x} ${y1 + 60} 1200`);
-  await sleep(1500);
-  await shot('27-widget-resizing');
-  sh(`input swipe ${x} ${y2} ${x} ${y2 + 500} 1500`);
-  await sleep(1500);
-  // Not Home: that goes to the first page, and the widget may be on the next.
-  await sleep(4000);
-  const after = bounds('widget_root');
+  let after = [x1, y1, x2, y2];
+  // The home screen's handle is hard to grip by script: as a finger would, at a few points.
+  for (const grip of [4, -12, 16, -30]) {
+    sh(`input swipe ${x} ${y1 + 60} ${x} ${y1 + 60} 1200`);
+    await sleep(1500);
+    await shot('27-widget-resizing');
+    const moves = [40, 120, 200, 300, 400, 500, 560].map((by) => `input motionevent MOVE ${x} ${y2 + by}; sleep 0.1`).join('; ');
+    sh(`input motionevent DOWN ${x} ${y2 + grip}; sleep 0.3; ${moves}; sleep 0.5; input motionevent UP ${x} ${y2 + 560}`);
+    await sleep(5000);
+    after = bounds('widget_root') || after;
+    console.log(`grip ${grip}: ${after}`);
+    if (after[3] - after[1] > y2 - y1) break;
+    sh('input keyevent 4');
+    await sleep(1500);
+  }
   const tall = picture();
   await shot('28-widget-taller');
   note('Widget shows the picture', !!usual, JSON.stringify({ widget: [x2 - x1, y2 - y1], usual }));
