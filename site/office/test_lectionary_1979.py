@@ -447,7 +447,8 @@ class OnceADayTests(SimpleTestCase):
 def kept_feasts(first_year, last_year):
     """The table's holy days near the 2019 calendar's days for them, as lectionary_1979.made_up takes them.
 
-    A holy day on a Sunday, or from Palm Sunday to the Sunday after Easter, waits for the next free day.
+    A holy day on a Sunday, or from Palm Sunday to the Sunday after Easter, waits for the next free day, and a day
+    keeps its own feast in the evening, not the next day's eve.
     """
     kept = {}
     for year in range(first_year, last_year + 1):
@@ -462,7 +463,7 @@ def kept_feasts(first_year, last_year):
                 day += datetime.timedelta(days=1)
             kept[day] = (feast.month, feast.day)
     days = set(kept) | {day - datetime.timedelta(days=1) for day in kept}
-    return {day: (kept.get(day), kept.get(day + datetime.timedelta(days=1))) for day in days}
+    return {day: (kept.get(day), kept.get(day) or kept.get(day + datetime.timedelta(days=1))) for day in days}
 
 
 class DisplacedLessonsTests(SimpleTestCase):
