@@ -50,11 +50,16 @@ BASE_SETTINGS = {
     "reading_length": "full",
     "apocrypha_readings": "appointed",
     "reading_audio": "off",
+    "additional_readings": "off",
+    "matins_sermons_office": "morning_prayer",
+    "christian_year_office": "morning_prayer",
+    "rule_of_benedict_office": "morning_prayer",
     "canticle_rotation": "1979",
     "psalm_style": "whole_verse",
     "lectionary": "daily-office-readings",
     "confession": "long-on-fast",
     "absolution": "lay",
+    "daily_examen": "off",
     "morning_prayer_invitatory": "invitatory_traditional",
     "reading_headings": "off",
     "language_style_for_our_father": "traditional",
@@ -104,6 +109,7 @@ VARIATIONS = [
     {"morning_prayer_invitatory": "invitatory_rotating"},
     {"reading_length": "abbreviated"},
     {"apocrypha_readings": "alternate"},
+    {"daily_examen": "both"},
 ]
 
 
