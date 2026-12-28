@@ -40,6 +40,7 @@ Still to be cut out of `reading-length` as a small branch: when the Sunday lesso
 | [`split-lessons`](https://github.com/jfhutson/dailyoffice2019/compare/master...split-lessons) | Divides the two lessons between Morning and Evening Prayer ([issue 17](https://github.com/blocher/dailyoffice2019/issues/17)) |  | No | Ready |
 | [`commemoration-collects`](https://github.com/jfhutson/dailyoffice2019/compare/master...commemoration-collects) | Leaves out the collects of lesser commemorations (part of [issue 3](https://github.com/blocher/dailyoffice2019/issues/3)) |  | No | Ready |
 | [`morning-prayer-principal-liturgy`](https://github.com/jfhutson/dailyoffice2019/compare/master...morning-prayer-principal-liturgy) | The Eucharistic lectionary is substituted only at Morning Prayer, when it is the principal liturgy: on holy days alone, or on holy days and Sundays |  | Yes | Ready, tested on December 28 |
+| [`further-reading`](https://github.com/jfhutson/dailyoffice2019/compare/biography-links...further-reading) | Folds the biography links under the saints into a closed list, "Further reading", with Wikipedia first | [#361](https://github.com/blocher/dailyoffice2019/pull/361), which it could also join | No | Ready, tested on December 28 |
 
 ## 3. Older lectionaries
 
