@@ -851,6 +851,7 @@
   {"day": "Sep 14", "title": "Holy Cross Day", "psalms": {"morning": ["66"], "evening": ["118"]}, "lessons": {"morning": {"first": "Num 21:4–9", "second": "John 3:11–17"}, "evening": {"first": "Gen 3:1–15", "second": "1 Pet 3:17–22"}}},
   {"day": "Sep 21", "title": "Saint Matthew, Apostle and Evangelist", "psalms": {"morning": ["119:41–64"], "evening": ["19", "112"]}, "lessons": {"morning": {"first": "Isa 8:11–20", "second": "Rom 10:1–15"}, "evening": {"first": "Job 28:12–28", "second": "Matt 13:44–52"}}},
   {"day": "Sep 29", "title": "Saint Michael and All Angels", "psalms": {"morning": ["8", "148"], "evening": ["34", "150", "[104]"]}, "lessons": {"morning": {"first": "Job 38:1–7", "second": "Heb 1:1–14"}, "evening": {"first": "Dan 12:1–3", "altFirst": "2 Kgs 6:8–17", "second": "Mark 13:21–27", "altSecond": "Rev 5:1–14"}}},
-  {"title": "Thanksgiving Day", "psalms": {"morning": ["147"], "evening": ["145"]}, "lessons": {"morning": {"first": "Deut 26:1–11", "second": "John 6:26–35"}, "evening": {"first": "Joel 2:21–27", "second": "1 Thess 5:12–24"}}, "day": null}
+  {"title": "Thanksgiving Day", "psalms": {"morning": ["147"], "evening": ["145"]}, "lessons": {"morning": {"first": "Deut 26:1–11", "second": "John 6:26–35"}, "evening": {"first": "Joel 2:21–27", "second": "1 Thess 5:12–24"}}, "day": null},
+  {"title": "Eves of Apostles and Evangelists", "psalms": {"evening": ["48", "122"]}, "lessons": {"evening": {"first": "Isa 43:10–15", "altFirst": "Isa 52:7–10", "second": "Rev 21:1–4, 9–14", "altSecond": "Matt 9:35–10:4"}}, "day": null}
  ]
 }

@@ -234,6 +234,24 @@ class AppointedTests(SimpleTestCase):
         thanksgiving = lectionary.appointed(D(2026, 11, 26), "mp", feast="thanksgiving")
         self.assertEqual(thanksgiving.psalms, ["147"])
 
+    def test_eves_of_apostles_and_evangelists(self):
+        isaiah, revelation = "Isaiah 43:10-15", "Revelation 21:1-4, 9-14"
+        for date, feast, title, first in (
+            (D(2027, 2, 23), (2, 24), "Eve of Saint Matthias the Apostle", isaiah),
+            (D(2027, 4, 25), (4, 25), "Eve of Saint Mark the Evangelist", isaiah),  # kept on the Monday
+            (D(2027, 6, 28), (6, 29), "Eve of Saint Peter and Saint Paul, Apostles", isaiah),
+            (D(2027, 12, 20), (12, 21), "Eve of Saint Thomas the Apostle", "Isaiah 52:7-10"),
+        ):
+            eve = lectionary.appointed(date, "ep", evening_feast=feast)
+            self.assertEqual((eve.title, eve.psalms), (title, ["48", "122"]))
+            for once in (False, True):
+                self.assertEqual(lessons(date, "ep", evening_feast=feast, once=once), [first, revelation])
+        # Neither is a Morning Prayer's, nor the eve of another saint or of a feast kept today.
+        date = D(2027, 2, 23)
+        self.assertEqual(lessons(date, "mp", evening_feast=(2, 24)), lessons(date, "mp"))
+        self.assertEqual(lessons(date, "ep", evening_feast=(10, 23)), lessons(date, "ep"))
+        self.assertEqual(lessons(date, "ep", feast=(2, 24), evening_feast=(2, 24))[0], "I Samuel 12:1-5")
+
     def test_saints_days_of_christmas_week_without_calendar(self):
         self.assertEqual(lectionary.appointed(D(2026, 12, 26), "mp").title, "Saint Stephen, Deacon and Martyr")
 
