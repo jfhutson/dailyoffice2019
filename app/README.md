@@ -409,6 +409,27 @@ Native iOS and Android builds use [`@capacitor-firebase/analytics`](https://www.
 
 All route changes in the native apps automatically log detailed `screen_view` events and print success or error messages to the console for debugging.
 
+## Signing in to sync settings
+
+On the web, readers can sign in with Google so their settings follow them to other devices
+(`src/helpers/account.js`). It needs a Firebase project; without one, the app doesn't offer it. The free Spark plan
+is enough, and needs no card.
+
+1. In the [Firebase console](https://console.firebase.google.com/), create a project and add a web app to it.
+2. Authentication > Sign-in method: enable Google, and nothing else.
+3. Authentication > Settings > Authorized domains: add the site's domain.
+4. Firestore Database: create the `(default)` database in production mode, then paste `firestore.rules` into Rules
+   and publish it. Without these rules nothing can be read or saved.
+5. Build with the web app's values, which are public: they ship in the bundle, and the rules protect the data.
+   ```
+   VITE_FIREBASE_API_KEY=
+   VITE_FIREBASE_AUTH_DOMAIN=
+   VITE_FIREBASE_PROJECT_ID=
+   ```
+
+A new setting syncs once its storage key is in `SYNCED_KEYS` (`src/helpers/syncedSettings.js`); the API's settings
+all do. The native apps don't offer sign-in: Google blocks it in web views, so it would need a native plugin.
+
 ### Customize configuration
 See [Vite configuration](https://vite.dev/config/).
 

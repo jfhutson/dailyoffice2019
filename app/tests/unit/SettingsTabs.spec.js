@@ -21,6 +21,7 @@ import Settings from '@/views/Settings.vue';
 
 vi.mock('@/helpers/storage', () => ({
   DynamicStorage: { getItem: vi.fn(), setItem: vi.fn() },
+  notifyStorageChange: vi.fn(),
 }));
 vi.mock('@/ui/feedback', () => ({
   confirm: vi.fn(),
