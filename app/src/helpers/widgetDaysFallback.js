@@ -2,7 +2,8 @@
   TEST SITE ONLY. Android's calendar widget reads the day from the server,
   which moves feasts by the reader's choices, but the live server doesn't yet.
   Until it does, this gives the widget the days of this month and the next as
-  the app shows them (observanceFallback.js), when the app opens and when a
+  the app shows them (observanceFallback.js), with the saints' pictures
+  (saintPicturesFallback.js), when the app opens and when a
   choice changes. Once the server sends feast_choices, it gives none and the
   widget reads the server's.
 */
@@ -10,6 +11,7 @@ import axios from 'axios';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { keptAlternates } from '@/helpers/feastChoice';
 import { observedMonth } from '@/helpers/observanceFallback';
+import { fallbackImages } from '@/helpers/saintPicturesFallback';
 import { onStorageChange } from '@/helpers/storage';
 import { monthUrl } from '@/offline/urls';
 
@@ -21,10 +23,13 @@ const KEYS = [
 
 // What the widget reads of a day (CalendarDay in LiturgicalCalendar.kt).
 const brief = (list) =>
-  (list || []).map(({ name, saint_name, rank }) => ({
-    name,
-    saint_name,
-    rank,
+  (list || []).map((commemoration) => ({
+    name: commemoration.name,
+    saint_name: commemoration.saint_name,
+    rank: commemoration.rank,
+    images: (commemoration.images || fallbackImages(commemoration)).map(
+      ({ url, artist, license }) => ({ url, artist, license })
+    ),
   }));
 const forWidget = (day) => ({
   season: day.season,
