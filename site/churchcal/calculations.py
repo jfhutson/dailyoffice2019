@@ -19,6 +19,8 @@ logger = logging.getLogger(__name__)
 
 # The rules here are those of "The Calendar of the Christian Year" (BCP 2019, pages 687-690).
 MAY_BE_OBSERVED_ON_SUNDAY = "may be observed on this Sunday or transferred to the nearest following weekday"
+# Among the alternates: a holy day on a Sunday is the alternate, and the Sunday is kept unless the reader chooses it.
+SUNDAYS_FIRST = "sundays"
 ALL_SAINTS_ALSO_ON_SUNDAY = "may be observed on this Sunday in addition to its observance on November 1st"
 
 
@@ -252,11 +254,12 @@ class CalendarDate(object):
             principal = self.required[0].rank.name == "PRINCIPAL_FEAST"
             holy_day = self.required[1]
             # Principal Feasts take precedence over any other observance; only the Sunday they fall on is still named.
-            if (
+            on_its_sunday = (
                 self.required[0].rank.name == "SUNDAY"
                 and holy_day.rank.name == "HOLY_DAY"
                 and not hasattr(holy_day, "transferred")
-            ):
+            )
+            if on_its_sunday and SUNDAYS_FIRST not in getattr(self.year, "alternates", ()):
                 # A holy day is kept on its own Sunday unless the reader keeps the Sunday, which is then the alternate.
                 required[:2] = [holy_day, required[0]]
                 self.required = [own_copy(feast) for feast in required[:2]]
@@ -271,6 +274,8 @@ class CalendarDate(object):
                 alternate_sunday = self.required[1].copy()
                 if alternate_sunday.rank.name != "SUNDAY":
                     alternate_sunday.own_rank = alternate_sunday.rank
+                    if on_its_sunday:
+                        alternate_sunday.observance_note = MAY_BE_OBSERVED_ON_SUNDAY
                     alternate_sunday.rank = CommemorationRank.objects.get(
                         calendar=self.calendar, name="ALTERNATE_SUNDAY"
                     )
@@ -1133,11 +1138,13 @@ def to_date(date_string):
 def alternates_near(value, start, end=None):
     """The dates in ?alternates=2026-12-27,2026-12-28 near enough to bear on the days from start to end.
 
+    SUNDAYS_FIRST, when it is there, bears on every day and comes first.
     A feast not kept moves on day by day, one moved to Monday leaves the Sunday, and the evening before is its eve.
     """
     dates = {to_date(part) for part in (value or "").split(",")[:100] if re.fullmatch(r"\d{4}-\d{1,2}-\d{1,2}", part)}
     first, last = start - timedelta(days=7), (end or start) + timedelta(days=2)
-    return sorted(day for day in dates if day and first <= day <= last)
+    sundays_first = [SUNDAYS_FIRST] if SUNDAYS_FIRST in (value or "").split(",") else []
+    return sundays_first + sorted(day for day in dates if day and first <= day <= last)
 
 
 def observances_kept(value):
@@ -1159,15 +1166,15 @@ def get_church_year(date_string, alternates=()):
 
 def church_year_from(year, alternates=()):
     """The church year that begins in Advent of this year, with the alternate kept on the given dates, in order."""
-    if alternates:
+    if alternates and alternates[-1] != SUNDAYS_FIRST:
         # A date counts only if the day has a choice, once those before it are made.
         *earlier, last = alternates
         before = church_year_from(year, earlier)
         day = before.dates.get(last.isoformat())
         if not day or not day.has_choice:
             return before
-        alternates = sorted(before.alternates | {last})
-    key = ":".join([str(year), *(day.isoformat() for day in alternates)])
+        alternates = sorted(before.alternates | {last}, key=lambda each: (each != SUNDAYS_FIRST, str(each)))
+    key = ":".join([str(year), *map(str, alternates)])
     cache_available = settings.USE_CALENDAR_CACHE
     church_year = None
     if cache_available:

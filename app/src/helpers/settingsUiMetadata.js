@@ -105,7 +105,12 @@ export const SETTING_TABS = [
         key: 'seasons',
         label: 'Seasons & saints',
         categories: ['Calendar'],
-        names: ['commemoration_info', 'o_antiphons', 'national_holidays'],
+        names: [
+          'sunday_holy_days',
+          'commemoration_info',
+          'o_antiphons',
+          'national_holidays',
+        ],
       },
       // The last group takes whatever no other does.
       { key: 'more', label: 'More options', names: [] },
