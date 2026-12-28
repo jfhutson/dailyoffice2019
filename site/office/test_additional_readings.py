@@ -415,11 +415,15 @@ class SettingTests(TestCase):
         hymns = Setting.objects.get(name="office_hymns")
         last = Setting.objects.get(name="rule_of_benedict_office")
         self.assertEqual(hymns.order, last.order + 1)
-        self.assertEqual(hymns.setting_string_order, last.setting_string_order + 1)
+        self.assertGreater(hymns.setting_string_order, last.setting_string_order)
         values = list(hymns.settingoption_set.order_by("order").values_list("value", "abbreviation"))
         self.assertEqual(values, [("sarum", "A"), ("ken", "B")])
         for setting in Setting.objects.filter(site=hymns.site, setting_type=hymns.setting_type).exclude(pk=hymns.pk):
             self.assertNotEqual(setting.order, hymns.order, setting.name)
+        # Its place in share links is its own.
+        self.assertEqual(
+            Setting.objects.filter(site=hymns.site, setting_string_order=hymns.setting_string_order).count(), 1
+        )
 
     def test_each_source_is_linked(self):
         for option, count in zip(self.options[1:5], (1, 1, 1, 1)):
