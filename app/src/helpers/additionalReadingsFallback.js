@@ -557,11 +557,22 @@ function module(name, lines) {
   };
 }
 
+// The paragraphs of a long reading, with a space between them. `start` is how
+// many paragraphs of the reading came before these.
+function paragraphLines(paragraphs, start = 0) {
+  return paragraphs.map((text, index) => [
+    text,
+    'reader',
+    null,
+    { extra_space_before: start + index > 0 },
+  ]);
+}
+
 export function homilyModule(homily) {
   return module('Homily on the Gospel', [
     [`A Homily of ${homily.father}`, 'subheading'],
     [`A homily of ${homily.father}.`, 'speaker'],
-    ...homily.paragraphs.map((text) => [text, 'reader']),
+    ...paragraphLines(homily.paragraphs),
     [`On ${homily.citation}, from the Breviary`, 'citation', homily.source_url],
   ]);
 }
@@ -582,7 +593,7 @@ export function sermonModule(sermon) {
         ]
       : []),
     [`${spoken} ${sermon.father}.`, 'speaker'],
-    ...sermon.paragraphs.map((text) => [text, 'reader']),
+    ...paragraphLines(sermon.paragraphs),
     [
       `For ${sermon.occasion}, from the Breviary`,
       'citation',
@@ -618,6 +629,7 @@ export function poemModule(poem) {
 export function ruleModule(portions) {
   const lines = [['The Rule of St. Benedict', 'heading']];
   let title = null;
+  let index = 0;
   const addSource = () =>
     lines.push([
       'Translated by Leonard J. Doyle',
@@ -630,7 +642,8 @@ export function ruleModule(portions) {
       title = portion.title;
       lines.push([title, 'subheading']);
     }
-    lines.push(...portion.paragraphs.map((text) => [text, 'reader']));
+    lines.push(...paragraphLines(portion.paragraphs, index));
+    index += portion.paragraphs.length;
   }
   addSource();
   return module('The Rule of St. Benedict', lines);
