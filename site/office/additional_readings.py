@@ -5,7 +5,7 @@ translation (1908, public domain), from Divinum Officium's transcription. Only h
 here, with the volume and page of its scan. References in brackets have been removed.
 
 data/matins_sermons.json: the sermons and other writings of the Fathers read in the second nocturn of Matins, from the
-same book, with how the names of their days start in our calendar.
+same book, with how the names of their days start in our calendar, and the feast whose octave they are for, if any.
 
 data/christian_year.json: John Keble, The Christian Year (1827, public domain; Project Gutenberg eBook 4272), the poems
 for days that are still kept, with the chapter of the copy at ccel.org.

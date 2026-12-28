@@ -94,6 +94,7 @@
       "Stephen, Deacon"
     ],
     "occasion": "the Octave of St. Stephen",
+    "octave": "St. Stephen",
     "kind": "sermon",
     "father": "St. Augustine",
     "volume": 1,
@@ -124,6 +125,7 @@
       "John, Apostle"
     ],
     "occasion": "the Octave of St. John",
+    "octave": "St. John",
     "kind": "reading",
     "father": "St. Augustine",
     "volume": 1,
@@ -154,6 +156,7 @@
       "Holy Innocents"
     ],
     "occasion": "the Octave of the Holy Innocents",
+    "octave": "the Holy Innocents",
     "kind": "sermon",
     "father": "St. Augustine",
     "volume": 1,
@@ -169,6 +172,7 @@
       "First Sunday of Christmas"
     ],
     "occasion": "the Sunday after Christmas",
+    "octave": "Christmas",
     "kind": "sermon",
     "father": "St. Leo the Great",
     "volume": 1,
@@ -184,6 +188,7 @@
       "Circumcision and Holy Name"
     ],
     "occasion": "the Circumcision",
+    "octave": "Christmas",
     "kind": "sermon",
     "father": "St. Leo the Great",
     "volume": 1,
@@ -229,6 +234,7 @@
       "January 7"
     ],
     "occasion": "the second day of the Epiphany",
+    "octave": "the Epiphany",
     "kind": "sermon",
     "father": "St. Augustine",
     "volume": 1,
@@ -244,6 +250,7 @@
       "January 8"
     ],
     "occasion": "the third day of the Epiphany",
+    "octave": "the Epiphany",
     "kind": "sermon",
     "father": "St. Augustine",
     "volume": 1,
@@ -259,6 +266,7 @@
       "January 9"
     ],
     "occasion": "the fourth day of the Epiphany",
+    "octave": "the Epiphany",
     "kind": "sermon",
     "father": "St. Leo the Great",
     "volume": 1,
@@ -274,6 +282,7 @@
       "January 10"
     ],
     "occasion": "the fifth day of the Epiphany",
+    "octave": "the Epiphany",
     "kind": "sermon",
     "father": "St. Maximus of Turin",
     "volume": 1,
@@ -289,6 +298,7 @@
       "January 11"
     ],
     "occasion": "the sixth day of the Epiphany",
+    "octave": "the Epiphany",
     "kind": "sermon",
     "father": "St. Fulgentius",
     "volume": 1,
@@ -304,6 +314,7 @@
       "January 12"
     ],
     "occasion": "the seventh day of the Epiphany",
+    "octave": "the Epiphany",
     "kind": "sermon",
     "father": "St. Leo the Great",
     "volume": 1,
@@ -319,6 +330,7 @@
       "First Sunday of Epiphany"
     ],
     "occasion": "the Octave of the Epiphany",
+    "octave": "the Epiphany",
     "kind": "sermon",
     "father": "St. Gregory of Nazianzus",
     "volume": 1,
@@ -590,6 +602,7 @@
       "Second Sunday of Easter"
     ],
     "occasion": "the First Sunday after Easter",
+    "octave": "Easter",
     "kind": "sermon",
     "father": "St. Augustine",
     "volume": 2,
@@ -665,6 +678,7 @@
       "Friday after Ascension Day"
     ],
     "occasion": "the Friday after Ascension Day",
+    "octave": "the Ascension",
     "kind": "sermon",
     "father": "St. Leo the Great",
     "volume": 2,
@@ -680,6 +694,7 @@
       "Saturday after Ascension Day"
     ],
     "occasion": "the Saturday after Ascension Day",
+    "octave": "the Ascension",
     "kind": "sermon",
     "father": "St. Leo the Great",
     "volume": 2,
@@ -695,6 +710,7 @@
       "Sunday after the Ascension"
     ],
     "occasion": "the Sunday after the Ascension",
+    "octave": "the Ascension",
     "kind": "sermon",
     "father": "St. Augustine",
     "volume": 2,
@@ -709,6 +725,7 @@
       "Monday after the Sunday after the Ascension"
     ],
     "occasion": "the Monday after the Ascension",
+    "octave": "the Ascension",
     "kind": "sermon",
     "father": "St. John Chrysostom",
     "volume": 2,
@@ -724,6 +741,7 @@
       "Tuesday after the Sunday after the Ascension"
     ],
     "occasion": "the Tuesday after the Ascension",
+    "octave": "the Ascension",
     "kind": "sermon",
     "father": "St. Maximus of Turin",
     "volume": 2,
@@ -739,6 +757,7 @@
       "Wednesday after the Sunday after the Ascension"
     ],
     "occasion": "the Wednesday after the Ascension",
+    "octave": "the Ascension",
     "kind": "sermon",
     "father": "St. Gregory of Nyssa",
     "volume": 2,
@@ -754,6 +773,7 @@
       "Thursday after the Sunday after the Ascension"
     ],
     "occasion": "the Thursday after the Ascension",
+    "octave": "the Ascension",
     "kind": "sermon",
     "father": "St. Augustine",
     "volume": 2,
@@ -812,6 +832,7 @@
       "Second Sunday after Pentecost"
     ],
     "occasion": "the Second Sunday after Pentecost",
+    "octave": "Corpus Christi",
     "kind": "sermon",
     "father": "St. John Chrysostom",
     "volume": 3,
@@ -1336,6 +1357,7 @@
       "Nativity of John the Baptist"
     ],
     "occasion": "the Octave of St. John the Baptist",
+    "octave": "the Nativity of St. John the Baptist",
     "kind": "sermon",
     "father": "St. Maximus of Turin",
     "volume": 3,
@@ -1366,6 +1388,7 @@
       "Peter and Paul, Apostles"
     ],
     "occasion": "the fifth day of St. Peter and St. Paul",
+    "octave": "St. Peter and St. Paul",
     "kind": "sermon",
     "father": "St. Leo the Great",
     "volume": 3,
@@ -1381,6 +1404,7 @@
       "Peter and Paul, Apostles"
     ],
     "occasion": "the sixth day of St. Peter and St. Paul",
+    "octave": "St. Peter and St. Paul",
     "kind": "reading",
     "father": "St. John Chrysostom",
     "volume": 3,
@@ -1396,6 +1420,7 @@
       "Peter and Paul, Apostles"
     ],
     "occasion": "the Octave of St. Peter and St. Paul",
+    "octave": "St. Peter and St. Paul",
     "kind": "sermon",
     "father": "St. John Chrysostom",
     "volume": 3,
@@ -1441,6 +1466,7 @@
       "Virgin Mary"
     ],
     "occasion": "the seventh day of the Assumption",
+    "octave": "the Assumption",
     "kind": "sermon",
     "father": "St. Bernard",
     "volume": 3,
@@ -1456,6 +1482,7 @@
       "Virgin Mary"
     ],
     "occasion": "the Octave of the Assumption",
+    "octave": "the Assumption",
     "kind": "sermon",
     "father": "St. Bernard",
     "volume": 3,
@@ -1546,6 +1573,7 @@
       "All Saints"
     ],
     "occasion": "the sixth day of All Saints",
+    "octave": "All Saints",
     "kind": "sermon",
     "father": "St. Bernard",
     "volume": 4,
@@ -1561,6 +1589,7 @@
       "All Saints"
     ],
     "occasion": "the seventh day of All Saints",
+    "octave": "All Saints",
     "kind": "sermon",
     "father": "St. John Chrysostom",
     "volume": 4,
@@ -1576,6 +1605,7 @@
       "All Saints"
     ],
     "occasion": "the Octave of All Saints",
+    "octave": "All Saints",
     "kind": "reading",
     "father": "St. Cyprian",
     "volume": 4,
@@ -1740,6 +1770,7 @@
       "Laurence, Deacon"
     ],
     "occasion": "the second day of St. Laurence",
+    "octave": "St. Laurence",
     "kind": "sermon",
     "father": "St. Augustine",
     "volume": 3,
@@ -1755,6 +1786,7 @@
       "Laurence, Deacon"
     ],
     "occasion": "the fifth day of St. Laurence",
+    "octave": "St. Laurence",
     "kind": "sermon",
     "father": "St. Maximus of Turin",
     "volume": 3,

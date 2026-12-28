@@ -196,6 +196,26 @@ class OfficeTests(SimpleTestCase):
                     lines[-1]["source_url"], r"^https://archive\.org/details/romanbreviaryref01cathuoft/page/n\d+$"
                 )
 
+    def test_a_sermon_for_an_octave_has_a_note(self):
+        for date, feast, note in (
+            (
+                (2026, 1, 8),
+                "Thursday after the Epiphany: the Manifestation of Christ to the Gentiles",
+                "This sermon is for the Octave of the Epiphany, the eight days for which the feast was kept.",
+            ),
+            (
+                (2027, 12, 27),
+                "John, Apostle and Evangelist",
+                "This reading is for the Octave of St. John, the eight days for which the feast was kept.",
+            ),
+            ((2026, 1, 6), "The Epiphany: The Manifestation of Christ to the Gentiles", None),
+        ):
+            lines = index.MatinsSermon(office(date=datetime.date(*date), feast=feast)).json["lines"]
+            with self.subTest(feast=feast):
+                self.assertEqual(
+                    [line["content"] for line in lines if line["line_type"] == "rubric"], [note] if note else []
+                )
+
     def test_two_portions_of_one_chapter_share_its_title(self):
         lines = index.RuleOfBenedict(office(date=datetime.date(2026, 2, 23))).json["lines"]
         self.assertEqual([line["line_type"] for line in lines].count("subheading"), 1)
