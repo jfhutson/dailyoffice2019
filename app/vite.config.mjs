@@ -48,9 +48,12 @@ function offlineServiceWorker() {
         return;
       }
       // Scripts, styles, and the images they use (not the alternative
-      // typefaces' many font files, which are cached when first used).
-      const built = Object.keys(bundle).filter((file) =>
-        /\.(js|css|png|jpe?g|svg|webp)$/.test(file)
+      // typefaces' many font files or the sign-in code, which are cached when
+      // first used).
+      const built = Object.keys(bundle).filter(
+        (file) =>
+          /\.(js|css|png|jpe?g|svg|webp)$/.test(file) &&
+          !/\/firebaseAccount-/.test(file)
       );
       const fromPublic = [
         'site.webmanifest',

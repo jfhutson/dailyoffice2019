@@ -5,6 +5,14 @@ import { Preferences } from '@capacitor/preferences';
 // are kept here too so the app still works for the rest of the page load.
 const memory = new Map();
 
+const listeners = new Set();
+
+/** Calls listener(key) after each value is saved. */
+export function onStorageChange(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
 export const DynamicStorage = {
   setItem: async (key, value) => {
     // console.log("SET ITEM", key, value, typeof value);
@@ -20,6 +28,7 @@ export const DynamicStorage = {
     } catch {
       // Storage unavailable: the in-memory copy stands in.
     }
+    listeners.forEach((listener) => listener(key));
     return value;
   },
   getItem: async (key) => {
