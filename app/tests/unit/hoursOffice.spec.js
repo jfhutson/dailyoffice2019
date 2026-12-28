@@ -2,6 +2,7 @@
 import { flushPromises } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
+import { displayState } from '@/helpers/displayPreferences';
 import { hoursState, setEightHours } from '@/helpers/hours';
 import { createNormalizedApiSetting } from '@/helpers/settingsUiMetadata';
 import Office from '@/views/Office.vue';
@@ -21,6 +22,10 @@ const psalms = [148, 149, 150, 67, 123, 124, 125].map((number) => ({
   latin_title: `Latin ${number}`,
   verses: [{ number: 1, first_half: `First ${number}`, second_half: 'half' }],
 }));
+const POINTING = {
+  first_half: [{ t: 'First', r: 'pointed' }],
+  second_half: [{ t: 'half', r: 'final' }],
+};
 const day = new Date(2026, 11, 29);
 const OFFICES = {
   morning_prayer: [
@@ -55,6 +60,12 @@ const OFFICES = {
 async function load(office, settings = {}) {
   const get = vi.fn(async (url) => {
     if (url.endsWith('/psalms')) return { data: psalms };
+    const number = Number(url.match(/psalms\/(\d+)\/$/)?.[1]);
+    if (number) {
+      const psalm = psalms.find((p) => p.number === number);
+      const verses = psalm.verses.map((v) => ({ ...v, chant: POINTING }));
+      return { data: { ...psalm, verses } };
+    }
     const name = url.match(/office\/(\w+)\//)[1];
     return {
       data: {
@@ -103,6 +114,21 @@ describe('the eight hours beside the test site’s other features', () => {
     expect(glorias(await load('matins', each))).toBe(2);
     expect(glorias(await load('lauds', each))).toBe(3);
     expect(glorias(await load('sext', each))).toBe(3);
+  });
+
+  it('points an hour’s own psalms when they are pointed for chant', async () => {
+    const pointed = async (settings) =>
+      (await load('lauds', settings)).modules
+        .flatMap((m) => m.lines)
+        .filter((l) => l.chant).length;
+    expect(await pointed()).toBe(0);
+    displayState.chantMode = true;
+    try {
+      expect(await pointed()).toBe(6);
+      expect(await pointed({ psalm_translation: 'traditional' })).toBe(0);
+    } finally {
+      displayState.chantMode = false;
+    }
   });
 
   it('keeps an examen chosen for Evening Prayer at Vespers', async () => {
