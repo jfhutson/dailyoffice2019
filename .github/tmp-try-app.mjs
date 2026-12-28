@@ -48,6 +48,8 @@ const front = () =>
   sh('dumpsys activity activities').split('\n').filter((l) => /topResumedActivity/.test(l)).join(' ').trim();
 // One feature failing must not hide the others.
 async function step(name, run) {
+  // [widget only] in the commit message: just these (tmp-android-test-app.yml).
+  if (process.env.WIDGET_ONLY === 'true' && !/^(Opens|Widget|No crashes)/.test(name)) return;
   try {
     await run();
   } catch (error) {
@@ -647,7 +649,7 @@ await step('Widget shows the picture', async () => {
   await shot('27-widget-resizing');
   sh(`input swipe ${x} ${y2} ${x} ${y2 + 500} 1500`);
   await sleep(1500);
-  sh('input keyevent 3');
+  // Not Home: that goes to the first page, and the widget may be on the next.
   await sleep(4000);
   const after = bounds('widget_root');
   const tall = picture();
