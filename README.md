@@ -42,7 +42,7 @@ Still to be cut out of `reading-length` as a small branch: when the Sunday lesso
 | [`creed-confession-offices`](https://github.com/jfhutson/dailyoffice2019/compare/master...creed-confession-offices) | Chooses the offices at which the Confession and the Creed are said ([issue 2](https://github.com/blocher/dailyoffice2019/issues/2)) |  | No | Ready |
 | [`split-lessons`](https://github.com/jfhutson/dailyoffice2019/compare/master...split-lessons) | Divides the two lessons between Morning and Evening Prayer ([issue 17](https://github.com/blocher/dailyoffice2019/issues/17)) |  | No | Ready |
 | [`commemoration-collects`](https://github.com/jfhutson/dailyoffice2019/compare/master...commemoration-collects) | Leaves out the collects of lesser commemorations (part of [issue 3](https://github.com/blocher/dailyoffice2019/issues/3)) |  | No | Ready |
-| [`morning-prayer-principal-liturgy`](https://github.com/jfhutson/dailyoffice2019/compare/master...morning-prayer-principal-liturgy) | The Eucharistic lectionary is substituted only at Morning Prayer, when it is the principal liturgy: on holy days alone, or on holy days and Sundays |  | Not yet; ready on `principal-liturgy-test-site` | Ready, tested on December 28 |
+| [`morning-prayer-principal-liturgy`](https://github.com/jfhutson/dailyoffice2019/compare/master...morning-prayer-principal-liturgy) | The Eucharistic lectionary is substituted only at Morning Prayer, when it is the principal liturgy: on holy days alone, or on holy days and Sundays |  | Yes | Ready, tested on December 28 |
 
 ## 3. Older lectionaries
 
