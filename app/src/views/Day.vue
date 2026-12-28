@@ -2,8 +2,6 @@
   <PageNotFound v-if="notFound" />
   <div v-else class="page day-page">
     <header class="page-header">
-      <p class="eyebrow">{{ seasonName || 'The Christian Year' }}</p>
-      <h1 class="page-title">{{ formattedDate }}</h1>
       <nav v-if="calendarDate" class="day-step" aria-label="Other days">
         <router-link :to="dayPath(-1)" class="day-step__link">
           <UiIcon name="chevron-left" /> Previous day
@@ -15,6 +13,8 @@
           Next day <UiIcon name="chevron-right" />
         </router-link>
       </nav>
+      <p class="eyebrow">{{ seasonName || 'The Christian Year' }}</p>
+      <h1 class="page-title">{{ formattedDate }}</h1>
     </header>
 
     <Loading v-if="loading" />
@@ -230,7 +230,7 @@ export default {
   display: flex;
   justify-content: center;
   gap: var(--space-5);
-  margin-top: var(--space-2);
+  margin-bottom: var(--space-2);
   font-size: var(--text-sm);
 }
 
