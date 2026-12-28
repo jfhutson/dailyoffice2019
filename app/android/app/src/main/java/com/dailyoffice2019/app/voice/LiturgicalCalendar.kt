@@ -1,6 +1,7 @@
 package com.dailyoffice2019.app.voice
 
 import android.content.Context
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -58,6 +59,22 @@ object CalendarApi {
         }
     }
 
+    /** Saves a picture the calendar names; its address may be a path on this server. Blocking. */
+    fun download(address: String, file: File) {
+        val connection = URL(URL(BASE), address).openConnection() as HttpURLConnection
+        try {
+            connection.connectTimeout = 5_000
+            connection.readTimeout = 8_000
+            if (connection.responseCode != 200) throw IOException("${connection.responseCode} for a picture")
+            // Whole or not at all: a broken download must not be taken for the picture later.
+            val part = File(file.path + ".part")
+            connection.inputStream.use { input -> part.outputStream().use { input.copyTo(it) } }
+            if (!part.renameTo(file)) throw IOException("The picture couldn’t be kept")
+        } finally {
+            connection.disconnect()
+        }
+    }
+
     fun day(day: Calendar): CalendarDay {
         val obj = get("calendar/${apiDate(day)}") as? JSONObject ?: throw CalendarApiException(UNEXPECTED)
         return CalendarDay(obj)
@@ -105,6 +122,18 @@ data class Reading(val name: String, val citation: String)
 
 /** One day from /api/v1/calendar/<date>. */
 class CalendarDay(obj: JSONObject) {
+    /** A freely licensed picture (site/churchcal/saint_images.py). */
+    class Picture(obj: JSONObject) {
+        val url: String = obj.optString("url")
+
+        /** The credit CC BY and CC BY-SA require, as in app/src/helpers/saintPortrait.js; others need none. */
+        val credit: String? = run {
+            val license = LiturgicalText.plain(obj.optString("license"))
+            val artist = LiturgicalText.plain(obj.optString("artist"))
+            if (license.startsWith("CC BY")) listOf(artist, license).filter { it.isNotEmpty() }.joinToString(", ") else null
+        }
+    }
+
     class Commemoration(obj: JSONObject) {
         val uuid: String = obj.optString("uuid")
         val name: String = LiturgicalText.plain(obj.optString("name"))
@@ -115,6 +144,9 @@ class CalendarDay(obj: JSONObject) {
         // Sometimes a list, sometimes an empty string.
         val points: List<String> = obj.optJSONArray("ai_bullet_points")?.strings()?.map(LiturgicalText::plain) ?: emptyList()
         val biography: String? = obj.nullableString("biography")?.let(LiturgicalText::plain)?.ifEmpty { null }
+
+        /** One for a saint or feast, one each for a pair or group; none from a server without them. */
+        val pictures: List<Picture> = obj.optJSONArray("images").objects().map(::Picture).filter { it.url.isNotEmpty() }
 
         /** A saint's day or holy day, rather than an ordinary weekday or Sunday. */
         val isSaintOrHolyDay: Boolean
@@ -146,10 +178,13 @@ class CalendarDay(obj: JSONObject) {
      */
     val headline: String get() = headline(commemorations, primaryFeast)
 
+    /** What is kept in the evening, the day's own if nothing else is given. */
+    val eveningObservances: List<Commemoration> get() = eveningCommemorations.ifEmpty { commemorations }
+
     /** The same for the evening, which on the eve of a feast is the feast. */
     val eveningHeadline: String
         get() = headline(
-            eveningCommemorations.ifEmpty { commemorations },
+            eveningObservances,
             primaryEveningFeast.ifEmpty { primaryFeast },
         )
 
