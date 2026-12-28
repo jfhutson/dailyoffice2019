@@ -710,6 +710,38 @@ describe('1979 lectionary stand-in', () => {
     ]);
   });
 
+  it('keeps the pointing for chant, of the contemporary text', async () => {
+    const chant = {
+      first_half: [{ t: 'O praise', r: 'pointed' }],
+      second_half: [{ t: 'all peoples', r: 'final' }],
+    };
+    window.fetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({
+        latin_title: 'Laudate Dominum',
+        verses: [
+          {
+            number: 1,
+            first_half: 'O praise',
+            second_half: 'all peoples',
+            first_half_tle: 'O praise',
+            second_half_tle: 'all ye peoples',
+            chant,
+          },
+        ],
+      }),
+    }));
+    const pointing = async (psalm_translation) =>
+      (await psalmLines([{ number: 117 }], { psalm_translation }, ''))
+        .filter((l) => l.indented)
+        .map((l) => l.chant);
+    expect(await pointing('contemporary')).toEqual([
+      chant.first_half,
+      chant.second_half,
+    ]);
+    expect(await pointing('traditional')).toEqual([undefined, undefined]);
+  });
+
   it('swaps the Midday psalms for the Saint Aelfric Customary', async () => {
     const fetch = vi.fn(async (url) => ({
       ok: true,

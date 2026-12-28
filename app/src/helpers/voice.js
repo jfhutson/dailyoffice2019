@@ -159,3 +159,14 @@ export function donateActivity(activity) {
   if (!Capacitor.isPluginAvailable('VoiceLaunch')) return;
   VoiceLaunch.donate(activity).catch(() => {});
 }
+
+/*
+  Tells Android's calendar widget which feasts the reader keeps
+  (helpers/feastChoice.js), so that it names the day as the app does. Not on
+  iOS, where the widget can't see what the app keeps.
+*/
+export function tellWidget(alternates) {
+  if (Capacitor.getPlatform() !== 'android') return;
+  if (!Capacitor.isPluginAvailable('VoiceLaunch')) return;
+  VoiceLaunch.keepFeasts({ alternates }).catch(() => {});
+}

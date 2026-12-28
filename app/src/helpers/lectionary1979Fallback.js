@@ -1563,6 +1563,8 @@ export async function psalmLines(citations, settings, apiUrl) {
       // The translations number some psalms differently, so a last verse can
       // have words in only one (66:19). The server leaves it out too.
       if (!first) continue;
+      // Pointed for chant, as the server's psalms are (contemporary text only).
+      const chant = traditional ? null : v.chant;
       if (v.section_heading) {
         lines.push(
           line(v.section_heading, 'subheading', { psalm_section: true })
@@ -1572,8 +1574,12 @@ export async function psalmLines(citations, settings, apiUrl) {
         line(`${first} *`, 'leader', {
           indented: 'hangingIndent',
           preface: v.number,
+          ...(chant && { chant: chant.first_half }),
         }),
-        line(second || '', 'leader', { indented: 'indent' })
+        line(second || '', 'leader', {
+          indented: 'indent',
+          ...(chant && { chant: chant.second_half }),
+        })
       );
     }
   }

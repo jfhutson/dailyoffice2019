@@ -10,6 +10,7 @@ import {
   loadHours,
   setEightHours,
   sourceOffice,
+  withPointing,
 } from '@/helpers/hours';
 import { DynamicStorage } from '@/helpers/storage';
 
@@ -188,6 +189,31 @@ describe('the eight hours', () => {
     });
     expect(text(lauds)).toContain('thou 2 *');
     expect(text(lauds)).not.toContain('null');
+  });
+
+  it('points its psalms for chant, where the pointing can be had', async () => {
+    const mark = (t) => [{ t, r: 'pointed' }];
+    const getPsalm = vi.fn(async (number) => {
+      if (number === 149) throw new Error('offline');
+      const psalm = psalms[number - 1];
+      const chant = { first_half: mark('you'), second_half: mark('new') };
+      return { ...psalm, verses: psalm.verses.map((v) => ({ ...v, chant })) };
+    });
+    const pointed = await withPointing(psalms, 'lauds', sunday, getPsalm);
+    expect(getPsalm.mock.calls.flat()).toEqual([148, 149, 150]);
+    const verses = (settings) =>
+      compose('lauds', morning, { psalms: pointed, settings })
+        .find((m) => m.name === 'Psalms')
+        .lines.filter((l) => l.indented);
+    const modern = verses({});
+    expect(modern[0].chant).toEqual(mark('you'));
+    expect(modern[1].chant).toEqual(mark('new'));
+    // Psalms 148 and 150, not 149.
+    expect(modern.filter((l) => l.chant)).toHaveLength(240);
+    expect(modern).toHaveLength(360);
+    // The traditional text has no pointing.
+    const traditional = verses({ psalm_translation: 'traditional' });
+    expect(traditional.some((l) => l.chant)).toBe(false);
   });
 
   it('takes the psalms from the chosen psalter, whatever the language', () => {
