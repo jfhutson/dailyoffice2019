@@ -619,6 +619,43 @@ await step('Widget names the feast kept', async () => {
   note('Widget names the feast kept', /Innocents/.test(byDefault) && /John/.test(chosen) && /Innocents/.test(back), JSON.stringify({ byDefault, chosen, back }));
 });
 
+// It shows the feast's picture at its usual size, and larger when made taller.
+await step('Widget shows the picture', async () => {
+  const bounds = (id) => {
+    sh('uiautomator dump /sdcard/window.xml');
+    const node = (sh('cat /sdcard/window.xml').match(new RegExp(`<node[^>]*:id/${id}"[^>]*>`)) || [])[0];
+    return node && node.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).slice(1).map(Number);
+  };
+  const picture = () => {
+    for (const place of ['beside', 'below']) {
+      const at = bounds(`widget_image_${place}`);
+      if (at) return { place, width: at[2] - at[0], height: at[3] - at[1] };
+    }
+    return null;
+  };
+  let usual = null;
+  for (let i = 0; i < 15 && !usual; i += 1) {
+    await sleep(2000);
+    await uncover();
+    usual = picture();
+  }
+  await shot('26-widget-picture');
+  const [x1, y1, x2, y2] = bounds('widget_root');
+  const x = Math.round((x1 + x2) / 2);
+  sh(`input swipe ${x} ${y1 + 60} ${x} ${y1 + 60} 1200`);
+  await sleep(1500);
+  await shot('27-widget-resizing');
+  sh(`input swipe ${x} ${y2} ${x} ${y2 + 500} 1500`);
+  await sleep(1500);
+  sh('input keyevent 3');
+  await sleep(4000);
+  const after = bounds('widget_root');
+  const tall = picture();
+  await shot('28-widget-taller');
+  note('Widget shows the picture', !!usual, JSON.stringify({ widget: [x2 - x1, y2 - y1], usual }));
+  note('Taller widget shows it larger', !!tall && after[3] - after[1] > y2 - y1 && tall.width * tall.height > (usual ? usual.width * usual.height : 0), JSON.stringify({ widget: after, tall }));
+});
+
 await step('No crashes', async () => {
   const log = adb('logcat', '-d');
   fs.writeFileSync(`${out}/log.txt`, log.split('\n').filter((l) => l.includes('dailyoffice') || / (E|F) /.test(l) || /Capacitor|chromium/.test(l)).join('\n'));

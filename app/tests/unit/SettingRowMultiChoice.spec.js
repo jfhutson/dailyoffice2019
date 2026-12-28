@@ -65,7 +65,7 @@ describe('the Daily Examen setting', () => {
 });
 
 describe('the Additional Readings setting', () => {
-  const values = [
+  const withoutLives = [
     'off',
     'homilies',
     'sermons',
@@ -83,6 +83,12 @@ describe('the Additional Readings setting', () => {
     'sermons-keble-rule',
     'homilies-sermons-keble-rule',
   ];
+  const values = [
+    ...withoutLives,
+    ...withoutLives.map((value) =>
+      value === 'off' ? 'lives' : `${value}-lives`
+    ),
+  ];
   const setting = {
     name: 'additional_readings',
     title: 'Additional Readings',
@@ -91,12 +97,19 @@ describe('the Additional Readings setting', () => {
 
   it('has a checkbox for each source, in any combination', async () => {
     const wrapper = row('homilies-rule', { setting });
-    expect(names(wrapper)).toEqual(['homilies', 'sermons', 'keble', 'rule']);
+    expect(names(wrapper)).toEqual([
+      'homilies',
+      'sermons',
+      'keble',
+      'rule',
+      'lives',
+    ]);
     expect(boxes(wrapper).map((box) => box.element.checked)).toEqual([
       true,
       false,
       false,
       true,
+      false,
     ]);
     for (const box of boxes(wrapper)) await box.trigger('change');
     expect(wrapper.emitted('change')).toEqual([
@@ -104,6 +117,7 @@ describe('the Additional Readings setting', () => {
       ['homilies-sermons-rule'],
       ['homilies-keble-rule'],
       ['homilies'],
+      ['homilies-rule-lives'],
     ]);
   });
 

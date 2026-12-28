@@ -25,8 +25,8 @@ CHOICES = {
         "As the "
         + LINK
         + " directs: the Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, the Jubilate "
-        "when Psalm 95 is appointed, the Pascha nostrum in Easter Week, the Canticle of the Martyred on the holy days "
-        "of martyrs, and an antiphon only on Sundays and holy days",
+        "when Psalm 95 is appointed, the Pascha nostrum in Easter Week, and the Canticle of the Martyred on the holy "
+        "days of martyrs",
     ),
     "great_litany_ending": (
         "Saint Aelfric Customary",

@@ -234,6 +234,24 @@ class AppointedTests(SimpleTestCase):
         thanksgiving = lectionary.appointed(D(2026, 11, 26), "mp", feast="thanksgiving")
         self.assertEqual(thanksgiving.psalms, ["147"])
 
+    def test_eves_of_apostles_and_evangelists(self):
+        isaiah, revelation = "Isaiah 43:10-15", "Revelation 21:1-4, 9-14"
+        for date, feast, title, first in (
+            (D(2027, 2, 23), (2, 24), "Eve of Saint Matthias the Apostle", isaiah),
+            (D(2027, 4, 25), (4, 25), "Eve of Saint Mark the Evangelist", isaiah),  # kept on the Monday
+            (D(2027, 6, 28), (6, 29), "Eve of Saint Peter and Saint Paul, Apostles", isaiah),
+            (D(2027, 12, 20), (12, 21), "Eve of Saint Thomas the Apostle", "Isaiah 52:7-10"),
+        ):
+            eve = lectionary.appointed(date, "ep", evening_feast=feast)
+            self.assertEqual((eve.title, eve.psalms), (title, ["48", "122"]))
+            for once in (False, True):
+                self.assertEqual(lessons(date, "ep", evening_feast=feast, once=once), [first, revelation])
+        # Neither is a Morning Prayer's, nor the eve of another saint or of a feast kept today.
+        date = D(2027, 2, 23)
+        self.assertEqual(lessons(date, "mp", evening_feast=(2, 24)), lessons(date, "mp"))
+        self.assertEqual(lessons(date, "ep", evening_feast=(10, 23)), lessons(date, "ep"))
+        self.assertEqual(lessons(date, "ep", feast=(2, 24), evening_feast=(2, 24))[0], "I Samuel 12:1-5")
+
     def test_saints_days_of_christmas_week_without_calendar(self):
         self.assertEqual(lectionary.appointed(D(2026, 12, 26), "mp").title, "Saint Stephen, Deacon and Martyr")
 
@@ -258,7 +276,7 @@ def fake_office(date, **settings):
     )
     office.settings.update(settings)
     commemoration = SimpleNamespace(name="Thursday", rank=SimpleNamespace(precedence_rank=10, name="FERIA"))
-    office.date = SimpleNamespace(date=date, primary=commemoration, primary_evening=commemoration)
+    office.date = SimpleNamespace(date=date, primary=commemoration, primary_evening=commemoration, all=[commemoration])
     return office
 
 
@@ -429,7 +447,8 @@ class OnceADayTests(SimpleTestCase):
 def kept_feasts(first_year, last_year):
     """The table's holy days near the 2019 calendar's days for them, as lectionary_1979.made_up takes them.
 
-    A holy day on a Sunday, or from Palm Sunday to the Sunday after Easter, waits for the next free day.
+    A holy day on a Sunday, or from Palm Sunday to the Sunday after Easter, waits for the next free day, and a day
+    keeps its own feast in the evening, not the next day's eve.
     """
     kept = {}
     for year in range(first_year, last_year + 1):
@@ -444,7 +463,7 @@ def kept_feasts(first_year, last_year):
                 day += datetime.timedelta(days=1)
             kept[day] = (feast.month, feast.day)
     days = set(kept) | {day - datetime.timedelta(days=1) for day in kept}
-    return {day: (kept.get(day), kept.get(day + datetime.timedelta(days=1))) for day in days}
+    return {day: (kept.get(day), kept.get(day) or kept.get(day + datetime.timedelta(days=1))) for day in days}
 
 
 class DisplacedLessonsTests(SimpleTestCase):

@@ -278,7 +278,10 @@ NOT_SAINTS = ("Holy Cross", "Circumcision", "Holy Name", "Thanksgiving")
 
 
 def antiphon(calendar_date):
-    """The invitatory antiphon's key (MPInvitatory.ANTIPHONS), on Sundays and holy days only; otherwise None."""
+    """The key (MPInvitatory.ANTIPHONS) of the Customary's invitatory antiphon on Sundays and holy days.
+
+    None on other days, which have the office's usual antiphon.
+    """
     name = calendar_date.primary.name
     season = season_name(calendar_date)
     if any(word in name for word in ("Presentation", "Annunciation", "Visitation", "The Virgin Mary")):

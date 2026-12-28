@@ -291,7 +291,7 @@ minor_settings_dict = [
                 "hide": [],
                 "show": [],
                 "heading": "Holy Days",
-                "text": "The Eucharistic psalm and lessons on holy days, but those of the Daily Office on every Sunday",
+                "text": "The Eucharistic psalm and lessons on holy days and the days of lesser saints, but those of the Daily Office on every Sunday",
                 "tags": {},
             },
             {
@@ -299,7 +299,7 @@ minor_settings_dict = [
                 "hide": ["mass-reading-feria", "daily-office-readings-sunday"],
                 "show": ["mass-readings-sunday", "mass-readingss-feria"],
                 "heading": "Holy Days & Sundays",
-                "text": "The Eucharistic psalm and lessons on holy days and Sundays",
+                "text": "The Eucharistic psalm and lessons on holy days, the days of lesser saints and Sundays",
                 "tags": {},
             },
         ],
@@ -749,7 +749,7 @@ minor_settings_dict = [
                 "hide": [],
                 "show": [],
                 "heading": "Biography links",
-                "text": "Links to biographies in the Episcopal Church's Lesser Feasts and Fasts and A Great Cloud of Witnesses, and in other collections, where available",
+                "text": "Links to biographies on Wikipedia, in the Episcopal Church's Lesser Feasts and Fasts and A Great Cloud of Witnesses, and in other collections, where available",
             },
             {
                 "value": "off",

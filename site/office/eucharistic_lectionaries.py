@@ -496,6 +496,43 @@ def readings(lectionary, commemoration, date, translation="contemporary"):
     return result
 
 
+def _turn(date):
+    """A number that grows by one from day to day, and from year to year on the same day of the month."""
+    return date.year + datetime.date(2000, date.month, date.day).timetuple().tm_yday
+
+
+def _principal(commemoration, services, date):
+    """Of the day's services, the one for its principal liturgy in the morning, as with the BCP 2019's.
+
+    The sets of a common (I, II and often III) take turns: a saint has the next one each year, and so has the
+    next day's saint of the same common.
+    """
+    if getattr(commemoration, "saint_type", None) and services:
+        return list(services)[_turn(date) % len(services)]
+    for name in ("Principal Service", "Liturgy of the Word"):
+        if name in services:
+            return name
+    if "Christmas Day" in commemoration.name and "II" in services:
+        return "II"
+    return next(iter(services), None)
+
+
+def at_morning_prayer(lectionary, commemoration, date, translation="contemporary"):
+    """The psalm and the lessons for Morning Prayer as the principal liturgy, or (None, []) if it has none.
+
+    Of alternative readings, these are the first.
+    """
+    day_readings = readings(lectionary, commemoration, date, translation)
+    service = _principal(commemoration, dict.fromkeys(reading.service for reading in day_readings), date)
+    kept = [reading for reading in day_readings if reading.service == service]
+    psalm = next((reading for reading in kept if reading.long_psalms), None)
+    lessons = {}
+    for reading in kept:
+        if reading.reading_type != "psalm":
+            lessons.setdefault(reading.reading_number, reading)
+    return psalm, list(lessons.values())
+
+
 def with_scriptures(day_readings):
     """The readings with their texts from the database, loaded in one query."""
     from office.models import Scripture

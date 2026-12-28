@@ -18,15 +18,21 @@
       <section class="sheet-block">
         <h3 class="sheet-block__title">Notation</h3>
         <p class="sheet-block__text">
-          Show the pointed notation for People or Officiant, or turn chant off.
+          Show the pointed notation for the officiant, the people, or both.
         </p>
-        <UiSegmented
-          :model-value="role"
-          :options="roleOptions"
-          block
-          aria-label="Chant notation"
-          @update:model-value="choose"
-        />
+        <div class="chant-parts" role="group" aria-label="Chant notation">
+          <UiButton
+            v-for="{ value, label } in parts"
+            :key="value"
+            :variant="hasPart(value) ? 'primary' : 'secondary'"
+            :icon="hasPart(value) ? 'check' : null"
+            :aria-pressed="hasPart(value) ? 'true' : 'false'"
+            block
+            @click="togglePart(value)"
+          >
+            {{ label }}
+          </UiButton>
+        </div>
       </section>
       <template v-if="role !== 'off'">
         <section class="sheet-block">
@@ -69,13 +75,12 @@ const MusicOptions = defineAsyncComponent(() => import('./MusicOptions.vue'));
 import { ref } from 'vue';
 import { transpose, changePitch } from './pitch';
 
-import { role, choose } from './settings';
+import { role, hasPart, togglePart } from './settings';
 const open = ref(false);
 const offsets = Array.from({ length: 25 }, (_, i) => i - 12);
-const roleOptions = [
-  { value: 'book', label: 'People' },
-  { value: 'leader', label: 'Officiant' },
-  { value: 'off', label: 'Off' },
+const parts = [
+  { value: 'officiant', label: 'Officiant' },
+  { value: 'people', label: 'People' },
 ];
 </script>
 <style scoped>
@@ -125,6 +130,12 @@ const roleOptions = [
 .chant-settings .sheet-block:first-of-type {
   padding-top: 0;
   border-top: 0;
+}
+.chant-parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 .chant-field {
   display: flex;

@@ -1,7 +1,8 @@
 /*
-  TEST SITE ONLY. The Additional Readings setting (the
-  homilies and sermons of Matins, John Keble's poems and the Rule of St.
-  Benedict), with the office each of the last three is read at, is a server feature (site/office/additional_readings.py,
+  TEST SITE ONLY. The Additional Readings setting (the homilies and sermons of
+  Matins, John Keble's poems, the Rule of St. Benedict and the lives of the
+  saints), with the office each but the first is read at, is a server feature
+  (site/office/additional_readings.py,
   office/migrations/0041_additional_readings.py), but the test site talks to
   the live server, which doesn't have it yet. Until it does, this adds the
   setting in the app and, after an office loads, the readings chosen, from the
@@ -19,6 +20,7 @@ const OFFICE_SETTINGS = {
   sermons: 'matins_sermons_office',
   keble: 'christian_year_office',
   rule: 'rule_of_benedict_office',
+  lives: 'saints_lives_office',
 };
 // Shown right below this setting.
 const AFTER = 'reading_headings';
@@ -52,6 +54,12 @@ const SOURCES = [
     'Rule of St. Benedict',
     `The day’s portion at the end of an office. The whole Rule is read three times a year, in ${link('https://www.gutenberg.org/ebooks/50040', 'Leonard J. Doyle’s translation')}`,
   ],
+  [
+    'lives',
+    'Lives of the Saints',
+    'Lives of the Saints',
+    `At the end of an office, the life of the saint kept that was read at Matins, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, where there is one. Many include legends`,
+  ],
 ];
 
 // Every choice of this many sources, in order.
@@ -62,31 +70,38 @@ function choices(count, from = SOURCES) {
   );
 }
 
+// Every choice, those with the last source after the others, so the letters of
+// the others in share links stay as they were before it was added.
+const hasLast = (chosen) => chosen.includes(SOURCES.at(-1));
+const EVERY_CHOICE = [0, 1, 2, 3, 4, 5].flatMap((count) => choices(count));
+EVERY_CHOICE.sort((a, b) => hasLast(a) - hasLast(b));
+
 export const OPTIONS = [
   ['Off', 'off', 'Only the appointed lessons'],
-  ...[1, 2, 3, 4].flatMap((count) =>
-    choices(count).map((chosen) => [
-      count === 1 ? chosen[0][1] : chosen.map((source) => source[2]).join(', '),
-      chosen.map((source) => source[0]).join('-'),
-      count === 1 ? chosen[0][3] : '',
-    ])
-  ),
+  ...EVERY_CHOICE.slice(1).map((chosen) => [
+    chosen.length === 1
+      ? chosen[0][1]
+      : chosen.map((source) => source[2]).join(', '),
+    chosen.map((source) => source[0]).join('-'),
+    chosen.length === 1 ? chosen[0][3] : '',
+  ]),
 ];
 
 // As in office/migrations/0042_hymns_with_additional_readings.py: hymns with
 // every choice of readings, after the choices without them.
 const ALL_OPTIONS = [
   ...OPTIONS,
-  ...[0, 1, 2, 3, 4].flatMap((count) =>
-    choices(count).map((chosen) => [
-      [...chosen.map((source) => source[2]), 'Office hymns'].join(', '),
-      [...chosen.map((source) => source[0]), 'hymns'].join('-'),
-      count === 0
-        ? 'A hymn at each office, where the Prayer Book allows one'
-        : '',
-    ])
-  ),
+  ...EVERY_CHOICE.map((chosen) => [
+    [...chosen.map((source) => source[2]), 'Office hymns'].join(', '),
+    [...chosen.map((source) => source[0]), 'hymns'].join('-'),
+    chosen.length === 0
+      ? 'A hymn at each office, where the Prayer Book allows one'
+      : '',
+  ]),
 ];
+// Their letters in share links, as in the two migrations.
+const LETTERS =
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZqrstuvabcdefghijklmnopwxyz0123456789-_';
 const HYMNS_OPTIONS = [
   [
     'Sarum hymns',
@@ -140,6 +155,7 @@ export const SETTINGS = [
       'church fathers',
       'homily',
       'sermon',
+      'saints',
       'gospel',
       'matins',
       'breviary',
@@ -186,6 +202,14 @@ export const SETTINGS = [
     options: HYMNS_OPTIONS,
     keywords: ['hymnal', 'sing', 'sarum', 'ken', 'breviary'],
   },
+  // Last, so share links made before it was added still read.
+  {
+    name: OFFICE_SETTINGS.lives,
+    title: 'Office for the lives of the saints',
+    description: '',
+    options: ALL_OFFICES,
+    keywords: ['saints', 'lives', 'legends', 'biography', 'matins', 'breviary'],
+  },
 ];
 
 /*
@@ -216,7 +240,7 @@ export function withAdditionalReadingsSettings(available) {
         description: optionDescription,
         value,
         order: i,
-        abbreviation: 'ABCDEFGHIJKLMNOPabcdefghijklmnop'[i],
+        abbreviation: LETTERS[i],
       })),
     })
   );
@@ -487,11 +511,13 @@ export function breviarySunday(date) {
   return `${ORDINALS[week]} Sunday of ${month}`;
 }
 
-/*
-  As sermon_for in office/additional_readings.py: `feast` is the name shown at
-  the office, and `commemorations` the names listed with it.
-*/
-export function sermonFor(sermons, localDate, feast, commemorations = []) {
+// As ORDINARY_DAY in office/additional_readings.py.
+const ORDINARY_DAY =
+  /^([A-Z][a-z]+day after |(Ember|Rogation|Memorial|Canada|Independence|Thanksgiving|Remembrance) Day)/;
+
+// As _day_shown in office/additional_readings.py: `feast` is the name shown at
+// the office, and `commemorations` the names listed with it.
+function dayShown(localDate, feast, commemorations) {
   let date = localDate;
   let shown = feast || '';
   if (shown.startsWith('Eve of ')) {
@@ -499,20 +525,56 @@ export function sermonFor(sermons, localDate, feast, commemorations = []) {
     shown = shown.replace('Eve of ', '');
   }
   let names;
-  if (/^[A-Z][a-z]+day after /.test(shown)) {
-    const january = date.getMonth() === 0 ? `January ${date.getDate()}` : '';
-    names = [...commemorations, shown, january];
+  if (ORDINARY_DAY.test(shown)) {
+    const month = date.toLocaleDateString('en-US', { month: 'long' });
+    names = [...commemorations, shown, `${month} ${date.getDate()}`];
   } else if (shown.includes('Sunday after Pentecost') && breviarySunday(date)) {
     names = [breviarySunday(date)];
   } else {
     // "The Fourth Sunday of Epiphany, or Septuagesima"
     names = shown.split(', or ');
   }
-  names = names.map((name) => name.replace(/^The /, ''));
-  const found = sermons.filter(({ days }) =>
+  return { date, names: names.map((name) => name.replace(/^The /, '')) };
+}
+
+// As _reading_for in office/additional_readings.py.
+export function readingFor(readings, localDate, feast, commemorations = []) {
+  const { date, names } = dayShown(localDate, feast, commemorations);
+  const found = readings.filter(({ days }) =>
     names.some((name) => days.some((day) => name.startsWith(day)))
   );
   return found.length ? found[date.getFullYear() % found.length] : null;
+}
+
+// As _common_sermon in office/additional_readings.py.
+export function commonSermon(common, localDate, feast, commemorations = []) {
+  const { date, names } = dayShown(localDate, feast, commemorations);
+  const year = date.getFullYear();
+  for (const shown of names) {
+    for (const [kind, saints] of Object.entries(common.saints)) {
+      const starts = Object.keys(saints);
+      const position = starts.findIndex((start) => shown.startsWith(start));
+      if (position === -1) continue;
+      const today = Date.UTC(year, date.getMonth(), date.getDate());
+      const fromEaster = Math.round(
+        (today - easter(year).getTime()) / 86400000
+      );
+      const eastertide = fromEaster >= 0 && fromEaster < 56;
+      const found = common.sermons.filter(
+        (sermon) =>
+          sermon.classes.includes(kind) &&
+          (sermon.eastertide ?? eastertide) === eastertide
+      );
+      const sermon = found[(year + position) % found.length];
+      return {
+        ...sermon,
+        paragraphs: sermon.paragraphs.map((text) =>
+          text.replace(/\bN\./g, saints[starts[position]] || '')
+        ),
+      };
+    }
+  }
+  return null;
 }
 
 // As rule_of_benedict_for in office/additional_readings.py.
@@ -582,16 +644,15 @@ export function sermonModule(sermon) {
     sermon.kind === 'sermon'
       ? ['A Sermon of', 'A sermon of']
       : ['A Reading from', 'A reading from'];
+  let note = null;
+  if (sermon.octave) {
+    note = `for the Octave of ${sermon.octave}, the eight days for which the feast was kept`;
+  } else if (sermon.for) {
+    note = `the same for ${sermon.for}`;
+  }
   return module('Sermon from Matins', [
     [`${title} ${sermon.father}`, 'heading'],
-    ...(sermon.octave
-      ? [
-          [
-            `This ${sermon.kind} is for the Octave of ${sermon.octave}, the eight days for which the feast was kept.`,
-            'rubric',
-          ],
-        ]
-      : []),
+    ...(note ? [[`This ${sermon.kind} is ${note}.`, 'rubric']] : []),
     [`${spoken} ${sermon.father}.`, 'speaker'],
     ...paragraphLines(sermon.paragraphs),
     [
@@ -599,6 +660,15 @@ export function sermonModule(sermon) {
       'citation',
       breviaryUrl(sermon),
     ],
+  ]);
+}
+
+export function lifeModule(life) {
+  return module('Life of the Saint', [
+    [life.title, 'heading'],
+    [`${life.title}.`, 'speaker'],
+    ...paragraphLines(life.paragraphs),
+    ['From the Breviary', 'citation', breviaryUrl(life)],
   ]);
 }
 
@@ -672,9 +742,23 @@ export async function withAdditionalReadings(
   const poemDay =
     wants('keble') &&
     christianYearDay(date, calendarDay?.commemorations?.[0]?.name);
-  if (!wants('homilies') && !wants('sermons') && !wants('rule') && !poemDay) {
+  if (
+    !['homilies', 'sermons', 'rule', 'lives'].some((source) => wants(source)) &&
+    !poemDay
+  ) {
     return null;
   }
+  // The feast at the head of the page (see CalendarCard.vue).
+  const evening = ['evening_prayer', 'compline'].includes(office);
+  const day = calendarDay || {};
+  const listed = evening ? day.evening_commemorations : day.commemorations;
+  const forTheDay = (readings, find = readingFor) =>
+    find(
+      readings,
+      date,
+      evening ? day.primary_evening_feast : day.primary_feast,
+      (listed || []).map(({ name }) => name)
+    );
   try {
     let result = modules;
     if (wants('homilies')) {
@@ -692,17 +776,16 @@ export async function withAdditionalReadings(
     if (wants('sermons')) {
       const { default: sermons } =
         await import('../../../site/office/data/matins_sermons.json');
-      // The feast at the head of the page (see CalendarCard.vue).
-      const evening = ['evening_prayer', 'compline'].includes(office);
-      const day = calendarDay || {};
-      const listed = evening ? day.evening_commemorations : day.commemorations;
-      const sermon = sermonFor(
-        sermons,
-        date,
-        evening ? day.primary_evening_feast : day.primary_feast,
-        (listed || []).map(({ name }) => name)
-      );
+      const { default: common } =
+        await import('../../../site/office/data/common_sermons.json');
+      const sermon = forTheDay(sermons) || forTheDay(common, commonSermon);
       if (sermon) result = [...result, sermonModule(sermon)];
+    }
+    if (wants('lives')) {
+      const { default: lives } =
+        await import('../../../site/office/data/saints_lives.json');
+      const life = forTheDay(lives);
+      if (life) result = [...result, lifeModule(life)];
     }
     if (wants('rule')) {
       const { default: portions } =

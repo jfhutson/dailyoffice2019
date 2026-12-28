@@ -243,6 +243,11 @@ that can't be loaded gives way to a letter from the typefaces.
   than about half a page, so don't raise `TALLEST_EM`. The taller the block, too, the
   more of a page it can leave empty above it. On a very small screen with
   large type it still can, where a prayer's first paragraph nearly fills the page.
+- The `<img>` itself floats, with its width on it, never a box around it. The Kindle app
+  on Android sets a floated box with a picture in it alone, centered, with the text
+  below, though Kindle Previewer shows the text beside it.
+  Kindle turns the em width of such a picture into a share of the page, so it doesn't
+  grow with the size of the type.
 - Kindle moves a float that has a top margin, however small, down a whole line: give it
   padding instead. A floated letter becomes Kindle's own drop cap, three lines deep.
 - Kindle sets a versicle as two boxes, the speaker's and the words', and lines up their
@@ -441,7 +446,7 @@ See [Vite configuration](https://vite.dev/config/).
 
 ## Optional Office chant
 
-Open **Chant** on an office or canticle page. People keeps the officiant’s words visible. Officiant also shows the calls. Off restores the normal reader and is the default. The existing Psalter switch, recordings and book pointing are independent. Tap a staff to play or stop it. Playback pitch does not change the notation.
+Open **Chant** on an office or canticle page. Press **Officiant**, **People** or both to choose whose parts have notation. Psalms, canticles and other texts said together have it with either. The words of a part without notation stay visible. With neither pressed, the default, the normal reader is shown. The existing Psalter switch, recordings and book pointing are independent. Tap a staff to play or stop it. Playback pitch does not change the notation.
 
 The components in `src/chant/` derive notation and playback cues from copies of the lines already delivered to the reader. The first pitch is prolonged. Bold indicates a change, italic indicates a slur, and a dotted underline marks an optional passing note. Pitch, role, tone selection and highlighting are local preferences. The synthetic voice is a pronunciation aid. Please check stress and proper names by ear.
 
@@ -481,7 +486,7 @@ Organ partials and a formant voice are synthesized locally with Web Audio. Organ
 
 ### Choosing what to sing
 
-Open **Chant → Music → What to chant**. Choose **All off** and check the parts you want. Expand **Canticles** to select individual songs. The app keeps the text and your saved melodies. The Officiant view includes music for the leader. People can follow the leader’s words and sing their own responses. Standalone Amens have their own switch.
+Open **Chant → Music → What to chant**. Choose **All off** and check the parts you want. Expand **Canticles** to select individual songs. The app keeps the text and your saved melodies. With **Officiant** and **People** both pressed, the calls and the responses have music. With one, the other part keeps its words. Standalone Amens have their own switch.
 
 **Preces and responses** selects melodies separately. The Hopkins option follows the printed changes of pitch. The centred version is a transposition. Set playback to **As written** to hear the displayed key. The synthesized voice may use a lower octave. The plainsong adaptations use practical reciting pitches.
 

@@ -16,7 +16,8 @@ STANDARD, HOLY_DAYS, ALL = "daily-office-readings", "mass-readings-holy-days", "
 SUNDAY, MONDAY = datetime.date(2026, 12, 27), datetime.date(2026, 12, 28)
 
 
-def fake_office(lectionary, date=MONDAY, rank=4):
+def fake_office(lectionary, date=MONDAY, rank=4, saints=()):
+    primary = SimpleNamespace(rank=SimpleNamespace(precedence_rank=rank))
     return SimpleNamespace(
         settings={
             "lectionary": lectionary,
@@ -27,7 +28,13 @@ def fake_office(lectionary, date=MONDAY, rank=4):
             "display_language": "english",
         },
         office_readings=None,
-        date=SimpleNamespace(date=date, primary=SimpleNamespace(rank=SimpleNamespace(precedence_rank=rank))),
+        date=SimpleNamespace(
+            date=date,
+            primary=primary,
+            all=[primary, *saints],
+            mass_readings=["the feast's"],
+            year=SimpleNamespace(mass_year="A"),
+        ),
     )
 
 
@@ -46,6 +53,23 @@ class PrincipalLiturgyTests(SimpleTestCase):
     def test_no_choice_changes_an_ordinary_day(self):
         for lectionary in (STANDARD, HOLY_DAYS, ALL):
             self.assertFalse(ReadingModule(fake_office(lectionary, rank=7)).uses_mass_readings("mp"))
+
+    def test_lesser_saints(self):
+        def saint(name):
+            return SimpleNamespace(saint_type="MARTYR", get_mass_readings_for_year=lambda year: [name, year])
+
+        saints = saint("first"), saint("second")
+        for lectionary, office, date, rank, uses, readings in (
+            (HOLY_DAYS, "mp", MONDAY, 7, True, ["first", "A"]),
+            (ALL, "mp", MONDAY, 7, True, ["first", "A"]),
+            (ALL, "mp", MONDAY, 4, True, ["the feast's"]),  # A holy day comes before the saint.
+            (ALL, "mp", SUNDAY, 2, True, ["the feast's"]),
+            (HOLY_DAYS, "mp", SUNDAY, 2, False, ["the feast's"]),
+            (ALL, "ep", MONDAY, 7, False, ["first", "A"]),
+            (STANDARD, "mp", MONDAY, 7, False, ["first", "A"]),
+        ):
+            module = ReadingModule(fake_office(lectionary, date, rank, saints))
+            self.assertEqual((module.uses_mass_readings(office), module.mass_readings), (uses, readings))
 
     def test_psalms_and_lessons_change_together_and_only_in_the_morning(self):
         for psalms, office, date, mass in (

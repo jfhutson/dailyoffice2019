@@ -55,6 +55,7 @@ from office.additional_readings import (
     readings_at,
     rule_of_benedict_for,
     rule_source_url,
+    saints_life_for,
     sermon_for,
 )
 from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
@@ -978,11 +979,9 @@ class MPInvitatory(Module):
         return self.office.settings["morning_prayer_invitatory"] == aelfric_customary.AELFRIC
 
     def get_antiphon(self):
-        """The antiphon, or None where the Saint Aelfric Customary says the invitatory without one."""
-        if self.aelfric:
-            key = aelfric_customary.antiphon(self.office.date)
-            return self.ANTIPHONS[key] if key else None
-        return self.antiphon
+        """The day's antiphon, or the Saint Aelfric Customary's own where it is chosen and has one."""
+        key = aelfric_customary.antiphon(self.office.date) if self.aelfric else None
+        return self.ANTIPHONS[key] if key else self.antiphon
 
     def martyrs_canticle(self):
         """The Saint Aelfric Customary: the Canticle of the Martyred on the holy days of martyrs, outside Easter Week."""
@@ -1059,8 +1058,6 @@ class MPInvitatory(Module):
             canticle_heading = canticle[:3]
             canticle_body = drop_cap(canticle[3:])
             antiphon = self.get_antiphon()
-            if not antiphon:
-                return canticle_heading + canticle_body
             antiphon_lines = [Line(antiphon[first_line_field], "leader"), Line(antiphon[second_line_field])]
             return canticle_heading + antiphon_lines + canticle_body + antiphon_lines
         return drop_cap(self._ftl(filename))
@@ -1106,11 +1103,50 @@ class ReadingModule(Module):
 
     @cached_property
     def has_mass_reading(self):
-        return self.office.date.primary.rank.precedence_rank <= 4
+        return self.office.date.primary.rank.precedence_rank <= 4 or self.lesser_saint is not None
+
+    @cached_property
+    def lesser_saint(self):
+        """The first lesser saint of a day without a Sunday, holy day or other feast, or None."""
+        date = self.office.date
+        if date.primary.rank.precedence_rank <= 4:
+            return None
+        return next((c for c in date.all if getattr(c, "saint_type", None)), None)
+
+    @cached_property
+    def mass_readings(self):
+        """The Eucharist's readings of the day, or of its lesser saint: most often those of a common."""
+        date = self.office.date
+        if self.lesser_saint:
+            return self.lesser_saint.get_mass_readings_for_year(date.year.mass_year)
+        return date.mass_readings
+
+    @cached_property
+    def eucharist_1979(self):
+        """(psalm, lessons) of the 1979 book's Eucharist today, if its lectionary is chosen, or (None, [])."""
+        settings, date = self.office.settings, self.office.date
+        if not lectionary_1979.uses(settings, "mp"):
+            return None, []
+        psalm, lessons = eucharistic_lectionaries.at_morning_prayer(
+            eucharistic_lectionaries.chosen(settings),
+            self.lesser_saint or date.primary,
+            date.date,
+            settings["psalm_translation"],
+        )
+        return psalm, eucharistic_lectionaries.with_scriptures(lessons)
+
+    def get_1979_eucharist_reading(self, number, abbreviated=False):
+        lessons = self.eucharist_1979[1]
+        if number > len(lessons):
+            return []
+        lesson = lessons[number - 1]
+        if abbreviated and lesson.short_citation:
+            return self.passage_lines(lesson.short_citation, lesson.short_scripture)
+        return self.passage_lines(lesson.long_citation, lesson.long_scripture)
 
     def uses_mass_readings(self, office):
         """
-        Whether this office ("mp" or "ep") has the Sunday and Holy Day psalm and lessons today.
+        Whether this office ("mp" or "ep") has the psalm and lessons of the Sunday, holy day or lesser saint today.
 
         They are for Morning Prayer as the principal liturgy, so Evening Prayer never has them.
         """
@@ -1200,7 +1236,7 @@ class ReadingModule(Module):
             return []
         # The psalm is the Eucharist's second reading.
         number = number + 1 if number > 1 else number
-        for reading in self.office.date.mass_readings:
+        for reading in self.mass_readings:
             if reading.reading_number == number:
                 return self.get_mass_reading_lines(reading, abbreviated)
         return []
@@ -1210,6 +1246,8 @@ class ReadingModule(Module):
         abbreviated = self.office.settings["reading_length"] == "abbreviated"
         translation = self.bible_translation
         if self.uses_mass_readings(office):
+            if self.eucharist_1979[1]:
+                return self.get_1979_eucharist_reading(number, abbreviated)
             return self.get_mass_reading(number, abbreviated)
 
         if lectionary_1979.uses(self.office.settings, office):
@@ -1241,8 +1279,10 @@ class ReadingModule(Module):
         if number > len(lessons):
             return [] if number < 3 else None
         passage = lessons[number - 1].passage(self.office.settings["reading_length"] == "abbreviated")
+        return self.passage_lines(passage, self.office.readings_1979.get(passage))
+
+    def passage_lines(self, passage, scripture):
         testament = lectionary_1979.testament(passage)
-        scripture = self.office.readings_1979.get(passage)
         text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
         if text:
             selection = ReadingSelection(scripture, testament, text, translation)
@@ -1484,8 +1524,9 @@ class MPPsalms(CanticleModule, ReadingModule):
         return [Line(heading, "heading"), Line("Sixty Day Cycle", "subheading")] + psalms
 
     def mass_psalms(self):
-        mass_psalm = None
-        for reading in self.office.date.mass_readings:
+        psalm_1979 = self.eucharist_1979[0]
+        mass_psalm = psalm_1979.long_psalms if psalm_1979 else None
+        for reading in [] if psalm_1979 else self.mass_readings:
             if reading.reading_type == "psalm":
                 if reading.long_citation == "ISAIAH 12:2-6":
                     return self.get_canticle(S8(), as_psalm=True)
@@ -1709,31 +1750,52 @@ class MatinsHomily(Module):
         )
 
 
+def day_shown(office):
+    """The date, the feast shown at the head of an office, and the names of all that is kept."""
+    date = office.date
+    # The page shows these too: see primary_evening_feast in CalendarCard.vue.
+    evening = isinstance(office, (EveningPrayer, Compline))
+    feast, observances = (date.primary_evening, date.all_evening) if evening else (date.primary, date.all)
+    return date.date, feast.name, [observance.name for observance in observances]
+
+
 class MatinsSermon(Module):
     """The sermon read at Matins on the feast shown at the head of the office."""
 
     name = "Sermon from Matins"
 
     def get_lines(self):
-        date = self.office.date
-        # The page shows these too: see primary_evening_feast in CalendarCard.vue.
-        evening = isinstance(self.office, (EveningPrayer, Compline))
-        feast, observances = (date.primary_evening, date.all_evening) if evening else (date.primary, date.all)
-        sermon = sermon_for(date.date, feast.name, [observance.name for observance in observances])
+        sermon = sermon_for(*day_shown(self.office))
         if not sermon:
             return None
         title = "sermon of" if sermon["kind"] == "sermon" else "reading from"
-        octave = (
-            f"This {sermon['kind']} is for the Octave of {sermon['octave']}, the eight days for which the feast was kept."
-            if "octave" in sermon
-            else None
-        )
+        note = None
+        if "octave" in sermon:
+            note = f"for the Octave of {sermon['octave']}, the eight days for which the feast was kept"
+        elif "for" in sermon:
+            note = f"the same for {sermon['for']}"
         return (
             [Line(f"A {title.capitalize()} {sermon['father']}", "heading")]
-            + ([Line(octave, "rubric")] if octave else [])
+            + ([Line(f"This {sermon['kind']} is {note}.", "rubric")] if note else [])
             + [Line(f"A {title} {sermon['father']}.", "speaker")]
             + paragraph_lines(sermon["paragraphs"])
             + [Line(f"For {sermon['occasion']}, from the Breviary", "citation", source_url=sermon["source_url"])]
+        )
+
+
+class SaintsLife(Module):
+    """The life read at Matins of the saint shown at the head of the office."""
+
+    name = "Life of the Saint"
+
+    def get_lines(self):
+        life = saints_life_for(*day_shown(self.office))
+        if not life:
+            return None
+        return (
+            [Line(life["title"], "heading"), Line(f"{life['title']}.", "speaker")]
+            + paragraph_lines(life["paragraphs"])
+            + [Line("From the Breviary", "citation", source_url=life["source_url"])]
         )
 
 
@@ -1788,6 +1850,8 @@ def with_additional_readings(office, modules):
         ]
     if "sermons" in chosen:
         modules = modules + [MatinsSermon(office)]
+    if "lives" in chosen:
+        modules = modules + [SaintsLife(office)]
     if "rule" in chosen:
         modules = modules + [RuleOfBenedict(office)]
     if "keble" in chosen:
@@ -5608,6 +5672,7 @@ SETTING_UI_METADATA = {
             "church fathers",
             "homily",
             "sermon",
+            "saints",
             "gospel",
             "matins",
             "breviary",
@@ -5634,9 +5699,14 @@ SETTING_UI_METADATA = {
         "ui_priority": 228,
         "ui_keywords": ["benedict", "oblate", "monastic"],
     },
-    "office_hymns": {
+    "saints_lives_office": {
         "ui_category": "Readings",
         "ui_priority": 229,
+        "ui_keywords": ["saints", "lives", "legends", "biography", "matins", "breviary"],
+    },
+    "office_hymns": {
+        "ui_category": "Readings",
+        "ui_priority": 230,
         "ui_keywords": ["hymnal", "sing", "sarum", "ken", "breviary"],
     },
     "reading_audio": {

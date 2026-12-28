@@ -54,7 +54,18 @@ describe('the days given to the Android widget', () => {
     expect(Object.keys(days)).toHaveLength(62);
     expect(days['2026-12-27'].primary_feast).toBe('John');
     expect(days['2026-12-28'].primary_feast).toBe('The Holy Innocents');
-    expect(days['2026-12-28'].commemorations[0]).not.toHaveProperty('collect');
+    const [innocents, weekday] = days['2026-12-28'].commemorations.filter(
+      ({ name }) => name !== 'John'
+    );
+    expect(innocents).not.toHaveProperty('collect');
+    expect(innocents.images).toEqual([
+      {
+        url: expect.stringMatching(/^https:/),
+        artist: expect.any(String),
+        license: expect.any(String),
+      },
+    ]);
+    expect(weekday.images).toEqual([]);
 
     kept = ['2026-12-28'];
     const chosen = await widgetDays(today, get);

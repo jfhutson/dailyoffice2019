@@ -289,15 +289,29 @@ function holyDay(date) {
   return holyDayOn(label(date));
 }
 
-// The evening-only entry for the eve of the feast on that date, if any.
+// The evening-only entry for the eve of the feast on that date, if any: its
+// own, or that of every apostle and evangelist (lectionary_1979.py eve_of).
 function eveOf(dayLabel) {
   const [month, date] = dayLabel.split(' ');
   const feast = day(2001, MONTHS.indexOf(month) + 1, Number(date));
   const eve = label(addDays(feast, -1));
-  return (
-    data.holy_days.find((e) => e.day === eve && e.title.startsWith('Eve of')) ||
-    null
+  const own = data.holy_days.find(
+    (e) => e.day === eve && e.title.startsWith('Eve of')
   );
+  if (own) return own;
+  const feastTitle = holyDayOn(dayLabel)?.title || '';
+  if (!/Apostle|Evangelist/.test(feastTitle)) return null;
+  const entry = data.holy_days.find(
+    (e) => e.title === 'Eves of Apostles and Evangelists'
+  );
+  const lessons = { ...entry.lessons.evening };
+  // "Except on the Eve of St. Thomas"
+  if (dayLabel === 'Dec 21') lessons.first = lessons.altFirst;
+  return {
+    ...entry,
+    title: `Eve of ${feastTitle}`,
+    lessons: { evening: lessons },
+  };
 }
 
 /*
@@ -1528,13 +1542,19 @@ export async function psalm(number, apiUrl) {
 export async function psalmLines(citations, settings, apiUrl) {
   const traditional = settings.psalm_translation === 'traditional';
   const lines = [];
-  for (const { number, from, to } of citations) {
+  // A portion with a gap (90:1-8, 12) has its ranges of verses, and a citation.
+  for (const { number, from, to, ranges, citation } of citations) {
     const data = await psalm(number, apiUrl);
     const verses = data.verses.filter(
-      (v) => !from || (v.number >= from && v.number <= to)
+      (v) =>
+        (!from || (v.number >= from && v.number <= to)) &&
+        (!ranges || ranges.some(([a, b]) => v.number >= a && v.number <= b))
     );
     lines.push(
-      line(`Psalm ${number}${from ? `:${from}-${to}` : ''}`, 'heading'),
+      line(
+        `Psalm ${citation || `${number}${from ? `:${from}-${to}` : ''}`}`,
+        'heading'
+      ),
       line(data.latin_title, 'subheading')
     );
     for (const v of verses) {
@@ -1543,6 +1563,8 @@ export async function psalmLines(citations, settings, apiUrl) {
       // The translations number some psalms differently, so a last verse can
       // have words in only one (66:19). The server leaves it out too.
       if (!first) continue;
+      // Pointed for chant, as the server's psalms are (contemporary text only).
+      const chant = traditional ? null : v.chant;
       if (v.section_heading) {
         lines.push(
           line(v.section_heading, 'subheading', { psalm_section: true })
@@ -1552,8 +1574,12 @@ export async function psalmLines(citations, settings, apiUrl) {
         line(`${first} *`, 'leader', {
           indented: 'hangingIndent',
           preface: v.number,
+          ...(chant && { chant: chant.first_half }),
         }),
-        line(second || '', 'leader', { indented: 'indent' })
+        line(second || '', 'leader', {
+          indented: 'indent',
+          ...(chant && { chant: chant.second_half }),
+        })
       );
     }
   }

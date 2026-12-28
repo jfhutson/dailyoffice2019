@@ -152,7 +152,7 @@ const SETTINGS = [
 ];
 const CHOICES = {
   canticle_rotation: `The Seasonal Rotation as the ${LINK} keeps it: the Te Deum on Sundays, feasts, Christmastide and Maundy Thursday, and the Nunc dimittis at Evening Prayer except on weekdays of Advent, Lent, Epiphany and after Trinity`,
-  morning_prayer_invitatory: `As the ${LINK} directs: the Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, the Jubilate when Psalm 95 is appointed, the Pascha nostrum in Easter Week, the Canticle of the Martyred on the holy days of martyrs, and an antiphon only on Sundays and holy days`,
+  morning_prayer_invitatory: `As the ${LINK} directs: the Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, the Jubilate when Psalm 95 is appointed, the Pascha nostrum in Easter Week, and the Canticle of the Martyred on the holy days of martyrs`,
   great_litany_ending: `As the ${LINK} directs: the Supplication on Fridays, and on other days but Wednesday in Advent, Lent, and on Ember and Rogation Days`,
 };
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -484,6 +484,7 @@ export function fullVenite(cal) {
 
 const NOT_SAINTS = ['Holy Cross', 'Circumcision', 'Holy Name', 'Thanksgiving'];
 
+// The Customary's own antiphon, on Sundays and holy days; null on other days, which keep the usual one.
 export function antiphon(cal) {
   const name = cal.primary.name;
   const season = cal.season;
@@ -942,7 +943,7 @@ function invitatoryLines(lines, cal, settings) {
     }
   }
   const key = antiphon(cal);
-  if (!key) return [...head, ...body];
+  if (!key) return [...head, ...firstAntiphon, ...body, ...firstAntiphon];
   const words = data.antiphons[key];
   const old = traditional(settings);
   const antiphonLines = [

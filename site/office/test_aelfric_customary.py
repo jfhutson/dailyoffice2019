@@ -444,7 +444,7 @@ class LitanyAndInvitatoryTests(SimpleTestCase):
             )
         )
 
-    def test_antiphons_only_on_sundays_and_holy_days(self):
+    def test_its_own_antiphons_on_sundays_and_holy_days(self):
         cases = [
             (day(date(2027, 9, 8), "Season After Pentecost"), None),
             (day(date(2027, 12, 1), "Advent"), None),
@@ -466,6 +466,25 @@ class LitanyAndInvitatoryTests(SimpleTestCase):
         for calendar_day, key in cases:
             with self.subTest(name=calendar_day.primary.name, day=calendar_day.date):
                 self.assertEqual(aelfric_customary.antiphon(calendar_day), key)
+
+    def test_the_usual_antiphon_on_other_days(self):
+        from office.api.views.index import MPInvitatory
+
+        cases = [
+            (day(date(2027, 9, 9), "Season After Pentecost"), "earth"),  # Thursday
+            (day(date(2027, 9, 10), "Season After Pentecost"), "worship"),
+            (day(date(2027, 9, 8), "Season After Pentecost"), "mercy"),
+            (day(date(2027, 12, 1), "Advent"), "advent"),
+            (day(date(2027, 2, 24), "Lent"), "lent"),
+        ]
+        for calendar_day, key in cases:
+            with self.subTest(day=calendar_day.date):
+                settings = {"morning_prayer_invitatory": aelfric_customary.AELFRIC}
+                invitatory = module(MPInvitatory, "MorningPrayer", settings, calendar_day)
+                invitatory.office.office_readings = SimpleNamespace(mp_psalms="1")
+                invitatory.office.thirty_day_psalter_day = SimpleNamespace(mp_psalms="1")
+                antiphon = MPInvitatory.ANTIPHONS[key]["first_line"]
+                self.assertEqual([line["content"] for line in invitatory.get_lines()].count(antiphon), 2)
 
     def test_every_antiphon_the_customary_names_is_in_the_office(self):
         from office.api.views.index import MPInvitatory

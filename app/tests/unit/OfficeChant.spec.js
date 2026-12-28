@@ -106,7 +106,7 @@ describe('the office with chant on', () => {
     expect(feedbackState.toasts.at(-1).title).toBe('Chant could not be shown');
   });
 
-  it.each(['off', 'book', 'leader'])(
+  it.each(['off', 'book', 'officiant', 'leader'])(
     'keeps the intercessions after their rubric (%s)',
     async (chosen) => {
       role.value = chosen;
@@ -118,7 +118,7 @@ describe('the office with chant on', () => {
     }
   );
 
-  it.each(['off', 'book', 'leader'])(
+  it.each(['off', 'book', 'officiant', 'leader'])(
     'keeps the office hymn at its place (%s)',
     async (chosen) => {
       role.value = chosen;
