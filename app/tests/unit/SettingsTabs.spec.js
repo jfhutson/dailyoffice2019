@@ -136,6 +136,7 @@ describe('the tabs of the Settings page', () => {
       'Sign of the Cross',
       'Office Hymns',
       'family-creed at Family Prayer',
+      'Holy Days on Sundays',
     ]);
   });
 
@@ -254,12 +255,14 @@ describe('the tabs of the Settings page', () => {
     expect(titles(wrapper)).toEqual([
       'Sign of the Cross',
       'family-creed at Family Prayer',
+      'Holy Days on Sundays',
     ]);
     await show('Daily Office');
     expect(titles(wrapper)).toEqual([
       'Hours of Prayer',
       'Sign of the Cross',
       'Office Hymns',
+      'Holy Days on Sundays',
     ]);
     await tab(wrapper, 'Readings').trigger('click');
     expect(titles(wrapper)).toEqual([

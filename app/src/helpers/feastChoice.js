@@ -8,23 +8,53 @@
   they bear on (offline/urls.js), as the choice also decides what is moved to
   the days after: John kept on Sunday is not transferred to Monday. On Monday he
   is offered again: chosen there, he leaves the Sunday to be kept.
+
+  The setting Holy Days on Sundays, turned off, makes the Sunday the one kept by
+  default. A date then means the holy day, so each way has its own dates, and
+  turning the setting back finds the choices made before.
 */
+import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
 import { requestSync } from '@/offline/sync';
 import { isoDate } from '@/offline/keys';
+import { SUNDAYS_FIRST } from '@/offline/urls';
 import { toast } from '@/ui/feedback';
 
 // Not 'keptAlternates', the first name: a date saved there on a Sunday meant
 // the holy day, which is now the one kept unless the reader chooses otherwise.
 const KEY = 'keptOtherFeasts';
+const SUNDAYS_FIRST_KEY = 'keptOtherFeastsSundaysFirst';
+const SETTING_KEY = 'sundayHolyDays';
 
-export async function keptAlternates() {
+export const sundayHolyDays = reactive({ kept: true });
+
+export async function loadSundayHolyDays() {
+  sundayHolyDays.kept = (await DynamicStorage.getItem(SETTING_KEY)) !== 'off';
+}
+
+export async function setSundayHolyDays(kept) {
+  sundayHolyDays.kept = Boolean(kept);
+  await DynamicStorage.setItem(SETTING_KEY, kept ? 'on' : 'off');
+  requestSync('settings');
+}
+
+const datesKey = () => (sundayHolyDays.kept ? KEY : SUNDAYS_FIRST_KEY);
+
+async function keptDates() {
   try {
-    const dates = JSON.parse((await DynamicStorage.getItem(KEY)) || '[]');
+    const dates = JSON.parse(
+      (await DynamicStorage.getItem(datesKey())) || '[]'
+    );
     return Array.isArray(dates) ? dates : [];
   } catch {
     return [];
   }
+}
+
+// What the requests say of the reader's choices.
+export async function keptAlternates() {
+  const dates = await keptDates();
+  return sundayHolyDays.kept ? dates : [SUNDAYS_FIRST, ...dates];
 }
 
 export async function keepFeast(date, feast) {
@@ -34,11 +64,11 @@ export async function keepFeast(date, feast) {
   const monday =
     date.getDay() === 0 &&
     iso(new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1));
-  const dates = (await keptAlternates()).filter(
+  const dates = (await keptDates()).filter(
     (kept) => kept !== day && kept !== monday
   );
   if (feast === 'alternate') dates.push(day);
-  await DynamicStorage.setItem(KEY, JSON.stringify(dates.sort()));
+  await DynamicStorage.setItem(datesKey(), JSON.stringify(dates.sort()));
   requestSync('settings');
 }
 

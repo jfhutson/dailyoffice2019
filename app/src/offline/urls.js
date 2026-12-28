@@ -43,16 +43,22 @@ export function extraCollectsFor(serviceType, office, extraCollects) {
   return Array.isArray(list) ? list.join(',') : '';
 }
 
+// Among the alternates: the reader keeps Sundays, not the holy days on them,
+// unless they choose otherwise.
+export const SUNDAYS_FIRST = 'sundays';
+
 // The dates in `alternates` (helpers/feastChoice.js) that bear on these days: a
 // feast not kept moves to the days after, one moved to Monday leaves the Sunday,
-// and its eve is the day before that.
+// and its eve is the day before that. SUNDAYS_FIRST bears on every day.
 export function alternatesNear(alternates, first, last = first) {
   const from = new Date(first);
   from.setDate(from.getDate() - 7);
   const to = new Date(last);
   to.setDate(to.getDate() + 2);
   const iso = (d) => isoDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
-  return (alternates || []).filter((d) => d >= iso(from) && d <= iso(to));
+  return (alternates || []).filter(
+    (d) => d === SUNDAYS_FIRST || (d >= iso(from) && d <= iso(to))
+  );
 }
 
 function alternatesQuery(separator, alternates, first, last) {

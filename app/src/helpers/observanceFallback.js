@@ -9,10 +9,12 @@
 */
 import { keptAlternates } from '@/helpers/feastChoice';
 import { isoDate } from '@/offline/keys';
-import { dayUrl } from '@/offline/urls';
+import { SUNDAYS_FIRST, dayUrl } from '@/offline/urls';
 
 const SUNDAY_NOTE =
   'may be observed on this Sunday or transferred to the nearest following weekday';
+const ALL_SAINTS_NOTE =
+  'may be observed on this Sunday in addition to its observance on November 1st';
 const HOLY_DAY = {
   name: 'HOLY_DAY',
   formatted_name: 'Holy Day',
@@ -123,14 +125,30 @@ async function workOut(first, last, getDay, alternates) {
       rank(required[1]) === 'HOLY_DAY' &&
       rank(required[0]) !== 'PRINCIPAL_FEAST' &&
       !NO_ALTERNATE.includes(raw.season?.name);
-    // A holy day is kept on its own Sunday, unless the reader keeps the Sunday.
-    const onItsSunday =
+    // A holy day is kept on its own Sunday, unless the reader keeps the Sunday
+    // or, by the setting, all such Sundays.
+    const ownSunday =
       offers && rank(required[0]) === 'SUNDAY' && !required[1].observance_note;
+    const onItsSunday = ownSunday && !alternates.includes(SUNDAYS_FIRST);
     if (onItsSunday) required.unshift(...required.splice(1, 1));
     const primary = onItsSunday
       ? { ...required[0], observance_note: SUNDAY_NOTE }
       : required[0];
-    const alternate = offers ? { ...required[1] } : null;
+    let alternate = offers ? { ...required[1] } : null;
+    if (ownSunday && !onItsSunday) alternate.observance_note = SUNDAY_NOTE;
+    // All Saints' Sunday may be kept instead; neither is moved.
+    const allSaints =
+      required.length === 1 &&
+      rank(primary) === 'SUNDAY' &&
+      optional.find((c) => rank(c) === 'ALTERNATE_SUNDAY');
+    if (allSaints) {
+      optional = optional.filter((c) => c !== allSaints);
+      alternate = {
+        ...allSaints,
+        rank: HOLY_DAY,
+        observance_note: ALL_SAINTS_NOTE,
+      };
+    }
     const picked = alternates.includes(iso(date));
     const sundayFeast = mondayOffer;
     mondayOffer =

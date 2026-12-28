@@ -70,6 +70,7 @@ describe('the Collects, in one row', () => {
       'Office Hymns',
       'Collects',
       'Great Litany',
+      'Holy Days on Sundays',
     ]);
     expect(row('Collects').text()).toContain('Default');
     await open('Collects');
@@ -94,6 +95,7 @@ describe('the Collects, in one row', () => {
     expect(titles(wrapper)).toEqual([
       'Sign of the Cross',
       'family_collect at Family Prayer',
+      'Holy Days on Sundays',
     ]);
   });
 });

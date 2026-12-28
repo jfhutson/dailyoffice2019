@@ -55,6 +55,14 @@ const DAYS = {
   ],
   '2026-6-1': [feast('The Visitation', 'HOLY_DAY', 'May 31')],
   '2026-6-2': [feast('Tuesday', 'FERIA')],
+  '2027-11-6': [feast('Saturday', 'FERIA')],
+  '2027-11-7': [
+    feast('The Twenty-fifth Sunday', 'SUNDAY'),
+    feast("All Saints' Sunday", 'ALTERNATE_SUNDAY'),
+    feast('Willibrord', 'COMMEMORATION_ANGLICAN', 'November 7'),
+  ],
+  '2027-11-8': [feast('Monday', 'FERIA')],
+  '2027-11-9': [feast('Tuesday', 'FERIA')],
   '2027-3-27': [feast('Holy Saturday', 'PRIVILEGED_OBSERVANCE')],
   '2027-3-28': [
     feast('Easter Day', 'PRINCIPAL_FEAST'),
@@ -64,7 +72,9 @@ const DAYS = {
 };
 const calendar = (key) => ({
   date: key,
-  season: { name: key > '2027' ? 'Eastertide' : 'Christmastide' },
+  season: {
+    name: key.startsWith('2027-3') ? 'Eastertide' : 'Christmastide',
+  },
   commemorations: DAYS[key],
   evening_commemorations: DAYS[key],
 });
@@ -114,6 +124,55 @@ describe('the test site imitating transfers and their notes', () => {
     ]);
     expect(await observed('2026-6-1')).toEqual([
       ['The Visitation', 'transferred from May 31st, Trinity Sunday'],
+    ]);
+  });
+
+  it('keeps the Sunday first when the setting says so', async () => {
+    kept = ['sundays'];
+    const sunday = await observe('2026-12-27');
+    expect(names(sunday.commemorations)).toEqual([SUNDAY]);
+    expect(sunday.feast_choices).toEqual([
+      { value: 'primary', name: SUNDAY, note: '', selected: true },
+      {
+        value: 'alternate',
+        name: JOHN,
+        note: 'may be observed on this Sunday or transferred to the nearest following weekday',
+        selected: false,
+      },
+    ]);
+    const monday = await observe('2026-12-28');
+    expect(monday.primary_feast).toBe(JOHN);
+    expect(monday.feast_choices.map((c) => [c.name, c.selected])).toEqual([
+      [JOHN, true],
+      [INNOCENTS, false],
+    ]);
+    expect((await observe('2026-12-29')).primary_feast).toBe(INNOCENTS);
+
+    kept = ['sundays', '2026-12-27'];
+    expect((await observe('2026-12-27')).primary_feast).toBe(JOHN);
+    const after = await observe('2026-12-28');
+    expect(after.primary_feast).toBe(INNOCENTS);
+    expect(after.feast_choices).toEqual([]);
+  });
+
+  it("offers All Saints' Sunday instead of the Sunday", async () => {
+    const own = await observe('2027-11-7');
+    expect(names(own.commemorations)).toEqual([
+      'The Twenty-fifth Sunday',
+      'Willibrord',
+    ]);
+    expect(own.feast_choices.map((c) => [c.name, c.selected])).toEqual([
+      ['The Twenty-fifth Sunday', true],
+      ["All Saints' Sunday", false],
+    ]);
+
+    kept = ['2027-11-07'];
+    const saints = await observe('2027-11-7');
+    expect(names(saints.commemorations)).toEqual(["All Saints' Sunday"]);
+    expect(saints.commemorations[0].rank.name).toBe('HOLY_DAY');
+    expect(names((await observe('2027-11-8')).commemorations)).toEqual([
+      'Monday',
+      'Willibrord',
     ]);
   });
 

@@ -15,6 +15,7 @@ import {
   setSignOfTheCross,
   setSignOfTheCrossPlaces,
 } from '@/helpers/displayPreferences';
+import { setSundayHolyDays, sundayHolyDays } from '@/helpers/feastChoice';
 import { HOURS_SETTING, hoursState, setEightHours } from '@/helpers/hours';
 import {
   HYMN_BOOK_URL,
@@ -106,6 +107,19 @@ export const DEVICE_SETTINGS = [
       return officeHymns.music;
     },
     save: async (value) => setHymnMusic(value),
+  },
+  {
+    name: 'sunday_holy_days',
+    title: 'Holy Days on Sundays',
+    description:
+      'Keep a holy day that falls on a Sunday on that Sunday, except in Advent, Lent and Easter. When this is off, the Sunday is kept and the holy day moves to Monday. The Prayer Book allows either (page 689), and you can still choose on the day itself.',
+    services: BOTH,
+    keywords: ['feast', 'saint', 'red letter', 'transfer', 'calendar'],
+    options: [ON, OFF],
+    get active() {
+      return sundayHolyDays.kept ? 'on' : 'off';
+    },
+    save: (value) => setSundayHolyDays(value === 'on'),
   },
   {
     name: 'audio_player',
