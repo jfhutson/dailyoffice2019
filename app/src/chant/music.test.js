@@ -24,6 +24,76 @@ it('keeps the words and attaches the score to the correct speaker', () => {
   expect(people.map((x) => x.content)).toEqual(leader.map((x) => x.content));
   expect(modules[0].lines[1].score).toBeUndefined();
 });
+it('points only the officiant’s lines, and what all sing, for the officiant alone', () => {
+  const line = (line_type, content, more) => ({ line_type, content, ...more });
+  const dialogue = (call, answer) => [
+    line('leader_dialogue', call),
+    line('congregation_dialogue', answer),
+  ];
+  const office = [
+    ...modules,
+    {
+      name: 'Psalms',
+      lines: [
+        line('heading', 'Psalm 1'),
+        line('leader', 'Awake, my soul; awake, lute and harp; *', {
+          preface: 1,
+        }),
+        line('congregation', 'I myself will awaken the dawn.'),
+      ],
+    },
+    {
+      name: 'First Lesson',
+      lines: [
+        line('reader', 'The Word of the Lord.'),
+        line('congregation', 'Thanks be to God.'),
+      ],
+    },
+    {
+      name: 'Prayers',
+      lines: [
+        ...dialogue('The Lord be with you.', 'And with your spirit.'),
+        line('leader_dialogue', 'Let us pray.'),
+        line('leader', 'Lord, have mercy upon us.'),
+        line('congregation', 'Christ, have mercy upon us.'),
+        line('leader', 'Lord, have mercy upon us.'),
+        line('congregation', 'Our Father, who art in heaven,'),
+        line('congregation', 'for ever and ever.'),
+        line('congregation', 'Amen.'),
+        line('leader', 'Almighty God, hear our prayers.'),
+        line('congregation', 'Amen.'),
+      ],
+    },
+  ];
+  const rows = (role) => prepare(office, role).flatMap((m) => m.lines);
+  const alone = rows('officiant');
+  expect(alone.map((l) => l.content)).toEqual(
+    office.flatMap((m) => m.lines.map((l) => l.content))
+  );
+  const sung = (role) =>
+    rows(role)
+      .filter((l) => l.score || l.kyrieLines)
+      .map((l) => l.content);
+  expect(sung('officiant')).toEqual([
+    'O Lord, open our lips;',
+    'Awake, my soul; awake, lute and harp; *',
+    'The Word of the Lord.',
+    'The Lord be with you.',
+    'Let us pray.',
+    'Lord, have mercy upon us.',
+    'Lord, have mercy upon us.',
+    'Our Father, who art in heaven,',
+    'Amen.',
+    'Almighty God, hear our prayers.',
+  ]);
+  expect(
+    alone.filter((l) => l.kyrieLines).map((l) => l.kyrieLines[0].strain)
+  ).toEqual([0, 2]);
+  // Between them, the two parts sing every line that both together do.
+  expect(new Set([...sung('officiant'), ...sung('book')])).toEqual(
+    new Set([...sung('leader'), 'Christ, have mercy upon us.'])
+  );
+});
 it('points both halves and repeats the Simple Tone at a new psalm', () => {
   const ps = [
     {
