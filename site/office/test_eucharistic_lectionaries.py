@@ -164,12 +164,26 @@ class MorningPrayerTests(SimpleTestCase):
     def test_the_first_of_alternatives(self):
         self.assertEqual(
             self.appointed(day("Justin", "COMMEMORATION_ECUMENICAL", 6, 1, saint_type="MARTYR"), D(2027, 6, 1)),
-            ["Psalm 126", "II Esdras 2:42-48", "I Peter 3:14-18, 22", "Matthew 10:16-22"],
+            ["Psalm 124", "Jeremiah 15:15-21", "I Peter 4:12-19", "Mark 8:34-38"],
         )
         self.assertEqual(
             self.appointed(day("Andrew the Apostle", "HOLY_DAY", 11, 30), D(2026, 11, 30)),
             ["Psalm 19", "Deuteronomy 30:11-14", "Romans 10:8-18", "Matthew 4:18-22"],
         )
+
+    def test_the_sets_of_a_common_take_turns(self):
+        def used(saint_type, *dates):
+            table = eucharist.data("1979")["commons"][eucharist.COMMONS.get(saint_type, "Saint")]
+            gospels = {eucharist.passage(slots[-1][1][0]): name for name, slots in table.items()}
+            saint = day("A saint", "COMMEMORATION_ANGLICAN", saint_type=saint_type)
+            return [gospels[self.appointed(saint, date)[-1]] for date in dates]
+
+        # Three days with martyrs, one after another; then one saint through the years, a leap year among them.
+        self.assertEqual(used("MARTYR", *(D(2027, 6, n) for n in (1, 2, 3))), ["III", "I", "II"])
+        self.assertEqual(used("MARTYR", *(D(y, 6, 1) for y in range(2027, 2031))), ["III", "I", "II", "III"])
+        self.assertEqual(used("PASTOR", *(D(y, 3, 2) for y in range(2027, 2030))), ["II", "I", "II"])
+        self.assertEqual(set(used("REFORMER", *(D(y, 5, 27) for y in range(2027, 2030)))), {"I", "II", "III"})
+        self.assertEqual(len(used("MARTYR", D(2028, 2, 29))), 1)
 
     def test_the_principal_service(self):
         christmas = day("The Nativity of Our Lord Jesus Christ: Christmas Day", "PRINCIPAL_FEAST", 12, 25)
@@ -208,10 +222,10 @@ class MorningPrayerTests(SimpleTestCase):
             patch.object(ReadingModule, "passage_lines", side_effect=lambda passage, scripture: passage),
             patch.object(eucharist, "with_scriptures", side_effect=lambda lessons: lessons),
         ):
-            self.assertEqual(module.get_psalm_lines()[-1], "126")
+            self.assertEqual(module.get_psalm_lines()[-1], "124")
             self.assertEqual(
                 [module.get_lines_for_reading("mp", number) for number in (1, 2, 3)],
-                ["II Esdras 2:42-48", "I Peter 3:14-18, 22", "Matthew 10:16-22"],
+                ["Jeremiah 15:15-21", "I Peter 4:12-19", "Mark 8:34-38"],
             )
         for table in ("2019", "1928"):
             module = ReadingModule(self.office(weekday, justin, morning_evening_prayer_lectionary=table))
