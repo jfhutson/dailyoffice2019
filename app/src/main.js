@@ -10,6 +10,7 @@ import UiKit from './ui';
 import './styles/index.css';
 import { createMetaManager } from 'vue-meta';
 import { installViewportCssVars } from './helpers/viewport';
+import { installAccount } from './helpers/account';
 import { getClientId } from './helpers/clientId';
 import { identifyUser, startErrorReporting } from './helpers/errorReporting';
 import { loadDisplayPreferences } from './helpers/displayPreferences';
@@ -248,6 +249,8 @@ const bootstrap = async () => {
   installVoiceLaunch(router);
   // The office a tapped prayer reminder is for.
   installReminders(router);
+  // Sync settings for a reader who has signed in.
+  installAccount({ store });
 };
 
 // The native apps keep the cover-art splash up until the first page renders

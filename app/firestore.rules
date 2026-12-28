@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// Each reader can reach only their own settings (src/helpers/firebaseAccount.js).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /settings/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['values', 'updatedAt'])
+        && request.resource.data.values is map
+        && request.resource.data.values.size() <= 300
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}

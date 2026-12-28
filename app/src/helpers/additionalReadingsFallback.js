@@ -1,7 +1,7 @@
 /*
   TEST SITE ONLY. The Additional Readings setting (the
-  homilies of Matins, John Keble's poems and the Rule of St. Benedict), with
-  the office each of the last two is read at, is a server feature (site/office/additional_readings.py,
+  homilies and sermons of Matins, John Keble's poems and the Rule of St.
+  Benedict), with the office each of the last three is read at, is a server feature (site/office/additional_readings.py,
   office/migrations/0041_additional_readings.py), but the test site talks to
   the live server, which doesn't have it yet. Until it does, this adds the
   setting in the app and, after an office loads, the readings chosen, from the
@@ -15,6 +15,7 @@ const NAME = 'additional_readings';
 // The setting with the office each source is read at. The homilies follow a
 // Gospel lesson at any office.
 const OFFICE_SETTINGS = {
+  sermons: 'matins_sermons_office',
   keble: 'christian_year_office',
   rule: 'rule_of_benedict_office',
 };
@@ -31,6 +32,12 @@ const SOURCES = [
     'Homilies from Matins',
     'Homilies',
     `After a Gospel lesson at any office, the homily by one of the Church Fathers that was read with it at Matins, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, where there is one`,
+  ],
+  [
+    'sermons',
+    'Sermons from Matins',
+    'Sermons',
+    `At the end of an office, the sermon or other writing of one of the Church Fathers that was read at Matins on the Sunday, holy day or commemoration kept, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, where there is one`,
   ],
   [
     'keble',
@@ -56,7 +63,7 @@ function choices(count, from = SOURCES) {
 
 export const OPTIONS = [
   ['Off', 'off', 'Only the appointed lessons'],
-  ...[1, 2, 3].flatMap((count) =>
+  ...[1, 2, 3, 4].flatMap((count) =>
     choices(count).map((chosen) => [
       count === 1 ? chosen[0][1] : chosen.map((source) => source[2]).join(', '),
       chosen.map((source) => source[0]).join('-'),
@@ -104,6 +111,7 @@ export const SETTINGS = [
       'patristic',
       'church fathers',
       'homily',
+      'sermon',
       'gospel',
       'matins',
       'breviary',
@@ -114,6 +122,13 @@ export const SETTINGS = [
       'oblate',
       'monastic',
     ],
+  },
+  {
+    name: OFFICE_SETTINGS.sermons,
+    title: 'Office for the sermons from Matins',
+    description: '',
+    options: ALL_OFFICES,
+    keywords: ['sermon', 'church fathers', 'patristic', 'matins', 'breviary'],
   },
   {
     name: OFFICE_SETTINGS.keble,
@@ -166,7 +181,7 @@ export function withAdditionalReadingsSettings(available) {
         description: optionDescription,
         value,
         order: i,
-        abbreviation: 'ABCDEFGH'[i],
+        abbreviation: 'ABCDEFGHIJKLMNOP'[i],
       })),
     })
   );
@@ -249,6 +264,10 @@ export function ruleSourceUrl(title) {
   return `https://www.gutenberg.org/cache/epub/50040/pg50040-images.html#${anchor}`;
 }
 
+// As breviary_url in office/additional_readings.py.
+const breviaryUrl = ({ volume, page }) =>
+  `https://archive.org/details/romanbreviaryref0${volume}cathuoft/page/n${page}`;
+
 // As homily_on_lesson in office/additional_readings.py.
 export function homilyOnLesson(homilies, passage, year) {
   const lesson = gospelSpans(passage);
@@ -280,7 +299,7 @@ export function homilyOnLesson(homilies, passage, year) {
   return {
     ...homily,
     citation: `${homily.book} ${homily.passage}`,
-    source_url: `https://archive.org/details/romanbreviaryref0${homily.volume}cathuoft/page/n${homily.page}`,
+    source_url: breviaryUrl(homily),
   };
 }
 
@@ -393,6 +412,52 @@ export function christianYearDay(localDate, feast = '') {
     : `${ORDINALS[afterTrinity - 1]} Sunday after Trinity`;
 }
 
+const MONTHS = { 8: 'August', 9: 'September', 10: 'October', 11: 'November' };
+const daysAfter = (date, days) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+// As breviary_sunday in office/additional_readings.py.
+export function breviarySunday(date) {
+  const nearest = daysAfter(date, 3);
+  const month = MONTHS[nearest.getMonth() + 1];
+  if (date.getDay() !== 0 || !month) return null;
+  let week = Math.floor((nearest.getDate() - 1) / 7);
+  if (month === 'November' && week) {
+    const today = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+    const toAdvent = advent(date.getFullYear()).getTime() - today;
+    week = 5 - Math.floor(Math.round(toAdvent / 86400000) / 7);
+  }
+  return `${ORDINALS[week]} Sunday of ${month}`;
+}
+
+/*
+  As sermon_for in office/additional_readings.py: `feast` is the name shown at
+  the office, and `commemorations` the names listed with it.
+*/
+export function sermonFor(sermons, localDate, feast, commemorations = []) {
+  let date = localDate;
+  let shown = feast || '';
+  if (shown.startsWith('Eve of ')) {
+    date = daysAfter(date, 1);
+    shown = shown.replace('Eve of ', '');
+  }
+  let names;
+  if (/^[A-Z][a-z]+day after /.test(shown)) {
+    const january = date.getMonth() === 0 ? `January ${date.getDate()}` : '';
+    names = [...commemorations, shown, january];
+  } else if (shown.includes('Sunday after Pentecost') && breviarySunday(date)) {
+    names = [breviarySunday(date)];
+  } else {
+    // "The Fourth Sunday of Epiphany, or Septuagesima"
+    names = shown.split(', or ');
+  }
+  names = names.map((name) => name.replace(/^The /, ''));
+  const found = sermons.filter(({ days }) =>
+    names.some((name) => days.some((day) => name.startsWith(day)))
+  );
+  return found.length ? found[date.getFullYear() % found.length] : null;
+}
+
 // As rule_of_benedict_for in office/additional_readings.py.
 export function rulePortions(portions, date) {
   const year = date.getFullYear();
@@ -441,6 +506,31 @@ export function homilyModule(homily) {
     [`A homily of ${homily.father}.`, 'speaker'],
     ...homily.paragraphs.map((text) => [text, 'reader']),
     [`On ${homily.citation}, from the Breviary`, 'citation', homily.source_url],
+  ]);
+}
+
+export function sermonModule(sermon) {
+  const [title, spoken] =
+    sermon.kind === 'sermon'
+      ? ['A Sermon of', 'A sermon of']
+      : ['A Reading from', 'A reading from'];
+  return module('Sermon from Matins', [
+    [`${title} ${sermon.father}`, 'heading'],
+    ...(sermon.octave
+      ? [
+          [
+            `This ${sermon.kind} is for the Octave of ${sermon.octave}, the eight days for which the feast was kept.`,
+            'rubric',
+          ],
+        ]
+      : []),
+    [`${spoken} ${sermon.father}.`, 'speaker'],
+    ...sermon.paragraphs.map((text) => [text, 'reader']),
+    [
+      `For ${sermon.occasion}, from the Breviary`,
+      'citation',
+      breviaryUrl(sermon),
+    ],
   ]);
 }
 
@@ -512,7 +602,7 @@ export async function withAdditionalReadings(
   const poemDay =
     wants('keble') &&
     christianYearDay(date, calendarDay?.commemorations?.[0]?.name);
-  if (!wants('homilies') && !wants('rule') && !poemDay) {
+  if (!wants('homilies') && !wants('sermons') && !wants('rule') && !poemDay) {
     return null;
   }
   try {
@@ -528,6 +618,21 @@ export async function withAdditionalReadings(
         const homily = homilyOnLesson(homilies, passage, date.getFullYear());
         return homily ? [lesson, homilyModule(homily)] : [lesson];
       });
+    }
+    if (wants('sermons')) {
+      const { default: sermons } =
+        await import('../../../site/office/data/matins_sermons.json');
+      // The feast at the head of the page (see CalendarCard.vue).
+      const evening = ['evening_prayer', 'compline'].includes(office);
+      const day = calendarDay || {};
+      const listed = evening ? day.evening_commemorations : day.commemorations;
+      const sermon = sermonFor(
+        sermons,
+        date,
+        evening ? day.primary_evening_feast : day.primary_feast,
+        (listed || []).map(({ name }) => name)
+      );
+      if (sermon) result = [...result, sermonModule(sermon)];
     }
     if (wants('rule')) {
       const { default: portions } =

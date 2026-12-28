@@ -155,6 +155,7 @@ export const NESTED_SETTINGS = {
     when: 'evening_prayer',
   },
   compline_examen_confession: { within: 'daily_examen', when: 'compline' },
+  matins_sermons_office: { within: 'additional_readings', when: 'sermons' },
   christian_year_office: { within: 'additional_readings', when: 'keble' },
   rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
 };
@@ -330,6 +331,7 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'patristic',
       'church fathers',
       'homily',
+      'sermon',
       'gospel',
       'matins',
       'breviary',
@@ -340,6 +342,11 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'oblate',
       'monastic',
     ],
+  },
+  matins_sermons_office: {
+    category: 'Readings',
+    priority: 226,
+    keywords: ['sermon', 'church fathers', 'patristic', 'matins', 'breviary'],
   },
   christian_year_office: {
     category: 'Readings',
@@ -698,7 +705,7 @@ const MULTI_CHOICE_SETTINGS = {
     compline: ['compline'],
     both: ['evening_prayer', 'compline'],
   },
-  additional_readings: everyChoice(['homilies', 'keble', 'rule']),
+  additional_readings: everyChoice(['homilies', 'sermons', 'keble', 'rule']),
   // reading_length with family_readings (helpers/readingLengths.js).
   reading_lengths: everyChoice(['daily_office', 'family_prayer']),
   // mp_great_litany with ep_great_litany (helpers/combinedSettings.js).

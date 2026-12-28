@@ -103,6 +103,24 @@
         </ul>
       </section>
 
+      <section v-if="accountsAvailable()">
+        <h2>Signing In to Sync Settings</h2>
+        <p>
+          Signing in with Google is optional. If you do, the Application stores
+          the name, email address, and profile picture address of your Google
+          account, and your settings for the Application, so that your other
+          devices can use them. These settings describe how you pray, and so may
+          indicate your religious practice. They are stored with Google
+          Firebase, are used only to sync your settings, and are not used for
+          marketing.
+        </p>
+        <p>
+          Signing out stops syncing on that device. To delete your account and
+          the settings stored in it, choose “Delete account” on the
+          <router-link to="/settings">Settings</router-link> page.
+        </p>
+      </section>
+
       <section>
         <h2>Opt-Out Rights</h2>
         <p>
@@ -194,6 +212,10 @@
     <div class="divider"><Ornament glyph="v" /></div>
   </div>
 </template>
+
+<script setup>
+import { accountsAvailable } from '@/helpers/account';
+</script>
 
 <style scoped>
 .policy {

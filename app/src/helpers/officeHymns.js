@@ -30,6 +30,7 @@
   The settings are kept on this device (localStorage), like My intercessions.
 */
 import { reactive } from 'vue';
+import { notifyStorageChange } from '@/helpers/storage';
 
 import { OFFICE_HYMNS } from '@/data/officeHymns';
 import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
@@ -83,6 +84,7 @@ export function setHymnMusic(music) {
   } catch {
     // As below, the choice lasts the visit.
   }
+  notifyStorageChange(MUSIC_KEY);
 }
 
 export function setShowOfficeHymns(show) {
@@ -95,6 +97,7 @@ export function setShowOfficeHymns(show) {
   } catch {
     // Storage may be unavailable (private browsing); the choice lasts the visit.
   }
+  notifyStorageChange(STORAGE_KEY);
 }
 
 // Dates are local calendar days; times of day are ignored.

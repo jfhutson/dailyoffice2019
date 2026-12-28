@@ -3,12 +3,15 @@
 import { describe, expect, it } from 'vitest';
 import portions from '../../../site/office/data/rule_of_benedict.json';
 import homilies from '../../../site/office/data/matins_homilies.json';
+import sermons from '../../../site/office/data/matins_sermons.json';
 import {
+  breviarySunday,
   christianYearDay,
   gospelSpans,
   homilyOnLesson,
   migratedReadingsSettings,
   rulePortions,
+  sermonFor,
   withAdditionalReadings,
   withAdditionalReadingsSettings,
 } from './additionalReadingsFallback';
@@ -51,26 +54,28 @@ describe('settings', () => {
       'psalter',
       'reading_headings',
       'additional_readings',
+      'matins_sermons_office',
       'christian_year_office',
       'rule_of_benedict_office',
       'grace',
     ]);
-    expect(settings.slice(2, 5).map((s) => s.setting_string_order)).toEqual([
-      4, 5, 6,
+    expect(settings.slice(2, 6).map((s) => s.setting_string_order)).toEqual([
+      4, 5, 6, 7,
     ]);
-    for (const { options } of settings.slice(3, 5)) {
+    for (const { options } of settings.slice(3, 6)) {
       expect(options[0].value).toBe('morning_prayer');
     }
     const [, , added] = settings;
     expect(added).toMatchObject({ site: 1, setting_string_order: 4 });
-    expect(added.options.slice(0, 4).map((o) => o.value)).toEqual([
+    expect(added.options.slice(0, 5).map((o) => o.value)).toEqual([
       'off',
       'homilies',
+      'sermons',
       'keble',
       'rule',
     ]);
-    expect(new Set(added.options.map((o) => o.abbreviation)).size).toBe(8);
-    expect(added.options.at(-1).value).toBe('homilies-keble-rule');
+    expect(new Set(added.options.map((o) => o.abbreviation)).size).toBe(16);
+    expect(added.options.at(-1).value).toBe('homilies-sermons-keble-rule');
   });
 
   it("leaves the server's own setting alone", () => {
@@ -250,7 +255,104 @@ describe('homilies and poems', () => {
   });
 });
 
+describe('sermons', () => {
+  const occasion = ([year, month, day], feast, listed) =>
+    sermonFor(sermons, new Date(year, month - 1, day), feast, listed)?.occasion;
+
+  // As SermonTests in office/test_additional_readings.py.
+  it.each([
+    [[2026, 12, 27], 'John, Apostle and Evangelist', 'St. John’s Day'],
+    [
+      [2026, 12, 27],
+      'The First Sunday of Christmas',
+      'the Sunday after Christmas',
+    ],
+    [
+      [2028, 8, 6],
+      'The Ninth Sunday after Pentecost (Proper 13)',
+      'the Second Sunday of August',
+    ],
+    [
+      [2026, 8, 1],
+      'Eve of The Tenth Sunday after Pentecost (Proper 13)',
+      'the First Sunday of August',
+    ],
+    [
+      [2024, 1, 28],
+      'The Fourth Sunday of Epiphany, or Septuagesima',
+      'the Fourth Sunday after Epiphany',
+    ],
+    [
+      [2026, 5, 15],
+      'Friday after Ascension Day',
+      'the Friday after Ascension Day',
+    ],
+    [[2026, 4, 5], 'Easter Day', undefined],
+    [[2026, 1, 18], 'The Second Sunday of Epiphany', undefined],
+  ])('on %s for %s', (date, feast, expected) => {
+    expect(occasion(date, feast)).toBe(expected);
+  });
+
+  it('are for the season or a commemoration on a weekday only', () => {
+    const agnes = ['Agnes, Martyr at Rome, 304'];
+    const weekday = 'Wednesday after the Second Sunday of Epiphany';
+    expect(occasion([2026, 1, 21], weekday, agnes)).toBe('St. Agnes’s Day');
+    expect(occasion([2026, 1, 21], weekday)).toBeUndefined();
+    expect(
+      occasion([2029, 1, 21], 'The Second Sunday of Epiphany', agnes)
+    ).toBeUndefined();
+    expect(
+      occasion([2026, 1, 8], 'Thursday after the Epiphany: the Manifestation')
+    ).toBe('the third day of the Epiphany');
+  });
+
+  it.each([
+    [[2026, 7, 26], null],
+    [[2028, 7, 30], 'First Sunday of August'],
+    [[2026, 9, 27], 'Fifth Sunday of September'],
+    [[2026, 11, 8], 'Third Sunday of November'],
+    [[2028, 11, 5], 'Second Sunday of November'],
+    [[2026, 11, 22], 'Fifth Sunday of November'],
+    [[2026, 11, 29], null],
+  ])('count the Sunday %s by the month', ([year, month, day], name) => {
+    expect(breviarySunday(new Date(year, month - 1, day))).toBe(name);
+  });
+});
+
 describe('the office', () => {
+  it('has the sermon for the feast shown, with a note for an octave', async () => {
+    const sermon = async (name) =>
+      (
+        await withAdditionalReadings(
+          office('Romans 8'),
+          context(
+            { additional_readings: 'sermons', matins_sermons_office: name },
+            {
+              office: name,
+              date: new Date(2027, 0, 8),
+              calendarDay: {
+                primary_feast: 'Friday after the Epiphany: the Manifestation',
+                primary_evening_feast: 'Eve of The Epiphany',
+              },
+            }
+          )
+        )
+      ).at(-1).lines;
+    const morning = await sermon('morning_prayer');
+    expect(morning.slice(0, 3).map((l) => l.content)).toEqual([
+      'A Sermon of St. Augustine',
+      'This sermon is for the Octave of the Epiphany, the eight days for which the feast was kept.',
+      'A sermon of St. Augustine.',
+    ]);
+    expect(morning.at(-1)).toMatchObject({
+      content: 'For the third day of the Epiphany, from the Breviary',
+      source_url: expect.stringContaining('/page/n'),
+    });
+    const evening = await sermon('evening_prayer');
+    expect(evening[0].content).toBe('A Sermon of St. Leo the Great');
+    expect(evening.some((l) => l.line_type === 'rubric')).toBe(false);
+  });
+
   it('is unchanged unless a reading is chosen', async () => {
     const off = context({ additional_readings: 'off' });
     expect(

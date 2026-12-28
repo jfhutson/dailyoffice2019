@@ -51,6 +51,10 @@ jobs:
         env:
           VITE_BASE_PATH: /dailyoffice2019/
           VITE_SERVICE_WORKER: 'false'
+          # Sign-in to sync settings (app/README.md). Public values.
+          VITE_FIREBASE_API_KEY: AIzaSyD48CI_r5IvlQui1OW_Hkq_EZtL5X1BMMA
+          VITE_FIREBASE_AUTH_DOMAIN: jfhutson-c905d.firebaseapp.com
+          VITE_FIREBASE_PROJECT_ID: jfhutson-c905d
 
       - name: Remove unpublished source maps and enable SPA routes
         run: |
