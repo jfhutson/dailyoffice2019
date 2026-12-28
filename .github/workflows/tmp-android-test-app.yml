@@ -18,6 +18,11 @@ concurrency:
 
 env:
   CYPRESS_INSTALL_BINARY: 0
+  # Sign-in to sync settings (app/README.md). Public values.
+  VITE_FIREBASE_API_KEY: AIzaSyD48CI_r5IvlQui1OW_Hkq_EZtL5X1BMMA
+  VITE_FIREBASE_AUTH_DOMAIN: jfhutson-c905d.firebaseapp.com
+  VITE_FIREBASE_PROJECT_ID: jfhutson-c905d
+  VITE_FIREBASE_GOOGLE_CLIENT_ID: 856894063117-lutvl8ulltfml4rm91tsijh157d9v98g.apps.googleusercontent.com
 
 defaults:
   run:
@@ -47,7 +52,7 @@ jobs:
         working-directory: app
         run: |
           npm ci
-          npx vitest run tests/unit/reminders.spec.js SettingsPanel SettingsTabs Settings
+          npx vitest run tests/unit/reminders.spec.js tests/unit/account.spec.js tests/unit/syncedSettings.spec.js SettingsPanel SettingsTabs Settings
           npm run build
           npx cap sync android
       - name: Build the app
@@ -63,6 +68,12 @@ jobs:
           echo "Names that no other installed app may have:"
           "$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/aapt2" dump xmltree --file AndroidManifest.xml daily-office-test.apk |
             grep -E "authorities" | sort -u
+      # Google knows the app by this certificate (Firebase, Project settings).
+      - name: The signing certificate is the registered one
+        working-directory: app/android/app/build/outputs/apk/debug
+        run: |
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner" verify --print-certs daily-office-test.apk | tee certs.txt
+          grep -qi 9b9948d548c02a6230103f3668e26d7a1819ea36 certs.txt
       - uses: actions/upload-artifact@v4
         with:
           name: apk

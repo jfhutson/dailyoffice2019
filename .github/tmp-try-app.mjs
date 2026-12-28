@@ -456,6 +456,31 @@ await step('Newest features', async () => {
   note('Newest features', at.date < at.feast && at.feast < at.office, JSON.stringify(at));
 });
 
+// The emulator has no Google account, so this goes only as far as Google's window.
+await step('Google sign-in opens', async () => {
+  await open('/settings');
+  await until('the sign-in button', 60, () => [...document.querySelectorAll('.account-card button')].some((b) => /Sign in with Google/.test(b.textContent)));
+  await sleep(3000);
+  await press('Sign in with Google', '.account-card button');
+  let window = '';
+  for (let i = 0; i < 25 && !/com\.google\.android\.gms/.test(window); i += 1) {
+    await sleep(1000);
+    window = front();
+  }
+  await sleep(4000);
+  await shot('20-google-sign-in');
+  const opened = /com\.google\.android\.gms/.test(window);
+  const said = await evaluate(() => document.querySelector('.account-card')?.innerText || '').catch(() => '');
+  for (let i = 0; i < 6 && !front().includes(`${PKG}/com.dailyoffice2019.app.MainActivity`); i += 1) {
+    sh('input keyevent 4');
+    await sleep(2000);
+  }
+  await until('the button again', 30, () => [...document.querySelectorAll('.account-card button')].some((b) => /Sign in with Google/.test(b.textContent) && !b.disabled));
+  await sleep(1500);
+  await shot('21-sign-in-closed');
+  note('Google sign-in opens', opened, `in front: ${window.slice(0, 160)} | ${said.replace(/\s+/g, ' ')}`);
+});
+
 await step('Icon shortcuts', async () => {
   // The phone lists every app's; ours and the real app's are the ones that matter.
   const theirs = [...new Set(sh('dumpsys shortcut').match(/cmp=com\.dailyoffice2019\.[\w.]+\/[\w.]+/g) || [])];
