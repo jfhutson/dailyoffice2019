@@ -265,6 +265,10 @@
               </li>
             </ol>
             <p class="voice-note">
+              Made large enough, it also shows a picture of the feast or saint,
+              if there is one.
+            </p>
+            <p class="voice-note">
               On a weekday when a saint is remembered, the widget names the
               saint. To show the weekday instead, touch and hold the widget and
               choose <strong>Settings</strong>.
