@@ -52,7 +52,7 @@ export function withBiographyLinksOption(available) {
       uuid: `test-site-${VALUE}`,
       name: 'Biography links',
       description:
-        "Links to biographies in the Episcopal Church's Lesser Feasts and Fasts and A Great Cloud of Witnesses, and in other collections, where available",
+        "Links to biographies on Wikipedia, in the Episcopal Church's Lesser Feasts and Fasts and A Great Cloud of Witnesses, and in other collections, where available",
       value: VALUE,
       order: 2,
       abbreviation: 'D',
