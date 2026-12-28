@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TEMPORARY: only the test app has this, for .github/tmp-try-app.mjs. Nothing outside the app can open it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".voice.PinWidgetActivity" android:exported="false" />
+    </application>
+</manifest>

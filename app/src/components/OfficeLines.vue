@@ -95,7 +95,7 @@ import {
   guessedDropCapLines,
   serverMarksNoDropCaps,
 } from '@/helpers/dropCapFallback';
-import { hymnPlace, officeHymnFor, officeHymns } from '@/helpers/officeHymns';
+import { hymnPlace, officeHymnFor } from '@/helpers/officeHymns';
 
 // Loads only when the reader turns chant on. Until it is ready, and if it
 // can't be loaded or drawn, the ordinary office stays on the page.
@@ -136,9 +136,9 @@ const props = defineProps({
   // The office's day. When given, the reader's own intercessions are shown
   // after the office's intercessions (see helpers/intercessions.js).
   intercessionsDate: { type: Date, default: null },
-  // The office, its day, and the feast the calendar names for it ({ office,
-  // date, feast }), for the office hymn when the reader has turned hymns on.
-  // Left out where there is no office hymn.
+  // For a hymn, when the reader has chosen hymns: the office, its day, the
+  // feast the calendar names for it, and which hymns ({ office, date, feast,
+  // hymns }).
   hymnFor: { type: Object, default: null },
   // The office, as a key from OFFICES in helpers/intercessions.js, so each
   // item shows only in the offices chosen for it.
@@ -159,11 +159,12 @@ const hymnPlaceFor = computed(() => {
 });
 
 const hymn = computed(() =>
-  officeHymns.show && props.hymnFor
+  props.hymnFor
     ? officeHymnFor(
         props.hymnFor.office,
         props.hymnFor.date,
-        props.hymnFor.feast
+        props.hymnFor.feast,
+        props.hymnFor.hymns
       )
     : null
 );
@@ -238,7 +239,8 @@ const shownModules = computed(() => {
 // may be sung"), otherwise at the end of the section. Without that section
 // it ends the one before the Great Litany.
 const hymnAt = computed(() => {
-  const { after, before } = hymnPlaceFor.value;
+  const { after, before, inModule } = hymnPlaceFor.value;
+  if (inModule) return props.modules.findIndex(({ name }) => name === inModule);
   if (before) return moduleHeaded(before) - 1;
   return after ? moduleHeaded(after) : -1;
 });

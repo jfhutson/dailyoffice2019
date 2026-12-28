@@ -23,9 +23,26 @@ export function withDefaultTranslation(settings) {
   return copy;
 }
 
+/*
+  The app adds the office hymns itself (helpers/officeHymns.js). Left out of
+  the address, they change nothing already downloaded, nor the audio.
+*/
+function withoutHymns(settings) {
+  const asked = { ...settings };
+  delete asked.office_hymns;
+  if (asked.additional_readings) {
+    asked.additional_readings =
+      asked.additional_readings
+        .split('-')
+        .filter((each) => each !== 'hymns')
+        .join('-') || 'off';
+  }
+  return asked;
+}
+
 export function settingsQuery(settings) {
-  return Object.keys(settings)
-    .map((key) => key + '=' + settings[key])
+  return Object.entries(withoutHymns(settings))
+    .map(([key, value]) => key + '=' + value)
     .join('&');
 }
 

@@ -15,18 +15,23 @@ import { getClientId } from './helpers/clientId';
 import { identifyUser, startErrorReporting } from './helpers/errorReporting';
 import { loadDisplayPreferences } from './helpers/displayPreferences';
 import { loadHours } from './helpers/hours';
-import { loadSundayHolyDays } from './helpers/feastChoice';
 import { loadDiscovery } from './helpers/discovery';
 import { watchFold } from './helpers/fold';
 import { takeBookViewQuery, takePanelQuery } from './helpers/panels';
 import { installReminders } from './helpers/reminders';
-import { installVoiceLaunch, takeAutoplayQuery } from './helpers/voice';
+import { keptAlternates, loadSundayHolyDays } from './helpers/feastChoice';
+import {
+  installVoiceLaunch,
+  takeAutoplayQuery,
+  tellWidget,
+} from './helpers/voice';
 import { createGtag, event } from 'vue-gtag';
 import { FirebaseAnalytics } from '@capacitor-firebase/analytics';
 import { Capacitor } from '@capacitor/core';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { installOffline } from './offline';
 import { installCalendarCorrections } from './helpers/calendarCorrectionsFallback';
+import { installWidgetDays } from './helpers/widgetDaysFallback';
 import { installPwa } from './offline/pwa';
 
 // Stabilize viewport units on mobile browsers (notably iOS Chrome) where
@@ -249,6 +254,8 @@ const bootstrap = async () => {
   installVoiceLaunch(router);
   // The office a tapped prayer reminder is for.
   installReminders(router);
+  tellWidget(await keptAlternates());
+  installWidgetDays(); // TEST SITE ONLY (helpers/widgetDaysFallback.js).
   // Sync settings for a reader who has signed in.
   installAccount({ store });
 };

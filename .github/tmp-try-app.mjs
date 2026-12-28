@@ -551,6 +551,74 @@ await step('Reminder is set for tomorrow', async () => {
   note('Reminder is set for tomorrow', times.some((t) => t.startsWith(wanted)), `wanted ${wanted}, the phone has ${times.join(', ') || 'none'}`);
 });
 
+// The calendar widget names the feast kept by default, or the one chosen in the
+// app. December 28, 2026 has two: the Holy Innocents, and John from the Sunday.
+await step('Widget names the feast kept', async () => {
+  sh('settings put global auto_time 0');
+  sh('su 0 date 122814002026.00');
+  const screen = () => {
+    sh('uiautomator dump /sdcard/window.xml');
+    return sh('cat /sdcard/window.xml');
+  };
+  const tap = (node) => {
+    const [x1, y1, x2, y2] = node.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).slice(1).map(Number);
+    sh(`input tap ${Math.round((x1 + x2) / 2)} ${Math.round((y1 + y2) / 2)}`);
+  };
+  const title = () => {
+    const node = (screen().match(/<node[^>]*:id\/widget_title"[^>]*>/) || [])[0];
+    return node && node.match(/ text="([^"]*)"/)[1];
+  };
+  const home = async (wanted) => {
+    sh('input keyevent 3');
+    let seen = null;
+    for (let i = 0; i < 15; i += 1) {
+      await sleep(2000);
+      await uncover();
+      seen = title() || seen;
+      if (wanted.test(seen || '')) break;
+      // The widget may have been put on the next page.
+      if (!seen && i % 4 === 3) sh('input swipe 950 1200 100 1200 200');
+    }
+    return seen;
+  };
+  const start = async () => {
+    socket.close();
+    sh(`am force-stop ${PKG}`);
+    sh(`am start -W -n ${PKG}/com.dailyoffice2019.app.MainActivity`);
+    await connect();
+    await until('the start page', 90, () => document.querySelectorAll('main a, main button').length > 3);
+    await sleep(8000);
+  };
+  await start();
+  sh(`su 0 am start -n ${PKG}/com.dailyoffice2019.app.voice.PinWidgetActivity`);
+  let add = null;
+  for (let i = 0; i < 10 && !add; i += 1) {
+    await sleep(2000);
+    add = (screen().match(/<node[^>]* text="Add(?: automatically| to home screen)?"[^>]*>/i) || [])[0];
+  }
+  await shot('22-add-widget');
+  if (!add) throw new Error('the home screen never offered to add the widget');
+  tap(add);
+  await sleep(4000);
+  const byDefault = await home(/Innocents/);
+  await shot('23-widget-default');
+  const choose = async (name) => {
+    sh(`am start -W -n ${PKG}/com.dailyoffice2019.app.MainActivity`);
+    await sleep(2000);
+    await open('/day/2026/12/28/');
+    await until('the two feasts', 60, () => document.querySelectorAll('.feast-choice__option').length === 2);
+    await press(name, '.feast-choice__option');
+    await sleep(3000);
+  };
+  await choose('John');
+  const chosen = await home(/John/);
+  await shot('24-widget-chosen');
+  await choose('Innocents');
+  const back = await home(/Innocents/);
+  await shot('25-widget-back');
+  note('Widget names the feast kept', /Innocents/.test(byDefault) && /John/.test(chosen) && /Innocents/.test(back), JSON.stringify({ byDefault, chosen, back }));
+});
+
 await step('No crashes', async () => {
   const log = adb('logcat', '-d');
   fs.writeFileSync(`${out}/log.txt`, log.split('\n').filter((l) => l.includes('dailyoffice') || / (E|F) /.test(l) || /Capacitor|chromium/.test(l)).join('\n'));

@@ -1676,6 +1676,11 @@ class EPThirdReading(ReadingModule):
         return None
 
 
+def paragraph_lines(paragraphs):
+    """Lines for the paragraphs of a long reading, with a space between them."""
+    return [Line(text, "reader", extra_space_before=index > 0) for index, text in enumerate(paragraphs)]
+
+
 class MatinsHomily(Module):
     """The homily read at Matins with the lesson just read, when that lesson is from a Gospel."""
 
@@ -1699,7 +1704,7 @@ class MatinsHomily(Module):
                 Line(f"A Homily of {homily['father']}", "subheading"),
                 Line(f"A homily of {homily['father']}.", "speaker"),
             ]
-            + [Line(paragraph, "reader") for paragraph in homily["paragraphs"]]
+            + paragraph_lines(homily["paragraphs"])
             + [Line(f"On {homily['citation']}, from the Breviary", "citation", source_url=homily["source_url"])]
         )
 
@@ -1727,7 +1732,7 @@ class MatinsSermon(Module):
             [Line(f"A {title.capitalize()} {sermon['father']}", "heading")]
             + ([Line(octave, "rubric")] if octave else [])
             + [Line(f"A {title} {sermon['father']}.", "speaker")]
-            + [Line(paragraph, "reader") for paragraph in sermon["paragraphs"]]
+            + paragraph_lines(sermon["paragraphs"])
             + [Line(f"For {sermon['occasion']}, from the Breviary", "citation", source_url=sermon["source_url"])]
         )
 
@@ -1766,7 +1771,7 @@ class RuleOfBenedict(Module):
         lines = [Line("The Rule of St. Benedict", "heading")]
         for title, portions in groupby(rule_of_benedict_for(self.office.date.date), key=lambda p: p["title"]):
             lines.append(Line(title, "subheading"))
-            lines.extend(Line(paragraph, "reader") for portion in portions for paragraph in portion["paragraphs"])
+            lines.extend(paragraph_lines([text for portion in portions for text in portion["paragraphs"]]))
             lines.append(Line("Translated by Leonard J. Doyle", "citation", source_url=rule_source_url(title)))
         return lines
 
@@ -5628,6 +5633,11 @@ SETTING_UI_METADATA = {
         "ui_category": "Readings",
         "ui_priority": 228,
         "ui_keywords": ["benedict", "oblate", "monastic"],
+    },
+    "office_hymns": {
+        "ui_category": "Readings",
+        "ui_priority": 229,
+        "ui_keywords": ["hymnal", "sing", "sarum", "ken", "breviary"],
     },
     "reading_audio": {
         "ui_category": "Audio",

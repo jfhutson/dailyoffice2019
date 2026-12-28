@@ -18,12 +18,10 @@ import {
 import { setSundayHolyDays, sundayHolyDays } from '@/helpers/feastChoice';
 import { HOURS_SETTING, hoursState, setEightHours } from '@/helpers/hours';
 import {
-  HYMN_BOOK_URL,
   HYMN_MUSIC,
   TUNE_BOOK_URL,
   officeHymns,
   setHymnMusic,
-  setShowOfficeHymns,
 } from '@/helpers/officeHymns';
 import { ARGUMENTA_BOOK_URL } from '@/helpers/psalmArgumenta';
 import { DAILY_OFFICE, FAMILY_PRAYER } from '@/helpers/settingsUiMetadata';
@@ -85,21 +83,9 @@ export const DEVICE_SETTINGS = [
     },
   },
   {
-    name: 'office_hymns',
-    title: 'Office Hymns',
-    description: `Include the hymn assigned to each office by <a href="${HYMN_BOOK_URL}" target="_blank" rel="noopener noreferrer">The English Hymnal (1906)</a> where the Prayer Book allows a hymn.`,
-    services: [DAILY_OFFICE],
-    keywords: ['hymnal', 'sing', 'tune'],
-    options: [OFF, ON],
-    get active() {
-      return officeHymns.show ? 'on' : 'off';
-    },
-    save: async (value) => setShowOfficeHymns(value === 'on'),
-  },
-  {
     name: 'hymn_music',
     title: 'Hymn Music',
-    description: `The melody printed with each hymn, from <a href="${TUNE_BOOK_URL}" target="_blank" rel="noopener noreferrer">the edition with music</a>.`,
+    description: `The melody printed with each hymn, from <a href="${TUNE_BOOK_URL}" target="_blank" rel="noopener noreferrer">the edition with music</a>. The English Hymnal’s hymns have it; those of The Hymner and Bishop Ken have only words.`,
     services: [DAILY_OFFICE],
     keywords: ['sarum', 'gregorian', 'melody'],
     options: HYMN_MUSIC.map(({ value, label }) => ({ value, name: label })),

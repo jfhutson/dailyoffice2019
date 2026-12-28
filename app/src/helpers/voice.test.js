@@ -7,6 +7,19 @@ vi.mock('@capacitor/app', () => ({
   },
 }));
 
+const native = vi.hoisted(() => ({
+  platform: 'web',
+  keepFeasts: vi.fn(async () => {}),
+}));
+vi.mock('@capacitor/core', () => ({
+  Capacitor: {
+    getPlatform: () => native.platform,
+    isNativePlatform: () => native.platform !== 'web',
+    isPluginAvailable: () => true,
+  },
+  registerPlugin: () => ({ keepFeasts: native.keepFeasts }),
+}));
+
 import {
   AUTOPLAY_WINDOW_MS,
   clearAutoplayRequest,
@@ -14,6 +27,7 @@ import {
   requestAutoplay,
   takeAutoplayQuery,
   takeAutoplayRequest,
+  tellWidget,
 } from './voice';
 
 describe('pathFromLaunchUrl', () => {
@@ -95,5 +109,16 @@ describe('autoplay requests', () => {
     requestAutoplay('/', 1000);
     expect(takeAutoplayRequest('/', 1000 + AUTOPLAY_WINDOW_MS + 1)).toBe(false);
     expect(takeAutoplayRequest('/', 1000)).toBe(false);
+  });
+});
+
+describe('tellWidget', () => {
+  it('passes the feasts kept to the Android widget only', () => {
+    for (native.platform of ['web', 'ios', 'android'])
+      tellWidget(['2026-12-28']);
+    expect(native.keepFeasts).toHaveBeenCalledOnce();
+    expect(native.keepFeasts).toHaveBeenCalledWith({
+      alternates: ['2026-12-28'],
+    });
   });
 });

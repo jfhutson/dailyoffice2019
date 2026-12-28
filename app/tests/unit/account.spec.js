@@ -180,19 +180,19 @@ describe('account', () => {
   });
 
   it('syncs this site’s own settings, but never intercessions', async () => {
-    localStorage.setItem('officeHymns', 'true');
+    localStorage.setItem('officeHymnMusic', 'tune');
     localStorage.setItem('myIntercessions', '{"items":[]}');
     device.set('dailyHours', 'eight');
     await (await openApp()).signIn();
-    expect(saved('officeHymns')).toBe('true');
+    expect(saved('officeHymnMusic')).toBe('tune');
     expect(saved('dailyHours')).toBe('eight');
     expect(JSON.stringify(cloud.docs)).not.toContain('ntercessions');
-    cloud.docs.u1.officeHymns = { v: 'false', t: Date.now() };
+    cloud.docs.u1.officeHymnMusic = { v: 'chant', t: Date.now() };
     cloud.docs.u1.dailyHours = { v: 'four', t: Date.now() };
     await openApp();
     const { officeHymns } = await import('@/helpers/officeHymns');
     const { hoursState } = await import('@/helpers/hours');
-    expect(officeHymns.show).toBe(false);
+    expect(officeHymns.music).toBe('chant');
     expect(hoursState.eight).toBe(false);
     localStorage.clear();
   });

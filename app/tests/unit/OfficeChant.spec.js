@@ -7,7 +7,6 @@ import OfficeLines from '@/components/OfficeLines.vue';
 import UiKit from '@/ui';
 import { feedbackState } from '@/ui/feedback';
 import { displayState } from '@/helpers/displayPreferences';
-import { officeHymns } from '@/helpers/officeHymns';
 
 /*
   Chant (upstream pull request #343) redraws the office's lines. What the test
@@ -73,7 +72,6 @@ afterEach(() => {
   role.value = 'off';
   displayState.dropCaps = false;
   displayState.signOfTheCross = false;
-  officeHymns.show = false;
 });
 
 describe('the office with chant on', () => {
@@ -124,11 +122,10 @@ describe('the office with chant on', () => {
     'keeps the office hymn at its place (%s)',
     async (chosen) => {
       role.value = chosen;
-      officeHymns.show = true;
       const date = new Date(2026, 11, 17);
       // After its rubric in Morning Prayer
       const morning = await office({
-        hymnFor: { office: 'morning_prayer', date },
+        hymnFor: { office: 'morning_prayer', date, hymns: 'sarum' },
         modules: [
           {
             name: 'Intercessions',
@@ -146,7 +143,7 @@ describe('the office with chant on', () => {
       expect(morning.text()).toMatch(/be sung\.\s*HYMN\s*Let us pause/);
       // At the end of the Invitatory at Midday
       const midday = await office({
-        hymnFor: { office: 'midday_prayer', date },
+        hymnFor: { office: 'midday_prayer', date, hymns: 'sarum' },
         modules: [
           {
             name: 'Invitatory',

@@ -216,6 +216,18 @@ class OfficeTests(SimpleTestCase):
                     [line["content"] for line in lines if line["line_type"] == "rubric"], [note] if note else []
                 )
 
+    def test_there_is_a_space_between_paragraphs(self):
+        instance = office(date=datetime.date(2026, 2, 23), feast="The First Sunday in Advent")
+        for module in (
+            index.MatinsHomily(instance, Lesson(instance, "Luke 21:25-33")),
+            index.MatinsSermon(instance),
+            index.RuleOfBenedict(instance),
+        ):
+            spaces = [line["extra_space_before"] for line in module.json["lines"] if line["line_type"] == "reader"]
+            with self.subTest(module=module.name):
+                self.assertGreater(len(spaces), 1)
+                self.assertEqual(spaces, [False] + [True] * (len(spaces) - 1))
+
     def test_two_portions_of_one_chapter_share_its_title(self):
         lines = index.RuleOfBenedict(office(date=datetime.date(2026, 2, 23))).json["lines"]
         self.assertEqual([line["line_type"] for line in lines].count("subheading"), 1)
@@ -396,10 +408,34 @@ class SettingTests(TestCase):
     def test_it_is_off_by_default_with_an_option_for_every_choice(self):
         values = [option.value for option in self.options]
         self.assertEqual(values[:5], ["off", *readings.SOURCES])
-        self.assertEqual(len(set(values)), 16)
-        self.assertEqual(len({option.abbreviation for option in self.options}), 16)
+        self.assertEqual(len(set(values)), 32)
+        self.assertEqual(len({option.abbreviation for option in self.options}), 32)
         for value in values[1:]:
-            self.assertEqual("-".join(readings.chosen_readings({"additional_readings": value})), value)
+            chosen = readings.chosen_readings({"additional_readings": value})
+            self.assertIn(value, ("-".join(chosen), "-".join(chosen + ["hymns"])))
+
+    def test_hymns_are_a_choice_with_and_without_the_readings(self):
+        self.assertEqual(self.setting.title, "Additional Readings and Hymns")
+        hymns = [option for option in self.options if "hymns" in option.value.split("-")]
+        self.assertEqual(hymns[0].value, "hymns")
+        self.assertEqual(len(hymns), 16)
+        # Share links already made keep their letters.
+        self.assertTrue(all(option.abbreviation.islower() for option in hymns))
+        self.assertTrue(all(option.abbreviation.isupper() for option in self.options if option not in hymns))
+
+    def test_which_hymns_follows_the_offices(self):
+        hymns = Setting.objects.get(name="office_hymns")
+        last = Setting.objects.get(name="rule_of_benedict_office")
+        self.assertEqual(hymns.order, last.order + 1)
+        self.assertGreater(hymns.setting_string_order, last.setting_string_order)
+        values = list(hymns.settingoption_set.order_by("order").values_list("value", "abbreviation"))
+        self.assertEqual(values, [("sarum", "A"), ("ken", "B")])
+        for setting in Setting.objects.filter(site=hymns.site, setting_type=hymns.setting_type).exclude(pk=hymns.pk):
+            self.assertNotEqual(setting.order, hymns.order, setting.name)
+        # Its place in share links is its own.
+        self.assertEqual(
+            Setting.objects.filter(site=hymns.site, setting_string_order=hymns.setting_string_order).count(), 1
+        )
 
     def test_each_source_is_linked(self):
         for option, count in zip(self.options[1:5], (1, 1, 1, 1)):

@@ -67,7 +67,6 @@ describe('the Collects, in one row', () => {
     expect(titles(wrapper)).toEqual([
       'Hours of Prayer',
       'Sign of the Cross',
-      'Office Hymns',
       'Collects',
       'Great Litany',
       'Holy Days on Sundays',

@@ -44,6 +44,7 @@ import {
 } from '@/helpers/aelfricCustomaryFallback';
 import {
   migratedReadingsSettings,
+  takeHymnsSwitch,
   withAdditionalReadingsSettings,
 } from '@/helpers/additionalReadingsFallback';
 import { withGloriaPatriSetting } from '@/helpers/gloriaPatriFallback';
@@ -194,7 +195,10 @@ export default {
       if (customary) await this.$store.dispatch('saveSettings', customary);
       const length = migratedReadingLength(this.$store.state.settings);
       if (length) await this.$store.dispatch('saveSettings', length);
-      const readings = migratedReadingsSettings(this.$store.state.settings);
+      const readings = migratedReadingsSettings(
+        this.$store.state.settings,
+        takeHymnsSwitch()
+      );
       if (readings) await this.$store.dispatch('saveSettings', readings);
     } catch {
       this.error = network.online

@@ -17,6 +17,8 @@ import com.getcapacitor.annotation.CapacitorPlugin
  *
  * Pages open from the shortcuts' dailyoffice2019:// links, which the App plugin passes to the page
  * as appUrlOpen; this plugin has no "open" event of its own on Android.
+ *
+ * It also tells the calendar widget which feasts the reader keeps (voice.js tellWidget).
  */
 @CapacitorPlugin(name = "VoiceLaunch")
 class VoiceLaunchPlugin : Plugin() {
@@ -72,6 +74,29 @@ class VoiceLaunchPlugin : Plugin() {
             // Launchers may refuse (rate limits, work profiles); nothing the listener needs to know.
             call.resolve()
         }
+    }
+
+    @PluginMethod
+    fun keepFeasts(call: PluginCall) {
+        val alternates = call.getArray("alternates")
+        if (alternates == null) {
+            call.reject("No feasts given")
+            return
+        }
+        TodayWidget.keepFeasts(context, alternates.toList<String>())
+        call.resolve()
+    }
+
+    /** TEST SITE ONLY (app/src/helpers/widgetDaysFallback.js). */
+    @PluginMethod
+    fun showDays(call: PluginCall) {
+        val days = call.getObject("days")
+        if (days == null) {
+            call.reject("No days given")
+            return
+        }
+        TodayWidget.showDays(context, days)
+        call.resolve()
     }
 
     private fun shortLabel(office: Office): String = when (office) {

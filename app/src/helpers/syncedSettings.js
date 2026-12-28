@@ -11,17 +11,13 @@
   the Book view's layout, playback, and offline downloads. My intercessions
   never leave the device.
 */
-import {
-  MUSIC_KEY,
-  STORAGE_KEY as HYMNS_KEY,
-  reloadOfficeHymns,
-} from '@/helpers/officeHymns';
+import { MUSIC_KEY, reloadOfficeHymns } from '@/helpers/officeHymns';
 import { DynamicStorage } from '@/helpers/storage';
 
 const OFFICE_PREFIX = 'settings.';
 
 // Kept in localStorage itself (helpers/officeHymns.js), not DynamicStorage.
-const HYMN_KEYS = [HYMNS_KEY, MUSIC_KEY];
+const HYMN_KEYS = [MUSIC_KEY];
 
 export const SYNCED_KEYS = [
   ...HYMN_KEYS,

@@ -15,6 +15,7 @@
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
+import { tellWidget } from '@/helpers/voice';
 import { requestSync } from '@/offline/sync';
 import { isoDate } from '@/offline/keys';
 import { SUNDAYS_FIRST } from '@/offline/urls';
@@ -35,6 +36,7 @@ export async function loadSundayHolyDays() {
 export async function setSundayHolyDays(kept) {
   sundayHolyDays.kept = Boolean(kept);
   await DynamicStorage.setItem(SETTING_KEY, kept ? 'on' : 'off');
+  tellWidget(await keptAlternates());
   requestSync('settings');
 }
 
@@ -69,6 +71,7 @@ export async function keepFeast(date, feast) {
   );
   if (feast === 'alternate') dates.push(day);
   await DynamicStorage.setItem(datesKey(), JSON.stringify(dates.sort()));
+  tellWidget(await keptAlternates());
   requestSync('settings');
 }
 
