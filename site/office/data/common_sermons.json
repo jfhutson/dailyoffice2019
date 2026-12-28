@@ -1,0 +1,445 @@
+{
+  "saints": {
+    "bishop": {
+      "Vedanayagam Samuel Azariah": "Vedanayagam",
+      "Kentigern": "Kentigern",
+      "Wulfstan": "Wulfstan",
+      "Anskar": "Anskar",
+      "David": "David",
+      "Chad": "Chad",
+      "Felix": "Felix",
+      "Robert Machray": "Robert",
+      "Patrick": "Patrick",
+      "Cuthbert": "Cuthbert",
+      "Gregory the Illuminator": "Gregory",
+      "Charles Henry Brent": "Charles",
+      "Tikhon": "Tikhon",
+      "George Augustus Selwyn": "George",
+      "Dunstan": "Dunstan",
+      "Jackson Kemper": "Jackson",
+      "Augustine, First": "Augustine",
+      "John XXIII": "John",
+      "William Grant Broughton": "William",
+      "Thomas Ken": "Thomas",
+      "Nathan Söderblom": "Nathan",
+      "William White": "William",
+      "Charles Inglis": "Charles",
+      "Charles Chapman Grafton": "Charles",
+      "Aidan": "Aidan",
+      "Birinus": "Birinus",
+      "John Henry Hobart": "John",
+      "Ninian": "Ninian",
+      "Theodore of Tarsus": "Theodore",
+      "Remigius": "Remigius",
+      "Robert Grosseteste": "Robert",
+      "Paulinus": "Paulinus",
+      "Samuel Isaac Joseph Schereschewsky": "Samuel",
+      "Willibrord": "Willibrord",
+      "Martin, Bishop": "Martin",
+      "Consecration of Samuel Seabury": "Samuel",
+      "Hugh, Bishop": "Hugh",
+      "Channing Moore Williams": "Channing",
+      "Nicholas, Bishop": "Nicholas"
+    },
+    "martyr": {
+      "William Laud": "William",
+      "Fabian": "Fabian",
+      "Vincent": "Vincent",
+      "Charles, King": "Charles",
+      "Janani Luwum": "Janani",
+      "Thomas Cranmer": "Thomas",
+      "Alphege": "Alphege",
+      "George, Martyr": "George",
+      "Justin": "Justin",
+      "Boniface": "Boniface",
+      "Bernard Mizeki": "Bernard",
+      "Alban": "Alban",
+      "Oswald": "Oswald",
+      "Jonathan Myrick Daniels": "Jonathan",
+      "Cyprian": "Cyprian",
+      "William Tyndale": "William",
+      "Edmund": "Edmund",
+      "Clement, Bishop": "Clement",
+      "Thomas Becket": "Thomas"
+    },
+    "teacher": {
+      "Hilary of Poitiers": null,
+      "Thomas Aquinas": null,
+      "John Cassian": null,
+      "Gregory the Great": null,
+      "Cyril, Bishop": null,
+      "William Law": null,
+      "Anselm": null,
+      "Arthur Michael Ramsey": null,
+      "Athanasius": null,
+      "Gregory of Nazianzus": null,
+      "Ephrem of Edessa": null,
+      "Basil the Great": null,
+      "Evelyn Underhill": null,
+      "Sundar Singh": null,
+      "Cyril of Alexandria": null,
+      "Irenaeus": null,
+      "Macrina": null,
+      "Gregory, Bishop": null,
+      "Thomas à Kempis": null,
+      "Jeremy Taylor": null,
+      "Bernard, Abbot": null,
+      "Augustine, Bishop": null,
+      "John Chrysostom": null,
+      "Edward Bouverie Pusey": null,
+      "Lancelot Andrewes": null,
+      "Richard Hooker": null,
+      "William Temple": null,
+      "Leo the Great": null,
+      "Clive Staples Lewis": null,
+      "John of Damascus": null,
+      "Clement of Alexandria": null,
+      "Ambrose": null,
+      "Richard Baxter": null
+    },
+    "confessor": {
+      "Anthony": "Anthony",
+      "Samuel Shoemaker": "Samuel",
+      "Cornelius the Centurion": "Cornelius",
+      "Absalom Jones": "Absalom",
+      "Thomas Bray": "Thomas",
+      "Martin Luther, Reformer": "Martin",
+      "George Herbert": "George",
+      "James DeKoven": "James",
+      "John Keble": "John",
+      "John Donne": "John",
+      "Frederick Denison Maurice": "Frederick",
+      "Henry Budd": "Henry",
+      "James Lloyd Breck": "James",
+      "Martin Luther King": "Martin",
+      "William Augustus Muhlenberg": "William",
+      "Adoniram Judson": "Adoniram",
+      "Pachomius": "Pachomius",
+      "Alcuin": "Alcuin",
+      "Bede the Venerable": "Bede",
+      "John Calvin": "John",
+      "Columba": "Columba",
+      "Benedict of Nursia": "Benedict",
+      "William Reed Huntington": "William",
+      "William Wilberforce": "William",
+      "Joseph of Arimathea": "Joseph",
+      "John Mason Neale": "John",
+      "Dominic": "Dominic",
+      "Herman": "Herman",
+      "Roger Schutz": "Roger",
+      "Louis": "Louis",
+      "Allen Gardiner": "Allen",
+      "Alexander Crummell": "Alexander",
+      "Sergius": "Sergius",
+      "Wilson Carlile": "Wilson",
+      "Jerome": "Jerome",
+      "Philip, Deacon": "Philip",
+      "Edward the Confessor": "Edward",
+      "Henry Martyn": "Henry",
+      "Alfred the Great": "Alfred",
+      "Charles Simeon": "Charles",
+      "Nicholas Ferrar": "Nicholas",
+      "John Wyclif": "John"
+    },
+    "confessors": {
+      "Timothy and Titus": null,
+      "Cyril and Methodius": null,
+      "John and Charles Wesley": null,
+      "Olga and Vladimir": null,
+      "Lazarus": null,
+      "Elizabeth and Zechariah": null
+    },
+    "holy woman": {
+      "Lydia": null,
+      "Josephine Butler": null,
+      "Monica": null,
+      "Elizabeth Fry": null,
+      "Margaret, Queen": null,
+      "Elizabeth of Hungary": null
+    },
+    "virgin": {
+      "Brigid": null,
+      "Catherine of Siena": null,
+      "Julian of Norwich": null,
+      "Margaret of Antioch": null,
+      "Clare": null,
+      "Mother Teresa of Calcutta": null,
+      "Hannah More": null,
+      "Teresa of Ávila": null,
+      "Hilda": null,
+      "Cecilia": null,
+      "Catherine of Alexandria": null,
+      "Lucy": null
+    },
+    "martyrs": {
+      "Martyrs of Japan": null,
+      "Martyrs of the Sudan": null,
+      "Blandina and Her Companions": null,
+      "Martyrs of Uganda": null,
+      "Martyrs of Papua New Guinea": null,
+      "Constance and Her Companions": null,
+      "John Coleridge Patteson": null,
+      "Hugh Latimer and Nicholas Ridley": null,
+      "James Hannington": null
+    },
+    "holy women martyrs": {
+      "Perpetua and Her Companions": null
+    }
+  },
+  "sermons": [
+    {
+      "classes": [
+        "martyr"
+      ],
+      "occasion": "the common of Martyrs",
+      "for": "any martyr",
+      "eastertide": false,
+      "kind": "sermon",
+      "father": "St. Augustine",
+      "volume": 1,
+      "page": 569,
+      "paragraphs": [
+        "The illustrious day whereon the blessed Martyr N. conquered, doth this day come round to us again: and as the Church doth rejoice with him in his glory, so doth she set before us his footsteps to be followed. For if we suffer, we shall also reign with him. In his glorious battle we have two things chiefly to consider: the hardened cruelty of the tormentor, and the unconquered patience of the Martyr: the cruelty of the tormentor, that we may abhor it; the patience of the Martyr, that we may imitate it. Hear what the Psalmist saith, complaining against sin: “Fret not thyself because of the evil-doers, for they shall soon dry up like the grass.” But touching the patience which is to be shown against the evil-doers, hear the word wherewith the Apostle moveth us: Ye have need of patience, that ye may receive the promise.",
+        "So the patience of the blessed Martyr was crowned, and the unchastened spite of the tormentor is given over to everlasting torture. Christ’s glorious champion looked for this during his battle, and shrank not from prison. Like his Head, he bore reproach, underwent mocking, and feared not for scourges: and as many sufferings as for Christ’s sake he bore before he died, so many offerings did he make unto Him of himself. He had drunk in the Apostles’ word and kept it deep in him: “The sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us,” “for our light affliction which is but for a moment, worketh for us a far more exceeding and eternal weight of glory.” Being lifted up above earthly things by the love of this promise, and tasting beforehand the sweetness of the heavenly peace, he was unspeakably moved, and said with the Psalmist: “What have I in heaven, and what is there upon earth that I desire beside Thee? My flesh and my heart faileth: Thou art the God of my heart, and God is my portion for ever.”",
+        "For he considered, as far as man’s weakness is able, through this darkness, to fix the eyes of his mind upon the eternal things, what is the gladness of the city above: and being not able to tell it, he cried out wondering: “What have I in heaven?” As though he would have said: “It passeth my strength, it passeth the power of my utterance, it goeth beyond the reach of my understanding, what is that beauty, what is that glory, what is that exaltation, wherein, when He hath hidden us from the troubling of men, in the secret of His presence, our Lord Jesus Christ shall change our vile body, that it may be fashioned like unto His glorious Body?” In sight of this perfect liberty he shrank from no danger, and quailed before no suffering: and if he could have died a thousand times, he would not have thought himself to have bought it at a price high enough."
+      ]
+    },
+    {
+      "classes": [
+        "martyr"
+      ],
+      "occasion": "the common of Martyrs",
+      "for": "any martyr",
+      "eastertide": false,
+      "kind": "reading",
+      "father": "St. Ambrose",
+      "volume": 2,
+      "page": 598,
+      "paragraphs": [
+        "“Princes have persecuted me without a cause; but my heart standeth in awe of Thy word.” These are rightly the words of a martyr, who beareth unjustly the torments of the persecutors, who hath robbed no man, who hath violently oppressed no man, who hath shed the blood of no man, who hath imagined to defile the bed of no man, who is debtor to the laws in nothing, and who is punished more grievously than if he were a robber: who speaketh righteousness, and there is none that will hear: who speaketh salvation, and all men fight against him: who is able to say: “When I spoke unto them, they fought against me without a cause.” They fight against him without a cause, who can lay no sin to his charge; they fight against him as an evildoer, who is by their own acknowledgment righteous: they fight against him as a warlock, who glorieth in the name of the Lord, and who doeth all things well because he doeth all things for God’s sake.",
+        "They fight against him in vain who is accused of ungodliness among the ungodly and the unfaithful, because he teacheth Faith. Verily, him that is fought against without a cause it behoveth to be strong and patient. Wherefore then saith he: “My heart standeth in awe of Thy word?” Awe is the mark of the weak, the timid, and the fearful. But there is also a weakness unto salvation, there is a fear which is an holy fear. “O fear the Lord, all ye His Saints.” And again: “Blessed is the man that feareth the Lord.” And wherefore is he blessed? because he “delighteth greatly in His commandments.”",
+        "Think, then, how the martyr standeth between two dangers. On the one hand the wild beasts, roaring for his blood, do indeed strike terror; he heareth the hissing of the plates of white-hot metal, and seeth surging up the flames of the fiery furnace; behind him is the clanking of fetters, and beside him the executioner, stained with fresh blood; think of him there, face to face with the apparatus of death—but think again—of what thinketh he? Of the Law of God, of the everlasting fire, of the eternal flames, wherein the unbelieving shall burn for ever, of that torture whereof the agony is for ever new. And then indeed his heart faileth for fear, lest by giving way under torment here, he should give himself up to everlasting torment hereafter: then indeed he trembleth, when Faith maketh to glitter before his eyes the awful sword of the judgment to come. And in this, the faithful trembling of the true-hearted, are there not both unshaken hope of the eternal things, and awe of the things of God?"
+      ]
+    },
+    {
+      "classes": [
+        "martyrs",
+        "holy women martyrs"
+      ],
+      "occasion": "the common of many Martyrs",
+      "for": "any company of martyrs",
+      "eastertide": false,
+      "kind": "sermon",
+      "father": "St. Augustine",
+      "volume": 1,
+      "page": 585,
+      "paragraphs": [
+        "Dearly beloved brethren, as often as we keep the Feasts of the holy Martyrs, we look to obtain of the Lord, by their intercession, such good things in this life that thereby we, following them, may gain better in that which is to come. For they only do truly keep Holiday on the Feasts of the Martyrs, who follow after the Martyrs’ example. These Feasts of the Martyrs are the Martyrs’ preaching, whereby to stir us up to imitate what we are not loath to honour.",
+        "But we, who would fain rejoice with the Saints, would fain not share with them the persecution of the world. Whosoever will not take example of the holy Martyrs, as far as lieth in him, such an one cannot attain unto their blessedness. Thus preacheth the Apostle Paul, when he saith: “As ye are partakers of the sufferings, so shall ye be also of the consolation.” Yea, the Lord Himself saith in the Gospel: “If the world hate you, ye know that it hated Me before it hated you.” He will not be in the body, who will not be hated with the Head.",
+        "But some man will say: And who is he that can tread in the footsteps of the blessed Martyrs? To such an one I answer that, by the Lord’s help, we are able, if we so will, to tread in the footsteps, not of the blessed Martyrs only, but even of the same Lord Himself. Hearken, not to me, but to the same Lord, Who crieth unto all men: “Learn of Me, for I am meek and lowly in heart.” Hear also with what words the Apostle Peter warneth us: “Christ suffered for us, leaving us an example, that we should follow His steps.”"
+      ]
+    },
+    {
+      "classes": [
+        "martyrs",
+        "holy women martyrs"
+      ],
+      "occasion": "the common of many Martyrs",
+      "for": "any company of martyrs",
+      "eastertide": false,
+      "kind": "sermon",
+      "father": "St. John Chrysostom",
+      "volume": 1,
+      "page": 593,
+      "paragraphs": [
+        "Every man knoweth how, by the good Providence of God, the divers glories of His Martyrs are held in such esteem by His people, that the same His Saints in all places receive worthy honour, and before us is set, by the favour of Christ, the noble ensample of their courage: thus are we stirred up to consider, on the occasion of these Holidays, how great glory doth abide them in heaven, whose birthdays are thus kept upon earth: thereby, also, we are roused to strive to be like them, brave, godly, and true: so that, in the strength of Christ, we, like them, may wrestle with, and conquer our enemy, and, when we have gained the same victory that they gained, may with them at last be glorified in the kingdom of heaven.",
+        "For what man is there willing to share their reward, that if he do not first lay hold on their steadfastness, follow after the ensample of their faith, and imitate their brave patience, can either seek or find their glory by likeness to their lives? But whosoever doth so follow them, let him not doubt but that, though in very deed he gain not the crown of martyrdom, he is yet able by good works to make himself meet therefor. For we have a most merciful God, Which either giveth Martyrdom unto such as be willing, or, without Martyrdom, doth make them joint heirs with the Saints in the kingdom of God.",
+        "For even as afflictions unman the ungodly, so do trials harden the righteous. Even thus did the Saints strive against sin; but the work braced their muscles, and in death they were more than conquerors. Of such as run in a race, no man saith that they are strong, unless they run, and none can be crowned, unless he conquer. No soldier prevaileth against his enemy, unless he fight; or winneth the Emperor’s favour, unless he have warred. Christian! the needful arms are thine! In thy hands are the strong weapons, wherewith thou canst conquer the enemy!"
+      ]
+    },
+    {
+      "classes": [
+        "holy women martyrs"
+      ],
+      "occasion": "the common of Holy Women",
+      "for": "any woman who was a martyr",
+      "eastertide": false,
+      "kind": "sermon",
+      "father": "St. John Chrysostom",
+      "volume": 2,
+      "page": 696,
+      "paragraphs": [
+        "The commemorations which I love and welcome the most are the commemorations of the Martyrs, and, while I love and welcome them all, more especially do I do so when the wrestling set before us is the wrestling of a woman. The weaker the vessel, the stronger the grace, the greater the spoils, the clearer the victory; and that, not because the sex of the wrestler is frail, but because the enemy is now conquered by her through whom he once conquered.",
+        "By a woman he overcame, by a woman he is overcome. A woman was once his weapon; a woman is now become the instrument of his defeat; he findeth that the weak vessel cannot be broken. The first woman sinned and died; this one died rather than sin. The first, under the delusion of a lying promise, broke the law of God; this one chose rather to keep covenant with her Benefactor, than to keep this present life. What excuse for softness and sloth can men any longer hope to make? or what forgiveness, when women bear themselves so bravely and manfully, and gird themselves up so nobly for the wrestling of godliness?",
+        "She had a weak body, and a sex which is exposed to hurt; but grace came, and made nothing of these frailties. Nothing is stronger than one in whose mind the fear of God is firmly and wilfully rooted. The enemy may threaten fire, or iron, or beasts, or anything else, but such an one taketh them all for matters not worth consideration. And thus did this blessed woman do."
+      ]
+    },
+    {
+      "classes": [
+        "martyr",
+        "martyrs",
+        "holy women martyrs"
+      ],
+      "occasion": "the common of Martyrs in Eastertide",
+      "for": "any martyr in Eastertide",
+      "eastertide": true,
+      "kind": "sermon",
+      "father": "St. Ambrose",
+      "volume": 2,
+      "page": 556,
+      "paragraphs": [
+        "Dearly beloved brethren, it is very meet and right that after the gladness of Easter, which we have celebrated in the Church, we should mingle our own joy with the joy of the holy Martyrs; yea, that we should tell of the glory of the Lord’s rising again, to them that have been made partakers of the Lord’s sufferings. It truly must needs be that they which have been partakers of His sufferings, should be also of His joy. For thus saith the blessed Apostle: “As ye are partakers of the sufferings, so shall ye be also of the consolation.” And again: “If we suffer, we shall also reign with Him.” He, therefore, that endureth sorrow for Christ, must needs also have glory with Christ.",
+        "I say again, let us tell to the holy Martyrs what the grace of the Lord’s Passover is: let us tell them that, even as He hath opened the bars of His own grave, even so shall their graves also be opened: let us tell them that, even as in His dead Body the veins grew warm and quick again, even so shall their limbs, that now are cold, flush with the heat of an eternal vigour. That power which brought again our Lord from the dead will bring His Martyrs too. For as they have followed Him in His sufferings, so shall they follow Him also in His newness of life. It is written in the Psalms: “Thou hast shown Me the path of life.” This is said of the Resurrection in the Person of the Saviour, as of Him Who, after that He died, came up again from hell, and began to have that path of life which was not known before.",
+        "Before that Christ came, that path of life was not known, which none had risen from the dead to tread. But, since the Lord hath risen, it is known, and many have trodden it after the Lord. Touching them, the holy Evangelist saith: “Many bodies of the saints which slept arose with Him, and went into the holy city.” Wherefore, when the Lord riseth again and saith: “Thou hast shown Me the path of life,” we also can now say to Him: “Thou hast shown us the path of life.” For He hath shown us the path of life, Who hath shown us the way that leadeth unto life. He hath shown me the path of life, Who hath taught me faith, mercy, righteousness, and chastity: for these are the ways that lead unto life eternal."
+      ]
+    },
+    {
+      "classes": [
+        "martyr",
+        "martyrs",
+        "holy women martyrs"
+      ],
+      "occasion": "the common of Martyrs in Eastertide",
+      "for": "any martyr in Eastertide",
+      "eastertide": true,
+      "kind": "reading",
+      "father": "St. Cyprian",
+      "volume": 2,
+      "page": 563,
+      "paragraphs": [
+        "How shall I praise you, O Martyrs so brilliantly victorious? Can the voice of man’s praise add anything to the glory of your manful heart and unshaken faithfulness? Ye have borne all the hardness of the torment, and have attained unto the excellent height of glory: the tormentors have not worn you out, nay, ye rather have worn out the tormentors. When they that kill the body would give you no rest from suffering, ye suffered until ye gained the crown. And the torment waxing still more dread, waxed not to the casting down of your strong faith, but to the sooner sending God’s men home to God.",
+        "They that stood by looked in wonder at your heavenly conflict, that battle of God, that wrestling of spirit, that combat of Christ. There they saw His servants standing with voice unshaken, with spirit unbroken, strong in God’s strength, naked indeed, as to the arms of this world, but clothed on with the armour of God, and equipped with the fiery weapons of faith. There they that were tormented stood braver than they that tormented them. Their bruised and mangled bodies overcame the instruments of cruelty that bruised and mangled them. The bloody stripes, so often laid on, could not beat down the impregnable castle of their faith, even when the covering of their bowels was broken, and that which was tormented in God’s servants was no longer limbs but wounds. The blood that ran down, ran down to quench the rage of persecution, noble blood, that can put out the flames and fire of hell.",
+        "O what a spectacle was that in the eyes of the Lord! O how noble! O how mighty! O how precious in the sight of God were His soldiers’ loyalty and faithfulness! Even as it is written in the Psalms, the Holy Ghost therein at once speaking to us and warning us: “Precious in the sight of the Lord is the death of His Saints.” O what a precious death is his, who maketh purchase of life that can never die, at the price of his own blood, and seizeth on the crown, when courage hath no more left to meet! O how joyful was Christ! How gladly fought He in such servants as these,—in these how gladly did He triumph, the Keeper of their faith,—and, in the end, to them how gladly did He give that reward which no man knoweth saving he that receiveth it! He it was, Who was there when they fought,—He it was, Who raised them up to be the champions and defenders of His holy Name,—He, who gave them the strength,—He, Who nerved them. He, That by death hath once conquered for us, liveth now for ever to conquer in us."
+      ]
+    },
+    {
+      "classes": [
+        "bishop"
+      ],
+      "occasion": "the common of Bishops",
+      "for": "any bishop",
+      "kind": "sermon",
+      "father": "St. Maximus",
+      "volume": 1,
+      "page": 602,
+      "paragraphs": [
+        "It is idle to strive to add anything to the praise of our holy and most blessed Father N., whose Feast is this day kept. The beauty of his life ought not to be the subject of panegyrics, so much as the object of imitation. The Scripture saith: “A wise son is the glory of his father,” truly then will he be honoured by such as, by doing after his ensample, show themselves to be his children, for in Christ Jesus hath he begotten us through the Gospel.",
+        "Whatsoever, therefore, of virtue and grace there may be in this holy people, all the bright streams thereof do flow from him, as from a most clear fountain. By his manly chastity, by his sternly noble temperance, by the graceful courtesy which marked him, he drew all men’s love to God: and by his eminent ministry in his Bishopric he hath left behind him in his disciples, many heirs of his priesthood.",
+        "It is very meet and right that upon this day, which is made a joyful day for us because it is the day whereon our blessed Father N. passed away to heaven, I say it is very meet and right that on this day we should sing that verse of the Psalms: “The righteous shall be in everlasting remembrance.” His memory is rightly honoured among men who is at this present making glad among Angels. The word of God saith: “Judge none blessed before his death,” as though it were said, “Judge him blessed when life is ended, praise him when he is made perfect.” For there are two main reasons why it is better to praise a dead man than a living, since, if thou call him holy and worthy after his death, thou dost it when neither canst thou be corrupted by being a flatterer, nor he by being flattered."
+      ]
+    },
+    {
+      "classes": [
+        "bishop"
+      ],
+      "occasion": "the common of Bishops",
+      "for": "any bishop",
+      "kind": "sermon",
+      "father": "St. Maximus",
+      "volume": 1,
+      "page": 610,
+      "paragraphs": [
+        "Our Blessed Father N. is safe now, and we may safely praise his great deeds. He that kept such a manful hand upon the tiller of faith, hath now cast the anchor of hope in moorings of great calm, and brought his ship, heavy laden with heavenly riches and everlasting merchandise, safe into the haven where he would be. Thus fareth it now with him who never fainted, but for so long time held up ever the shield of the fear of God against all that did beset him. What was his whole life but one long fight against an enemy that never slept?",
+        "O how many blinded souls there were, that had wandered away from the path of the Truth, and were hanging from the edge of the precipice over the pit, when he gave them sight again, and opened their eyes that they might see Christ! How many deaf ears were there, stopped up with unbelief and condemnation, when he opened them to hear that voice of commandment that speaketh from heaven, and gave them that precious hearing that heareth God calling us to be forgiven, so that they obeyed, and answered! How many wounded spirits were there, to whom his tongue, persuading them and praying for them like the tongue of an angel, brought health again!",
+        "O how God wrought in him to cleanse and pardon, by discipline and exhortation, many a stricken soul, long distempered, and, as it seemed, incurably foul with sin, covered all over with virulent leprosy! How many souls there were, dwelling in living bodies, but dead, and crushed and buried under the sense of sin, whom he quickened again for God, by calling them to amendment as to light, souls dead to God, in which that great follower of his Lord killed sin by the same Lord’s life-giving death."
+      ]
+    },
+    {
+      "classes": [
+        "teacher"
+      ],
+      "occasion": "the common of Doctors of the Church",
+      "for": "any Doctor, a great teacher of the Church",
+      "kind": "reading",
+      "father": "St. Gregory the Great",
+      "volume": 1,
+      "page": 631,
+      "paragraphs": [
+        "In the Book of Job it is written that it is God “which maketh Arcturus, Orion, and Hyades.” Now if by the constellation Orion be mystically signified the spiritual constellation of the holy Martyrs, whom can we understand to be named after them under the title of the Hyades, but the Doctors of the Holy Church? When the glorious constellation of the Martyrs had set, and the light of the faith grew stronger, then appeared the constellation of the Doctors in the firmament of the Church, even in that spring-time when the winter of unbelief was past, and the Sun of truth rose higher to shine on the hearts of His faithful ones. The storms of persecution were gone, and the long nights of unbelief were over; then rose the Doctors to shine on the Church, when the springtime of belief promised her a brighter year.",
+        "It beseemeth well that the holy Doctors be figured by Hyades, for these stars are so styled from the Greek word “hyetos,” and “hyetos” signifieth rain. The Hyades are therefore named after rain, because when they rise they undoubtedly bring rain. Well, then, do we apply the name of the Hyades to those who, when they rise to shine in the firmament of the universal Church, make the rain of holy preaching to fall upon the parched ground of man’s heart. For if the word of preaching had not been as rain, then had Moses never said: “My doctrine shall drop as the rain,” nor had the Truth said by Isaiah: “I will also command the clouds that they rain no rain upon it,” nor yet these words which we have just quoted: “Therefore the rain-stars have been withholden.”",
+        "At the same time that the Hyades come bringing rain, the sun daily riseth higher in the heavens: thus do we, seeing the learning of the Doctors, and having our minds saturated with the rain of preaching, grow warmer in faith. And when the hot heavens shine fiery over her, the wet earth tendeth to harvest: thus do we, when the fire of holy learning burneth bright in our heart, tend to bring forth the fruit of good works. When, day by day, we learn more of the knowledge of heavenly things, a spring-time of inward light is opening within us, a new Sun is irradiating our mind, and, as we know Him better by the words of His Teachers, He doth daily Himself shine the more therein. As the end of the world groweth nearer, the knowledge of things heavenly will grow greater, and continue to develop with time."
+      ]
+    },
+    {
+      "classes": [
+        "confessor"
+      ],
+      "occasion": "the common of Confessors",
+      "for": "any holy man who was neither a bishop nor a martyr",
+      "kind": "sermon",
+      "father": "St. John Chrysostom",
+      "volume": 1,
+      "page": 618,
+      "paragraphs": [
+        "The blessed N., whose Feast we are this day keeping, doth justly call on our tongue to tell what great deeds he wrought. To-day did that blessed servant of God pass into that higher life, which is a life of peace, a life where there is no trouble. To-day his ship reached that harbour whereafter wreck is to be dreaded no more. He hath felt trouble and anguish of spirit for the last time. And wherefore marvel we that that place is one where the mind is vexed no more, when we remember that Paul saith, even to men living here in this life: Rejoice evermore, pray without ceasing?",
+        "Here there are sicknesses, here there are strivings, here there are untimely deaths, here there are lies, here there are jealousies, here there are troubles, here there is anger, here there are lustings, here there are pit-falls unnumbered, here there are daily cares, here one evil followeth after another, and all bring vexation. And yet Paul hath it that even here a man may rejoice evermore, if he will but raise his head above the flood of earthly things, and order his life aright. How much better shall we fare when we have passed away from all these things, and all these things are taken away from us, when we shall have no ill-health, nor disease, nor matter wherein to sin, when that hard thing, right of property, shall exist no more, whereby all unrighteousness cometh into this life, and strifes unnumbered are begotten.",
+        "In this verily do I most chiefly rejoice, for the happiness of that holy servant of God, in that, being taken away hence, and having found here no abiding city, he is become a citizen of that other city, which is the city of the living God: from the Church here he is gone, but he is come unto the Church of the first-born, which are written in heaven, he keepeth holiday with us no more, but he is passed to where he holdeth high festival with Angels. And what be that city, and that Church, and that festival above, Paul biddeth us know, saying: Ye are come unto the city of the living God, the heavenly Jerusalem, and unto the Church of the first-born which are written in heaven, and to an innumerable company of Angels."
+      ]
+    },
+    {
+      "classes": [
+        "confessor",
+        "confessors"
+      ],
+      "occasion": "the common of Confessors",
+      "for": "any holy man who was neither a bishop nor a martyr",
+      "kind": "reading",
+      "father": "St. Gregory the Great",
+      "volume": 1,
+      "page": 626,
+      "paragraphs": [
+        "The simplicity of the righteous is made a subject of derision. The wisdom of this world hideth our true feelings by artifice, and useth language to conceal our thoughts; this is the wisdom which demonstrateth the truth of falsehood, and showeth the falsehood of the truth. This kind of shrewdness the young acquire by practice, and children pay for the learning it. Those who are good at this look down upon their neighbours; those who are bad at it are humble and timid, and wonder at it in others; they regard this astuteness too, wrong though it be, with wistful admiration, under softened epithets. Unstraightforwardness is called good breeding. The principles of the world teach those who entertain them, to try and rise to distinction, and when they have attained the bubble of glory which is so soon to pass away, to feel it sweet to have at their feet them on whom they may wreak rich revenge. These principles teach a man, as long as he is strong enough, to give way to nobody else, and, if he hath no chance by force, to try and attain his object by diplomacy.",
+        "The wisdom of the righteous is the contrary of all this. They seek to avoid deception, to give their thoughts a clear expression in their words, to love the truth because it is the truth, to avoid falsehood, and rather to suffer than to inflict evil. Such are they who seek not to avenge themselves for wrong, and deem it gain to be despised for the truth’s sake. This their simplicity is made a subject of derision, for such as are wise in this world believe the purity of their virtue to be simple foolery. Whatsoever is done innocently, they consider without doubt stupid. Such works as the truth approveth are idiotic, when tried by carnal standards of wisdom. After all, what stupider thing is there in this world than to express our real thoughts in our words, to keep nothing quiet by skilful tact, to repay no injuries, to pray for them which curse us, to seek poverty, to give up property, to strive not with such as take from us, to turn the other cheek to the smiter?",
+        "“A lamp despised in the thoughts of the rich, is ready for the time appointed.” It often happeneth that one of the elect, who is on his way to be happy for ever, is crushed down here by repeated misfortunes. He reposeth in no luxury of possessions, no distinction marketh him as honourable among men, no admiring followers court him, no rich dress maketh comely his bodily appearance. Everybody seeth in him a person to be looked down upon, and his reputation is that of one unworthy of the world’s favour. And yet, that is a man who, to the eyes of the Judge Who seeth in secret, is glorious through virtue, whose life is radiant with worth. He disliketh to be honoured, and doth not refuse to meet with contempt. He bringeth abstinence to bear on his body, and his luxury is spiritual richness in love. He trieth to keep his feelings patient, and when he hath to stand up for righteousness’ sake, is glad to be despised. He feeleth from his heart for the afflicted, and the prosperity of the godly giveth him as much pleasure as if it were his own. He is careful inwardly to digest the food of the Holy Word. When he is inquired of, he doth not know how to give a double answer."
+      ]
+    },
+    {
+      "classes": [
+        "virgin"
+      ],
+      "occasion": "the common of Virgins",
+      "for": "any virgin",
+      "kind": "reading",
+      "father": "St. Ambrose",
+      "volume": 1,
+      "page": 653,
+      "paragraphs": [
+        "This day is a maiden’s Birthday. The love of virginity provoketh us to say somewhat touching maidenhood, lest, if we pass thereby, we should seem to cast a slur on that which was her chief strength. Virginity is not to be praised because it is a grace which is poured forth in Martyrs, but because it is a grace which maketh Martyrs. But what understanding of man can rightly grasp this excellency which riseth above the laws of nature herself? What natural voice can portray a thing which is supernaturally noble? It is a reflection on earth of a glory whose home is in heaven. And it is but that which we may justly look for, when we see her who hath her Husband in heaven, live a life whose model is the life of heaven.",
+        "It was maidenhood that pierced beyond the clouds, the atmosphere, the Angels, and the stars, and came upon the Word of God in the very bosom of the Father, and sucked Him into her heart. For who, that hath once found such blessedness, would leave it again? “For thy name is as ointment poured forth, therefore do the virgins love thee,” and draw thee after them. Lastly, it is not I, but the Lord by Whom it is said that they which neither marry nor are given in marriage are as the angels of God in heaven. Let no man therefore marvel that they which be married unto the Lord of angels should be likened themselves to angels.",
+        "Who would deny that this is a life which hath come down from heaven, seeing it is a life whereof it is not easy to find an example before God came down to dwell in a Body of clay? Then was it a virgin which conceived Him in her womb, and the Word was made Flesh, that Flesh might be made God. Some will say: Concerning Elias also, we find not that he shared in the lusting after a bodily coming-together. Yea; and therefore it is that he was carried up in a fiery chariot into heaven; therefore is it that he is seen with the Lord amid all the glory of the Transfiguration; therefore it is that he is to come as a Forerunner of the Lord’s coming again."
+      ]
+    },
+    {
+      "classes": [
+        "virgin"
+      ],
+      "occasion": "the common of Virgins",
+      "for": "any virgin",
+      "kind": "reading",
+      "father": "St. Cyprian",
+      "volume": 1,
+      "page": 659,
+      "paragraphs": [
+        "I am now to address myself to virgins, and as their condition is one of such glorious exaltation, I am the more behoven to be careful. This mass of consecrated virginity is the flower upon the plant of the Church. It is the charm and loveliness of spiritual grace. It is a generation of gladness. It is a work of praise and honour, untouched and uncorrupted. It is the image of God reflecting the holiness of the Lord. It is the brightest portion of the flock of Christ. It is the joy of our holy Mother the Church, and the rich blossom of her glorious fruitfulness, and every addition to the number of her virgins is an increase of her gladness. To these I speak, them I exhort, more in tenderness than in authority. Not that I, who am so worthless, and little, and feel so keenly the lowliness of mine own estate, would speak as finding any fault to reprove, but because when I feel the tenderest care, I feel the most nervous dread of any troubling by the wicked one.",
+        "This is not an unreasonable care, nor a groundless dread, which looketh to the way of salvation and keepeth the life-giving commandments of the Lord, to the end that they, who have consecrated themselves to Christ, who have turned their back for ever upon the pleasure of the flesh, who have vowed themselves God’s own in body as well as in mind, may finish the work for which so vast a reward awaiteth them; that they may desire no more to seem fair and pleasing in any eyes but those of the Lord, from Whose hand they look to receive the wage of their continence, as He Himself hath said: “All men cannot receive this saying, save they to whom it is given. For there are some eunuchs which were so born from their mother’s womb; and there are some eunuchs which were made eunuchs of men; and there be eunuchs which have made themselves eunuchs for the kingdom of heaven’s sake. He that is able to receive it, let him receive it.”",
+        "And yet again, the voice of an Angel hath proclaimed what is the reward of continence. “These are they which were not defiled with women; for they are virgins. These are they which follow the Lamb whithersoever He goeth.” Neither is it to man only that the Lord hath promised this glorious reward for virginity. He passeth not by women, but, since the woman is made out of the man, and taken and formed from him, God in His Holy Scriptures useth mostly to address Himself to the race in the form wherein He originally created it, for they are twain in one flesh, and when mankind is spoken of, womankind also is signified. But if continence be a following of Christ, and virginity have her aim in the kingdom of heaven, what concern have such with earthly finery, or with self-adorning, whereby, while they seek to please men, they offend God?"
+      ]
+    },
+    {
+      "classes": [
+        "holy woman"
+      ],
+      "occasion": "the common of Holy Women",
+      "for": "any holy woman who was neither a virgin nor a martyr",
+      "kind": "reading",
+      "father": "St. Ambrose",
+      "volume": 1,
+      "page": 665,
+      "paragraphs": [
+        "Behold the field of the Church, that the same is a fruitful field, some while smiling with the brightness of virginity, somewhile golden with the ripe harvest of widowhood, somewhile rich with the crop of marriage. These things be diverse, but they be the fruits of the same field. There are not so many choice lilies as stalks of bearded grain, ears for the harvest, and there are more places in the soil fitted once to receive seed than there are places which, when they have yielded a crop, are fitted again to be ploughed. Good, then, is widowhood, which the judgment of an Apostle hath so often commended, widowhood, which is the teacher of faith and of purity.",
+        "Therefore they who worship adultery and uncleanness in their gods made celibacy and widowhood punishable. They who lusted after abominations, taxed self-control. The pretence was the desire of fruitfulness, but the aim was to abolish virginity, the resolution of chastity. When a soldier hath served his time he layeth down his arms, leaveth his trade, and retireth him to his own lands, that as well himself may rest after the toils of life, as that the hope of rest to come may make others the more ready to undergo work. So also the aged labourer leaveth it for others to guide the handle of the plough, and withdraweth from the weariness of his younger days’ labour to essay the task of an old man’s thoughtful supervision. It is easier to prune vines, than to stamp them out, to check the first wild outburst of their vigour, and to curtail the wantonness of their young growth, so teaching, even by the example of the vineyard, that chastity, which keepeth itself within the bearing of but a few children.",
+        "Like to these is a widow, a veteran retiring to rest upon the earned rewards of her chastity, and who, albeit she layeth down the arms of wifehood, still ruleth the order of all her household; albeit she be at rest from bearing burdens, she is careful in the marriage of her youngers, and with the wisdom of age chooseth what study is the most useful, what fruit is the richest, what wedlock is the meetest. And so, if the government of the field be given more to the elder than to the younger, wherefore shouldest thou hold that a wife is more useful than a widow? But if they which persecuted the faith persecuted also widowhood, then, surely, in the eyes of them which hold the faith, must widowhood be looked upon as a reward, rather than shrunk from as a punishment."
+      ]
+    }
+  ]
+}

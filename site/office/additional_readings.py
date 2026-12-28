@@ -7,6 +7,10 @@ here, with the volume and page of its scan. References in brackets have been rem
 data/matins_sermons.json: the sermons and other writings of the Fathers read in the second nocturn of Matins, from the
 same book, with how the names of their days start in our calendar, and the feast whose octave they are for, if any.
 
+data/common_sermons.json: the sermons the book has for any martyr, bishop, virgin and so on, and the class of each saint
+in our calendar without a sermon of their own, by the title they have there or, without one that fits, by what they were.
+"N." in a sermon stands for the name after the saint's.
+
 data/saints_lives.json: the lives of the saints in our calendar read there on their days, from the same book. Those of
 the saints of Britain and Ireland, and of the Martyrs of Japan, are from its scan. They are as the book has them,
 legends included, but a few names are spelled as in our calendar (Hugh for Hew, Birinus for Brian).
@@ -145,8 +149,13 @@ def breviary_sunday(date):
 
 
 def sermon_for(date, feast, commemorations=()):
-    """The sermon read at Matins on the day shown at an office, or None when it has none."""
-    return _reading_for("matins_sermons.json", date, feast, commemorations)
+    """The sermon read at Matins on the day shown at an office, or None when it has none.
+
+    A saint without one of their own has one for any saint of the same class.
+    """
+    return _reading_for("matins_sermons.json", date, feast, commemorations) or _common_sermon(
+        date, feast, commemorations
+    )
 
 
 def saints_life_for(date, feast, commemorations=()):
@@ -154,12 +163,46 @@ def saints_life_for(date, feast, commemorations=()):
     return _reading_for("saints_lives.json", date, feast, commemorations)
 
 
+def _common_sermon(date, feast, commemorations):
+    """The sermon for any martyr, bishop and so on, where the day shown is of one, with their name put in; or None."""
+    date, names = _day_shown(date, feast, commemorations)
+    common = _load("common_sermons.json")
+    for shown in names:
+        for kind, saints in common["saints"].items():
+            for position, (start, name) in enumerate(saints.items()):
+                if not shown.startswith(start):
+                    continue
+                eastertide = 0 <= (date - easter(date.year)).days < 56
+                choices = [
+                    sermon
+                    for sermon in common["sermons"]
+                    if kind in sermon["classes"] and sermon.get("eastertide", eastertide) == eastertide
+                ]
+                # By turns, so that saints of one class do not all have the same one in a year.
+                sermon = choices[(date.year + position) % len(choices)]
+                paragraphs = [re.sub(r"\bN\.", name or "", text) for text in sermon["paragraphs"]]
+                return {**sermon, "paragraphs": paragraphs, "source_url": breviary_url(sermon)}
+    return None
+
+
 def _reading_for(name, date, feast, commemorations):
-    """The reading in a file for the day shown at an office, or None.
+    """The reading in a file for the day shown at an office, or None. Where there are several, they take turns by year."""
+    date, names = _day_shown(date, feast, commemorations)
+    choices = [
+        reading for reading in _load(name) if any(shown.startswith(day) for shown in names for day in reading["days"])
+    ]
+    if not choices:
+        return None
+    reading = choices[date.year % len(choices)]
+    return {**reading, "source_url": breviary_url(reading)}
+
+
+def _day_shown(date, feast, commemorations):
+    """The date an office is for, and the names whose readings it may have.
 
     `feast` is the name shown: a feast kept on another day, or chosen over a Sunday, brings its own reading with it, and
     "Eve of" one that of the next day. A Sunday or holy day never takes the reading of another. On an ordinary day,
-    `commemorations` are the names shown below its own. Where there are several readings, they take turns by year.
+    `commemorations` are the names shown below its own.
     """
     if feast.startswith("Eve of "):
         date += datetime.timedelta(days=1)
@@ -171,14 +214,7 @@ def _reading_for(name, date, feast, commemorations):
     else:
         # "The Fourth Sunday of Epiphany, or Septuagesima"
         names = feast.split(", or ")
-    names = [shown.removeprefix("The ") for shown in names]
-    choices = [
-        reading for reading in _load(name) if any(shown.startswith(day) for shown in names for day in reading["days"])
-    ]
-    if not choices:
-        return None
-    reading = choices[date.year % len(choices)]
-    return {**reading, "source_url": breviary_url(reading)}
+    return date, [shown.removeprefix("The ") for shown in names]
 
 
 ORDINALS = (
