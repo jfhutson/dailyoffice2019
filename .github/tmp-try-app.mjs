@@ -478,7 +478,8 @@ await step('Google sign-in opens', async () => {
   await until('the button again', 30, () => [...document.querySelectorAll('.account-card button')].some((b) => /Sign in with Google/.test(b.textContent) && !b.disabled));
   await sleep(1500);
   await shot('21-sign-in-closed');
-  note('Google sign-in opens', opened, `in front: ${window.slice(0, 160)} | ${said.replace(/\s+/g, ' ')}`);
+  const complaint = await evaluate(() => document.querySelector('.account-card').ownerDocument.body.innerText.match(/That didn.t work|couldn.t sign you in/)?.[0] || '');
+  note('Google sign-in opens', opened && !complaint, `${complaint} in front: ${window.slice(0, 160)} | ${said.replace(/\s+/g, ' ')}`);
 });
 
 await step('Icon shortcuts', async () => {
@@ -553,7 +554,10 @@ await step('Reminder is set for tomorrow', async () => {
 await step('No crashes', async () => {
   const log = adb('logcat', '-d');
   fs.writeFileSync(`${out}/log.txt`, log.split('\n').filter((l) => l.includes('dailyoffice') || / (E|F) /.test(l) || /Capacitor|chromium/.test(l)).join('\n'));
-  const crashes = log.split('\n').filter((l) => (l.includes(PKG) && /ANR in |Process: /.test(l)) || /[Rr]enderer.*crash/.test(l));
+  // Google's sign-in window logs its own page's end as a crash: only our app's count.
+  const ours = new Set([...log.matchAll(new RegExp(`Start proc (\\d+):${PKG.replace(/\./g, '\\.')}/`, 'g'))].map((m) => m[1]));
+  if (!ours.size) throw new Error('the log does not show the app starting');
+  const crashes = log.split('\n').filter((l) => (l.includes(PKG) && /ANR in |Process: /.test(l)) || (/[Rr]enderer.*crash/.test(l) && ours.has(l.trim().split(/\s+/)[2])));
   note('No crashes', !crashes.length, crashes.slice(0, 3).join(' | '));
 });
 
