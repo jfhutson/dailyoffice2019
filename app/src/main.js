@@ -16,7 +16,12 @@ import { loadDisplayPreferences } from './helpers/displayPreferences';
 import { loadDiscovery } from './helpers/discovery';
 import { watchFold } from './helpers/fold';
 import { takeBookViewQuery, takePanelQuery } from './helpers/panels';
-import { installVoiceLaunch, takeAutoplayQuery } from './helpers/voice';
+import { keptAlternates } from './helpers/feastChoice';
+import {
+  installVoiceLaunch,
+  takeAutoplayQuery,
+  tellWidget,
+} from './helpers/voice';
 import { createGtag, event } from 'vue-gtag';
 import { FirebaseAnalytics } from '@capacitor-firebase/analytics';
 import { Capacitor } from '@capacitor/core';
@@ -237,6 +242,7 @@ const bootstrap = async () => {
   app.mount('#app');
   // Pages that voice assistants and shortcuts open the app at.
   installVoiceLaunch(router);
+  tellWidget(await keptAlternates());
 };
 
 // The native apps keep the cover-art splash up until the first page renders

@@ -10,6 +10,7 @@
   is offered again: chosen there, he leaves the Sunday to be kept.
 */
 import { DynamicStorage } from '@/helpers/storage';
+import { tellWidget } from '@/helpers/voice';
 import { requestSync } from '@/offline/sync';
 import { isoDate } from '@/offline/keys';
 import { toast } from '@/ui/feedback';
@@ -39,6 +40,7 @@ export async function keepFeast(date, feast) {
   );
   if (feast === 'alternate') dates.push(day);
   await DynamicStorage.setItem(KEY, JSON.stringify(dates.sort()));
+  tellWidget(dates);
   requestSync('settings');
 }
 
