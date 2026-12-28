@@ -814,11 +814,9 @@ class MPInvitatory(Module):
         return self.office.settings["morning_prayer_invitatory"] == aelfric_customary.AELFRIC
 
     def get_antiphon(self):
-        """The antiphon, or None where the Saint Aelfric Customary says the invitatory without one."""
-        if self.aelfric:
-            key = aelfric_customary.antiphon(self.office.date)
-            return self.ANTIPHONS[key] if key else None
-        return self.antiphon
+        """The day's antiphon, or the Saint Aelfric Customary's own where it is chosen and has one."""
+        key = aelfric_customary.antiphon(self.office.date) if self.aelfric else None
+        return self.ANTIPHONS[key] if key else self.antiphon
 
     def martyrs_canticle(self):
         """The Saint Aelfric Customary: the Canticle of the Martyred on the holy days of martyrs, outside Easter Week."""
@@ -884,8 +882,6 @@ class MPInvitatory(Module):
             canticle_heading = canticle[:3]
             canticle_body = canticle[3:]
             antiphon = self.get_antiphon()
-            if not antiphon:
-                return canticle_heading + canticle_body
             antiphon_lines = [Line(antiphon[first_line_field], "leader"), Line(antiphon[second_line_field])]
             return canticle_heading + antiphon_lines + canticle_body + antiphon_lines
         return self._ftl(filename)

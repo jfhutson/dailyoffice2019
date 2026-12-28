@@ -298,8 +298,7 @@ INVITATORY_ROTATIONS = [
     {
         "key": "aelfric",
         "name": "Saint Aelfric Customary",
-        "description": "The Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays, and an "
-        "antiphon only on Sundays and holy days.",
+        "description": "The Venite, with its last verses in Advent and Lent, on Ember Days and on Fridays.",
         "appointments": [
             {"when": "Easter Week", "canticles": ["pascha-nostrum"]},
             {"when": "Holy days of martyrs", "canticles": ["canticle-of-the-martyred"]},
