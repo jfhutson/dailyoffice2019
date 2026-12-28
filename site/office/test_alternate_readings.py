@@ -228,11 +228,11 @@ class AlternateReadingTests(TestCase):
                 patch("office.api.views.index.alternate_first_lesson") as alternate,
             ):
                 self.assertEqual(module.get_lines_for_reading("mp", 1), ["mass"])
-                mass.assert_called_once_with(1)
+                mass.assert_called_once_with(1, False)
                 alternate.assert_not_called()
             self.settings["reading_length"] = "abbreviated"
-            with patch.object(module, "abbreviated_mass_reading", return_value=["short mass"]):
-                self.assertEqual(module.get_lines_for_reading("ep", 1), ["short mass"])
+            with patch.object(module, "get_mass_reading", return_value=["short mass"]):
+                self.assertEqual(module.get_lines_for_reading("mp", 1), ["short mass"])
             self.settings["reading_length"] = "full"
 
     @patch.object(GenericDailyOfficeSerializer, "reading_voice", return_value=None)

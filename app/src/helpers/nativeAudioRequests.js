@@ -20,6 +20,7 @@
   helpers the pages use (offline/urls.js), so they can't drift apart.
 */
 import { Capacitor } from '@capacitor/core';
+import { HOLY_DAYS } from './principalLiturgyFallback';
 import { DynamicStorage } from './storage';
 import {
   DAILY_OFFICES,
@@ -78,6 +79,16 @@ export async function nativeAudioRequests(
           extraCollects: chosenCollects,
         }) + '&include_audio_links=true'
       );
+      // TEST SITE ONLY (helpers/principalLiturgyFallback.js): one address
+      // serves every day, so only the server can tell a Sunday.
+      if (
+        settings?.lectionary === HOLY_DAYS &&
+        `${serviceType}/${office}` === 'office/morning_prayer'
+      ) {
+        offices[`${serviceType}/${office}`] = offices[
+          `${serviceType}/${office}`
+        ].replace('lectionary=mass-readings&', `lectionary=${HOLY_DAYS}&`);
+      }
     }
   }
 

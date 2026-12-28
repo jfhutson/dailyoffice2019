@@ -202,6 +202,9 @@ export function settingServices(setting) {
     : [setting.site_name].filter(Boolean);
 }
 
+// Settings that change only one office, shown in place of the Daily Office.
+const ONE_OFFICE = { lectionary: 'Morning Prayer' };
+
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
     category: 'Language',
@@ -630,6 +633,7 @@ export function createNormalizedApiSetting(setting, persist) {
     ...setting,
     title: familyOnly ? `${setting.title} at ${FAMILY_PRAYER}` : setting.title,
     services,
+    usedIn: ONE_OFFICE[setting.name] || services.join(' and '),
   };
 }
 

@@ -5,6 +5,7 @@
   their addresses here.
 */
 
+import { withLectionaryOf } from '@/helpers/principalLiturgyFallback';
 import { isoDate } from './keys';
 
 export function apiUrl(path) {
@@ -67,11 +68,16 @@ export function officeUrl({
   extraCollects,
   alternates,
 }) {
+  // TEST SITE ONLY (helpers/principalLiturgyFallback.js).
+  const asked =
+    serviceType === 'office'
+      ? withLectionaryOf(settings, office, date)
+      : settings;
   return (
     apiUrl(`${serviceType}/${office}/`) +
     apiDate(date) +
     '?' +
-    settingsQuery(withDefaultTranslation(settings)) +
+    settingsQuery(withDefaultTranslation(asked)) +
     '&extra_collects=' +
     extraCollectsFor(serviceType, office, extraCollects) +
     alternatesQuery('&', alternates, date)
