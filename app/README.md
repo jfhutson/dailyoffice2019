@@ -128,7 +128,7 @@ All route changes in the native apps automatically log detailed `screen_view` ev
 
 ## Signing in to sync settings
 
-On the web, readers can sign in with Google so their settings follow them to other devices
+On the web and in the Android app, readers can sign in with Google so their settings follow them to other devices
 (`src/helpers/account.js`). It needs a Firebase project; without one, the app doesn't offer it. The free Spark plan
 is enough, and needs no card.
 
@@ -143,9 +143,15 @@ is enough, and needs no card.
    VITE_FIREBASE_AUTH_DOMAIN=
    VITE_FIREBASE_PROJECT_ID=
    ```
+6. For the Android app, add an Android app to the project (Project settings > Your apps) with its application ID and
+   the SHA-1 of the certificate that signs it (for Google Play, both the app signing key and the upload key). Nothing
+   needs to be downloaded. Build with the web client ID, from Authentication > Sign-in method > Google >
+   Web SDK configuration, as `VITE_FIREBASE_GOOGLE_CLIENT_ID`; without it the app doesn't offer sign-in.
 
 A new setting syncs once its storage key is in `SYNCED_KEYS` (`src/helpers/syncedSettings.js`); the API's settings
-all do. The native apps don't offer sign-in: Google blocks it in web views, so it would need a native plugin.
+all do. Android shows its own Google sign-in window
+(`GoogleSignInPlugin.kt`), because Google blocks its page in web views. The iPhone app has no such plugin yet, so it
+doesn't offer sign-in.
 
 ### Customize configuration
 See [Vite configuration](https://vite.dev/config/).

@@ -53,7 +53,7 @@ async function openApp() {
   const api = await import('@/helpers/firebaseAccount');
   const store = {
     state: { settings: office() },
-    commit: vi.fn((_name, settings) => {
+    dispatch: vi.fn(async (_name, settings) => {
       store.state.settings = settings;
     }),
   };
@@ -82,6 +82,20 @@ describe('account', () => {
     const { accountsAvailable, api } = await openApp();
     expect(accountsAvailable()).toBe(false);
     expect(api.currentUser).not.toHaveBeenCalled();
+  });
+
+  it('is offered in the Android app with a client ID, not on iPhones', async () => {
+    const { accountsAvailable } = await openApp();
+    const { Capacitor } = await import('@capacitor/core');
+    const platform = vi.spyOn(Capacitor, 'getPlatform');
+    platform.mockReturnValue('android');
+    vi.stubEnv('VITE_FIREBASE_GOOGLE_CLIENT_ID', '');
+    expect(accountsAvailable()).toBe(false);
+    vi.stubEnv('VITE_FIREBASE_GOOGLE_CLIENT_ID', 'id');
+    expect(accountsAvailable()).toBe(true);
+    platform.mockReturnValue('ios');
+    expect(accountsAvailable()).toBe(false);
+    platform.mockRestore();
   });
 
   it('puts this device’s settings in a new account, but not the text size', async () => {
