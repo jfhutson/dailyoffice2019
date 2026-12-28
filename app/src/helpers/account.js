@@ -2,8 +2,8 @@
   The reader's account
   ====================
   Optional sign-in with Google, so settings follow the reader to their other
-  devices. Offered on the web only, and only when a Firebase project is
-  configured (VITE_FIREBASE_* in app/README.md).
+  devices. Offered on the web and in the Android app, and only when a Firebase
+  project is configured (VITE_FIREBASE_* in app/README.md).
 
   Settings stay in DynamicStorage as always, and the app works from there. A
   sync runs when the app opens, comes back to the front or online, and shortly
@@ -44,11 +44,15 @@ export const account = reactive({
 });
 
 export function accountsAvailable() {
+  const platform = Capacitor.getPlatform();
+  const canSignIn =
+    platform === 'web' ||
+    (platform === 'android' && import.meta.env.VITE_FIREBASE_GOOGLE_CLIENT_ID);
   return Boolean(
+    canSignIn &&
     import.meta.env.VITE_FIREBASE_API_KEY &&
     import.meta.env.VITE_FIREBASE_AUTH_DOMAIN &&
-    import.meta.env.VITE_FIREBASE_PROJECT_ID &&
-    !Capacitor.isNativePlatform()
+    import.meta.env.VITE_FIREBASE_PROJECT_ID
   );
 }
 
@@ -117,7 +121,8 @@ async function applyHere(values, localBefore, { quiet }) {
     office.forEach((name) => {
       settings[name.slice('settings.'.length)] = wanted[name];
     });
-    store.commit('saveSettings', settings);
+    // The action, which also tells Android Auto what to play.
+    await store.dispatch('saveSettings', settings);
   }
   account.arrivals += 1;
   if (!quiet && (office.length || names.includes('extraCollects'))) {
@@ -219,7 +224,8 @@ async function startSyncing(base) {
 function explain(error) {
   const code = error?.code || '';
   // The reader closed the window.
-  if (/popup-closed-by-user|cancelled-popup-request/.test(code)) return;
+  if (/popup-closed-by-user|cancelled-popup-request|^cancelled$/.test(code))
+    return;
   if (code === 'auth/popup-blocked') {
     toast.warning({
       title: 'The sign-in window was blocked',
