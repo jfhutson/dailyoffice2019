@@ -56,7 +56,7 @@ watch(
   max-width: 34rem;
   min-width: 0;
   padding: 0;
-  margin: 0 auto var(--space-5);
+  margin: 0 auto var(--space-2);
   border: 0;
 }
 
