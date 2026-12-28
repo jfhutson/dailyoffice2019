@@ -2,8 +2,10 @@
 
 data/matins_homilies.json: the homilies on the Gospel read at Matins in the Roman Breviary, in the Marquess of Bute's
 translation (1908, public domain), from Divinum Officium's transcription. Only homilies found in the 1908 book are
-here, with the volume and page of its scan. References in brackets have been removed, and homilies that disparage the
-Jews left out.
+here, with the volume and page of its scan. References in brackets have been removed.
+
+data/matins_sermons.json: the sermons and other writings of the Fathers read in the second nocturn of Matins, from the
+same book, with how the names of their days start in our calendar, and the feast whose octave they are for, if any.
 
 data/christian_year.json: John Keble, The Christian Year (1827, public domain; Project Gutenberg eBook 4272), the poems
 for days that are still kept, with the chapter of the copy at ccel.org.
@@ -27,9 +29,10 @@ SPAN = re.compile(r"(?:(\d+):)?(\d+)[a-z]?(?:-(?:(\d+):)?(\d+)[a-z]?)?")
 END_OF_CHAPTER = 999
 # The portion for February 24 in leap years; in other years it is read with the one before it.
 LEAP_YEAR_PORTION = 54
-SOURCES = ("homilies", "keble", "rule")
+SOURCES = ("homilies", "sermons", "keble", "rule")
 # The setting with the office each source is read at. The homilies follow a Gospel lesson at any office.
 OFFICE_SETTINGS = {
+    "sermons": "matins_sermons_office",
     "keble": "christian_year_office",
     "rule": "rule_of_benedict_office",
 }
@@ -88,6 +91,11 @@ def rule_source_url(title):
     return f"https://www.gutenberg.org/cache/epub/50040/pg50040-images.html#{anchor}"
 
 
+def breviary_url(reading):
+    """The page of the scanned Breviary that a homily or sermon is on."""
+    return f"https://archive.org/details/romanbreviaryref0{reading['volume']}cathuoft/page/n{reading['page']}"
+
+
 def homily_on_lesson(passage, year):
     """The homily read at Matins with this lesson, or None when it is not from a Gospel or has none.
 
@@ -109,13 +117,51 @@ def homily_on_lesson(passage, year):
     if not choices:
         return None
     homily = choices[year % len(choices)]
-    return {
-        **homily,
-        "citation": f"{book} {homily['passage']}",
-        "source_url": (
-            f"https://archive.org/details/romanbreviaryref0{homily['volume']}cathuoft/page/n{homily['page']}"
-        ),
-    }
+    return {**homily, "citation": f"{book} {homily['passage']}", "source_url": breviary_url(homily)}
+
+
+def breviary_sunday(date):
+    """The name of a Sunday from August to Advent in the Breviary, which counts them by the month, or None.
+
+    The first Sunday of a month is the one nearest its first day. Those of November are counted back from Advent, and
+    the second is left out when there are only four.
+    """
+    nearest = date + datetime.timedelta(days=3)
+    if date.weekday() != 6 or not 8 <= nearest.month <= 11:
+        return None
+    week = (nearest.day - 1) // 7
+    if nearest.month == 11 and week:
+        week = 5 - (advent(date.year) - date).days // 7
+    return f"{ORDINALS[week]} Sunday of {nearest:%B}"
+
+
+def sermon_for(date, feast, commemorations=()):
+    """The sermon read at Matins on the day shown at an office, or None when it has none.
+
+    `feast` is the name shown: a feast kept on another day, or chosen over a Sunday, brings its own sermon with it, and
+    "Eve of" one that of the next day. A Sunday or holy day never takes the sermon of another. On a weekday,
+    `commemorations` are the names shown below its own. Where there are several sermons, they take turns by year.
+    """
+    if feast.startswith("Eve of "):
+        date += datetime.timedelta(days=1)
+        feast = feast.removeprefix("Eve of ")
+    if re.match(r"[A-Z][a-z]+day after ", feast):
+        names = [*commemorations, feast, f"January {date.day}" if date.month == 1 else ""]
+    elif "Sunday after Pentecost" in feast and breviary_sunday(date):
+        names = [breviary_sunday(date)]
+    else:
+        # "The Fourth Sunday of Epiphany, or Septuagesima"
+        names = feast.split(", or ")
+    names = [name.removeprefix("The ") for name in names]
+    choices = [
+        sermon
+        for sermon in _load("matins_sermons.json")
+        if any(name.startswith(day) for name in names for day in sermon["days"])
+    ]
+    if not choices:
+        return None
+    sermon = choices[date.year % len(choices)]
+    return {**sermon, "source_url": breviary_url(sermon)}
 
 
 ORDINALS = (
