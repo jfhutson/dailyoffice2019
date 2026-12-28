@@ -276,7 +276,7 @@ def fake_office(date, **settings):
     )
     office.settings.update(settings)
     commemoration = SimpleNamespace(name="Thursday", rank=SimpleNamespace(precedence_rank=10, name="FERIA"))
-    office.date = SimpleNamespace(date=date, primary=commemoration, primary_evening=commemoration)
+    office.date = SimpleNamespace(date=date, primary=commemoration, primary_evening=commemoration, all=[commemoration])
     return office
 
 

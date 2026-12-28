@@ -25,13 +25,13 @@ const OPTIONS = [
     'Holy Days',
     HOLY_DAYS,
     'C',
-    'The Eucharistic psalm and lessons on holy days, but those of the Daily Office on every Sunday',
+    'The Eucharistic psalm and lessons on holy days and the days of lesser saints, but those of the Daily Office on every Sunday',
   ],
   [
     'Holy Days & Sundays',
     ALL,
     'B',
-    'The Eucharistic psalm and lessons on holy days and Sundays',
+    'The Eucharistic psalm and lessons on holy days, the days of lesser saints and Sundays',
   ],
 ];
 
@@ -76,11 +76,14 @@ export function withLectionaryOf(settings, office, date) {
 
 /*
   Whether an office has the Eucharist's psalm and lessons, which no other
-  lectionary replaces. (The server sends a Third Lesson only then.)
+  lectionary replaces. (The server sends a Third Lesson only then;
+  eucharistAtMorningPrayerFallback.js marks its own.)
 */
 export function hasEucharistLessons(modules, settings) {
   return (
     settings?.[NAME] === ALL &&
-    modules.some((m) => m.name === 'Third Reading' && m.lines?.length > 0)
+    modules.some(
+      (m) => m.eucharist || (m.name === 'Third Reading' && m.lines?.length > 0)
+    )
   );
 }

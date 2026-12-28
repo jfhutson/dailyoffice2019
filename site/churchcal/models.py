@@ -350,7 +350,9 @@ class SanctoraleCommemoration(Commemoration):
             else self
         )
         if not readings and commemoration.saint_type:
-            readings = MassReading.objects.filter(common__abbreviation=commemoration.saint_type).all()
+            readings = MassReading.objects.filter(common__abbreviation=commemoration.saint_type).order_by(
+                "reading_number", "order"
+            )
         return readings
 
     def build_collect(self, text):
