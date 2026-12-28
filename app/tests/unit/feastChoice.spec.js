@@ -4,7 +4,16 @@ import CalendarCard from '@/components/CalendarCard.vue';
 import FeastChoice from '@/components/FeastChoice.vue';
 import Office from '@/views/Office.vue';
 import Readings from '@/views/Readings.vue';
-import { getKept, keepFeast, keptAlternates } from '@/helpers/feastChoice';
+import {
+  getKept,
+  keepFeast,
+  keptAlternates,
+  loadSundayHolyDays,
+  setSundayHolyDays,
+  sundayHolyDays,
+} from '@/helpers/feastChoice';
+import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
+import { createNormalizedApiSetting } from '@/helpers/settingsUiMetadata';
 import { dayUrl, monthUrl, officeUrl, readingsUrl } from '@/offline/urls';
 import { buildPlan } from '@/offline/sync';
 
@@ -55,6 +64,39 @@ describe('choosing between two feasts', () => {
     expect(await keptAlternates()).toEqual(['2026-12-27', '2026-12-28']);
     await keepFeast(sunday, 'primary');
     expect(await keptAlternates()).toEqual([]);
+  });
+
+  it('keeps Sundays first when the setting is off, with choices of its own', async () => {
+    const setting = DEVICE_SETTINGS.find(
+      ({ name }) => name === 'sunday_holy_days'
+    );
+    expect(createNormalizedApiSetting(setting, setting.save)).toMatchObject({
+      tab: 'prayers',
+      group: 'seasons',
+    });
+    expect(setting.active).toBe('on');
+    await keepFeast(date, 'alternate');
+
+    await setting.save('off');
+    expect(setting.active).toBe('off');
+    expect(await keptAlternates()).toEqual(['sundays']);
+    await keepFeast(new Date(2026, 11, 27), 'alternate');
+    const alternates = await keptAlternates();
+    expect(alternates).toEqual(['sundays', '2026-12-27']);
+    // It bears on every day; a date only on those near it.
+    expect(dayUrl(new Date(2026, 5, 1), alternates)).toMatch(
+      /\?alternates=sundays$/
+    );
+    expect(dayUrl(date, alternates)).toMatch(/alternates=sundays,2026-12-27$/);
+
+    // It is remembered.
+    sundayHolyDays.kept = true;
+    await loadSundayHolyDays();
+    expect(sundayHolyDays.kept).toBe(false);
+
+    await keepFeast(new Date(2026, 11, 27), 'primary');
+    await setSundayHolyDays(true);
+    expect(await keptAlternates()).toEqual(['2026-12-28']);
   });
 
   it('sends the choices with the days they bear on, and no others', () => {
