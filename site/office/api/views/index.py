@@ -834,6 +834,19 @@ class ReadingModule(Module):
     def has_mass_reading(self):
         return self.office.date.primary.rank.precedence_rank <= 4
 
+    def uses_mass_readings(self, office):
+        """
+        Whether this office ("mp" or "ep") has the Sunday and Holy Day psalm and lessons today.
+
+        They are for Morning Prayer as the principal liturgy, so Evening Prayer never has them.
+        """
+        lectionary = self.office.settings["lectionary"]
+        if office != "mp" or lectionary not in ("mass-readings", "mass-readings-holy-days"):
+            return False
+        if lectionary == "mass-readings-holy-days" and self.office.date.date.weekday() == 6:  # Sunday
+            return False
+        return self.has_mass_reading
+
     def get_mass_reading_lines(self, reading):
         translation = self.bible_translation
         abbreviated = self.office.settings["reading_length"] == "abbreviated"
@@ -939,9 +952,8 @@ class ReadingModule(Module):
     def get_lines_for_reading(self, office="mp", number=1):
         reading_cycle = self.office.settings["reading_cycle"]
         reading_length = self.office.settings["reading_length"]
-        lectionary = self.office.settings["lectionary"]
         translation = self.bible_translation
-        if lectionary == "mass-readings" and self.has_mass_reading:
+        if self.uses_mass_readings(office):
             return (
                 self.abbreviated_mass_reading(number)
                 if reading_length == "abbreviated"
@@ -1197,8 +1209,7 @@ class MPPsalms(CanticleModule, ReadingModule):
 
     def get_psalm_lines(self):
         setting = self.office.settings["psalter"]
-        lectionary = self.office.settings["lectionary"]
-        if lectionary == "mass-readings" and self.has_mass_reading:
+        if self.uses_mass_readings(self.attribute[:2]):
             mass_psalms = self.mass_psalms()
             if mass_psalms:
                 return mass_psalms
@@ -4816,7 +4827,7 @@ SETTING_UI_METADATA = {
     "lectionary": {
         "ui_category": "Calendar",
         "ui_priority": 180,
-        "ui_keywords": ["sunday", "holy day", "eucharistic readings"],
+        "ui_keywords": ["sunday", "holy day", "eucharistic readings", "morning prayer", "principal liturgy", "psalms"],
     },
     "confession": {
         "ui_category": "Prayer",
