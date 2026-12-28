@@ -216,6 +216,18 @@ class OfficeTests(SimpleTestCase):
                     [line["content"] for line in lines if line["line_type"] == "rubric"], [note] if note else []
                 )
 
+    def test_there_is_a_space_between_paragraphs(self):
+        instance = office(date=datetime.date(2026, 2, 23), feast="The First Sunday in Advent")
+        for module in (
+            index.MatinsHomily(instance, Lesson(instance, "Luke 21:25-33")),
+            index.MatinsSermon(instance),
+            index.RuleOfBenedict(instance),
+        ):
+            spaces = [line["extra_space_before"] for line in module.json["lines"] if line["line_type"] == "reader"]
+            with self.subTest(module=module.name):
+                self.assertGreater(len(spaces), 1)
+                self.assertEqual(spaces, [False] + [True] * (len(spaces) - 1))
+
     def test_two_portions_of_one_chapter_share_its_title(self):
         lines = index.RuleOfBenedict(office(date=datetime.date(2026, 2, 23))).json["lines"]
         self.assertEqual([line["line_type"] for line in lines].count("subheading"), 1)
