@@ -232,7 +232,7 @@ class AlternateReadingTests(TestCase):
                 alternate.assert_not_called()
             self.settings["reading_length"] = "abbreviated"
             with patch.object(module, "abbreviated_mass_reading", return_value=["short mass"]):
-                self.assertEqual(module.get_lines_for_reading("ep", 1), ["short mass"])
+                self.assertEqual(module.get_lines_for_reading("mp", 1), ["short mass"])
             self.settings["reading_length"] = "full"
 
     @patch.object(GenericDailyOfficeSerializer, "reading_voice", return_value=None)
