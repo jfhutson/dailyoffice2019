@@ -27,13 +27,20 @@
           <fieldset class="collects-filters__types">
             <legend class="collects-filters__label">Show</legend>
             <div class="collects-filters__checks">
-              <UiCheckbox
-                v-for="collectType in collects"
-                :key="collectType.uuid"
-                v-model="selectedCollectTypes"
-                :value="collectType.uuid"
-                :label="collectType.name"
-              />
+              <template v-for="collectType in collects" :key="collectType.uuid">
+                <UiCheckbox
+                  v-model="selectedCollectTypes"
+                  :value="collectType.uuid"
+                  :label="collectType.name"
+                />
+                <AdditionalPrayersCheckbox
+                  v-if="
+                    collectType.key === 'occasional' &&
+                    selectedCollectTypes.includes(collectType.uuid)
+                  "
+                  v-model="additionalPrayers"
+                />
+              </template>
             </div>
           </fieldset>
 
@@ -47,11 +54,6 @@
             />
           </div>
         </div>
-
-        <AdditionalPrayersSwitch
-          v-if="showsOccasionalPrayers"
-          v-model="additionalPrayers"
-        />
       </section>
 
       <div class="collects-actions">
@@ -117,7 +119,7 @@
 </template>
 
 <script>
-import AdditionalPrayersSwitch from '@/components/AdditionalPrayersSwitch.vue';
+import AdditionalPrayersCheckbox from '@/components/AdditionalPrayersCheckbox.vue';
 import Loading from '@/components/Loading.vue';
 import CollectsSubcategory from '@/components/CollectsSubcategory.vue';
 import { withAdditionalPrayers } from '@/helpers/additionalPrayers';
@@ -125,7 +127,7 @@ import { DynamicStorage } from '@/helpers/storage';
 
 export default {
   components: {
-    AdditionalPrayersSwitch,
+    AdditionalPrayersCheckbox,
     Loading,
     CollectsSubcategory,
   },
@@ -160,13 +162,6 @@ export default {
     };
   },
   computed: {
-    showsOccasionalPrayers() {
-      return this.collects.some(
-        (category) =>
-          category.key === 'occasional' &&
-          this.selectedCollectTypes.includes(category.uuid)
-      );
-    },
     collectCategoriesToShow() {
       if (!this.collects) return [];
       const searchQuery = this.search.toLowerCase().trim();
