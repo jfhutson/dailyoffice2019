@@ -202,6 +202,28 @@ describe('choosing between two feasts', () => {
     expect(wrapper.find('fieldset').exists()).toBe(false);
   });
 
+  it('says which are holy days, and which optional commemorations', () => {
+    const labels = [
+      ['PRINCIPAL_FEAST', 'A Day (principal feast)'],
+      ['HOLY_DAY', 'A Day (holy day)'],
+      ['COMMEMORATION_ANGLICAN', 'A Day (optional commemoration, Anglican)'],
+      [
+        'COMMEMORATION_ECUMENICAL',
+        'A Day (optional commemoration, Ecumenical)',
+      ],
+      ['SUNDAY', 'A Day'],
+      ['FERIA', 'A Day'],
+    ];
+    const wrapper = mount(FeastChoice, {
+      props: {
+        choices: labels.map(([rank]) => ({ value: rank, name: 'A Day', rank })),
+      },
+    });
+    expect(wrapper.findAll('label').map((label) => label.text())).toEqual(
+      labels.map(([, label]) => label)
+    );
+  });
+
   it('says that a feast is transferred, once', async () => {
     const note =
       'transferred from December 27th, the First Sunday of Christmas';

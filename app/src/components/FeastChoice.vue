@@ -17,6 +17,9 @@
       />
       <span class="feast-choice__name">
         {{ choice.name }}
+        <span v-if="RANKS[choice.rank]" class="feast-choice__rank"
+          >({{ RANKS[choice.rank] }})</span
+        >
         <span v-if="choice.note" class="feast-choice__note">{{
           choice.note
         }}</span>
@@ -28,8 +31,16 @@
 <script setup>
 import { ref, watch } from 'vue';
 
+// What the Prayer Book calls each kind. A Sunday or a weekday says it itself.
+const RANKS = {
+  PRINCIPAL_FEAST: 'principal feast',
+  HOLY_DAY: 'holy day',
+  COMMEMORATION_ANGLICAN: 'optional commemoration, Anglican',
+  COMMEMORATION_ECUMENICAL: 'optional commemoration, Ecumenical',
+};
+
 const props = defineProps({
-  // [{ value, name, note, selected }]: the day's feast_choices from the API,
+  // [{ value, name, rank, note, selected }]: the day's feast_choices from the API,
   // of value 'primary', 'alternate' or, for a weekday and its commemorations, a
   // number, and on the Readings page the services.
   choices: { type: Array, default: () => [] },
@@ -96,10 +107,14 @@ watch(
   text-wrap: pretty;
 }
 
+.feast-choice__rank,
 .feast-choice__note {
-  display: block;
   font-size: var(--text-sm);
   font-style: italic;
   color: var(--ink-soft);
+}
+
+.feast-choice__note {
+  display: block;
 }
 </style>
