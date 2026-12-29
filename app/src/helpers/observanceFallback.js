@@ -1,8 +1,9 @@
 /*
   TEST SITE ONLY. The server works out the calendar with the reader's choices
-  of feast (?alternates=), moves commemorations off holy days and says what is
-  transferred (site/churchcal/calculations.py; BCP 2019, pages 687-690), but
-  the live server doesn't yet. Until it does, this works the same out again
+  of feast (?alternates=), keeps a weekday or its commemoration, moves
+  commemorations off holy days and says what is transferred
+  (site/churchcal/calculations.py; BCP 2019, pages 687-690), but the live
+  server doesn't yet. Until it does, this works the same out again
   from the live calendar's days, for the calendar, the page of a day, the
   offices and the readings. Once the server sends feast_choices, none of this
   runs.
@@ -77,6 +78,21 @@ async function freeDayAfter(date, getDay) {
 
 // When commemorations are to be limited: one displaced isn't moved.
 const isLimited = (day) => ['Advent', 'Lent'].includes(day.season?.name);
+
+// The observances of a weekday, the one kept by default first, by their number:
+// the weekday is 0. Not a commemoration by default on an Ember Day, say.
+function observancesOf(weekday, commemorations) {
+  const numbered = [weekday, ...commemorations].map((feast, index) => ({
+    feast,
+    index,
+  }));
+  const [first] = numbered.splice(isFeria(weekday) ? 1 : 0, 1);
+  return [first, ...numbered].map(({ feast, index }, place) => ({
+    value: place ? String(index) : 'primary',
+    feast,
+    index,
+  }));
+}
 
 /*
   The days from `first` to `last`, and the one after for its eve, worked out
@@ -188,8 +204,10 @@ async function workOut(first, last, getDay, alternates) {
       }));
     const offered = alternate || (commemoration && { ...commemoration });
 
+    let gaveWay = [];
     if (FEASTS.includes(rank(kept))) {
       const giveWay = optional.filter(isCommemoration);
+      gaveWay = giveWay;
       const free = giveWay.length && (await freeDayAfter(date, getDay));
       if (free) {
         optional = optional.filter((c) => !isCommemoration(c));
@@ -204,16 +222,54 @@ async function workOut(first, last, getDay, alternates) {
     // What is kept on Monday if Sunday's holy day isn't moved there.
     const instead =
       sundayFeast && (picked ? alternate || optional[0] : kept || optional[0]);
-    let offer = offered && [primary, offered, keepsAlternate || givesWay];
+    const either = (one, other, keepsOther) => [
+      { value: 'primary', feast: one, selected: !keepsOther },
+      { value: 'alternate', feast: other, selected: keepsOther },
+    ];
+    let feastChoices = offered
+      ? either(primary, offered, keepsAlternate || givesWay)
+      : [];
     if (instead && rank(instead) !== 'PRINCIPAL_FEAST')
-      offer = [instead, sundayFeast, picked];
+      feastChoices = either(instead, sundayFeast, picked);
+
+    // A commemoration is optional: it is kept, or the weekday.
+    const weekday = optional.find((c) => !isCommemoration(c));
+    const here = optional.filter(isCommemoration);
+    const commemorations = here.length ? here : gaveWay;
+    let observance = givesWay ? commemoration : null;
+    if (
+      !givesWay &&
+      weekday &&
+      commemorations.length &&
+      (!kept || instead === weekday)
+    ) {
+      const observances = observancesOf(weekday, commemorations);
+      const asked = observances.find(({ index }) =>
+        alternates.includes(`${iso(date)}~${index}`)
+      );
+      if (!kept) observance = (asked || observances[0]).feast;
+      feastChoices = [
+        ...observances.map(({ value, feast }) => ({
+          value,
+          feast,
+          selected: feast === observance,
+        })),
+        // Sunday's holy day, on Monday.
+        ...feastChoices.slice(1),
+      ];
+    }
+    if (observance)
+      optional = [
+        observance,
+        ...optional.filter((c) => c !== observance && !isCommemoration(c)),
+      ];
     days.push({
       date,
       raw,
       primary,
       alternate: offered,
       kept,
-      choices: offer,
+      choices: feastChoices,
       // A Sunday offered as the alternate is listed only if it is kept.
       others: alternate
         ? []
@@ -267,14 +323,12 @@ function asTheServerSends(result, next) {
       primary_evening_color: color(evening[0]),
       major_feast: required[0]?.name || null,
       major_or_minor_feast: all.find((c) => !isFeria(c))?.name || null,
-      feast_choices: choices
-        ? ['primary', 'alternate'].map((value, index) => ({
-            value,
-            name: plain(choices[index].name),
-            note: choices[index].observance_note,
-            selected: choices[2] === (value === 'alternate'),
-          }))
-        : [],
+      feast_choices: choices.map(({ value, feast, selected }) => ({
+        value,
+        name: plain(feast.name),
+        note: feast.observance_note,
+        selected,
+      })),
     },
   };
 }

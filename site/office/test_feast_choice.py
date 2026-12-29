@@ -15,6 +15,7 @@ from churchcal.calculations import (
     CalendarDate,
     ChurchYear,
     alternates_near,
+    observances_kept,
 )
 from churchcal.models import Calendar, CommemorationRank, SanctoraleCommemoration
 from office.api.views.index import Office
@@ -203,7 +204,7 @@ class FeastChoiceTests(TestCase):
                     [(sunday, "", kept == sunday), (john, MAY_BE_OBSERVED_ON_SUNDAY, kept == john)],
                 )
 
-    def monday(self, *feasts, alternates=()):
+    def monday(self, *feasts, alternates=(), picked=None):
         """A Monday after John, Apostle and Evangelist, on a Sunday."""
         year = SimpleNamespace(mass_year="B", alternates=alternates)
         sunday = CalendarDate(SUNDAY, self.calendar, year)
@@ -218,19 +219,26 @@ class FeastChoiceTests(TestCase):
         monday.required = sunday.apply_rules() + monday.required
         monday.sunday_feast = sunday.monday_offer
         monday.apply_rules()
-        monday.keep_one_feast()
+        if monday.required:
+            monday.gave_way = [feast for feast in monday.optional if feast.name == "Thomas Becket"]
+            monday.optional = [feast for feast in monday.optional if feast not in monday.gave_way]
+        monday.keep_one_feast({MONDAY: picked} if picked is not None else {})
         return monday
 
     def test_an_ordinary_monday_may_have_the_holy_day_of_its_sunday(self):
         john = "John, Apostle and Evangelist"
-        for alternates, kept in ((), "FERIA"), ((MONDAY,), john):
+        becket = "Thomas Becket"
+        for alternates, picked, kept in ((), None, becket), ((), 0, "FERIA"), ((MONDAY,), None, john):
             with self.subTest(kept=kept):
-                monday = self.monday(self.becket, alternates=alternates)
+                monday = self.monday(self.becket, alternates=alternates, picked=picked)
                 self.assertEqual(monday.primary.name, kept)
-                # Becket is no third choice.
                 self.assertEqual(
-                    [(choice["name"], choice["selected"]) for choice in monday.feast_choices],
-                    [("FERIA", kept == "FERIA"), (john, kept == john)],
+                    [(choice["value"], choice["name"], choice["selected"]) for choice in monday.feast_choices],
+                    [
+                        ("primary", becket, kept == becket),
+                        ("0", "FERIA", kept == "FERIA"),
+                        ("alternate", john, kept == john),
+                    ],
                 )
         # Kept as a Sunday by choice: the holy day has only Monday to go to.
         monday = self.monday(alternates=(SUNDAY,))
@@ -397,6 +405,66 @@ class FeastChoiceTests(TestCase):
                     [(choice["name"], choice["selected"]) for choice in tuesday.feast_choices],
                     [("The Holy Innocents", True), ("Thomas Becket", False)],
                 )
+
+    def weekday(self, *feasts, season="Christmastide", picked=None):
+        date = self.day(*feasts, season=season)
+        date.keep_one_feast({MONDAY: picked} if picked is not None else {})
+        choices = [(choice["value"], choice["name"], choice["selected"]) for choice in date.feast_choices]
+        return date, choices
+
+    def test_a_commemoration_is_optional(self):
+        for season in ("Christmastide", "Lent"):
+            for picked, kept in (None, ["Thomas Becket", "FERIA"]), (0, ["FERIA"]), (7, ["Thomas Becket", "FERIA"]):
+                with self.subTest(season=season, picked=picked):
+                    date, choices = self.weekday(self.becket, season=season, picked=picked)
+                    self.assertEqual((date.primary.name, self.names(date.all)), (kept[0], kept))
+                    self.assertEqual(self.names(date.all_evening), kept)
+                    self.assertEqual(choices, [("primary", "Thomas Becket", picked != 0), ("0", "FERIA", picked == 0)])
+
+    def test_one_of_several_commemorations_is_kept(self):
+        wyclif = self.feast("Wyclif", "COMMEMORATION_ANGLICAN", 28)
+        for picked, kept in (None, ["Thomas Becket", "FERIA"]), (0, ["FERIA"]), (2, ["Wyclif", "FERIA"]):
+            with self.subTest(picked=picked):
+                date, choices = self.weekday(self.becket, wyclif, picked=picked)
+                self.assertEqual(self.names(date.all), kept)
+                self.assertEqual([value for value, _, _ in choices], ["primary", "0", "2"])
+                self.assertEqual([name for _, name, selected in choices if selected], kept[:1])
+
+    def test_an_ember_day_is_kept_unless_the_reader_keeps_the_commemoration(self):
+        rank = CommemorationRank.objects.create(
+            name="EMBER_DAY", formatted_name="Ember Day", precedence_rank=5, required=False, calendar=self.calendar
+        )
+        ember = SanctoraleCommemoration.objects.create(
+            name="Ember Day", rank=rank, calendar=self.calendar, color="purple", month=12, day=28
+        )
+        for picked, kept in (None, ["Ember Day", "FERIA"]), (1, ["Thomas Becket", "Ember Day", "FERIA"]):
+            with self.subTest(picked=picked):
+                date, choices = self.weekday(ember, self.becket, picked=picked)
+                self.assertEqual(self.names(date.all), kept)
+                self.assertEqual(
+                    choices, [("primary", "Ember Day", picked is None), ("1", "Thomas Becket", picked == 1)]
+                )
+                self.assertEqual(date.fast_day, date.FAST_PARTIAL)
+
+    def test_a_weekday_or_a_required_day_alone_has_no_choice(self):
+        for feasts in (), (self.innocents,), (self.privileged, self.becket), (self.principal, self.becket):
+            with self.subTest(feasts=self.names(feasts)):
+                date, choices = self.weekday(*feasts, picked=0)
+                self.assertEqual(choices, [])
+                self.assertEqual(self.names(date.required), self.names(feasts[:1]))
+
+    def test_the_eve_of_a_feast_comes_before_the_commemoration(self):
+        date = self.day(self.becket)
+        date.evening_required = [self.innocents]
+        date.keep_one_feast()
+        self.assertEqual(self.names(date.all_evening), ["The Holy Innocents", "Thomas Becket", "FERIA"])
+        self.assertEqual(date.primary_evening.name, "The Holy Innocents")
+
+    def test_the_choices_of_observance_are_read_from_the_request(self):
+        value = "2026-12-28,2026-12-29~0,2026-12-30~2,2026-2-30~1,2026-12-31~x,2026-12-31~10,~1"
+        self.assertEqual(observances_kept(value), {datetime.date(2026, 12, 29): 0, datetime.date(2026, 12, 30): 2})
+        self.assertEqual(observances_kept(None), {})
+        self.assertEqual(alternates_near(value, MONDAY), [MONDAY])
 
     def test_a_commemoration_passes_over_another_holy_day(self):
         tuesday, wednesday = self.tuesday_and_after(self.john)

@@ -9,6 +9,11 @@
   the days after: John kept on Sunday is not transferred to Monday. On Monday he
   is offered again: chosen there, he leaves the Sunday to be kept.
 
+  A commemoration is optional, so a weekday that has one offers both too: first
+  the one kept by default (the commemoration, but not on an Ember, Rogation or
+  national day). Another is remembered by its place in the day's list, 0 for the
+  weekday: 2026-12-29~0. It moves nothing, so it is sent only with its own day.
+
   The setting Holy Days on Sundays, turned off, makes the Sunday the one kept by
   default. A date then means the holy day, so each way has its own dates, and
   turning the setting back finds the choices made before.
@@ -24,6 +29,7 @@ import { toast } from '@/ui/feedback';
 // Not 'keptAlternates', the first name: a date saved there on a Sunday meant
 // the holy day, which is now the one kept unless the reader chooses otherwise.
 const KEY = 'keptOtherFeasts';
+const WEEKDAYS_KEY = 'keptOnWeekdays';
 const SUNDAYS_FIRST_KEY = 'keptOtherFeastsSundaysFirst';
 const SETTING_KEY = 'sundayHolyDays';
 
@@ -42,26 +48,32 @@ export async function setSundayHolyDays(kept) {
 
 const datesKey = () => (sundayHolyDays.kept ? KEY : SUNDAYS_FIRST_KEY);
 
-async function keptDates() {
+async function saved(key) {
   try {
-    const dates = JSON.parse(
-      (await DynamicStorage.getItem(datesKey())) || '[]'
-    );
+    const dates = JSON.parse((await DynamicStorage.getItem(key)) || '[]');
     return Array.isArray(dates) ? dates : [];
   } catch {
     return [];
   }
 }
 
+const keptDates = () => saved(datesKey());
+
 // What the requests say of the reader's choices.
 export async function keptAlternates() {
-  const dates = await keptDates();
+  const dates = [...(await keptDates()), ...(await saved(WEEKDAYS_KEY))];
   return sundayHolyDays.kept ? dates : [SUNDAYS_FIRST, ...dates];
 }
 
 export async function keepFeast(date, feast) {
   const iso = (d) => isoDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
   const day = iso(date);
+  // Of a weekday and its commemorations, by number; else a feast.
+  const weekdays = (await saved(WEEKDAYS_KEY)).filter(
+    (kept) => !kept.startsWith(`${day}~`)
+  );
+  if (/^\d$/.test(feast)) weekdays.push(`${day}~${feast}`);
+  await DynamicStorage.setItem(WEEKDAYS_KEY, JSON.stringify(weekdays.sort()));
   // A choice for Sunday takes the place of one to move its feast to Monday.
   const monday =
     date.getDay() === 0 &&

@@ -36,7 +36,13 @@ from rest_framework.viewsets import ViewSet
 
 from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
-from churchcal.calculations import alternates_near, get_calendar_date, get_church_year, is_pentecost
+from churchcal.calculations import (
+    alternates_near,
+    get_calendar_date,
+    get_church_year,
+    is_pentecost,
+    observances_kept,
+)
 from churchcal.models import Commemoration
 from office import (
     aelfric_customary,
@@ -478,7 +484,7 @@ def kept_calendar_date(request, year, month, day):
     """The calendar's day, with the feasts the reader keeps (?alternates=)."""
     alternates = alternates_near(request.GET.get("alternates"), datetime.date(year, month, day))
     date = get_calendar_date("{}-{}-{}".format(year, month, day), alternates)
-    date.keep_one_feast()
+    date.keep_one_feast(observances_kept(request.GET.get("alternates")))
     return date
 
 
