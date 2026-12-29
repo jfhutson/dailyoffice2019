@@ -1589,6 +1589,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'Guide, we beseech thee, O Lord, thy servants, <em>N.</em> and <em>N.</em>, who are purposing to be married, that they, choosing that condition of life in which best to glorify thee, and that companion of their married life, if they do marry, who may best help them to serve thee, may not be drawn away from thy love by any earthly ties, but may rather be bound the more closely to thyself in the ties of an earthly love which thou hast blest; through Jesus Christ our Saviour.',
     ],
+    contemporary: [
+      'Guide, we pray, O Lord, your servants, <em>N.</em> and <em>N.</em>, who are considering marriage, that they, choosing that condition of life in which best to glorify you, and that companion of their married life, if they do marry, who may best help them to serve you, may not be drawn away from your love by any earthly ties, but may rather be bound the more closely to you in the ties of an earthly love which you have blessed; through Jesus Christ our Savior.',
+    ],
   },
   {
     uuid: '1b4358b6-ebc1-5991-bf43-26319ec8e822',
@@ -1597,6 +1600,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 137',
     paragraphs: [
       'O God, who hast ordained holy marriage as a great mystery, bless her whom thou hast ordained to be my partner in that holy estate; let nothing separate us from each other’s love, nor, above all, from thine, both here and hereafter; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'O God, you have ordained holy marriage as a great mystery: Bless her whom you have ordained to be my partner in that holy estate; let nothing separate us from each other’s love, nor, above all, from yours, both here and hereafter; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -1607,6 +1613,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'Grant, O Lord, that nothing upon my part may hinder the good desires which thou hast put into my husband’s heart, but enable me rather to soothe him in perplexity, to cheer him in difficulty, to refresh him in weariness, and, as far as may be, to advise him in doubt; that my fellowship may be no impediment to the development within him of every Christian grace, but our united prayers may ascend acceptably before thee; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'Grant, O Lord, that nothing on my part may hinder the good desires which you have put into my husband’s heart, but enable me rather to soothe him in perplexity, to cheer him in difficulty, to refresh him in weariness, and, as far as may be, to advise him in doubt; that my fellowship may be no impediment to the development within him of every Christian grace, but our united prayers may ascend acceptably before you; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'fbb44014-cfb4-5f30-a654-57d094c99279',
@@ -1615,6 +1624,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 179',
     paragraphs: [
       'Be merciful, O Lord, and pardon the infirmities of thy servants; draw them unto thyself in perfect love, that in thy love they may find a bond of union continually abiding; and grant that as they are united together by thy providence, they may increase in love one towards the other by thy grace, and in the exercise of self-restraint and mutual forbearance may so dwell together in peace and holiness, that their life on earth may be a foretaste of the indissoluble communion of thy glorified saints; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Be merciful, O Lord, and pardon the infirmities of your servants; draw them to yourself in perfect love, that in your love they may find a bond of union continually abiding; and grant that as they are united together by your providence, they may increase in love toward one another by your grace, and in the exercise of self-restraint and mutual forbearance may so dwell together in peace and holiness, that their life on earth may be a foretaste of the indissoluble communion of your glorified saints; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -1625,6 +1637,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O heavenly Father, in whose love thy creatures find a continuing bond of communion, be gracious unto thy servants, <em>N.</em> and <em>N.</em>, and grant unto them a happy reunion in the joy of that love which thou hast blest. Suffer not their outward separation to occasion any estrangement of heart, but enable them so to advance in thy love, that they may love one another with the greater purity and the deeper affection, and may finally come to dwell together in the glorified company of thine elect; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O heavenly Father, in whose love your creatures find a continuing bond of communion, be gracious to your servants, <em>N.</em> and <em>N.</em>, and grant them a happy reunion in the joy of that love which you have blessed. Do not allow their outward separation to occasion any estrangement of heart, but enable them so to advance in your love, that they may love one another with the greater purity and the deeper affection, and may finally come to dwell together in the glorified company of your elect; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'f2eac6f4-086c-58d9-bad7-b7d94f29a0c4',
@@ -1633,6 +1648,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 172',
     paragraphs: [
       'O God, who makest men to be of one mind in an house; Have mercy upon all who, through the frailty of nature, the distractions of the world, or the malice of the devil, are kept from that mutual love and union which befits thy children. Grant that by the sacrifice of their own will they may be enabled to keep the unity of the Spirit in the bond of peace, and losing the thought of self, may find the joy of thy divine control as the law of life to thy redeemed, so that they may walk in love one towards another upon earth, and may be made meet to be joined together in the indissoluble fellowship of thine everlasting kingdom; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'O God, you make people to be of one mind in a house: Have mercy upon all who, through the frailty of nature, the distractions of the world, or the malice of the devil, are kept from that mutual love and union which befits your children. Grant that by the sacrifice of their own will they may be enabled to keep the unity of the Spirit in the bond of peace, and losing the thought of self, may find the joy of your divine control as the law of life to your redeemed, so that they may walk in love toward one another on earth, and may be made worthy to be joined together in the indissoluble fellowship of your everlasting kingdom; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -1643,6 +1661,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O heavenly Father, strengthen me and my <em>brothers and sisters</em> in the holy bonds of thy love, by drawing us all to an increasing love of thyself, till the brotherhood which has begun upon earth shall be perfected in thy heavenly kingdom; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O heavenly Father, strengthen me and my <em>brothers and sisters</em> in the holy bonds of your love, by drawing us all to an increasing love of you, till the fellowship which has begun on earth shall be perfected in your heavenly kingdom; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: '6503d6f8-25b9-5f3c-864e-077cb5f6c695',
@@ -1652,6 +1673,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O most gracious and merciful God and Father, accept my prayer on behalf of my dear <em>brothers and sisters</em>. Pardon our coldness, bitterness, want of love, divisions, self-seeking, and ill-tempers. Convert us wholly to the love of thyself, that, being taught of thee to love one another, we may be enabled to love thee, though we see thee not, until we see thee as thou art, and love thee according to the fulness of thy manifestation. Pardon me whereinsoever I have offended. Bless <em>N.</em>, grant that we may mutually forgive, and dwell together in unity as members of one earthly family, and partakers of one heavenly hope, in the unity of the Body of thy Son Jesus Christ, our only Mediator and Advocate.',
     ],
+    contemporary: [
+      'O most gracious and merciful God and Father, accept my prayer on behalf of my dear <em>brothers and sisters</em>. Pardon our coldness, bitterness, want of love, divisions, self-seeking, and ill tempers. Convert us wholly to the love of you, that, being taught by you to love one another, we may be enabled to love you, though we do not see you, until we see you as you are, and love you according to the fullness of your manifestation. Pardon me wherever I have offended. Bless <em>N.</em>, grant that we may mutually forgive, and dwell together in unity as members of one earthly family, and partakers of one heavenly hope, in the unity of the Body of your Son Jesus Christ, our only Mediator and Advocate.',
+    ],
   },
   {
     uuid: 'eb769de5-a11f-5f78-97be-8c67b9072f35',
@@ -1660,6 +1684,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 72',
     paragraphs: [
       'Lord, have mercy upon my child, fallen under the snares of the Wicked One; and as thou lovest <em>him</em> with a love more perfect than mine own, so restore <em>him</em> to penitence in answer to my prayer; and grant that <em>he</em>, acknowledging thee as <em>his</em> Father, may yet be acknowledged of thee, and admitted to the glory of thy children; through thine unspeakable mercy in Jesus Christ.',
+    ],
+    contemporary: [
+      'Lord, have mercy upon my child, fallen under the snares of the Wicked One; and as you love <em>him</em> with a love more perfect than my own, so restore <em>him</em> to penitence in answer to my prayer; and grant that <em>he</em>, acknowledging you as <em>his</em> Father, may yet be acknowledged by you, and admitted to the glory of your children; through your unspeakable mercy in Jesus Christ.',
     ],
   },
   {
@@ -1671,6 +1698,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Lord God Almighty, bless, we beseech thee, with thy grace the child of this family about to leave the shadow of home, for the discipline and companionship of school. Keep <em>him</em> from all dangers of body and soul. Grant <em>him</em> perfect truth and purity in thought, word, and deed. May <em>he</em> daily grow in favour with thee and with man, and be prepared to serve thee faithfully all the days of <em>his</em> life; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O Lord God Almighty, bless, we pray, with your grace the child of this family about to leave the shelter of home for the discipline and companionship of school. Keep <em>him</em> from all dangers of body and soul. Grant <em>him</em> perfect truth and purity in thought, word, and deed. May <em>he</em> daily grow in favor with you and with others, and be prepared to serve you faithfully all the days of <em>his</em> life; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'c64a1f09-aa7c-5fd7-a64c-8307ee44bb08',
@@ -1679,6 +1709,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 72',
     paragraphs: [
       'O Lord, grant that my <em>son</em> may be so protected of thee in the business which <em>he</em> is about to undertake, that in all success <em>he</em> may acknowledge thee as <em>his</em> Helper, and in all failure may find thee as <em>his</em> Refuge; and teach <em>him</em> in all things earnestly to strive after the best gifts, that <em>his</em> coming years may be crowned with the fulness of thy favour in this world, and life everlasting in the world that is to come; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'O Lord, grant that my <em>son</em> may be so protected by you in the business which <em>he</em> is about to undertake, that in all success <em>he</em> may acknowledge you as <em>his</em> Helper, and in all failure may find you as <em>his</em> Refuge; and teach <em>him</em> in all things earnestly to strive after the best gifts, that <em>his</em> coming years may be crowned with the fullness of your favor in this world, and life everlasting in the world to come; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -1689,6 +1722,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'Our Father, we rejoice in the guest who sits at meat with us, for our food is the more welcome because <em>he</em> shares it, and our home the dearer because it shelters <em>him</em>. Grant that in the happy exchange of thought and affection we may realize anew that all our gladness comes from the simple fellowship of our human kind, and that we are rich as long as we are loved.',
     ],
+    contemporary: [
+      'Our Father, we rejoice in the guest who sits at table with us, for our food is the more welcome because <em>he</em> shares it, and our home the dearer because it shelters <em>him</em>. Grant that in the happy exchange of thought and affection we may realize anew that all our gladness comes from the simple fellowship of our human kind, and that we are rich as long as we are loved.',
+    ],
   },
   {
     uuid: '4e90d957-f662-5969-82ef-25e8a4ede82b',
@@ -1697,6 +1733,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 145–146',
     paragraphs: [
       'O Lord Jesus Christ, who hadst not where to lay thy head, have mercy upon all those who are destitute of any earthly home. Thou hast borne their grief: pardon thou their sin. Give them the desire of industry and the opportunity of honest labour, that they may dwell peaceably upon the earth, until they come to those mansions which thou hast provided in thy Father’s house for all who will return through thyself into the way of salvation; where, with the Father and the Holy Ghost, thou livest and reignest, one God, world without end.',
+    ],
+    contemporary: [
+      'O Lord Jesus Christ, you had nowhere to lay your head: Have mercy upon all those who are destitute of any earthly home. You have borne their grief: pardon their sin. Give them the desire for industry and the opportunity of honest labor, that they may dwell peaceably on the earth, until they come to those mansions which you have provided in your Father’s house for all who will return through you into the way of salvation; where, with the Father and the Holy Spirit, you live and reign, one God, world without end.',
     ],
   },
   {
@@ -1708,6 +1747,10 @@ export const ADDITIONAL_PRAYERS = [
       'O Almighty God, who givest to all men liberally, and withdrawest thy gifts according to the wise dispensation of thy love, have mercy upon thy servant <em>N.</em>, and pour out on <em>him</em> thy grace, that <em>he</em> may give <em>himself</em> up into thy hands without reserve. May thy Holy Spirit so rule <em>his</em> heart, that <em>he</em>, abiding in thy peace, may be thankful to exercise, according to the measure of thine appointment, those faculties which thou givest <em>him</em>, and in submission to thy will may find the illumination of thy heavenly wisdom.',
       'Whatever of earthly knowledge thou mayest withdraw from <em>his</em> mind, suffer <em>him</em> not to lose that knowledge of thee wherein our everlasting life consists. Whatever delusions may from time to time disquiet <em>his</em> outer thoughts, suffer not the deceits of the tempter to draw <em>him</em> away from the blessedness of communion with thee. Give thy holy angels charge concerning <em>him</em>, and even through the darkness compass <em>him</em> round; protect <em>him</em> evermore, and grant that, in body, soul, and spirit, <em>he</em> may in the end be presented faultless before the throne of thy Majesty; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O Almighty God, you give to all liberally, and withdraw your gifts according to the wise dispensation of your love: Have mercy upon your servant <em>N.</em>, and pour out on <em>him</em> your grace, that <em>he</em> may give <em>himself</em> up into your hands without reserve. May your Holy Spirit so rule <em>his</em> heart, that <em>he</em>, abiding in your peace, may be thankful to exercise, according to the measure of your appointment, those faculties which you give <em>him</em>, and in submission to your will may find the illumination of your heavenly wisdom.',
+      'Whatever of earthly knowledge you may withdraw from <em>his</em> mind, do not let <em>him</em> lose that knowledge of you in which our everlasting life consists. Whatever delusions may from time to time disquiet <em>his</em> outer thoughts, do not let the deceits of the tempter draw <em>him</em> away from the blessedness of communion with you. Give your holy angels charge concerning <em>him</em>, and even through the darkness surround <em>him</em>; protect <em>him</em> evermore, and grant that, in body, soul, and spirit, <em>he</em> may in the end be presented faultless before the throne of your Majesty; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: '6a6f0d3d-8b55-53fe-ae22-f02171330aef',
@@ -1716,6 +1759,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'The Priest’s Prayer Book (1906), p. 132',
     paragraphs: [
       'O Lord Jesu Christ, who in thine Agony wast sore troubled; look, we beseech thee, mercifully upon thy servant, grant unto <em>his</em> body relief from pain, and to <em>his</em> mind that peace which passeth all understanding, that <em>he</em> may rest on thee for evermore; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+    contemporary: [
+      'O Lord Jesus Christ, in your Agony you were deeply troubled: Look, we pray, mercifully upon your servant; grant to <em>his</em> body relief from pain, and to <em>his</em> mind that peace which passes all understanding, that <em>he</em> may rest on you for evermore; for with the Father and the Holy Spirit you live and reign, one God, world without end.',
     ],
   },
   {
@@ -1726,6 +1772,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O God, forasmuch as the hearts of all men and their several needs are open unto thee, comfort, we beseech thee, with thy grace all those who, in the midst of natural suffering, are destitute of any who can sympathise with their pain. Grant that they, thus finding the insufficiency of earthly love, may seek that strength which thou art ever ready to impart, and that their relatives, beholding in them the manifest operation of thy Holy Spirit, may praise thee on their behalf, and be brought to the more perfect exercise of the due charity towards them; through Jesus Christ.',
     ],
+    contemporary: [
+      'O God, since all hearts and their various needs are open to you, comfort, we pray, with your grace all those who, in the midst of natural suffering, are destitute of any who can sympathize with their pain. Grant that they, thus finding the insufficiency of earthly love, may seek that strength which you are ever ready to impart, and that their relatives, beholding in them the manifest operation of your Holy Spirit, may praise you on their behalf, and be brought to the more perfect exercise of due charity toward them; through Jesus Christ.',
+    ],
   },
   {
     uuid: '95e7b9c4-9aea-5eff-92ee-72e8800ee563',
@@ -1734,6 +1783,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 146–147',
     paragraphs: [
       'O holy God, and most loving Father, be thou the solace of all those who are suffering through others’ unkindness. Grant that they may not be driven into sin by the conduct of others, but, returning good for evil, may grow in grace, and win others to thy love; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'O holy God and most loving Father, be the solace of all those who are suffering through the unkindness of others. Grant that they may not be driven into sin by the conduct of others, but, returning good for evil, may grow in grace, and win others to your love; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -1744,6 +1796,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Lord, comfort this thy servant in the loneliness of her widowhood, even as thou didst vouchsafe to comfort the widow of Sarepta by the ministry of Elias the Prophet; and grant unto her, in chaste devotion to thyself, to put away the remembrance of former pleasures, and, meditating by day and night upon thy law, to find in thee the repose of her soul. Let her ever act with discretion and mercy, tempering beneficence with humility, dignity with openness of heart, and sobriety with kindliness of demeanour, that she may bring forth fruit sixty-fold, and serving thee as Anna the Prophetess, in fasting and prayer, with a devout mind, may be found worthy of thy glory in the great day; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O Lord, comfort this your servant in the loneliness of her widowhood, even as you comforted the widow of Zarephath by the ministry of Elijah the Prophet; and grant her, in chaste devotion to you, to put away the remembrance of former pleasures, and, meditating by day and night upon your law, to find in you the repose of her soul. Let her ever act with discretion and mercy, tempering beneficence with humility, dignity with openness of heart, and sobriety with kindliness of demeanor, that she may bring forth fruit sixtyfold, and serving you as Anna the Prophetess did, in fasting and prayer, with a devout mind, may be found worthy of your glory in the great day; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'd1510baa-eeec-514c-b458-9b8fb9e145f4',
@@ -1752,6 +1807,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 124–125',
     paragraphs: [
       'Almighty God, and heavenly Father, who givest and takest away according to the wisdom of thy love, grant that they who have lost the property which once was theirs upon earth, may be drawn the more earnestly to make sure of their heavenly inheritance, that being poor in spirit, they may attain thy kingdom and be partakers of thy true riches; through Jesus Christ thy Son, our Lord.',
+    ],
+    contemporary: [
+      'Almighty God and heavenly Father, you give and take away according to the wisdom of your love: Grant that those who have lost the property which once was theirs on earth may be drawn the more earnestly to make sure of their heavenly inheritance, that being poor in spirit, they may attain your kingdom and be partakers of your true riches; through Jesus Christ your Son, our Lord.',
     ],
   },
   {
@@ -1762,6 +1820,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Lord Jesus Christ, who didst bear the reproach of sin, though thou hadst done nothing amiss, have mercy upon all who are falsely accused, and grant them with such meekness to bear their trouble, that they may obtain pardon for all their sins, through thy merits, in the day when thou shalt judge the secrets of all men.',
     ],
+    contemporary: [
+      'O Lord Jesus Christ, you bore the reproach of sin, though you had done nothing amiss: Have mercy upon all who are falsely accused, and grant them to bear their trouble with such meekness, that they may obtain pardon for all their sins, through your merits, in the day when you shall judge the secrets of all hearts.',
+    ],
   },
   {
     uuid: '5cdc9e0c-630d-5e82-9f05-87a969626fbb',
@@ -1770,6 +1831,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 147',
     paragraphs: [
       'Grant, O Lord, that they who are now at variance may be brought to harmony and goodwill, and seeking for themselves no more than is just, may be ready to forgive one another in love whatever earthly justice cannot set right, that they may find peace amongst themselves and reconciliation towards thee; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Grant, O Lord, that those who are now at variance may be brought to harmony and goodwill, and seeking for themselves no more than is just, may be ready to forgive one another in love whatever earthly justice cannot set right, that they may find peace among themselves and reconciliation toward you; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -1780,6 +1844,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O good Jesu, who didst vouchsafe to be tempted as we, to overcome Satan for us and in us; teach the tempted swiftly to hold to thee; hold them, lest they fall; raise them, if they give way; cheer them, if they despond; make them to hold tighter to thee; and never let us for an instant let thee go, until thou bless us.',
     ],
+    contemporary: [
+      'O good Jesus, you were willing to be tempted as we are, to overcome Satan for us and in us: Teach the tempted swiftly to hold to you; hold them, lest they fall; raise them, if they give way; cheer them, if they despond; make them hold tighter to you; and never let us for an instant let you go, until you bless us.',
+    ],
   },
   {
     uuid: '5b926add-a810-57dd-9927-5c3c5c39d1ab',
@@ -1788,6 +1855,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 76',
     paragraphs: [
       'O Lord our Light and our Salvation, banish the night of gloom and ignorance, and grant to those in doubt the illumination of truth and of knowledge: that their hope may be firmly set in thee, and the assaults of malicious foes may be brought to naught. Establish their confidence upon a rock of stone, that, surely grounded in the faith of Christ, they may be built up in love to their highest perfection.',
+    ],
+    contemporary: [
+      'O Lord our Light and our Salvation, banish the night of gloom and ignorance, and grant to those in doubt the illumination of truth and of knowledge; that their hope may be firmly set in you, and the assaults of malicious foes may be brought to nothing. Establish their confidence upon a rock of stone, that, surely grounded in the faith of Christ, they may be built up in love to their highest perfection.',
     ],
   },
   {
@@ -1798,6 +1868,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'Almighty and everlasting God, who dost govern all things in heaven and earth; Grant, we beseech thee, of thy loving-kindness, to this thy flock a <em>Pastor</em> who shall by holiness of life, wisdom in ruling, and faithfulness in teaching, be well-pleasing unto thee, and by watchfulness and zeal promote thy glory and the salvation of souls; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'Almighty and everlasting God, you govern all things in heaven and on earth: Grant, we pray, of your loving-kindness, to this your flock a <em>Pastor</em> who shall by holiness of life, wisdom in ruling, and faithfulness in teaching be well-pleasing to you, and by watchfulness and zeal promote your glory and the salvation of souls; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'edf9c2e3-b0a0-56f3-8c25-38a62289d141',
@@ -1806,6 +1879,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'A Book of Offices and Prayers (1927), pp. 95–96',
     paragraphs: [
       'Most merciful God, who art the fountain of all grace, grant, we beseech thee, to the teachers in this school thy gifts of wisdom, gentleness, and patience. May they find their work a joy, and count all labour light that is undertaken out of love towards thee. Guard them from the temptation to a careless and half-hearted service. May a consciousness of the solemn responsibility which is theirs be always present with them. Bless their every word to the good of the pupils committed to their care; and may thy Holy Spirit so enforce the teaching given by them that, at the last, the reward which thou hast promised those who turn many to righteousness may be theirs. All which we ask through Jesus Christ our Saviour.',
+    ],
+    contemporary: [
+      'Most merciful God, the fountain of all grace, grant, we pray, to the teachers in this school your gifts of wisdom, gentleness, and patience. May they find their work a joy, and count all labor light that is undertaken out of love for you. Guard them from the temptation to a careless and half-hearted service. May a consciousness of the solemn responsibility which is theirs be always present with them. Bless their every word to the good of the pupils committed to their care; and may your Holy Spirit so enforce the teaching given by them that, at the last, the reward which you have promised those who turn many to righteousness may be theirs. All this we ask through Jesus Christ our Savior.',
     ],
   },
   {
@@ -1816,6 +1892,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Lord Jesu Christ, our great High Priest, eternal in the heavens, who art thyself the caller and sender of all priests who minister in thy holy Gospel on the earth; mercifully vouchsafe unto all who from any cause are withdrawn from active labour in that holy calling, that they may ever bear in mind the solemn vows that they have made unto thee; may abstain from all worldly and sinful acts, words, and deeds; and may still do thee true and laudable service in their several conditions, that they finally lose not the reward which thou hast promised to thy true and faithful servants; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
+    contemporary: [
+      'O Lord Jesus Christ, our great High Priest, eternal in the heavens, you yourself are the caller and sender of all priests who minister in your holy Gospel on the earth: Mercifully grant to all who from any cause are withdrawn from active labor in that holy calling, that they may ever bear in mind the solemn vows that they have made to you; may abstain from all worldly and sinful acts, words, and deeds; and may still do you true and laudable service in their various conditions, that they may not finally lose the reward which you have promised to your true and faithful servants; for with the Father and the Holy Spirit you live and reign, one God, world without end.',
+    ],
   },
   {
     uuid: '40b2c612-c805-5f72-ad2a-2d3f4b4047da',
@@ -1824,6 +1903,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'The Priest’s Prayer Book (1906), pp. 27–28',
     paragraphs: [
       'Hear us, O merciful and gracious God, beseeching thee for all thy faithful who have bestowed their alms upon us: regard not our sins, but their faith, who in the faith of thy Name have given to us of their temporal goods. Thou, O God, who requitest all good works, repay them much for little, and eternal promises for earthly gifts, O Saviour of the world, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+    contemporary: [
+      'Hear us, O merciful and gracious God, as we pray for all your faithful who have bestowed their alms upon us: Regard not our sins, but their faith, who in the faith of your Name have given to us of their temporal goods. O God, you requite all good works: repay them much for little, and eternal promises for earthly gifts, O Savior of the world; for with the Father and the Holy Spirit you live and reign, one God, world without end.',
     ],
   },
   {
@@ -1834,6 +1916,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Lord, grant, we beseech thee, the gladness of home to those who are far away, to captives liberty, and the opening of the prison to them that are in bondage for thy truth, that thy people may rejoice in the freedom which thy mercy vouchsafes, both in this world and in that which is to come; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O Lord, grant, we pray, the gladness of home to those who are far away, liberty to captives, and the opening of the prison to those who are in bondage for your truth, that your people may rejoice in the freedom which your mercy grants, both in this world and in that which is to come; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'c08e1fe5-7836-5465-ac70-2b8c097c9b60',
@@ -1842,6 +1927,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 150–151',
     paragraphs: [
       'O Almighty God, who didst have mercy upon the race of man after the forfeiture of our original righteousness; Have mercy, according to the fulness of thy long-suffering, upon those who, having been once renewed by thy compassion, are yet again fallen by their own frailty. Let thy Spirit strive within them, and the remembrance of his former inspirations excite in them such hatred of their sin, and such vengeance against those earthly lusts by which they have been carried captive, that they may no longer hesitate to obey thy divine call, but may cast themselves upon thy mercy, and returning again with penitence to the embrace of thy love, may walk in the way of thy commandments; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'O Almighty God, you had mercy upon the human race after the forfeiture of our original righteousness: Have mercy, according to the fullness of your long-suffering, upon those who, having been once renewed by your compassion, have yet again fallen by their own frailty. Let your Spirit strive within them, and the remembrance of his former inspirations excite in them such hatred of their sin, and such vengeance against those earthly lusts by which they have been carried captive, that they may no longer hesitate to obey your divine call, but may cast themselves upon your mercy, and returning again with penitence to the embrace of your love, may walk in the way of your commandments; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -1852,6 +1940,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Lord, Holy Father, Almighty and Everlasting God, we pray thee that thou wouldest make the path of thy truth and wisdom plain before those who wander uncertainly and doubtfully in the darkness of this world, that when the eyes of their hearts are opened, they may acknowledge thee One God, the Father in the Son, and the Son in the Father and the Holy Ghost, and may attain the reward of this confession in the world to come; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O Lord, Holy Father, Almighty and Everlasting God, we pray you to make the path of your truth and wisdom plain before those who wander uncertainly and doubtfully in the darkness of this world, that when the eyes of their hearts are opened, they may acknowledge you, One God, the Father in the Son, and the Son in the Father and the Holy Spirit, and may attain the reward of this confession in the world to come; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'd2ea41ed-f11e-5ca6-b6f3-ad563cef838f',
@@ -1860,6 +1951,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Walter Rauschenbusch, For God and the People (1910), pp. 47–48',
     paragraphs: [
       'O God, enlarge within us the sense of fellowship with all the living things, our little brothers, to whom thou hast given this earth as their home in common with us. We remember with shame that in the past we have exercised the high dominion of man with ruthless cruelty, so that the voice of the Earth, which should have gone up to thee in song, has been a groan of travail. May we realize that they live, not for us alone, but for themselves and for thee, and that they love the sweetness of life even as we, and serve thee in their place better than we in ours.',
+    ],
+    contemporary: [
+      'O God, enlarge within us the sense of fellowship with all living things, our little brothers, to whom you have given this earth as their home in common with us. We remember with shame that in the past we have exercised our high dominion with ruthless cruelty, so that the voice of the Earth, which should have gone up to you in song, has been a groan of travail. May we realize that they live, not for us alone, but for themselves and for you, and that they love the sweetness of life even as we do, and serve you in their place better than we do in ours.',
     ],
   },
   {
@@ -1870,6 +1964,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'Lord God, gracious and full of mercy, longsuffering and full of goodness and faithfulness, with heartfelt sorrow and repentance we acknowledge that in thy sight we have richly deserved the now threatening danger of fire which can easily gain mastery and destroy everything, wiping us out as were Sodom and Gomorrha, and leaving us desolate as were Adama and Zeboim. Since thou, however, desirest not our destruction, but rather that sinners repent, and turn unto thee and live, we do heartily beseech thee graciously to turn away from us this well-merited punishment for our sins, together with all destructive winds and storms; remembering thy grace and mercy in the midst of thine anger, and command and say to this threatening fire, It is enough. We ask it for the sake of thy dear Son, who has released us from thy just wrath and punishment, bearing the guilt of our sins, suffering and paying the whole price thereof. Lord, hear us. Lord, have mercy. Lord, hear and act, and withhold not, for thine own sake, O Lord our God.',
     ],
+    contemporary: [
+      'Lord God, gracious and full of mercy, long-suffering and full of goodness and faithfulness, with heartfelt sorrow and repentance we acknowledge that in your sight we have richly deserved the now threatening danger of fire which can easily gain mastery and destroy everything, wiping us out like Sodom and Gomorrah, and leaving us desolate like Admah and Zeboiim. Since you, however, do not desire our destruction, but rather that sinners repent, and turn to you and live, we heartily pray you graciously to turn away from us this well-merited punishment for our sins, together with all destructive winds and storms; and remembering your grace and mercy in the midst of your anger, command and say to this threatening fire, “It is enough.” We ask it for the sake of your dear Son, who has released us from your just wrath and punishment, bearing the guilt of our sins, suffering and paying the whole price for them. Lord, hear us. Lord, have mercy. Lord, hear and act, and do not withhold, for your own sake, O Lord our God.',
+    ],
   },
   {
     uuid: '4a8fc239-0c16-5d0d-9f24-5b499c09349b',
@@ -1878,6 +1975,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Wilhelm Loehe, Seed-Grains of Prayer, pp. 336–337',
     paragraphs: [
       'Almighty God, in whose hand and power are all things which are and move and have their being, thou hast caused the winds to come forth from their secret chambers, that they rush over the land with great destruction in their wake, and we, timid creatures, fear that thou hast given power to the destructive fiend of hell to carry out thy judgments upon our manifold sins and transgressions. O tarry, Lord God of mercy and grace! For the sake of the Mediator who is interceding for us, even Jesus Christ, forgive us our transgressions and let thy grace abound over thy justice. Let the terrible howling and storming of the winds be stilled, and fill our trembling hearts with the peace of thy Holy Spirit who shall dwell in us, and keep us in childlike fear and humble thanksgiving for evermore; for thine only Son, Jesus Christ’s sake.',
+    ],
+    contemporary: [
+      'Almighty God, in whose hand and power are all things which are and move and have their being, you have caused the winds to come forth from their secret chambers, to rush over the land with great destruction in their wake, and we, timid creatures, fear that you have given power to the destructive fiend of hell to carry out your judgments upon our manifold sins and transgressions. O hold back, Lord God of mercy and grace! For the sake of the Mediator who is interceding for us, even Jesus Christ, forgive us our transgressions and let your grace abound over your justice. Let the terrible howling and storming of the winds be stilled, and fill our trembling hearts with the peace of your Holy Spirit, who shall dwell in us, and keep us in childlike fear and humble thanksgiving for evermore; for the sake of your only Son, Jesus Christ.',
     ],
   },
   {
@@ -1889,6 +1989,10 @@ export const ADDITIONAL_PRAYERS = [
       'Most mighty God, let all the mighty of the earth praise and worship thee, O God, for thou art Lord in the highest throne, and all are thy subjects. All things acknowledge thee as their creator, and tremble before thy divine majesty. Great mountains and the deeps fear thy wrath. The whole earth trembles. Oceans and seas flee from thy wrath.',
       'Most merciful God, preserve us from thine anger. Make thy face to shine upon us and be gracious unto us. Protect our bodies and lives, our house and our home from the threatenings of the storm, from its fiery flashings, from its thunders and from every destruction. Save also the fruits of the field from hail and tempest, from waters and from every harm. Holy Lord, save us from an evil death. May God, the Father who permitted his Son to suffer the pains of the cross in my stead, keep me. Jesus of Nazareth, King of the Jews, preserve me. Holy Ghost, who hast set me apart by thy baptism and the sign of the sacred cross, defend my soul that no evil befall me.',
     ],
+    contemporary: [
+      'Most mighty God, let all the mighty of the earth praise and worship you, O God, for you are Lord in the highest throne, and all are your subjects. All things acknowledge you as their creator, and tremble before your divine majesty. Great mountains and the deeps fear your wrath. The whole earth trembles. Oceans and seas flee from your wrath.',
+      'Most merciful God, preserve us from your anger. Make your face to shine upon us and be gracious to us. Protect our bodies and lives, our house and our home from the threatenings of the storm, from its fiery flashings, from its thunders and from every destruction. Save also the fruits of the field from hail and tempest, from waters and from every harm. Holy Lord, save us from an evil death. May God, the Father who permitted his Son to suffer the pains of the cross in my stead, keep me. Jesus of Nazareth, King of the Jews, preserve me. Holy Spirit, who set me apart by your baptism and the sign of the sacred cross, defend my soul, that no evil may befall me.',
+    ],
   },
   {
     uuid: '21839c81-0e0d-5ffb-9b53-12c2400f6853',
@@ -1898,6 +2002,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O thou great Champion of the outcast and the weak, we remember before thee the people of other nations who are coming to our land, seeking bread, a home, and a future. May we look with thy compassion upon those who have been drained and stunted by the poverty and oppression of centuries. In a nation dedicated to liberty may they not find the old oppression and a fiercer greed. May they never find that the arm of the law is but the arm of the strong. Help our whole people henceforth to keep in leash the cunning that would devour the simple. May they feel here the pure air of freedom and face the morning radiance of a joyous hope.',
     ],
+    contemporary: [
+      'O great Champion of the outcast and the weak, we remember before you the people of other nations who are coming to our land, seeking bread, a home, and a future. May we look with your compassion upon those who have been drained and stunted by the poverty and oppression of centuries. In a nation dedicated to liberty may they not find the old oppression and a fiercer greed. May they never find that the arm of the law is but the arm of the strong. Help our whole people henceforth to keep in check the cunning that would devour the simple. May they feel here the pure air of freedom and face the morning radiance of a joyous hope.',
+    ],
   },
   {
     uuid: '18049b8e-d45d-5884-9367-913caf4a278c',
@@ -1906,6 +2013,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 133',
     paragraphs: [
       'O Lord Jesus Christ, who wast subject to thine earthly superiors as a boy upon the earth; Have mercy upon all who are now at school, and prepare them for the work to which thou art purposing to call them. Grant that the temptations of youth may not destroy the hopes of their mature life. Make them humble and loving, teachable and diligent. Deliver them from all irreverence and hardness of heart; from anger and intemperance; from impurity, whether of mind or body; from dishonesty and falsehood; from sloth and fastidiousness; and from covetousness and discontent. Give them grace to set a bridle upon their fleshly desires, that they may be kept free from the bitterness of indulged sin, and serving thee in this world, may receive in the world to come the blessings of the pure in heart, beholding thee with a perfect contemplation in the glory of the Father.',
+    ],
+    contemporary: [
+      'O Lord Jesus Christ, you were subject to your earthly superiors as a boy upon the earth: Have mercy upon all who are now at school, and prepare them for the work to which you intend to call them. Grant that the temptations of youth may not destroy the hopes of their mature life. Make them humble and loving, teachable and diligent. Deliver them from all irreverence and hardness of heart; from anger and intemperance; from impurity, whether of mind or body; from dishonesty and falsehood; from sloth and fastidiousness; and from covetousness and discontent. Give them grace to set a bridle upon their fleshly desires, that they may be kept free from the bitterness of indulged sin, and serving you in this world, may receive in the world to come the blessings of the pure in heart, beholding you with a perfect contemplation in the glory of the Father.',
     ],
   },
   {
@@ -1917,6 +2027,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Lord, be with those who at this season will be taking needful rest and change from daily toil. Let thy presence brighten their holiday. May sin have no power to spoil enjoyment, and grant to them on their return renewed strength in body and mind for life’s daily duties; for the sake of Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O Lord, be with those who at this season will be taking needful rest and change from daily toil. Let your presence brighten their holiday. May sin have no power to spoil enjoyment, and grant to them on their return renewed strength in body and mind for life’s daily duties; for the sake of Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'e0ebeb84-773e-5045-a5be-c9285132f159',
@@ -1924,6 +2037,9 @@ export const ADDITIONAL_PRAYERS = [
     title: 'For Those for Whom We Work',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 77',
     paragraphs: [
+      'Grant, O Lord, that those for whom I work in the way of the world may be united with me in the way of truth, by a mutual remembrance in prayer to the furtherance of our common salvation; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
       'Grant, O Lord, that those for whom I work in the way of the world may be united with me in the way of truth, by a mutual remembrance in prayer to the furtherance of our common salvation; through Jesus Christ our Lord.',
     ],
   },
@@ -1935,6 +2051,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O almighty God, who hast instructed thy holy Church with the heavenly doctrine of thy Evangelist Saint Mark: Give us grace, that, being not like children carried away with every blast of vain doctrine, we may be established in the truth of thy holy Gospel; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O almighty God, you have instructed your holy Church with the heavenly doctrine of your Evangelist Saint Mark: Give us grace, that, not being like children carried away with every blast of vain doctrine, we may be established in the truth of your holy Gospel; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'b3f96c01-2fed-5bf9-b149-51ab983a3517',
@@ -1943,6 +2062,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'The Book of Common Prayer (1662)',
     paragraphs: [
       'Grant, O merciful God, that as thine holy Apostle Saint James, leaving his father and all that he had, without delay was obedient unto the calling of thy Son Jesus Christ, and followed him; so we, forsaking all worldly and carnal affections, may be evermore ready to follow thy holy commandments; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Grant, O merciful God, that as your holy Apostle Saint James, leaving his father and all that he had, without delay was obedient to the calling of your Son Jesus Christ, and followed him; so we, forsaking all worldly and carnal affections, may be evermore ready to follow your holy commandments; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -1953,6 +2075,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'Almighty God, who madest thy blessed Son to be circumcised, and obedient to the law for man: Grant us the true circumcision of the Spirit; that, our hearts, and all our members, being mortified from all worldly and carnal lusts, we may in all things obey thy blessed will; through the same thy Son Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'Almighty God, you made your blessed Son to be circumcised, and obedient to the law for our sake: Grant us the true circumcision of the Spirit; that, our hearts, and all our members, being mortified from all worldly and carnal lusts, we may in all things obey your blessed will; through your Son Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'ac78ad28-4d01-55cd-826c-0b5f761d4a02',
@@ -1961,6 +2086,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'The Primer (1553), p. 470',
     paragraphs: [
       'When thou livedst in this world, O Lord Christ, thou shewedst thyself a mere mirror of perfect patience, suffering quietly not only the spiteful words, but also cruel deeds of thy most cruel enemies, forgiving them and praying for them, which most tyrantlike handled thee. Give me grace, O most meek and loving Lamb of God, to follow this thy patience, quietly to bear the slanderous words of mine adversaries, patiently to suffer the cruel deeds of mine enemies, to forgive them, to pray for them, yea, to do good for them, and by no means to go about once to avenge myself, but rather give place unto wrath, seeing that vengeance is thine, and thou wilt reward; seeing also that thou helpest them to their right that suffer wrong; that I thus patiently suffering all evils may afterward reign with thee in glory.',
+    ],
+    contemporary: [
+      'When you lived in this world, O Lord Christ, you showed yourself a true mirror of perfect patience, suffering quietly not only the spiteful words, but also the cruel deeds of your most cruel enemies, forgiving them and praying for them, who most tyrannically handled you. Give me grace, O most meek and loving Lamb of God, to follow this your patience, quietly to bear the slanderous words of my adversaries, patiently to suffer the cruel deeds of my enemies, to forgive them, to pray for them, yes, to do good for them, and by no means to go about once to avenge myself, but rather to give place to wrath, seeing that vengeance is yours, and you will repay; seeing also that you help to their right those who suffer wrong; that I, thus patiently suffering all evils, may afterward reign with you in glory.',
     ],
   },
   {
@@ -1971,6 +2099,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Almighty and merciful God, bring home to all of our consciences so true a sense of sin, that knowing ourselves to have no claim upon thy consideration, we may always accept the wrongs done to us by our fellow-creatures as part of the discipline of thy just providence; and to those who are tempted by an unforgiving spirit show thy mercy, that, being transformed by the power of thy love, they may be approved of thee in the day when thy justice shall be manifested; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O Almighty and merciful God, bring home to all of our consciences so true a sense of sin, that knowing ourselves to have no claim upon your consideration, we may always accept the wrongs done to us by our fellow creatures as part of the discipline of your just providence; and to those who are tempted by an unforgiving spirit show your mercy, that, being transformed by the power of your love, they may be approved by you in the day when your justice shall be manifested; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'c4f35ca8-6ee4-5f42-920a-cea7eab786a3',
@@ -1979,6 +2110,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 319',
     paragraphs: [
       'O Lord God Almighty and all-merciful, cleanse those whom I have defiled, heal those whom I have wounded, strengthen those whom I have enfeebled, set right those whom I have misled, recall to thyself those whom I have alienated from thee. I pray thee save these sinners, save all sinners, and amongst all sinners save me the sinner, for Jesus’ sake, the Friend of sinners.',
+    ],
+    contemporary: [
+      'O Lord God Almighty and all-merciful, cleanse those whom I have defiled, heal those whom I have wounded, strengthen those whom I have enfeebled, set right those whom I have misled, recall to yourself those whom I have alienated from you. I pray you, save these sinners, save all sinners, and among all sinners save me, the sinner, for the sake of Jesus, the Friend of sinners.',
     ],
   },
   {
@@ -1993,6 +2127,13 @@ export const ADDITIONAL_PRAYERS = [
       'When thou rewardest the small that fear thy name, remember, I beseech thee, for good, ignorant disciples, halting followers, weak cross-bearers, the kneelers on feeble knees, the faint believers who faint not utterly: and in that day show them mercy.',
       'Nor forget any, nor forget me: but in that day show us mercy.',
     ],
+    contemporary: [
+      'O Lord Jesus, you know those who are yours: When you reward your servants the prophets, remember, I pray, for good, those who have taught me, rebuked me, counseled me, guided me; and in that day show them mercy.',
+      'When you reward the Saints, remember, I pray, for good, those who have surrounded me with holy influences, borne with me, forgiven me, sacrificed themselves for me, loved me; and in that day show them mercy.',
+      'When you reward the great who fear your Name, remember, I pray, for good, those who have been my patterns of any virtue or grace, of repentance, acknowledgment of offenses, begging of pardon, obedience, patience, perseverance; and in that day show them mercy.',
+      'When you reward the small who fear your Name, remember, I pray, for good, ignorant disciples, halting followers, weak cross-bearers, the kneelers on feeble knees, the faint believers who do not faint utterly; and in that day show them mercy.',
+      'Nor forget any, nor forget me; but in that day show us mercy.',
+    ],
   },
   {
     uuid: 'e6604a6d-9b0b-5b20-beda-d8d7afe2557e',
@@ -2001,6 +2142,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'A Book of Offices and Prayers (1927), p. 145',
     paragraphs: [
       'O God, who art of purer eyes than to behold iniquity; Mercifully grant unto us such a sense of sin that we may receive cleansing, and such cleansing that we may be made pure in heart, and may see thee for evermore; through our Saviour Jesus Christ.',
+    ],
+    contemporary: [
+      'O God, your eyes are too pure to behold iniquity: Mercifully grant us such a sense of sin that we may receive cleansing, and such cleansing that we may be made pure in heart, and may see you for evermore; through our Savior Jesus Christ.',
     ],
   },
   {
@@ -2011,6 +2155,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Lord Jesu Christ, who hast said, My Father worketh hitherto, and I work; grant us, we beseech thee, such zeal in thy service, that we may never be weary in well doing, but may labour steadfastly unto the end; through thy mercy, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
+    contemporary: [
+      'O Lord Jesus Christ, you said, “My Father is working until now, and I am working”: Grant us, we pray, such zeal in your service, that we may never be weary in doing good, but may labor steadfastly to the end; through your mercy, for with the Father and the Holy Spirit you live and reign, one God, world without end.',
+    ],
   },
   {
     uuid: 'e3cc6ae6-54f1-5f15-966f-cf2fd22e8bbf',
@@ -2019,6 +2166,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'The Book of Common Worship (1906), p. 147',
     paragraphs: [
       'Almighty God, gracious Father of men and angels, who openest thine hand and fillest all things with plenty; Teach us to use the gifts of thy providence soberly and temperately, that our temptations may not be too strong for us, nor our affections sensual and unholy. Grant, O Lord, that the blessings which thou givest us may neither minister to sin nor to sickness, but to health and holiness and thanksgiving; that in the strength of thy provision we may faithfully and diligently serve thee, may worthily feast at thy Table here, and be accounted worthy to sit down at thy Table hereafter; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, gracious Father of men and angels, you open your hand and fill all things with plenty: Teach us to use the gifts of your providence soberly and temperately, that our temptations may not be too strong for us, nor our affections sensual and unholy. Grant, O Lord, that the blessings which you give us may minister neither to sin nor to sickness, but to health and holiness and thanksgiving; that in the strength of your provision we may faithfully and diligently serve you, may worthily feast at your Table here, and be accounted worthy to sit down at your Table hereafter; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -2030,6 +2180,10 @@ export const ADDITIONAL_PRAYERS = [
       'O God our heavenly Father, whose gift is length of days; Help us to make the noblest use of mind and body in our advancing years. According to our strength apportion thou our work. As thou hast pardoned our transgressions, sift the ingatherings of our memory that evil may grow dim and good may shine forth clearly. We bless thee for thy gifts, and especially for thy presence and the love of friends in heaven and earth. Grant us new ties of friendship, new opportunities of service, joy in the growth and happiness of children, sympathy with those who bear the burdens of the world, clear thought and quiet faith.',
       'Teach us to bear infirmities with cheerful patience. Keep us from narrow pride in out-grown ways, blind eyes that will not see the good of change, impatient judgments of the methods and experiments of others. Let thy peace rule our spirits through all the trial of our waning powers. Take from us all fear of death, and all despair or undue love of life, that with glad hearts at rest in thee we may await thy will concerning us; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O God our heavenly Father, whose gift is length of days: Help us to make the noblest use of mind and body in our advancing years. According to our strength apportion our work. As you have pardoned our transgressions, sift the ingatherings of our memory, that evil may grow dim and good may shine forth clearly. We bless you for your gifts, and especially for your presence and the love of friends in heaven and on earth. Grant us new ties of friendship, new opportunities of service, joy in the growth and happiness of children, sympathy with those who bear the burdens of the world, clear thought and quiet faith.',
+      'Teach us to bear infirmities with cheerful patience. Keep us from narrow pride in outgrown ways, blind eyes that will not see the good of change, impatient judgments of the methods and experiments of others. Let your peace rule our spirits through all the trial of our waning powers. Take from us all fear of death, and all despair or undue love of life, that with glad hearts at rest in you we may await your will concerning us; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'dc8ba13c-59c3-5944-bca3-6cf24f06fc97',
@@ -2038,6 +2192,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Samuel Johnson, Prayers and Meditations, p. 101',
     paragraphs: [
       'Almighty God, merciful Father, who hast permitted me to see the beginning of another year, grant that the time which thou shalt yet afford me may be spent to thy glory, and the salvation of my own soul. Strengthen all good resolutions, and take not from me thy Holy Spirit, but have mercy upon me, and shed thy blessing both on my soul and body, for the sake of Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, merciful Father, you have permitted me to see the beginning of another year: Grant that the time which you shall yet afford me may be spent to your glory, and the salvation of my own soul. Strengthen all good resolutions, and do not take from me your Holy Spirit, but have mercy upon me, and shed your blessing both on my soul and body, for the sake of Jesus Christ our Lord.',
     ],
   },
   {
@@ -2048,6 +2205,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O Jesus, eternal Wisdom, and most mighty Counsellor, grant me the light of thy Holy Spirit, that I may know what thou wouldest have me do; I offer myself entirely to thee, do with me what seemeth good in thy sight: not my will but thine be done. Correct whatsoever thou seest amiss in me, strengthen my weak resolutions, restrain my wayward desires: remove all hindrances to the fulfilment of thy will, and give me grace so to follow the leadings of thy providence, that my life may be spent to thy honour and glory, in whatsoever way it pleases thee; who livest and reignest God for ever and ever.',
     ],
+    contemporary: [
+      'O Jesus, eternal Wisdom and most mighty Counselor, grant me the light of your Holy Spirit, that I may know what you would have me do. I offer myself entirely to you; do with me what seems good in your sight: not my will but yours be done. Correct whatever you see amiss in me, strengthen my weak resolutions, restrain my wayward desires; remove all hindrances to the fulfillment of your will, and give me grace so to follow the leadings of your providence, that my life may be spent to your honor and glory, in whatever way it pleases you; for you live and reign, God for ever and ever.',
+    ],
   },
   {
     uuid: '482faba8-c366-5dc5-8ba7-8fafbd0c2bbe',
@@ -2056,6 +2216,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'A Treasury of Devotion, ed. T. T. Carter, p. 32',
     paragraphs: [
       'O God, who knowest that we are not sufficient of ourselves to think anything as of ourselves, but that all our sufficiency is of thee, assist us with thy grace in this work which we are about to undertake, direct us in it by thy wisdom, support us by thy power, that, doing our duty diligently, we may bring it to a good end, so that it may be profitable to our souls, and tend to the greater glory of thy Name; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'O God, you know that we are not sufficient of ourselves to think anything as of ourselves, but that all our sufficiency is from you: Assist us with your grace in this work which we are about to undertake, direct us in it by your wisdom, support us by your power, that, doing our duty diligently, we may bring it to a good end, so that it may be profitable to our souls, and tend to the greater glory of your Name; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -2066,6 +2229,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O ineffable Creator, my Lord, and my God, who art the true Fountain and one essential Principle of light and wisdom, deign to shed the brightness of thy light on the darkness of my understanding. O thou, who madest eloquent the tongues of the speechless, instruct my tongue and pour forth on my lips the grace of thy blessing. Grant to me readiness and acuteness in understanding what I am about to teach, and power, clearness, and ease in expressing it. Give me, I pray thee, the help of thy grace, that I may please thee in this that I would do for thy honour and glory; through Jesus Christ our Lord.',
     ],
+    contemporary: [
+      'O ineffable Creator, my Lord and my God, you are the true Fountain and one essential Principle of light and wisdom: Be pleased to shed the brightness of your light on the darkness of my understanding. You made eloquent the tongues of the speechless: instruct my tongue and pour forth on my lips the grace of your blessing. Grant to me readiness and acuteness in understanding what I am about to teach, and power, clearness, and ease in expressing it. Give me, I pray, the help of your grace, that I may please you in this that I would do for your honor and glory; through Jesus Christ our Lord.',
+    ],
   },
   {
     uuid: 'dec9fa67-e3f4-5974-a4e0-966e5af3b033',
@@ -2074,6 +2240,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'A Treasury of Devotion, ed. T. T. Carter, p. 32',
     paragraphs: [
       'O God, who didst cause the children of Israel to pass with dry feet through the midst of the sea, and who, by the guidance of a star, didst show to the three Wise Men the way that led to thyself: grant to us, we beseech thee, a prosperous journey and a peaceful time; that, accompanied by thy holy Angels, we may arrive safely at the place whither we are going, and finally, through thy mercy, enter the haven of eternal rest.',
+    ],
+    contemporary: [
+      'O God, you caused the children of Israel to pass with dry feet through the midst of the sea, and, by the guidance of a star, you showed to the three Wise Men the way that led to you: Grant to us, we pray, a prosperous journey and a peaceful time; that, accompanied by your holy Angels, we may arrive safely at the place to which we are going, and finally, through your mercy, enter the haven of eternal rest.',
     ],
   },
   {
@@ -2084,6 +2253,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'Our heavenly Father, who hast mercifully inclined thine ear unto our supplications, and granted our heart’s desire; Let this new proof and token of thy favour, we beseech thee, more closely bind our hearts to thee in grateful love; that the blessing which thou hast bestowed may never be turned from the good purpose of thy giving; that the lives to which thou hast been gracious may be consecrated to thy glory; and that our thankfulness may not be in word only, but in deed and in truth; through our Lord Jesus Christ.',
     ],
+    contemporary: [
+      'Our heavenly Father, you have mercifully inclined your ear to our supplications, and granted our heart’s desire: Let this new proof and token of your favor, we pray, more closely bind our hearts to you in grateful love; that the blessing which you have bestowed may never be turned from the good purpose of your giving; that the lives to which you have been gracious may be consecrated to your glory; and that our thankfulness may not be in word only, but in deed and in truth; through our Lord Jesus Christ.',
+    ],
   },
   {
     uuid: 'c7658a5a-7fc9-50c1-9c54-121328f04f03',
@@ -2092,6 +2264,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Walter Rauschenbusch, For God and the People (1910), p. 41',
     paragraphs: [
       'O Lord, our hearts are full of gratitude and praise, for after the long days of separation thou hast brought us together again to look into the dear faces and read their love as of old. As the happy memories of the years when we were young together rise up to cheer us, may we feel anew how closely our lives were wrought into one another in their early making, and what a treasure we have had in our home. Whatever new friendships we may form, grant that the old loves may abide to the end and grow ever sweeter with the ripening years.',
+    ],
+    contemporary: [
+      'O Lord, our hearts are full of gratitude and praise, for after the long days of separation you have brought us together again to look into the dear faces and read their love as of old. As the happy memories of the years when we were young together rise up to cheer us, may we feel anew how closely our lives were woven into one another in their early making, and what a treasure we have had in our home. Whatever new friendships we may form, grant that the old loves may abide to the end and grow ever sweeter with the ripening years.',
     ],
   },
   {
@@ -2102,6 +2277,9 @@ export const ADDITIONAL_PRAYERS = [
     paragraphs: [
       'O God, we offer thee praise and benediction for the sweet ministries of motherhood in human life. We bless thee for our own dear mothers who built up our lives by theirs; who bore us in travail and loved us the more for the pain we gave; who nourished us at their breast and hushed us to sleep in the warm security of their arms. We thank thee for their tireless love, for their voiceless prayers, for the agony with which they followed us through our sins and won us back, for the Christly power of sacrifice and redemption in mother-love. We pray thee to forgive us if in thoughtless selfishness we have taken their love as our due without giving the tenderness which they craved as their sole reward. And if the great treasure of a mother’s life is still spared to us, may we do for her feebleness what she did for ours.',
     ],
+    contemporary: [
+      'O God, we offer you praise and blessing for the sweet ministries of motherhood in human life. We bless you for our own dear mothers who built up our lives by theirs; who bore us in travail and loved us the more for the pain we gave; who nourished us at their breast and hushed us to sleep in the warm security of their arms. We thank you for their tireless love, for their voiceless prayers, for the agony with which they followed us through our sins and won us back, for the Christly power of sacrifice and redemption in mother-love. We pray you to forgive us if in thoughtless selfishness we have taken their love as our due without giving the tenderness which they craved as their sole reward. And if the great treasure of a mother’s life is still spared to us, may we do for her feebleness what she did for ours.',
+    ],
   },
   {
     uuid: '44557fe2-6343-5107-8602-d79aef7647c9',
@@ -2110,6 +2288,9 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Samuel McComb, A Book of Prayers (1912), pp. 215–216',
     paragraphs: [
       'O thou, who proclaimest liberty to the captives, and the opening of the prisons to them that are bound; we rejoice that thou hast brought the soul of this thy servant out of prison that <em>he</em> might praise thy Name. Thou didst inspire <em>him</em> with pure desires. Thou didst rouse <em>him</em> again and again from despair and didst sustain <em>him</em> in the fight for freedom. And now we bless thee that thou hast crowned <em>his</em> efforts with success. Abide with <em>him</em> and in <em>him</em> that henceforth <em>he</em> may bear the fruits of good living. So fill <em>him</em> with love and holiness, with courage and trust, that through all the coming days temptation will lose its power. Let the dead past bury its dead. Go with <em>him</em> into the new world of joy and peace and health. Inspire <em>him</em> with the resolve to do something for thy sake, to tell another imprisoned soul what great things thou hast done that, if it please thee, <em>he</em> may have a double joy. Hear our thanksgiving and bless us through Jesus Christ, our Lord.',
+    ],
+    contemporary: [
+      'O Lord, you proclaim liberty to the captives, and the opening of the prisons to those who are bound: We rejoice that you have brought the soul of this your servant out of prison that <em>he</em> might praise your Name. You inspired <em>him</em> with pure desires. You roused <em>him</em> again and again from despair and sustained <em>him</em> in the fight for freedom. And now we bless you that you have crowned <em>his</em> efforts with success. Abide with <em>him</em> and in <em>him</em> that henceforth <em>he</em> may bear the fruits of good living. So fill <em>him</em> with love and holiness, with courage and trust, that through all the coming days temptation will lose its power. Let the dead past bury its dead. Go with <em>him</em> into the new world of joy and peace and health. Inspire <em>him</em> with the resolve to do something for your sake, to tell another imprisoned soul what great things you have done that, if it please you, <em>he</em> may have a double joy. Hear our thanksgiving and bless us through Jesus Christ, our Lord.',
     ],
   },
 ];
