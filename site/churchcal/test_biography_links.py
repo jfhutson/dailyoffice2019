@@ -40,6 +40,11 @@ class BiographyLinksTests(SimpleTestCase):
         links = biography_links(commemoration(lydia["uuid"]))
         self.assertEqual([link["title"] for link in links], ["Lydia", "Dorcas", "Phoebe", "", ""])
 
+    def test_new_zealand_book_only_where_the_canadian_one_has_no_life(self):
+        entries = json.loads(DATA_FILE.read_text(encoding="utf-8"))["commemorations"]
+        self.assertTrue(any("new_zealand" in entry for entry in entries))
+        self.assertEqual([entry["name"] for entry in entries if {"canada", "new_zealand"} <= set(entry)], [])
+
     def test_a_copy_keeps_the_links_of_its_original(self):
         moved = commemoration(LAUD).copy()
         self.assertIsNone(moved.pk)

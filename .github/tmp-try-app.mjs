@@ -665,6 +665,69 @@ await step('Widget shows the picture', async () => {
   note('Taller widget shows it larger', !!tall && after[3] - after[1] > y2 - y1 && tall.width * tall.height > (usual ? usual.width * usual.height : 0), JSON.stringify({ widget: after, tall }));
 });
 
+// December 29, 2026 is Becket's by default, in red; the weekday, chosen in the
+// app, is white, which the widget draws as gold.
+await step('Widget follows the commemoration', async () => {
+  sh('su 0 date 122910002026.00');
+  const node = (id) => {
+    sh('uiautomator dump /sdcard/window.xml');
+    return (sh('cat /sdcard/window.xml').match(new RegExp(`<node[^>]*:id/${id}"[^>]*>`)) || [])[0];
+  };
+  // The season colors in TodayWidget.kt, light and dark.
+  const COLORS = { red: ['a8241c', 'e4776d'], gold: ['9a7a22', 'dcbc66'], purple: ['5b2b84', 'bb9cdb'] };
+  const bar = () => {
+    const [x1, y1, , y2] = node('widget_root').match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).slice(1).map(Number);
+    const raw = execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 1 << 28 });
+    const [width, height] = [raw.readUInt32LE(0), raw.readUInt32LE(4)];
+    const start = raw.length - width * height * 4;
+    const line = Math.round((y1 + y2) / 2);
+    for (let x = x1; x < x1 + 40; x += 1) {
+      const at = start + (line * width + x) * 4;
+      const hex = raw.subarray(at, at + 3).toString('hex');
+      const found = Object.keys(COLORS).find((name) => COLORS[name].includes(hex));
+      if (found) return found;
+    }
+    return 'none known';
+  };
+  const home = async (wanted) => {
+    sh('input keyevent 3');
+    let seen = null;
+    for (let i = 0; i < 15; i += 1) {
+      await sleep(2000);
+      await uncover();
+      const found = node('widget_title');
+      seen = found ? found.match(/ text="([^"]*)"/)[1] : seen;
+      if (wanted.test(seen || '')) break;
+      if (!found && i % 4 === 3) sh('input swipe 950 1200 100 1200 200');
+    }
+    await sleep(2000);
+    return `${seen}: ${bar()}`;
+  };
+  const choose = async (name) => {
+    sh(`am start -W -n ${PKG}/com.dailyoffice2019.app.MainActivity`);
+    await sleep(2000);
+    await open('/day/2026/12/29/');
+    await until('the commemoration and the weekday', 60, () => document.querySelectorAll('.feast-choice__option').length === 2);
+    await press(name, '.feast-choice__option');
+    await sleep(3000);
+  };
+  socket.close();
+  sh(`am force-stop ${PKG}`);
+  sh(`am start -W -n ${PKG}/com.dailyoffice2019.app.MainActivity`);
+  await connect();
+  await until('the start page', 90, () => document.querySelectorAll('main a, main button').length > 3);
+  await sleep(8000);
+  const byDefault = await home(/Becket/);
+  await shot('29-widget-becket');
+  await choose('Tuesday');
+  const weekday = await home(/Tuesday/);
+  await shot('30-widget-weekday');
+  await choose('Becket');
+  const back = await home(/Becket/);
+  await shot('31-widget-becket-again');
+  note('Widget follows the commemoration', /Becket.*: red$/.test(byDefault) && /Tuesday.*: gold$/.test(weekday) && /Becket.*: red$/.test(back), JSON.stringify({ byDefault, weekday, back }));
+});
+
 await step('No crashes', async () => {
   const log = adb('logcat', '-d');
   fs.writeFileSync(`${out}/log.txt`, log.split('\n').filter((l) => l.includes('dailyoffice') || / (E|F) /.test(l) || /Capacitor|chromium/.test(l)).join('\n'));

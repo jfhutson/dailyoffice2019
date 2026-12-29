@@ -112,6 +112,34 @@ describe('choosing between two feasts', () => {
     expect(await keptAlternates()).toEqual(['2026-12-28']);
   });
 
+  it('remembers a weekday kept instead of its commemoration', async () => {
+    const tuesday = new Date(2026, 11, 29);
+    await keepFeast(date, 'alternate');
+    await keepFeast(tuesday, '0');
+    expect(await keptAlternates()).toEqual(['2026-12-28', '2026-12-29~0']);
+    await keepFeast(tuesday, '2');
+    expect(await keptAlternates()).toEqual(['2026-12-28', '2026-12-29~2']);
+    // Sunday's holy day takes the place of either.
+    await keepFeast(tuesday, 'alternate');
+    expect(await keptAlternates()).toEqual(['2026-12-28', '2026-12-29']);
+    await keepFeast(tuesday, '0');
+    await keepFeast(tuesday, 'primary');
+    expect(await keptAlternates()).toEqual(['2026-12-28']);
+  });
+
+  it('sends a choice of a weekday only with that day', () => {
+    const alternates = ['2026-12-29~0'];
+    const sent = (url) => url.includes('alternates=2026-12-29~0');
+    expect(
+      [28, 29, 30].map((d) => sent(dayUrl(new Date(2026, 11, d), alternates)))
+    ).toEqual([false, true, false]);
+    expect([12, 11].map((m) => sent(monthUrl(2026, m, alternates)))).toEqual([
+      true,
+      false,
+    ]);
+    expect(sent(monthUrl(2027, 1, alternates))).toBe(false);
+  });
+
   it('sends the choices with the days they bear on, and no others', () => {
     const alternates = ['2026-10-18', '2026-12-27', '2026-12-28'];
     const query = (url) => url.split('alternates=')[1] || null;

@@ -20,6 +20,7 @@ from churchcal.calculations import (
     alternates_near,
     church_year_from,
     get_calendar_date,
+    observances_kept,
 )
 from churchcal.calendar_feeds import (
     ChurchCalendarFeedService,
@@ -68,7 +69,7 @@ class DayView(APIView):
             return Response(status=404)
         alternates = alternates_near(request.GET.get("alternates"), date.date())
         calendar_date = get_calendar_date(date, alternates)
-        calendar_date.keep_one_feast()
+        calendar_date.keep_one_feast(observances_kept(request.GET.get("alternates")))
         serializer = DaySerializer(calendar_date)
         return Response(serializer.data)
 
@@ -89,8 +90,9 @@ class MonthView(APIView):
         else:
             calendar_year = get_calendar_year(year, calendar)
         days = [date for date in calendar_year if date.date.month == month and date.date.year == year]
+        observances = observances_kept(request.GET.get("alternates"))
         for day in days:
-            day.keep_one_feast()
+            day.keep_one_feast(observances)
         serializer = DaySerializer(days, many=True)
         return Response(serializer.data)
 
