@@ -1970,7 +1970,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: '4e5af44c-85d8-5d21-855e-2a547b534152',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'For Congress in Session',
     source: 'The Book of Common Prayer (1928), p. 35',
     url: 'https://archive.org/details/bookofcommonpray00prot_25/page/n78',
@@ -1980,7 +1980,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: 'e3a6fef5-24de-525a-9100-b22bb2bbcdc8',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'For Rulers, Judges, and Magistrates',
     source: 'Common Service Book of the Lutheran Church (1918), p. 146',
     url: 'https://archive.org/details/commonserviceb00unknuoft/page/n151',
@@ -2000,7 +2000,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: '168cea30-2e08-5ecd-a084-838059bb424c',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'On Washington’s Birthday',
     source:
       'G. B. F. Hallock, Prayers for Special Days and Occasions (1930), pp. 14–15',
@@ -2012,7 +2012,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: 'c29dbc4f-a52c-5333-994b-78616054d8d7',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'On Lincoln’s Birthday',
     source:
       'G. B. F. Hallock, Prayers for Special Days and Occasions (1930), pp. 10–11',
@@ -2023,7 +2023,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: 'fdc2bd0b-fb12-5473-81c2-be3867001eb6',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'On Memorial Day',
     source: 'The Book of Common Prayer (1928), p. 42',
     url: 'https://archive.org/details/bookofcommonpray00prot_25/page/n85',
@@ -2044,7 +2044,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: 'eac1403d-f616-58e7-96ca-4a4f4cf5581c',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'A Collect for Independence Day',
     source: 'J. H. Hobart, The Clergyman’s Companion (1843), p. 107',
     url: 'https://archive.org/details/clergymanscompan00prot/page/n112',
@@ -2054,7 +2054,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: 'ba1a67fc-5b31-5e24-bdd3-022dca012097',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'A Thanksgiving for Independence Day',
     source: 'J. H. Hobart, The Clergyman’s Companion (1843), pp. 106–107',
     url: 'https://archive.org/details/clergymanscompan00prot/page/n111',
@@ -2064,7 +2064,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: '5a4934fe-a1e6-5ab1-a088-c28d72c30c93',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'On the Fourth of July',
     source:
       'W. P. Thirkield and O. Huckel, Service and Prayers for Church and Home (1918), p. 191',
@@ -2085,7 +2085,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: '981b55ad-e39c-578e-9165-679adcfe9694',
-    section: 'The Nation',
+    section: 'The Nation (Specific to Canada)',
     title: 'On the Birthday of Canada',
     source: 'The Book of Common Prayer, Canada (1918), p. 677',
     url: 'https://archive.org/details/bookofcommonpray0000chur_y1g8/page/n744',
@@ -2125,7 +2125,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: '309c711a-0a40-5817-bd0e-8b25e893fe1f',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'A National Thanksgiving',
     source: 'The Book of Common Worship (1906), p. 121',
     url: 'https://archive.org/details/bookofcommonwor00pres/page/n136',
@@ -2135,7 +2135,7 @@ export const ADDITIONAL_PRAYERS = [
   },
   {
     uuid: 'e20f0383-3503-5ccf-8d74-290740893887',
-    section: 'The Nation',
+    section: 'The Nation (Specific to the United States or Mexico)',
     title: 'At the Raising of a Flag',
     source: 'A Book of Offices (1917), pp. 172–173',
     url: 'https://archive.org/details/bookofofficesser00epis/page/n181',
