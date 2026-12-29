@@ -4821,10 +4821,13 @@ def mass_readings(
     psalm_style="contemporary",
     display_language="english",
     settings=None,
+    readings=None,
 ):
+    """The Eucharists of a commemoration, by service; of ``readings`` alone, if they are given."""
     settings = settings or {}
     alternative = eucharistic_lectionaries.chosen(settings)
-    readings = eucharist_readings(commemoration, mass_year, calendar_date, settings, psalm_style)
+    if readings is None:
+        readings = eucharist_readings(commemoration, mass_year, calendar_date, settings, psalm_style)
 
     def passage_text(citation, scripture, psalms):
         if "psalm" in citation.lower():
@@ -4887,6 +4890,55 @@ def mass_readings(
     return result
 
 
+def lesser_saint_service(obj):
+    """Morning Prayer with the psalm and lessons of a lesser saint, on the days when the Office reads them, or None.
+
+    The setting for them, and the readings, are the Office's (``ReadingModule``): one for each place.
+    """
+    office = ReadingModule(obj)
+    if not office.uses_mass_readings("mp") or not office.lesser_saint:
+        return None
+    saint, settings = office.lesser_saint, {}
+    psalm, lessons = None, []
+    if lectionary_1979.uses(obj.settings, "mp"):
+        psalm, lessons = eucharistic_lectionaries.at_morning_prayer(
+            eucharistic_lectionaries.chosen(obj.settings), saint, obj.date.date, obj.psalms
+        )
+    if lessons:
+        settings = obj.settings
+        lessons = eucharistic_lectionaries.with_scriptures(lessons)
+    else:
+        places = {}
+        for reading in office.mass_readings:
+            places.setdefault(reading.reading_number, reading)
+        psalm = places.pop(2, None)
+        lessons = [places[number] for number in sorted(places)]
+    if not lessons:
+        return None
+
+    [service] = mass_readings(
+        saint,
+        obj.mass_year,
+        obj.date,
+        obj.translation,
+        obj.psalms,
+        display_language=obj.settings.get("display_language", "english"),
+        settings=settings,
+        readings=[psalm, *lessons] if psalm else lessons,
+    ).values()
+    # In the order, and with the names, that they have in the Office.
+    names = ["The Psalm"] if psalm else []
+    names += [f"The {number} Lesson" for number in ("First", "Second", "Third")]
+    return {
+        "name": f"Morning Prayer ({saint.name})",
+        "lectionary": service["lectionary"],
+        "readings": [
+            {length: {**reading[length], "name": name, "reading_number": number} for length in ("full", "abbreviated")}
+            for number, (name, reading) in enumerate(zip(names, service["readings"]), start=0 if psalm else 1)
+        ],
+    }
+
+
 class ReadingsSerializer(serializers.Serializer):
     services = serializers.SerializerMethodField()
     calendarDate = DaySerializer(source="date")
@@ -4936,6 +4988,12 @@ class ReadingsSerializer(serializers.Serializer):
                 standard_evening_prayer_reading_1(obj),
                 standard_evening_prayer_reading_2(obj),
             ]
+        saint = lesser_saint_service(obj)
+        if saint:
+            services = {
+                saint["name"]: saint["readings"],
+                **{name: readings for name, readings in services.items() if not name.startswith("Morning Prayer")},
+            }
         for key, value in services.items():
             services[key] = {
                 "collects": [],
@@ -4944,7 +5002,11 @@ class ReadingsSerializer(serializers.Serializer):
                 "type": "daily_office",
                 "name": key,
                 # The alternative lectionary these are from, or None.
-                "lectionary": alternative[0]["lectionary"] if alternative else None,
+                "lectionary": (
+                    saint["lectionary"]
+                    if saint and key == saint["name"]
+                    else alternative[0]["lectionary"] if alternative else None
+                ),
             }
         ferias = {}
         non_ferias = {}

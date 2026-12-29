@@ -279,6 +279,7 @@ class ReadingsAudioOffice(Office):
         style = query.get("style") or self.settings.get("psalm_style") or "whole_verse"
         style = style if style in ("whole_verse", "half_verse", "unison") else "whole_verse"
         psalter = query.get("psalter") or self.settings.get("psalter") or "60"
+        lectionary = self.settings.get("lectionary")
         # The Readings page's own choices take the place of the office settings;
         # the readings are always read whole, without headings or ESV players.
         self.settings.update(
@@ -293,6 +294,9 @@ class ReadingsAudioOffice(Office):
             reading_headings="off",
             reading_audio="off",
         )
+        if kind == "morning_prayer" and lectionary and ReadingModule(self).lesser_saint:
+            # Where the Office has the readings of a lesser saint, so has the page (see ``lesser_saint_service``).
+            self.settings["lectionary"] = lectionary
         if kind in ("morning_prayer", "evening_prayer") and position == 1:
             # The second Morning/Evening Prayer on a holy day is the sequential table.
             self.office_readings = StandardOfficeDay.objects.get(month=self.date.date.month, day=self.date.date.day)
@@ -338,7 +342,10 @@ class ReadingsAudioOffice(Office):
             Lesson(self, code, 1, f"{label}The First Lesson"),
             Lesson(self, code, 2, f"{label}The Second Lesson"),
         ]
-        if lectionary_1979.uses(self.settings, code) and len(self.appointed_1979(code).lessons) > 2:
+        third = lectionary_1979.uses(self.settings, code) and len(self.appointed_1979(code).lessons) > 2
+        if modules[1].uses_mass_readings(code):
+            third = bool(modules[1].get_lines_for_reading(code, 3))
+        if third:
             modules.append(Lesson(self, code, 3, f"{label}The Third Lesson"))
         return modules
 
