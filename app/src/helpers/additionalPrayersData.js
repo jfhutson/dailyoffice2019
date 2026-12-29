@@ -9,7 +9,9 @@
   The words are the source's own, in its traditional English. Changed from the
   source: capitals follow the Prayer Book ("thee", "thy"), places for a name are
   left out, and the endings that The Priest's Prayer Book shortens ("Through.",
-  "Who livest.") are written out as it directs. "Amen." is added when shown.
+  "Who livest.") are written out as it directs. "Amen." is added when shown. The
+  prayers from the Gelasian Sacramentary and the Leofric Missal are translated
+  here from the Latin.
 
   In a prayer for another person, the words to change for that person are in
   <em>, as in the Prayer Book; otherwise the text has no markup.
@@ -403,6 +405,373 @@ export const ADDITIONAL_PRAYERS = [
       'Charles Lewis Slattery, Prayers for Private and Family Use (1922), p. 84',
     paragraphs: [
       'O heavenly Father, the memorial of whose abundant kindness is from generation to generation; I bless thy Name for the joy with which on this day thou hast crowned my life. Grant me to live henceforth as becometh one to whom thou hast given honour and gladness; that, through loving and unselfish service to men, I may declare thy power, thy glory, and the mightiness of thy kingdom; through him who, when he was ready to mount the throne of his cross for the joy that was set before him, knelt most lovingly to wash the feet of his disciples, Jesus Christ, the radiant Master of the world, both now and evermore.',
+    ],
+  },
+  {
+    uuid: '74faddcd-10dc-5db0-9e04-aaa358d77d99',
+    section: 'Those in Need',
+    title: 'For a Woman Longing for a Child',
+    source: 'The Gelasian Sacramentary (8th century), newly translated, p. 270',
+    paragraphs: [
+      'Almighty and everlasting God, who didst turn into joy the continual sighing of Hannah as she prayed unto thee, and didst make her fruitful: Mercifully fulfil the desire of thy handmaid, that she may conceive; and, to the praise of thy glory, graciously take away from her the reproach of barrenness; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '5be7dd94-6b5a-567c-9675-6d0fd9873441',
+    section: 'Those in Need',
+    title: 'For the Gift of a Child',
+    source: 'The Gelasian Sacramentary (8th century), newly translated, p. 269',
+    paragraphs: [
+      'O God, who didst graciously hear thy servant Isaac when he entreated thee for his wife because she was barren, and didst grant that Rebekah should conceive: Mercifully hear the prayers of thy handmaid for the gift of a child; that the hope which she hath firmly set upon thy mercy may be confirmed by receiving that which she asketh; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'c400d588-a25a-5820-8f02-0b0b39379cf9',
+    section: 'Those in Need',
+    title: 'For a Child Beyond Hope',
+    source: 'The Gelasian Sacramentary (8th century), newly translated, p. 269',
+    paragraphs: [
+      'O God, who by Abraham didst vouchsafe to make fruitful the womb of Sarah, that was as dead, so that even against hope a child was born to her: Graciously look upon the prayers of thy handmaid, who beseecheth thee because of her barrenness; and, after the manner of the fathers of old, grant unto her fruitfulness, and bless the child whom thou shalt give; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '7b08ca0e-d496-5fc6-aa89-18acb251293d',
+    section: 'Those in Need',
+    title: 'When Hope of a Child Is Failing',
+    source: 'The Leofric Missal of Exeter, newly translated, p. 229',
+    paragraphs: [
+      'O God, who lookest with pity upon the distress of the barren, and dost wonderfully make them fruitful even when they have despaired: Mercifully grant that thy handmaid may obtain of thee the child whom of herself she hath no power to conceive; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '93b10be8-e1fc-5986-94b6-261dec1960ab',
+    section: 'Those in Need',
+    title: 'For a Woman in Childbirth',
+    source: 'The Priest’s Prayer Book (1906), p. 139',
+    paragraphs: [
+      'O Lord, who lookest always lovingly upon thy creatures; bow down thine ears to our prayers, and mercifully look upon thy servant suffering under great weakness of body; visit her with thy salvation, grant unto her the medicine of thy heavenly grace, and by thine almighty power preserve her offspring both in body and soul; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '9984016e-9ea5-59a1-8b55-d8b37c4ebfd3',
+    section: 'Those in Need',
+    title: 'For a Sick Child',
+    source: 'A Book of Offices and Prayers (1927), p. 177',
+    paragraphs: [
+      'O heavenly Father, watch with us, we pray thee, over the sick child for whom our prayers are offered, and grant that <em>he</em> may be restored to that perfect health which it is thine alone to give; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'afad3b95-aa5b-5a8f-b427-b5ed20b1fad7',
+    section: 'Those in Need',
+    title: 'For Parents Whose Child Is Sick',
+    source: 'A Book of Offices and Prayers (1927), p. 178',
+    paragraphs: [
+      'O God most merciful and gracious, who hast taught us in thy holy word to cast all our care upon thee; Relieve, we pray thee, the anxiety of thy servants; and, that they may trust themselves and their dear child wholly unto thee, teach them ever more and more to know the greatness of thy love and sympathy, which thou hast revealed to us in thy Son, our Saviour Jesus Christ.',
+    ],
+  },
+  {
+    uuid: '84be62cb-7073-5178-84e2-3ef8ec271f48',
+    section: 'Those in Need',
+    title: 'For One in Severe Pain',
+    source: 'A Book of Offices and Prayers (1927), p. 178',
+    paragraphs: [
+      'By thine overflowing mercy, heal, O merciful Lord, the pains, the weakness, and the increasing sickness of thy servant, whose strength faileth <em>him</em> through the sharpness of <em>his</em> sufferings; that being delivered <em>he</em> may gratefully give thanks unto thee; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '8fd7ef37-c5ef-5484-96aa-580d3c9524d6',
+    section: 'Those in Need',
+    title: 'For One Who Is Unconscious',
+    source: 'The Priest’s Prayer Book (1906), p. 138',
+    paragraphs: [
+      'O most merciful Lord Jesu Christ our Saviour, who, to do away our offences, didst not only bear cruel stripes, and shameful insults, and mocking, and a painful crown of thorns, but wast willing also to be fastened naked to the Cross like a thief; we pray thee, by these thy sufferings, that thou wouldest hear us in behalf of this thy servant, who, through weakness of mind and body, cannot now plead for <em>himself</em>. We pray thee, by the merits of thy bitter Passion and Death, that thou wouldest mercifully regard <em>his</em> infirmity, pardon all <em>his</em> sins, and bring <em>him</em> to everlasting joy; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: '07dc0155-7b42-55e3-b05e-5eb4f4f90779',
+    section: 'Those in Need',
+    title: 'For One Subject to Seizures',
+    source: 'The Priest’s Prayer Book (1906), p. 139',
+    paragraphs: [
+      'O merciful Lord, look, we pray thee, with pity upon this thy servant, whose power oftentimes leaveth <em>him</em>, and whose understanding departeth from <em>him</em>; give thy holy Angels charge over <em>him</em> to preserve <em>him</em> from harm, and if it shall please thee to withdraw this grievous affliction from <em>him</em>, grant that, relieved by thy mercy, <em>he</em> may be ever mindful of thy love; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: '2f61593d-840b-5eef-8481-885e7c93091e',
+    section: 'Those in Need',
+    title: 'For Those in Hospital',
+    source: 'The Priest’s Prayer Book (1906), p. 137',
+    paragraphs: [
+      'Almighty and merciful God, we beseech thee of thy great goodness to visit these thy servants who lie weary in this house, that as thou didst visit Tobit and Sara, Peter’s wife’s mother, and the Centurion’s servant, so these also, restored to their former health of mind and body, may give thanks unto thee in thy Church; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '1b3a64bb-8741-59ef-8f90-3a681f7d97d1',
+    section: 'Those in Need',
+    title: 'When Beginning to Recover',
+    source: 'The Priest’s Prayer Book (1906), p. 142',
+    paragraphs: [
+      'O most mighty and merciful God, fulfil, we beseech thee, the work of healing which thou hast so graciously begun, and grant that thy servant may be restored whole to thy Church to show forth thy praise, and taking thy easy yoke and light burden upon <em>him</em>, may henceforth serve thee in reverence and godly fear all the days of <em>his</em> life; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'b6ec3781-23de-5c11-b34f-8bc4a6c893e1',
+    section: 'Those in Need',
+    title: 'For One Kept from Church',
+    source: 'A Book of Offices and Prayers (1927), p. 183',
+    paragraphs: [
+      'O heavenly Father, we pray for a blessing upon thy servant, hindered by infirmity from going up to the house of prayer. Thine eyes are in every place. Thine ear is open unto every prayer that is offered in spirit and in truth. O be with thy servant in <em>his</em> home, and may <em>he</em> find thy presence ever near to <em>him</em>. Thou hast cut off from <em>him</em> the privilege of worshipping with <em>his</em> brethren in the congregation. Give <em>him</em> much joy and comfort in the prayer of the secret closet. And so bless and guide <em>him</em>, O merciful Father, that, when the poor, imperfect worship of this world is no more, <em>he</em> may join for ever in the glorious and perfect worship of the heavenly chorus; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'ff1849b6-7851-5ef0-828f-ec4dd5477146',
+    section: 'Those in Need',
+    title: 'For One Confined at Home',
+    source: 'A Book of Offices and Prayers (1927), p. 183',
+    paragraphs: [
+      'O Lord God, who makest all things work together for good, thou hast been pleased to withdraw thy servant from many occupations and pleasures which others enjoy; Grant that <em>he</em> may the more find <em>his</em> happiness in peaceful rest and communion with thee, and fill <em>his</em> heart with sweet thoughts of the good things God hath prepared for them that love him, that others seeing <em>his</em> content and cheerfulness, may take note of <em>him</em> that <em>he</em> hath been with Jesus; and thus by <em>his</em> weakness, the Son of God shall be glorified. Be very near to <em>him</em>, O Lord, through this life and bring <em>him</em> at last to that land where there shall be no more pain; for the sake of Jesus Christ, <em>his</em> Saviour.',
+    ],
+  },
+  {
+    uuid: '3e526851-015b-5786-adac-627181b24883',
+    section: 'Those in Need',
+    title: 'In Time of Calamity',
+    source: 'A Book of Offices (1917), p. 183',
+    paragraphs: [
+      'Have mercy, O Lord, on all those who have suffered in our recent affliction; supply their outward need, and grant that the present distress may awaken many to energy and love, so that we all, glorifying thy holy name, may experience in our sorrows the blessedness of his help who bore our griefs; and when this life of sorrow shall be ended, may commit our souls, along with all those whom we have loved, to thy most holy keeping; through the same thy Son, Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'a95b26e2-a469-55f1-a295-3e5d513e4217',
+    section: 'The Church',
+    title: 'Before a Baptism',
+    source: 'The Priest’s Prayer Book (1906), p. 36',
+    paragraphs: [
+      'O God, who art pleased to admit every age and sex to serve thy Divine Majesty; we beseech thee for <em>him</em> who is to be dedicated to thee in Holy Baptism, grant that the sign of the holy Cross of thine only-begotten Son may protect <em>him</em>, that <em>he</em> may be thine, may grow up unto thee, fear thee, love thee, always know thee for <em>his</em> Creator, and come, by thy guidance, through the holy laver of regeneration to the land of everlasting life. Grant this for the sake of Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '90103d90-9da0-5a46-b414-5feb1683b5a5',
+    section: 'The Church',
+    title: 'For Those to Be Confirmed',
+    source: 'The Priest’s Prayer Book (1906), p. 25',
+    paragraphs: [
+      'O God, the giver of heavenly might and increase, who by the power of thy Holy Spirit dost confirm the first efforts of feeble souls; grant, we beseech thee, through his anointing, cleansing of body and soul to thy servants, who come to Confirmation, that through it all pollution of their ghostly enemies may depart from them. Let there be no room in them for spiritual wickednesses, no failure of ghostly strength, no lurking place for secret sins, but, as they come unto thee in faith, confirm them by the operation of the Holy Ghost; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'c64efd53-8b45-5787-b7ec-3483a0dc4b4c',
+    section: 'The Nation',
+    title: 'In Time of War',
+    source: 'A Book of Offices and Prayers (1927), p. 152',
+    paragraphs: [
+      'O Lord God of infinite mercy, we humbly beseech thee to look in compassion upon this nation now involved in war. Reckon not against us our many iniquities; pardon our offences, and especially our neglect and forgetfulness of thee. Look in mercy on those immediately exposed to peril, conflict, sickness and death; comfort the prisoners, relieve the sufferings of the wounded, and show mercy to the dying. Give strength to those who minister in hospital and camp, and hope to those who throughout the land are in anxiety or sorrow. Finally, we beseech thee to dispose our hearts and the hearts of those with whom we are in conflict to moderation, to remove all the causes and occasions of war, and of thy great goodness to establish perpetual peace among the nations; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'a4f9ee64-0afd-50d8-aea0-dce12f47a232',
+    section: 'Social Order',
+    title: 'For Merchants',
+    source: 'The Primer (1553), p. 458',
+    paragraphs: [
+      'Almighty God, maker and disposer of all things, which hast placed thy creatures necessary for the use of men in divers lands and sundry countries, yea, and that unto this end, that all kinds of men should be knit together in unity and love, seeing we have all need one of another’s help, one country of another country’s commodity, one realm of another realm’s gifts and fruits: We beseech thee to preserve and keep all such as travel either by land or sea, for the getting of things that be necessary for the wealth of the realms or countries where they dwell, and not to bring in vain trifles and unprofitable merchandise to the enticing and impoverishing the commonwealth. Give them, gracious Lord, safe passage both in their going and coming, that they having prosperous journeys may shew themselves thankful to thee, and beneficial to their neighbours, and so occupy their merchandise without fraud, guile, or deceit, that the commonwealth may prosper and flourish with the abundance of worldly things through their godly and righteous travails, unto the glory of thy name.',
+    ],
+  },
+  {
+    uuid: 'a46fcce4-410d-52b7-b06d-98c2a1e5a869',
+    section: 'Social Order',
+    title: 'For Harmony with Fellow Workers',
+    source: 'The Priest’s Prayer Book (1906), p. 31',
+    paragraphs: [
+      'O God, who art love, grant to thy children who eat of thy bread to bear one another’s burdens in perfect goodwill, that thy peace which passeth all understanding may keep our hearts and minds in Christ Jesus our Lord; who liveth and reigneth with thee and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: 'a06e35b6-09e0-5d09-955a-bb019618657d',
+    section: 'Social Order',
+    title: 'For a Social Gathering',
+    source: 'A Book of Offices (1917), p. 162',
+    paragraphs: [
+      'O God, who makest manifest to us in thy servants the signs of thine own presence; Send forth upon us the Spirit of love; that by the coming together of our brethren and fellow-servants, thy bountiful grace may be increased in ourselves; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '64844bd7-e93d-532a-bf9d-82450c1004b5',
+    section: 'Family and Personal Life',
+    title: 'For a Couple Desiring Children',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O merciful Lord, and heavenly Father, by whose gracious gift mankind is increased: We beseech thee, assist with thy blessing these two persons, that they may both be fruitful in procreation of children, and also live together so long in godly love and honesty, that they may see their children christianly and virtuously brought up, to thy praise and honour; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '7b8b0f72-88de-5ebf-b458-818e6a05d554',
+    section: 'Family and Personal Life',
+    title: 'A Prayer When Childless',
+    source:
+      'John Frederick Starck, Daily Hand-Book, tr. Joseph Stump (1904), pp. 113–115',
+    paragraphs: [
+      'Lord, Lord, what wilt thou give me, seeing I go childless? O my God, I see how thou hast bestowed the blessing of wedlock upon others in abundant measure, but from me thou hast thus far withheld it. Lord, Lord, grant that I may resign myself to thy will, and bear my trial patiently. I know that thou art an almighty God, and that, if thou wilt, thou canst easily make me fruitful and give me children. I know also that thou art a gracious God, who lovest me and who hast never denied me thy favor.',
+      'But if thou wilt not give me the joy of having children, grant that I may all the more rejoice in thee, love thee fervently, and find all my joy and delight in thee.',
+      'Lord, bestow a child upon me, then will I thank thee for the gift all my life, and bring it up to thy praise and glory. Let me not be envious when I see other homes which thou hast filled with children, but let me show all the more love and mercy to poor and forsaken little ones, and clothe them, care for them, provide for them.',
+      'And now let thy mercy, O Lord, be upon us, according as we hope in thee. Gladden me, comfort me, help me. Lord, I have poured out my heart before thee. I beseech thee, do as thou wilt, and as is best for me! Grant that I may possess my soul in patience, till thou sendest the help I crave.',
+    ],
+  },
+  {
+    uuid: '792865ed-9e27-5bd4-8f3f-5fdb9b5bb88a',
+    section: 'Family and Personal Life',
+    title: 'For a Newborn Child',
+    source: 'The Priest’s Prayer Book (1906), p. 139',
+    paragraphs: [
+      'O God, who didst send thine only-begotten Son into the world as a little child; mercifully look upon this infant, and protect <em>him</em> with thy heavenly grace; vouchsafe unto <em>him</em> soundness of body and mind, and grant that <em>he</em>, increasing in wisdom and stature, may evermore find favour with thee; through the same Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '337217fd-0222-548f-b851-2e4c574f4fac',
+    section: 'Family and Personal Life',
+    title: 'For My Father and Mother',
+    source: 'Christian Prayers and Meditations (1578), p. 483',
+    paragraphs: [
+      'Lord God, whose will it is, that next thyself we should yield most honour to our fathers and mothers: forasmuch as, among the duties of natural love, it is not the least to sue unto thy goodness for the welfare of our parents; I beseech thee, preserve my father and mother, with all their household, first, in the love of thy religion, and next, in safety from all incumbrance and grief both of body and mind.',
+      'And unto me grant, that they may not have any trouble by my means: and finally, that I may enjoy the favour of them, and they the favour of thee, which art the sovereign Father of all.',
+    ],
+  },
+  {
+    uuid: '91267f5a-91fe-5e98-b5d7-7d435f4cc446',
+    section: 'Family and Personal Life',
+    title: 'For Friends',
+    source: 'The Priest’s Prayer Book (1906), p. 28',
+    paragraphs: [
+      'O God, who hast poured the gift of charity into the hearts of thy faithful people through the grace of the Holy Spirit; grant unto thy servants, for whom we entreat thy mercy, health of soul and body, that they may love thee with all their strength, and with all their love accomplish thy will; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'f0f4b0dc-91cb-53b6-8522-da045d32ea52',
+    section: 'Family and Personal Life (Throughout the Day)',
+    title: 'On Returning Home',
+    source: 'Christian Prayers and Meditations (1578), p. 443',
+    paragraphs: [
+      'O how excellent and joyful shall our returning home be into the everlasting quiet and blessed house of heaven, where there is no trouble nor incumbrance at all. All the mirth and gladness of this world is but a shadow, in comparison of the pleasures that are there. Nothing, O Lord, is liker to thy holy nature, than the mind that is settled in quietness. Thou hast called us into that quietness and peace of thine, from out of the turmoils of this world, as it were, from out of storms into a haven: which is such a peace, as the world cannot give, and as passeth all capacity of man.',
+      'Houses are builded for us to repair into, from the annoyance of the weather, from the cruelty of beasts, and from the waves and turmoils of this troublous world.',
+      'Grant now, O most merciful Father, that, through thy singular goodness, our bodies may so resort into them from our outward doings, as our minds may yield themselves obedient unto thee without striving: and that they may the better and more quietly exalt themselves into that sovereign rest of thine above. Grant, that nothing may disturb and disquiet them here beneath: but that all things may be quiet and calm through that peace of thine. The peace of Christ be to this house, and to all that dwell therein.',
+    ],
+  },
+  {
+    uuid: 'e359b307-4559-5387-bd97-92b80a28b2a8',
+    section: 'Family and Personal Life (Throughout the Day)',
+    title: 'At the Setting of the Sun',
+    source: 'Christian Prayers and Meditations (1578), p. 444',
+    paragraphs: [
+      'Wretched are they, O Lord, to whom thy day-sun goeth down, I mean that sun of thine, which never setteth to thy saints, but is always at the noon-point with them, ever bright, and ever shining. A droopy night ever deepeth the minds of them, even at high noontide, which depart from thee. But unto them, that are conversant with thee, it is continually clear day-light. This day-sun, that shineth in the sky, goeth and cometh by turns: but thou (if we love thee indeed) dost never go away from us. O that thou wouldest remove away this impediment of sin from us, that it might always be day-light in our hearts!',
+    ],
+  },
+  {
+    uuid: '1b76bae7-ea13-521e-ae74-282e8eba8ea4',
+    section: 'Personal Devotion',
+    title: 'For a Sufficient Living',
+    source: 'The Primer (1553), p. 473',
+    paragraphs: [
+      'Although I doubt not of thy fatherly provision for this my poor and needy life, yet forasmuch as thou hast both commanded and taught me by thy dear Son to pray unto thee for things necessary for this my life, I am bold at this present to come unto thy divine majesty, most humbly beseeching thee, that as thou hast given me life, so thou wilt give me meat and drink to sustain the same: again, as thou hast given me a body, so thou wilt give me clothes to cover it, that I having sufficient for my living, may the more freely and with the quieter mind apply myself unto thy service and honour.',
+    ],
+  },
+  {
+    uuid: '983307dd-e8bd-577f-a5cc-b8efc917db1f',
+    section: 'Personal Devotion',
+    title: 'In Prosperity',
+    source: 'The Primer (1553), p. 479',
+    paragraphs: [
+      'Most merciful Father, which hast of thy gracious mercy, without my deserving, endued me abundantly with many gracious gifts, both spiritually and bodily, and hast hitherto preserved me from innumerable perils and dangers, both of soul and body, and hast at this present bestowed upon me bodily health, wealth, and abundance of worldly substance, I most heartily thank thee: beseeching thee most humbly, so to illuminate my mind that I may in all things be thankful unto thee for thy great benefits, and also during my life may freely bestow thy gracious gifts, to the glorifying of thy holy name, the advancement of thy honour, and profit of my neighbour. Grant this, most merciful Father, for thy Son Jesus Christ’s sake, our only Saviour and Mediator.',
+    ],
+  },
+  {
+    uuid: '029ab969-35bf-5e6b-a339-edfa5b9df8e4',
+    section: 'Personal Devotion',
+    title: 'In Adversity',
+    source: 'The Primer (1559), p. 106',
+    paragraphs: [
+      'O Lord God, without whose will and pleasure a sparrow doth not fall upon the ground: seeing it is thy will and permission, that I should be in this misery and adversity; seeing also, that thou dost punish me with adversity, not to destroy me and cast me away, but to call me to repentance, and to save me, (for whom thou lovest, him doth thou chastise;) furthermore, seeing affliction and adversity worketh patience, and whosoever patiently beareth tribulation, is made like unto our Saviour Christ, our head; finally, seeing that in all tribulation and adversity I am in assurance of comfort at thy gracious hand, for thou hast commanded me to call upon thee in the time of tribulation, and hast promised to hear and succour me: grant me therefore, O almighty God, and merciful Father, in all trouble and adversity to be quiet, without impatience and murmuring, without discouraging and desperation, to praise and magnify thee, to put my whole trust and confidence in thee; for thou never forsakest them that trust in thee, but workest all for the best to them that love thee, and seek the glory of thy holy name. To thee be glory for ever and ever.',
+    ],
+  },
+  {
+    uuid: 'ecd97017-7471-5046-8bb0-c70fb9d08860',
+    section: 'Personal Devotion',
+    title: 'Against Despair',
+    source: 'The Priest’s Prayer Book (1906), p. 130',
+    paragraphs: [
+      'Many a one there be that say of my soul, There is no help for him in his God: but thou, O Lord, art my defender, thou art my worship, and the lifter up of my head. Depart not from me in the time of my need, but defend thou me until this tyranny be overpast; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '55170851-fb74-5629-9ed1-db115803d7af',
+    section: 'Personal Devotion',
+    title: 'Against Sins of the Tongue',
+    source: 'The Priest’s Prayer Book (1906), p. 132',
+    paragraphs: [
+      'We beseech thee, O Lord Jesu, by those sacred words which in thy last agony thou didst utter upon the Cross, that thou wouldest keep our tongues from evil, and our lips that they speak no guile, that as thy holy Angels ever sing thy praises in heaven, so with our tongues may we at all times glorify thee on earth; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: '07880d48-ddae-58c3-a8a0-230dfc60b333',
+    section: 'Personal Devotion',
+    title: 'Against Evil Thoughts',
+    source: 'The Priest’s Prayer Book (1906), p. 132',
+    paragraphs: [
+      'O most merciful and gracious Lord God, we beseech thee to hear our prayers and to deliver our hearts from the temptation of evil thoughts, that by thy goodness we may become a fitting habitation for thy Holy Spirit; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'd8b57e65-471a-57fd-a44f-7c94848b56ee',
+    section: 'Personal Devotion',
+    title: 'Against Perplexing Thoughts',
+    source: 'Samuel Johnson, Prayers and Meditations, p. 151',
+    paragraphs: [
+      'O Lord, my Maker, and Protector, who hast graciously sent me into this world to work out my salvation, enable me to drive from me all such unquiet and perplexing thoughts as may mislead or hinder me in the practice of those duties which thou hast required. When I behold the works of thy hands, and consider the course of thy providence, give me grace always to remember that thy thoughts are not my thoughts, nor thy ways my ways. And while it shall please thee to continue me in this world, where much is to be done, and little to be known, teach me, by thy Holy Spirit, to withdraw my mind from unprofitable and dangerous inquiries, from difficulties vainly curious, and doubts impossible to be solved. Let me rejoice in the light which thou hast imparted, let me serve thee with active zeal and humble confidence, and wait with patient expectation for the time in which the soul which thou receivest shall be satisfied with knowledge. Grant this, O Lord, for Jesus Christ’s sake.',
+    ],
+  },
+  {
+    uuid: 'e84347d2-9850-5a33-80f5-6bff20d9a735',
+    section: 'Personal Devotion',
+    title: 'For Moral Courage',
+    source: 'A Book of Offices and Prayers (1927), p. 106',
+    paragraphs: [
+      'Heavenly Father, thou knowest the weakness and cowardliness of my heart. Thou knowest how much I care for the opinion of men. Help me, I beseech thee, to care more for what will please thee. Make me strong and courageous that I may never be afraid to do my duty. Give me grace and courage to speak when and as I should. Let me never shrink from my duty through the fear of man. Let the love of Jesus fill my heart, that in his strength I may be strong. Give me the constant guidance and assistance of thy Holy Spirit. I ask all in the name and for the sake of thy dear Son, Jesus Christ.',
+    ],
+  },
+  {
+    uuid: '1fd4dde0-0b57-54e4-8708-5018b0ed1d4a',
+    section: 'Death, the Departed, and the Communion of Saints',
+    title: 'For the Dying',
+    source: 'A Book of Offices and Prayers (1927), p. 185',
+    paragraphs: [
+      'O almighty and everlasting God, in whose hands are the issues of life, and whose infinite wisdom ordereth all things for the best to them that love thee; Look down with fatherly eye on thy child whom thou hast touched with thine hand. Support <em>him</em> by thy grace, confirm <em>his</em> faith, increase <em>his</em> hope, and perfect <em>his</em> love. Strengthen <em>him</em> with thy Spirit in the inner man that Christ may dwell in <em>his</em> heart through faith. Make <em>him</em> to know the love of Christ that passeth knowledge. And when it shall please thee to call <em>him</em> to thyself, carry <em>him</em> safely through the valley of the shadow of death through which our loving Saviour hath passed before us. And finally receive <em>him</em> into those heavenly mansions which the same Lord hath gone to prepare; where no fear shall trouble <em>him</em>, no pain distress <em>him</em>, no anxiety disturb <em>him</em>, no infirmity afflict <em>him</em>; where perfect security, pure delight, and unceasing joy await all who truly love thee, in Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '9b713f9a-b23c-5c85-a754-7377b023e432',
+    section: 'Death, the Departed, and the Communion of Saints',
+    title: 'For a Dying Child',
+    source: 'A Book of Offices and Prayers (1927), p. 187',
+    paragraphs: [
+      'O Lord Jesus Christ, who didst take little children in thine arms and bless them; Bless, we beseech thee, this child; take <em>him</em> into the arms of thine everlasting mercy. Keep <em>him</em> from all evil, and bring <em>him</em> into the company of those who ever behold the face of thy Father which is in heaven, with whom, and the Holy Spirit thou livest and reignest ever, one God, world without end.',
+    ],
+  },
+  {
+    uuid: 'fe25a7be-aa6e-5f09-9cdd-17e723209c35',
+    section: 'Death, the Departed, and the Communion of Saints',
+    title: 'On the Death of a Child',
+    source: 'The Priest’s Prayer Book (1906), p. 148',
+    paragraphs: [
+      'O Lord Jesu Christ, who takest the righteous away from the evil to come, and hast been pleased to call a child from this family unto thyself; comfort, we beseech thee, the hearts of <em>his</em> parents; and as thou gavest thy beloved disciple to console thy blessed Mother when she stood by thy Cross, so now grant that these mourners may be consoled by the ministry of thy holy Word; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: '9809092b-c95d-5d2e-99f9-cfd8a17c39f9',
+    section: 'Thanksgivings',
+    title: 'For the Recovery of Sight',
+    source: 'Samuel Johnson, Prayers and Meditations, p. 20',
+    paragraphs: [
+      'Almighty God, who hast restored light to my eye, and enabled me to pursue again the studies which thou hast set before me; teach me, by the diminution of my sight, to remember that whatever I possess is thy gift, and by its recovery, to hope for thy mercy: and, O Lord, take not thy Holy Spirit from me; but grant that I may use thy bounties according to thy will, through Jesus Christ our Lord.',
     ],
   },
 ];
