@@ -323,6 +323,12 @@ await step('Hymn tune plays', async () => {
 
 await step('Copying the intercessions', async () => {
   await open('/intercessions');
+  await until('where the list is kept', 30, () => document.querySelector('.intercessions-private'));
+  const kept = await evaluate(() => {
+    const line = document.querySelector('.intercessions-private');
+    return { text: line.innerText.replace(/\s+/g, ' ').trim(), link: line.querySelector('a')?.getAttribute('href') || '' };
+  });
+  note('The intercessions offer sign-in', /other devices/.test(kept.text) && kept.link.endsWith('/settings'), JSON.stringify(kept));
   await until('the page', 30, () => /Move your list to another device/.test(document.body.innerText));
   await press('Move your list to another device');
   await sleep(700);

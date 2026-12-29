@@ -52,7 +52,7 @@ jobs:
         working-directory: app
         run: |
           npm ci
-          npx vitest run tests/unit/reminders.spec.js tests/unit/account.spec.js tests/unit/syncedSettings.spec.js tests/unit/widgetDaysFallback.spec.js src/helpers/observanceFallback.spec.js tests/unit/feastChoice.spec.js src/helpers/voice.test.js SettingsPanel SettingsTabs Settings
+          npx vitest run tests/unit/reminders.spec.js tests/unit/account.spec.js tests/unit/Intercessions.spec.js tests/unit/syncedSettings.spec.js tests/unit/widgetDaysFallback.spec.js src/helpers/observanceFallback.spec.js tests/unit/feastChoice.spec.js src/helpers/voice.test.js SettingsPanel SettingsTabs Settings
           npm run build
           npx cap sync android
       - name: Build the app

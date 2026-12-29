@@ -28,6 +28,10 @@ import {
   runTransaction,
   serverTimestamp,
 } from 'firebase/firestore/lite';
+import {
+  packIntercessions,
+  unpackIntercessions,
+} from '@/helpers/syncedIntercessions';
 
 const GoogleSignIn = registerPlugin('GoogleSignIn');
 const native = Capacitor.isNativePlatform();
@@ -74,10 +78,13 @@ export async function signOut() {
   if (native) await GoogleSignIn.signOut();
 }
 
+// The stored values of a settings document, or null if there is none.
+const valuesIn = (snapshot) =>
+  snapshot.exists() ? unpackIntercessions(snapshot.data().values || {}) : null;
+
 /** The account's settings as { name: { v, t } }, or null if it has none. */
 export async function readSettings(uid) {
-  const snapshot = await getDoc(settingsDoc(uid));
-  return snapshot.exists() ? snapshot.data().values || {} : null;
+  return valuesIn(await getDoc(settingsDoc(uid)));
 }
 
 /**
@@ -86,12 +93,11 @@ export async function readSettings(uid) {
  */
 export async function updateSettings(uid, merge) {
   return runTransaction(db, async (transaction) => {
-    const snapshot = await transaction.get(settingsDoc(uid));
-    const remote = snapshot.exists() ? snapshot.data().values || {} : null;
+    const remote = valuesIn(await transaction.get(settingsDoc(uid)));
     const result = merge(remote);
     if (result && Object.keys(result.upload).length) {
       transaction.set(settingsDoc(uid), {
-        values: { ...remote, ...result.upload },
+        values: packIntercessions({ ...remote, ...result.upload }),
         updatedAt: serverTimestamp(),
       });
     }

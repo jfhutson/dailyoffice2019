@@ -12,7 +12,8 @@
       <template v-if="account.status === 'choosing'">
         <p class="account-card__text">
           Your account already has settings, and they differ from the ones on
-          this device. Which would you like to keep?
+          this device. Which would you like to keep? Your intercessions from
+          both are kept.
         </p>
         <div class="account-card__actions">
           <UiButton
@@ -49,8 +50,8 @@
             <span class="account-card__email">{{
               account.email || 'a Google account'
             }}</span
-            >. Your settings follow you to every device you sign in on. Text
-            size and downloads stay with each device.
+            >. Your settings and intercessions follow you to every device you
+            sign in on. Text size and downloads stay with each device.
           </template>
         </p>
         <div class="account-card__actions">
@@ -69,8 +70,8 @@
 
       <template v-else>
         <p class="account-card__text">
-          Sign in to use the same settings on all your devices. Everything works
-          without it too.
+          Sign in to use the same settings and intercessions on all your
+          devices. Everything works without it too.
           <router-link to="/privacy-policy">What is stored</router-link>
         </p>
         <div class="account-card__actions">
@@ -105,7 +106,7 @@ async function askToDelete() {
   const ok = await confirm({
     title: 'Delete your account?',
     message:
-      'Your account and the settings stored in it are deleted, and syncing stops on all your devices. Each device keeps the settings it has now. Google will ask you to confirm it’s you.',
+      'Your account and the settings and intercessions stored in it are deleted, and syncing stops on all your devices. Each device keeps what it has now. Google will ask you to confirm it’s you.',
     confirmText: 'Delete account',
     tone: 'danger',
   });
