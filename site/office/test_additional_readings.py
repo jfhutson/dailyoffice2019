@@ -118,7 +118,7 @@ class OfficeTests(SimpleTestCase):
             "compline": index.Compline,
         }
         for source, name in (
-            ("sermons", "Sermon from Matins"),
+            ("sermons", "Sermon for the Day"),
             ("keble", "Poem from the Christian Year"),
             ("rule", "The Rule of St. Benedict"),
             ("lives", "Life of the Saint"),

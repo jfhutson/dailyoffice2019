@@ -1768,7 +1768,7 @@ def day_shown(office):
 class MatinsSermon(Module):
     """The sermon read at Matins on the feast shown at the head of the office."""
 
-    name = "Sermon from Matins"
+    name = "Sermon for the Day"
 
     def get_lines(self):
         sermon = sermon_for(*day_shown(self.office))
