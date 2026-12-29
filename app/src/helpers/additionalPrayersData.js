@@ -18,6 +18,8 @@
   traditional forms, in its manner: "who didst send" becomes "you sent", "Holy
   Ghost" "Holy Spirit", "beseech" "pray" or nothing, with American spelling.
 
+  `url` is the source's page in a scan of the book, or else the book's text.
+
   In a prayer for another person, the words to change for that person are in
   <em>, as in the Prayer Book; otherwise the text has no markup.
 
@@ -29,6 +31,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For a Retreat or Quiet Day',
     source: 'A Book of Offices (1917), p. 169',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n178',
     paragraphs: [
       'O Lord Jesus Christ, who didst say unto thy disciples, Come ye apart into a desert place and rest a while; Grant, we beseech thee, to thy servants now gathered together, so to seek thee whom our souls desire to love, that we may both find thee and be found of thee. Grant such love and such wisdom to accompany the words which shall be spoken in thy name, that they may not fall to the ground, but may be helpful in leading us onward through the toils of our pilgrimage to that rest which remaineth, where, nevertheless, they rest not day nor night from thy perfect service; who livest and reignest God for ever and ever.',
     ],
@@ -41,6 +44,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For Those Between Whom There Is Jealousy',
     source: 'A Book of Offices (1917), p. 168',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n177',
     paragraphs: [
       'O Lord Jesus Christ, grant that those who are tempted to estrangement one from another, by consideration and private interest or party feeling, may so devoutly cherish the unity of the Spirit wherewith they are called, that, losing the consciousness of self in the adoration of thy glorious Majesty, they fail not of their portion in the communion of saints when thy kingdom shall be revealed.',
     ],
@@ -53,6 +57,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Creation',
     title: 'For Fair Weather',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n81',
     paragraphs: [
       'O Almighty Lord God, who for the sin of man didst once drown all the world, except eight persons, and afterward of thy great mercy didst promise never to destroy it so again: We humbly beseech thee, that although we for our iniquities have worthily deserved a plague of rain and waters, yet upon our true repentance thou wilt send us such weather, as that we may receive the fruits of the earth in due season; and learn both by thy punishment to amend our lives, and for thy clemency to give thee praise and glory; through Jesus Christ our Lord.',
     ],
@@ -65,6 +70,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Creation',
     title: 'In Danger from Floods',
     source: 'Wilhelm Loehe, Seed-Grains of Prayer, p. 332',
+    url: 'https://archive.org/details/seedgrainsofpray00lh/page/n345',
     paragraphs: [
       'O Lord, great God, mighty in counsel and powerful to do, who holdest in thy hand all creatures, heaven and earth, seas and oceans, and canst command them with a sign; have regard unto our great need and the extreme danger into which we have now come. Be with us, that the floods do not drown us nor the deeps swallow us up. Lord Jesus Christ, thou art he whom wind and wave obey. Rebuke the threatening of the waters and the noise of the high waves for us now. Speak but the word, and we are saved, and we will give thanks unto thee for thy grace and the miraculous help which thou shewest unto the children of men, praising thee now and to all eternity.',
     ],
@@ -77,6 +83,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Creation',
     title: 'In a Storm at Sea',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n607',
     paragraphs: [
       'O most powerful and glorious Lord God, at whose command the winds blow, and lift up the waves of the sea, and who stillest the rage thereof: We thy creatures, but miserable sinners, do in this our great distress cry unto thee for help: Save, Lord, or else we perish. We confess, when we have been safe, and seen all things quiet about us, we have forgot thee our God, and refused to hearken to the still voice of thy word, and to obey thy commandments: But now we see how terrible thou art in all thy works of wonder; the great God to be feared above all: And therefore we adore thy Divine Majesty, acknowledging thy power, and imploring thy goodness. Help, Lord, and save us for thy mercy’s sake in Jesus Christ thy Son, our Lord.',
     ],
@@ -89,6 +96,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Miners',
     source: 'A Book of Offices (1917), p. 174',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n183',
     paragraphs: [
       'Almighty God, to whom darkness and light are both alike; Look upon all thy sons who labour under the earth; keep them mindful of thy presence and protect them in their labour; let no evil come near them; save them from all accident and suffering; and grant that they may serve thee so faithfully in this life, and in the darkness of their labour, that they may at last attain to the brightness of thy glory; through him who gave himself to labour and suffer for them, thy Son Jesus Christ our Lord.',
     ],
@@ -101,6 +109,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Those Who Must Work on the Lord’s Day',
     source: 'A Book of Offices (1917), p. 175',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n184',
     paragraphs: [
       'O Lord, have mercy upon all those who are required to continue in their work upon thy holy day. Draw their thoughts to thyself, and make them partakers of the benefits of the prayers and intercessions of thy holy Church. And grant to their employers grace to consider the needs of those whom thou hast made in thine image; that they who toil may fail not finally to attain to that rest which remaineth for the people of God; through Jesus Christ our Lord.',
     ],
@@ -113,6 +122,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Those Who Fish for Their Living',
     source: 'The Priest’s Prayer Book (1906), p. 46',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n63',
     paragraphs: [
       'O Lord Jesu Christ, who chosest fishers for thine Apostles, and didst twice grant them a miraculous draught, bless, we beseech thee, these nets for the service of mankind, and vouchsafe that those who use them may labour diligently and prosperously in their calling in this world, and that when the net of the kingdom of heaven is drawn to the shore they may in no wise be cast away, but may be gathered into thy vessels; through thy mercy, O our God, who art blessed and livest for evermore.',
     ],
@@ -125,6 +135,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Landlords',
     source: 'The Primer (1553), p. 458',
+    url: 'https://archive.org/details/twoliturgiesad1500chur/page/n483',
     paragraphs: [
       'The earth is thine, O Lord, and all that is contained therein; notwithstanding thou hast given the possession thereof unto the children of men, to pass over the time of their short pilgrimage in this vale of misery: We heartily pray thee, to send thy Holy Spirit into the hearts of them that possess the grounds, pastures, and dwelling places of the earth, that they, remembering themselves to be thy tenants, may not rack and stretch out the rents of their houses and lands, nor yet take unreasonable fines and incomes after the manner of covetous worldlings, but so let them out to other, that the inhabitants thereof may both be able to pay the rents, and also honestly to live, to nourish their families, and to relieve the poor: give them grace also to consider, that they are but strangers and pilgrims in this world, having here no dwelling place, but seeking one to come; that they, remembering the short continuance of their life, may be content with that that is sufficient, and not join house to house, nor couple land to land, to the impoverishment of other, but so behave themselves in letting out their tenements, lands, and pastures, that after this life they may be received into everlasting dwelling places: through Jesus Christ our Lord.',
     ],
@@ -137,6 +148,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Lawyers',
     source: 'The Primer (1553), p. 459',
+    url: 'https://archive.org/details/twoliturgiesad1500chur/page/n484',
     paragraphs: [
       'We know, O Lord, that the law is good, if a man use it lawfully, given of thee as a singular gift unto the children of men for maintenance of godly orders, for putting away of iniquity and wrongs, for restoring of men unto their right, for the advancement of virtue, and punishment of vice: we most heartily pray thee, which art the lawgiver, which alone is able to save and to destroy, from whom also cometh all wisdom, and prudence, and knowledge, so to rule through the governance of thy Holy Spirit the hearts of lawyers, that they with discretion and indifferency hearing men’s causes being in controversy, and weighing them justly and truly according to the truth and equity of the law, may without partiality both faithfully give counsel, and also indifferently pronounce of all such causes as be brought unto them, and by no means suffer themselves to be corrupted with bribes and gifts, which blind the eyes of the wise and subvert true judgment: but grant them to walk so uprightly in all men’s matters, that they seeking with godly travails a quietness among men in this world, may after their departure from this troublous vale of misery enjoy everlasting rest and quietness in thy heavenly mansion, through Jesus Christ our Lord.',
     ],
@@ -149,6 +161,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Foreign Students',
     source: 'A Book of Offices and Prayers (1927), p. 158',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n171',
     paragraphs: [
       'O God the Father of all mankind, we would remember before thee the men and women who come from many lands to study in our universities. Guide and protect them in the difficulties and temptations which beset them in their new surroundings. Keep alive in their hearts the love of all that is good in their home life, and give them also insight to appreciate and share that which is good in ours. Pardon the faults of temper and manners by which we so often offend them; and grant unto us true humility, love and patience that we may welcome them in the spirit of the Master whom we desire to serve.',
     ],
@@ -161,6 +174,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For a Woman with Child',
     source: 'A Book of Offices and Prayers (1927), p. 136',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n149',
     paragraphs: [
       'Almighty God, the Father of all mercy and comfort, graciously behold this thine handmaid; that by thy continual aid she, with her child, may be preserved from all perils and the fear of them. Bestow upon her, O good Lord, patience in her time of waiting and assist her with thy most merciful aid and protection in all her necessity, and grant that at the fulness of her time she may safely be delivered, to her joy and comfort, and to the glory of thy holy Name; through Jesus Christ our Lord.',
     ],
@@ -173,6 +187,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'After a Miscarriage',
     source: 'The Priest’s Prayer Book (1906), p. 66',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n83',
     paragraphs: [
       'O Lord Jesu Christ, who wast conceived by the Holy Ghost, born of the Virgin Mary, and laid when an infant in the manger; have mercy upon this thy servant, whom thou hast been pleased to afflict with the loss of her offspring; grant her comfort in her sorrow, remission of her sins, and restoration to bodily health, and vouchsafe that her light affliction may work for her an exceeding and eternal weight of glory, through thy loving-kindness; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -185,6 +200,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'After an Accident',
     source: 'The Priest’s Prayer Book (1906), p. 70',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n87',
     paragraphs: [
       'O Lord Jesu Christ, who didst stretch out thine hand to save thine Apostle, Saint Peter, when sinking in the water; mercifully grant thy help unto this thy servant whom thou hast suffered to fall into affliction, and vouchsafe that <em>he</em>, calling upon thee in faith, may be restored by thy loving-kindness; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -197,6 +213,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'After an Attempted Suicide',
     source: 'The Priest’s Prayer Book (1906), p. 78',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n95',
     paragraphs: [
       'O Almighty God, who givest us our life in this world that we may prepare for the life to come; have pity, we beseech thee, upon this thy servant, who would rashly have thrown away thy gift, and as thou hast in mercy defeated <em>his</em> designs, so do thou grant unto <em>him</em> time and grace for repentance; through Jesus Christ our Lord.',
     ],
@@ -209,6 +226,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For the Blind',
     source: 'The Priest’s Prayer Book (1906), p. 65',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n82',
     paragraphs: [
       'O Lord Jesu Christ, who didst open the eyes of the blind who prayed unto thee; mercifully grant that we, trusting in thy love, may so pass through the darkness of this present world, as at length to behold thy face in glory; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -221,6 +239,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For the Deaf',
     source: 'The Priest’s Prayer Book (1906), p. 137',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n154',
     paragraphs: [
       'O Lord Jesu Christ, who at the intercession of thy disciples didst heal one that was deaf, and had an impediment in his speech; graciously hearken unto our prayers in behalf of this thy servant, and so open <em>his</em> ears unto discipline that <em>he</em> may in all things be ready to fulfil thy holy commandments; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -233,6 +252,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Widows and Orphans',
     source: 'A Book of Offices (1917), p. 176',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n185',
     paragraphs: [
       'O heavenly Father, we beseech thee to defend and protect the fatherless children and widows, and grant that the loss of their natural guardians may lead them to rely the more entirely on thy supernatural care, who wilt not leave comfortless such as faithfully seek thee; through Jesus Christ our Lord.',
     ],
@@ -245,6 +265,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those Who Have None to Pray for Them',
     source: 'A Book of Offices (1917), p. 176',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n185',
     paragraphs: [
       'O Lord Jesus Christ, who ever livest to make intercession for us, let thy mercy be extended to all those who have none upon earth to pray for them in thy Name, and bring them, for thine own sake, to a participation of thy grace on earth, that they may praise thee with all thy saints in thine everlasting glory.',
     ],
@@ -257,6 +278,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those in Perplexity',
     source: 'A Book of Offices and Prayers (1927), p. 138',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n151',
     paragraphs: [
       'O Almighty God, who knowest our several necessities; Do thou of thy great mercy direct aright those thy children who are harassed by the manifold perplexities belonging to this world of darkness. Guide them with thy heavenly light, and provide for them such counsel as may best enable them to draw near to thee, that they may return if they have erred, and may go forward in the right way if they are hesitating, and may be received into thy glory when their perseverance hath been manifested; through Jesus Christ our Lord.',
     ],
@@ -269,6 +291,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Neglected Children',
     source: 'A Book of Offices and Prayers (1927), p. 94',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n107',
     paragraphs: [
       'Regard, O Lord God, with thy mercy, all destitute and neglected children, who live in homes of vice where thy Word is never read, and the voice of prayer is never heard. Raise up friends, we pray thee, who will seek them out, and bring them within the blessed influences and holy instruction of thy Church, that they may know thee, and walk in the way of eternal life; through Jesus Christ our Lord.',
     ],
@@ -281,6 +304,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those Leaving Their Native Country',
     source: 'The Priest’s Prayer Book (1906), p. 20',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n37',
     paragraphs: [
       'O God, who didst send thy servant Joseph into Egypt to prepare food for his father and his brethren against the day of famine and necessity, and bringing them into the land of Goshen didst nourish them there; mercifully guard and guide these thy servants who are leaving this their native country to seek employment and sustenance in a foreign land. Prosper their undertaking, and keep them in all thy ways, and so nourish them, of thy goodness, in things spiritual and temporal, that they, knowing themselves to be strangers and pilgrims upon earth, may at length attain unto the pleasant land wherein is the heavenly Jerusalem, and there be filled with thy bounty; through Jesus Christ our Lord.',
     ],
@@ -293,6 +317,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those at Sea',
     source: 'The Priest’s Prayer Book (1906), p. 218',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n235',
     paragraphs: [
       'O Lord God Almighty, who walkest upon the wings of the wind, and bindest the floods from overflowing; mercifully protect thy servants from perils in the sea, as thou didst save Noah in the ark, Peter when he was sinking, and Paul in time of shipwreck, that they may always praise thy holy Name, and when they leave their ships may follow thy Son for evermore; through the same Jesus Christ our Lord.',
     ],
@@ -305,6 +330,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For Fathers and Mothers',
     source: 'The Primer (1553), p. 462',
+    url: 'https://archive.org/details/twoliturgiesad1500chur/page/n487',
     paragraphs: [
       'The fruit of the womb and the multitude of children is thy gift and blessing, O Lord God, given to this end, that they may live to thy glory, and the commodity of their neighbour. Forasmuch therefore, as thou of thy goodness hast given me children, I beseech thee give me also grace to train them up even from their cradles in thy nurture and doctrine, in thy holy laws and blessed ordinances, that from their very young age they may know thee, believe in thee, fear, love, and obey thee, and diligently walk in thy commandments all the days of their life, unto the praise of thy glorious name: through Jesus Christ our Lord.',
     ],
@@ -317,6 +343,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'A Woman’s Prayer When with Child',
     source: 'Christian Prayers and Meditations (1578), p. 544',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n575',
     paragraphs: [
       'Thy wisdom and power shine forth in all thy works, O Lord; but yet much more great, more manifest, and more wonderful are they, in the shaping of man. Of how small beginning dost thou make so marvellous a living thing, shedding a soul into it, whose original is from heaven, to the intent he should long to return thither, as into his country.',
       'And now, that thou hast vouchsafed to make me, as it were, thy workhouse, wherein to fashion so singular a work, I most humbly and heartily thank thee, beseeching thee, that, as thou hast given me ability to conceive, so thou wilt give me strength to the perfecting of the thing that is in breeding, that I may safely both bear it and bring it forth. Truly thou, O merciful Father, hadst of thine own goodness made this work of child-bearing easy; but our sin hath made it sorrowful, and full of danger.',
@@ -333,6 +360,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'At the Adoption of a Child',
     source: 'The Priest’s Prayer Book (1906), p. 213',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n230',
     paragraphs: [
       'O Lord our God, who through thy beloved Son, our Lord Jesus Christ, hast called us to be the children of God by adoption and the grace of thine Almighty and Holy Spirit, who hast said, I will be to him a Father, and he shall be to me a son; look down, O merciful King, from thy holy dwelling-place on these thy servants, and unite them as parents and child by thy Holy Spirit. Stablish them in thy love, bind them together with thy good favour, bless them in thy glory, confirm them in thy faith, that they may ever keep, and not make void, the promises of their lips, and thyself receive their pledge, which they have vowed before thee, that they may preserve it unbroken and truly unto their lives’ end, living unto thee, our living and very God, and may be heirs of thy heavenly kingdom; through Jesus Christ our Lord.',
     ],
@@ -346,6 +374,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'Before Building a House',
     source:
       'Book of Needs of the Holy Orthodox Church, tr. G. V. Shann (1894), ch. XXVIII',
+    url: 'https://www.gutenberg.org/files/71513/71513-h/71513-h.htm#Chapter_XXVIII',
     paragraphs: [
       'O God Almighty, who didst make the heaven in understanding, and didst found the earth on its firmness, thou builder and creator of all; look upon thy servant, who purposeth, in the might of thy strength, to erect a house for habitation, and to set it up with a building. Do thou stablish the same on a firm rock, and, according to thy divine evangelical voice, so found it that neither wind nor water, nor anything whatsoever may be able to injure it. Be pleased to bring it to completion, and deliver them that desire to live therein from every snare of the enemy.',
       'For thine is the might, and thine is the kingdom, and the power, and the glory, of the Father, and of the Son, and of the Holy Ghost, now and ever, and to ages of ages.',
@@ -361,6 +390,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'On Entering a New Home',
     source:
       'Charles Lewis Slattery, Prayers for Private and Family Use (1922), p. 35',
+    url: 'https://archive.org/details/prayersforprivat00sla/page/n52',
     paragraphs: [
       'O Lord Jesus, who didst enter the home of thy friends in Bethany, sharing its sorrow and its joy; Enter, we pray thee, this house as its perpetual guest. Grant that mirth and gladness may be an offering to thee, even as prayer and praise. Grant to all who rest beneath this roof refreshment and strength whereby they may go forth to bolder service in thy Name. And should days of darkness befall, turn them, O Christ, to days of light, opening our eyes to see thy bright presence even in the blackness of this world’s night. And so, O Lord, lead us day by day to closer fellowship with thee, who art, with the Father and the Holy Spirit, the God of Love and Peace and Joy, world without end.',
     ],
@@ -373,6 +403,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'On Leaving a Home',
     source: 'Samuel Johnson, Prayers and Meditations, p. 147',
+    url: 'https://archive.org/details/prayersmeditatio01john/page/n166',
     paragraphs: [
       'Almighty God, Father of all mercy, help me by thy grace, that I may with humble and sincere thankfulness remember the comforts and conveniences which I have enjoyed at this place, and that I may resign them with holy submission, equally trusting in thy protection when thou givest and when thou takest away. Have mercy upon me, O Lord, have mercy upon me.',
       'To thy fatherly protection, O Lord, I commend this family. Bless, guide, and defend them, that they may so pass through this world, as finally to enjoy in thy presence everlasting happiness, for Jesus Christ’s sake.',
@@ -387,6 +418,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'Before Any New Study',
     source: 'Samuel Johnson, Prayers and Meditations, p. 11',
+    url: 'https://archive.org/details/prayersmeditatio01john/page/n30',
     paragraphs: [
       'Almighty God, in whose hands are all the powers of man; who givest understanding, and takest it away; who, as it seemeth good unto thee, enlightenest the thoughts of the simple, and darkenest the meditations of the wise, be present with me in my studies and inquiries.',
       'Grant, O Lord, that I may not lavish away the life which thou hast given me on useless trifles, nor waste it in vain searches after things which thou hast hidden from me.',
@@ -403,6 +435,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'Before Making a Will',
     source: 'The Priest’s Prayer Book (1906), p. 91',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n108',
     paragraphs: [
       'O Lord, whose loving-kindness is everlasting, and whose justice is infinite; mercifully grant thy Holy Spirit unto thy servant, that <em>he</em> may be a faithful steward of that which thou hast committed unto <em>his</em> charge, so as not to wrong any to whom <em>he</em> is bound by kindred or duty, and that showing compassion unto thy poor, <em>he</em> may obtain thy mercy; through Jesus Christ our Lord.',
     ],
@@ -415,6 +448,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life (Throughout the Day)',
     title: 'On Going Out',
     source: 'Christian Prayers and Meditations (1578), p. 443',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n474',
     paragraphs: [
       'I must be fain to go abroad among the snares, which the devil, and his handservant the world, have laid for me: and I carry with me, besides, the stings of mine own flesh. Guide me, therefore, O thou most sure guide: be thou my leader, thou God of my welfare. Defend me, O Captain, from the trains and stales that are laid for me: that whatsoever things I shall meet with, I may make no more account of them than they are worthy of, but keep on my way, with mine eyes so fast fixed and settled upon thee alone, as I may not deal with anything further forth than it hath respect unto thee. Lord, shew me thy ways, and lead me in thy paths, for thy Son’s sake.',
     ],
@@ -427,6 +461,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life (Throughout the Day)',
     title: 'At the Lighting of Candles',
     source: 'Christian Prayers and Meditations (1578), p. 445',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n476',
     paragraphs: [
       'Great and thick darkness overwhelmeth our hearts, O Lord, until thy light do chase it away. Thy day-sun, O most wise Workmaster, is as the cresset of this bodily world: and unto the spiritual world the cresset is thy wisdom, from whence springeth the light, both of our bodies and of our souls. At the coming of the night upon the day thou hast given us candles for a remedy of the darkness: and for a remedy of our ignorance after sin, thou hast given us thy doctrine, which thy Son (who loveth us most dearly) hath brought down unto us.',
       'Wherefore, thou fountain and teacher of all truth, make us through both those lights to see such things, as may drive away the dimness of our minds. The light of thy countenance is sealed upon us, O Lord: thou hast put lightsomeness into our hearts. Thy word is a lantern to my feet, and a light to my paths.',
@@ -441,6 +476,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life (Throughout the Day)',
     title: 'When Sleepless',
     source: 'The Priest’s Prayer Book (1906), p. 138',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n155',
     paragraphs: [
       'O Lord God Almighty, whom Angels praise without ceasing day or night, and who hast framed the stars, that faint not in their watches; grant unto thy servant that, in the watches of the night <em>his</em> soul may be so stayed on thee, that <em>he</em> may continually praise and bless thy holy Name; through Jesus Christ our Lord.',
     ],
@@ -453,6 +489,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Worldly Care',
     source: 'The Primer (1559), p. 104',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n135',
     paragraphs: [
       'O most dear and tender Father, our defender and nourisher, endue us with thy grace, that we may cast off the great blindness of our minds, and carefulness of worldly things, and may put our whole study and care in keeping of thy holy law; and that we may labour and travail for our necessities in this life, like the birds of the air and the lilies of the field, without care. For thou hast promised to be careful for us, and hast commanded, that upon thee we should cast all our care, which livest and reignest world without end.',
     ],
@@ -465,6 +502,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Envy',
     source: 'The Primer (1559), p. 105',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n136',
     paragraphs: [
       'Lord, the inventor and maker of all things, and the disposer of thy gifts, which thou bestowest of thy bounteous liberality, giving to each man more than he deserveth, unto each man sufficiently, so that we have no cause of grudge or envy, sith thou givest unto all men of thine own, and unto such as deserve it not, and to each man sufficiently toward the heavenly blessedness: grant us, that we be not envious, but quietly content with thy judgment, and the disposing of thy gifts and benefits. Grant us to be thankful for that we receive, and not to murmur secretly with our selves against thy judgment and blessed will in bestowing thy free benefits; but rather, that we love and praise thy bounteous liberality, as well in others, as in our self, and always magnify thee, O Lord, the well of all gifts and goodness. To thee be glory for ever.',
     ],
@@ -477,6 +515,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Anger',
     source: 'The Primer (1559), p. 105',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n136',
     paragraphs: [
       'Lord Jesu Christ, which saidst, whosoever is angry with his brother, shall be guilty to judgment; which also dost reserve from time to time all vengeance and displeasure to thy secret and just judgment: Grant us, of thy great mercy, that by no manner occasion we fall not into disordering of ourself by anger and desire of revenging, but that we may alway remember, not only thy godly commandment, which chargeth us to do well to them that hate us, and to pray for them that say evil by us; but also, that we bear in mind thy holy example, which didst pray for them that cruelly crucified thee. To thee, with the Father and the Holy Ghost, be glory everlasting.',
     ],
@@ -489,6 +528,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For a Quiet Conscience',
     source: 'The Primer (1553), p. 469',
+    url: 'https://archive.org/details/twoliturgiesad1500chur/page/n494',
     paragraphs: [
       'The wicked is like a raging sea which is never in quiet, neither is there any peace to the ungodly; but such as love thy law, O Lord, they have plenty of peace, they have quiet minds and contented consciences, which is the greatest treasure under the sun, given of thee to so many as seek it at thy hand with true faith and continual prayer. Give me, O Lord, that joyful jewel, even a quiet mind and a contented conscience, that I being free from the damnable accusations of Satan, from the crafty persuasions of the world, from the subtle enticements of the flesh, from the heavy curse of the law, and fully persuaded of thy merciful goodness toward me through faith in thy Son Christ Jesu, may quietly serve thee both bodily and ghostly, in holiness and righteousness all the days of my life.',
     ],
@@ -501,6 +541,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'After Time Ill Spent',
     source: 'Samuel Johnson, Prayers and Meditations, p. 12',
+    url: 'https://archive.org/details/prayersmeditatio01john/page/n31',
     paragraphs: [
       'O Lord, in whose hands are life and death, by whose power I am sustained, and by whose mercy I am spared, look down upon me with pity. Forgive me, that I have this day neglected the duty which thou hast assigned to it, and suffered the hours, of which I must give account, to pass away without any endeavour to accomplish thy will, or to promote my own salvation. Make me to remember, O God, that every day is thy gift, and ought to be used according to thy command. Grant me, therefore, so to repent of my negligence, that I may obtain mercy from thee, and pass the time which thou shalt yet allow me, in diligent performance of thy commands, through Jesus Christ.',
     ],
@@ -513,6 +554,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For Fair Weather',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n87',
     paragraphs: [
       'O Lord God, who hast justly humbled us by thy late plague of immoderate rain and waters, and in thy mercy hast relieved and comforted our souls by this seasonable and blessed change of weather: We praise and glorify thy holy Name for this thy mercy, and will always declare thy loving-kindness from generation to generation; through Jesus Christ our Lord.',
     ],
@@ -525,6 +567,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'After a Storm at Sea',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n615',
     paragraphs: [
       'O most blessed and glorious Lord God, who art of infinite goodness and mercy: We thy poor creatures, whom thou hast made and preserved, holding our souls in life, and now rescuing us out of the jaws of death, humbly present ourselves again before thy Divine Majesty, to offer a sacrifice of praise and thanksgiving, for that thou heardest us when we called in our trouble, and didst not cast out our prayer, which we made before thee in our great distress: Even when we gave all for lost, our ship, our goods, our lives, then didst thou mercifully look upon us, and wonderfully command a deliverance; for which we, now being in safety, do give all praise and glory to thy holy Name; through Jesus Christ our Lord.',
     ],
@@ -538,6 +581,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'For a Sudden Great Joy',
     source:
       'Charles Lewis Slattery, Prayers for Private and Family Use (1922), p. 84',
+    url: 'https://archive.org/details/prayersforprivat00sla/page/n101',
     paragraphs: [
       'O heavenly Father, the memorial of whose abundant kindness is from generation to generation; I bless thy Name for the joy with which on this day thou hast crowned my life. Grant me to live henceforth as becometh one to whom thou hast given honour and gladness; that, through loving and unselfish service to men, I may declare thy power, thy glory, and the mightiness of thy kingdom; through him who, when he was ready to mount the throne of his cross for the joy that was set before him, knelt most lovingly to wash the feet of his disciples, Jesus Christ, the radiant Master of the world, both now and evermore.',
     ],
@@ -550,6 +594,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For a Woman Longing for a Child',
     source: 'The Gelasian Sacramentary (8th century), newly translated, p. 270',
+    url: 'https://archive.org/details/gelasiansacrame00wilsgoog/page/n362',
     paragraphs: [
       'Almighty and everlasting God, who didst turn into joy the continual sighing of Hannah as she prayed unto thee, and didst make her fruitful: Mercifully fulfil the desire of thy handmaid, that she may conceive; and, to the praise of thy glory, graciously take away from her the reproach of barrenness; through Jesus Christ our Lord.',
     ],
@@ -562,6 +607,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For the Gift of a Child',
     source: 'The Gelasian Sacramentary (8th century), newly translated, p. 269',
+    url: 'https://archive.org/details/gelasiansacrame00wilsgoog/page/n361',
     paragraphs: [
       'O God, who didst graciously hear thy servant Isaac when he entreated thee for his wife because she was barren, and didst grant that Rebekah should conceive: Mercifully hear the prayers of thy handmaid for the gift of a child; that the hope which she hath firmly set upon thy mercy may be confirmed by receiving that which she asketh; through Jesus Christ our Lord.',
     ],
@@ -574,6 +620,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For a Child Beyond Hope',
     source: 'The Gelasian Sacramentary (8th century), newly translated, p. 269',
+    url: 'https://archive.org/details/gelasiansacrame00wilsgoog/page/n361',
     paragraphs: [
       'O God, who by Abraham didst vouchsafe to make fruitful the womb of Sarah, that was as dead, so that even against hope a child was born to her: Graciously look upon the prayers of thy handmaid, who beseecheth thee because of her barrenness; and, after the manner of the fathers of old, grant unto her fruitfulness, and bless the child whom thou shalt give; through Jesus Christ our Lord.',
     ],
@@ -586,6 +633,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'When Hope of a Child Is Failing',
     source: 'The Leofric Missal of Exeter, newly translated, p. 229',
+    url: 'https://archive.org/details/leofricmissal0000fewa/page/n302',
     paragraphs: [
       'O God, who lookest with pity upon the distress of the barren, and dost wonderfully make them fruitful even when they have despaired: Mercifully grant that thy handmaid may obtain of thee the child whom of herself she hath no power to conceive; through Jesus Christ our Lord.',
     ],
@@ -598,6 +646,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For a Woman in Childbirth',
     source: 'The Priest’s Prayer Book (1906), p. 139',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n156',
     paragraphs: [
       'O Lord, who lookest always lovingly upon thy creatures; bow down thine ears to our prayers, and mercifully look upon thy servant suffering under great weakness of body; visit her with thy salvation, grant unto her the medicine of thy heavenly grace, and by thine almighty power preserve her offspring both in body and soul; through Jesus Christ our Lord.',
     ],
@@ -610,6 +659,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For a Sick Child',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n374',
     paragraphs: [
       "O almighty God, and merciful Father, to whom alone belong the issues of life and death: Look down from heaven, we humbly beseech thee, with the eyes of mercy upon this child now lying upon the bed of sickness. Visit <em>him</em>, O Lord, with thy salvation; deliver <em>him</em> in thy good appointed time from <em>his</em> bodily pain, and save <em>his</em> soul for thy mercies’ sake: that, if it shall be thy pleasure to prolong <em>his</em> days here on earth, <em>he</em> may live to thee, and be an instrument of thy glory, by serving thee faithfully, and doing good in <em>his</em> generation; or else receive <em>him</em> into those heavenly habitations, where the souls of them that sleep in the Lord Jesus enjoy perpetual rest and felicity. Grant this, O Lord, for thy mercies' sake, in the same thy Son our Lord Jesus Christ, who liveth and reigneth with thee and the Holy Ghost, ever one God, world without end.",
     ],
@@ -622,6 +672,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Parents Whose Child Is Sick',
     source: 'A Book of Offices and Prayers (1927), p. 178',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n191',
     paragraphs: [
       'O God most merciful and gracious, who hast taught us in thy holy word to cast all our care upon thee; Relieve, we pray thee, the anxiety of thy servants; and, that they may trust themselves and their dear child wholly unto thee, teach them ever more and more to know the greatness of thy love and sympathy, which thou hast revealed to us in thy Son, our Saviour Jesus Christ.',
     ],
@@ -634,6 +685,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For One in Severe Pain',
     source: 'A Book of Offices and Prayers (1927), p. 178',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n191',
     paragraphs: [
       'By thine overflowing mercy, heal, O merciful Lord, the pains, the weakness, and the increasing sickness of thy servant, whose strength faileth <em>him</em> through the sharpness of <em>his</em> sufferings; that being delivered <em>he</em> may gratefully give thanks unto thee; through Jesus Christ our Lord.',
     ],
@@ -646,6 +698,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For One Who Is Unconscious',
     source: 'The Priest’s Prayer Book (1906), p. 138',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n155',
     paragraphs: [
       'O most merciful Lord Jesu Christ our Saviour, who, to do away our offences, didst not only bear cruel stripes, and shameful insults, and mocking, and a painful crown of thorns, but wast willing also to be fastened naked to the Cross like a thief; we pray thee, by these thy sufferings, that thou wouldest hear us in behalf of this thy servant, who, through weakness of mind and body, cannot now plead for <em>himself</em>. We pray thee, by the merits of thy bitter Passion and Death, that thou wouldest mercifully regard <em>his</em> infirmity, pardon all <em>his</em> sins, and bring <em>him</em> to everlasting joy; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -658,6 +711,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For One Subject to Seizures',
     source: 'The Priest’s Prayer Book (1906), p. 139',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n156',
     paragraphs: [
       'O merciful Lord, look, we pray thee, with pity upon this thy servant, whose power oftentimes leaveth <em>him</em>, and whose understanding departeth from <em>him</em>; give thy holy Angels charge over <em>him</em> to preserve <em>him</em> from harm, and if it shall please thee to withdraw this grievous affliction from <em>him</em>, grant that, relieved by thy mercy, <em>he</em> may be ever mindful of thy love; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -670,6 +724,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those in Hospital',
     source: 'The Priest’s Prayer Book (1906), p. 137',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n154',
     paragraphs: [
       'Almighty and merciful God, we beseech thee of thy great goodness to visit these thy servants who lie weary in this house, that as thou didst visit Tobit and Sara, Peter’s wife’s mother, and the Centurion’s servant, so these also, restored to their former health of mind and body, may give thanks unto thee in thy Church; through Jesus Christ our Lord.',
     ],
@@ -682,6 +737,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'When Beginning to Recover',
     source: 'The Priest’s Prayer Book (1906), p. 142',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n159',
     paragraphs: [
       'O most mighty and merciful God, fulfil, we beseech thee, the work of healing which thou hast so graciously begun, and grant that thy servant may be restored whole to thy Church to show forth thy praise, and taking thy easy yoke and light burden upon <em>him</em>, may henceforth serve thee in reverence and godly fear all the days of <em>his</em> life; through Jesus Christ our Lord.',
     ],
@@ -694,6 +750,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For One Kept from Church',
     source: 'A Book of Offices and Prayers (1927), p. 183',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n196',
     paragraphs: [
       'O heavenly Father, we pray for a blessing upon thy servant, hindered by infirmity from going up to the house of prayer. Thine eyes are in every place. Thine ear is open unto every prayer that is offered in spirit and in truth. O be with thy servant in <em>his</em> home, and may <em>he</em> find thy presence ever near to <em>him</em>. Thou hast cut off from <em>him</em> the privilege of worshipping with <em>his</em> brethren in the congregation. Give <em>him</em> much joy and comfort in the prayer of the secret closet. And so bless and guide <em>him</em>, O merciful Father, that, when the poor, imperfect worship of this world is no more, <em>he</em> may join for ever in the glorious and perfect worship of the heavenly chorus; through Jesus Christ our Lord.',
     ],
@@ -706,6 +763,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For One Confined at Home',
     source: 'A Book of Offices and Prayers (1927), p. 183',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n196',
     paragraphs: [
       'O Lord God, who makest all things work together for good, thou hast been pleased to withdraw thy servant from many occupations and pleasures which others enjoy; Grant that <em>he</em> may the more find <em>his</em> happiness in peaceful rest and communion with thee, and fill <em>his</em> heart with sweet thoughts of the good things God hath prepared for them that love him, that others seeing <em>his</em> content and cheerfulness, may take note of <em>him</em> that <em>he</em> hath been with Jesus; and thus by <em>his</em> weakness, the Son of God shall be glorified. Be very near to <em>him</em>, O Lord, through this life and bring <em>him</em> at last to that land where there shall be no more pain; for the sake of Jesus Christ, <em>his</em> Saviour.',
     ],
@@ -718,6 +776,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'In Time of Calamity',
     source: 'A Book of Offices (1917), p. 183',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n192',
     paragraphs: [
       'Have mercy, O Lord, on all those who have suffered in our recent affliction; supply their outward need, and grant that the present distress may awaken many to energy and love, so that we all, glorifying thy holy name, may experience in our sorrows the blessedness of his help who bore our griefs; and when this life of sorrow shall be ended, may commit our souls, along with all those whom we have loved, to thy most holy keeping; through the same thy Son, Jesus Christ our Lord.',
     ],
@@ -730,6 +789,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'Before a Baptism',
     source: 'The Priest’s Prayer Book (1906), p. 36',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n53',
     paragraphs: [
       'O God, who art pleased to admit every age and sex to serve thy Divine Majesty; we beseech thee for <em>him</em> who is to be dedicated to thee in Holy Baptism, grant that the sign of the holy Cross of thine only-begotten Son may protect <em>him</em>, that <em>he</em> may be thine, may grow up unto thee, fear thee, love thee, always know thee for <em>his</em> Creator, and come, by thy guidance, through the holy laver of regeneration to the land of everlasting life. Grant this for the sake of Jesus Christ our Lord.',
     ],
@@ -742,6 +802,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For Those to Be Confirmed',
     source: 'The Priest’s Prayer Book (1906), p. 25',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n42',
     paragraphs: [
       'O God, the giver of heavenly might and increase, who by the power of thy Holy Spirit dost confirm the first efforts of feeble souls; grant, we beseech thee, through his anointing, cleansing of body and soul to thy servants, who come to Confirmation, that through it all pollution of their ghostly enemies may depart from them. Let there be no room in them for spiritual wickednesses, no failure of ghostly strength, no lurking place for secret sins, but, as they come unto thee in faith, confirm them by the operation of the Holy Ghost; through Jesus Christ our Lord.',
     ],
@@ -754,6 +815,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Nation',
     title: 'In Time of War',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n82',
     paragraphs: [
       'O almighty God, King of all kings, and Governor of all things, whose power no creature is able to resist, to whom it belongeth justly to punish sinners, and to be merciful to them that truly repent: Save and deliver us, we humbly beseech thee, from the hands of our enemies; abate their pride, assuage their malice, and confound their devices; that we, being armed with thy defence, may be preserved evermore from all perils, to glorify thee, who art the only giver of all victory; through the merits of thy only Son, Jesus Christ our Lord.',
     ],
@@ -766,6 +828,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Merchants',
     source: 'The Primer (1553), p. 458',
+    url: 'https://archive.org/details/twoliturgiesad1500chur/page/n483',
     paragraphs: [
       'Almighty God, maker and disposer of all things, which hast placed thy creatures necessary for the use of men in divers lands and sundry countries, yea, and that unto this end, that all kinds of men should be knit together in unity and love, seeing we have all need one of another’s help, one country of another country’s commodity, one realm of another realm’s gifts and fruits: We beseech thee to preserve and keep all such as travel either by land or sea, for the getting of things that be necessary for the wealth of the realms or countries where they dwell, and not to bring in vain trifles and unprofitable merchandise to the enticing and impoverishing the commonwealth. Give them, gracious Lord, safe passage both in their going and coming, that they having prosperous journeys may shew themselves thankful to thee, and beneficial to their neighbours, and so occupy their merchandise without fraud, guile, or deceit, that the commonwealth may prosper and flourish with the abundance of worldly things through their godly and righteous travails, unto the glory of thy name.',
     ],
@@ -778,6 +841,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Harmony with Fellow Workers',
     source: 'The Priest’s Prayer Book (1906), p. 31',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n48',
     paragraphs: [
       'O God, who art love, grant to thy children who eat of thy bread to bear one another’s burdens in perfect goodwill, that thy peace which passeth all understanding may keep our hearts and minds in Christ Jesus our Lord; who liveth and reigneth with thee and the Holy Ghost, one God, world without end.',
     ],
@@ -790,6 +854,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For a Social Gathering',
     source: 'A Book of Offices (1917), p. 162',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n171',
     paragraphs: [
       'O God, who makest manifest to us in thy servants the signs of thine own presence; Send forth upon us the Spirit of love; that by the coming together of our brethren and fellow-servants, thy bountiful grace may be increased in ourselves; through Jesus Christ our Lord.',
     ],
@@ -802,6 +867,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For a Couple Desiring Children',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n362',
     paragraphs: [
       'O merciful Lord, and heavenly Father, by whose gracious gift mankind is increased: We beseech thee, assist with thy blessing these two persons, that they may both be fruitful in procreation of children, and also live together so long in godly love and honesty, that they may see their children christianly and virtuously brought up, to thy praise and honour; through Jesus Christ our Lord.',
     ],
@@ -815,6 +881,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'A Prayer When Childless',
     source:
       'John Frederick Starck, Daily Hand-Book, tr. Joseph Stump (1904), pp. 113–115',
+    url: 'https://archive.org/details/johnfrederickst00star/page/n792',
     paragraphs: [
       'Lord, Lord, what wilt thou give me, seeing I go childless? O my God, I see how thou hast bestowed the blessing of wedlock upon others in abundant measure, but from me thou hast thus far withheld it. Lord, Lord, grant that I may resign myself to thy will, and bear my trial patiently. I know that thou art an almighty God, and that, if thou wilt, thou canst easily make me fruitful and give me children. I know also that thou art a gracious God, who lovest me and who hast never denied me thy favor.',
       'But if thou wilt not give me the joy of having children, grant that I may all the more rejoice in thee, love thee fervently, and find all my joy and delight in thee.',
@@ -833,6 +900,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For a Newborn Child',
     source: 'The Priest’s Prayer Book (1906), p. 139',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n156',
     paragraphs: [
       'O God, who didst send thine only-begotten Son into the world as a little child; mercifully look upon this infant, and protect <em>him</em> with thy heavenly grace; vouchsafe unto <em>him</em> soundness of body and mind, and grant that <em>he</em>, increasing in wisdom and stature, may evermore find favour with thee; through the same Jesus Christ our Lord.',
     ],
@@ -845,6 +913,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For My Father and Mother',
     source: 'Christian Prayers and Meditations (1578), p. 483',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n514',
     paragraphs: [
       'Lord God, whose will it is, that next thyself we should yield most honour to our fathers and mothers: forasmuch as, among the duties of natural love, it is not the least to sue unto thy goodness for the welfare of our parents; I beseech thee, preserve my father and mother, with all their household, first, in the love of thy religion, and next, in safety from all incumbrance and grief both of body and mind.',
       'And unto me grant, that they may not have any trouble by my means: and finally, that I may enjoy the favour of them, and they the favour of thee, which art the sovereign Father of all.',
@@ -859,6 +928,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For Friends',
     source: 'The Priest’s Prayer Book (1906), p. 28',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n45',
     paragraphs: [
       'O God, who hast poured the gift of charity into the hearts of thy faithful people through the grace of the Holy Spirit; grant unto thy servants, for whom we entreat thy mercy, health of soul and body, that they may love thee with all their strength, and with all their love accomplish thy will; through Jesus Christ our Lord.',
     ],
@@ -871,6 +941,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life (Throughout the Day)',
     title: 'On Returning Home',
     source: 'Christian Prayers and Meditations (1578), p. 443',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n474',
     paragraphs: [
       'O how excellent and joyful shall our returning home be into the everlasting quiet and blessed house of heaven, where there is no trouble nor incumbrance at all. All the mirth and gladness of this world is but a shadow, in comparison of the pleasures that are there. Nothing, O Lord, is liker to thy holy nature, than the mind that is settled in quietness. Thou hast called us into that quietness and peace of thine, from out of the turmoils of this world, as it were, from out of storms into a haven: which is such a peace, as the world cannot give, and as passeth all capacity of man.',
       'Houses are builded for us to repair into, from the annoyance of the weather, from the cruelty of beasts, and from the waves and turmoils of this troublous world.',
@@ -887,6 +958,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life (Throughout the Day)',
     title: 'At the Setting of the Sun',
     source: 'Christian Prayers and Meditations (1578), p. 444',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n475',
     paragraphs: [
       'Wretched are they, O Lord, to whom thy day-sun goeth down, I mean that sun of thine, which never setteth to thy saints, but is always at the noon-point with them, ever bright, and ever shining. A droopy night ever deepeth the minds of them, even at high noontide, which depart from thee. But unto them, that are conversant with thee, it is continually clear day-light. This day-sun, that shineth in the sky, goeth and cometh by turns: but thou (if we love thee indeed) dost never go away from us. O that thou wouldest remove away this impediment of sin from us, that it might always be day-light in our hearts!',
     ],
@@ -899,6 +971,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For a Sufficient Living',
     source: 'The Primer (1553), p. 473',
+    url: 'https://archive.org/details/twoliturgiesad1500chur/page/n498',
     paragraphs: [
       'Although I doubt not of thy fatherly provision for this my poor and needy life, yet forasmuch as thou hast both commanded and taught me by thy dear Son to pray unto thee for things necessary for this my life, I am bold at this present to come unto thy divine majesty, most humbly beseeching thee, that as thou hast given me life, so thou wilt give me meat and drink to sustain the same: again, as thou hast given me a body, so thou wilt give me clothes to cover it, that I having sufficient for my living, may the more freely and with the quieter mind apply myself unto thy service and honour.',
     ],
@@ -911,6 +984,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'In Prosperity',
     source: 'The Primer (1553), p. 479',
+    url: 'https://archive.org/details/twoliturgiesad1500chur/page/n504',
     paragraphs: [
       'Most merciful Father, which hast of thy gracious mercy, without my deserving, endued me abundantly with many gracious gifts, both spiritually and bodily, and hast hitherto preserved me from innumerable perils and dangers, both of soul and body, and hast at this present bestowed upon me bodily health, wealth, and abundance of worldly substance, I most heartily thank thee: beseeching thee most humbly, so to illuminate my mind that I may in all things be thankful unto thee for thy great benefits, and also during my life may freely bestow thy gracious gifts, to the glorifying of thy holy name, the advancement of thy honour, and profit of my neighbour. Grant this, most merciful Father, for thy Son Jesus Christ’s sake, our only Saviour and Mediator.',
     ],
@@ -923,6 +997,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'In Adversity',
     source: 'The Primer (1559), p. 106',
+    url: 'https://archive.org/details/privateprayerspu00churuoft/page/n137',
     paragraphs: [
       'O Lord God, without whose will and pleasure a sparrow doth not fall upon the ground: seeing it is thy will and permission, that I should be in this misery and adversity; seeing also, that thou dost punish me with adversity, not to destroy me and cast me away, but to call me to repentance, and to save me, (for whom thou lovest, him doth thou chastise;) furthermore, seeing affliction and adversity worketh patience, and whosoever patiently beareth tribulation, is made like unto our Saviour Christ, our head; finally, seeing that in all tribulation and adversity I am in assurance of comfort at thy gracious hand, for thou hast commanded me to call upon thee in the time of tribulation, and hast promised to hear and succour me: grant me therefore, O almighty God, and merciful Father, in all trouble and adversity to be quiet, without impatience and murmuring, without discouraging and desperation, to praise and magnify thee, to put my whole trust and confidence in thee; for thou never forsakest them that trust in thee, but workest all for the best to them that love thee, and seek the glory of thy holy name. To thee be glory for ever and ever.',
     ],
@@ -935,6 +1010,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Despair',
     source: 'The Priest’s Prayer Book (1906), p. 130',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n147',
     paragraphs: [
       'Many a one there be that say of my soul, There is no help for him in his God: but thou, O Lord, art my defender, thou art my worship, and the lifter up of my head. Depart not from me in the time of my need, but defend thou me until this tyranny be overpast; through Jesus Christ our Lord.',
     ],
@@ -947,6 +1023,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Sins of the Tongue',
     source: 'The Priest’s Prayer Book (1906), p. 132',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n149',
     paragraphs: [
       'We beseech thee, O Lord Jesu, by those sacred words which in thy last agony thou didst utter upon the Cross, that thou wouldest keep our tongues from evil, and our lips that they speak no guile, that as thy holy Angels ever sing thy praises in heaven, so with our tongues may we at all times glorify thee on earth; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -959,6 +1036,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Evil Thoughts',
     source: 'The Priest’s Prayer Book (1906), p. 132',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n149',
     paragraphs: [
       'O most merciful and gracious Lord God, we beseech thee to hear our prayers and to deliver our hearts from the temptation of evil thoughts, that by thy goodness we may become a fitting habitation for thy Holy Spirit; through Jesus Christ our Lord.',
     ],
@@ -971,6 +1049,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Perplexing Thoughts',
     source: 'Samuel Johnson, Prayers and Meditations, p. 151',
+    url: 'https://archive.org/details/prayersmeditatio01john/page/n170',
     paragraphs: [
       'O Lord, my Maker, and Protector, who hast graciously sent me into this world to work out my salvation, enable me to drive from me all such unquiet and perplexing thoughts as may mislead or hinder me in the practice of those duties which thou hast required. When I behold the works of thy hands, and consider the course of thy providence, give me grace always to remember that thy thoughts are not my thoughts, nor thy ways my ways. And while it shall please thee to continue me in this world, where much is to be done, and little to be known, teach me, by thy Holy Spirit, to withdraw my mind from unprofitable and dangerous inquiries, from difficulties vainly curious, and doubts impossible to be solved. Let me rejoice in the light which thou hast imparted, let me serve thee with active zeal and humble confidence, and wait with patient expectation for the time in which the soul which thou receivest shall be satisfied with knowledge. Grant this, O Lord, for Jesus Christ’s sake.',
     ],
@@ -983,6 +1062,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Moral Courage',
     source: 'A Book of Offices and Prayers (1927), p. 106',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n119',
     paragraphs: [
       'Heavenly Father, thou knowest the weakness and cowardliness of my heart. Thou knowest how much I care for the opinion of men. Help me, I beseech thee, to care more for what will please thee. Make me strong and courageous that I may never be afraid to do my duty. Give me grace and courage to speak when and as I should. Let me never shrink from my duty through the fear of man. Let the love of Jesus fill my heart, that in his strength I may be strong. Give me the constant guidance and assistance of thy Holy Spirit. I ask all in the name and for the sake of thy dear Son, Jesus Christ.',
     ],
@@ -995,6 +1075,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Death, the Departed, and the Communion of Saints',
     title: 'For the Dying',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n376',
     paragraphs: [
       'O almighty God, with whom do live the spirits of just men made perfect, after they are delivered from their earthly prisons: We humbly commend the soul of this thy servant, our dear <em>brother</em>, into thy hands, as into the hands of a faithful Creator, and most merciful Saviour; most humbly beseeching thee that it may be precious in thy sight. Wash it, we pray thee, in the blood of that immaculate Lamb, that was slain to take away the sins of the world; that whatsoever defilements it may have contracted in the midst of this miserable and naughty world, through the lusts of the flesh or the wiles of Satan, being purged and done away, it may be presented pure and without spot before thee. And teach us who survive, in this and other like daily spectacles of mortality, to see how frail and uncertain our own condition is; and so to number our days, that we may seriously apply our hearts to that holy and heavenly wisdom, whilst we live here, which may in the end bring us to life everlasting, through the merits of Jesus Christ, thine only Son our Lord.',
     ],
@@ -1007,6 +1088,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Death, the Departed, and the Communion of Saints',
     title: 'For a Dying Child',
     source: 'A Book of Offices and Prayers (1927), p. 187',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n200',
     paragraphs: [
       'O Lord Jesus Christ, who didst take little children in thine arms and bless them; Bless, we beseech thee, this child; take <em>him</em> into the arms of thine everlasting mercy. Keep <em>him</em> from all evil, and bring <em>him</em> into the company of those who ever behold the face of thy Father which is in heaven, with whom, and the Holy Spirit thou livest and reignest ever, one God, world without end.',
     ],
@@ -1019,6 +1101,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Death, the Departed, and the Communion of Saints',
     title: 'On the Death of a Child',
     source: 'The Priest’s Prayer Book (1906), p. 148',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n165',
     paragraphs: [
       'O Lord Jesu Christ, who takest the righteous away from the evil to come, and hast been pleased to call a child from this family unto thyself; comfort, we beseech thee, the hearts of <em>his</em> parents; and as thou gavest thy beloved disciple to console thy blessed Mother when she stood by thy Cross, so now grant that these mourners may be consoled by the ministry of thy holy Word; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -1031,6 +1114,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For the Recovery of Sight',
     source: 'Samuel Johnson, Prayers and Meditations, p. 20',
+    url: 'https://archive.org/details/prayersmeditatio01john/page/n39',
     paragraphs: [
       'Almighty God, who hast restored light to my eye, and enabled me to pursue again the studies which thou hast set before me; teach me, by the diminution of my sight, to remember that whatever I possess is thy gift, and by its recovery, to hope for thy mercy: and, O Lord, take not thy Holy Spirit from me; but grant that I may use thy bounties according to thy will, through Jesus Christ our Lord.',
     ],
@@ -1043,6 +1127,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'In the Ember Weeks',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n83',
     paragraphs: [
       'Almighty God, our heavenly Father, who hast purchased to thyself an universal Church by the precious blood of thy dear Son: Mercifully look upon the same, and at this time so guide and govern the minds of thy servants the Bishops and Pastors of thy flock, that they may lay hands suddenly on no man, but faithfully and wisely make choice of fit persons to serve in the sacred Ministry of thy Church. And to those which shall be ordained to any holy function give thy grace and heavenly benediction; that both by their life and doctrine they may set forth thy glory, and set forward the salvation of all men; through Jesus Christ our Lord.',
     ],
@@ -1055,6 +1140,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For Those Newly Admitted to the Church',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n187',
     paragraphs: [
       "Almighty God, who shewest to them that be in error the light of thy truth, to the intent that they may return into the way of righteousness: Grant unto all them that are admitted into the fellowship of Christ's religion, that they may eschew those things that are contrary to their profession, and follow all such things as are agreeable to the same; through our Lord Jesus Christ.",
     ],
@@ -1067,6 +1153,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Nation',
     title: 'For Those Who Serve in the Navy',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n606',
     paragraphs: [
       'O eternal Lord God, who alone spreadest out the heavens, and rulest the raging of the sea; who hast compassed the waters with bounds until day and night come to an end: Be pleased to receive into thy Almighty and most gracious protection the persons of us thy servants, and the Fleet in which we serve. Preserve us from the dangers of the sea, and from the violence of the enemy; that we may be a safeguard unto our country, and a security for such as pass on the seas upon their lawful occasions; that the inhabitants of our land may in peace and quietness serve thee our God; and that we may return in safety to enjoy the blessings of the land, with the fruits of our labours; and with a thankful remembrance of thy mercies to praise and glorify thy holy Name; through Jesus Christ our Lord.',
     ],
@@ -1079,6 +1166,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Nation',
     title: 'Before a Battle',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n608',
     paragraphs: [
       'O most powerful and glorious Lord God, the Lord of hosts, that rulest and commandest all things: Thou sittest in the throne judging right, and therefore we make our address to thy Divine Majesty in this our necessity, that thou wouldest take the cause into thine own hand, and judge between us and our enemies. Stir up thy strength, O Lord, and come and help us; for thou givest not alway the battle to the strong, but canst save by many or by few. O let not our sins now cry against us for vengeance; but hear us thy poor servants begging mercy, and imploring thy help, and that thou wouldest be a defence unto us against the face of the enemy. Make it appear that thou art our Saviour and mighty Deliverer; through Jesus Christ our Lord.',
     ],
@@ -1091,6 +1179,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For One Troubled in Mind or in Conscience',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n377',
     paragraphs: [
       'O blessed Lord, the Father of mercies, and the God of all comforts: We beseech thee, look down in pity and compassion upon this thy afflicted servant. Thou writest bitter things against <em>him</em>, and makest <em>him</em> to possess <em>his</em> former iniquities; thy wrath lieth hard upon <em>him</em>, and <em>his</em> soul is full of trouble: But, O merciful God, who hast written thy holy Word for our learning, that we, through patience and comfort of thy holy Scriptures, might have hope; give <em>him</em> a right understanding of <em>himself</em>, and of thy threats and promises; that <em>he</em> may neither cast away <em>his</em> confidence in thee, nor place it any where but in thee. Give <em>him</em> strength against all <em>his</em> temptations, and heal all <em>his</em> distempers. Break not the bruised reed, nor quench the smoking flax. Shut not up thy tender mercies in displeasure; but make <em>him</em> to hear of joy and gladness, that the bones which thou hast broken may rejoice. Deliver <em>him</em> from fear of the enemy, and lift up the light of thy countenance upon <em>him</em>, and give <em>him</em> peace, through the merits and mediation of Jesus Christ our Lord.',
     ],
@@ -1103,6 +1192,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those Who Confess Their Sins',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n400',
     paragraphs: [
       'O Lord, we beseech thee, mercifully hear our prayers, and spare all those who confess their sins unto thee; that they, whose consciences by sin are accused, by thy merciful pardon may be absolved; through Christ our Lord.',
     ],
@@ -1115,6 +1205,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'A Blessing for the Sick',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n374',
     paragraphs: [
       'The Almighty Lord, who is a most strong tower to all them that put their trust in him, to whom all things in heaven, in earth, and under the earth, do bow and obey, be now and evermore thy defence; and make thee know and feel, that there is none other Name under heaven given to man, in whom, and through whom, thou mayest receive health and salvation, but only the Name of our Lord Jesus Christ.',
     ],
@@ -1127,6 +1218,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'A Prayer of the Penitent',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n400',
     paragraphs: [
       'O most mighty God, and merciful Father, who hast compassion upon all men, and hatest nothing that thou hast made; who wouldest not the death of a sinner, but that he should rather turn from his sin, and be saved: Mercifully forgive us our trespasses; receive and comfort us, who are grieved and wearied with the burden of our sins. Thy property is always to have mercy; to thee only it appertaineth to forgive sins. Spare us therefore, good Lord, spare thy people, whom thou hast redeemed; enter not into judgement with thy servants, who are vile earth, and miserable sinners; but so turn thine anger from us, who meekly acknowledge our vileness, and truly repent us of our faults, and so make haste to help us in this world, that we may ever live with thee in the world to come; through Jesus Christ our Lord.',
     ],
@@ -1139,6 +1231,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Release from Sin',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n84',
     paragraphs: [
       'O God, whose nature and property is ever to have mercy and to forgive, receive our humble petitions; and though we be tied and bound with the chain of our sins, yet let the pitifulness of thy great mercy loose us; for the honour of Jesus Christ, our Mediator and Advocate.',
     ],
@@ -1151,6 +1244,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'In All Our Troubles',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n80',
     paragraphs: [
       'We humbly beseech thee, O Father, mercifully to look upon our infirmities; and for the glory of thy Name turn from us all those evils that we most righteously have deserved; and grant that in all our troubles we may put our whole trust and confidence in thy mercy, and evermore serve thee in holiness and pureness of living, to thy honour and glory; through our only Mediator and Advocate, Jesus Christ our Lord.',
     ],
@@ -1163,6 +1257,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'In Danger and Necessity',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n114',
     paragraphs: [
       'Almighty and everlasting God, mercifully look upon our infirmities, and in all our dangers and necessities stretch forth thy right hand to help and defend us; through Jesus Christ our Lord.',
     ],
@@ -1175,6 +1270,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Trust in Ourselves',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n124',
     paragraphs: [
       'O Lord God, who seest that we put not our trust in any thing that we do: Mercifully grant that by thy power we may be defended against all adversity; through Jesus Christ our Lord.',
     ],
@@ -1187,6 +1283,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Doubt',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n253',
     paragraphs: [
       "Almighty and everliving God, who for the more confirmation of the faith didst suffer thy holy Apostle Thomas to be doubtful in thy Son's resurrection: Grant us so perfectly, and without all doubt, to believe in thy Son Jesus Christ, that our faith in thy sight may never be reproved. Hear us, O Lord, through the same Jesus Christ, to whom, with thee and the Holy Ghost, be all honour and glory, now and for evermore.",
     ],
@@ -1199,6 +1296,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'When Suffering for the Truth',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n99',
     paragraphs: [
       'Grant, O Lord, that in all our sufferings here upon earth, for the testimony of thy truth, we may stedfastly look up to heaven, and by faith behold the glory that shall be revealed; and, being filled with the Holy Ghost, may learn to love and bless our persecutors, by the example of thy first Martyr Saint Stephen, who prayed for his murderers to thee, O blessed Jesus, who standest at the right hand of God to succour all those that suffer for thee, our only Mediator and Advocate.',
     ],
@@ -1211,6 +1309,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Grace in Fasting',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n130',
     paragraphs: [
       'O Lord, who for our sake didst fast forty days and forty nights: Give us grace to use such abstinence, that, our flesh being subdued to the Spirit, we may ever obey thy godly motions in righteousness and true holiness, to thy honour and glory, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -1223,6 +1322,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For the Right Use of God’s Gifts',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n268',
     paragraphs: [
       'O Lord God Almighty, who didst endue thy holy Apostle Barnabas with singular gifts of the Holy Ghost: Leave us not, we beseech thee, destitute of thy manifold gifts, nor yet of grace to use them always to thy honour and glory; through Jesus Christ our Lord.',
     ],
@@ -1235,6 +1335,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Amid the Changes and Chances of This Life',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n312',
     paragraphs: [
       'Assist us mercifully, O Lord, in these our supplications and prayers, and dispose the way of thy servants towards the attainment of everlasting salvation; that, among all the changes and chances of this mortal life, they may ever be defended by thy most gracious and ready help; through Jesus Christ our Lord.',
     ],
@@ -1247,6 +1348,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Keeping in Body and Soul',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n354',
     paragraphs: [
       'O almighty Lord, and everlasting God, vouchsafe, we beseech thee, to direct, sanctify, and govern, both our hearts and bodies, in the ways of thy laws, and in the works of thy commandments; that through thy most mighty protection, both here and ever, we may be preserved in body and soul; through our Lord and Saviour Jesus Christ.',
     ],
@@ -1259,6 +1361,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'At Times of Prayer and Worship',
     title: 'When We Know Not What to Ask',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n313',
     paragraphs: [
       'Almighty God, the fountain of all wisdom, who knowest our necessities before we ask, and our ignorance in asking: We beseech thee to have compassion upon our infirmities; and those things, which for our unworthiness we dare not, and for our blindness we cannot ask, vouchsafe to give us for the worthiness of thy Son Jesus Christ our Lord.',
     ],
@@ -1271,6 +1374,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For Rain',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n87',
     paragraphs: [
       'O God our heavenly Father, who by thy gracious providence dost cause the former and the latter rain to descend upon the earth, that it may bring forth fruit for the use of man: We give thee humble thanks that it hath pleased thee, in our great necessity, to send us at the last a joyful rain upon thine inheritance, and to refresh it when it was dry, to the great comfort of us thy unworthy servants, and to the glory of thy holy Name; through thy mercies in Jesus Christ our Lord.',
     ],
@@ -1283,6 +1387,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For Plenty',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n87',
     paragraphs: [
       'O most merciful Father, who of thy gracious goodness hast heard the devout prayers of thy Church, and turned our dearth and scarcity into cheapness and plenty: We give thee humble thanks for this thy special bounty; beseeching thee to continue thy loving-kindness unto us, that our land may yield us her fruits of increase, to thy glory and our comfort; through Jesus Christ our Lord.',
     ],
@@ -1295,6 +1400,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For Restoring Public Peace at Home',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n88',
     paragraphs: [
       'O eternal God, our heavenly Father, who alone makest men to be of one mind in a house, and stillest the outrage of a violent and unruly people: We bless thy holy Name, that it hath pleased thee to appease the seditious tumults which have been lately raised up amongst us: most humbly beseeching thee to grant to all of us grace, that we may henceforth obediently walk in thy holy commandments; and leading a quiet and peaceable life, in all godliness and honesty, may continually offer unto thee our sacrifice of praise and thanksgiving for these thy mercies towards us; through Jesus Christ our Lord.',
     ],
@@ -1307,6 +1413,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For Deliverance from a Common Sickness',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n89',
     paragraphs: [
       'O Lord God, who hast wounded us for our sins, and consumed us for our transgressions, by thy late heavy and dreadful visitation; and now, in the midst of judgement remembering mercy, hast redeemed our souls from the jaws of death: We offer unto thy fatherly goodness ourselves, our souls and bodies which thou hast delivered, to be a living sacrifice unto thee, always praising and magnifying thy mercies in the midst of thy Church; through Jesus Christ our Lord.',
     ],
@@ -1319,6 +1426,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For the End of a Common Sickness',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n89',
     paragraphs: [
       'We humbly acknowledge before thee, O most merciful Father, that all the punishments which are threatened in thy law might justly have fallen upon us, by reason of our manifold transgressions and hardness of heart: Yet seeing it hath pleased thee of thy tender mercy, upon our weak and unworthy humiliation, to assuage the contagious sickness wherewith we lately have been sore afflicted, and to restore the voice of joy and health into our dwellings: We offer unto thy Divine Majesty the sacrifice of praise and thanksgiving, lauding and magnifying thy glorious Name for such thy preservation and providence over us; through Jesus Christ our Lord.',
     ],
@@ -1332,6 +1440,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'For a Husband and Wife Who Desire Children',
     source:
       'Service Book of the Holy Orthodox-Catholic Apostolic Church, tr. Isabel Hapgood (1906), p. 297',
+    url: 'https://archive.org/details/servicebookofhol00orth_0/page/n336',
     paragraphs: [
       'Remember, O Lord our God, thy servant, <em>N.</em>, and thy handmaid, <em>N.</em>, and bless them. Grant them of the fruit of their bodies, fair children, concord of soul and of body: Exalt them like the cedars of Lebanon, like a luxuriant vine. Give them seed in number like unto the full ears of grain; that, having sufficiency in all things, they may abound in every work that is good and acceptable unto thee. And let them behold their children’s children, like a newly-planted olive-orchard, round about their table; that, obtaining favour in thy sight, they may shine like the stars of heaven, in thee, our God. For unto thee are due all glory, honour and worship, to the Father, and to the Son, and to the Holy Spirit, now, and ever, and unto ages of ages.',
     ],
@@ -1344,6 +1453,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'That a Woman May Be a Mother',
     source: 'The Gelasian Sacramentary (8th century), newly translated, p. 270',
+    url: 'https://archive.org/details/gelasiansacrame00wilsgoog/page/n362',
     paragraphs: [
       'Almighty and everlasting God, who didst not deny a mother’s love even to the holy and ever-virgin Mary, who bore our Redeemer: Mercifully grant that thy handmaid may be a mother; through Jesus Christ our Lord.',
     ],
@@ -1356,6 +1466,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'When Longing for a Child',
     source: 'Jeremy Taylor, A Collection of Offices (1657)',
+    url: 'https://archive.org/details/wholeworksright37hebegoog/page/n352',
     paragraphs: [
       'I know, O God, that thou lovest to hear our prayers, and thou delightest in the humble, passionate and resigned desires of thy servants. Although, O God, I desire this blessing with an earnestness as great as any temporal favour, yet I humbly submit my desires, my interests, my content and all that I am or have to thy holy will and pleasure, humbly begging of thee that I may cheerfully suffer, and obediently do thy will, and choose what thou choosest, and observe the ways of thy providence, and revere thy judgement, and wait for thy mercy, and delight in thy dispensation, and expect that all things shall work together for good to them that fear thee.',
       'O let thy holy Spirit for ever be present with me, and make me to fear thee and to love thee above all the things in the world for ever, and then no ill can come unto thy servant: for whosoever loves thee cannot perish. Hear the prayer of thy servant, and relieve my sorrow, and sanctify my desires and accept me in the Son of thy love and of thy desires, our Lord and Saviour Jesus Christ.',
@@ -1370,6 +1481,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'To Be a Joyful Mother of Children',
     source: 'Jeremy Taylor, A Collection of Offices (1657)',
+    url: 'https://archive.org/details/wholeworksright37hebegoog/page/n351',
     paragraphs: [
       'O most gracious and eternal God, Father and Lord of all the creatures, thou didst sanctify marriage in the state of innocence, in the dwellings of paradise, and didst design it for the production of mankind, and didst give it as one of the first blessings of mankind. O be pleased to look upon thy handmaid who waits for thy mercy, and humbly begs of thy infinite goodness to make me partaker of that blessing which thou didst design to all the sons and daughters of Adam: thou, O God, hast the keys of heaven and hell, of rain and providence, of the womb and the grave: O make me a joyful mother of children, that thy handmaid may serve thee in increasing the number of thy redeemed ones, and may minister blessings to this family into which thou hast adopted me, and may bring comfort to my dear husband, whom do thou bless, and love, and sanctify for ever; through Jesus Christ our Lord.',
     ],
@@ -1382,6 +1494,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For All Who Labour',
     source: 'A Book of Prayers for Students (1915), pp. 51–52',
+    url: 'https://archive.org/details/prayersforstuden00unknuoft/page/n54',
     paragraphs: [
       'We beseech thee, O Lord, mighty and pitiful, that thou wilt guide, protect, and inspire all those who learn and labour truly to get their own living.',
       'For men who face peril, for women who suffer pain; for those who till the earth, for those who tend machinery: We beseech thee, good Lord.',
@@ -1404,6 +1517,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Every One in His Calling',
     source: 'A Book of Offices and Prayers (1927), p. 160',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n173',
     paragraphs: [
       'O God, who ordereth all things both in heaven and earth; Grant that every man according to the business which he hath undertaken among the sons of men may know that he is thy servant therein, and whatsoever his hand findeth to do may do it in thy service and to thy glory; for Jesus Christ’s sake, our Lord.',
     ],
@@ -1416,6 +1530,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For the Overworked',
     source: 'A Book of Offices and Prayers (1927), p. 162',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n175',
     paragraphs: [
       'O God, who givest unto every man the work of his calling as a means of serving thee; Have mercy upon those whose outward occupations distract their minds from the due remembrance of thyself, and grant that their neglect may be pardoned, their forgetfulness remedied, their desires spiritualized, and their lives transformed; that so they may not perish by labouring for the world, but may be delivered from the world by a diligent reliance upon thy holy will; through Jesus Christ our Lord.',
     ],
@@ -1428,6 +1543,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Employers',
     source: 'Prayers for Priest and People, ed. John Wright (1898), p. 160',
+    url: 'https://archive.org/details/prayersforpriest00wrig/page/n169',
     paragraphs: [
       'O God, merciful and just; We humbly beseech thee to sanctify the hearts of those who are in positions of authority and influence, that they may act justly toward all who are in their employ. Keep them from the spirit of oppression and wrong, and from forgetfulness of others. Help them to be tender-hearted to the suffering, liberal to the needy, and in all their dealings considerate and humane. Incline them rightly to use the influence thou hast given them, that at last they may give an account of their stewardship with joy and thankfulness; through Jesus Christ our Lord.',
     ],
@@ -1440,6 +1556,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Those Who Work in Offices',
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 99',
+    url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n110',
     paragraphs: [
       'O Master, who hast bid all men occupy till thou come to take account with thy servants, make all who are in positions of worldly trust to be faithful in the execution of them, that in the end when they render up their account unto thee, they may enter into the joy of thee their Lord; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -1452,6 +1569,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Those Who Work with Their Hands',
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 99',
+    url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n110',
     paragraphs: [
       'O blessed Saviour, who wast pleased thyself to be reckoned among the craftsmen, bless all those who labour with their hands, that their work may be done for thy honour, and rewarded with thy approval; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -1464,6 +1582,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For the Police',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 142',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n227',
     paragraphs: [
       'O omnipresent God, grant that they who maintain outward order in our streets, abiding themselves in subjection to the law of thy Holy Spirit, may be kept in purity of heart, though they be witnesses of sin; and may have the fulness of thy grace, though they be kept by necessary duty from the offices of thy sanctuary, so that they may attain hereafter to thy heavenly city, where there shall be no more sin, nor any sorrow, but all shall rejoice in the light of thy sanctifying presence; through Christ our Lord.',
     ],
@@ -1476,6 +1595,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Teachers',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 128',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n213',
     paragraphs: [
       'Almighty God, who by thy Holy Spirit dost teach thy faithful people what alone is worthy of knowledge; Grant unto all who have the guardianship of children, that by the same Spirit working with them, they may diligently instruct those who are committed to their charge to do the works of piety which befit their years; and train them also so to make progress in learning, that in riper age they may glorify thy holy Name, and help forward the edification of thy Church by counsel, example, and prayer; through Jesus Christ our Lord.',
     ],
@@ -1488,6 +1608,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Nurses',
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 193',
+    url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n204',
     paragraphs: [
       'O good Jesu, who hast said, Inasmuch as ye do it unto one of the least of these my brethren, ye do it unto me, look upon those of thy servants who have been called by thee to tend thy sick and suffering children. Give them patience and tenderness, wisdom and truthfulness, and the special guidance of thy Holy Spirit in their work; so that they may faithfully minister to those to whom thou shalt send them, in thee and for thee, and may be found worthy, at the last, to receive thy eternal reward; for thine own merits’ sake.',
     ],
@@ -1500,6 +1621,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Medical Students',
     source: 'Prayers for Priest and People, ed. John Wright (1898), p. 157',
+    url: 'https://archive.org/details/prayersforpriest00wrig/page/n166',
     paragraphs: [
       'Almighty Lord, who hast made our bodies to be the temples of the Holy Ghost; Give, we pray thee, to all those who are engaged in the study of man’s physical nature, that reverence for thee and for thy works which will lead them to love and adore thy Name. When called to minister to the suffering may they by their godly example influence the souls as well as the bodies of the sick. While they seek to heal others, may they also be healed of every spiritual ill; through the great Physician of souls, Jesus Christ our Lord.',
     ],
@@ -1512,6 +1634,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Those Engaged in Works of Mercy',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 128–129',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n213',
     paragraphs: [
       'Bless, O Lord, we beseech thee, all those who are devoted to serve thee in works of charity, as well for the training of the young as for the reclaiming of the fallen. Also those who are occupied in the visiting of the sick, the poor, and the ignorant. Accept their labours, and grant that while they sympathise with others in their necessity and sorrow, they may bring them to share the joy of the Divine Life wherein they live, and may with them attain to that fulness of spiritual perfection which they desire; through Jesus Christ our Lord.',
     ],
@@ -1524,6 +1647,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Inventors and Engineers',
     source: 'Walter Rauschenbusch, For God and the People (1910), pp. 67–68',
+    url: 'https://archive.org/details/forgodpeoplepray00raus/page/n72',
     paragraphs: [
       'We praise thee, O Lord, for that mysterious spark of thy light within us, the intellect of man, for thou hast kindled it in the beginning and by the breath of thy spirit it has grown to flaming power in our race. We rejoice in the men of genius and intellectual vision who discern the undiscovered applications of thy laws and dig the deeper springs through which the hidden forces of thy world may well up to the light of day.',
       'Grant them, we pray thee, the divine humility of thine elect souls, to realize that they are sent of thee as brothers and helpers of men and that the powers within them are but part of the vast equipment of humanity, entrusted to them for the common use. May they bow to the law of Christ and live, not to be served, but to give their abilities for the emancipation of the higher life of man; through Jesus Christ our Lord.',
@@ -1538,6 +1662,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Scholars, Scientists, and Writers',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 127–128',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n212',
     paragraphs: [
       'O thou Fountain of Wisdom, who givest to all men liberally and upbraidest not; Grant that those on whom thou hast bestowed intelligence for the knowledge of earthly things, may have the eyes of their understanding opened to the knowledge of things divine, and so fill them with thy holy inspiration that they, subjecting their reason to thine eternal truth, may with purity of heart and integrity of faith both bring to nought the falsehood of men of corrupt mind, and set forward the authority of thy most holy revelation, to the saving of their own souls, and of others also; through Jesus Christ our Lord.',
     ],
@@ -1550,6 +1675,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Artists',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 135–136',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n220',
     paragraphs: [
       'O thou that art altogether lovely and fairest amongst the sons of men, reveal thy beauty to all who are engaged in works of art and natural representation, and sanctify the works of their calling, so that thou thyself mayest be revealed in them, and they may wake up hereafter in thy likeness, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -1562,6 +1688,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Pilots and Air Crews',
     source: 'A Prayer Book for Soldiers and Sailors (1917), p. 44',
+    url: 'https://archive.org/details/fsailo00pres/page/n47',
     paragraphs: [
       'O thou who bringest the winds out of thy treasures, let thy guiding and protecting hand be about our airmen; and help those who love them to feel that underneath are the everlasting arms; through Jesus Christ our Lord.',
     ],
@@ -1574,6 +1701,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Chaplains',
     source: 'A Prayer Book for Soldiers and Sailors (1917), p. 44',
+    url: 'https://archive.org/details/fsailo00pres/page/n47',
     paragraphs: [
       'Remember, O Lord, our chaplains and all those whom thou hast called to minister to men’s souls. Give them great gifts of holiness and love, that in thy Name they may open the eyes of the blind, strengthen the weak and confirm the strong, comfort those who suffer and speak peace to the dying. Grant by thy grace that in all their ministrations, in all their life and communications, they may shepherd the souls committed to their care and advance the honour of our Saviour and his kingdom. In his Name we pray.',
     ],
@@ -1586,6 +1714,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For Those Considering Marriage',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 58',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n143',
     paragraphs: [
       'Guide, we beseech thee, O Lord, thy servants, <em>N.</em> and <em>N.</em>, who are purposing to be married, that they, choosing that condition of life in which best to glorify thee, and that companion of their married life, if they do marry, who may best help them to serve thee, may not be drawn away from thy love by any earthly ties, but may rather be bound the more closely to thyself in the ties of an earthly love which thou hast blest; through Jesus Christ our Saviour.',
     ],
@@ -1598,6 +1727,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For My Wife',
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 137',
+    url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n148',
     paragraphs: [
       'O God, who hast ordained holy marriage as a great mystery, bless her whom thou hast ordained to be my partner in that holy estate; let nothing separate us from each other’s love, nor, above all, from thine, both here and hereafter; through Jesus Christ our Lord.',
     ],
@@ -1610,6 +1740,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For My Husband',
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 137',
+    url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n148',
     paragraphs: [
       'Grant, O Lord, that nothing upon my part may hinder the good desires which thou hast put into my husband’s heart, but enable me rather to soothe him in perplexity, to cheer him in difficulty, to refresh him in weariness, and, as far as may be, to advise him in doubt; that my fellowship may be no impediment to the development within him of every Christian grace, but our united prayers may ascend acceptably before thee; through Jesus Christ our Lord.',
     ],
@@ -1622,6 +1753,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For a Husband and Wife Who Are at Odds',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 179',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n264',
     paragraphs: [
       'Be merciful, O Lord, and pardon the infirmities of thy servants; draw them unto thyself in perfect love, that in thy love they may find a bond of union continually abiding; and grant that as they are united together by thy providence, they may increase in love one towards the other by thy grace, and in the exercise of self-restraint and mutual forbearance may so dwell together in peace and holiness, that their life on earth may be a foretaste of the indissoluble communion of thy glorified saints; through Jesus Christ our Lord.',
     ],
@@ -1634,6 +1766,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For a Husband and Wife Who Must Live Apart',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 59',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n144',
     paragraphs: [
       'O heavenly Father, in whose love thy creatures find a continuing bond of communion, be gracious unto thy servants, <em>N.</em> and <em>N.</em>, and grant unto them a happy reunion in the joy of that love which thou hast blest. Suffer not their outward separation to occasion any estrangement of heart, but enable them so to advance in thy love, that they may love one another with the greater purity and the deeper affection, and may finally come to dwell together in the glorified company of thine elect; through Jesus Christ our Lord.',
     ],
@@ -1646,6 +1779,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For Families That Are Divided',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 172',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n257',
     paragraphs: [
       'O God, who makest men to be of one mind in an house; Have mercy upon all who, through the frailty of nature, the distractions of the world, or the malice of the devil, are kept from that mutual love and union which befits thy children. Grant that by the sacrifice of their own will they may be enabled to keep the unity of the Spirit in the bond of peace, and losing the thought of self, may find the joy of thy divine control as the law of life to thy redeemed, so that they may walk in love one towards another upon earth, and may be made meet to be joined together in the indissoluble fellowship of thine everlasting kingdom; through Jesus Christ our Lord.',
     ],
@@ -1658,6 +1792,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For Brothers and Sisters',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 73',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n158',
     paragraphs: [
       'O heavenly Father, strengthen me and my <em>brothers and sisters</em> in the holy bonds of thy love, by drawing us all to an increasing love of thyself, till the brotherhood which has begun upon earth shall be perfected in thy heavenly kingdom; through Jesus Christ our Lord.',
     ],
@@ -1670,6 +1805,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'After a Quarrel with Brothers or Sisters',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 75–76',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n160',
     paragraphs: [
       'O most gracious and merciful God and Father, accept my prayer on behalf of my dear <em>brothers and sisters</em>. Pardon our coldness, bitterness, want of love, divisions, self-seeking, and ill-tempers. Convert us wholly to the love of thyself, that, being taught of thee to love one another, we may be enabled to love thee, though we see thee not, until we see thee as thou art, and love thee according to the fulness of thy manifestation. Pardon me whereinsoever I have offended. Bless <em>N.</em>, grant that we may mutually forgive, and dwell together in unity as members of one earthly family, and partakers of one heavenly hope, in the unity of the Body of thy Son Jesus Christ, our only Mediator and Advocate.',
     ],
@@ -1682,6 +1818,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For a Child Who Has Gone Astray',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 72',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n157',
     paragraphs: [
       'Lord, have mercy upon my child, fallen under the snares of the Wicked One; and as thou lovest <em>him</em> with a love more perfect than mine own, so restore <em>him</em> to penitence in answer to my prayer; and grant that <em>he</em>, acknowledging thee as <em>his</em> Father, may yet be acknowledged of thee, and admitted to the glory of thy children; through thine unspeakable mercy in Jesus Christ.',
     ],
@@ -1695,6 +1832,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'For a Child Leaving Home for School',
     source:
       'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 205',
+    url: 'https://archive.org/details/chainofprayeracr00foxsuoft/page/n227',
     paragraphs: [
       'O Lord God Almighty, bless, we beseech thee, with thy grace the child of this family about to leave the shadow of home, for the discipline and companionship of school. Keep <em>him</em> from all dangers of body and soul. Grant <em>him</em> perfect truth and purity in thought, word, and deed. May <em>he</em> daily grow in favour with thee and with man, and be prepared to serve thee faithfully all the days of <em>his</em> life; through Jesus Christ our Lord.',
     ],
@@ -1707,6 +1845,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For a Son or Daughter Beginning Work',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 72',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n157',
     paragraphs: [
       'O Lord, grant that my <em>son</em> may be so protected of thee in the business which <em>he</em> is about to undertake, that in all success <em>he</em> may acknowledge thee as <em>his</em> Helper, and in all failure may find thee as <em>his</em> Refuge; and teach <em>him</em> in all things earnestly to strive after the best gifts, that <em>his</em> coming years may be crowned with the fulness of thy favour in this world, and life everlasting in the world that is to come; through Jesus Christ our Lord.',
     ],
@@ -1719,6 +1858,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For a Guest',
     source: 'Walter Rauschenbusch, For God and the People (1910), pp. 41–42',
+    url: 'https://archive.org/details/forgodpeoplepray00raus/page/n46',
     paragraphs: [
       'Our Father, we rejoice in the guest who sits at meat with us, for our food is the more welcome because <em>he</em> shares it, and our home the dearer because it shelters <em>him</em>. Grant that in the happy exchange of thought and affection we may realize anew that all our gladness comes from the simple fellowship of our human kind, and that we are rich as long as we are loved.',
     ],
@@ -1731,6 +1871,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For the Homeless',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 145–146',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n230',
     paragraphs: [
       'O Lord Jesus Christ, who hadst not where to lay thy head, have mercy upon all those who are destitute of any earthly home. Thou hast borne their grief: pardon thou their sin. Give them the desire of industry and the opportunity of honest labour, that they may dwell peaceably upon the earth, until they come to those mansions which thou hast provided in thy Father’s house for all who will return through thyself into the way of salvation; where, with the Father and the Holy Ghost, thou livest and reignest, one God, world without end.',
     ],
@@ -1743,6 +1884,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For One Who Is Losing the Powers of the Mind',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 98–99',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n183',
     paragraphs: [
       'O Almighty God, who givest to all men liberally, and withdrawest thy gifts according to the wise dispensation of thy love, have mercy upon thy servant <em>N.</em>, and pour out on <em>him</em> thy grace, that <em>he</em> may give <em>himself</em> up into thy hands without reserve. May thy Holy Spirit so rule <em>his</em> heart, that <em>he</em>, abiding in thy peace, may be thankful to exercise, according to the measure of thine appointment, those faculties which thou givest <em>him</em>, and in submission to thy will may find the illumination of thy heavenly wisdom.',
       'Whatever of earthly knowledge thou mayest withdraw from <em>his</em> mind, suffer <em>him</em> not to lose that knowledge of thee wherein our everlasting life consists. Whatever delusions may from time to time disquiet <em>his</em> outer thoughts, suffer not the deceits of the tempter to draw <em>him</em> away from the blessedness of communion with thee. Give thy holy angels charge concerning <em>him</em>, and even through the darkness compass <em>him</em> round; protect <em>him</em> evermore, and grant that, in body, soul, and spirit, <em>he</em> may in the end be presented faultless before the throne of thy Majesty; through Jesus Christ our Lord.',
@@ -1757,6 +1899,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For One Troubled in Body and Mind',
     source: 'The Priest’s Prayer Book (1906), p. 132',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n149',
     paragraphs: [
       'O Lord Jesu Christ, who in thine Agony wast sore troubled; look, we beseech thee, mercifully upon thy servant, grant unto <em>his</em> body relief from pain, and to <em>his</em> mind that peace which passeth all understanding, that <em>he</em> may rest on thee for evermore; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -1769,6 +1912,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those Whose Suffering Is Not Understood',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 90',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n175',
     paragraphs: [
       'O God, forasmuch as the hearts of all men and their several needs are open unto thee, comfort, we beseech thee, with thy grace all those who, in the midst of natural suffering, are destitute of any who can sympathise with their pain. Grant that they, thus finding the insufficiency of earthly love, may seek that strength which thou art ever ready to impart, and that their relatives, beholding in them the manifest operation of thy Holy Spirit, may praise thee on their behalf, and be brought to the more perfect exercise of the due charity towards them; through Jesus Christ.',
     ],
@@ -1781,6 +1925,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those Unkindly Treated at Home',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 146–147',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n231',
     paragraphs: [
       'O holy God, and most loving Father, be thou the solace of all those who are suffering through others’ unkindness. Grant that they may not be driven into sin by the conduct of others, but, returning good for evil, may grow in grace, and win others to thy love; through Jesus Christ our Lord.',
     ],
@@ -1793,6 +1938,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For a Widow',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 131',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n216',
     paragraphs: [
       'O Lord, comfort this thy servant in the loneliness of her widowhood, even as thou didst vouchsafe to comfort the widow of Sarepta by the ministry of Elias the Prophet; and grant unto her, in chaste devotion to thyself, to put away the remembrance of former pleasures, and, meditating by day and night upon thy law, to find in thee the repose of her soul. Let her ever act with discretion and mercy, tempering beneficence with humility, dignity with openness of heart, and sobriety with kindliness of demeanour, that she may bring forth fruit sixty-fold, and serving thee as Anna the Prophetess, in fasting and prayer, with a devout mind, may be found worthy of thy glory in the great day; through Jesus Christ our Lord.',
     ],
@@ -1805,6 +1951,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those Who Have Lost Their Property',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 124–125',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n209',
     paragraphs: [
       'Almighty God, and heavenly Father, who givest and takest away according to the wisdom of thy love, grant that they who have lost the property which once was theirs upon earth, may be drawn the more earnestly to make sure of their heavenly inheritance, that being poor in spirit, they may attain thy kingdom and be partakers of thy true riches; through Jesus Christ thy Son, our Lord.',
     ],
@@ -1817,6 +1964,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For the Falsely Accused',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 143',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n228',
     paragraphs: [
       'O Lord Jesus Christ, who didst bear the reproach of sin, though thou hadst done nothing amiss, have mercy upon all who are falsely accused, and grant them with such meekness to bear their trouble, that they may obtain pardon for all their sins, through thy merits, in the day when thou shalt judge the secrets of all men.',
     ],
@@ -1829,6 +1977,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those Going to Law',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 147',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n232',
     paragraphs: [
       'Grant, O Lord, that they who are now at variance may be brought to harmony and goodwill, and seeking for themselves no more than is just, may be ready to forgive one another in love whatever earthly justice cannot set right, that they may find peace amongst themselves and reconciliation towards thee; through Jesus Christ our Lord.',
     ],
@@ -1841,6 +1990,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For the Tempted',
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 75',
+    url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n86',
     paragraphs: [
       'O good Jesu, who didst vouchsafe to be tempted as we, to overcome Satan for us and in us; teach the tempted swiftly to hold to thee; hold them, lest they fall; raise them, if they give way; cheer them, if they despond; make them to hold tighter to thee; and never let us for an instant let thee go, until thou bless us.',
     ],
@@ -1853,6 +2003,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Those in Need',
     title: 'For Those in Doubt',
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 76',
+    url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n86',
     paragraphs: [
       'O Lord our Light and our Salvation, banish the night of gloom and ignorance, and grant to those in doubt the illumination of truth and of knowledge: that their hope may be firmly set in thee, and the assaults of malicious foes may be brought to naught. Establish their confidence upon a rock of stone, that, surely grounded in the faith of Christ, they may be built up in love to their highest perfection.',
     ],
@@ -1865,6 +2016,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'In the Vacancy of a Parish',
     source: 'A Book of Offices (1917), p. 156',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n165',
     paragraphs: [
       'Almighty and everlasting God, who dost govern all things in heaven and earth; Grant, we beseech thee, of thy loving-kindness, to this thy flock a <em>Pastor</em> who shall by holiness of life, wisdom in ruling, and faithfulness in teaching, be well-pleasing unto thee, and by watchfulness and zeal promote thy glory and the salvation of souls; through Jesus Christ our Lord.',
     ],
@@ -1877,6 +2029,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For Sunday School Teachers',
     source: 'A Book of Offices and Prayers (1927), pp. 95–96',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n108',
     paragraphs: [
       'Most merciful God, who art the fountain of all grace, grant, we beseech thee, to the teachers in this school thy gifts of wisdom, gentleness, and patience. May they find their work a joy, and count all labour light that is undertaken out of love towards thee. Guard them from the temptation to a careless and half-hearted service. May a consciousness of the solemn responsibility which is theirs be always present with them. Bless their every word to the good of the pupils committed to their care; and may thy Holy Spirit so enforce the teaching given by them that, at the last, the reward which thou hast promised those who turn many to righteousness may be theirs. All which we ask through Jesus Christ our Saviour.',
     ],
@@ -1889,6 +2042,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For Retired Clergy',
     source: 'The Priest’s Prayer Book (1906), pp. 37–38',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n54',
     paragraphs: [
       'O Lord Jesu Christ, our great High Priest, eternal in the heavens, who art thyself the caller and sender of all priests who minister in thy holy Gospel on the earth; mercifully vouchsafe unto all who from any cause are withdrawn from active labour in that holy calling, that they may ever bear in mind the solemn vows that they have made unto thee; may abstain from all worldly and sinful acts, words, and deeds; and may still do thee true and laudable service in their several conditions, that they finally lose not the reward which thou hast promised to thy true and faithful servants; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -1901,6 +2055,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For Benefactors',
     source: 'The Priest’s Prayer Book (1906), pp. 27–28',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n44',
     paragraphs: [
       'Hear us, O merciful and gracious God, beseeching thee for all thy faithful who have bestowed their alms upon us: regard not our sins, but their faith, who in the faith of thy Name have given to us of their temporal goods. Thou, O God, who requitest all good works, repay them much for little, and eternal promises for earthly gifts, O Saviour of the world, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -1913,6 +2068,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For Those Imprisoned for the Faith',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 143',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n228',
     paragraphs: [
       'O Lord, grant, we beseech thee, the gladness of home to those who are far away, to captives liberty, and the opening of the prison to them that are in bondage for thy truth, that thy people may rejoice in the freedom which thy mercy vouchsafes, both in this world and in that which is to come; through Jesus Christ our Lord.',
     ],
@@ -1925,6 +2081,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For Those Who Have Fallen Away',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 150–151',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n235',
     paragraphs: [
       'O Almighty God, who didst have mercy upon the race of man after the forfeiture of our original righteousness; Have mercy, according to the fulness of thy long-suffering, upon those who, having been once renewed by thy compassion, are yet again fallen by their own frailty. Let thy Spirit strive within them, and the remembrance of his former inspirations excite in them such hatred of their sin, and such vengeance against those earthly lusts by which they have been carried captive, that they may no longer hesitate to obey thy divine call, but may cast themselves upon thy mercy, and returning again with penitence to the embrace of thy love, may walk in the way of thy commandments; through Jesus Christ our Lord.',
     ],
@@ -1937,6 +2094,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Church',
     title: 'For Those Who Do Not Believe',
     source: 'The Priest’s Prayer Book (1906), p. 26',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n43',
     paragraphs: [
       'O Lord, Holy Father, Almighty and Everlasting God, we pray thee that thou wouldest make the path of thy truth and wisdom plain before those who wander uncertainly and doubtfully in the darkness of this world, that when the eyes of their hearts are opened, they may acknowledge thee One God, the Father in the Son, and the Son in the Father and the Holy Ghost, and may attain the reward of this confession in the world to come; through Jesus Christ our Lord.',
     ],
@@ -1949,6 +2107,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Creation',
     title: 'For All Living Things',
     source: 'Walter Rauschenbusch, For God and the People (1910), pp. 47–48',
+    url: 'https://archive.org/details/forgodpeoplepray00raus/page/n52',
     paragraphs: [
       'O God, enlarge within us the sense of fellowship with all the living things, our little brothers, to whom thou hast given this earth as their home in common with us. We remember with shame that in the past we have exercised the high dominion of man with ruthless cruelty, so that the voice of the Earth, which should have gone up to thee in song, has been a groan of travail. May we realize that they live, not for us alone, but for themselves and for thee, and that they love the sweetness of life even as we, and serve thee in their place better than we in ours.',
     ],
@@ -1961,6 +2120,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Creation',
     title: 'In Danger of Fire',
     source: 'Wilhelm Loehe, Seed-Grains of Prayer, pp. 333–334',
+    url: 'https://archive.org/details/seedgrainsofpray00lh/page/n346',
     paragraphs: [
       'Lord God, gracious and full of mercy, longsuffering and full of goodness and faithfulness, with heartfelt sorrow and repentance we acknowledge that in thy sight we have richly deserved the now threatening danger of fire which can easily gain mastery and destroy everything, wiping us out as were Sodom and Gomorrha, and leaving us desolate as were Adama and Zeboim. Since thou, however, desirest not our destruction, but rather that sinners repent, and turn unto thee and live, we do heartily beseech thee graciously to turn away from us this well-merited punishment for our sins, together with all destructive winds and storms; remembering thy grace and mercy in the midst of thine anger, and command and say to this threatening fire, It is enough. We ask it for the sake of thy dear Son, who has released us from thy just wrath and punishment, bearing the guilt of our sins, suffering and paying the whole price thereof. Lord, hear us. Lord, have mercy. Lord, hear and act, and withhold not, for thine own sake, O Lord our God.',
     ],
@@ -1973,6 +2133,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Creation',
     title: 'In a Great Storm',
     source: 'Wilhelm Loehe, Seed-Grains of Prayer, pp. 336–337',
+    url: 'https://archive.org/details/seedgrainsofpray00lh/page/n349',
     paragraphs: [
       'Almighty God, in whose hand and power are all things which are and move and have their being, thou hast caused the winds to come forth from their secret chambers, that they rush over the land with great destruction in their wake, and we, timid creatures, fear that thou hast given power to the destructive fiend of hell to carry out thy judgments upon our manifold sins and transgressions. O tarry, Lord God of mercy and grace! For the sake of the Mediator who is interceding for us, even Jesus Christ, forgive us our transgressions and let thy grace abound over thy justice. Let the terrible howling and storming of the winds be stilled, and fill our trembling hearts with the peace of thy Holy Spirit who shall dwell in us, and keep us in childlike fear and humble thanksgiving for evermore; for thine only Son, Jesus Christ’s sake.',
     ],
@@ -1985,6 +2146,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Creation',
     title: 'In a Thunderstorm',
     source: 'Wilhelm Loehe, Seed-Grains of Prayer, pp. 337–338',
+    url: 'https://archive.org/details/seedgrainsofpray00lh/page/n350',
     paragraphs: [
       'Most mighty God, let all the mighty of the earth praise and worship thee, O God, for thou art Lord in the highest throne, and all are thy subjects. All things acknowledge thee as their creator, and tremble before thy divine majesty. Great mountains and the deeps fear thy wrath. The whole earth trembles. Oceans and seas flee from thy wrath.',
       'Most merciful God, preserve us from thine anger. Make thy face to shine upon us and be gracious unto us. Protect our bodies and lives, our house and our home from the threatenings of the storm, from its fiery flashings, from its thunders and from every destruction. Save also the fruits of the field from hail and tempest, from waters and from every harm. Holy Lord, save us from an evil death. May God, the Father who permitted his Son to suffer the pains of the cross in my stead, keep me. Jesus of Nazareth, King of the Jews, preserve me. Holy Ghost, who hast set me apart by thy baptism and the sign of the sacred cross, defend my soul that no evil befall me.',
@@ -1999,6 +2161,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Immigrants and Refugees',
     source: 'Walter Rauschenbusch, For God and the People (1910), pp. 59–60',
+    url: 'https://archive.org/details/forgodpeoplepray00raus/page/n64',
     paragraphs: [
       'O thou great Champion of the outcast and the weak, we remember before thee the people of other nations who are coming to our land, seeking bread, a home, and a future. May we look with thy compassion upon those who have been drained and stunted by the poverty and oppression of centuries. In a nation dedicated to liberty may they not find the old oppression and a fiercer greed. May they never find that the arm of the law is but the arm of the strong. Help our whole people henceforth to keep in leash the cunning that would devour the simple. May they feel here the pure air of freedom and face the morning radiance of a joyous hope.',
     ],
@@ -2011,6 +2174,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Schoolchildren',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 133',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n218',
     paragraphs: [
       'O Lord Jesus Christ, who wast subject to thine earthly superiors as a boy upon the earth; Have mercy upon all who are now at school, and prepare them for the work to which thou art purposing to call them. Grant that the temptations of youth may not destroy the hopes of their mature life. Make them humble and loving, teachable and diligent. Deliver them from all irreverence and hardness of heart; from anger and intemperance; from impurity, whether of mind or body; from dishonesty and falsehood; from sloth and fastidiousness; and from covetousness and discontent. Give them grace to set a bridle upon their fleshly desires, that they may be kept free from the bitterness of indulged sin, and serving thee in this world, may receive in the world to come the blessings of the pure in heart, beholding thee with a perfect contemplation in the glory of the Father.',
     ],
@@ -2024,6 +2188,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'For Those on Holiday',
     source:
       'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 205',
+    url: 'https://archive.org/details/chainofprayeracr00foxsuoft/page/n227',
     paragraphs: [
       'O Lord, be with those who at this season will be taking needful rest and change from daily toil. Let thy presence brighten their holiday. May sin have no power to spoil enjoyment, and grant to them on their return renewed strength in body and mind for life’s daily duties; for the sake of Jesus Christ our Lord.',
     ],
@@ -2036,6 +2201,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Those for Whom We Work',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 77',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n162',
     paragraphs: [
       'Grant, O Lord, that those for whom I work in the way of the world may be united with me in the way of truth, by a mutual remembrance in prayer to the furtherance of our common salvation; through Jesus Christ our Lord.',
     ],
@@ -2048,6 +2214,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Firmness in the Truth',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n263',
     paragraphs: [
       'O almighty God, who hast instructed thy holy Church with the heavenly doctrine of thy Evangelist Saint Mark: Give us grace, that, being not like children carried away with every blast of vain doctrine, we may be established in the truth of thy holy Gospel; through Jesus Christ our Lord.',
     ],
@@ -2060,6 +2227,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Readiness to Follow Christ',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n275',
     paragraphs: [
       'Grant, O merciful God, that as thine holy Apostle Saint James, leaving his father and all that he had, without delay was obedient unto the calling of thy Son Jesus Christ, and followed him; so we, forsaking all worldly and carnal affections, may be evermore ready to follow thy holy commandments; through Jesus Christ our Lord.',
     ],
@@ -2072,6 +2240,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Worldly and Carnal Lusts',
     source: 'The Book of Common Prayer (1662)',
+    url: 'https://archive.org/details/bookofcommonpray0churuoft/page/n106',
     paragraphs: [
       'Almighty God, who madest thy blessed Son to be circumcised, and obedient to the law for man: Grant us the true circumcision of the Spirit; that, our hearts, and all our members, being mortified from all worldly and carnal lusts, we may in all things obey thy blessed will; through the same thy Son Jesus Christ our Lord.',
     ],
@@ -2084,6 +2253,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Patience Under Injury',
     source: 'The Primer (1553), p. 470',
+    url: 'https://archive.org/details/twoliturgiesad1500chur/page/n495',
     paragraphs: [
       'When thou livedst in this world, O Lord Christ, thou shewedst thyself a mere mirror of perfect patience, suffering quietly not only the spiteful words, but also cruel deeds of thy most cruel enemies, forgiving them and praying for them, which most tyrantlike handled thee. Give me grace, O most meek and loving Lamb of God, to follow this thy patience, quietly to bear the slanderous words of mine adversaries, patiently to suffer the cruel deeds of mine enemies, to forgive them, to pray for them, yea, to do good for them, and by no means to go about once to avenge myself, but rather give place unto wrath, seeing that vengeance is thine, and thou wilt reward; seeing also that thou helpest them to their right that suffer wrong; that I thus patiently suffering all evils may afterward reign with thee in glory.',
     ],
@@ -2096,6 +2266,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For a Forgiving Spirit',
     source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 175–176',
+    url: 'https://archive.org/details/manualofinterces00bensuoft/page/n260',
     paragraphs: [
       'O Almighty and merciful God, bring home to all of our consciences so true a sense of sin, that knowing ourselves to have no claim upon thy consideration, we may always accept the wrongs done to us by our fellow-creatures as part of the discipline of thy just providence; and to those who are tempted by an unforgiving spirit show thy mercy, that, being transformed by the power of thy love, they may be approved of thee in the day when thy justice shall be manifested; through Jesus Christ our Lord.',
     ],
@@ -2108,6 +2279,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Those Whom I Have Injured',
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 319',
+    url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n330',
     paragraphs: [
       'O Lord God Almighty and all-merciful, cleanse those whom I have defiled, heal those whom I have wounded, strengthen those whom I have enfeebled, set right those whom I have misled, recall to thyself those whom I have alienated from thee. I pray thee save these sinners, save all sinners, and amongst all sinners save me the sinner, for Jesus’ sake, the Friend of sinners.',
     ],
@@ -2120,6 +2292,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Those Who Have Done Me Good',
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 319',
+    url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n330',
     paragraphs: [
       'O Lord Jesus, who knowest them that are thine when thou rewardest thy servants the prophets, remember, I beseech thee, for good, those who have taught me, rebuked me, counselled me, guided me: and in that day show them mercy.',
       'When thou rewardest the Saints, remember, I beseech thee, for good, those who have surrounded me with holy influences, borne with me, forgiven me, sacrificed themselves for me, loved me: and in that day show them mercy.',
@@ -2140,6 +2313,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Purity',
     source: 'A Book of Offices and Prayers (1927), p. 145',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n158',
     paragraphs: [
       'O God, who art of purer eyes than to behold iniquity; Mercifully grant unto us such a sense of sin that we may receive cleansing, and such cleansing that we may be made pure in heart, and may see thee for evermore; through our Saviour Jesus Christ.',
     ],
@@ -2152,6 +2326,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'Against Sloth',
     source: 'The Priest’s Prayer Book (1906), p. 132',
+    url: 'https://archive.org/details/priestsprayerbo00littuoft/page/n149',
     paragraphs: [
       'O Lord Jesu Christ, who hast said, My Father worketh hitherto, and I work; grant us, we beseech thee, such zeal in thy service, that we may never be weary in well doing, but may labour steadfastly unto the end; through thy mercy, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
@@ -2164,6 +2339,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For Temperance',
     source: 'The Book of Common Worship (1906), p. 147',
+    url: 'https://archive.org/details/bookofcommonwor00pres/page/n162',
     paragraphs: [
       'Almighty God, gracious Father of men and angels, who openest thine hand and fillest all things with plenty; Teach us to use the gifts of thy providence soberly and temperately, that our temptations may not be too strong for us, nor our affections sensual and unholy. Grant, O Lord, that the blessings which thou givest us may neither minister to sin nor to sickness, but to health and holiness and thanksgiving; that in the strength of thy provision we may faithfully and diligently serve thee, may worthily feast at thy Table here, and be accounted worthy to sit down at thy Table hereafter; through Jesus Christ our Lord.',
     ],
@@ -2176,6 +2352,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'When Growing Old',
     source: 'A Book of Offices and Prayers (1927), p. 165',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n178',
     paragraphs: [
       'O God our heavenly Father, whose gift is length of days; Help us to make the noblest use of mind and body in our advancing years. According to our strength apportion thou our work. As thou hast pardoned our transgressions, sift the ingatherings of our memory that evil may grow dim and good may shine forth clearly. We bless thee for thy gifts, and especially for thy presence and the love of friends in heaven and earth. Grant us new ties of friendship, new opportunities of service, joy in the growth and happiness of children, sympathy with those who bear the burdens of the world, clear thought and quiet faith.',
       'Teach us to bear infirmities with cheerful patience. Keep us from narrow pride in out-grown ways, blind eyes that will not see the good of change, impatient judgments of the methods and experiments of others. Let thy peace rule our spirits through all the trial of our waning powers. Take from us all fear of death, and all despair or undue love of life, that with glad hearts at rest in thee we may await thy will concerning us; through Jesus Christ our Lord.',
@@ -2190,6 +2367,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'At the Beginning of a Year',
     source: 'Samuel Johnson, Prayers and Meditations, p. 101',
+    url: 'https://archive.org/details/prayersmeditatio01john/page/n120',
     paragraphs: [
       'Almighty God, merciful Father, who hast permitted me to see the beginning of another year, grant that the time which thou shalt yet afford me may be spent to thy glory, and the salvation of my own soul. Strengthen all good resolutions, and take not from me thy Holy Spirit, but have mercy upon me, and shed thy blessing both on my soul and body, for the sake of Jesus Christ our Lord.',
     ],
@@ -2202,6 +2380,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Personal Devotion',
     title: 'For the Choice of a Calling',
     source: 'A Treasury of Devotion, ed. T. T. Carter, p. 33',
+    url: 'https://archive.org/details/treasuryofdevoti00hoskuoft/page/n48',
     paragraphs: [
       'O Jesus, eternal Wisdom, and most mighty Counsellor, grant me the light of thy Holy Spirit, that I may know what thou wouldest have me do; I offer myself entirely to thee, do with me what seemeth good in thy sight: not my will but thine be done. Correct whatsoever thou seest amiss in me, strengthen my weak resolutions, restrain my wayward desires: remove all hindrances to the fulfilment of thy will, and give me grace so to follow the leadings of thy providence, that my life may be spent to thy honour and glory, in whatsoever way it pleases thee; who livest and reignest God for ever and ever.',
     ],
@@ -2214,6 +2393,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life (Throughout the Day)',
     title: 'Before Beginning a Work',
     source: 'A Treasury of Devotion, ed. T. T. Carter, p. 32',
+    url: 'https://archive.org/details/treasuryofdevoti00hoskuoft/page/n47',
     paragraphs: [
       'O God, who knowest that we are not sufficient of ourselves to think anything as of ourselves, but that all our sufficiency is of thee, assist us with thy grace in this work which we are about to undertake, direct us in it by thy wisdom, support us by thy power, that, doing our duty diligently, we may bring it to a good end, so that it may be profitable to our souls, and tend to the greater glory of thy Name; through Jesus Christ our Lord.',
     ],
@@ -2226,6 +2406,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life (Throughout the Day)',
     title: 'Before Teaching',
     source: 'A Treasury of Devotion, ed. T. T. Carter, p. 33',
+    url: 'https://archive.org/details/treasuryofdevoti00hoskuoft/page/n48',
     paragraphs: [
       'O ineffable Creator, my Lord, and my God, who art the true Fountain and one essential Principle of light and wisdom, deign to shed the brightness of thy light on the darkness of my understanding. O thou, who madest eloquent the tongues of the speechless, instruct my tongue and pour forth on my lips the grace of thy blessing. Grant to me readiness and acuteness in understanding what I am about to teach, and power, clearness, and ease in expressing it. Give me, I pray thee, the help of thy grace, that I may please thee in this that I would do for thy honour and glory; through Jesus Christ our Lord.',
     ],
@@ -2238,6 +2419,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life (Throughout the Day)',
     title: 'Before a Journey',
     source: 'A Treasury of Devotion, ed. T. T. Carter, p. 32',
+    url: 'https://archive.org/details/treasuryofdevoti00hoskuoft/page/n47',
     paragraphs: [
       'O God, who didst cause the children of Israel to pass with dry feet through the midst of the sea, and who, by the guidance of a star, didst show to the three Wise Men the way that led to thyself: grant to us, we beseech thee, a prosperous journey and a peaceful time; that, accompanied by thy holy Angels, we may arrive safely at the place whither we are going, and finally, through thy mercy, enter the haven of eternal rest.',
     ],
@@ -2250,6 +2432,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For a Prayer Granted',
     source: 'The Book of Common Worship (1906), p. 142',
+    url: 'https://archive.org/details/bookofcommonwor00pres/page/n157',
     paragraphs: [
       'Our heavenly Father, who hast mercifully inclined thine ear unto our supplications, and granted our heart’s desire; Let this new proof and token of thy favour, we beseech thee, more closely bind our hearts to thee in grateful love; that the blessing which thou hast bestowed may never be turned from the good purpose of thy giving; that the lives to which thou hast been gracious may be consecrated to thy glory; and that our thankfulness may not be in word only, but in deed and in truth; through our Lord Jesus Christ.',
     ],
@@ -2262,6 +2445,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For a Family Reunion',
     source: 'Walter Rauschenbusch, For God and the People (1910), p. 41',
+    url: 'https://archive.org/details/forgodpeoplepray00raus/page/n46',
     paragraphs: [
       'O Lord, our hearts are full of gratitude and praise, for after the long days of separation thou hast brought us together again to look into the dear faces and read their love as of old. As the happy memories of the years when we were young together rise up to cheer us, may we feel anew how closely our lives were wrought into one another in their early making, and what a treasure we have had in our home. Whatever new friendships we may form, grant that the old loves may abide to the end and grow ever sweeter with the ripening years.',
     ],
@@ -2274,6 +2458,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For Our Mothers',
     source: 'Walter Rauschenbusch, For God and the People (1910), p. 85',
+    url: 'https://archive.org/details/forgodpeoplepray00raus/page/n90',
     paragraphs: [
       'O God, we offer thee praise and benediction for the sweet ministries of motherhood in human life. We bless thee for our own dear mothers who built up our lives by theirs; who bore us in travail and loved us the more for the pain we gave; who nourished us at their breast and hushed us to sleep in the warm security of their arms. We thank thee for their tireless love, for their voiceless prayers, for the agony with which they followed us through our sins and won us back, for the Christly power of sacrifice and redemption in mother-love. We pray thee to forgive us if in thoughtless selfishness we have taken their love as our due without giving the tenderness which they craved as their sole reward. And if the great treasure of a mother’s life is still spared to us, may we do for her feebleness what she did for ours.',
     ],
@@ -2286,6 +2471,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Thanksgivings',
     title: 'For Victory over a Bad Habit',
     source: 'Samuel McComb, A Book of Prayers (1912), pp. 215–216',
+    url: 'https://archive.org/details/bookofprayersfor00mcco/page/n232',
     paragraphs: [
       'O thou, who proclaimest liberty to the captives, and the opening of the prisons to them that are bound; we rejoice that thou hast brought the soul of this thy servant out of prison that <em>he</em> might praise thy Name. Thou didst inspire <em>him</em> with pure desires. Thou didst rouse <em>him</em> again and again from despair and didst sustain <em>him</em> in the fight for freedom. And now we bless thee that thou hast crowned <em>his</em> efforts with success. Abide with <em>him</em> and in <em>him</em> that henceforth <em>he</em> may bear the fruits of good living. So fill <em>him</em> with love and holiness, with courage and trust, that through all the coming days temptation will lose its power. Let the dead past bury its dead. Go with <em>him</em> into the new world of joy and peace and health. Inspire <em>him</em> with the resolve to do something for thy sake, to tell another imprisoned soul what great things thou hast done that, if it please thee, <em>he</em> may have a double joy. Hear our thanksgiving and bless us through Jesus Christ, our Lord.',
     ],
