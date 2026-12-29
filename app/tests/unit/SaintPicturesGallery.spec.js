@@ -42,10 +42,11 @@ describe('the gallery of saint pictures', () => {
     expect(Object.values(data.byUuid)).toEqual(Object.values(data.byName));
   });
 
+  // It draws every saint twice, which can take longer than the usual 5 seconds.
   it('shows every picture in both places', async () => {
     const wrapper = gallery();
     const count = Object.values(data.byName).flat().length;
-    expect(wrapper.findAll('.saint-portraits--centered img')).toHaveLength(
+    expect(wrapper.findAll('.commemoration__portraits img')).toHaveLength(
       count
     );
     await wrapper
@@ -54,7 +55,7 @@ describe('the gallery of saint pictures', () => {
     expect(wrapper.findAll('.commemoration__portraits img')).toHaveLength(
       count
     );
-  });
+  }, 20000);
 
   it('finds a picture by name, and names one that does not load', async () => {
     const wrapper = gallery();

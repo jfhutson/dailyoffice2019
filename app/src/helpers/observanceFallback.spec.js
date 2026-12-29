@@ -116,10 +116,17 @@ describe('the test site imitating transfers and their notes', () => {
       {
         value: 'primary',
         name: JOHN,
+        rank: 'HOLY_DAY',
         note: 'may be observed on this Sunday or transferred to the nearest following weekday',
         selected: john,
       },
-      { value: 'alternate', name: SUNDAY, note: '', selected: !john },
+      {
+        value: 'alternate',
+        name: SUNDAY,
+        rank: 'SUNDAY',
+        note: '',
+        selected: !john,
+      },
     ];
     const own = await observe('2026-12-27');
     expect(names(own.commemorations)).toEqual([JOHN]);
@@ -144,10 +151,17 @@ describe('the test site imitating transfers and their notes', () => {
     const sunday = await observe('2026-12-27');
     expect(names(sunday.commemorations)).toEqual([SUNDAY]);
     expect(sunday.feast_choices).toEqual([
-      { value: 'primary', name: SUNDAY, note: '', selected: true },
+      {
+        value: 'primary',
+        name: SUNDAY,
+        rank: 'SUNDAY',
+        note: '',
+        selected: true,
+      },
       {
         value: 'alternate',
         name: JOHN,
+        rank: 'HOLY_DAY',
         note: 'may be observed on this Sunday or transferred to the nearest following weekday',
         selected: false,
       },
@@ -427,6 +441,9 @@ describe('the test site imitating transfers and their notes', () => {
         ['0', 'Tuesday', false],
       ],
     ]);
+    expect(
+      (await observe('2026-11-17')).feast_choices.map((c) => c.rank)
+    ).toEqual(['COMMEMORATION_ANGLICAN', 'FERIA']);
     // An Ember Day comes before its commemoration.
     const ember = ['Ember Day', 'Wednesday'];
     expect(await day('2026-11-18')).toEqual([

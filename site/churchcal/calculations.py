@@ -34,6 +34,17 @@ def is_commemoration(feast):
     return feast.rank.name.startswith("COMMEMORATION_")
 
 
+def feast_choice(value, feast, selected, note=None):
+    """One of a day's feast_choices, as the app receives it, with the rank that the feast has on its own day."""
+    return {
+        "value": value,
+        "name": feast.name_no_tags,
+        "rank": getattr(feast, "own_rank", feast.rank).name,
+        "note": getattr(feast, "observance_note", "") if note is None else note,
+        "selected": selected,
+    }
+
+
 def own_copy(feast):
     """A copy that, unlike BaseModel.copy(), keeps the pk that lessons and canticles are found by."""
     feast = feast.copy()
@@ -365,12 +376,7 @@ class CalendarDate(object):
 
     def offer(self, primary, alternate, keeps_alternate):
         self.feast_choices = [
-            {
-                "value": value,
-                "name": feast.name_no_tags,
-                "note": getattr(feast, "observance_note", ""),
-                "selected": keeps_alternate == (value == "alternate"),
-            }
+            feast_choice(value, feast, keeps_alternate == (value == "alternate"))
             for value, feast in (("primary", primary), ("alternate", alternate))
         ]
 
@@ -386,18 +392,8 @@ class CalendarDate(object):
         if self.commemoration:
             # One of the two has already moved to a day after.
             self.feast_choices = [
-                {
-                    "value": "primary",
-                    "name": self.holy_day.name_no_tags,
-                    "note": getattr(self.holy_day, "observance_note", ""),
-                    "selected": not self.keeps_commemoration,
-                },
-                {
-                    "value": "alternate",
-                    "name": self.commemoration.name_no_tags,
-                    "note": "",
-                    "selected": self.keeps_commemoration,
-                },
+                feast_choice("primary", self.holy_day, not self.keeps_commemoration),
+                feast_choice("alternate", self.commemoration, self.keeps_commemoration, note=""),
             ]
             if self.keeps_commemoration:
                 self.keep_observance(self.commemoration, commemorations)
@@ -444,12 +440,7 @@ class CalendarDate(object):
         kept = None if any(choice["selected"] for choice in sunday_choice) else observances[picked]
         order = [default, *(index for index in range(len(observances)) if index != default)]
         self.feast_choices = [
-            {
-                "value": "primary" if index == default else str(index),
-                "name": observances[index].name_no_tags,
-                "note": getattr(observances[index], "observance_note", ""),
-                "selected": observances[index] is kept,
-            }
+            feast_choice("primary" if index == default else str(index), observances[index], observances[index] is kept)
             for index in order
         ] + sunday_choice
         if kept:

@@ -202,6 +202,28 @@ describe('choosing between two feasts', () => {
     expect(wrapper.find('fieldset').exists()).toBe(false);
   });
 
+  it('says which are holy days, and which optional commemorations', () => {
+    const labels = [
+      ['PRINCIPAL_FEAST', 'A Day (principal feast)'],
+      ['HOLY_DAY', 'A Day (holy day)'],
+      ['COMMEMORATION_ANGLICAN', 'A Day (optional commemoration, Anglican)'],
+      [
+        'COMMEMORATION_ECUMENICAL',
+        'A Day (optional commemoration, Ecumenical)',
+      ],
+      ['SUNDAY', 'A Day'],
+      ['FERIA', 'A Day'],
+    ];
+    const wrapper = mount(FeastChoice, {
+      props: {
+        choices: labels.map(([rank]) => ({ value: rank, name: 'A Day', rank })),
+      },
+    });
+    expect(wrapper.findAll('label').map((label) => label.text())).toEqual(
+      labels.map(([, label]) => label)
+    );
+  });
+
   it('says that a feast is transferred, once', async () => {
     const note =
       'transferred from December 27th, the First Sunday of Christmas';
@@ -258,13 +280,14 @@ describe('choosing between two feasts', () => {
       },
     });
     const life = () => card.find('.office-title__life');
-    expect(life().text()).toBe(john.ai_one_sentence);
+    const bio = () => life().find('.commemoration__bio');
+    expect(bio().text()).toBe(john.ai_one_sentence);
     expect(life().find('router-link-stub').attributes('to')).toBe(
       '/commemorations/J'
     );
     await card.setProps({ office: 'evening_prayer' });
     // Named and noted once, in the heading.
-    expect(life().text()).toBe(innocents.ai_one_sentence);
+    expect(bio().text()).toBe(innocents.ai_one_sentence);
     expect(card.findAll('.commemoration__name')).toHaveLength(1);
     expect(card.findAll('.commemoration__bio')).toHaveLength(2);
     // A plain Sunday has no life to tell.

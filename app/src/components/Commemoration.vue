@@ -1,13 +1,13 @@
 <template>
   <article
     class="commemoration"
-    :class="{ 'commemoration--untitled': !titled }"
+    :class="{ 'commemoration--untitled': !titled, 'has-picture': beside }"
   >
     <SaintPortraits
-      v-if="titled"
       :commemoration="commemoration"
+      :centered="!beside"
       small
-      class="commemoration__portraits"
+      :class="{ commemoration__portraits: beside }"
     />
     <h2 v-if="titled" class="commemoration__name">
       <span class="swatch" :class="`swatch--${colorName}`" aria-hidden="true" />
@@ -70,17 +70,26 @@
 <script>
 import SaintPortraits from '@/components/SaintPortraits.vue';
 import { fallbackBiographyLinks } from '@/helpers/biographyLinksFallback';
+import { saintPortraits } from '@/helpers/saintPortrait';
 
 export default {
   components: { SaintPortraits },
   props: {
     commemoration: { type: Object, required: true },
-    // False below a heading that already names it: only its life and links.
+    // False below a heading that already names it: only its picture, life and
+    // links.
     titled: { type: Boolean, default: true },
   },
   computed: {
     link() {
       return `/commemorations/${this.commemoration.uuid}`;
+    },
+    // Whether there is a picture, and text for it to stand beside.
+    beside() {
+      return (
+        (this.titled || this.hasBio) &&
+        saintPortraits(this.commemoration).length > 0
+      );
     },
     hasBio() {
       return Boolean(this.commemoration.ai_one_sentence);
@@ -267,5 +276,22 @@ export default {
 
 .commemoration--untitled .commemoration__reading summary {
   margin-inline: auto;
+}
+
+/* Beside its picture, the text is set as in the list of commemorations. */
+.commemoration--untitled.has-picture {
+  text-align: left;
+}
+
+.commemoration--untitled.has-picture .commemoration__bio {
+  text-wrap: wrap;
+}
+
+.commemoration--untitled.has-picture .commemoration__links {
+  justify-content: flex-start;
+}
+
+.commemoration--untitled.has-picture .commemoration__reading summary {
+  margin-inline: 0;
 }
 </style>

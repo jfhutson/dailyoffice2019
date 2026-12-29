@@ -326,6 +326,7 @@ function asTheServerSends(result, next) {
       feast_choices: choices.map(({ value, feast, selected }) => ({
         value,
         name: plain(feast.name),
+        rank: rank(feast),
         note: feast.observance_note,
         selected,
       })),
