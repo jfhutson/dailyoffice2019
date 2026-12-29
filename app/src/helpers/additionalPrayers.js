@@ -27,7 +27,7 @@ export async function setShowsAdditionalPrayers(show) {
 }
 
 /** A prayer as the API gives its collects. */
-function asCollect({ uuid, title, source, paragraphs, contemporary }) {
+function asCollect({ uuid, title, source, url, paragraphs, contemporary }) {
   const html = (texts) =>
     `<p>${texts.join('</p><p>')} <strong>Amen.</strong></p>`;
   return {
@@ -37,6 +37,7 @@ function asCollect({ uuid, title, source, paragraphs, contemporary }) {
     text: html(contemporary || paragraphs),
     traditional_text: html(paragraphs),
     attribution: source,
+    attribution_url: url,
     // Shown below the contemporary text.
     contemporary_note: contemporary
       ? 'Lightly edited by Claude for contemporary English.'

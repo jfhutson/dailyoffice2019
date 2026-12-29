@@ -63,6 +63,7 @@ describe('the prayers', () => {
     for (const prayer of ADDITIONAL_PRAYERS) {
       expect(SECTIONS).toContain(prayer.section);
       expect(prayer.source).toBeTruthy();
+      expect(prayer.url).toMatch(/^https:\/\/\S+$/);
       for (const words of [prayer.paragraphs, prayer.contemporary || []]) {
         expect(words.every(Boolean)).toBe(true);
         expect(words.join(' ').replace(/<\/?em>/g, '')).not.toMatch(
@@ -344,6 +345,29 @@ describe('a prayer without a contemporary version', () => {
     const modules = [{ name: 'Prayers', lines: [] }];
     const [prayers] = addPrayersToOffice(modules, 'compline', ['x']);
     expect(prayers.lines[2].content).toContain('Come ye apart');
+  });
+});
+
+describe("a prayer's source", () => {
+  const link = (collect) =>
+    mount(Collect, {
+      props: { collect, open: true },
+      global: { plugins: [UiKit] },
+    }).find('h5 a');
+
+  it('links to the page in the book', () => {
+    const [church] = withAdditionalPrayers([
+      { name: 'The Church', collects: [] },
+    ]);
+    const source = link(byUuid(church, RETREAT.uuid));
+    expect(source.text()).toBe(RETREAT.source);
+    expect(source.attributes('href')).toBe(RETREAT.url);
+  });
+
+  it('has no link where none is given', () => {
+    const [{ subcategories }] = GROUPED_COLLECTS;
+    const collect = { ...subcategories[0].collects[0], attribution: 'Ken' };
+    expect(link(collect).exists()).toBe(false);
   });
 });
 

@@ -18,7 +18,16 @@
     <template v-if="isOpen">
       <div class="book collect__text">
         <div v-html="traditional ? collect.traditional_text : collect.text" />
-        <h5 v-if="collect.attribution">{{ collect.attribution }}</h5>
+        <h5 v-if="collect.attribution">
+          <a
+            v-if="collect.attribution_url"
+            :href="collect.attribution_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ collect.attribution }}</a
+          >
+          <template v-else>{{ collect.attribution }}</template>
+        </h5>
       </div>
       <p v-if="collect.contemporary_note && !traditional" class="collect__note">
         {{ collect.contemporary_note }}
