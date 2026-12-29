@@ -20,8 +20,8 @@
         <div v-html="traditional ? collect.traditional_text : collect.text" />
         <h5 v-if="collect.attribution">{{ collect.attribution }}</h5>
       </div>
-      <p v-if="collect.traditional_only && !traditional" class="collect__note">
-        A contemporary version of this prayer is not available.
+      <p v-if="collect.contemporary_note && !traditional" class="collect__note">
+        {{ collect.contemporary_note }}
       </p>
 
       <fieldset class="collect__offices">

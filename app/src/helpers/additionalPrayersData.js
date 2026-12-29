@@ -13,7 +13,7 @@
   when shown. The prayers from the Gelasian Sacramentary and the Leofric Missal
   are translated here from the Latin.
 
-  `contemporary` is the same prayer in contemporary language, made for this app
+  `contemporary` is the same prayer in contemporary language, edited by Claude
   and kept as close to the source as the 2019 Prayer Book keeps to its own
   traditional forms, in its manner: "who didst send" becomes "you sent", "Holy
   Ghost" "Holy Spirit", "beseech" "pray" or nothing, with American spelling.
