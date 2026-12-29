@@ -1942,7 +1942,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Nation',
     title: 'For Politicians',
     source: 'Prayers for the City of God, ed. G. C. Binyon (1927), p. 172',
-    url: 'https://archive.org/details/prayersforcityof00biny/page/n187',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n185',
     paragraphs: [
       'Raise up, O God, politicians who will fear thee, and thee alone, and will thy will and work thy work, fearless and faithful unto death, in the name of Jesus Christ.',
     ],
@@ -1963,7 +1963,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Nation',
     title: 'For Courage in Public Office',
     source: 'Prayers for the City of God, ed. G. C. Binyon (1927), pp. 147–148',
-    url: 'https://archive.org/details/prayersforcityof00biny/page/n162',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n160',
     paragraphs: [
       'O Lord God of hosts, who didst give grace to thy servant George to lay aside the fear of man and to confess thee even unto death; Grant that we, and all our countrymen who bear office in the world, may think lightly of earthly place and honour, and seek rather to please the Captain of our salvation, who hath chosen us to be his soldiers; to whom with thee and the Holy Ghost be thanks and praise from all the armies of thy saints now and for evermore.',
     ],
@@ -1993,7 +1993,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Nation',
     title: 'For the Mayor and Council',
     source: 'Prayers for the City of God, ed. G. C. Binyon (1927), pp. 146–147',
-    url: 'https://archive.org/details/prayersforcityof00biny/page/n161',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n159',
     paragraphs: [
       'Guide, O Lord, we pray thee, the Mayor and Councillors, with all, from the greatest to the least, who share in the ordering of this town; and give strength, honour, and charity to us and to all our fellow-citizens; that we may give our votes as in thy sight, and, seeking not our own, may see ever before us the vision of that free City, perfect in the heavens, whose builder and maker is God.',
     ],
@@ -2171,7 +2171,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Nation',
     title: 'For All Patriots',
     source: 'Prayers for the City of God, ed. G. C. Binyon (1927), p. 112',
-    url: 'https://archive.org/details/prayersforcityof00biny/page/n127',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n125',
     paragraphs: [
       'Thanks be to thee, O God, for all patriots, for all who have given their lives to their country, all who have spent their fortunes in her cause, all who have suffered for her sake: who have earned no fame or name: who have been baffled, scorned, mocked, persecuted. Thanks be to thee for their vision of the truth, their courage and patient courtesy, their purity and strength. Of them we have not been worthy, but do thou forgive our sins. And when thou sendest forth to us prophets and leaders, may we know that they are sent from God, and may we turn away from sin and humbly follow them in their work for thee, for thy Name’s sake.',
     ],
@@ -2231,7 +2231,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'The Nation',
     title: 'A National Confession',
     source: 'Prayers for the City of God, ed. G. C. Binyon (1927), pp. 167–168',
-    url: 'https://archive.org/details/prayersforcityof00biny/page/n182',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n180',
     paragraphs: [
       'O thou, whose commandment is life eternal, we confess that we have broken thy Law, in that we have sought our own gain and good rather than thy gracious will, who willest good unto all men. We have sinned by class injustice, by indifference to the sufferings of the poor, by want of patriotism, by hypocrisy and secret self-seeking. But do thou in thy mercy hear us. Turn thou our hearts that we may truly repent, and utterly abhor the great and manifold evils which our sins have brought upon the nation. Break down our idols of pride and wealth. Shatter our self-love. Open our eyes to know in daily life, in public work, that thou alone art God. Thee only let us worship, thee only let us serve, for his sake, who sought not his own will but thine alone.',
     ],
