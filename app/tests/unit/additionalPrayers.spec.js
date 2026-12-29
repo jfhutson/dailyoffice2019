@@ -57,10 +57,12 @@ describe('the prayers', () => {
     for (const prayer of ADDITIONAL_PRAYERS) {
       expect(SECTIONS).toContain(prayer.section);
       expect(prayer.source).toBeTruthy();
-      expect(prayer.paragraphs.every(Boolean)).toBe(true);
-      expect(prayer.paragraphs.join(' ').replace(/<\/?em>/g, '')).not.toMatch(
-        /Amen|[<>&*[\]]/
-      );
+      for (const words of [prayer.paragraphs, prayer.contemporary]) {
+        expect(words.every(Boolean)).toBe(true);
+        expect(words.join(' ').replace(/<\/?em>/g, '')).not.toMatch(
+          /Amen|[<>&*[\]]/
+        );
+      }
       // The server fails on an id that isn't a uuid.
       expect(prayer.uuid).toMatch(
         /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
@@ -68,6 +70,18 @@ describe('the prayers', () => {
     }
     const ids = new Set(ADDITIONAL_PRAYERS.map((prayer) => prayer.uuid));
     expect(ids.size).toBe(ADDITIONAL_PRAYERS.length);
+  });
+
+  it('each have a contemporary version that matches the traditional', () => {
+    // The words to change for the person prayed for.
+    const changeable = (words) => words.join(' ').match(/<em>.*?<\/em>/g);
+    for (const { title, paragraphs, contemporary } of ADDITIONAL_PRAYERS) {
+      expect(contemporary, title).toHaveLength(paragraphs.length);
+      expect(changeable(contemporary), title).toEqual(changeable(paragraphs));
+      expect(contemporary.join(' '), title).not.toMatch(
+        /\b(thee|thou|thy|thine|thyself|ye|hast|hath|didst|dost|doth|unto|beseech|vouchsafe|ghost|livest|reignest)\b/i
+      );
+    }
   });
 
   it("follow the Prayer Book's own in their section", () => {
@@ -162,9 +176,9 @@ describe.each([
 
 describe('a prayer', () => {
   it.each([
-    [false, true],
-    [true, false],
-  ])('in traditional %s, says so: %s', (traditional, says) => {
+    [false, 'Come away into'],
+    [true, 'Come ye apart'],
+  ])('with traditional %s, reads "%s"', (traditional, words) => {
     const [church] = withAdditionalPrayers([
       { name: 'The Church', collects: [] },
     ]);
@@ -172,8 +186,7 @@ describe('a prayer', () => {
       props: { collect: church.collects[0], traditional, open: true },
       global: { plugins: [UiKit] },
     });
-    expect(wrapper.text()).toContain('Come ye apart');
-    expect(wrapper.text().includes('contemporary version')).toBe(says);
+    expect(wrapper.text()).toContain(words);
   });
 });
 
@@ -212,6 +225,20 @@ describe('in an office', () => {
       'leader',
       'congregation',
     ]);
+  });
+
+  it.each([
+    ['contemporary', 'you said to your disciples'],
+    ['traditional', 'who didst say unto thy disciples'],
+    [undefined, 'you said to your disciples'],
+  ])("are in the office's language: %s", (style, words) => {
+    const [prayers] = addPrayersToOffice(
+      [module('Prayers')],
+      'compline',
+      [RETREAT.uuid],
+      style
+    );
+    expect(prayers.lines[3].content).toContain(words);
   });
 
   it('have no italics there', () => {

@@ -449,7 +449,8 @@ export default {
       this.modules = addPrayersToOffice(
         data.data.modules,
         this.office,
-        this.additionalPrayers
+        this.additionalPrayers,
+        settings.language_style
       );
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);
