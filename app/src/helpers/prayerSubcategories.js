@@ -68,8 +68,6 @@ const SUBCATEGORIES = {
     'Those Who Govern': [
       29, // For Courts of Justice
       30, // For Civil Authorities
-      'For Rulers, Judges, and Magistrates',
-      'For Congress in Session',
       'For the Mayor and Council',
       'For One Entering upon High Office',
       'For Courage in Public Office',
@@ -85,18 +83,9 @@ const SUBCATEGORIES = {
       'For the Return of Peace',
     ],
     'National Days and Observances': [
-      'On Lincoln’s Birthday',
-      'On Washington’s Birthday',
-      'On Memorial Day',
       'For Those Who Died for Home and Country',
-      'On the Birthday of Canada',
-      'A Collect for Independence Day',
-      'A Thanksgiving for Independence Day',
-      'On the Fourth of July',
       'On Thanksgiving Day',
-      'A National Thanksgiving',
       'On Any National or State Observance',
-      'At the Raising of a Flag',
     ],
     'The Life of the Nation': [
       'For the Guidance of the Nation',
