@@ -8,6 +8,11 @@
   they bear on (offline/urls.js), as the choice also decides what is moved to
   the days after: John kept on Sunday is not transferred to Monday. On Monday he
   is offered again: chosen there, he leaves the Sunday to be kept.
+
+  A commemoration is optional, so a weekday that has one offers both too: first
+  the one kept by default (the commemoration, but not on an Ember, Rogation or
+  national day). Another is remembered by its place in the day's list, 0 for the
+  weekday: 2026-12-29~0. It moves nothing, so it is sent only with its own day.
 */
 import { DynamicStorage } from '@/helpers/storage';
 import { requestSync } from '@/offline/sync';
@@ -17,24 +22,36 @@ import { toast } from '@/ui/feedback';
 // Not 'keptAlternates', the first name: a date saved there on a Sunday meant
 // the holy day, which is now the one kept unless the reader chooses otherwise.
 const KEY = 'keptOtherFeasts';
+const WEEKDAYS_KEY = 'keptOnWeekdays';
 
-export async function keptAlternates() {
+async function saved(key) {
   try {
-    const dates = JSON.parse((await DynamicStorage.getItem(KEY)) || '[]');
+    const dates = JSON.parse((await DynamicStorage.getItem(key)) || '[]');
     return Array.isArray(dates) ? dates : [];
   } catch {
     return [];
   }
 }
 
+// What the requests say of the reader's choices.
+export async function keptAlternates() {
+  return [...(await saved(KEY)), ...(await saved(WEEKDAYS_KEY))];
+}
+
 export async function keepFeast(date, feast) {
   const iso = (d) => isoDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
   const day = iso(date);
+  // Of a weekday and its commemorations, by number; else a feast.
+  const weekdays = (await saved(WEEKDAYS_KEY)).filter(
+    (kept) => !kept.startsWith(`${day}~`)
+  );
+  if (/^\d$/.test(feast)) weekdays.push(`${day}~${feast}`);
+  await DynamicStorage.setItem(WEEKDAYS_KEY, JSON.stringify(weekdays.sort()));
   // A choice for Sunday takes the place of one to move its feast to Monday.
   const monday =
     date.getDay() === 0 &&
     iso(new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1));
-  const dates = (await keptAlternates()).filter(
+  const dates = (await saved(KEY)).filter(
     (kept) => kept !== day && kept !== monday
   );
   if (feast === 'alternate') dates.push(day);

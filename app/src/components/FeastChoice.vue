@@ -30,7 +30,8 @@ import { ref, watch } from 'vue';
 
 const props = defineProps({
   // [{ value, name, note, selected }]: the day's feast_choices from the API,
-  // of value 'primary' and 'alternate', and on the Readings page the services.
+  // of value 'primary', 'alternate' or, for a weekday and its commemorations, a
+  // number, and on the Readings page the services.
   choices: { type: Array, default: () => [] },
 });
 

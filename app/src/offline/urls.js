@@ -44,14 +44,19 @@ export function extraCollectsFor(serviceType, office, extraCollects) {
 
 // The dates in `alternates` (helpers/feastChoice.js) that bear on these days: a
 // feast not kept moves to the days after, one moved to Monday leaves the Sunday,
-// and its eve is the day before that.
+// and its eve is the day before that. One between a weekday and its
+// commemorations (2026-12-29~0) bears on that day alone.
 export function alternatesNear(alternates, first, last = first) {
   const from = new Date(first);
   from.setDate(from.getDate() - 7);
   const to = new Date(last);
   to.setDate(to.getDate() + 2);
   const iso = (d) => isoDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
-  return (alternates || []).filter((d) => d >= iso(from) && d <= iso(to));
+  return (alternates || []).filter((d) => {
+    const [day, observance] = d.split('~');
+    if (observance) return day >= iso(first) && day <= iso(last);
+    return d >= iso(from) && d <= iso(to);
+  });
 }
 
 function alternatesQuery(separator, alternates, first, last) {
