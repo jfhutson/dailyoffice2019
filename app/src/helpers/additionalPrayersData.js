@@ -2615,7 +2615,7 @@ export const ADDITIONAL_PRAYERS = [
   {
     uuid: '168cea30-2e08-5ecd-a084-838059bb424c',
     section: 'The Nation (Specific to the United States or Mexico)',
-    title: 'On Washington’s Birthday',
+    title: 'On Washington’s Birthday (Presidents’ Day)',
     source:
       'G. B. F. Hallock, Prayers for Special Days and Occasions (1930), pp. 14–15',
     url: 'https://archive.org/details/prayersforspecia00hall/page/n27',
@@ -2631,7 +2631,7 @@ export const ADDITIONAL_PRAYERS = [
   {
     uuid: 'c29dbc4f-a52c-5333-994b-78616054d8d7',
     section: 'The Nation (Specific to the United States or Mexico)',
-    title: 'On Lincoln’s Birthday',
+    title: 'On Lincoln’s Birthday (February 12)',
     source:
       'G. B. F. Hallock, Prayers for Special Days and Occasions (1930), pp. 10–11',
     url: 'https://archive.org/details/prayersforspecia00hall/page/n23',
