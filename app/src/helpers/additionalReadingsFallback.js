@@ -32,13 +32,13 @@ const link = (url, text) =>
 const SOURCES = [
   [
     'homilies',
-    'Homilies from Matins',
+    'Homilies on the Gospel',
     'Homilies',
     `After a Gospel lesson at any office, the homily by one of the Church Fathers that was read with it at Matins, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, where there is one`,
   ],
   [
     'sermons',
-    'Sermons from Matins',
+    'Sermons for the Day',
     'Sermons',
     `At the end of an office, the sermon or other writing of one of the Church Fathers that was read at Matins on the Sunday, holy day or commemoration kept, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, where there is one`,
   ],
@@ -169,7 +169,7 @@ export const SETTINGS = [
   },
   {
     name: OFFICE_SETTINGS.sermons,
-    title: 'Office for the sermons from Matins',
+    title: 'Office for the sermon for the day',
     description: '',
     options: ALL_OFFICES,
     keywords: ['sermon', 'church fathers', 'patristic', 'matins', 'breviary'],
@@ -650,7 +650,7 @@ export function sermonModule(sermon) {
   } else if (sermon.for) {
     note = `the same for ${sermon.for}`;
   }
-  return module('Sermon from Matins', [
+  return module('Sermon for the Day', [
     [`${title} ${sermon.father}`, 'heading'],
     ...(note ? [[`This ${sermon.kind} is ${note}.`, 'rubric']] : []),
     [`${spoken} ${sermon.father}.`, 'speaker'],
