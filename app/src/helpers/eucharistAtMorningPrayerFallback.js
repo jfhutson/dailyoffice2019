@@ -23,7 +23,8 @@ const LESSONS = [
   ['Third Reading', 'The Third Lesson'],
 ];
 
-const isLesserSaint = ({ rank }) => rank.name.startsWith('COMMEMORATION');
+export const isLesserSaint = ({ rank }) =>
+  rank.name.startsWith('COMMEMORATION');
 
 // Grows by one from day to day, and from year to year on the same day of the
 // month (eucharistic_lectionaries.py _turn).
@@ -37,7 +38,7 @@ function turn(date) {
 
 // Of the day's services, the principal one; the sets of a common take turns
 // (eucharistic_lectionaries.py _principal).
-function principal(commemoration, services, date) {
+export function principal(commemoration, services, date) {
   const { name } = commemoration;
   const sets = Object.values(services);
   if (isLesserSaint(commemoration) && sets.length)

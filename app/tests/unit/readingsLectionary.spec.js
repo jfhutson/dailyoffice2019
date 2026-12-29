@@ -117,9 +117,16 @@ describe('Readings with an alternative lectionary', () => {
 describe('lectionaryParams', () => {
   it('names a lectionary only when another than the 2019 is chosen', () => {
     expect(lectionaryParams({ ...ON, psalter: '60' })).toEqual(ON);
+    const eucharist = { lectionary: 'mass-readings' };
+    expect(lectionaryParams(eucharist)).toEqual(eucharist);
+    expect(lectionaryParams({ ...ON, ...eucharist })).toEqual({
+      ...ON,
+      ...eucharist,
+    });
     for (const settings of [
       undefined,
       {},
+      { lectionary: 'daily-office-readings' },
       { ...ON, alternative_lectionaries: 'off' },
       { ...ON, morning_evening_prayer_lectionary: '2019' },
       { alternative_lectionaries: 'on' },

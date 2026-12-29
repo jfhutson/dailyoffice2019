@@ -165,6 +165,123 @@ class ReadingsPageTests(TestCase):
             self.assertIsNone(page["Morning Prayer"]["lectionary"])
 
 
+class LesserSaintTests(TestCase):
+    """With the Eucharist's lectionary at Morning Prayer, the page has a saint's readings as the Office does."""
+
+    def setUp(self):
+        self.saint = commemoration("Thomas Becket", 12, 29)
+        self.saint.saint_type, self.saint.collect_eve = "MARTYR", None
+        self.saint.collect_1 = self.saint.collect_2 = None
+        self.saint.morning_prayer_collect = SimpleNamespace(text="A collect", traditional_text="A collect")
+        self.saint.rank = SimpleNamespace(precedence_rank=8, name="COMMEMORATION_ANGLICAN")
+        self.saint.get_mass_readings_for_year = lambda year: [
+            self.mass_reading(*reading)
+            for reading in (
+                (1, "prophecy", "Jeremiah 15:15-21"),
+                (2, "psalm", "Psalms 34"),
+                (3, "epistle", "Revelation 7:9-17"),
+                (3, "epistle", "Acts 20:24-35"),
+                (4, "gospel", "Luke 12:4-12"),
+            )
+        ]
+        self.weekday = commemoration("Tuesday")
+        self.weekday.rank = SimpleNamespace(precedence_rank=9, name="FERIA")
+
+    @staticmethod
+    def mass_reading(number, reading_type, citation):
+        scripture = SimpleNamespace(esv=f"<p>{citation}</p>")
+        return SimpleNamespace(
+            reading_number=number,
+            reading_type=reading_type,
+            long_citation=citation,
+            short_citation="",
+            long_scripture=scripture,
+            service="-",
+            testament="NT",
+            book=citation.split()[0],
+        )
+
+    def page(self, table="2019", lectionary="mass-readings", saints=True):
+        obj = fake(Readings, D(2026, 12, 29), table, primary=self.weekday)
+        obj.settings["lectionary"] = lectionary
+        obj.date.all = [self.weekday, *([self.saint] if saints else [])]
+        obj.date.year = SimpleNamespace(mass_year="B")
+        obj.translation, obj.psalms, obj.style, obj.mass_year = "esv", "contemporary", "whole_verse", "B"
+        obj.holy_day_readings, obj.standard_readings = None, SimpleNamespace(holy_day_name="")
+        obj.thirty_day_psalter_day = SimpleNamespace(mp_psalms="120,121", ep_psalms="126")
+        parts = [
+            f"{prefix}_{office}_prayer_{part}"
+            for office in ("morning", "evening")
+            for prefix, part in (
+                ("standard", "60_day_psalms"),
+                ("standard", "reading_1"),
+                ("standard", "reading_2"),
+            )
+        ] + ["morning_prayer_30_day_psalms", "evening_prayer_30_day_psalms"]
+        patches = [patch(f"office.api.views.index.{name}", return_value=reading(name)) for name in parts]
+        patches.append(patch("office.api.views.index.get_psalms", side_effect=lambda psalms, **kwargs: psalms))
+        for patcher in patches:
+            patcher.start()
+        try:
+            return ReadingsSerializer().get_services(obj)
+        finally:
+            for patcher in patches:
+                patcher.stop()
+
+    def test_the_saints_readings(self):
+        for lectionary in ("mass-readings", "mass-readings-holy-days"):
+            page = self.page(lectionary=lectionary)
+            self.assertEqual(list(page), ["Morning Prayer (Thomas Becket)", "Evening Prayer"])
+            morning = page["Morning Prayer (Thomas Becket)"]
+            self.assertEqual((morning["type"], morning["lectionary"]), ("daily_office", None))
+            # Of alternatives the first, as in the Office.
+            self.assertEqual(
+                [(r["full"]["reading_number"], r["full"]["name"], r["full"]["citation"]) for r in morning["readings"]],
+                [
+                    (0, "The Psalm", "Psalms 34"),
+                    (1, "The First Lesson", "Jeremiah 15:15-21"),
+                    (2, "The Second Lesson", "Revelation 7:9-17"),
+                    (3, "The Third Lesson", "Luke 12:4-12"),
+                ],
+            )
+
+    def test_the_weekdays_when_it_is_kept_or_the_setting_is_off(self):
+        for page in (self.page(saints=False), self.page(lectionary="daily-office-readings")):
+            self.assertEqual(list(page), ["Morning Prayer", "Evening Prayer"])
+
+    def test_the_1979_books_with_its_lectionary(self):
+        page = self.page("1979-2")
+        morning = page["Morning Prayer (Thomas Becket)"]
+        self.assertEqual(morning["lectionary"], "1979 Eucharistic Lectionary")
+        self.assertEqual(page["Evening Prayer"]["lectionary"], lectionary_1979.NAME)
+        self.assertEqual(len(morning["readings"]), 4)
+        self.assertNotEqual(citations(morning)[2], "Revelation 7:9-17")
+        # The Office has the 2019 Eucharist with the older lectionaries.
+        self.assertEqual(citations(self.page("1928")["Morning Prayer (Thomas Becket)"])[2], "Revelation 7:9-17")
+
+    def test_the_audio_reads_them(self):
+        settings = {**fake(Readings, None, "2019").settings, "lectionary": "mass-readings"}
+        for saints, kind, expected in (
+            ([self.saint], "morning_prayer", "mass-readings"),
+            ([self.saint], "evening_prayer", "daily-office-readings"),
+            ([], "morning_prayer", "daily-office-readings"),
+        ):
+
+            def init(office, *args):
+                office.settings = dict(settings)
+                office.date = SimpleNamespace(primary=self.weekday, all=[self.weekday, *saints])
+
+            with patch("office.readings_audio.Office.__init__", init):
+                office = ReadingsAudioOffice(SimpleNamespace(GET={}), 2026, 12, 29, kind)
+            self.assertEqual(office.settings["lectionary"], expected)
+        office = fake(ReadingsAudioOffice, D(2026, 12, 29), "2019", primary=self.weekday)
+        office.settings["lectionary"] = "mass-readings"
+        office.date.all = [self.weekday, self.saint]
+        with patch("office.readings_audio.ReadingModule.get_lines_for_reading", return_value=["lines"]):
+            self.assertEqual(len(office.office_modules("mp")), 4)
+            self.assertEqual(len(office.office_modules("ep")), 3)
+
+
 class ReadingsAudioTests(SimpleTestCase):
     def test_a_third_lesson_only_with_three_readings(self):
         for lectionary, count in (("1979-3", 4), ("1979-2", 3), ("1945", 3), ("2019", 3)):
