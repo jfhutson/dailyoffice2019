@@ -543,12 +543,7 @@ export default {
         this.serviceType === 'office' ? sourceOffice(this.office) : null;
       const available = this.$store.state.availableSettings;
       let psalter = null;
-      const show = (given) => {
-        const modules = addPrayersToOffice(
-          given,
-          office,
-          this.additionalPrayers
-        );
+      const show = (modules) => {
         if (!psalter) return modules;
         const hour = composeHour(this.office, {
           modules,
@@ -597,6 +592,15 @@ export default {
               context
             ),
             context
+          ),
+        };
+        // First, so what follows the collects still follows them.
+        data.data = {
+          ...data.data,
+          modules: addPrayersToOffice(
+            data.data.modules,
+            office,
+            this.additionalPrayers
           ),
         };
         office_url = kept.url;

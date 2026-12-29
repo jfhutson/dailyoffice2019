@@ -331,9 +331,9 @@ async function build() {
       (url) => axios.get(url, { signal }),
       calendarDays
     );
-    const additional = await showsAdditionalPrayers();
+    const morePrayers = await showsAdditionalPrayers();
     const numbered = await occasionalPrayers(signal);
-    const prayers = additional ? withAdditionalPrayers(numbered) : numbered;
+    const prayers = morePrayers ? withAdditionalPrayers(numbered) : numbered;
     const loadPicture = pictureLoader();
     const pages = await downloadOffices({
       plan,
@@ -369,10 +369,22 @@ async function build() {
         };
         // helpers/readingLengthFallback.js, helpers/feastChoiceFallback.js,
         // helpers/eucharistAtMorningPrayerFallback.js
-        const data = await withEucharistOfDay(
+        const dayOffice = await withEucharistOfDay(
           await keepFeasts(await withEucharistLessons(live, context), context),
           context
         );
+        const data = morePrayers
+          ? {
+              ...dayOffice,
+              modules: addPrayersToOffice(
+                dayOffice?.modules,
+                item.office,
+                extraCollectsFor(item.serviceType, item.office, collects).split(
+                  ','
+                )
+              ),
+            }
+          : dayOffice;
         const lectionaryContext = {
           office: item.serviceType === 'office' ? item.office : null,
           date: item.date,
@@ -424,16 +436,7 @@ async function build() {
           office: item.serviceType === 'office' ? item.office : null,
           settings,
         });
-        const complete = additional
-          ? addPrayersToOffice(
-              shown || data?.modules,
-              item.office,
-              extraCollectsFor(item.serviceType, item.office, collects).split(
-                ','
-              )
-            )
-          : shown;
-        return complete ? { ...data, modules: complete } : data;
+        return shown ? { ...data, modules: shown } : data;
       },
       // Each day opens with its saints' pictures, embedded in the book.
       pictures: loadPicture,

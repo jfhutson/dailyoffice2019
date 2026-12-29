@@ -8,6 +8,8 @@ import {
   removeIntercession,
   setShowInOffice,
 } from '../../src/helpers/intercessions';
+import { DynamicStorage } from '../../src/helpers/storage';
+import { ADDITIONAL_PRAYERS } from '../../src/helpers/additionalPrayersData';
 import UiKit from '../../src/ui';
 import { displayState } from '../../src/helpers/displayPreferences';
 import { calendarMonth } from './ebookCalendar';
@@ -280,6 +282,66 @@ describe('the initials of the e-book', () => {
       initialStyle === 'black'
     );
   });
+});
+
+describe('the additional prayers', () => {
+  it.each([
+    ['are in the offices and the back of the book when they are on', 'true'],
+    ['are left out when they are off', 'false'],
+  ])(
+    '%s',
+    async (_, on) => {
+      const prayer = ADDITIONAL_PRAYERS.find(
+        ({ title }) => title === 'For a Retreat or Quiet Day'
+      );
+      const words = prayer.paragraphs[0].slice(0, 40);
+      const stored = {
+        additionalPrayers: on,
+        extraCollects: JSON.stringify({ Compline: [prayer.uuid] }),
+      };
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 11, 16, 12));
+      DynamicStorage.getItem.mockImplementation(
+        async (key) => stored[key] ?? null
+      );
+      const prayers = {
+        name: 'Prayers',
+        lines: [{ content: 'Lighten our darkness', line_type: 'leader' }],
+      };
+      getMock.mockReset();
+      getMock.mockImplementation(async (url) =>
+        /calendar\/|grouped_collects/.test(url)
+          ? api(url)
+          : { data: { ...OFFICE, modules: [...OFFICE.modules, prayers] } }
+      );
+      saveMock.mockClear();
+      const wrapper = mountPage();
+      await flushPromises();
+      const boxes = wrapper.findAll('input[type="checkbox"]');
+      await boxes[0].setValue(false);
+      await boxes[2].setValue(false);
+      await boxes[3].setValue(true); // Compline
+      await wrapper.find('form').trigger('submit');
+      await vi.waitFor(() => expect(wrapper.text()).toContain('is ready'), {
+        timeout: 20000,
+      });
+      const save = wrapper
+        .findAll('button')
+        .find((button) => button.text().includes('Save e-book'));
+      await save.trigger('click');
+      const pages = Object.entries(unzipSync(saveMock.mock.calls[0][0]))
+        .filter(([name]) => name.startsWith('OEBPS/text/'))
+        .map(([name, bytes]) => [name, strFromU8(bytes)]);
+      const back = pages.filter(([name]) => name.includes('occasional'));
+      const offices = pages.filter(([name]) => !name.includes('occasional'));
+      expect(offices).toHaveLength(26);
+      for (const [name, text] of [...back, ...offices])
+        expect(text.includes(words), name).toBe(on === 'true');
+      DynamicStorage.getItem.mockResolvedValue(null);
+      vi.useRealTimers();
+    },
+    30000
+  );
 });
 
 describe('without the calendar', () => {
