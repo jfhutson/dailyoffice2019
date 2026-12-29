@@ -56,6 +56,64 @@ const SUBCATEGORIES = {
       'For Those Who Have Fallen Away',
     ],
   },
+  'The Nation': {
+    Elections: [
+      31, // For an Election
+      'For Those Who Are to Vote',
+      'For a Faithful Choice at an Election',
+      'Before a General Election',
+      'For Those Whom the People Elect',
+      'For Politicians',
+    ],
+    'Those Who Govern': [
+      29, // For Courts of Justice
+      30, // For Civil Authorities
+      'For Rulers, Judges, and Magistrates',
+      'For Congress in Session',
+      'For the Mayor and Council',
+      'For One Entering upon High Office',
+      'For Courage in Public Office',
+    ],
+    'War and Peace': [
+      27, // For the Peace of the World
+      28, // For the Peace of the World
+      32, // For Those in the Armed Forces
+      33, // For Our Enemies
+      'For Those Who Serve in the Navy',
+      'In Time of War',
+      'Before a Battle',
+      'For the Return of Peace',
+    ],
+    'National Days and Observances': [
+      'On Lincoln’s Birthday',
+      'On Washington’s Birthday',
+      'On Memorial Day',
+      'For Those Who Died for Home and Country',
+      'On the Birthday of Canada',
+      'A Collect for Independence Day',
+      'A Thanksgiving for Independence Day',
+      'On the Fourth of July',
+      'On Thanksgiving Day',
+      'A National Thanksgiving',
+      'On Any National or State Observance',
+      'At the Raising of a Flag',
+    ],
+    'The Life of the Nation': [
+      'For the Guidance of the Nation',
+      'For Wisdom and Courage in the Nation',
+      'For Good Citizens',
+      'For Liberty of Worship',
+      'For Our Goodly Heritage',
+      'For the Founders and Preservers of Our Country',
+      'For All Patriots',
+    ],
+    'National Repentance and Distress': [
+      'A National Confession',
+      'For a Nation’s Forgiveness',
+      'For Deliverance from National Sins',
+      'In Time of National Distress',
+    ],
+  },
   'Social Order': {
     'Community and Society': [
       40, // For All Sorts and Conditions of Men
@@ -72,6 +130,7 @@ const SUBCATEGORIES = {
       'For All Who Labour',
       'For Every One in His Calling',
       'For Employers',
+      'For Workers and Employers',
       'For Those for Whom We Work',
       'For Harmony with Fellow Workers',
       'For the Overworked',
