@@ -161,7 +161,7 @@ describe('the e-book reading face', () => {
         )['OEBPS/style.css']
       );
     expect(style(true)).toMatch(
-      /Grenze Gotisch'[^]*p\.rubric em[^}]*font-style: normal[^]*h2, h3, p\.citation[^}]*color: #a3201d/
+      /Grenze Gotisch'[^]*p\.rubric em[^}]*font-style: normal[^]*h2, h3, h4, p\.citation[^}]*color: #a3201d/
     );
     expect(style(false)).not.toContain('Red rubrics');
   });

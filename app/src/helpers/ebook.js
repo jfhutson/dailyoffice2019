@@ -33,6 +33,7 @@ import {
   markPaintedTitles,
   paintedInitial,
 } from '@/helpers/paintedInitials';
+import { bySubcategory } from '@/helpers/prayerSubcategories';
 import { CROSS, lineWithCross, markCrossLines } from '@/helpers/signOfTheCross';
 import {
   guessedDropCapLines,
@@ -1443,7 +1444,8 @@ function appendDaySaints(doc, body, item, data, feast) {
 /*
   The Occasional Prayers (`sections`, from helpers/occasionalPrayers.js), as
   the last page of the book: a list of the sections, then each with its
-  prayers, numbered as in the Prayer Book.
+  prayers, numbered as in the Prayer Book, and in subcategories where it has
+  them (helpers/prayerSubcategories.js).
 */
 export function occasionalPrayersPage(
   sections,
@@ -1466,29 +1468,51 @@ export function occasionalPrayersPage(
     const part = el(doc, 'section');
     part.setAttribute('id', id);
     part.append(el(doc, 'h2', { text: section.name }));
-    for (const prayer of section.collects) {
-      // The Additional Prayers have no number (helpers/additionalPrayers.js).
-      const number = prayer.number ? `${prayer.number}. ` : '';
-      part.append(el(doc, 'h3', { text: `${number}${prayer.title}` }));
-      appendHtml(
-        doc,
-        part,
-        (traditional && prayer.traditional_text) || prayer.text
-      );
-      if (prayer.attribution) {
-        part.append(
-          el(doc, 'p', { className: 'attribution', text: prayer.attribution })
-        );
+    const groups = bySubcategory(section.collects);
+    const divided = groups.some((group) => group.name);
+    const sublist = el(doc, 'ul');
+    if (divided) item.append(sublist);
+    groups.forEach((group, place) => {
+      if (group.name) {
+        const groupId = `${id}-${place + 1}`;
+        const heading = el(doc, 'h3', {
+          className: 'prayer-group',
+          text: group.name,
+        });
+        heading.setAttribute('id', groupId);
+        part.append(heading);
+        const groupLink = el(doc, 'a', { text: group.name });
+        groupLink.setAttribute('href', `#${groupId}`);
+        const groupItem = el(doc, 'li');
+        groupItem.append(groupLink);
+        sublist.append(groupItem);
       }
-      if (prayer.contemporary_note && !traditional) {
+      for (const prayer of group.collects) {
+        // The Additional Prayers have no number (helpers/additionalPrayers.js).
+        const number = prayer.number ? `${prayer.number}. ` : '';
         part.append(
-          el(doc, 'p', {
-            className: 'edited',
-            text: prayer.contemporary_note,
-          })
+          el(doc, divided ? 'h4' : 'h3', { text: `${number}${prayer.title}` })
         );
+        appendHtml(
+          doc,
+          part,
+          (traditional && prayer.traditional_text) || prayer.text
+        );
+        if (prayer.attribution) {
+          part.append(
+            el(doc, 'p', { className: 'attribution', text: prayer.attribution })
+          );
+        }
+        if (prayer.contemporary_note && !traditional) {
+          part.append(
+            el(doc, 'p', {
+              className: 'edited',
+              text: prayer.contemporary_note,
+            })
+          );
+        }
       }
-    }
+    });
     body.append(part);
     return {
       title: section.name,
@@ -1531,12 +1555,12 @@ span.initial.woodcut { font-family: 'Shaw Woodcut', 'Junicode Lombardic', serif;
 const STYLE = `
 @charset "utf-8";
 body { font-family: serif; line-height: 1.55; margin: 0 0.5em; text-align: left; }
-h1, h2, h3 { font-weight: normal; text-align: center; page-break-after: avoid; }
+h1, h2, h3, h4 { font-weight: normal; text-align: center; page-break-after: avoid; }
 /* All in small capitals: Kindle has no all-small-caps. */
 h1, h2, h3.psalm-section, p.citation { font-variant: small-caps; text-transform: lowercase; }
 h1 { font-size: 1.6em; margin: 1em 0 0.2em; letter-spacing: 0.08em; }
 h2 { font-size: 1.15em; margin: 1.5em 0 0.4em; letter-spacing: 0.12em; }
-h3 { font-size: 1em; margin: 0.6em 0 0.4em; font-style: italic; }
+h3, h4 { font-size: 1em; margin: 0.6em 0 0.4em; font-style: italic; }
 h3.psalm-section { font-size: 1.1em; font-style: normal; letter-spacing: 0.12em; }
 span.figures { font-size: 0.8em; }
 .office-title { margin-bottom: 1.2em; }
@@ -1620,6 +1644,8 @@ p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
 p.occasional-prayers-link { margin: 0.6em 0; }
 .prayer-sections { list-style-type: none; margin: 0 0 1.5em; padding: 0; }
 .prayer-sections li { margin: 0 0 0.4em; }
+.prayer-sections ul { list-style-type: none; margin: 0.3em 0 0.6em; padding: 0 0 0 1.5em; font-size: 0.9em; }
+h3.prayer-group { font-size: 1.1em; margin: 1.6em 0 0.6em; font-style: normal; }
 p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; }
 p.edited { font-size: 0.8em; font-style: italic; margin: 0 0 0.6em; }
 /* The lines beside an initial stay with it: these are the Lombardic two. */
@@ -1660,7 +1686,7 @@ p.edited { font-size: 0.8em; font-style: italic; margin: 0 0 0.6em; }
 */
 const RED_RUBRICS = `/* Red rubrics */
 p.rubric, p.rubric em, p.argumentum em, p.versicle .who { font-style: normal; }
-h2, h3, p.citation, p.argumentum, p.rubric, p.versicle .who, .verse-asterisk,
+h2, h3, h4, p.citation, p.argumentum, p.rubric, p.versicle .who, .verse-asterisk,
 sup, .versenum, .chapternum, .verse-num, .vnumVis { color: #a3201d; }
 `;
 

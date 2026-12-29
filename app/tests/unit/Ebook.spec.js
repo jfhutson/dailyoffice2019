@@ -12,6 +12,7 @@ import {
   seasonDates,
   seasonsFromDays,
 } from '@/helpers/ebook';
+import { withAdditionalPrayers } from '@/helpers/additionalPrayers';
 import { occasionalPrayers } from '@/helpers/occasionalPrayers';
 import { calendarMonth } from './ebookCalendar';
 import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
@@ -1773,6 +1774,28 @@ describe('the Occasional Prayers in the e-book', () => {
       expect(doc.getElementById(id).querySelector('h2').textContent).toBe(
         link.textContent
       );
+    }
+  });
+
+  it('are in subcategories where a section has them', () => {
+    const page = occasionalPrayersPage(withAdditionalPrayers(sections));
+    const doc = parseXhtml(page.xhtml);
+    const church = doc.getElementById('section-1');
+    const groups = [...church.querySelectorAll('h3')];
+    expect(groups[0].textContent).toBe('The Whole Church and Its Unity');
+    expect(groups[0].nextElementSibling.localName).toBe('h4');
+    expect(groups[0].nextElementSibling.textContent).toBe(
+      '1. For the Universal Church'
+    );
+    const links = [
+      ...doc.querySelectorAll('.prayer-sections a[href^="#section-1-"]'),
+    ];
+    expect(links.map((link) => link.textContent)).toEqual(
+      groups.map((group) => group.textContent)
+    );
+    for (const link of links) {
+      const id = link.getAttribute('href').slice(1);
+      expect(doc.getElementById(id).textContent).toBe(link.textContent);
     }
   });
 

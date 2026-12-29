@@ -3,13 +3,16 @@
   ==================
   A second selection of occasional prayers, from other books
   (additionalPrayersData.js), off unless the reader turns it on. When on, each
-  prayer is listed at the end of its section of the Occasional Prayers, with its
-  source and without a number, and can be added to the offices like any other.
+  prayer is listed in its section of the Occasional Prayers, with its source and
+  without a number, and can be added to the offices like any other. It stands
+  after the Prayer Book's own, or in a long section within a subcategory
+  (prayerSubcategories.js).
 
   The server doesn't have these prayers and passes over their uuids, so the ones
   chosen for an office are put into it here, after the server's own.
 */
 import { ADDITIONAL_PRAYERS } from '@/helpers/additionalPrayersData';
+import { inSubcategories } from '@/helpers/prayerSubcategories';
 import { DynamicStorage } from '@/helpers/storage';
 
 export const STORAGE_KEY = 'additionalPrayers';
@@ -46,12 +49,12 @@ function asCollect({ uuid, title, source, url, paragraphs, contemporary }) {
 export function withAdditionalPrayers(sections) {
   return sections.map((section) => ({
     ...section,
-    collects: [
+    collects: inSubcategories(section.name, [
       ...section.collects,
       ...ADDITIONAL_PRAYERS.filter(
         (prayer) => prayer.section === section.name
       ).map(asCollect),
-    ],
+    ]),
   }));
 }
 
