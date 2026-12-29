@@ -45,7 +45,7 @@ describe('the gallery of saint pictures', () => {
   it('shows every picture in both places', async () => {
     const wrapper = gallery();
     const count = Object.values(data.byName).flat().length;
-    expect(wrapper.findAll('.saint-portraits--centered img')).toHaveLength(
+    expect(wrapper.findAll('.commemoration__portraits img')).toHaveLength(
       count
     );
     await wrapper

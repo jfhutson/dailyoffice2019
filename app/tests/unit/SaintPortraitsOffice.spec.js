@@ -47,6 +47,17 @@ describe('saint pictures on the office pages', () => {
     expect(pictures[0].attributes('src')).toMatch(/wikimedia\.org/);
   });
 
+  it('sets it to the right of the short life, when there is one', () => {
+    const life = 'Thomas was one of the twelve.';
+    const wrapper = card([{ ...thomas, ai_one_sentence: life }, monday]);
+    expect(wrapper.findAll('img')).toHaveLength(1);
+    expect(wrapper.find('.commemoration__portraits img').exists()).toBe(true);
+    expect(wrapper.find('.saint-portraits--centered').exists()).toBe(false);
+    expect(wrapper.find('.has-picture .commemoration__bio').text()).toContain(
+      life
+    );
+  });
+
   it('shows no picture for a day without one', () => {
     const wrapper = card([{ ...monday }]);
     expect(wrapper.findAll('img')).toHaveLength(0);

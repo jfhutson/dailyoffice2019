@@ -9,12 +9,6 @@
       <span v-html="feast" />
     </p>
     <p v-if="feastNote" class="office-title__note">{{ feastNote }}</p>
-    <SaintPortraits
-      v-if="feastCommemoration"
-      :commemoration="feastCommemoration"
-      centered
-      small
-    />
     <Commemoration
       v-if="feastCommemoration"
       :commemoration="feastCommemoration"
@@ -44,7 +38,6 @@
 
 <script>
 import Commemoration from '@/components/Commemoration.vue';
-import SaintPortraits from '@/components/SaintPortraits.vue';
 import { hourTitle, isEveningOffice } from '@/helpers/hours';
 import { colorsForFeast, describeColors } from '@/helpers/liturgicalColors';
 import { isSeasonDay } from '@/helpers/seasonDay';
@@ -73,7 +66,7 @@ function plainText(html) {
 
 export default {
   name: 'CalendarCard',
-  components: { Commemoration, SaintPortraits },
+  components: { Commemoration },
   props: {
     card: { type: [Object, String], default: null },
     calendarDate: { type: Date, default: null },

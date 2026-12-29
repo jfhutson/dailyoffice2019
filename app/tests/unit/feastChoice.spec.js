@@ -258,13 +258,14 @@ describe('choosing between two feasts', () => {
       },
     });
     const life = () => card.find('.office-title__life');
-    expect(life().text()).toBe(john.ai_one_sentence);
+    const bio = () => life().find('.commemoration__bio');
+    expect(bio().text()).toBe(john.ai_one_sentence);
     expect(life().find('router-link-stub').attributes('to')).toBe(
       '/commemorations/J'
     );
     await card.setProps({ office: 'evening_prayer' });
     // Named and noted once, in the heading.
-    expect(life().text()).toBe(innocents.ai_one_sentence);
+    expect(bio().text()).toBe(innocents.ai_one_sentence);
     expect(card.findAll('.commemoration__name')).toHaveLength(1);
     expect(card.findAll('.commemoration__bio')).toHaveLength(2);
     // A plain Sunday has no life to tell.
