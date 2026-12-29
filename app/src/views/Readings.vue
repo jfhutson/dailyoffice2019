@@ -263,6 +263,7 @@ import FeastChoice from '@/components/FeastChoice.vue';
 import { getKept, keepFeast, keptAlternates } from '@/helpers/feastChoice';
 import { withReadingsKept } from '@/helpers/feastChoiceFallback';
 import { withReadingsLectionary } from '@/helpers/readingsLectionaryFallback';
+import { withSaintAtMorningPrayer } from '@/helpers/saintAtMorningPrayerFallback';
 import DayLine from '@/components/DayLine.vue';
 import PrayModeSwitch from '@/components/PrayModeSwitch.vue';
 import PageNotFound from '@/views/PageNotFound.vue';
@@ -922,13 +923,19 @@ export default {
           }),
         };
         // TEST SITE ONLY (helpers/readingsLectionaryFallback.js).
-        data.data = await withReadingsLectionary(data.data, {
+        const live = data.data;
+        data.data = await withReadingsLectionary(live, {
           date: this.calendarDate,
           settings,
           translation: this.translation,
           psalms: this.psalmsTranslation,
           style: this.psalmStyle,
           apiUrl: import.meta.env.VITE_API_URL,
+        });
+        // TEST SITE ONLY (helpers/saintAtMorningPrayerFallback.js).
+        data.data = withSaintAtMorningPrayer(data.data, live, {
+          date: this.calendarDate,
+          settings,
         });
       } catch (error) {
         this.networkError = isNetworkFailure(error);
