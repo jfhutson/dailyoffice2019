@@ -143,9 +143,12 @@ export async function eucharistModules(
 }
 
 /*
-  An office with the reader's feasts. feast_imitated marks one whose feast is
-  not the live server's. officeUrl(date, changedSettings) is this office's
-  address on another day or with other settings.
+  An office with the reader's feasts. feast_imitated marks one that the live
+  server's audio doesn't fit: its feast is another, or a weekday is kept without
+  its commemoration. A commemoration kept has the weekday's collect too, in the
+  live server's order (the server will put it second), so its audio still fits.
+  officeUrl(date, changedSettings) is this office's address on another day or
+  with other settings.
 */
 export async function withFeastChoice(data, context) {
   const { office, date, settings, get, officeUrl } = context;
@@ -157,7 +160,13 @@ export async function withFeastChoice(data, context) {
   const kept = day.commemorations[0];
   const evening = ['evening_prayer', 'compline'].includes(office);
   const list = evening ? 'evening_commemorations' : 'commemorations';
-  const changed = names(live.commemorations)[0] !== kept.name;
+  // A weekday and its commemorations have the same psalms and lessons.
+  const changed =
+    names(live.commemorations)[0] !== kept.name &&
+    [kept, live.commemorations[0]].some(isFeast);
+  const dropped =
+    !isFeast(kept) &&
+    names(live[list]).some((name) => !names(day[list]).includes(name));
   const getOffice = async (on, changes) =>
     (await get(officeUrl(on, changes))).data;
 
@@ -200,7 +209,12 @@ export async function withFeastChoice(data, context) {
       );
     }
   }
-  return { ...data, modules, calendar_day: day, feast_imitated: changed };
+  return {
+    ...data,
+    modules,
+    calendar_day: day,
+    feast_imitated: changed || dropped,
+  };
 }
 
 /*

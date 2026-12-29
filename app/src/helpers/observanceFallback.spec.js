@@ -48,6 +48,18 @@ const DAYS = {
   ],
   '2026-12-30': [feast('Wednesday', 'FERIA')],
   '2026-12-31': [feast('Thursday', 'FERIA')],
+  '2026-11-16': [feast('Monday', 'FERIA')],
+  '2026-11-17': [
+    feast('Tuesday', 'FERIA'),
+    feast('Hugh', 'COMMEMORATION_ANGLICAN', 'November 17'),
+  ],
+  '2026-11-18': [
+    feast('Ember Day', 'EMBER_DAY'),
+    feast('Wednesday', 'FERIA'),
+    feast('Hilda', 'COMMEMORATION_ANGLICAN', 'November 18'),
+  ],
+  '2026-11-19': [feast('Thursday', 'FERIA')],
+  '2026-11-20': [feast('Friday', 'FERIA')],
   '2026-5-30': [feast('Saturday', 'FERIA')],
   '2026-5-31': [
     feast('Trinity Sunday (Proper 4)', 'PRINCIPAL_FEAST'),
@@ -171,8 +183,8 @@ describe('the test site imitating transfers and their notes', () => {
     expect(names(saints.commemorations)).toEqual(["All Saints' Sunday"]);
     expect(saints.commemorations[0].rank.name).toBe('HOLY_DAY');
     expect(names((await observe('2027-11-8')).commemorations)).toEqual([
-      'Monday',
       'Willibrord',
+      'Monday',
     ]);
   });
 
@@ -232,7 +244,7 @@ describe('the test site imitating transfers and their notes', () => {
     );
   });
 
-  it('offers it on an ordinary Monday, with no third choice', async () => {
+  it('offers it on an ordinary Monday, beside the weekday and its commemoration', async () => {
     const LUKE = 'Luke the Evangelist';
     const week = {
       '2026-10-17': [feast('Saturday', 'FERIA')],
@@ -262,11 +274,20 @@ describe('the test site imitating transfers and their notes', () => {
       ).day;
     const choices = async () =>
       (await on('2026-10-19')).feast_choices.map((c) => [c.name, c.selected]);
+    const MARTYN = 'Henry Martyn';
     expect(names((await on('2026-10-19')).commemorations)).toEqual([
+      MARTYN,
       'Monday',
-      'Henry Martyn',
     ]);
     expect(await choices()).toEqual([
+      [MARTYN, true],
+      ['Monday', false],
+      [LUKE, false],
+    ]);
+    kept = ['2026-10-19~0'];
+    expect(names((await on('2026-10-19')).commemorations)).toEqual(['Monday']);
+    expect(await choices()).toEqual([
+      [MARTYN, false],
       ['Monday', true],
       [LUKE, false],
     ]);
@@ -276,12 +297,13 @@ describe('the test site imitating transfers and their notes', () => {
       'Monday',
     ]);
     expect(await choices()).toEqual([
+      [MARTYN, false],
       ['Monday', false],
       [LUKE, true],
     ]);
     expect(names((await on('2026-10-20')).commemorations)).toEqual([
+      MARTYN,
       'Tuesday',
-      'Henry Martyn',
     ]);
   });
 
@@ -303,8 +325,8 @@ describe('the test site imitating transfers and their notes', () => {
       'Tuesday',
     ]);
     expect(await observed('2026-12-30')).toEqual([
-      ['Wednesday', ''],
       [BECKET, 'may be transferred from December 29th, the Holy Innocents'],
+      ['Wednesday', ''],
     ]);
   });
 
@@ -321,7 +343,7 @@ describe('the test site imitating transfers and their notes', () => {
     expect((await month()).slice(2)).toEqual([
       JOHN,
       `${INNOCENTS}, Monday`,
-      `Tuesday, ${BECKET}`,
+      `${BECKET}, Tuesday`,
     ]);
     kept = ['2026-12-27', '2026-12-28'];
     expect((await month()).slice(2)).toEqual([
@@ -376,13 +398,59 @@ describe('the test site imitating transfers and their notes', () => {
       [BECKET, true],
     ]);
     expect(names((await observe('2026-12-29')).commemorations)).toEqual([
-      'Tuesday',
       BECKET,
+      'Tuesday',
     ]);
     expect(names((await observe('2026-12-30')).commemorations)).toEqual([
       INNOCENTS,
       'Wednesday',
     ]);
+  });
+
+  it('keeps a commemoration or the weekday', async () => {
+    const day = async (key) => {
+      const own = await observe(key);
+      return [
+        names(own.commemorations),
+        names(own.evening_commemorations),
+        own.primary_feast,
+        own.feast_choices.map((c) => [c.value, c.name, c.selected]),
+      ];
+    };
+    const hugh = ['Hugh', 'Tuesday'];
+    expect(await day('2026-11-17')).toEqual([
+      hugh,
+      hugh,
+      'Hugh',
+      [
+        ['primary', 'Hugh', true],
+        ['0', 'Tuesday', false],
+      ],
+    ]);
+    // An Ember Day comes before its commemoration.
+    const ember = ['Ember Day', 'Wednesday'];
+    expect(await day('2026-11-18')).toEqual([
+      ember,
+      ember,
+      'Ember Day',
+      [
+        ['primary', 'Ember Day', true],
+        ['1', 'Hilda', false],
+      ],
+    ]);
+
+    kept = ['2026-11-17~0', '2026-11-18~1'];
+    expect(await day('2026-11-17')).toEqual([
+      ['Tuesday'],
+      ['Tuesday'],
+      'Tuesday',
+      [
+        ['primary', 'Hugh', false],
+        ['0', 'Tuesday', true],
+      ],
+    ]);
+    expect((await day('2026-11-18'))[0]).toEqual(['Hilda', ...ember]);
+    expect((await day('2026-11-19'))[3]).toEqual([]);
   });
 
   it('makes the evening before the eve of the feast kept', async () => {
@@ -455,7 +523,12 @@ describe('the test site imitating transfers and their notes', () => {
     expect(await load('2026-12-29')).toEqual([['Tuesday', BECKET], true]);
     kept = ['2026-12-27'];
     expect(await load('2026-12-28')).toEqual([[JOHN, 'Monday'], false]);
-    expect(await load('2026-12-30')).toEqual([['Wednesday', BECKET], false]);
+    expect(await load('2026-12-30')).toEqual([[BECKET, 'Wednesday'], false]);
+    // The live server has both days' collects, so a commemoration kept keeps
+    // its audio; a weekday kept alone has none.
+    expect(await load('2026-11-17')).toEqual([['Tuesday', 'Hugh'], false]);
+    kept = ['2026-11-17~0'];
+    expect(await load('2026-11-17')).toEqual([['Tuesday'], true]);
     kept = ['2026-12-27', '2026-12-28'];
     expect(await load('2026-12-29')).toEqual([[JOHN, 'Tuesday'], true]);
   });
@@ -474,8 +547,8 @@ describe('the test site imitating transfers and their notes', () => {
     const request = vi.fn().mockRejectedValue(new Error('offline'));
     const made = await make(request, days);
     expect(names(made.calendar_day.commemorations)).toEqual([
-      'Wednesday',
       BECKET,
+      'Wednesday',
     ]);
     expect(request).not.toHaveBeenCalled();
     await expect(make(request, [])).rejects.toThrow('offline');

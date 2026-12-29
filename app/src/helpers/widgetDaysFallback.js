@@ -17,6 +17,7 @@ import { monthUrl } from '@/offline/urls';
 
 const KEYS = [
   'keptOtherFeasts',
+  'keptOnWeekdays',
   'keptOtherFeastsSundaysFirst',
   'sundayHolyDays',
 ];
