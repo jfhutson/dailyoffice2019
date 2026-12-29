@@ -34,8 +34,10 @@ function asCollect({ uuid, title, source, paragraphs, contemporary }) {
     text: html(contemporary || paragraphs),
     traditional_text: html(paragraphs),
     attribution: source,
-    // Collect.vue says so.
-    traditional_only: !contemporary,
+    // Shown below the contemporary text.
+    contemporary_note: contemporary
+      ? 'Lightly edited by Claude for contemporary English.'
+      : 'A contemporary version of this prayer is not available.',
   };
 }
 

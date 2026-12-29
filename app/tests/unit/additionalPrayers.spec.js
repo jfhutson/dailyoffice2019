@@ -188,6 +188,9 @@ describe('a prayer', () => {
       global: { plugins: [UiKit] },
     });
     expect(wrapper.text()).toContain(words);
+    expect(wrapper.text().includes('Lightly edited by Claude')).toBe(
+      !traditional
+    );
   });
 });
 

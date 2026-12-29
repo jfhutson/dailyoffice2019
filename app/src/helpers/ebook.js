@@ -1480,6 +1480,14 @@ export function occasionalPrayersPage(
           el(doc, 'p', { className: 'attribution', text: prayer.attribution })
         );
       }
+      if (prayer.contemporary_note && !traditional) {
+        part.append(
+          el(doc, 'p', {
+            className: 'edited',
+            text: prayer.contemporary_note,
+          })
+        );
+      }
     }
     body.append(part);
     return {
@@ -1613,6 +1621,7 @@ p.occasional-prayers-link { margin: 0.6em 0; }
 .prayer-sections { list-style-type: none; margin: 0 0 1.5em; padding: 0; }
 .prayer-sections li { margin: 0 0 0.4em; }
 p.attribution { text-align: right; font-variant: small-caps; margin: 0 0 0.6em; }
+p.edited { font-size: 0.8em; font-style: italic; margin: 0 0 0.6em; }
 /* The lines beside an initial stay with it: these are the Lombardic two. */
 .drop-cap { orphans: 2; }
 /* A woodcut or picture on one page with its headings and the text beside it

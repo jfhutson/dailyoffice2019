@@ -333,6 +333,9 @@ describe('the additional prayers', () => {
         .filter(([name]) => name.startsWith('OEBPS/text/'))
         .map(([name, bytes]) => [name, strFromU8(bytes)]);
       const back = pages.filter(([name]) => name.includes('occasional'));
+      expect(back[0][1].includes('Lightly edited by Claude')).toBe(
+        on === 'true'
+      );
       const offices = pages.filter(([name]) => !name.includes('occasional'));
       expect(offices).toHaveLength(26);
       for (const [name, text] of [...back, ...offices])

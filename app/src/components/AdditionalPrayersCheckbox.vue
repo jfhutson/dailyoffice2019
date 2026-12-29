@@ -30,7 +30,7 @@
       >
         These prayers do not come from the 2019 Book of Common Prayer. They are
         from the 1662 Prayer Book and other books; each prayer names its source.
-        The contemporary versions were made for this app.
+        Claude lightly edited them for the contemporary versions.
       </span>
     </span>
   </div>
