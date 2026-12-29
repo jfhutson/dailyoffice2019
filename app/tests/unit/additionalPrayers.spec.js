@@ -57,6 +57,7 @@ describe('the prayers', () => {
     for (const prayer of ADDITIONAL_PRAYERS) {
       expect(SECTIONS).toContain(prayer.section);
       expect(prayer.source).toBeTruthy();
+      expect(prayer.url).toMatch(/^https:\/\/\S+$/);
       expect(prayer.paragraphs.every(Boolean)).toBe(true);
       expect(prayer.paragraphs.join(' ').replace(/<\/?em>/g, '')).not.toMatch(
         /Amen|[<>&*[\]]/
@@ -174,6 +175,29 @@ describe('a prayer', () => {
     });
     expect(wrapper.text()).toContain('Come ye apart');
     expect(wrapper.text().includes('contemporary version')).toBe(says);
+  });
+});
+
+describe("a prayer's source", () => {
+  const link = (collect) =>
+    mount(Collect, {
+      props: { collect, open: true },
+      global: { plugins: [UiKit] },
+    }).find('h5 a');
+
+  it('links to the page in the book', () => {
+    const [church] = withAdditionalPrayers([
+      { name: 'The Church', collects: [] },
+    ]);
+    const source = link(church.collects[0]);
+    expect(source.text()).toBe(RETREAT.source);
+    expect(source.attributes('href')).toBe(RETREAT.url);
+  });
+
+  it('has no link where none is given', () => {
+    const [{ subcategories }] = GROUPED_COLLECTS;
+    const collect = { ...subcategories[0].collects[0], attribution: 'Ken' };
+    expect(link(collect).exists()).toBe(false);
   });
 });
 

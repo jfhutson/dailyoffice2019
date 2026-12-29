@@ -24,7 +24,7 @@ export async function setShowsAdditionalPrayers(show) {
 }
 
 /** A prayer as the API gives its collects. */
-function asCollect({ uuid, title, source, paragraphs }) {
+function asCollect({ uuid, title, source, url, paragraphs }) {
   const text = `<p>${paragraphs.join('</p><p>')} <strong>Amen.</strong></p>`;
   return {
     uuid,
@@ -33,6 +33,7 @@ function asCollect({ uuid, title, source, paragraphs }) {
     text,
     traditional_text: text,
     attribution: source,
+    attribution_url: url,
     // There is no contemporary version: Collect.vue says so.
     traditional_only: true,
   };
