@@ -11,7 +11,7 @@
   left out, and the endings that The Priest's Prayer Book shortens ("Through.",
   "Who livest.") are written out as it directs. "Amen." is added when shown. The
   prayers from the Gelasian Sacramentary and the Leofric Missal are translated
-  here from the Latin.
+  here from the Latin. Those whose source is "Newly written" are not from a book.
 
   In a prayer for another person, the words to change for that person are in
   <em>, as in the Prayer Book; otherwise the text has no markup.
@@ -456,9 +456,9 @@ export const ADDITIONAL_PRAYERS = [
     uuid: '9984016e-9ea5-59a1-8b55-d8b37c4ebfd3',
     section: 'Those in Need',
     title: 'For a Sick Child',
-    source: 'A Book of Offices and Prayers (1927), p. 177',
+    source: 'The Book of Common Prayer (1662)',
     paragraphs: [
-      'O heavenly Father, watch with us, we pray thee, over the sick child for whom our prayers are offered, and grant that <em>he</em> may be restored to that perfect health which it is thine alone to give; through Jesus Christ our Lord.',
+      "O almighty God, and merciful Father, to whom alone belong the issues of life and death: Look down from heaven, we humbly beseech thee, with the eyes of mercy upon this child now lying upon the bed of sickness. Visit <em>him</em>, O Lord, with thy salvation; deliver <em>him</em> in thy good appointed time from <em>his</em> bodily pain, and save <em>his</em> soul for thy mercies’ sake: that, if it shall be thy pleasure to prolong <em>his</em> days here on earth, <em>he</em> may live to thee, and be an instrument of thy glory, by serving thee faithfully, and doing good in <em>his</em> generation; or else receive <em>him</em> into those heavenly habitations, where the souls of them that sleep in the Lord Jesus enjoy perpetual rest and felicity. Grant this, O Lord, for thy mercies' sake, in the same thy Son our Lord Jesus Christ, who liveth and reigneth with thee and the Holy Ghost, ever one God, world without end.",
     ],
   },
   {
@@ -564,9 +564,9 @@ export const ADDITIONAL_PRAYERS = [
     uuid: 'c64efd53-8b45-5787-b7ec-3483a0dc4b4c',
     section: 'The Nation',
     title: 'In Time of War',
-    source: 'A Book of Offices and Prayers (1927), p. 152',
+    source: 'The Book of Common Prayer (1662)',
     paragraphs: [
-      'O Lord God of infinite mercy, we humbly beseech thee to look in compassion upon this nation now involved in war. Reckon not against us our many iniquities; pardon our offences, and especially our neglect and forgetfulness of thee. Look in mercy on those immediately exposed to peril, conflict, sickness and death; comfort the prisoners, relieve the sufferings of the wounded, and show mercy to the dying. Give strength to those who minister in hospital and camp, and hope to those who throughout the land are in anxiety or sorrow. Finally, we beseech thee to dispose our hearts and the hearts of those with whom we are in conflict to moderation, to remove all the causes and occasions of war, and of thy great goodness to establish perpetual peace among the nations; through Jesus Christ our Lord.',
+      'O almighty God, King of all kings, and Governor of all things, whose power no creature is able to resist, to whom it belongeth justly to punish sinners, and to be merciful to them that truly repent: Save and deliver us, we humbly beseech thee, from the hands of our enemies; abate their pride, assuage their malice, and confound their devices; that we, being armed with thy defence, may be preserved evermore from all perils, to glorify thee, who art the only giver of all victory; through the merits of thy only Son, Jesus Christ our Lord.',
     ],
   },
   {
@@ -742,9 +742,9 @@ export const ADDITIONAL_PRAYERS = [
     uuid: '1fd4dde0-0b57-54e4-8708-5018b0ed1d4a',
     section: 'Death, the Departed, and the Communion of Saints',
     title: 'For the Dying',
-    source: 'A Book of Offices and Prayers (1927), p. 185',
+    source: 'The Book of Common Prayer (1662)',
     paragraphs: [
-      'O almighty and everlasting God, in whose hands are the issues of life, and whose infinite wisdom ordereth all things for the best to them that love thee; Look down with fatherly eye on thy child whom thou hast touched with thine hand. Support <em>him</em> by thy grace, confirm <em>his</em> faith, increase <em>his</em> hope, and perfect <em>his</em> love. Strengthen <em>him</em> with thy Spirit in the inner man that Christ may dwell in <em>his</em> heart through faith. Make <em>him</em> to know the love of Christ that passeth knowledge. And when it shall please thee to call <em>him</em> to thyself, carry <em>him</em> safely through the valley of the shadow of death through which our loving Saviour hath passed before us. And finally receive <em>him</em> into those heavenly mansions which the same Lord hath gone to prepare; where no fear shall trouble <em>him</em>, no pain distress <em>him</em>, no anxiety disturb <em>him</em>, no infirmity afflict <em>him</em>; where perfect security, pure delight, and unceasing joy await all who truly love thee, in Jesus Christ our Lord.',
+      'O almighty God, with whom do live the spirits of just men made perfect, after they are delivered from their earthly prisons: We humbly commend the soul of this thy servant, our dear <em>brother</em>, into thy hands, as into the hands of a faithful Creator, and most merciful Saviour; most humbly beseeching thee that it may be precious in thy sight. Wash it, we pray thee, in the blood of that immaculate Lamb, that was slain to take away the sins of the world; that whatsoever defilements it may have contracted in the midst of this miserable and naughty world, through the lusts of the flesh or the wiles of Satan, being purged and done away, it may be presented pure and without spot before thee. And teach us who survive, in this and other like daily spectacles of mortality, to see how frail and uncertain our own condition is; and so to number our days, that we may seriously apply our hearts to that holy and heavenly wisdom, whilst we live here, which may in the end bring us to life everlasting, through the merits of Jesus Christ, thine only Son our Lord.',
     ],
   },
   {
@@ -772,6 +772,437 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Samuel Johnson, Prayers and Meditations, p. 20',
     paragraphs: [
       'Almighty God, who hast restored light to my eye, and enabled me to pursue again the studies which thou hast set before me; teach me, by the diminution of my sight, to remember that whatever I possess is thy gift, and by its recovery, to hope for thy mercy: and, O Lord, take not thy Holy Spirit from me; but grant that I may use thy bounties according to thy will, through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '6a601d15-c466-5561-acfe-161332eb0ed0',
+    section: 'The Church',
+    title: 'In the Ember Weeks',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'Almighty God, our heavenly Father, who hast purchased to thyself an universal Church by the precious blood of thy dear Son: Mercifully look upon the same, and at this time so guide and govern the minds of thy servants the Bishops and Pastors of thy flock, that they may lay hands suddenly on no man, but faithfully and wisely make choice of fit persons to serve in the sacred Ministry of thy Church. And to those which shall be ordained to any holy function give thy grace and heavenly benediction; that both by their life and doctrine they may set forth thy glory, and set forward the salvation of all men; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'd4af6647-8fc3-59f0-94f5-c519ad89de1c',
+    section: 'The Church',
+    title: 'For Those Newly Admitted to the Church',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      "Almighty God, who shewest to them that be in error the light of thy truth, to the intent that they may return into the way of righteousness: Grant unto all them that are admitted into the fellowship of Christ's religion, that they may eschew those things that are contrary to their profession, and follow all such things as are agreeable to the same; through our Lord Jesus Christ.",
+    ],
+  },
+  {
+    uuid: 'ee27f45f-8bf2-50e2-83c4-ad366c7f8f76',
+    section: 'The Nation',
+    title: 'For Those Who Serve in the Navy',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O eternal Lord God, who alone spreadest out the heavens, and rulest the raging of the sea; who hast compassed the waters with bounds until day and night come to an end: Be pleased to receive into thy Almighty and most gracious protection the persons of us thy servants, and the Fleet in which we serve. Preserve us from the dangers of the sea, and from the violence of the enemy; that we may be a safeguard unto our country, and a security for such as pass on the seas upon their lawful occasions; that the inhabitants of our land may in peace and quietness serve thee our God; and that we may return in safety to enjoy the blessings of the land, with the fruits of our labours; and with a thankful remembrance of thy mercies to praise and glorify thy holy Name; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '8e8f4d8d-ee36-5814-a97b-1a28177f33e3',
+    section: 'The Nation',
+    title: 'Before a Battle',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O most powerful and glorious Lord God, the Lord of hosts, that rulest and commandest all things: Thou sittest in the throne judging right, and therefore we make our address to thy Divine Majesty in this our necessity, that thou wouldest take the cause into thine own hand, and judge between us and our enemies. Stir up thy strength, O Lord, and come and help us; for thou givest not alway the battle to the strong, but canst save by many or by few. O let not our sins now cry against us for vengeance; but hear us thy poor servants begging mercy, and imploring thy help, and that thou wouldest be a defence unto us against the face of the enemy. Make it appear that thou art our Saviour and mighty Deliverer; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'bcdfe09e-fd28-5f32-b50b-ab4c9ce02b43',
+    section: 'Those in Need',
+    title: 'For One Troubled in Mind or in Conscience',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O blessed Lord, the Father of mercies, and the God of all comforts: We beseech thee, look down in pity and compassion upon this thy afflicted servant. Thou writest bitter things against <em>him</em>, and makest <em>him</em> to possess <em>his</em> former iniquities; thy wrath lieth hard upon <em>him</em>, and <em>his</em> soul is full of trouble: But, O merciful God, who hast written thy holy Word for our learning, that we, through patience and comfort of thy holy Scriptures, might have hope; give <em>him</em> a right understanding of <em>himself</em>, and of thy threats and promises; that <em>he</em> may neither cast away <em>his</em> confidence in thee, nor place it any where but in thee. Give <em>him</em> strength against all <em>his</em> temptations, and heal all <em>his</em> distempers. Break not the bruised reed, nor quench the smoking flax. Shut not up thy tender mercies in displeasure; but make <em>him</em> to hear of joy and gladness, that the bones which thou hast broken may rejoice. Deliver <em>him</em> from fear of the enemy, and lift up the light of thy countenance upon <em>him</em>, and give <em>him</em> peace, through the merits and mediation of Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'ea2003c6-c27c-5b32-831d-99ecf218031a',
+    section: 'Those in Need',
+    title: 'For Those Who Confess Their Sins',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O Lord, we beseech thee, mercifully hear our prayers, and spare all those who confess their sins unto thee; that they, whose consciences by sin are accused, by thy merciful pardon may be absolved; through Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '65fab939-a2d0-57f6-9216-9d801f882025',
+    section: 'Those in Need',
+    title: 'A Blessing for the Sick',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'The Almighty Lord, who is a most strong tower to all them that put their trust in him, to whom all things in heaven, in earth, and under the earth, do bow and obey, be now and evermore thy defence; and make thee know and feel, that there is none other Name under heaven given to man, in whom, and through whom, thou mayest receive health and salvation, but only the Name of our Lord Jesus Christ.',
+    ],
+  },
+  {
+    uuid: '0c748ca5-34d9-5cfb-86e5-726d7640dcb0',
+    section: 'Personal Devotion',
+    title: 'A Prayer of the Penitent',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O most mighty God, and merciful Father, who hast compassion upon all men, and hatest nothing that thou hast made; who wouldest not the death of a sinner, but that he should rather turn from his sin, and be saved: Mercifully forgive us our trespasses; receive and comfort us, who are grieved and wearied with the burden of our sins. Thy property is always to have mercy; to thee only it appertaineth to forgive sins. Spare us therefore, good Lord, spare thy people, whom thou hast redeemed; enter not into judgement with thy servants, who are vile earth, and miserable sinners; but so turn thine anger from us, who meekly acknowledge our vileness, and truly repent us of our faults, and so make haste to help us in this world, that we may ever live with thee in the world to come; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'f08d193d-89bd-575f-8689-6b0453413430',
+    section: 'Personal Devotion',
+    title: 'For Release from Sin',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O God, whose nature and property is ever to have mercy and to forgive, receive our humble petitions; and though we be tied and bound with the chain of our sins, yet let the pitifulness of thy great mercy loose us; for the honour of Jesus Christ, our Mediator and Advocate.',
+    ],
+  },
+  {
+    uuid: 'cad9add5-a6aa-5078-9750-4cd98e687cb7',
+    section: 'Personal Devotion',
+    title: 'In All Our Troubles',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'We humbly beseech thee, O Father, mercifully to look upon our infirmities; and for the glory of thy Name turn from us all those evils that we most righteously have deserved; and grant that in all our troubles we may put our whole trust and confidence in thy mercy, and evermore serve thee in holiness and pureness of living, to thy honour and glory; through our only Mediator and Advocate, Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '6f206535-0f4c-5ec0-b919-db595e4d77c8',
+    section: 'Personal Devotion',
+    title: 'In Danger and Necessity',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'Almighty and everlasting God, mercifully look upon our infirmities, and in all our dangers and necessities stretch forth thy right hand to help and defend us; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'ed879b05-1325-583b-8e72-03a0dd44aff0',
+    section: 'Personal Devotion',
+    title: 'Against Trust in Ourselves',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O Lord God, who seest that we put not our trust in any thing that we do: Mercifully grant that by thy power we may be defended against all adversity; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'c7ac927d-3dc4-5d81-a1f1-6cbfe79d8061',
+    section: 'Personal Devotion',
+    title: 'Against Doubt',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      "Almighty and everliving God, who for the more confirmation of the faith didst suffer thy holy Apostle Thomas to be doubtful in thy Son's resurrection: Grant us so perfectly, and without all doubt, to believe in thy Son Jesus Christ, that our faith in thy sight may never be reproved. Hear us, O Lord, through the same Jesus Christ, to whom, with thee and the Holy Ghost, be all honour and glory, now and for evermore.",
+    ],
+  },
+  {
+    uuid: 'f7aba3db-8937-5cdb-bdb0-7499da97a02f',
+    section: 'Personal Devotion',
+    title: 'When Suffering for the Truth',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'Grant, O Lord, that in all our sufferings here upon earth, for the testimony of thy truth, we may stedfastly look up to heaven, and by faith behold the glory that shall be revealed; and, being filled with the Holy Ghost, may learn to love and bless our persecutors, by the example of thy first Martyr Saint Stephen, who prayed for his murderers to thee, O blessed Jesus, who standest at the right hand of God to succour all those that suffer for thee, our only Mediator and Advocate.',
+    ],
+  },
+  {
+    uuid: 'f2ba9410-17d8-5c43-9c09-49bd8e52a3fb',
+    section: 'Personal Devotion',
+    title: 'For Grace in Fasting',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O Lord, who for our sake didst fast forty days and forty nights: Give us grace to use such abstinence, that, our flesh being subdued to the Spirit, we may ever obey thy godly motions in righteousness and true holiness, to thy honour and glory, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: '088ec5fb-fbc7-5faf-8493-5a6362b7127b',
+    section: 'Personal Devotion',
+    title: 'For the Right Use of God’s Gifts',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O Lord God Almighty, who didst endue thy holy Apostle Barnabas with singular gifts of the Holy Ghost: Leave us not, we beseech thee, destitute of thy manifold gifts, nor yet of grace to use them always to thy honour and glory; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '00ffaea9-e8b3-5153-a4e9-c02b113cb4d9',
+    section: 'Personal Devotion',
+    title: 'Amid the Changes and Chances of This Life',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'Assist us mercifully, O Lord, in these our supplications and prayers, and dispose the way of thy servants towards the attainment of everlasting salvation; that, among all the changes and chances of this mortal life, they may ever be defended by thy most gracious and ready help; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'ac6d8a5f-d224-5db9-aa23-b9471a98ce3a',
+    section: 'Personal Devotion',
+    title: 'For Keeping in Body and Soul',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O almighty Lord, and everlasting God, vouchsafe, we beseech thee, to direct, sanctify, and govern, both our hearts and bodies, in the ways of thy laws, and in the works of thy commandments; that through thy most mighty protection, both here and ever, we may be preserved in body and soul; through our Lord and Saviour Jesus Christ.',
+    ],
+  },
+  {
+    uuid: 'f7206fd5-bd43-57c2-95de-f2365226011e',
+    section: 'At Times of Prayer and Worship',
+    title: 'When We Know Not What to Ask',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'Almighty God, the fountain of all wisdom, who knowest our necessities before we ask, and our ignorance in asking: We beseech thee to have compassion upon our infirmities; and those things, which for our unworthiness we dare not, and for our blindness we cannot ask, vouchsafe to give us for the worthiness of thy Son Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '518b2a6a-a83d-5ca8-95b1-fd56dc000d0d',
+    section: 'Thanksgivings',
+    title: 'For Rain',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O God our heavenly Father, who by thy gracious providence dost cause the former and the latter rain to descend upon the earth, that it may bring forth fruit for the use of man: We give thee humble thanks that it hath pleased thee, in our great necessity, to send us at the last a joyful rain upon thine inheritance, and to refresh it when it was dry, to the great comfort of us thy unworthy servants, and to the glory of thy holy Name; through thy mercies in Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '398e21ce-a20c-5247-9762-c182a7e30157',
+    section: 'Thanksgivings',
+    title: 'For Plenty',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O most merciful Father, who of thy gracious goodness hast heard the devout prayers of thy Church, and turned our dearth and scarcity into cheapness and plenty: We give thee humble thanks for this thy special bounty; beseeching thee to continue thy loving-kindness unto us, that our land may yield us her fruits of increase, to thy glory and our comfort; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '65878976-240a-5cdf-9b5e-8e6f8e060477',
+    section: 'Thanksgivings',
+    title: 'For Restoring Public Peace at Home',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O eternal God, our heavenly Father, who alone makest men to be of one mind in a house, and stillest the outrage of a violent and unruly people: We bless thy holy Name, that it hath pleased thee to appease the seditious tumults which have been lately raised up amongst us: most humbly beseeching thee to grant to all of us grace, that we may henceforth obediently walk in thy holy commandments; and leading a quiet and peaceable life, in all godliness and honesty, may continually offer unto thee our sacrifice of praise and thanksgiving for these thy mercies towards us; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '3aef12dd-7544-5579-affb-df788d7885d0',
+    section: 'Thanksgivings',
+    title: 'For Deliverance from a Common Sickness',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O Lord God, who hast wounded us for our sins, and consumed us for our transgressions, by thy late heavy and dreadful visitation; and now, in the midst of judgement remembering mercy, hast redeemed our souls from the jaws of death: We offer unto thy fatherly goodness ourselves, our souls and bodies which thou hast delivered, to be a living sacrifice unto thee, always praising and magnifying thy mercies in the midst of thy Church; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'f7db208c-f1de-54ff-bdf0-c377f48b46c1',
+    section: 'Thanksgivings',
+    title: 'For the End of a Common Sickness',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'We humbly acknowledge before thee, O most merciful Father, that all the punishments which are threatened in thy law might justly have fallen upon us, by reason of our manifold transgressions and hardness of heart: Yet seeing it hath pleased thee of thy tender mercy, upon our weak and unworthy humiliation, to assuage the contagious sickness wherewith we lately have been sore afflicted, and to restore the voice of joy and health into our dwellings: We offer unto thy Divine Majesty the sacrifice of praise and thanksgiving, lauding and magnifying thy glorious Name for such thy preservation and providence over us; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '0d4f17f5-8578-52fa-893e-321c181d7ec9',
+    section: 'Those in Need',
+    title: 'For a Mother Who Longs for Another Child',
+    source: 'Newly written, from the words of Scripture',
+    paragraphs: [
+      'O Lord God, who didst give Samuel to Hannah when she prayed, and, when she had given him to thee, didst visit her again, and add to her sons and daughters: Look graciously upon thy handmaid, who giveth thee thanks for the children whom thou hast given her, and longeth for another. Grant her, if it be thy will, the desire of her heart, and increase her more and more, her and her children; and, whether thou givest or withholdest, keep her household in thy love, and her soul in thy peace; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'fe942d97-a07e-5ae1-824c-2ba0bee8d4e9',
+    section: 'Those in Need',
+    title: 'For a Husband and Wife Who Desire Children',
+    source:
+      'Service Book of the Holy Orthodox-Catholic Apostolic Church, tr. Isabel Hapgood, p. 297',
+    paragraphs: [
+      'Remember, O Lord our God, thy servant and thy handmaid, and bless them. Grant them of the fruit of their bodies, fair children, concord of soul and of body: Exalt them like the cedars of Lebanon, like a luxuriant vine. And let them behold their children’s children, like a newly-planted olive-orchard, round about their table; that, obtaining favour in thy sight, they may shine like the stars of heaven, in thee, our God.',
+    ],
+  },
+  {
+    uuid: '444ebcc3-14f2-5189-821b-9a33d725f7a9',
+    section: 'Those in Need',
+    title: 'That a Woman May Be a Mother',
+    source: 'The Gelasian Sacramentary (8th century), newly translated, p. 270',
+    paragraphs: [
+      'Almighty and everlasting God, who didst not deny a mother’s love even to the holy and ever-virgin Mary, who bore our Redeemer: Mercifully grant that thy handmaid may be a mother; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '02b653f9-6a4b-59a7-8547-e2fb6df19d1a',
+    section: 'Family and Personal Life',
+    title: 'A Mother’s Prayer for Another Child',
+    source: 'Newly written, from the words of Scripture',
+    paragraphs: [
+      'O Lord my God, from whom cometh every child that is born: I bless thee for the children whom thou hast set about my table, thy heritage and thy gift. Thou knowest that I long for another, and my desire is not hid from thee. Let me not be unthankful for that which I have, nor ashamed to ask for more; but, as thou hast been mindful of us, so bless us still, and, if it please thee, increase us more and more. Give me patience while I wait, gladness in the children who are with me, and a heart at rest in thy good will; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'af2111ee-5132-563c-be4b-1955fe0db049',
+    section: 'Family and Personal Life',
+    title: 'A Prayer of Parents for Another Child',
+    source: 'Newly written, from the words of Scripture',
+    paragraphs: [
+      'O God our Father, of whom every family in heaven and earth is named: We thank thee for the children whom thou hast entrusted to us, and we ask of thee another, to love and to bring up in thy fear. If it be thy will, open thy hand and fill our desire; and if thou hast appointed otherwise, let not our longing cast a shadow upon our home, but make us content with thy gifts, tender one toward another, and faithful to those whom thou hast given us; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '129b5553-311f-5e29-bad1-462b565de22c',
+    section: 'Family and Personal Life',
+    title: 'When Longing for a Child',
+    source: 'Jeremy Taylor, A Collection of Offices (1657)',
+    paragraphs: [
+      'I know, O God, that thou lovest to hear our prayers, and thou delightest in the humble, passionate and resigned desires of thy servants. Although, O God, I desire this blessing with an earnestness as great as any temporal favour, yet I humbly submit my desires, my interests, my content and all that I am or have to thy holy will and pleasure, humbly begging of thee that I may cheerfully suffer, and obediently do thy will, and choose what thou choosest, and observe the ways of thy providence, and revere thy judgement, and wait for thy mercy, and delight in thy dispensation, and expect that all things shall work together for good to them that fear thee.',
+      'O let thy holy Spirit for ever be present with me, and make me to fear thee and to love thee above all the things in the world for ever, and then no ill can come unto thy servant: for whosoever loves thee cannot perish. Hear the prayer of thy servant, and relieve my sorrow, and sanctify my desires and accept me in the Son of thy love and of thy desires, our Lord and Saviour Jesus Christ.',
+    ],
+  },
+  {
+    uuid: 'abfb5ee2-2e3f-5c12-86c8-c941cb253cb0',
+    section: 'Family and Personal Life',
+    title: 'To Be a Joyful Mother of Children',
+    source: 'Jeremy Taylor, A Collection of Offices (1657)',
+    paragraphs: [
+      'O most gracious and eternal God, Father and Lord of all the creatures, thou didst sanctify marriage in the state of innocence, in the dwellings of paradise, and didst design it for the production of mankind, and didst give it as one of the first blessings of mankind. O be pleased to look upon thy handmaid who waits for thy mercy, and humbly begs of thy infinite goodness to make me partaker of that blessing which thou didst design to all the sons and daughters of Adam: thou, O God, hast the keys of heaven and hell, of rain and providence, of the womb and the grave: O make me a joyful mother of children, that thy handmaid may serve thee in increasing the number of thy redeemed ones, and may minister blessings to this family into which thou hast adopted me, and may bring comfort to my dear husband, whom do thou bless, and love, and sanctify for ever; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '6e66d11c-77fe-5049-b4e5-623187727a99',
+    section: 'Social Order',
+    title: 'For All Who Labour',
+    source: 'A Book of Prayers for Students (1915), pp. 51–52',
+    paragraphs: [
+      'We beseech thee, O Lord, mighty and pitiful, that thou wilt guide, protect, and inspire all those who learn and labour truly to get their own living.',
+      'For men who face peril, for women who suffer pain; for those who till the earth, for those who tend machinery: We beseech thee, good Lord.',
+      'For those who strive on the deep waters, for those who venture in far countries; for those who work in offices and warehouses, for those who labour at furnaces and in factories: We beseech thee, good Lord.',
+      'For those who toil in mines, for those who buy and sell; for those who keep house, for those who train children: We beseech thee, good Lord.',
+      'For all who live by strength of arm, for all who live by cunning of hand; for all who control, rule, or employ: We beseech thee, good Lord.',
+      'And for all labour of the heart and brain: of the leader’s judgment, of the manager’s skill, of the doctor’s care, of the lawyer’s discernment, of the civilian’s discretion, of the scientist’s knowledge, of the scholar’s reason, of the writer’s wit, of the artist’s power, of the teacher’s patience, of the pastor’s zeal, of the prophet’s fire: We beseech thee, good Lord; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'db0d0f0f-77c5-5857-8a6e-8b8458503f59',
+    section: 'Social Order',
+    title: 'For Every One in His Calling',
+    source: 'A Book of Offices and Prayers (1927), p. 160',
+    paragraphs: [
+      'O God, who ordereth all things both in heaven and earth; Grant that every man according to the business which he hath undertaken among the sons of men may know that he is thy servant therein, and whatsoever his hand findeth to do may do it in thy service and to thy glory; for Jesus Christ’s sake, our Lord.',
+    ],
+  },
+  {
+    uuid: 'dad9c29a-14f0-5dda-84d1-651420c79306',
+    section: 'Social Order',
+    title: 'For the Overworked',
+    source: 'A Book of Offices and Prayers (1927), p. 162',
+    paragraphs: [
+      'O God, who givest unto every man the work of his calling as a means of serving thee; Have mercy upon those whose outward occupations distract their minds from the due remembrance of thyself, and grant that their neglect may be pardoned, their forgetfulness remedied, their desires spiritualized, and their lives transformed; that so they may not perish by labouring for the world, but may be delivered from the world by a diligent reliance upon thy holy will; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'f402abc6-829f-5335-b1a5-8c27603284ea',
+    section: 'Social Order',
+    title: 'For Employers',
+    source: 'Prayers for Priest and People, ed. John Wright (1898), p. 160',
+    paragraphs: [
+      'O God, merciful and just; We humbly beseech thee to sanctify the hearts of those who are in positions of authority and influence, that they may act justly toward all who are in their employ. Keep them from the spirit of oppression and wrong, and from forgetfulness of others. Help them to be tender-hearted to the suffering, liberal to the needy, and in all their dealings considerate and humane. Incline them rightly to use the influence thou hast given them, that at last they may give an account of their stewardship with joy and thankfulness; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '10e3627b-10d6-51dc-be5a-0ede6dae2271',
+    section: 'Social Order',
+    title: 'For Those Who Work in Offices',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 99',
+    paragraphs: [
+      'O Master, who hast bid all men occupy till thou come to take account with thy servants, make all who are in positions of worldly trust to be faithful in the execution of them, that in the end when they render up their account unto thee, they may enter into the joy of thee their Lord; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: 'e132972b-ae47-542a-9cb4-8fc7d0df6bc1',
+    section: 'Social Order',
+    title: 'For Those Who Work with Their Hands',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 99',
+    paragraphs: [
+      'O blessed Saviour, who wast pleased thyself to be reckoned among the craftsmen, bless all those who labour with their hands, that their work may be done for thy honour, and rewarded with thy approval; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: 'a4bd66db-b506-5f59-a629-5e0080d76d91',
+    section: 'Social Order',
+    title: 'For the Police',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 142',
+    paragraphs: [
+      'O omnipresent God, grant that they who maintain outward order in our streets, abiding themselves in subjection to the law of thy Holy Spirit, may be kept in purity of heart, though they be witnesses of sin; and may have the fulness of thy grace, though they be kept by necessary duty from the offices of thy sanctuary, so that they may attain hereafter to thy heavenly city, where there shall be no more sin, nor any sorrow, but all shall rejoice in the light of thy sanctifying presence; through Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '678e6ae1-b1aa-5146-84c9-39b954f5a155',
+    section: 'Social Order',
+    title: 'For Teachers',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 128',
+    paragraphs: [
+      'Almighty God, who by thy Holy Spirit dost teach thy faithful people what alone is worthy of knowledge; Grant unto all who have the guardianship of children, that by the same Spirit working with them, they may diligently instruct those who are committed to their charge to do the works of piety which befit their years; and train them also so to make progress in learning, that in riper age they may glorify thy holy Name, and help forward the edification of thy Church by counsel, example, and prayer; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'fd03812a-2907-5fd7-adf1-94f2cd722650',
+    section: 'Social Order',
+    title: 'For Nurses',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 193',
+    paragraphs: [
+      'O good Jesu, who hast said, Inasmuch as ye do it unto one of the least of these my brethren, ye do it unto me, look upon those of thy servants who have been called by thee to tend thy sick and suffering children. Give them patience and tenderness, wisdom and truthfulness, and the special guidance of thy Holy Spirit in their work; so that they may faithfully minister to those to whom thou shalt send them, in thee and for thee, and may be found worthy, at the last, to receive thy eternal reward; for thine own merits’ sake.',
+    ],
+  },
+  {
+    uuid: '003f1bb4-837c-5d58-ac64-9a88d13737c7',
+    section: 'Social Order',
+    title: 'For Medical Students',
+    source: 'Prayers for Priest and People, ed. John Wright (1898), p. 157',
+    paragraphs: [
+      'Almighty Lord, who hast made our bodies to be the temples of the Holy Ghost; Give, we pray thee, to all those who are engaged in the study of man’s physical nature, that reverence for thee and for thy works which will lead them to love and adore thy Name. When called to minister to the suffering may they by their godly example influence the souls as well as the bodies of the sick. While they seek to heal others, may they also be healed of every spiritual ill; through the great Physician of souls, Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'db63ee3b-79c8-5c6c-9180-388179468107',
+    section: 'Social Order',
+    title: 'For Those Engaged in Works of Mercy',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 128–129',
+    paragraphs: [
+      'Bless, O Lord, we beseech thee, all those who are devoted to serve thee in works of charity, as well for the training of the young as for the reclaiming of the fallen. Also those who are occupied in the visiting of the sick, the poor, and the ignorant. Accept their labours, and grant that while they sympathise with others in their necessity and sorrow, they may bring them to share the joy of the Divine Life wherein they live, and may with them attain to that fulness of spiritual perfection which they desire; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '9181cba4-0baa-5c98-badc-c8f9b9a7597e',
+    section: 'Social Order',
+    title: 'For Inventors and Engineers',
+    source: 'Walter Rauschenbusch, For God and the People (1910), pp. 67–68',
+    paragraphs: [
+      'We praise thee, O Lord, for that mysterious spark of thy light within us, the intellect of man, for thou hast kindled it in the beginning and by the breath of thy spirit it has grown to flaming power in our race. We rejoice in the men of genius and intellectual vision who discern the undiscovered applications of thy laws and dig the deeper springs through which the hidden forces of thy world may well up to the light of day.',
+      'Grant them, we pray thee, the divine humility of thine elect souls, to realize that they are sent of thee as brothers and helpers of men and that the powers within them are but part of the vast equipment of humanity, entrusted to them for the common use. May they bow to the law of Christ and live, not to be served, but to give their abilities for the emancipation of the higher life of man; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '1a3aa0eb-cfbf-5535-9e6a-027896a54b29',
+    section: 'Social Order',
+    title: 'For Scholars, Scientists, and Writers',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 127–128',
+    paragraphs: [
+      'O thou Fountain of Wisdom, who givest to all men liberally and upbraidest not; Grant that those on whom thou hast bestowed intelligence for the knowledge of earthly things, may have the eyes of their understanding opened to the knowledge of things divine, and so fill them with thy holy inspiration that they, subjecting their reason to thine eternal truth, may with purity of heart and integrity of faith both bring to nought the falsehood of men of corrupt mind, and set forward the authority of thy most holy revelation, to the saving of their own souls, and of others also; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'db15f24d-caa1-5c28-8180-6b35c51be0c3',
+    section: 'Social Order',
+    title: 'For Artists',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 135–136',
+    paragraphs: [
+      'O thou that art altogether lovely and fairest amongst the sons of men, reveal thy beauty to all who are engaged in works of art and natural representation, and sanctify the works of their calling, so that thou thyself mayest be revealed in them, and they may wake up hereafter in thy likeness, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: 'd29e42d2-00e7-5287-b943-f72335f42eaa',
+    section: 'Social Order',
+    title: 'For Pilots and Air Crews',
+    source: 'A Prayer Book for Soldiers and Sailors (1917), p. 44',
+    paragraphs: [
+      'O thou who bringest the winds out of thy treasures, let thy guiding and protecting hand be about our airmen; and help those who love them to feel that underneath are the everlasting arms; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '9616af8a-72c2-50f4-a61a-c43f8f2626f0',
+    section: 'Social Order',
+    title: 'For Chaplains',
+    source: 'A Prayer Book for Soldiers and Sailors (1917), p. 44',
+    paragraphs: [
+      'Remember, O Lord, our chaplains and all those whom thou hast called to minister to men’s souls. Give them great gifts of holiness and love, that in thy Name they may open the eyes of the blind, strengthen the weak and confirm the strong, comfort those who suffer and speak peace to the dying. Grant by thy grace that in all their ministrations, in all their life and communications, they may shepherd the souls committed to their care and advance the honour of our Saviour and his kingdom. In his Name we pray.',
     ],
   },
 ];
