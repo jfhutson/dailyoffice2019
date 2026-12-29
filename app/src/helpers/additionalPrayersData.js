@@ -1401,7 +1401,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Family and Personal Life',
     title: 'For a Child Leaving Home for School',
     source:
-      'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 205',
+      'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 206',
     url: 'https://archive.org/details/chainofprayeracr00foxsuoft/page/n227',
     paragraphs: [
       'O Lord God Almighty, bless, we beseech thee, with thy grace the child of this family about to leave the shadow of home, for the discipline and companionship of school. Keep <em>him</em> from all dangers of body and soul. Grant <em>him</em> perfect truth and purity in thought, word, and deed. May <em>he</em> daily grow in favour with thee and with man, and be prepared to serve thee faithfully all the days of <em>his</em> life; through Jesus Christ our Lord.',
@@ -1525,14 +1525,14 @@ export const ADDITIONAL_PRAYERS = [
     source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 75',
     url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n86',
     paragraphs: [
-      'O good Jesu, who didst vouchsafe to be tempted as we, to overcome Satan for us and in us; teach the tempted swiftly to hold to thee; hold them, lest they fall; raise them, if they give way; cheer them, if they despond; make them to hold tighter to thee; and never let us for an instant let thee go, until thou bless us.',
+      'Good Jesu, who didst vouchsafe to be tempted as we, to overcome Satan for us and in us; teach the tempted swiftly to hold to thee; hold them, lest they fall; raise them, if they give way; cheer them, if they despond; make them to hold tighter to thee; and never let us for an instant let thee go, until thou bless us.',
     ],
   },
   {
     uuid: '5b926add-a810-57dd-9927-5c3c5c39d1ab',
     section: 'Those in Need',
     title: 'For Those in Doubt',
-    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 76',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 75',
     url: 'https://archive.org/details/sursumcordhandbo00freruoft/page/n86',
     paragraphs: [
       'O Lord our Light and our Salvation, banish the night of gloom and ignorance, and grant to those in doubt the illumination of truth and of knowledge: that their hope may be firmly set in thee, and the assaults of malicious foes may be brought to naught. Establish their confidence upon a rock of stone, that, surely grounded in the faith of Christ, they may be built up in love to their highest perfection.',
@@ -1674,7 +1674,7 @@ export const ADDITIONAL_PRAYERS = [
     section: 'Social Order',
     title: 'For Those on Holiday',
     source:
-      'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 205',
+      'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 206',
     url: 'https://archive.org/details/chainofprayeracr00foxsuoft/page/n227',
     paragraphs: [
       'O Lord, be with those who at this season will be taking needful rest and change from daily toil. Let thy presence brighten their holiday. May sin have no power to spoil enjoyment, and grant to them on their return renewed strength in body and mind for life’s daily duties; for the sake of Jesus Christ our Lord.',
