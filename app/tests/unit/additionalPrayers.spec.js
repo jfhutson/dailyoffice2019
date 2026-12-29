@@ -88,7 +88,7 @@ describe('the prayers', () => {
 describe.each([
   ['the Occasional Prayers', OccasionalPrayersPage],
   ['the Collects', CollectsPage],
-])('the switch on the page of %s', (_, page) => {
+])('the checkbox on the page of %s', (_, page) => {
   const open = async () => {
     const wrapper = mount(page, {
       global: {
@@ -106,21 +106,44 @@ describe.each([
     return wrapper;
   };
 
+  const checkbox = (wrapper) =>
+    wrapper
+      .findAll('.ui-check')
+      .find((label) => label.text() === 'Additional Occasional Prayers')
+      .get('input');
+
   it('is off at first, adds the prayers, and is remembered', async () => {
     const wrapper = await open();
-    const toggle = wrapper.get('[role="switch"]');
-    expect(toggle.attributes('aria-checked')).toBe('false');
+    const box = checkbox(wrapper);
+    expect(box.element.checked).toBe(false);
     expect(wrapper.text()).not.toContain(RETREAT.title);
 
-    await toggle.trigger('click');
+    await box.setValue(true);
     await flushPromises();
     expect(wrapper.text()).toContain(RETREAT.title);
 
     const again = await open();
     expect(again.text()).toContain(RETREAT.title);
-    await again.get('[role="switch"]').trigger('click');
+    await checkbox(again).setValue(false);
     expect(again.text()).not.toContain(RETREAT.title);
   });
+
+  it.runIf(page === CollectsPage)(
+    'follows Occasional Prayers, and is there only while that is ticked',
+    async () => {
+      const wrapper = await open();
+      const labels = () =>
+        wrapper.findAll('.ui-check').map((label) => label.text());
+      const shown = labels();
+      const at = shown.indexOf('Occasional Prayers');
+      expect(shown[at + 1]).toBe('Additional Occasional Prayers');
+
+      await wrapper.findAll('.ui-check')[at].get('input').setValue(false);
+      expect(labels()).not.toContain('Additional Occasional Prayers');
+      await wrapper.findAll('.ui-check')[at].get('input').setValue(true);
+      expect(labels()).toContain('Additional Occasional Prayers');
+    }
+  );
 });
 
 describe('a prayer', () => {

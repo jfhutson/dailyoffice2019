@@ -34,7 +34,7 @@
           :options="LANGUAGE_OPTIONS"
           aria-label="Language"
         />
-        <AdditionalPrayersSwitch
+        <AdditionalPrayersCheckbox
           v-model="additional"
           class="occasional-prayers__additional"
         />
@@ -65,7 +65,7 @@ import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 import { useStore } from 'vuex';
 
-import AdditionalPrayersSwitch from '@/components/AdditionalPrayersSwitch.vue';
+import AdditionalPrayersCheckbox from '@/components/AdditionalPrayersCheckbox.vue';
 import CollectsSubcategory from '@/components/CollectsSubcategory.vue';
 import Loading from '@/components/Loading.vue';
 import { withAdditionalPrayers } from '@/helpers/additionalPrayers';
@@ -89,7 +89,7 @@ const search = ref('');
 const traditional = ref(false);
 // The prayers added to each office (see Collect.vue).
 const extraCollects = ref({});
-// The prayers from other books too (see AdditionalPrayersSwitch.vue).
+// The prayers from other books too (see AdditionalPrayersCheckbox.vue).
 const additional = ref(false);
 
 const shown = computed(() =>
@@ -142,6 +142,12 @@ onMounted(async () => {
 
 .occasional-prayers__additional {
   flex: 1 0 100%;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.occasional-prayers__additional :deep(input) {
+  margin-top: 0;
 }
 
 .occasional-prayers__empty {
