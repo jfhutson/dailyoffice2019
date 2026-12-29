@@ -128,6 +128,20 @@ describe.each([
     expect(again.text()).not.toContain(RETREAT.title);
   });
 
+  it('has a note that they are not from the 2019 book', async () => {
+    const wrapper = await open();
+    const button = wrapper.get('.additional-prayers__button');
+    const note = wrapper.get('[role="tooltip"]');
+    expect(note.text()).toContain('do not come from the 2019');
+    expect(button.attributes('aria-describedby')).toBe(note.attributes('id'));
+    expect(note.element.style.display).toBe('none');
+
+    await button.trigger('click');
+    expect(note.element.style.display).toBe('');
+    await button.trigger('keydown', { key: 'Escape' });
+    expect(note.element.style.display).toBe('none');
+  });
+
   it.runIf(page === CollectsPage)(
     'follows Occasional Prayers, and is there only while that is ticked',
     async () => {
