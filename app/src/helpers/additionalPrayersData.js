@@ -2479,4 +2479,477 @@ export const ADDITIONAL_PRAYERS = [
       'O Lord, you proclaim liberty to the captives, and the opening of the prisons to those who are bound: We rejoice that you have brought the soul of this your servant out of prison that <em>he</em> might praise your Name. You inspired <em>him</em> with pure desires. You roused <em>him</em> again and again from despair and sustained <em>him</em> in the fight for freedom. And now we bless you that you have crowned <em>his</em> efforts with success. Abide with <em>him</em> and in <em>him</em> that henceforth <em>he</em> may bear the fruits of good living. So fill <em>him</em> with love and holiness, with courage and trust, that through all the coming days temptation will lose its power. Let the dead past bury its dead. Go with <em>him</em> into the new world of joy and peace and health. Inspire <em>him</em> with the resolve to do something for your sake, to tell another imprisoned soul what great things you have done that, if it please you, <em>he</em> may have a double joy. Hear our thanksgiving and bless us through Jesus Christ, our Lord.',
     ],
   },
+  {
+    uuid: 'd62fbab0-2fdd-5644-b9e6-a1b93dc191b3',
+    section: 'The Nation',
+    title: 'For Those Who Are to Vote',
+    source: 'A Book of Offices and Prayers (1927), p. 150',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n163',
+    paragraphs: [
+      'Almighty God, the fountain of all wisdom, who alone canst teach the minds of men and incline their wills to do thy pleasure; We beseech thee at this time so to dispose the hearts of thy people that they may make choice of fit persons to serve in the great offices of the State. Grant them grace seriously to consider the trust committed unto them, and to discharge it faithfully with an honest and good conscience as in thy sight. Endue them with such a spirit of discernment, and such integrity of purpose, that they may choose wise, upright and religious men, who, walking in thy faith and fear, with a single eye to thy glory, may study to uphold our laws, and to maintain the safety, honour and welfare of our people. These and all other mercies, we humbly beg in the name and through the merits of Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, the fountain of all wisdom, you alone can teach the minds of your people and incline their wills to do your pleasure: At this time so dispose the hearts of your people that they may make choice of fit persons to serve in the great offices of the State. Grant them grace seriously to consider the trust committed to them, and to discharge it faithfully with an honest and good conscience as in your sight. Endue them with such a spirit of discernment, and such integrity of purpose, that they may choose wise, upright, and religious leaders, who, walking in your faith and fear, with a single eye to your glory, may strive to uphold our laws, and to maintain the safety, honor, and welfare of our people. These and all other mercies we humbly ask in the Name and through the merits of Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'b8123c6b-07bd-5a14-89c2-b7820449d55c',
+    section: 'The Nation',
+    title: 'For a Faithful Choice at an Election',
+    source:
+      'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 199',
+    url: 'https://archive.org/details/chainofprayeracr00foxsuoft/page/n220',
+    paragraphs: [
+      'Govern, O Lord, the minds of all who are called to choose faithful men into the Great Council of the Nation; that, considering their sacred trust and the great issues thereof, they may exercise the same in all godliness and honesty; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Govern, O Lord, the minds of all who are called to choose faithful persons for the Great Council of the Nation; that, considering their sacred trust and the great issues that depend on it, they may exercise it in all godliness and honesty; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'ba591bcc-4d4b-53a8-bacc-eed72eacdb42',
+    section: 'The Nation',
+    title: 'Before a General Election',
+    source:
+      'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 199',
+    url: 'https://archive.org/details/chainofprayeracr00foxsuoft/page/n220',
+    paragraphs: [
+      'Almighty Lord and heavenly Father, we beseech thee to guide and govern the minds of thy people in wisdom, sincerity and judgment, that they being called to elect just legislators and faithful counsellors, on behalf of all conditions of men in many nations, they may understand both the sacredness of the trust which thy providence commits to each of them, and also the greatness of the interests which thereon depend for thy world and Church, for virtue and thy true religion. To thee, O Lord, we commend this whole land, for which thou hast done so great things of old. Abolish all mean desire and unworthy motive, let none be deceived through wilfulness or vain words. Cleanse all thoughts, uplift all minds, enable them to consider all things diligently, and in singleness of heart to fulfil thy will; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty Lord and heavenly Father, guide and govern the minds of your people in wisdom, sincerity, and judgment, that, being called to elect just legislators and faithful counselors, on behalf of all sorts and conditions of people in many nations, they may understand both the sacredness of the trust which your providence commits to each of them, and also the greatness of the interests which depend on it for your world and Church, for virtue and your true religion. To you, O Lord, we commend this whole land, for which you have done such great things of old. Abolish all mean desire and unworthy motive; let none be deceived through willfulness or vain words. Cleanse all thoughts, uplift all minds, enable them to consider all things diligently, and in singleness of heart to fulfill your will; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '8f13ba21-488f-5491-bc9a-a558742912e9',
+    section: 'The Nation',
+    title: 'For Those Whom the People Elect',
+    source: 'A Book of Offices and Prayers (1927), p. 151',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n164',
+    paragraphs: [
+      'God of all power and might, the Maker and Ruler of men; We commend our nation to the guidance of thy wisdom, to the keeping of thy love. May the rulers whom thy people choose to serve them, serve thee in honesty of purpose and uprightness of life. May they never forget their answerableness to the people whom they serve and to that people’s God. Deliver them from the love of power and from motives of personal gain; from considerations of men or money in place of the demands of truth and justice; and from losing patriotism in partisanship. Bless them in their ministry with an ever larger vision of truth, an ever deeper sense of the demands of righteousness; that through their faithfulness the life of our people may be guided by wise policies, and lifted to higher ideals and nobler achievements; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'God of all power and might, the Maker and Ruler of all people: We commend our nation to the guidance of your wisdom, to the keeping of your love. May the rulers whom your people choose to serve them, serve you in honesty of purpose and uprightness of life. May they never forget that they must answer to the people whom they serve and to that people’s God. Deliver them from the love of power and from motives of personal gain; from considerations of persons or money in place of the demands of truth and justice; and from losing patriotism in partisanship. Bless them in their ministry with an ever larger vision of truth, an ever deeper sense of the demands of righteousness; that through their faithfulness the life of our people may be guided by wise policies, and lifted to higher ideals and nobler achievements; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'b48de283-3ec5-5212-b6ee-1fdfc9ae92e9',
+    section: 'The Nation',
+    title: 'For Politicians',
+    source: 'Prayers for the City of God, ed. G. C. Binyon (1927), p. 172',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n185',
+    paragraphs: [
+      'Raise up, O God, politicians who will fear thee, and thee alone, and will thy will and work thy work, fearless and faithful unto death, in the name of Jesus Christ.',
+    ],
+    contemporary: [
+      'Raise up, O God, politicians who will fear you, and you alone, and will do your will and work your work, fearless and faithful even to death, in the Name of Jesus Christ.',
+    ],
+  },
+  {
+    uuid: '0bb5b990-56d6-52e0-ae98-9745d1592946',
+    section: 'The Nation',
+    title: 'For One Entering upon High Office',
+    source:
+      'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 199',
+    url: 'https://archive.org/details/chainofprayeracr00foxsuoft/page/n220',
+    paragraphs: [
+      'Almighty God, who rulest in the affairs of men, and givest power to whomsoever thou wilt, grant that those who are appointed to any high office, whether in Church or State, may with such purity of faith and singleness of intention devote themselves to thy glory, that they may prosper in the work entrusted to them, and while they adorn by their own conversation the doctrine of our Saviour Jesus Christ, they may win others to the love of thy most holy Name and the exercise of thy holy religion; through the same Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, you rule in the affairs of mankind, and give power to whomever you will: Grant that those who are appointed to any high office, whether in Church or State, may with such purity of faith and singleness of intention devote themselves to your glory, that they may prosper in the work entrusted to them; and that, while they adorn by their own manner of life the doctrine of our Savior Jesus Christ, they may win others to the love of your most holy Name and the exercise of your holy religion; through the same Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'dc2666f2-79ee-58e7-96a4-6798c958c285',
+    section: 'The Nation',
+    title: 'For Courage in Public Office',
+    source: 'Prayers for the City of God, ed. G. C. Binyon (1927), pp. 147–148',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n160',
+    paragraphs: [
+      'O Lord God of hosts, who didst give grace to thy servant George to lay aside the fear of man and to confess thee even unto death; Grant that we, and all our countrymen who bear office in the world, may think lightly of earthly place and honour, and seek rather to please the Captain of our salvation, who hath chosen us to be his soldiers; to whom with thee and the Holy Ghost be thanks and praise from all the armies of thy saints now and for evermore.',
+    ],
+    contemporary: [
+      'O Lord God of hosts, you gave grace to your servant George to lay aside the fear of man and to confess you even to death: Grant that we, and all our fellow citizens who bear office in the world, may think lightly of earthly place and honor, and seek rather to please the Captain of our salvation, who has chosen us to be his soldiers; to whom with you and the Holy Spirit be thanks and praise from all the armies of your saints, now and for evermore.',
+    ],
+  },
+  {
+    uuid: '4e5af44c-85d8-5d21-855e-2a547b534152',
+    section: 'The Nation',
+    title: 'For Congress in Session',
+    source: 'The Book of Common Prayer (1928), p. 35',
+    url: 'https://archive.org/details/bookofcommonpray00prot_25/page/n78',
+    paragraphs: [
+      'Most gracious God, we humbly beseech thee, as for the people of these United States in general, so especially for their Senate and Representatives in Congress assembled; that thou wouldest be pleased to direct and prosper all their consultations, to the advancement of thy glory, the good of thy Church, the safety, honour, and welfare of thy people; that all things may be so ordered and settled by their endeavours, upon the best and surest foundations, that peace and happiness, truth and justice, religion and piety, may be established among us for all generations. These and all other necessaries, for them, for us, and thy whole Church, we humbly beg in the Name and mediation of Jesus Christ, our most blessed Lord and Saviour.',
+    ],
+    contemporary: [
+      'Most gracious God, we humbly pray, as for the people of these United States in general, so especially for their Senate and Representatives in Congress assembled; that you would be pleased to direct and prosper all their consultations, to the advancement of your glory, the good of your Church, the safety, honor, and welfare of your people; that all things may be so ordered and settled by their endeavors, upon the best and surest foundations, that peace and happiness, truth and justice, religion and piety, may be established among us for all generations. These and all other necessities, for them, for us, and for your whole Church, we humbly ask in the Name and mediation of Jesus Christ, our most blessed Lord and Savior.',
+    ],
+  },
+  {
+    uuid: 'e3a6fef5-24de-525a-9100-b22bb2bbcdc8',
+    section: 'The Nation',
+    title: 'For Rulers, Judges, and Magistrates',
+    source: 'Common Service Book of the Lutheran Church (1918), p. 146',
+    url: 'https://archive.org/details/commonserviceb00unknuoft/page/n151',
+    paragraphs: [
+      'O merciful Father in heaven, who holdest in thy hand all the might of man, and who hast ordained the powers that be for the punishment of evil-doers, and for the praise of them that do well, and of whom is all rule and authority in the kingdoms of the world: We humbly beseech thee, graciously regard thy servants, the President of the United States, the Governor of this Commonwealth, our Judges and Magistrates, and all the Rulers of the earth. May all that receive the sword, as thy ministers, bear it according to thy commandment. Enlighten and defend them by thy Name, O God. Grant them wisdom and understanding, that, under their peaceable governance, thy people may be guarded and directed in righteousness, quietness, and unity. Protect and prolong their lives, O God of our salvation, that we, with them, may show forth the praise of thy Name; through Jesus Christ, thy Son, our Lord.',
+    ],
+    contemporary: [
+      'O merciful Father in heaven, you hold in your hand all human power, and you have ordained the powers that be for the punishment of those who do evil, and for the praise of those who do well, and from you is all rule and authority in the kingdoms of the world: Graciously regard your servants, the President of the United States, the Governor of this Commonwealth, our Judges and Magistrates, and all the Rulers of the earth. May all who receive the sword, as your ministers, bear it according to your commandment. Enlighten and defend them by your Name, O God. Grant them wisdom and understanding, that, under their peaceable governance, your people may be guarded and directed in righteousness, quietness, and unity. Protect and prolong their lives, O God of our salvation, that we, with them, may show forth the praise of your Name; through Jesus Christ, your Son, our Lord.',
+    ],
+  },
+  {
+    uuid: '6e70b770-3d9b-5533-b141-3027c5371ada',
+    section: 'The Nation',
+    title: 'For the Mayor and Council',
+    source: 'Prayers for the City of God, ed. G. C. Binyon (1927), pp. 146–147',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n159',
+    paragraphs: [
+      'Guide, O Lord, we pray thee, the Mayor and Councillors, with all, from the greatest to the least, who share in the ordering of this town; and give strength, honour, and charity to us and to all our fellow-citizens; that we may give our votes as in thy sight, and, seeking not our own, may see ever before us the vision of that free City, perfect in the heavens, whose builder and maker is God.',
+    ],
+    contemporary: [
+      'Guide, O Lord, we pray, the Mayor and Council, with all, from the greatest to the least, who share in the ordering of this town; and give strength, honor, and charity to us and to all our fellow citizens; that we may give our votes as in your sight, and, seeking not our own, may see ever before us the vision of that free City, perfect in the heavens, whose builder and maker is God.',
+    ],
+  },
+  {
+    uuid: '168cea30-2e08-5ecd-a084-838059bb424c',
+    section: 'The Nation',
+    title: 'On Washington’s Birthday',
+    source:
+      'G. B. F. Hallock, Prayers for Special Days and Occasions (1930), pp. 14–15',
+    url: 'https://archive.org/details/prayersforspecia00hall/page/n27',
+    paragraphs: [
+      'Almighty God, our heavenly Father, we thank thee that in the dark hours of our national life thou didst raise up thy servant, the First President of the United States, to be a leader and deliverer. Help us to keep in memory his exalted patriotism, his official integrity and his wise statesmanship. May these qualities be incentives and influences that shall be exerted upon generations to come.',
+      'We bless thee for the great things thou hast done and art doing for the children of men. We consider the days of old, the years of ancient times, and unto thee do we give thanks. We give thee special praise for the wonderful grace and virtue manifested in all those, thy children, who have been the lights of the world in their several generations. For raising up thy servant, George Washington, and giving him to be the leader and commander of the people; for vouchsafing to him victory over kings, and for bestowing upon him many excellent gifts; for inclining the hearts of men in Congress assembled to wise choices, and for granting them vision of the days to come; for a settled constitution, and for equal laws; for freedom to do the thing that is right, and liberty to say the truth; for the spread of knowledge everywhere among us, and for the preservation of the faith, we bless and magnify thy holy Name, humbly beseeching thee to accept our sacrifice of thanks and praise, through Jesus Christ our only Saviour and Redeemer.',
+    ],
+    contemporary: [
+      'Almighty God, our heavenly Father, we thank you that in the dark hours of our national life you raised up your servant, the First President of the United States, to be a leader and deliverer. Help us to keep in memory his exalted patriotism, his official integrity, and his wise statesmanship. May these qualities be incentives and influences upon generations to come.',
+      'We bless you for the great things you have done and are doing for the children of men. We consider the days of old, the years of ancient times, and to you we give thanks. We give you special praise for the wonderful grace and virtue manifested in all those, your children, who have been the lights of the world in their several generations. For raising up your servant, George Washington, and giving him to be the leader and commander of the people; for granting to him victory over kings, and for bestowing upon him many excellent gifts; for inclining the hearts of those in Congress assembled to wise choices, and for granting them vision of the days to come; for a settled constitution, and for equal laws; for freedom to do the thing that is right, and liberty to say the truth; for the spread of knowledge everywhere among us, and for the preservation of the faith, we bless and magnify your holy Name, humbly asking you to accept our sacrifice of thanks and praise, through Jesus Christ our only Savior and Redeemer.',
+    ],
+  },
+  {
+    uuid: 'c29dbc4f-a52c-5333-994b-78616054d8d7',
+    section: 'The Nation',
+    title: 'On Lincoln’s Birthday',
+    source:
+      'G. B. F. Hallock, Prayers for Special Days and Occasions (1930), pp. 10–11',
+    url: 'https://archive.org/details/prayersforspecia00hall/page/n23',
+    paragraphs: [
+      'Almighty God, our heavenly Father, who by thy providence doth lead to positions of trust and responsibility, we thank thee for the rugged honesty, the fidelity and manliness that were manifested in the life of our martyred President Lincoln. Help us to appreciate the liberty and the unity he upheld and to give to our country the service of unselfish lives. Make us, like him, true lovers of our Fatherland. Help us to keep the promise our country has made to the world, the promise to be the home of freedom and brotherhood and justice for all. Help us in our lives to keep this promise. Help us in our happiness and in our strength to keep in mind the pleasures and rights of others. Make us individually and as a people to be brave and truthful and fair. Keep us in our successes free from boasting and conceit. Help all our people to become noble and great-hearted citizens, an honour to our nation and a spring of hope to our neighbours. Graciously hear our prayer and accept us, we ask in the name of Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, our heavenly Father, by your providence you lead people to positions of trust and responsibility: We thank you for the rugged honesty, the fidelity, and the manliness that were manifested in the life of our martyred President Lincoln. Help us to appreciate the liberty and the unity he upheld and to give to our country the service of unselfish lives. Make us, like him, true lovers of our country. Help us to keep the promise our country has made to the world, the promise to be the home of freedom and brotherhood and justice for all. Help us in our lives to keep this promise. Help us in our happiness and in our strength to keep in mind the pleasures and rights of others. Make us individually and as a people to be brave and truthful and fair. Keep us in our successes free from boasting and conceit. Help all our people to become noble and great-hearted citizens, an honor to our nation and a spring of hope to our neighbors. Graciously hear our prayer and accept us, we ask in the Name of Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'fdc2bd0b-fb12-5473-81c2-be3867001eb6',
+    section: 'The Nation',
+    title: 'On Memorial Day',
+    source: 'The Book of Common Prayer (1928), p. 42',
+    url: 'https://archive.org/details/bookofcommonpray00prot_25/page/n85',
+    paragraphs: [
+      'Almighty God, our heavenly Father, in whose hands are the living and the dead; We give thee thanks for all those thy servants who have laid down their lives in the service of our country. Grant to them thy mercy and the light of thy presence, that the good work which thou hast begun in them may be perfected; through Jesus Christ thy Son our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, our heavenly Father, in whose hands are the living and the dead: We give you thanks for all those your servants who have laid down their lives in the service of our country. Grant to them your mercy and the light of your presence, that the good work which you have begun in them may be perfected; through Jesus Christ your Son our Lord.',
+    ],
+  },
+  {
+    uuid: '1940a072-c1a0-5504-ab96-d3d0a426c75c',
+    section: 'The Nation',
+    title: 'For Those Who Died for Home and Country',
+    source:
+      'W. P. Thirkield and O. Huckel, Service and Prayers for Church and Home (1918), pp. 190–191',
+    url: 'https://archive.org/details/serviceprayersfo00thir/page/n195',
+    paragraphs: [
+      'O Almighty God, God of the spirits of all flesh, we give thee thanks for all those who have laid down their lives for home and country; and we commend them to thy fatherly care and protection, beseeching thee that we, with them, may have our portion in the life of the world to come; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'O Almighty God, God of the spirits of all flesh, we give you thanks for all those who have laid down their lives for home and country; and we commend them to your fatherly care and protection, asking that we, with them, may have our portion in the life of the world to come; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'eac1403d-f616-58e7-96ca-4a4f4cf5581c',
+    section: 'The Nation',
+    title: 'A Collect for Independence Day',
+    source: 'J. H. Hobart, The Clergyman’s Companion (1843), p. 107',
+    url: 'https://archive.org/details/clergymanscompan00prot/page/n112',
+    paragraphs: [
+      'Almighty God, who hast in all ages showed forth thy power and mercy in the wonderful preservation of thy Church, and in the protection of every nation and people professing thy holy and eternal truth, and putting their sure trust in thee: we yield thee our unfeigned thanks and praise for all thy public mercies, and more especially for that signal and wonderful manifestation of thy providence which we commemorate this day; wherefore not unto us, O Lord, not unto us, but unto thy name be ascribed all honour and glory, in all churches of the saints, from generation to generation, through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, in all ages you have shown forth your power and mercy in the wonderful preservation of your Church, and in the protection of every nation and people professing your holy and eternal truth, and putting their sure trust in you: We offer you our unfeigned thanks and praise for all your public mercies, and more especially for that signal and wonderful manifestation of your providence which we commemorate this day; therefore not to us, O Lord, not to us, but to your Name be ascribed all honor and glory, in all churches of the saints, from generation to generation, through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'ba1a67fc-5b31-5e24-bdd3-022dca012097',
+    section: 'The Nation',
+    title: 'A Thanksgiving for Independence Day',
+    source: 'J. H. Hobart, The Clergyman’s Companion (1843), pp. 106–107',
+    url: 'https://archive.org/details/clergymanscompan00prot/page/n111',
+    paragraphs: [
+      'O God, whose name is excellent in all the earth, and thy glory above the heavens; who as on this day didst inspire and direct the hearts of our Delegates in Congress, to lay the perpetual foundations of peace, liberty, and safety; we bless and adore thy glorious Majesty for this thy loving-kindness and providence. And we humbly pray that the devout sense of this signal mercy may renew and increase in us a spirit of love and thankfulness to thee its only author, a spirit of peaceable submission to the laws and government of our country, and a spirit of fervent zeal for our holy religion, which thou hast preserved and secured to us and our posterity. May we improve these inestimable blessings for the advancement of religion, liberty, and science, throughout this land, till the wilderness and solitary place be glad through us, and the desert rejoice and blossom as the rose; this we beg through the merits of Jesus Christ our Saviour.',
+    ],
+    contemporary: [
+      'O God, whose Name is excellent in all the earth, and your glory above the heavens, as on this day you inspired and directed the hearts of our Delegates in Congress to lay the perpetual foundations of peace, liberty, and safety: We bless and adore your glorious Majesty for this your loving-kindness and providence. And we humbly pray that the devout sense of this signal mercy may renew and increase in us a spirit of love and thankfulness to you, its only author, a spirit of peaceable submission to the laws and government of our country, and a spirit of fervent zeal for our holy religion, which you have preserved and secured to us and our posterity. May we improve these inestimable blessings for the advancement of religion, liberty, and science, throughout this land, till the wilderness and solitary place be glad through us, and the desert rejoice and blossom as the rose; this we ask through the merits of Jesus Christ our Savior.',
+    ],
+  },
+  {
+    uuid: '5a4934fe-a1e6-5ab1-a088-c28d72c30c93',
+    section: 'The Nation',
+    title: 'On the Fourth of July',
+    source:
+      'W. P. Thirkield and O. Huckel, Service and Prayers for Church and Home (1918), p. 191',
+    url: 'https://archive.org/details/serviceprayersfo00thir/page/n196',
+    paragraphs: [
+      'Almighty God, who on this day didst direct and inspire the hearts of our fathers to set forth the independence of these United States, we give all glory and praise to thee, the Author of our liberty, and the sure Defence of our safety. We pray that by thy grace we may be enabled to build wisely upon these foundations of freedom and of peace: that we may hold our liberties in due subjection to thy law, and in all things seek that righteousness which exalteth a nation. Kindle in our hearts the pure flame of sacrifice to our country’s needs; and grant that the fires of our patriotism may shine as beacon lights upon thy holy hills, O God, and may point the ways of men toward that universal brotherhood, when the nations of the world shall be one in Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, on this day you directed and inspired the hearts of our fathers to set forth the independence of these United States: We give all glory and praise to you, the Author of our liberty, and the sure Defense of our safety. We pray that by your grace we may be enabled to build wisely upon these foundations of freedom and of peace; that we may hold our liberties in due subjection to your law, and in all things seek that righteousness which exalts a nation. Kindle in our hearts the pure flame of sacrifice to our country’s needs; and grant that the fires of our patriotism may shine as beacon lights upon your holy hills, O God, and may point the ways of all people toward that universal brotherhood, when the nations of the world shall be one in Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'f01bb837-1bfc-5957-8d42-e43749105892',
+    section: 'The Nation',
+    title: 'On Any National or State Observance',
+    source: 'A Book of Offices (1917), p. 170',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n179',
+    paragraphs: [
+      'O Almighty God, who givest breath to every living thing, and of whose power it is that peoples, nations, and kindreds of men stretch forth the curtains of their habitations; We give thee hearty thanks for that spirit of brave adventure to which this nation owes its birth. We rejoice in the insuperable courage of those who, loving liberty and knowledge, have pushed away the veil of mountains and of seas, and have sought light and freedom for themselves and their children; and we pray that thou wilt give to us the same spirit, and make us a people worthy of these heroic ideals and traditions. Grant us grace ever to witness for thee among the nations. And hasten the time, we pray thee, when all the peoples of the earth shall dwell together in righteousness and peace, and war shall be no more. All which we ask in the Name of Jesus Christ, our most blessed Lord and Saviour.',
+    ],
+    contemporary: [
+      'O Almighty God, you give breath to every living thing, and by your power peoples, nations, and kindreds stretch forth the curtains of their habitations: We give you hearty thanks for that spirit of brave adventure to which this nation owes its birth. We rejoice in the unconquerable courage of those who, loving liberty and knowledge, have pushed away the veil of mountains and of seas, and have sought light and freedom for themselves and their children; and we pray that you will give to us the same spirit, and make us a people worthy of these heroic ideals and traditions. Grant us grace ever to witness for you among the nations. And hasten the time, we pray, when all the peoples of the earth shall dwell together in righteousness and peace, and war shall be no more. All this we ask in the Name of Jesus Christ, our most blessed Lord and Savior.',
+    ],
+  },
+  {
+    uuid: '981b55ad-e39c-578e-9165-679adcfe9694',
+    section: 'The Nation',
+    title: 'On the Birthday of Canada',
+    source: 'The Book of Common Prayer, Canada (1918), p. 677',
+    url: 'https://archive.org/details/bookofcommonpray0000chur_y1g8/page/n744',
+    paragraphs: [
+      'O God, the fountain of all wisdom, we bless and praise thy holy Name that thou didst move our rulers and statesmen to bring together under one government the scattered communities of our Empire on this continent, and to unite them into one Dominion from sea to sea; and we humbly beseech thee to give us grace so to serve thee that the heritage received from our fathers may be preserved in our time, and handed down unimpaired to our children; and grant that from generation to generation we may remain a people united and loyal to the Throne and Empire; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'O God, the fountain of all wisdom, we bless and praise your holy Name that you moved our rulers and statesmen to bring together under one government the scattered communities of our Empire on this continent, and to unite them into one Dominion from sea to sea; and we humbly ask you to give us grace so to serve you that the heritage received from our fathers may be preserved in our time, and handed down unimpaired to our children; and grant that from generation to generation we may remain a people united and loyal to the Throne and Empire; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'a19e7bf5-6895-5662-b448-127ec69a6240',
+    section: 'Social Order',
+    title: 'For Workers and Employers',
+    source: 'The Book of Common Prayer, Canada (1918), p. 56',
+    url: 'https://archive.org/details/bookofcommonpray0000chur_y1g8/page/n123',
+    paragraphs: [
+      'O God, who in thy providence hast appointed to every man his work: We humbly beseech thee to put away all strife and contention between those who are engaged in the labours of industry and those who employ their labour; deliver them from all greed and covetousness; and grant that they, seeking only that which is just and equal, may live and work together in brotherly union and concord, to thy glory, their own well-being, and the prosperity of this <em>Nation</em>; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'O God, in your providence you have appointed to all their work: We humbly ask you to put away all strife and contention between those who are engaged in the labors of industry and those who employ their labor; deliver them from all greed and covetousness; and grant that they, seeking only that which is just and equal, may live and work together in brotherly union and concord, to your glory, their own well-being, and the prosperity of this <em>Nation</em>; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'a9cfdbe1-b584-5e00-9ab0-cecf652e0014',
+    section: 'The Nation',
+    title: 'For the Return of Peace',
+    source: 'The Book of Common Worship (1906), p. 129',
+    url: 'https://archive.org/details/bookofcommonwor00pres/page/n144',
+    paragraphs: [
+      'Almighty and everlasting God, who makest wars to cease unto the ends of the earth; We praise and magnify that great mercy, whereby thou hast not only freed our borders from every enemy, and given us rest and quietness, but out of thine abundant goodness art shedding down the same blessed tranquillity upon the nations round about us; and we humbly beseech thee, that, being subdued by thy truth, they may evermore dwell together in love as one family of mankind; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty and everlasting God, you make wars to cease to the ends of the earth: We praise and magnify that great mercy, by which you have not only freed our borders from every enemy, and given us rest and quietness, but out of your abundant goodness are shedding down the same blessed tranquility upon the nations round about us; and we humbly pray that, being subdued by your truth, they may evermore dwell together in love as one family of mankind; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '55fc7f44-1ab9-52a1-9ee8-d8dc2580fdb3',
+    section: 'The Nation',
+    title: 'On Thanksgiving Day',
+    source: 'Common Service Book of the Lutheran Church (1918), p. 147',
+    url: 'https://archive.org/details/commonserviceb00unknuoft/page/n152',
+    paragraphs: [
+      'Almighty God, our heavenly Father, whose mercies are new unto us every morning, and who, though we have in no wise deserved thy goodness, dost abundantly provide for all our wants of body and soul: Give us, we pray thee, thy Holy Spirit, that we may heartily acknowledge thy merciful goodness toward us, give thanks for all thy benefits, and serve thee in willing obedience; through Jesus Christ, thy Son, our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, our heavenly Father, your mercies are new to us every morning, and, though we have in no way deserved your goodness, you abundantly provide for all our needs of body and soul: Give us, we pray, your Holy Spirit, that we may heartily acknowledge your merciful goodness toward us, give thanks for all your benefits, and serve you in willing obedience; through Jesus Christ, your Son, our Lord.',
+    ],
+  },
+  {
+    uuid: '309c711a-0a40-5817-bd0e-8b25e893fe1f',
+    section: 'The Nation',
+    title: 'A National Thanksgiving',
+    source: 'The Book of Common Worship (1906), p. 121',
+    url: 'https://archive.org/details/bookofcommonwor00pres/page/n136',
+    paragraphs: [
+      'Most high and mighty Ruler of the universe, by whom our Nation hath been established in freedom and preserved in union; We praise thee for thy favour shown unto our fathers, and thy faithfulness continued unto their children: for the rich land given us for an inheritance, and the great power entrusted to the people: for the fidelity of men set in authority, and the peace maintained by righteous laws: for protection against our enemies, and deliverance from inward strife: for an honourable place among the nations, and the promise of increasing strength. Lord, thou hast not dealt so with any people: Keep thou the Commonwealth beneath thy care, and guide the State according to thy will: and thine shall be the glory and the praise and the thanksgiving, from generation to generation.',
+    ],
+    contemporary: [
+      'Most high and mighty Ruler of the universe, by you our Nation has been established in freedom and preserved in union: We praise you for your favor shown to our fathers, and your faithfulness continued to their children: for the rich land given us for an inheritance, and the great power entrusted to the people: for the fidelity of those set in authority, and the peace maintained by righteous laws: for protection against our enemies, and deliverance from inward strife: for an honorable place among the nations, and the promise of increasing strength. Lord, you have not dealt so with any people: Keep the Commonwealth beneath your care, and guide the State according to your will: and yours shall be the glory and the praise and the thanksgiving, from generation to generation.',
+    ],
+  },
+  {
+    uuid: 'e20f0383-3503-5ccf-8d74-290740893887',
+    section: 'The Nation',
+    title: 'At the Raising of a Flag',
+    source: 'A Book of Offices (1917), pp. 172–173',
+    url: 'https://archive.org/details/bookofofficesser00epis/page/n181',
+    paragraphs: [
+      'Almighty God, who in days of old didst lead forth thy people arrayed under the standards of their tribes to march into a land of liberty which thou appointedst for them, and to overcome all their enemies; Look upon us who are also thy people; behold and bless that which we do this day. Grant that this flag which we are about to raise in thy Name may be to us a constant reminder of the loyalty to which we are called, in the service of our country and in the fulfilment of our duty to thee.',
+      'Enable us so to live that the honour and purity of our flag shall never by us be sullied with dishonour, shame, or crime. Where it waves, there let justice, truth, and purity prevail.',
+      'Preserve this thy people who live under the standard of these United States from all discord and division, from all selfishness and covetous desires, and fill them with a true sense of the honourable position of duty to thee, their fellow-men, and the other nations of the earth, which thou hast called us to fill. As we follow this flag going before us, may it never lead in any way that is contrary to thy will, but rather, as we follow on, let us fulfil every purpose which thou hast for us; that walking in a straight path, and in brotherly love before thee, we may one by one, and as a nation, be protected in our own lives and in national integrity and honour, and finally be found as those who have fought a good fight and, having finished an appointed course, shall receive their reward in the presence of thee their eternal Lord and King. Grant this, O Father of all, for Jesus Christ’s sake.',
+    ],
+    contemporary: [
+      'Almighty God, in days of old you led forth your people arrayed under the standards of their tribes to march into a land of liberty which you had appointed for them, and to overcome all their enemies: Look upon us who are also your people; behold and bless that which we do this day. Grant that this flag which we are about to raise in your Name may be to us a constant reminder of the loyalty to which we are called, in the service of our country and in the fulfillment of our duty to you.',
+      'Enable us so to live that the honor and purity of our flag shall never by us be sullied with dishonor, shame, or crime. Where it waves, there let justice, truth, and purity prevail.',
+      'Preserve this your people who live under the standard of these United States from all discord and division, from all selfishness and covetous desires, and fill them with a true sense of the honorable position of duty to you, to their neighbors, and to the other nations of the earth, which you have called us to fill. As we follow this flag going before us, may it never lead in any way that is contrary to your will, but rather, as we follow on, let us fulfill every purpose which you have for us; that walking in a straight path, and in brotherly love before you, we may one by one, and as a nation, be protected in our own lives and in national integrity and honor, and finally be found as those who have fought a good fight and, having finished an appointed course, shall receive their reward in the presence of you, their eternal Lord and King. Grant this, O Father of all, for Jesus Christ’s sake.',
+    ],
+  },
+  {
+    uuid: '7cbe8bd3-3f74-5a8e-a52d-b27ecc13fdde',
+    section: 'The Nation',
+    title: 'For Our Goodly Heritage',
+    source: 'The Book of Common Prayer, Canada (1918), p. 677',
+    url: 'https://archive.org/details/bookofcommonpray0000chur_y1g8/page/n744',
+    paragraphs: [
+      'Almighty and merciful God, who in thy wisdom dost divide to the nations their inheritance: We yield thee hearty thanks for thy loving-kindness in appointing this good land to be our dwelling place among the children of men; for the wealth and glory of its plains and mountains, its fruitful fields and teeming waters; for the precious things of heaven, the dew, the sunshine, snow and rain in their season, and the precious things of the earth and the fulness thereof; for a land wherein there is bread without scarceness. For all this, and the opportunities thus vouchsafed to us, we bless thee and magnify thy Name. And, we pray thee, grant us grace so to sanctify thee in our heritage that the world may know that thou art our God for ever and ever; through Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty and merciful God, in your wisdom you divide to the nations their inheritance: We give you hearty thanks for your loving-kindness in appointing this good land to be our dwelling place among the children of men; for the wealth and glory of its plains and mountains, its fruitful fields and teeming waters; for the precious things of heaven, the dew, the sunshine, snow and rain in their season, and the precious things of the earth and its fullness; for a land in which there is bread without scarcity. For all this, and the opportunities thus granted to us, we bless you and magnify your Name. And, we pray, grant us grace so to sanctify you in our heritage that the world may know that you are our God for ever and ever; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '2c8c5108-c7b1-5475-b5cb-31b3b3111bc4',
+    section: 'The Nation',
+    title: 'For the Founders and Preservers of Our Country',
+    source: 'A Book of Offices and Prayers (1927), p. 149',
+    url: 'https://archive.org/details/bookofofficespra00unse/page/n162',
+    paragraphs: [
+      'Lord of heaven and earth, who leddest our fathers forth, making them to go from one kingdom to another people; We yield thee hearty thanks for all that thou didst for them and art doing for the land to which they came. May we always remember them in thee, and be grateful to them through thee. We remember that their communion was to eat their bread in exile, their sacrament was to pour out their blood for others. We remember them not only as valiant in fight, but as wise in council, not only as brave warriors but as far-seeing statesmen, and incorruptible patriots. And we give thee thanks for them.',
+      'We remember those of a later day, who spared not their lives that our land might be one; patriots of the newer time, prophets and martyrs of our country’s unity. And we give thee thanks for them. And we pray that we may follow their good examples and bequeath to our children a nation worthy of such founders and preservers, meet to do thy will, a kingdom subject completely to thee and to thy Christ.',
+    ],
+    contemporary: [
+      'Lord of heaven and earth, you led our fathers forth, making them to go from one kingdom to another people: We give you hearty thanks for all that you did for them and are doing for the land to which they came. May we always remember them in you, and be grateful to them through you. We remember that their communion was to eat their bread in exile, their sacrament was to pour out their blood for others. We remember them not only as valiant in fight, but as wise in council, not only as brave warriors but as far-seeing statesmen, and incorruptible patriots. And we give you thanks for them.',
+      'We remember those of a later day, who did not spare their lives, that our land might be one; patriots of the newer time, prophets and martyrs of our country’s unity. And we give you thanks for them. And we pray that we may follow their good examples and bequeath to our children a nation worthy of such founders and preservers, fit to do your will, a kingdom subject completely to you and to your Christ.',
+    ],
+  },
+  {
+    uuid: '862bf5c4-76e8-5bc2-82c9-1a2dfc62feac',
+    section: 'The Nation',
+    title: 'For All Patriots',
+    source: 'Prayers for the City of God, ed. G. C. Binyon (1927), p. 112',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n125',
+    paragraphs: [
+      'Thanks be to thee, O God, for all patriots, for all who have given their lives to their country, all who have spent their fortunes in her cause, all who have suffered for her sake: who have earned no fame or name: who have been baffled, scorned, mocked, persecuted. Thanks be to thee for their vision of the truth, their courage and patient courtesy, their purity and strength. Of them we have not been worthy, but do thou forgive our sins. And when thou sendest forth to us prophets and leaders, may we know that they are sent from God, and may we turn away from sin and humbly follow them in their work for thee, for thy Name’s sake.',
+    ],
+    contemporary: [
+      'Thanks be to you, O God, for all patriots, for all who have given their lives to their country, all who have spent their fortunes in her cause, all who have suffered for her sake: who have earned no fame or name: who have been baffled, scorned, mocked, persecuted. Thanks be to you for their vision of the truth, their courage and patient courtesy, their purity and strength. Of them we have not been worthy, but forgive our sins. And when you send forth to us prophets and leaders, may we know that they are sent from God, and may we turn away from sin and humbly follow them in their work for you, for your Name’s sake.',
+    ],
+  },
+  {
+    uuid: '9372b80f-1ae9-57fc-b8f4-0d72ba064e96',
+    section: 'The Nation',
+    title: 'For Liberty of Worship',
+    source: 'Common Service Book of the Lutheran Church (1918), p. 146',
+    url: 'https://archive.org/details/commonserviceb00unknuoft/page/n151',
+    paragraphs: [
+      'Almighty God, who hast given us a land, wherein we are free to read and hear thy Word, to confess thy Name, and to labour together for the extension of thy kingdom: Grant, we beseech thee, that the liberty vouchsafed unto us, may be continued to our children and our children’s children, and that the power of the Gospel may here abound, to the blessing of all the nations of the earth, and to thine eternal glory; through Jesus Christ, thy Son, our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, you have given us a land in which we are free to read and hear your Word, to confess your Name, and to labor together for the extension of your kingdom: Grant, we pray, that the liberty given to us may be continued to our children and our children’s children, and that the power of the Gospel may here abound, to the blessing of all the nations of the earth, and to your eternal glory; through Jesus Christ, your Son, our Lord.',
+    ],
+  },
+  {
+    uuid: 'a3d853b9-d8ef-5089-a079-b1484c2a9410',
+    section: 'The Nation',
+    title: 'For the Guidance of the Nation',
+    source: 'Common Service Book of the Lutheran Church (1918), p. 146',
+    url: 'https://archive.org/details/commonserviceb00unknuoft/page/n151',
+    paragraphs: [
+      'O God, who by thy providence didst lead our forefathers to this land wherein they found refuge from oppression and freedom to worship thee: We beseech thee, ever to guide our Nation in the way of thy truth and peace, so that we may never fail in the blessing which thou hast promised to that people whose God is the Lord; through Jesus Christ, thy Son, our Lord.',
+    ],
+    contemporary: [
+      'O God, by your providence you led our forefathers to this land in which they found refuge from oppression and freedom to worship you: Ever guide our Nation, we pray, in the way of your truth and peace, so that we may never fail in the blessing which you have promised to that people whose God is the Lord; through Jesus Christ, your Son, our Lord.',
+    ],
+  },
+  {
+    uuid: '3db137d5-918f-55ef-a9e7-d121e60bb90d',
+    section: 'The Nation',
+    title: 'For Wisdom and Courage in the Nation',
+    source: 'J. W. Suter, A Book of Collects (1919)',
+    url: 'https://anglicanhistory.org/liturgy/suter_collects1919.html',
+    paragraphs: [
+      'Grant, we beseech thee, O God, to the people of this nation, wisdom to know what things they ought to do, and courage and power faithfully to perform the same; that we may be loyal to our country’s calling, and faithful to thee; through our Lord and Saviour Jesus Christ.',
+    ],
+    contemporary: [
+      'Grant, O God, to the people of this nation, wisdom to know what things they ought to do, and courage and power faithfully to perform them; that we may be loyal to our country’s calling, and faithful to you; through our Lord and Savior Jesus Christ.',
+    ],
+  },
+  {
+    uuid: 'd10e4f47-ff7e-587b-a80a-8549d603c063',
+    section: 'The Nation',
+    title: 'For a Nation’s Forgiveness',
+    source: 'J. W. Suter, A Book of Collects (1919)',
+    url: 'https://anglicanhistory.org/liturgy/suter_collects1919.html',
+    paragraphs: [
+      'Almighty God, Ruler of all the peoples of the earth; Forgive, we beseech thee, our shortcomings as a nation; purify our hearts to see and love the truth; give wisdom to our counsellors, and steadfastness to our people; and bring us at last to that fair city of peace whose foundations are mercy, justice, and good-will, and whose Builder and Maker thou art; through thy Son, Jesus Christ our Lord.',
+    ],
+    contemporary: [
+      'Almighty God, Ruler of all the peoples of the earth: Forgive, we pray, our shortcomings as a nation; purify our hearts to see and love the truth; give wisdom to our counselors, and steadfastness to our people; and bring us at last to that fair city of peace whose foundations are mercy, justice, and good will, and whose Builder and Maker you are; through your Son, Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '53945717-482b-5f5b-8fbc-37588bb151b7',
+    section: 'The Nation',
+    title: 'For Deliverance from National Sins',
+    source: 'The Book of Common Worship (1906), p. 130',
+    url: 'https://archive.org/details/bookofcommonwor00pres/page/n145',
+    paragraphs: [
+      'Lord God Almighty, defend our land, we beseech thee, from the secret power and the open shame of great national sins. From all dishonesty and civic corruption; from all vainglory and selfish luxury; from all cruelty and the spirit of violence; from covetousness which is idolatry; from impurity which defiles the temple of the Holy Spirit; and from intemperance which is the mother of many crimes and sorrows; good Lord, deliver and save us, and our children, and our children’s children, in the land which thou hast blessed with the light of pure religion; through Jesus Christ, our only Saviour and King.',
+    ],
+    contemporary: [
+      'Lord God Almighty, defend our land, we pray, from the secret power and the open shame of great national sins. From all dishonesty and civic corruption; from all vainglory and selfish luxury; from all cruelty and the spirit of violence; from covetousness, which is idolatry; from impurity, which defiles the temple of the Holy Spirit; and from intemperance, which is the mother of many crimes and sorrows; good Lord, deliver and save us, and our children, and our children’s children, in the land which you have blessed with the light of pure religion; through Jesus Christ, our only Savior and King.',
+    ],
+  },
+  {
+    uuid: '1ff6e58f-23cc-5858-a444-68a840827f7f',
+    section: 'The Nation',
+    title: 'A National Confession',
+    source: 'Prayers for the City of God, ed. G. C. Binyon (1927), pp. 167–168',
+    url: 'https://archive.org/details/prayersforcityof00biny/page/n180',
+    paragraphs: [
+      'O thou, whose commandment is life eternal, we confess that we have broken thy Law, in that we have sought our own gain and good rather than thy gracious will, who willest good unto all men. We have sinned by class injustice, by indifference to the sufferings of the poor, by want of patriotism, by hypocrisy and secret self-seeking. But do thou in thy mercy hear us. Turn thou our hearts that we may truly repent, and utterly abhor the great and manifold evils which our sins have brought upon the nation. Break down our idols of pride and wealth. Shatter our self-love. Open our eyes to know in daily life, in public work, that thou alone art God. Thee only let us worship, thee only let us serve, for his sake, who sought not his own will but thine alone.',
+    ],
+    contemporary: [
+      'O God, whose commandment is life eternal, we confess that we have broken your Law, in that we have sought our own gain and good rather than your gracious will, for you will good to all people. We have sinned by class injustice, by indifference to the sufferings of the poor, by want of patriotism, by hypocrisy and secret self-seeking. But in your mercy hear us. Turn our hearts, that we may truly repent, and utterly abhor the great and manifold evils which our sins have brought upon the nation. Break down our idols of pride and wealth. Shatter our self-love. Open our eyes to know in daily life, in public work, that you alone are God. You only let us worship, you only let us serve, for the sake of him who sought not his own will but yours alone.',
+    ],
+  },
+  {
+    uuid: 'bc1e6ed2-c74f-507b-8375-9142b4cd7cf3',
+    section: 'The Nation',
+    title: 'In Time of National Distress',
+    source: 'Common Service Book of the Lutheran Church (1918), p. 146',
+    url: 'https://archive.org/details/commonserviceb00unknuoft/page/n151',
+    paragraphs: [
+      'Most loving and gracious Lord God, who for our many grievous sins art pleased sorely to chasten us: We flee to thy tender and fatherly compassion alone, beseeching thee that, as a father pitieth his children, thou wouldest pity us miserable sinners; turn away thy righteous wrath, and give us not over to deserved death, but deliver us, that we may now and evermore praise thee, O gracious God and Father, who desirest not the death of a sinner, but rather that he may turn from his wickedness and live; through Jesus Christ, thy Son, our Lord.',
+    ],
+    contemporary: [
+      'Most loving and gracious Lord God, for our many grievous sins you are pleased sorely to chasten us: We flee to your tender and fatherly compassion alone, asking that, as a father pities his children, you would pity us miserable sinners; turn away your righteous wrath, and do not give us over to deserved death, but deliver us, that we may now and evermore praise you, O gracious God and Father, who desire not the death of sinners, but rather that they may turn from their wickedness and live; through Jesus Christ, your Son, our Lord.',
+    ],
+  },
+  {
+    uuid: 'aea1471f-192a-556d-894f-046236596d81',
+    section: 'The Nation',
+    title: 'For Good Citizens',
+    source:
+      'G. B. F. Hallock, Prayers for Special Days and Occasions (1930), pp. 52–53',
+    url: 'https://archive.org/details/prayersforspecia00hall/page/n65',
+    paragraphs: [
+      'May we render such service as our country asks of every citizen. May we not only obey its laws but respect and uphold them, not only avoid its courts of law but do them honour. May we pay our taxes cheerfully, remembering that for all society has given to us we owe something in return.',
+      'May we form intelligent opinions of public policy and express them in earnest discussion and disinterested vote. May we give honour to those public servants to whom honour is due. May we remember that the greatness of any nation depends on the virtue of its citizens and that no nation can endure which forgets God. So may we be clean and straight and upright in our personal life. Help us to offer thee and the land we love a life that has worth and beauty, integrity and power. We ask through Christ.',
+    ],
+    contemporary: [
+      'May we render such service as our country asks of every citizen. May we not only obey its laws but respect and uphold them, not only avoid its courts of law but do them honor. May we pay our taxes cheerfully, remembering that for all society has given to us we owe something in return.',
+      'May we form intelligent opinions of public policy and express them in earnest discussion and disinterested vote. May we give honor to those public servants to whom honor is due. May we remember that the greatness of any nation depends on the virtue of its citizens and that no nation can endure which forgets God. So may we be clean and straight and upright in our personal life. Help us to offer you and the land we love a life that has worth and beauty, integrity and power. We ask through Christ.',
+    ],
+  },
 ];
