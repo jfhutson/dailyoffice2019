@@ -207,8 +207,12 @@ import { isLocalTrackUrl } from '@/helpers/audioTrack';
 import { chosenHymns } from '@/helpers/officeHymns';
 import { donateActivity, takeAutoplayRequest } from '@/helpers/voice';
 import { saveNativeAudioRequests } from '@/helpers/nativeAudioRequests';
+import {
+  addPrayersToOffice,
+  showsAdditionalPrayers,
+} from '@/helpers/additionalPrayers';
 import { getKept, keepFeast } from '@/helpers/feastChoice';
-import { apiUrl, officeUrl } from '@/offline/urls';
+import { apiUrl, extraCollectsFor, officeUrl } from '@/offline/urls';
 import {
   COMPOSED_HOURS,
   composeHour,
@@ -464,6 +468,13 @@ export default {
     }
     this.officeSettings = settings;
     this.extraCollects = extraCollects;
+    this.additionalPrayers = (await showsAdditionalPrayers())
+      ? extraCollectsFor(
+          this.serviceType,
+          sourceOffice(this.office),
+          extraCollects
+        ).split(',')
+      : [];
     // CarPlay and Android Auto ask for audio with these same addresses.
     saveNativeAudioRequests(settings, { extraCollects });
     await this.loadOffice();
@@ -532,7 +543,12 @@ export default {
         this.serviceType === 'office' ? sourceOffice(this.office) : null;
       const available = this.$store.state.availableSettings;
       let psalter = null;
-      const show = (modules) => {
+      const show = (given) => {
+        const modules = addPrayersToOffice(
+          given,
+          office,
+          this.additionalPrayers
+        );
         if (!psalter) return modules;
         const hour = composeHour(this.office, {
           modules,

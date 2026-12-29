@@ -37,6 +37,7 @@ export const SYNCED_KEYS = [
   'dailyHours',
   'sundayHolyDays',
   'extraCollects',
+  'additionalPrayers',
   'user-theme',
   'readingFont',
   'rubricStyle',

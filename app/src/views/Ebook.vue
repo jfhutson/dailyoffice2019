@@ -138,7 +138,7 @@ import {
 import { coverImage } from '@/helpers/ebookCover';
 import { pictureLoader } from '@/helpers/ebookPictures';
 import { loadReadingFace } from '@/helpers/ebookFonts';
-import { dayUrl, monthUrl, officeUrl } from '@/offline/urls';
+import { dayUrl, extraCollectsFor, monthUrl, officeUrl } from '@/offline/urls';
 import { bookFeastChoice } from '@/helpers/feastChoiceFallback';
 import { withEucharistOfDay } from '@/helpers/eucharistAtMorningPrayerFallback';
 import { withGloriaPatri } from '@/helpers/gloriaPatriFallback';
@@ -156,6 +156,11 @@ import { DynamicStorage } from '@/helpers/storage';
 import { keptAlternates } from '@/helpers/feastChoice';
 import { displayState } from '@/helpers/displayPreferences';
 import { intercessions, isExpired } from '@/helpers/intercessions';
+import {
+  addPrayersToOffice,
+  showsAdditionalPrayers,
+  withAdditionalPrayers,
+} from '@/helpers/additionalPrayers';
 import { loadOccasionalPrayers } from '@/helpers/occasionalPrayers';
 
 // With the Initials setting or the sign of the cross on, the book embeds the
@@ -326,7 +331,9 @@ async function build() {
       (url) => axios.get(url, { signal }),
       calendarDays
     );
-    const prayers = await occasionalPrayers(signal);
+    const additional = await showsAdditionalPrayers();
+    const numbered = await occasionalPrayers(signal);
+    const prayers = additional ? withAdditionalPrayers(numbered) : numbered;
     const loadPicture = pictureLoader();
     const pages = await downloadOffices({
       plan,
@@ -417,7 +424,16 @@ async function build() {
           office: item.serviceType === 'office' ? item.office : null,
           settings,
         });
-        return shown ? { ...data, modules: shown } : data;
+        const complete = additional
+          ? addPrayersToOffice(
+              shown || data?.modules,
+              item.office,
+              extraCollectsFor(item.serviceType, item.office, collects).split(
+                ','
+              )
+            )
+          : shown;
+        return complete ? { ...data, modules: complete } : data;
       },
       // Each day opens with its saints' pictures, embedded in the book.
       pictures: loadPicture,

@@ -1467,7 +1467,9 @@ export function occasionalPrayersPage(
     part.setAttribute('id', id);
     part.append(el(doc, 'h2', { text: section.name }));
     for (const prayer of section.collects) {
-      part.append(el(doc, 'h3', { text: `${prayer.number}. ${prayer.title}` }));
+      // The Additional Prayers have no number (helpers/additionalPrayers.js).
+      const number = prayer.number ? `${prayer.number}. ` : '';
+      part.append(el(doc, 'h3', { text: `${number}${prayer.title}` }));
       appendHtml(
         doc,
         part,

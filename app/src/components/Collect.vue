@@ -20,6 +20,9 @@
         <div v-html="traditional ? collect.traditional_text : collect.text" />
         <h5 v-if="collect.attribution">{{ collect.attribution }}</h5>
       </div>
+      <p v-if="collect.traditional_only && !traditional" class="collect__note">
+        A contemporary version of this prayer is not available.
+      </p>
 
       <fieldset class="collect__offices">
         <legend class="collect__offices-label">
@@ -162,6 +165,13 @@ async function handleCheckChange() {
   margin: var(--space-2) 0 0;
   padding: 0;
   overflow-wrap: break-word;
+}
+
+.collect__note {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--ink-soft);
 }
 
 .collect__offices {

@@ -47,6 +47,11 @@
             />
           </div>
         </div>
+
+        <AdditionalPrayersSwitch
+          v-if="showsOccasionalPrayers"
+          v-model="additionalPrayers"
+        />
       </section>
 
       <div class="collects-actions">
@@ -112,12 +117,15 @@
 </template>
 
 <script>
+import AdditionalPrayersSwitch from '@/components/AdditionalPrayersSwitch.vue';
 import Loading from '@/components/Loading.vue';
 import CollectsSubcategory from '@/components/CollectsSubcategory.vue';
+import { withAdditionalPrayers } from '@/helpers/additionalPrayers';
 import { DynamicStorage } from '@/helpers/storage';
 
 export default {
   components: {
+    AdditionalPrayersSwitch,
     Loading,
     CollectsSubcategory,
   },
@@ -127,6 +135,7 @@ export default {
       loading: true,
       error: false,
       traditional: false,
+      additionalPrayers: false,
       search: '',
       selectedCollectTypes: [],
       allCollects: [],
@@ -151,6 +160,13 @@ export default {
     };
   },
   computed: {
+    showsOccasionalPrayers() {
+      return this.collects.some(
+        (category) =>
+          category.key === 'occasional' &&
+          this.selectedCollectTypes.includes(category.uuid)
+      );
+    },
     collectCategoriesToShow() {
       if (!this.collects) return [];
       const searchQuery = this.search.toLowerCase().trim();
@@ -158,7 +174,11 @@ export default {
       return this.collects
         .filter((category) => this.selectedCollectTypes.includes(category.uuid))
         .map((category) => {
-          const subcategories = category.subcategories
+          const all =
+            this.additionalPrayers && category.key === 'occasional'
+              ? withAdditionalPrayers(category.subcategories)
+              : category.subcategories;
+          const subcategories = all
             .map((sub) => {
               const filteredCollects = sub.collects.filter((collect) => {
                 if (!searchQuery) return true;
