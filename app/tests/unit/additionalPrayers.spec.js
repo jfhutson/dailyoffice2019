@@ -1,0 +1,165 @@
+import { flushPromises, mount } from '@vue/test-utils';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createStore } from 'vuex';
+
+import {
+  addPrayersToOffice,
+  withAdditionalPrayers,
+} from '@/helpers/additionalPrayers';
+import { ADDITIONAL_PRAYERS } from '@/helpers/additionalPrayersData';
+import UiKit from '@/ui';
+import CollectsPage from '@/views/CollectsNew.vue';
+import OccasionalPrayersPage from '@/views/OccasionalPrayers.vue';
+import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
+
+const { getMock, stored } = vi.hoisted(() => ({
+  getMock: vi.fn(),
+  stored: new Map(),
+}));
+vi.mock('axios', () => ({ default: { get: getMock } }));
+vi.mock('@/helpers/storage', () => ({
+  DynamicStorage: {
+    getItem: async (key) => stored.get(key) ?? null,
+    setItem: async (key, value) => stored.set(key, value),
+  },
+}));
+
+// The sections of the Occasional Prayers, as the API names them.
+const SECTIONS = [
+  'The Church',
+  'Creation',
+  'The Nation',
+  'Social Order',
+  'Those in Need',
+  'Family and Personal Life',
+  'Family and Personal Life (Throughout the Day)',
+  'Personal Devotion',
+  'At Times of Prayer and Worship',
+  'Death, the Departed, and the Communion of Saints',
+  'Thanksgivings',
+];
+
+const RETREAT = ADDITIONAL_PRAYERS.find(
+  (prayer) => prayer.title === 'For a Retreat or Quiet Day'
+);
+const CANDLES = ADDITIONAL_PRAYERS.find(
+  (prayer) => prayer.title === 'At the Lighting of Candles'
+);
+
+beforeEach(() => {
+  stored.clear();
+  getMock.mockReset().mockResolvedValue({ data: GROUPED_COLLECTS });
+});
+
+describe('the prayers', () => {
+  it('each have a section, a source, words, and an id of their own', () => {
+    for (const prayer of ADDITIONAL_PRAYERS) {
+      expect(SECTIONS).toContain(prayer.section);
+      expect(prayer.source).toBeTruthy();
+      expect(prayer.paragraphs.every(Boolean)).toBe(true);
+      expect(prayer.paragraphs.join(' ')).not.toMatch(/Amen|[<>&*[\]]/);
+      // The server fails on an id that isn't a uuid.
+      expect(prayer.uuid).toMatch(
+        /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
+      );
+    }
+    const ids = new Set(ADDITIONAL_PRAYERS.map((prayer) => prayer.uuid));
+    expect(ids.size).toBe(ADDITIONAL_PRAYERS.length);
+  });
+
+  it("follow the Prayer Book's own in their section", () => {
+    const [church] = withAdditionalPrayers(
+      GROUPED_COLLECTS[0].subcategories.slice(0, 1)
+    );
+    const [first, second, ...added] = church.collects;
+    expect([first.number, second.number]).toEqual([1, 2]);
+    expect(added.map((prayer) => prayer.title)).toEqual(
+      ADDITIONAL_PRAYERS.filter((p) => p.section === 'The Church').map(
+        (p) => p.title
+      )
+    );
+    expect(added[0].attribution).toBe('A Book of Offices (1917), p. 169');
+  });
+});
+
+describe.each([
+  ['the Occasional Prayers', OccasionalPrayersPage],
+  ['the Collects', CollectsPage],
+])('the switch on the page of %s', (_, page) => {
+  const open = async () => {
+    const wrapper = mount(page, {
+      global: {
+        plugins: [
+          UiKit,
+          createStore({
+            state: { settings: {} },
+            actions: { initializeSettings: () => {} },
+          }),
+        ],
+        mocks: { $http: { get: getMock } },
+      },
+    });
+    await flushPromises();
+    return wrapper;
+  };
+
+  it('is off at first, adds the prayers, and is remembered', async () => {
+    const wrapper = await open();
+    const toggle = wrapper.get('[role="switch"]');
+    expect(toggle.attributes('aria-checked')).toBe('false');
+    expect(wrapper.text()).not.toContain(RETREAT.title);
+
+    await toggle.trigger('click');
+    await flushPromises();
+    expect(wrapper.text()).toContain(RETREAT.title);
+
+    const again = await open();
+    expect(again.text()).toContain(RETREAT.title);
+    await again.get('[role="switch"]').trigger('click');
+    expect(again.text()).not.toContain(RETREAT.title);
+  });
+});
+
+describe('in an office', () => {
+  const module = (name) => ({
+    name,
+    lines: [{ line_type: 'leader', content: name }],
+  });
+
+  it('stand with the collects of Morning and Evening Prayer', () => {
+    const modules = ['Prayers', 'Additional Collects', 'Dismissal'].map(module);
+    const office = addPrayersToOffice(modules, 'morning_prayer', [
+      'c1',
+      CANDLES.uuid,
+    ]);
+    expect(office[1].lines.map((line) => line.line_type)).toEqual([
+      'leader',
+      'heading',
+      'leader',
+      'leader',
+      'congregation',
+    ]);
+    expect(office[1].lines[1].content).toBe(CANDLES.title);
+    expect(office[2].lines).toHaveLength(1);
+    // The downloaded copy is left as it was.
+    expect(modules[1].lines).toHaveLength(1);
+  });
+
+  it('end the prayers of Midday Prayer and Compline', () => {
+    const modules = ['Prayers', 'Nunc Dimittis'].map(module);
+    const office = addPrayersToOffice(modules, 'compline', [RETREAT.uuid]);
+    expect(office[0].lines.map((line) => line.line_type)).toEqual([
+      'leader',
+      'spacer',
+      'subheading',
+      'leader',
+      'congregation',
+    ]);
+  });
+
+  it('change nothing when none is chosen', () => {
+    const modules = [module('Prayers')];
+    expect(addPrayersToOffice(modules, 'compline', ['c1'])).toBe(modules);
+    expect(addPrayersToOffice(modules, 'compline', [''])).toBe(modules);
+  });
+});
