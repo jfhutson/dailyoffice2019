@@ -11,7 +11,7 @@
   left out, and the endings that The Priest's Prayer Book shortens ("Through.",
   "Who livest.") are written out as it directs. "Amen." is added when shown. The
   prayers from the Gelasian Sacramentary and the Leofric Missal are translated
-  here from the Latin. Those whose source is "Newly written" are not from a book.
+  here from the Latin.
 
   In a prayer for another person, the words to change for that person are in
   <em>, as in the Prayer Book; otherwise the text has no markup.
@@ -991,22 +991,13 @@ export const ADDITIONAL_PRAYERS = [
     ],
   },
   {
-    uuid: '0d4f17f5-8578-52fa-893e-321c181d7ec9',
-    section: 'Those in Need',
-    title: 'For a Mother Who Longs for Another Child',
-    source: 'Newly written, from the words of Scripture',
-    paragraphs: [
-      'O Lord God, who didst give Samuel to Hannah when she prayed, and, when she had given him to thee, didst visit her again, and add to her sons and daughters: Look graciously upon thy handmaid, who giveth thee thanks for the children whom thou hast given her, and longeth for another. Grant her, if it be thy will, the desire of her heart, and increase her more and more, her and her children; and, whether thou givest or withholdest, keep her household in thy love, and her soul in thy peace; through Jesus Christ our Lord.',
-    ],
-  },
-  {
     uuid: 'fe942d97-a07e-5ae1-824c-2ba0bee8d4e9',
     section: 'Those in Need',
     title: 'For a Husband and Wife Who Desire Children',
     source:
-      'Service Book of the Holy Orthodox-Catholic Apostolic Church, tr. Isabel Hapgood, p. 297',
+      'Service Book of the Holy Orthodox-Catholic Apostolic Church, tr. Isabel Hapgood (1906), p. 297',
     paragraphs: [
-      'Remember, O Lord our God, thy servant and thy handmaid, and bless them. Grant them of the fruit of their bodies, fair children, concord of soul and of body: Exalt them like the cedars of Lebanon, like a luxuriant vine. And let them behold their children’s children, like a newly-planted olive-orchard, round about their table; that, obtaining favour in thy sight, they may shine like the stars of heaven, in thee, our God.',
+      'Remember, O Lord our God, thy servant, <em>N.</em>, and thy handmaid, <em>N.</em>, and bless them. Grant them of the fruit of their bodies, fair children, concord of soul and of body: Exalt them like the cedars of Lebanon, like a luxuriant vine. Give them seed in number like unto the full ears of grain; that, having sufficiency in all things, they may abound in every work that is good and acceptable unto thee. And let them behold their children’s children, like a newly-planted olive-orchard, round about their table; that, obtaining favour in thy sight, they may shine like the stars of heaven, in thee, our God. For unto thee are due all glory, honour and worship, to the Father, and to the Son, and to the Holy Spirit, now, and ever, and unto ages of ages.',
     ],
   },
   {
@@ -1016,24 +1007,6 @@ export const ADDITIONAL_PRAYERS = [
     source: 'The Gelasian Sacramentary (8th century), newly translated, p. 270',
     paragraphs: [
       'Almighty and everlasting God, who didst not deny a mother’s love even to the holy and ever-virgin Mary, who bore our Redeemer: Mercifully grant that thy handmaid may be a mother; through Jesus Christ our Lord.',
-    ],
-  },
-  {
-    uuid: '02b653f9-6a4b-59a7-8547-e2fb6df19d1a',
-    section: 'Family and Personal Life',
-    title: 'A Mother’s Prayer for Another Child',
-    source: 'Newly written, from the words of Scripture',
-    paragraphs: [
-      'O Lord my God, from whom cometh every child that is born: I bless thee for the children whom thou hast set about my table, thy heritage and thy gift. Thou knowest that I long for another, and my desire is not hid from thee. Let me not be unthankful for that which I have, nor ashamed to ask for more; but, as thou hast been mindful of us, so bless us still, and, if it please thee, increase us more and more. Give me patience while I wait, gladness in the children who are with me, and a heart at rest in thy good will; through Jesus Christ our Lord.',
-    ],
-  },
-  {
-    uuid: 'af2111ee-5132-563c-be4b-1955fe0db049',
-    section: 'Family and Personal Life',
-    title: 'A Prayer of Parents for Another Child',
-    source: 'Newly written, from the words of Scripture',
-    paragraphs: [
-      'O God our Father, of whom every family in heaven and earth is named: We thank thee for the children whom thou hast entrusted to us, and we ask of thee another, to love and to bring up in thy fear. If it be thy will, open thy hand and fill our desire; and if thou hast appointed otherwise, let not our longing cast a shadow upon our home, but make us content with thy gifts, tender one toward another, and faithful to those whom thou hast given us; through Jesus Christ our Lord.',
     ],
   },
   {
