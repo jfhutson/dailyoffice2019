@@ -36,6 +36,8 @@ const SECTIONS = [
   'The Church',
   'Creation',
   'The Nation',
+  'The Nation (Specific to Canada)',
+  'The Nation (Specific to the United States or Mexico)',
   'Social Order',
   'Those in Need',
   'Family and Personal Life',
