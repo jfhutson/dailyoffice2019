@@ -13,7 +13,7 @@ DESCRIPTION = "Add readings from outside Scripture to the offices. Choose any of
 SOURCES = [
     (
         "homilies",
-        "Homilies from Matins",
+        "Homilies on the Gospel",
         "Homilies",
         "After a Gospel lesson at any office, the homily by one of the Church Fathers that was read with it at Matins, "
         "from the "
@@ -22,7 +22,7 @@ SOURCES = [
     ),
     (
         "sermons",
-        "Sermons from Matins",
+        "Sermons for the Day",
         "Sermons",
         "At the end of an office, the sermon or other writing of one of the Church Fathers that was read at Matins on the "
         "Sunday, holy day or commemoration kept, from the "
@@ -79,7 +79,7 @@ SETTINGS = [
     (NAME, "Additional Readings", DESCRIPTION, OPTIONS),
     (
         "matins_sermons_office",
-        "Office for the sermons from Matins",
+        "Office for the sermon for the day",
         "",
         [MORNING, MIDDAY, EVENING, COMPLINE],
     ),
