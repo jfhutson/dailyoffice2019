@@ -294,7 +294,7 @@ describe('the additional prayers', () => {
       const prayer = ADDITIONAL_PRAYERS.find(
         ({ title }) => title === 'For a Retreat or Quiet Day'
       );
-      const words = prayer.paragraphs[0].slice(0, 40);
+      const words = prayer.contemporary[0].slice(0, 40);
       const stored = {
         additionalPrayers: on,
         extraCollects: JSON.stringify({ Compline: [prayer.uuid] }),

@@ -600,7 +600,8 @@ export default {
           modules: addPrayersToOffice(
             data.data.modules,
             office,
-            this.additionalPrayers
+            this.additionalPrayers,
+            settings.language_style
           ),
         };
         office_url = kept.url;

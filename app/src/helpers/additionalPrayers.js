@@ -24,17 +24,18 @@ export async function setShowsAdditionalPrayers(show) {
 }
 
 /** A prayer as the API gives its collects. */
-function asCollect({ uuid, title, source, paragraphs }) {
-  const text = `<p>${paragraphs.join('</p><p>')} <strong>Amen.</strong></p>`;
+function asCollect({ uuid, title, source, paragraphs, contemporary }) {
+  const html = (texts) =>
+    `<p>${texts.join('</p><p>')} <strong>Amen.</strong></p>`;
   return {
     uuid,
     number: null,
     title,
-    text,
-    traditional_text: text,
+    text: html(contemporary || paragraphs),
+    traditional_text: html(paragraphs),
     attribution: source,
-    // There is no contemporary version: Collect.vue says so.
-    traditional_only: true,
+    // Collect.vue says so.
+    traditional_only: !contemporary,
   };
 }
 
@@ -55,8 +56,11 @@ export function withAdditionalPrayers(sections) {
 // (Morning and Evening Prayer), or else at the end of the prayers.
 const PLACES = ['Additional Collects', 'Prayers'];
 
-/** An office's modules with the additional prayers among `uuids` in them. */
-export function addPrayersToOffice(modules, office, uuids) {
+/**
+ * An office's modules with the additional prayers among `uuids` in them, in
+ * the office's `languageStyle` ('traditional' or 'contemporary').
+ */
+export function addPrayersToOffice(modules, office, uuids, languageStyle) {
   const prayers = (Array.isArray(uuids) ? uuids : [])
     .map((uuid) => ADDITIONAL_PRAYERS.find((prayer) => prayer.uuid === uuid))
     .filter(Boolean);
@@ -73,7 +77,10 @@ export function addPrayersToOffice(modules, office, uuids) {
           { line_type: 'subheading', content: prayer.title },
         ]),
     // Without the italics, as the server gives its own.
-    ...prayer.paragraphs.map((text) => ({
+    ...(
+      (languageStyle !== 'traditional' && prayer.contemporary) ||
+      prayer.paragraphs
+    ).map((text) => ({
       line_type: 'leader',
       content: text.replace(/<\/?em>/g, ''),
     })),

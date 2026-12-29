@@ -381,7 +381,8 @@ async function build() {
                 item.office,
                 extraCollectsFor(item.serviceType, item.office, collects).split(
                   ','
-                )
+                ),
+                settings.language_style
               ),
             }
           : dayOffice;
