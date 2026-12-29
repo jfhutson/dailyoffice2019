@@ -6,8 +6,8 @@
   after the collects of Midday Prayer and Compline, and in the intercessions
   of Family Prayer (see OfficeLines.vue). Requested in issues #25 and #281.
 
-  The list is kept on this device only (localStorage), never sent to the
-  server. Each item has a name, an optional note, the days of the week to pray
+  The list is kept on this device (localStorage). It leaves the device only
+  for the account of a reader who signs in (helpers/syncedIntercessions.js). Each item has a name, an optional note, the days of the week to pray
   for it (none means every day), the offices to pray for it in (none means
   every office), an optional last day to pray for it (`expires`: after that
   day it leaves the office and is kept under Ended), and an optional answer:
@@ -18,6 +18,7 @@
   lasts for the page view only, and `available` is false so the page can say so.
 */
 import { reactive } from 'vue';
+import { notifyStorageChange } from '@/helpers/storage';
 
 export const STORAGE_KEY = 'myIntercessions';
 export const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -227,6 +228,20 @@ function save() {
     show: intercessions.show,
     items: intercessions.items,
   });
+  notifyStorageChange(STORAGE_KEY);
+  return intercessions.available;
+}
+
+/** The list in storage, or null if there is none. */
+export function readStoredList() {
+  const stored = read(STORAGE_KEY, null);
+  return stored && normalizeList(stored);
+}
+
+/** Puts another list in place of this one. Returns whether it was saved. */
+export function replaceList(list) {
+  Object.assign(intercessions, normalizeList(list));
+  return save();
 }
 
 export function reloadIntercessions() {

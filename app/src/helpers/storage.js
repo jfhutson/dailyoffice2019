@@ -13,6 +13,11 @@ export function onStorageChange(listener) {
   return () => listeners.delete(listener);
 }
 
+/** For settings kept outside DynamicStorage: say that one was saved. */
+export function notifyStorageChange(key) {
+  listeners.forEach((listener) => listener(key));
+}
+
 export const DynamicStorage = {
   setItem: async (key, value) => {
     // console.log("SET ITEM", key, value, typeof value);
@@ -28,7 +33,7 @@ export const DynamicStorage = {
     } catch {
       // Storage unavailable: the in-memory copy stands in.
     }
-    listeners.forEach((listener) => listener(key));
+    notifyStorageChange(key);
     return value;
   },
   getItem: async (key) => {

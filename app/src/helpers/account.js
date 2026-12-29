@@ -1,9 +1,9 @@
 /*
   The reader's account
   ====================
-  Optional sign-in with Google, so settings follow the reader to their other
-  devices. Offered on the web and in the Android app, and only when a Firebase
-  project is configured (VITE_FIREBASE_* in app/README.md).
+  Optional sign-in with Google, so settings and My intercessions follow the
+  reader to their other devices. Offered on the web and in the Android app, and
+  only when a Firebase project is configured (VITE_FIREBASE_* in app/README.md).
 
   Settings stay in DynamicStorage as always, and the app works from there. A
   sync runs when the app opens, comes back to the front or online, and shortly
@@ -16,11 +16,11 @@ import { Capacitor } from '@capacitor/core';
 import { loadDisplayPreferences } from '@/helpers/displayPreferences';
 import { DynamicStorage, onStorageChange } from '@/helpers/storage';
 import {
+  baseToKeepLocal,
   differs,
   isOfficeSetting,
   isSyncedKey,
   mergeSettings,
-  plainValues,
   readLocal,
   stampChanges,
   writeLocal,
@@ -96,10 +96,10 @@ async function stopSyncing() {
   await DynamicStorage.deleteItem(RECORD_KEY);
 }
 
-async function applyHere(values, localBefore, { quiet }) {
+async function applyHere(values, base, localBefore, { quiet }) {
   // Leave out anything the reader changed while the request was under way;
   // the next sync takes it up.
-  const localNow = await readLocal();
+  const localNow = await readLocal(base);
   const wanted = Object.fromEntries(
     Object.entries(values).filter(
       ([name]) => localNow[name] === localBefore[name]
@@ -139,7 +139,7 @@ async function syncOnce(options) {
     forgetUser();
     return;
   }
-  const local = await readLocal();
+  const local = await readLocal(record.base);
   const changed = stampChanges(
     local,
     record.base,
@@ -166,7 +166,7 @@ async function syncOnce(options) {
     toast.info('Your synced settings were deleted, so sync is off here.');
     return;
   }
-  await applyHere(result.apply, local, options);
+  await applyHere(result.apply, record.base, local, options);
   await saveRecord({ uid, base: result.base, changed: {} });
 }
 
@@ -201,7 +201,8 @@ export function syncSettings(options = {}) {
 async function syncIfChanged() {
   const record = await readRecord();
   if (!record) return;
-  const changes = stampChanges(await readLocal(), record.base, {}, 0);
+  const local = await readLocal(record.base);
+  const changes = stampChanges(local, record.base, {}, 0);
   if (Object.keys(changes).length) await syncSettings();
 }
 
@@ -284,7 +285,10 @@ export function chooseSettings(which) {
     // a change made here; with none, the account's values win.
     const base =
       which === 'device'
-        ? plainValues(await (await firebase()).readSettings(user.uid))
+        ? baseToKeepLocal(
+            await readLocal(),
+            await (await firebase()).readSettings(user.uid)
+          )
         : {};
     await startSyncing(base);
   });
