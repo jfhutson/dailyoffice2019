@@ -114,6 +114,8 @@ describe('the subcategories', () => {
     'The Church': [1, 20],
     Creation: [21, 26],
     'The Nation': [27, 33],
+    'The Nation (Specific to Canada)': [34, 36],
+    'The Nation (Specific to the United States or Mexico)': [37, 39],
     'Social Order': [40, 51],
     'Those in Need': [52, 64],
     'Family and Personal Life': [65, 82],
