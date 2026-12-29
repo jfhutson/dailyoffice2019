@@ -86,6 +86,7 @@ class FeastChoiceTests(TestCase):
             return Office(SimpleNamespace(GET=query), 2026, 12, 28)
 
     def test_the_calendars_own_feast_is_kept_by_default(self):
+        john, innocents = "John, Apostle and Evangelist", "The Holy Innocents"
         for query in ({}, {"alternates": ""}, {"alternates": "nonsense,2026-13-45,2026-12-28x"}):
             with self.subTest(query=query):
                 # Each day marks the feasts it moves, so each needs its own.
@@ -96,8 +97,9 @@ class FeastChoiceTests(TestCase):
                 self.assertEqual(
                     office.date.feast_choices,
                     [
-                        {"value": "primary", "name": "John, Apostle and Evangelist", "note": "", "selected": True},
-                        {"value": "alternate", "name": "The Holy Innocents", "note": "", "selected": False},
+                        {"value": "primary", "name": john, "rank": "HOLY_DAY", "note": "", "selected": True},
+                        # The rank it has as a holy day.
+                        {"value": "alternate", "name": innocents, "rank": "HOLY_DAY", "note": "", "selected": False},
                     ],
                 )
 
@@ -399,6 +401,9 @@ class FeastChoiceTests(TestCase):
                     date, choices = self.weekday(self.becket, season=season, picked=picked)
                     self.assertEqual((date.primary.name, self.names(date.all)), (kept[0], kept))
                     self.assertEqual(self.names(date.all_evening), kept)
+                    self.assertEqual(
+                        [choice["rank"] for choice in date.feast_choices], ["COMMEMORATION_ANGLICAN", "FERIA"]
+                    )
                     self.assertEqual(choices, [("primary", "Thomas Becket", picked != 0), ("0", "FERIA", picked == 0)])
 
     def test_one_of_several_commemorations_is_kept(self):
