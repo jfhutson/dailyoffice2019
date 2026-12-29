@@ -1,5 +1,5 @@
 import { flushPromises, mount } from '@vue/test-utils';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'vuex';
 
 import Collect from '@/components/Collect.vue';
@@ -57,7 +57,7 @@ describe('the prayers', () => {
     for (const prayer of ADDITIONAL_PRAYERS) {
       expect(SECTIONS).toContain(prayer.section);
       expect(prayer.source).toBeTruthy();
-      for (const words of [prayer.paragraphs, prayer.contemporary]) {
+      for (const words of [prayer.paragraphs, prayer.contemporary || []]) {
         expect(words.every(Boolean)).toBe(true);
         expect(words.join(' ').replace(/<\/?em>/g, '')).not.toMatch(
           /Amen|[<>&*[\]]/
@@ -72,10 +72,11 @@ describe('the prayers', () => {
     expect(ids.size).toBe(ADDITIONAL_PRAYERS.length);
   });
 
-  it('each have a contemporary version that matches the traditional', () => {
+  it('match their contemporary versions', () => {
     // The words to change for the person prayed for.
     const changeable = (words) => words.join(' ').match(/<em>.*?<\/em>/g);
     for (const { title, paragraphs, contemporary } of ADDITIONAL_PRAYERS) {
+      if (!contemporary) continue;
       expect(contemporary, title).toHaveLength(paragraphs.length);
       expect(changeable(contemporary), title).toEqual(changeable(paragraphs));
       expect(contemporary.join(' '), title).not.toMatch(
@@ -187,6 +188,34 @@ describe('a prayer', () => {
       global: { plugins: [UiKit] },
     });
     expect(wrapper.text()).toContain(words);
+  });
+});
+
+describe('a prayer without a contemporary version', () => {
+  beforeEach(() =>
+    ADDITIONAL_PRAYERS.push({ ...RETREAT, uuid: 'x', contemporary: undefined })
+  );
+  afterEach(() => ADDITIONAL_PRAYERS.pop());
+
+  it.each([
+    [false, true],
+    [true, false],
+  ])('with traditional %s, says so: %s', (traditional, says) => {
+    const [church] = withAdditionalPrayers([
+      { name: 'The Church', collects: [] },
+    ]);
+    const wrapper = mount(Collect, {
+      props: { collect: church.collects.at(-1), traditional, open: true },
+      global: { plugins: [UiKit] },
+    });
+    expect(wrapper.text()).toContain('Come ye apart');
+    expect(wrapper.text().includes('contemporary version')).toBe(says);
+  });
+
+  it('is in its traditional words in an office', () => {
+    const modules = [{ name: 'Prayers', lines: [] }];
+    const [prayers] = addPrayersToOffice(modules, 'compline', ['x']);
+    expect(prayers.lines[2].content).toContain('Come ye apart');
   });
 });
 

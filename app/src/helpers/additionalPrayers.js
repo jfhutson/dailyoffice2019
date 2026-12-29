@@ -31,9 +31,11 @@ function asCollect({ uuid, title, source, paragraphs, contemporary }) {
     uuid,
     number: null,
     title,
-    text: html(contemporary),
+    text: html(contemporary || paragraphs),
     traditional_text: html(paragraphs),
     attribution: source,
+    // Collect.vue says so.
+    traditional_only: !contemporary,
   };
 }
 
@@ -75,9 +77,9 @@ export function addPrayersToOffice(modules, office, uuids, languageStyle) {
           { line_type: 'subheading', content: prayer.title },
         ]),
     // Without the italics, as the server gives its own.
-    ...(languageStyle === 'traditional'
-      ? prayer.paragraphs
-      : prayer.contemporary
+    ...(
+      (languageStyle !== 'traditional' && prayer.contemporary) ||
+      prayer.paragraphs
     ).map((text) => ({
       line_type: 'leader',
       content: text.replace(/<\/?em>/g, ''),
