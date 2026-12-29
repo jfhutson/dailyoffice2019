@@ -2,6 +2,7 @@ package com.dailyoffice2019.app;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
+import com.dailyoffice2019.app.account.GoogleSignInPlugin;
 import com.dailyoffice2019.app.audio.NativeAudioPlugin;
 import com.dailyoffice2019.app.offline.OfflineSyncPlugin;
 import com.dailyoffice2019.app.voice.TodayWidget;
@@ -17,6 +18,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(OfflineSyncPlugin.class);
         // Shortcuts and voice assistants learn what the listener prays (voice/).
         registerPlugin(VoiceLaunchPlugin.class);
+        // Optional sign-in, to sync settings (account/).
+        registerPlugin(GoogleSignInPlugin.class);
         super.onCreate(savedInstanceState);
         // Draw behind the system bars (enforced when targeting Android 16); Capacitor's
         // SystemBars plugin passes the insets to the page as env(safe-area-inset-*).

@@ -1,9 +1,9 @@
 /*
   The reader's account
   ====================
-  Optional sign-in with Google, so settings follow the reader to their other
-  devices. Offered on the web only, and only when a Firebase project is
-  configured (VITE_FIREBASE_* in app/README.md).
+  Optional sign-in with Google, so settings and My intercessions follow the
+  reader to their other devices. Offered on the web and in the Android app, and
+  only when a Firebase project is configured (VITE_FIREBASE_* in app/README.md).
 
   Settings stay in DynamicStorage as always, and the app works from there. A
   sync runs when the app opens, comes back to the front or online, and shortly
@@ -18,11 +18,11 @@ import { loadSundayHolyDays } from '@/helpers/feastChoice';
 import { loadHours } from '@/helpers/hours';
 import { DynamicStorage, onStorageChange } from '@/helpers/storage';
 import {
+  baseToKeepLocal,
   differs,
   isOfficeSetting,
   isSyncedKey,
   mergeSettings,
-  plainValues,
   readLocal,
   stampChanges,
   writeLocal,
@@ -44,11 +44,15 @@ export const account = reactive({
 });
 
 export function accountsAvailable() {
+  const platform = Capacitor.getPlatform();
+  const canSignIn =
+    platform === 'web' ||
+    (platform === 'android' && import.meta.env.VITE_FIREBASE_GOOGLE_CLIENT_ID);
   return Boolean(
+    canSignIn &&
     import.meta.env.VITE_FIREBASE_API_KEY &&
     import.meta.env.VITE_FIREBASE_AUTH_DOMAIN &&
-    import.meta.env.VITE_FIREBASE_PROJECT_ID &&
-    !Capacitor.isNativePlatform()
+    import.meta.env.VITE_FIREBASE_PROJECT_ID
   );
 }
 
@@ -94,10 +98,10 @@ async function stopSyncing() {
   await DynamicStorage.deleteItem(RECORD_KEY);
 }
 
-async function applyHere(values, localBefore, { quiet }) {
+async function applyHere(values, base, localBefore, { quiet }) {
   // Leave out anything the reader changed while the request was under way;
   // the next sync takes it up.
-  const localNow = await readLocal();
+  const localNow = await readLocal(base);
   const wanted = Object.fromEntries(
     Object.entries(values).filter(
       ([name]) => localNow[name] === localBefore[name]
@@ -117,7 +121,8 @@ async function applyHere(values, localBefore, { quiet }) {
     office.forEach((name) => {
       settings[name.slice('settings.'.length)] = wanted[name];
     });
-    store.commit('saveSettings', settings);
+    // The action, which also tells Android Auto what to play.
+    await store.dispatch('saveSettings', settings);
   }
   account.arrivals += 1;
   if (!quiet && (office.length || names.includes('extraCollects'))) {
@@ -138,7 +143,7 @@ async function syncOnce(options) {
     forgetUser();
     return;
   }
-  const local = await readLocal();
+  const local = await readLocal(record.base);
   const changed = stampChanges(
     local,
     record.base,
@@ -165,7 +170,7 @@ async function syncOnce(options) {
     toast.info('Your synced settings were deleted, so sync is off here.');
     return;
   }
-  await applyHere(result.apply, local, options);
+  await applyHere(result.apply, record.base, local, options);
   await saveRecord({ uid, base: result.base, changed: {} });
 }
 
@@ -200,7 +205,8 @@ export function syncSettings(options = {}) {
 async function syncIfChanged() {
   const record = await readRecord();
   if (!record) return;
-  const changes = stampChanges(await readLocal(), record.base, {}, 0);
+  const local = await readLocal(record.base);
+  const changes = stampChanges(local, record.base, {}, 0);
   if (Object.keys(changes).length) await syncSettings();
 }
 
@@ -219,11 +225,21 @@ async function startSyncing(base) {
 function explain(error) {
   const code = error?.code || '';
   // The reader closed the window.
-  if (/popup-closed-by-user|cancelled-popup-request/.test(code)) return;
+  if (/popup-closed-by-user|cancelled-popup-request|^cancelled$/.test(code))
+    return;
   if (code === 'auth/popup-blocked') {
     toast.warning({
       title: 'The sign-in window was blocked',
       message: 'Allow pop-ups for this site, then try again.',
+    });
+    return;
+  }
+  // Android's sign-in window (GoogleSignInPlugin.kt) says what went wrong.
+  if (code === 'failed') {
+    toast.error({
+      title: 'Google couldn’t sign you in',
+      message: error.message,
+      duration: 0,
     });
     return;
   }
@@ -273,7 +289,10 @@ export function chooseSettings(which) {
     // a change made here; with none, the account's values win.
     const base =
       which === 'device'
-        ? plainValues(await (await firebase()).readSettings(user.uid))
+        ? baseToKeepLocal(
+            await readLocal(),
+            await (await firebase()).readSettings(user.uid)
+          )
         : {};
     await startSyncing(base);
   });

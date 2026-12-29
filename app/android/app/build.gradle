@@ -69,6 +69,10 @@ dependencies {
     implementation "androidx.media3:media3-session:$media3Version"
     // Offline downloads keep fresh in the background (app/.../offline/).
     implementation "androidx.work:work-runtime:$androidxWorkVersion"
+    // Sign in with Google, to sync settings (app/.../account/).
+    implementation "androidx.credentials:credentials:$androidxCredentialsVersion"
+    implementation "androidx.credentials:credentials-play-services-auth:$androidxCredentialsVersion"
+    implementation "com.google.android.libraries.identity.googleid:googleid:$googleIdVersion"
     // Gemini and other assistants call the app's AppFunctions on Android 16 and later (app/.../voice/).
     implementation "androidx.appfunctions:appfunctions:$appFunctionsVersion"
     ksp "androidx.appfunctions:appfunctions-compiler:$appFunctionsVersion"

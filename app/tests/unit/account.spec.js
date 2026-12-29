@@ -53,7 +53,7 @@ async function openApp() {
   const api = await import('@/helpers/firebaseAccount');
   const store = {
     state: { settings: office() },
-    commit: vi.fn((_name, settings) => {
+    dispatch: vi.fn(async (_name, settings) => {
       store.state.settings = settings;
     }),
   };
@@ -66,6 +66,7 @@ beforeEach(() => {
   vi.stubEnv('VITE_FIREBASE_AUTH_DOMAIN', 'example.firebaseapp.com');
   vi.stubEnv('VITE_FIREBASE_PROJECT_ID', 'example');
   device.clear();
+  window.localStorage.clear();
   device.set('settings', JSON.stringify({ psalter: '30' }));
   Object.assign(cloud, { docs: {}, user: null, offline: false });
   vi.clearAllMocks();
@@ -84,6 +85,20 @@ describe('account', () => {
     expect(api.currentUser).not.toHaveBeenCalled();
   });
 
+  it('is offered in the Android app with a client ID, not on iPhones', async () => {
+    const { accountsAvailable } = await openApp();
+    const { Capacitor } = await import('@capacitor/core');
+    const platform = vi.spyOn(Capacitor, 'getPlatform');
+    platform.mockReturnValue('android');
+    vi.stubEnv('VITE_FIREBASE_GOOGLE_CLIENT_ID', '');
+    expect(accountsAvailable()).toBe(false);
+    vi.stubEnv('VITE_FIREBASE_GOOGLE_CLIENT_ID', 'id');
+    expect(accountsAvailable()).toBe(true);
+    platform.mockReturnValue('ios');
+    expect(accountsAvailable()).toBe(false);
+    platform.mockRestore();
+  });
+
   it('puts this device’s settings in a new account, but not the text size', async () => {
     device.set('readingFont', 'sans');
     device.set('fontSize', '34');
@@ -93,6 +108,20 @@ describe('account', () => {
     expect(saved('settings.psalter')).toBe('30');
     expect(saved('readingFont')).toBe('sans');
     expect(saved('fontSize')).toBeUndefined();
+  });
+
+  it('says nothing when sign-in is cancelled, and why when it fails', async () => {
+    const { account, signIn, api, feedbackState } = await openApp();
+    api.signIn.mockRejectedValueOnce({ code: 'cancelled', message: '[16]' });
+    await signIn();
+    expect(feedbackState.toasts).toHaveLength(0);
+    api.signIn.mockRejectedValueOnce({
+      code: 'failed',
+      message: 'Unknown app',
+    });
+    await signIn();
+    expect(feedbackState.toasts[0].message).toBe('Unknown app');
+    expect(account).toMatchObject({ status: 'signedOut', busy: false });
   });
 
   it('asks before replacing settings, and can use the account’s', async () => {
@@ -200,5 +229,174 @@ describe('account', () => {
     await deleteAccount();
     expect(account.status).toBe('signedOut');
     expect(cloud.docs.u1).toBeUndefined();
+  });
+});
+
+describe('My intercessions', () => {
+  const list = () => import('@/helpers/intercessions');
+  const names = async () =>
+    (await list()).intercessions.items.map((item) => item.name);
+  const inAccount = (id, fields, t = 1) => ({
+    [`intercession.${id}`]: { v: fields && JSON.stringify(fields), t },
+  });
+
+  // The other device's changes, saved in the account.
+  function elsewhere(...entries) {
+    Object.assign(cloud.docs.u1, ...entries);
+  }
+
+  it('go to the account, and come back from it to another device', async () => {
+    const first = await openApp();
+    const { addIntercession } = await list();
+    const mom = addIntercession({ name: 'Mom', note: 'surgery', days: [1] });
+    addIntercession({ name: 'Our parish' });
+    await first.signIn();
+    expect(JSON.parse(saved(`intercession.${mom.id}`))).toEqual({
+      name: 'Mom',
+      note: 'surgery',
+      days: [1],
+      added: mom.added,
+    });
+
+    // A second device, never used.
+    window.localStorage.clear();
+    device.clear();
+    const second = await openApp();
+    expect(await names()).toEqual([]);
+    await second.signIn();
+    expect(second.account.status).toBe('signedIn');
+    const { intercessions } = await list();
+    expect(intercessions.items).toEqual([
+      mom,
+      expect.objectContaining({ name: 'Our parish' }),
+    ]);
+  });
+
+  it.each(['account', 'device'])(
+    'are combined when the reader keeps the settings of the %s',
+    async (which) => {
+      cloud.docs.u1 = {
+        'settings.psalter': { v: '60', t: 1 },
+        ...inAccount('there', { name: 'There' }),
+        'intercessions.order': { v: '["there"]', t: 1 },
+      };
+      const { account, signIn, chooseSettings, syncSettings } = await openApp();
+      const { addIntercession } = await list();
+      const here = addIntercession({ name: 'Here' });
+      await signIn();
+      expect(account.status).toBe('choosing');
+      await chooseSettings(which);
+      await syncSettings();
+      expect((await names()).sort()).toEqual(['Here', 'There']);
+      expect(saved(`intercession.${here.id}`)).toContain('Here');
+      expect(saved('intercession.there')).toContain('There');
+      expect(JSON.parse(saved('intercessions.order')).sort()).toEqual(
+        [here.id, 'there'].sort()
+      );
+    }
+  );
+
+  it('are not a reason to ask whose settings to keep', async () => {
+    cloud.docs.u1 = {
+      ...inAccount('there', { name: 'There' }),
+      'intercessions.order': { v: '["there"]', t: 1 },
+    };
+    const { account, signIn } = await openApp();
+    (await list()).addIntercession({ name: 'Here' });
+    await signIn();
+    expect(account.status).toBe('signedIn');
+  });
+
+  it('sync shortly after a change, and once removed stay removed', async () => {
+    const { signIn, syncSettings } = await openApp();
+    const { addIntercession, removeIntercession } = await list();
+    await signIn();
+    vi.useFakeTimers();
+    const mom = addIntercession({ name: 'Mom' });
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(saved(`intercession.${mom.id}`)).toContain('Mom');
+    removeIntercession(mom.id);
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(saved(`intercession.${mom.id}`)).toBe('');
+    vi.useRealTimers();
+    await syncSettings();
+    expect(await names()).toEqual([]);
+  });
+
+  it('take an edit, a removal and a new order from elsewhere', async () => {
+    const { signIn, syncSettings } = await openApp();
+    const { addIntercession } = await list();
+    const [a, b, c] = ['A', 'B', 'C'].map((name) => addIntercession({ name }));
+    await signIn();
+    const later = Date.now() + 1000;
+    elsewhere(
+      inAccount(a.id, { name: 'A', answered: '2026-12-29' }, later),
+      inAccount(b.id, '', later),
+      {
+        'intercessions.order': { v: JSON.stringify([c.id, a.id]), t: later },
+      }
+    );
+    await syncSettings();
+    expect(await names()).toEqual(['C', 'A']);
+    expect((await list()).intercessions.items[1].answered).toBe('2026-12-29');
+  });
+
+  it('come back, not go, when the system cleared this device’s copy', async () => {
+    const { signIn } = await openApp();
+    const mom = (await list()).addIntercession({ name: 'Mom' });
+    await signIn();
+    // Android keeps the settings elsewhere, so only the list is lost.
+    window.localStorage.clear();
+    await openApp();
+    expect(await names()).toEqual(['Mom']);
+    expect(saved(`intercession.${mom.id}`)).toContain('Mom');
+  });
+
+  it('are not taken as removed when there was no room to save them', async () => {
+    const { signIn, syncSettings, account } = await openApp();
+    (await list()).addIntercession({ name: 'Here' });
+    await signIn();
+    elsewhere(inAccount('there', { name: 'There' }));
+    const full = vi
+      .spyOn(Storage.prototype, 'setItem')
+      .mockImplementation(() => {
+        throw new Error('QuotaExceededError');
+      });
+    await syncSettings();
+    expect(account.syncFailed).toBe(true);
+    full.mockRestore();
+    await openApp();
+    expect(await names()).toEqual(['Here', 'There']);
+    expect(saved('intercession.there')).toContain('There');
+  });
+
+  it('keep a choice made here over another device’s default', async () => {
+    const { signIn } = await openApp();
+    (await list()).addIntercession({ name: 'Mom' });
+    await signIn();
+    expect(saved('intercessions.show')).toBeUndefined();
+    (await list()).setShowInOffice(false);
+    const { syncSettings } = await openApp();
+    expect(saved('intercessions.show')).toBe('false');
+    (await list()).setShowInOffice(true);
+    await syncSettings();
+    expect(saved('intercessions.show')).toBe('true');
+  });
+
+  it('take one value in the account, whatever their number', async () => {
+    const { packIntercessions, unpackIntercessions } =
+      await import('@/helpers/syncedIntercessions');
+    const values = {
+      psalter: { v: '60', t: 1 },
+      ...inAccount('a', { name: 'A' }),
+      ...inAccount('b', ''),
+      'intercessions.order': { v: '["a"]', t: 1 },
+    };
+    const packed = packIntercessions(values);
+    expect(Object.keys(packed)).toEqual(['psalter', 'myIntercessions']);
+    expect(unpackIntercessions(packed)).toEqual(values);
+    expect(packIntercessions({ psalter: values.psalter })).toEqual({
+      psalter: values.psalter,
+    });
   });
 });

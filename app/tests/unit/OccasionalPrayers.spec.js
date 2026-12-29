@@ -20,6 +20,7 @@ vi.mock('@/helpers/storage', () => ({
     getItem: vi.fn().mockResolvedValue(null),
     setItem: vi.fn().mockResolvedValue(),
   },
+  notifyStorageChange: vi.fn(),
 }));
 
 function mountWith(component, props = {}, settings = {}) {

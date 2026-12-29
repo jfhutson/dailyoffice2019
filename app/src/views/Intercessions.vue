@@ -73,8 +73,19 @@
         </p>
       </template>
       <p class="intercessions-private">
-        <UiIcon name="shield-check" /> Kept on this device only. Nothing is sent
-        to the Daily Office.
+        <template v-if="synced">
+          <UiIcon name="cloud-check" />
+          <span>Kept in your account, and on every device you sign in on.</span>
+        </template>
+        <template v-else>
+          <UiIcon name="shield-check" />
+          <span
+            >Kept on this device only. Nothing is sent to the Daily Office.
+            <router-link v-if="accountsAvailable()" to="/settings"
+              >Sign in to have it on your other devices</router-link
+            ></span
+          >
+        </template>
       </p>
     </section>
 
@@ -380,7 +391,7 @@
       </ul>
     </section>
 
-    <UiDisclosure title="Move your list to another device">
+    <UiDisclosure v-if="!synced" title="Move your list to another device">
       <div class="stack">
         <p>
           Your list is kept on this device. To use it on another, copy it here,
@@ -455,7 +466,10 @@ import {
   setShowInOffice,
   updateIntercession,
 } from '@/helpers/intercessions';
+import { account, accountsAvailable } from '@/helpers/account';
 import { confirm, toast } from '@/ui/feedback';
+
+const synced = computed(() => account.status === 'signedIn');
 
 const form = reactive({
   name: '',
@@ -536,7 +550,8 @@ function submit() {
     offices: form.offices,
   };
   if (editingId.value) {
-    updateIntercession(editingId.value, fields);
+    // It may have been removed on another device meanwhile: keep the words.
+    if (!updateIntercession(editingId.value, fields)) addIntercession(fields);
   } else {
     addIntercession(fields);
   }
@@ -570,7 +585,9 @@ function answer(item) {
 async function remove(item) {
   const ok = await confirm({
     title: `Remove ${item.name}?`,
-    message: 'This takes them off your list on this device.',
+    message: synced.value
+      ? 'This takes them off your list on all your devices.'
+      : 'This takes them off your list on this device.',
     confirmText: 'Remove',
     tone: 'danger',
   });
@@ -676,6 +693,10 @@ function importList() {
   align-items: center;
   font-size: var(--text-sm);
   color: var(--ink-soft);
+}
+
+.intercessions-private a {
+  color: var(--accent);
 }
 
 .intercession-days {
