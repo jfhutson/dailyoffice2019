@@ -1581,4 +1581,535 @@ export const ADDITIONAL_PRAYERS = [
       'Remember, O Lord, our chaplains and all those whom you have called to minister to the souls of others. Give them great gifts of holiness and love, that in your Name they may open the eyes of the blind, strengthen the weak and confirm the strong, comfort those who suffer and speak peace to the dying. Grant by your grace that in all their ministrations, in all their life and communications, they may shepherd the souls committed to their care and advance the honor of our Savior and his kingdom. In his Name we pray.',
     ],
   },
+  {
+    uuid: 'a8f3dc84-b7a0-5e14-9361-5ab6f9d03c2a',
+    section: 'Family and Personal Life',
+    title: 'For Those Considering Marriage',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 58',
+    paragraphs: [
+      'Guide, we beseech thee, O Lord, thy servants, <em>N.</em> and <em>N.</em>, who are purposing to be married, that they, choosing that condition of life in which best to glorify thee, and that companion of their married life, if they do marry, who may best help them to serve thee, may not be drawn away from thy love by any earthly ties, but may rather be bound the more closely to thyself in the ties of an earthly love which thou hast blest; through Jesus Christ our Saviour.',
+    ],
+  },
+  {
+    uuid: '1b4358b6-ebc1-5991-bf43-26319ec8e822',
+    section: 'Family and Personal Life',
+    title: 'For My Wife',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 137',
+    paragraphs: [
+      'O God, who hast ordained holy marriage as a great mystery, bless her whom thou hast ordained to be my partner in that holy estate; let nothing separate us from each other’s love, nor, above all, from thine, both here and hereafter; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'c8fe7a0f-bedc-52b1-a25d-7c223a70e64f',
+    section: 'Family and Personal Life',
+    title: 'For My Husband',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 137',
+    paragraphs: [
+      'Grant, O Lord, that nothing upon my part may hinder the good desires which thou hast put into my husband’s heart, but enable me rather to soothe him in perplexity, to cheer him in difficulty, to refresh him in weariness, and, as far as may be, to advise him in doubt; that my fellowship may be no impediment to the development within him of every Christian grace, but our united prayers may ascend acceptably before thee; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'fbb44014-cfb4-5f30-a654-57d094c99279',
+    section: 'Family and Personal Life',
+    title: 'For a Husband and Wife Who Are at Odds',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 179',
+    paragraphs: [
+      'Be merciful, O Lord, and pardon the infirmities of thy servants; draw them unto thyself in perfect love, that in thy love they may find a bond of union continually abiding; and grant that as they are united together by thy providence, they may increase in love one towards the other by thy grace, and in the exercise of self-restraint and mutual forbearance may so dwell together in peace and holiness, that their life on earth may be a foretaste of the indissoluble communion of thy glorified saints; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '4b7666c6-9f8f-5a5f-bdf4-5123c3b11728',
+    section: 'Family and Personal Life',
+    title: 'For a Husband and Wife Who Must Live Apart',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 59',
+    paragraphs: [
+      'O heavenly Father, in whose love thy creatures find a continuing bond of communion, be gracious unto thy servants, <em>N.</em> and <em>N.</em>, and grant unto them a happy reunion in the joy of that love which thou hast blest. Suffer not their outward separation to occasion any estrangement of heart, but enable them so to advance in thy love, that they may love one another with the greater purity and the deeper affection, and may finally come to dwell together in the glorified company of thine elect; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'f2eac6f4-086c-58d9-bad7-b7d94f29a0c4',
+    section: 'Family and Personal Life',
+    title: 'For Families That Are Divided',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 172',
+    paragraphs: [
+      'O God, who makest men to be of one mind in an house; Have mercy upon all who, through the frailty of nature, the distractions of the world, or the malice of the devil, are kept from that mutual love and union which befits thy children. Grant that by the sacrifice of their own will they may be enabled to keep the unity of the Spirit in the bond of peace, and losing the thought of self, may find the joy of thy divine control as the law of life to thy redeemed, so that they may walk in love one towards another upon earth, and may be made meet to be joined together in the indissoluble fellowship of thine everlasting kingdom; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'eb484ce5-7332-50d6-8dae-577bd0afbcee',
+    section: 'Family and Personal Life',
+    title: 'For Brothers and Sisters',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 73',
+    paragraphs: [
+      'O heavenly Father, strengthen me and my <em>brothers and sisters</em> in the holy bonds of thy love, by drawing us all to an increasing love of thyself, till the brotherhood which has begun upon earth shall be perfected in thy heavenly kingdom; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '6503d6f8-25b9-5f3c-864e-077cb5f6c695',
+    section: 'Family and Personal Life',
+    title: 'After a Quarrel with Brothers or Sisters',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 75–76',
+    paragraphs: [
+      'O most gracious and merciful God and Father, accept my prayer on behalf of my dear <em>brothers and sisters</em>. Pardon our coldness, bitterness, want of love, divisions, self-seeking, and ill-tempers. Convert us wholly to the love of thyself, that, being taught of thee to love one another, we may be enabled to love thee, though we see thee not, until we see thee as thou art, and love thee according to the fulness of thy manifestation. Pardon me whereinsoever I have offended. Bless <em>N.</em>, grant that we may mutually forgive, and dwell together in unity as members of one earthly family, and partakers of one heavenly hope, in the unity of the Body of thy Son Jesus Christ, our only Mediator and Advocate.',
+    ],
+  },
+  {
+    uuid: 'eb769de5-a11f-5f78-97be-8c67b9072f35',
+    section: 'Family and Personal Life',
+    title: 'For a Child Who Has Gone Astray',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 72',
+    paragraphs: [
+      'Lord, have mercy upon my child, fallen under the snares of the Wicked One; and as thou lovest <em>him</em> with a love more perfect than mine own, so restore <em>him</em> to penitence in answer to my prayer; and grant that <em>he</em>, acknowledging thee as <em>his</em> Father, may yet be acknowledged of thee, and admitted to the glory of thy children; through thine unspeakable mercy in Jesus Christ.',
+    ],
+  },
+  {
+    uuid: '06651a01-14d2-5f94-98ea-34a2aa957297',
+    section: 'Family and Personal Life',
+    title: 'For a Child Leaving Home for School',
+    source:
+      'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 205',
+    paragraphs: [
+      'O Lord God Almighty, bless, we beseech thee, with thy grace the child of this family about to leave the shadow of home, for the discipline and companionship of school. Keep <em>him</em> from all dangers of body and soul. Grant <em>him</em> perfect truth and purity in thought, word, and deed. May <em>he</em> daily grow in favour with thee and with man, and be prepared to serve thee faithfully all the days of <em>his</em> life; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'c64a1f09-aa7c-5fd7-a64c-8307ee44bb08',
+    section: 'Family and Personal Life',
+    title: 'For a Son or Daughter Beginning Work',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 72',
+    paragraphs: [
+      'O Lord, grant that my <em>son</em> may be so protected of thee in the business which <em>he</em> is about to undertake, that in all success <em>he</em> may acknowledge thee as <em>his</em> Helper, and in all failure may find thee as <em>his</em> Refuge; and teach <em>him</em> in all things earnestly to strive after the best gifts, that <em>his</em> coming years may be crowned with the fulness of thy favour in this world, and life everlasting in the world that is to come; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '97a993b0-3440-5342-9eca-89dac5338611',
+    section: 'Family and Personal Life',
+    title: 'For a Guest',
+    source: 'Walter Rauschenbusch, For God and the People (1910), pp. 41–42',
+    paragraphs: [
+      'Our Father, we rejoice in the guest who sits at meat with us, for our food is the more welcome because <em>he</em> shares it, and our home the dearer because it shelters <em>him</em>. Grant that in the happy exchange of thought and affection we may realize anew that all our gladness comes from the simple fellowship of our human kind, and that we are rich as long as we are loved.',
+    ],
+  },
+  {
+    uuid: '4e90d957-f662-5969-82ef-25e8a4ede82b',
+    section: 'Those in Need',
+    title: 'For the Homeless',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 145–146',
+    paragraphs: [
+      'O Lord Jesus Christ, who hadst not where to lay thy head, have mercy upon all those who are destitute of any earthly home. Thou hast borne their grief: pardon thou their sin. Give them the desire of industry and the opportunity of honest labour, that they may dwell peaceably upon the earth, until they come to those mansions which thou hast provided in thy Father’s house for all who will return through thyself into the way of salvation; where, with the Father and the Holy Ghost, thou livest and reignest, one God, world without end.',
+    ],
+  },
+  {
+    uuid: '5534e47c-69cb-52c3-ad17-b905046e8f72',
+    section: 'Those in Need',
+    title: 'For One Who Is Losing the Powers of the Mind',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 98–99',
+    paragraphs: [
+      'O Almighty God, who givest to all men liberally, and withdrawest thy gifts according to the wise dispensation of thy love, have mercy upon thy servant <em>N.</em>, and pour out on <em>him</em> thy grace, that <em>he</em> may give <em>himself</em> up into thy hands without reserve. May thy Holy Spirit so rule <em>his</em> heart, that <em>he</em>, abiding in thy peace, may be thankful to exercise, according to the measure of thine appointment, those faculties which thou givest <em>him</em>, and in submission to thy will may find the illumination of thy heavenly wisdom.',
+      'Whatever of earthly knowledge thou mayest withdraw from <em>his</em> mind, suffer <em>him</em> not to lose that knowledge of thee wherein our everlasting life consists. Whatever delusions may from time to time disquiet <em>his</em> outer thoughts, suffer not the deceits of the tempter to draw <em>him</em> away from the blessedness of communion with thee. Give thy holy angels charge concerning <em>him</em>, and even through the darkness compass <em>him</em> round; protect <em>him</em> evermore, and grant that, in body, soul, and spirit, <em>he</em> may in the end be presented faultless before the throne of thy Majesty; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '6a6f0d3d-8b55-53fe-ae22-f02171330aef',
+    section: 'Those in Need',
+    title: 'For One Troubled in Body and Mind',
+    source: 'The Priest’s Prayer Book (1906), p. 132',
+    paragraphs: [
+      'O Lord Jesu Christ, who in thine Agony wast sore troubled; look, we beseech thee, mercifully upon thy servant, grant unto <em>his</em> body relief from pain, and to <em>his</em> mind that peace which passeth all understanding, that <em>he</em> may rest on thee for evermore; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: '61fa5018-6693-5639-b650-b3d951667ea9',
+    section: 'Those in Need',
+    title: 'For Those Whose Suffering Is Not Understood',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 90',
+    paragraphs: [
+      'O God, forasmuch as the hearts of all men and their several needs are open unto thee, comfort, we beseech thee, with thy grace all those who, in the midst of natural suffering, are destitute of any who can sympathise with their pain. Grant that they, thus finding the insufficiency of earthly love, may seek that strength which thou art ever ready to impart, and that their relatives, beholding in them the manifest operation of thy Holy Spirit, may praise thee on their behalf, and be brought to the more perfect exercise of the due charity towards them; through Jesus Christ.',
+    ],
+  },
+  {
+    uuid: '95e7b9c4-9aea-5eff-92ee-72e8800ee563',
+    section: 'Those in Need',
+    title: 'For Those Unkindly Treated at Home',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 146–147',
+    paragraphs: [
+      'O holy God, and most loving Father, be thou the solace of all those who are suffering through others’ unkindness. Grant that they may not be driven into sin by the conduct of others, but, returning good for evil, may grow in grace, and win others to thy love; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'f356cf58-737d-5934-91c0-36addd13309b',
+    section: 'Those in Need',
+    title: 'For a Widow',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 131',
+    paragraphs: [
+      'O Lord, comfort this thy servant in the loneliness of her widowhood, even as thou didst vouchsafe to comfort the widow of Sarepta by the ministry of Elias the Prophet; and grant unto her, in chaste devotion to thyself, to put away the remembrance of former pleasures, and, meditating by day and night upon thy law, to find in thee the repose of her soul. Let her ever act with discretion and mercy, tempering beneficence with humility, dignity with openness of heart, and sobriety with kindliness of demeanour, that she may bring forth fruit sixty-fold, and serving thee as Anna the Prophetess, in fasting and prayer, with a devout mind, may be found worthy of thy glory in the great day; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'd1510baa-eeec-514c-b458-9b8fb9e145f4',
+    section: 'Those in Need',
+    title: 'For Those Who Have Lost Their Property',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 124–125',
+    paragraphs: [
+      'Almighty God, and heavenly Father, who givest and takest away according to the wisdom of thy love, grant that they who have lost the property which once was theirs upon earth, may be drawn the more earnestly to make sure of their heavenly inheritance, that being poor in spirit, they may attain thy kingdom and be partakers of thy true riches; through Jesus Christ thy Son, our Lord.',
+    ],
+  },
+  {
+    uuid: '00da6f35-c6fc-5692-b357-dd5a1eaf7c7c',
+    section: 'Those in Need',
+    title: 'For the Falsely Accused',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 143',
+    paragraphs: [
+      'O Lord Jesus Christ, who didst bear the reproach of sin, though thou hadst done nothing amiss, have mercy upon all who are falsely accused, and grant them with such meekness to bear their trouble, that they may obtain pardon for all their sins, through thy merits, in the day when thou shalt judge the secrets of all men.',
+    ],
+  },
+  {
+    uuid: '5cdc9e0c-630d-5e82-9f05-87a969626fbb',
+    section: 'Those in Need',
+    title: 'For Those Going to Law',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 147',
+    paragraphs: [
+      'Grant, O Lord, that they who are now at variance may be brought to harmony and goodwill, and seeking for themselves no more than is just, may be ready to forgive one another in love whatever earthly justice cannot set right, that they may find peace amongst themselves and reconciliation towards thee; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '114fdf9a-2f4a-5458-8222-047ce0d71280',
+    section: 'Those in Need',
+    title: 'For the Tempted',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 75',
+    paragraphs: [
+      'O good Jesu, who didst vouchsafe to be tempted as we, to overcome Satan for us and in us; teach the tempted swiftly to hold to thee; hold them, lest they fall; raise them, if they give way; cheer them, if they despond; make them to hold tighter to thee; and never let us for an instant let thee go, until thou bless us.',
+    ],
+  },
+  {
+    uuid: '5b926add-a810-57dd-9927-5c3c5c39d1ab',
+    section: 'Those in Need',
+    title: 'For Those in Doubt',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 76',
+    paragraphs: [
+      'O Lord our Light and our Salvation, banish the night of gloom and ignorance, and grant to those in doubt the illumination of truth and of knowledge: that their hope may be firmly set in thee, and the assaults of malicious foes may be brought to naught. Establish their confidence upon a rock of stone, that, surely grounded in the faith of Christ, they may be built up in love to their highest perfection.',
+    ],
+  },
+  {
+    uuid: '600ffb03-b5ae-5320-9eb8-fe45c9c73999',
+    section: 'The Church',
+    title: 'In the Vacancy of a Parish',
+    source: 'A Book of Offices (1917), p. 156',
+    paragraphs: [
+      'Almighty and everlasting God, who dost govern all things in heaven and earth; Grant, we beseech thee, of thy loving-kindness, to this thy flock a <em>Pastor</em> who shall by holiness of life, wisdom in ruling, and faithfulness in teaching, be well-pleasing unto thee, and by watchfulness and zeal promote thy glory and the salvation of souls; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'edf9c2e3-b0a0-56f3-8c25-38a62289d141',
+    section: 'The Church',
+    title: 'For Sunday School Teachers',
+    source: 'A Book of Offices and Prayers (1927), pp. 95–96',
+    paragraphs: [
+      'Most merciful God, who art the fountain of all grace, grant, we beseech thee, to the teachers in this school thy gifts of wisdom, gentleness, and patience. May they find their work a joy, and count all labour light that is undertaken out of love towards thee. Guard them from the temptation to a careless and half-hearted service. May a consciousness of the solemn responsibility which is theirs be always present with them. Bless their every word to the good of the pupils committed to their care; and may thy Holy Spirit so enforce the teaching given by them that, at the last, the reward which thou hast promised those who turn many to righteousness may be theirs. All which we ask through Jesus Christ our Saviour.',
+    ],
+  },
+  {
+    uuid: 'b96a5e26-74ac-5d14-b8d1-e3832b6bbd23',
+    section: 'The Church',
+    title: 'For Retired Clergy',
+    source: 'The Priest’s Prayer Book (1906), pp. 37–38',
+    paragraphs: [
+      'O Lord Jesu Christ, our great High Priest, eternal in the heavens, who art thyself the caller and sender of all priests who minister in thy holy Gospel on the earth; mercifully vouchsafe unto all who from any cause are withdrawn from active labour in that holy calling, that they may ever bear in mind the solemn vows that they have made unto thee; may abstain from all worldly and sinful acts, words, and deeds; and may still do thee true and laudable service in their several conditions, that they finally lose not the reward which thou hast promised to thy true and faithful servants; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: '40b2c612-c805-5f72-ad2a-2d3f4b4047da',
+    section: 'The Church',
+    title: 'For Benefactors',
+    source: 'The Priest’s Prayer Book (1906), pp. 27–28',
+    paragraphs: [
+      'Hear us, O merciful and gracious God, beseeching thee for all thy faithful who have bestowed their alms upon us: regard not our sins, but their faith, who in the faith of thy Name have given to us of their temporal goods. Thou, O God, who requitest all good works, repay them much for little, and eternal promises for earthly gifts, O Saviour of the world, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: '72d31f65-c887-5b18-b686-2a3787bd49d9',
+    section: 'The Church',
+    title: 'For Those Imprisoned for the Faith',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 143',
+    paragraphs: [
+      'O Lord, grant, we beseech thee, the gladness of home to those who are far away, to captives liberty, and the opening of the prison to them that are in bondage for thy truth, that thy people may rejoice in the freedom which thy mercy vouchsafes, both in this world and in that which is to come; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'c08e1fe5-7836-5465-ac70-2b8c097c9b60',
+    section: 'The Church',
+    title: 'For Those Who Have Fallen Away',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 150–151',
+    paragraphs: [
+      'O Almighty God, who didst have mercy upon the race of man after the forfeiture of our original righteousness; Have mercy, according to the fulness of thy long-suffering, upon those who, having been once renewed by thy compassion, are yet again fallen by their own frailty. Let thy Spirit strive within them, and the remembrance of his former inspirations excite in them such hatred of their sin, and such vengeance against those earthly lusts by which they have been carried captive, that they may no longer hesitate to obey thy divine call, but may cast themselves upon thy mercy, and returning again with penitence to the embrace of thy love, may walk in the way of thy commandments; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '16bb192e-79e4-57a4-b4ce-2828475a8b2e',
+    section: 'The Church',
+    title: 'For Those Who Do Not Believe',
+    source: 'The Priest’s Prayer Book (1906), p. 26',
+    paragraphs: [
+      'O Lord, Holy Father, Almighty and Everlasting God, we pray thee that thou wouldest make the path of thy truth and wisdom plain before those who wander uncertainly and doubtfully in the darkness of this world, that when the eyes of their hearts are opened, they may acknowledge thee One God, the Father in the Son, and the Son in the Father and the Holy Ghost, and may attain the reward of this confession in the world to come; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'd2ea41ed-f11e-5ca6-b6f3-ad563cef838f',
+    section: 'Creation',
+    title: 'For All Living Things',
+    source: 'Walter Rauschenbusch, For God and the People (1910), pp. 47–48',
+    paragraphs: [
+      'O God, enlarge within us the sense of fellowship with all the living things, our little brothers, to whom thou hast given this earth as their home in common with us. We remember with shame that in the past we have exercised the high dominion of man with ruthless cruelty, so that the voice of the Earth, which should have gone up to thee in song, has been a groan of travail. May we realize that they live, not for us alone, but for themselves and for thee, and that they love the sweetness of life even as we, and serve thee in their place better than we in ours.',
+    ],
+  },
+  {
+    uuid: 'aa973980-a73d-5668-bea3-4999683d8b99',
+    section: 'Creation',
+    title: 'In Danger of Fire',
+    source: 'Wilhelm Loehe, Seed-Grains of Prayer, pp. 333–334',
+    paragraphs: [
+      'Lord God, gracious and full of mercy, longsuffering and full of goodness and faithfulness, with heartfelt sorrow and repentance we acknowledge that in thy sight we have richly deserved the now threatening danger of fire which can easily gain mastery and destroy everything, wiping us out as were Sodom and Gomorrha, and leaving us desolate as were Adama and Zeboim. Since thou, however, desirest not our destruction, but rather that sinners repent, and turn unto thee and live, we do heartily beseech thee graciously to turn away from us this well-merited punishment for our sins, together with all destructive winds and storms; remembering thy grace and mercy in the midst of thine anger, and command and say to this threatening fire, It is enough. We ask it for the sake of thy dear Son, who has released us from thy just wrath and punishment, bearing the guilt of our sins, suffering and paying the whole price thereof. Lord, hear us. Lord, have mercy. Lord, hear and act, and withhold not, for thine own sake, O Lord our God.',
+    ],
+  },
+  {
+    uuid: '4a8fc239-0c16-5d0d-9f24-5b499c09349b',
+    section: 'Creation',
+    title: 'In a Great Storm',
+    source: 'Wilhelm Loehe, Seed-Grains of Prayer, pp. 336–337',
+    paragraphs: [
+      'Almighty God, in whose hand and power are all things which are and move and have their being, thou hast caused the winds to come forth from their secret chambers, that they rush over the land with great destruction in their wake, and we, timid creatures, fear that thou hast given power to the destructive fiend of hell to carry out thy judgments upon our manifold sins and transgressions. O tarry, Lord God of mercy and grace! For the sake of the Mediator who is interceding for us, even Jesus Christ, forgive us our transgressions and let thy grace abound over thy justice. Let the terrible howling and storming of the winds be stilled, and fill our trembling hearts with the peace of thy Holy Spirit who shall dwell in us, and keep us in childlike fear and humble thanksgiving for evermore; for thine only Son, Jesus Christ’s sake.',
+    ],
+  },
+  {
+    uuid: '56d69eb4-4577-5254-8f51-2ed08cc6021c',
+    section: 'Creation',
+    title: 'In a Thunderstorm',
+    source: 'Wilhelm Loehe, Seed-Grains of Prayer, pp. 337–338',
+    paragraphs: [
+      'Most mighty God, let all the mighty of the earth praise and worship thee, O God, for thou art Lord in the highest throne, and all are thy subjects. All things acknowledge thee as their creator, and tremble before thy divine majesty. Great mountains and the deeps fear thy wrath. The whole earth trembles. Oceans and seas flee from thy wrath.',
+      'Most merciful God, preserve us from thine anger. Make thy face to shine upon us and be gracious unto us. Protect our bodies and lives, our house and our home from the threatenings of the storm, from its fiery flashings, from its thunders and from every destruction. Save also the fruits of the field from hail and tempest, from waters and from every harm. Holy Lord, save us from an evil death. May God, the Father who permitted his Son to suffer the pains of the cross in my stead, keep me. Jesus of Nazareth, King of the Jews, preserve me. Holy Ghost, who hast set me apart by thy baptism and the sign of the sacred cross, defend my soul that no evil befall me.',
+    ],
+  },
+  {
+    uuid: '21839c81-0e0d-5ffb-9b53-12c2400f6853',
+    section: 'Social Order',
+    title: 'For Immigrants and Refugees',
+    source: 'Walter Rauschenbusch, For God and the People (1910), pp. 59–60',
+    paragraphs: [
+      'O thou great Champion of the outcast and the weak, we remember before thee the people of other nations who are coming to our land, seeking bread, a home, and a future. May we look with thy compassion upon those who have been drained and stunted by the poverty and oppression of centuries. In a nation dedicated to liberty may they not find the old oppression and a fiercer greed. May they never find that the arm of the law is but the arm of the strong. Help our whole people henceforth to keep in leash the cunning that would devour the simple. May they feel here the pure air of freedom and face the morning radiance of a joyous hope.',
+    ],
+  },
+  {
+    uuid: '18049b8e-d45d-5884-9367-913caf4a278c',
+    section: 'Social Order',
+    title: 'For Schoolchildren',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 133',
+    paragraphs: [
+      'O Lord Jesus Christ, who wast subject to thine earthly superiors as a boy upon the earth; Have mercy upon all who are now at school, and prepare them for the work to which thou art purposing to call them. Grant that the temptations of youth may not destroy the hopes of their mature life. Make them humble and loving, teachable and diligent. Deliver them from all irreverence and hardness of heart; from anger and intemperance; from impurity, whether of mind or body; from dishonesty and falsehood; from sloth and fastidiousness; and from covetousness and discontent. Give them grace to set a bridle upon their fleshly desires, that they may be kept free from the bitterness of indulged sin, and serving thee in this world, may receive in the world to come the blessings of the pure in heart, beholding thee with a perfect contemplation in the glory of the Father.',
+    ],
+  },
+  {
+    uuid: 'd712f623-0842-5ef9-b331-97cf044ca231',
+    section: 'Social Order',
+    title: 'For Those on Holiday',
+    source:
+      'A Chain of Prayer Across the Ages, ed. Selina Fitzherbert Fox (1913), p. 205',
+    paragraphs: [
+      'O Lord, be with those who at this season will be taking needful rest and change from daily toil. Let thy presence brighten their holiday. May sin have no power to spoil enjoyment, and grant to them on their return renewed strength in body and mind for life’s daily duties; for the sake of Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'e0ebeb84-773e-5045-a5be-c9285132f159',
+    section: 'Social Order',
+    title: 'For Those for Whom We Work',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), p. 77',
+    paragraphs: [
+      'Grant, O Lord, that those for whom I work in the way of the world may be united with me in the way of truth, by a mutual remembrance in prayer to the furtherance of our common salvation; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '56074d6b-e2e3-5a83-9455-7e5d1d7f5666',
+    section: 'Personal Devotion',
+    title: 'For Firmness in the Truth',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'O almighty God, who hast instructed thy holy Church with the heavenly doctrine of thy Evangelist Saint Mark: Give us grace, that, being not like children carried away with every blast of vain doctrine, we may be established in the truth of thy holy Gospel; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'b3f96c01-2fed-5bf9-b149-51ab983a3517',
+    section: 'Personal Devotion',
+    title: 'For Readiness to Follow Christ',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'Grant, O merciful God, that as thine holy Apostle Saint James, leaving his father and all that he had, without delay was obedient unto the calling of thy Son Jesus Christ, and followed him; so we, forsaking all worldly and carnal affections, may be evermore ready to follow thy holy commandments; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '73e75e32-8df8-5391-bc2e-8bcae1f20209',
+    section: 'Personal Devotion',
+    title: 'Against Worldly and Carnal Lusts',
+    source: 'The Book of Common Prayer (1662)',
+    paragraphs: [
+      'Almighty God, who madest thy blessed Son to be circumcised, and obedient to the law for man: Grant us the true circumcision of the Spirit; that, our hearts, and all our members, being mortified from all worldly and carnal lusts, we may in all things obey thy blessed will; through the same thy Son Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'ac78ad28-4d01-55cd-826c-0b5f761d4a02',
+    section: 'Personal Devotion',
+    title: 'For Patience Under Injury',
+    source: 'The Primer (1553), p. 470',
+    paragraphs: [
+      'When thou livedst in this world, O Lord Christ, thou shewedst thyself a mere mirror of perfect patience, suffering quietly not only the spiteful words, but also cruel deeds of thy most cruel enemies, forgiving them and praying for them, which most tyrantlike handled thee. Give me grace, O most meek and loving Lamb of God, to follow this thy patience, quietly to bear the slanderous words of mine adversaries, patiently to suffer the cruel deeds of mine enemies, to forgive them, to pray for them, yea, to do good for them, and by no means to go about once to avenge myself, but rather give place unto wrath, seeing that vengeance is thine, and thou wilt reward; seeing also that thou helpest them to their right that suffer wrong; that I thus patiently suffering all evils may afterward reign with thee in glory.',
+    ],
+  },
+  {
+    uuid: '2e8e5296-8fd8-5f7d-8ce8-10609b2ea5f7',
+    section: 'Personal Devotion',
+    title: 'For a Forgiving Spirit',
+    source: 'R. M. Benson, A Manual of Intercessory Prayer (1889), pp. 175–176',
+    paragraphs: [
+      'O Almighty and merciful God, bring home to all of our consciences so true a sense of sin, that knowing ourselves to have no claim upon thy consideration, we may always accept the wrongs done to us by our fellow-creatures as part of the discipline of thy just providence; and to those who are tempted by an unforgiving spirit show thy mercy, that, being transformed by the power of thy love, they may be approved of thee in the day when thy justice shall be manifested; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'c4f35ca8-6ee4-5f42-920a-cea7eab786a3',
+    section: 'Personal Devotion',
+    title: 'For Those Whom I Have Injured',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 319',
+    paragraphs: [
+      'O Lord God Almighty and all-merciful, cleanse those whom I have defiled, heal those whom I have wounded, strengthen those whom I have enfeebled, set right those whom I have misled, recall to thyself those whom I have alienated from thee. I pray thee save these sinners, save all sinners, and amongst all sinners save me the sinner, for Jesus’ sake, the Friend of sinners.',
+    ],
+  },
+  {
+    uuid: 'f73a219e-653a-5f9f-8ed9-fde94f5501ad',
+    section: 'Personal Devotion',
+    title: 'For Those Who Have Done Me Good',
+    source: 'Sursum Corda: A Handbook of Intercession and Thanksgiving, p. 319',
+    paragraphs: [
+      'O Lord Jesus, who knowest them that are thine when thou rewardest thy servants the prophets, remember, I beseech thee, for good, those who have taught me, rebuked me, counselled me, guided me: and in that day show them mercy.',
+      'When thou rewardest the Saints, remember, I beseech thee, for good, those who have surrounded me with holy influences, borne with me, forgiven me, sacrificed themselves for me, loved me: and in that day show them mercy.',
+      'When thou rewardest the great that fear thy name, remember, I beseech thee, for good, those who have been my patterns of any virtue or grace, of repentance, acknowledgement of offences, begging of pardon, obedience, patience, perseverance: and in that day show them mercy.',
+      'When thou rewardest the small that fear thy name, remember, I beseech thee, for good, ignorant disciples, halting followers, weak cross-bearers, the kneelers on feeble knees, the faint believers who faint not utterly: and in that day show them mercy.',
+      'Nor forget any, nor forget me: but in that day show us mercy.',
+    ],
+  },
+  {
+    uuid: 'e6604a6d-9b0b-5b20-beda-d8d7afe2557e',
+    section: 'Personal Devotion',
+    title: 'For Purity',
+    source: 'A Book of Offices and Prayers (1927), p. 145',
+    paragraphs: [
+      'O God, who art of purer eyes than to behold iniquity; Mercifully grant unto us such a sense of sin that we may receive cleansing, and such cleansing that we may be made pure in heart, and may see thee for evermore; through our Saviour Jesus Christ.',
+    ],
+  },
+  {
+    uuid: 'a04b4263-fc27-5c97-a3e7-8280d9ca7b01',
+    section: 'Personal Devotion',
+    title: 'Against Sloth',
+    source: 'The Priest’s Prayer Book (1906), p. 132',
+    paragraphs: [
+      'O Lord Jesu Christ, who hast said, My Father worketh hitherto, and I work; grant us, we beseech thee, such zeal in thy service, that we may never be weary in well doing, but may labour steadfastly unto the end; through thy mercy, who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+    ],
+  },
+  {
+    uuid: 'e3cc6ae6-54f1-5f15-966f-cf2fd22e8bbf',
+    section: 'Personal Devotion',
+    title: 'For Temperance',
+    source: 'The Book of Common Worship (1906), p. 147',
+    paragraphs: [
+      'Almighty God, gracious Father of men and angels, who openest thine hand and fillest all things with plenty; Teach us to use the gifts of thy providence soberly and temperately, that our temptations may not be too strong for us, nor our affections sensual and unholy. Grant, O Lord, that the blessings which thou givest us may neither minister to sin nor to sickness, but to health and holiness and thanksgiving; that in the strength of thy provision we may faithfully and diligently serve thee, may worthily feast at thy Table here, and be accounted worthy to sit down at thy Table hereafter; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: '4c99f6ea-46cc-51b7-b9d7-b72bbb419195',
+    section: 'Personal Devotion',
+    title: 'When Growing Old',
+    source: 'A Book of Offices and Prayers (1927), p. 165',
+    paragraphs: [
+      'O God our heavenly Father, whose gift is length of days; Help us to make the noblest use of mind and body in our advancing years. According to our strength apportion thou our work. As thou hast pardoned our transgressions, sift the ingatherings of our memory that evil may grow dim and good may shine forth clearly. We bless thee for thy gifts, and especially for thy presence and the love of friends in heaven and earth. Grant us new ties of friendship, new opportunities of service, joy in the growth and happiness of children, sympathy with those who bear the burdens of the world, clear thought and quiet faith.',
+      'Teach us to bear infirmities with cheerful patience. Keep us from narrow pride in out-grown ways, blind eyes that will not see the good of change, impatient judgments of the methods and experiments of others. Let thy peace rule our spirits through all the trial of our waning powers. Take from us all fear of death, and all despair or undue love of life, that with glad hearts at rest in thee we may await thy will concerning us; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'dc8ba13c-59c3-5944-bca3-6cf24f06fc97',
+    section: 'Personal Devotion',
+    title: 'At the Beginning of a Year',
+    source: 'Samuel Johnson, Prayers and Meditations, p. 101',
+    paragraphs: [
+      'Almighty God, merciful Father, who hast permitted me to see the beginning of another year, grant that the time which thou shalt yet afford me may be spent to thy glory, and the salvation of my own soul. Strengthen all good resolutions, and take not from me thy Holy Spirit, but have mercy upon me, and shed thy blessing both on my soul and body, for the sake of Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'dd71a211-bd22-5c90-9c07-acd2eff73da4',
+    section: 'Personal Devotion',
+    title: 'For the Choice of a Calling',
+    source: 'A Treasury of Devotion, ed. T. T. Carter, p. 33',
+    paragraphs: [
+      'O Jesus, eternal Wisdom, and most mighty Counsellor, grant me the light of thy Holy Spirit, that I may know what thou wouldest have me do; I offer myself entirely to thee, do with me what seemeth good in thy sight: not my will but thine be done. Correct whatsoever thou seest amiss in me, strengthen my weak resolutions, restrain my wayward desires: remove all hindrances to the fulfilment of thy will, and give me grace so to follow the leadings of thy providence, that my life may be spent to thy honour and glory, in whatsoever way it pleases thee; who livest and reignest God for ever and ever.',
+    ],
+  },
+  {
+    uuid: '482faba8-c366-5dc5-8ba7-8fafbd0c2bbe',
+    section: 'Family and Personal Life (Throughout the Day)',
+    title: 'Before Beginning a Work',
+    source: 'A Treasury of Devotion, ed. T. T. Carter, p. 32',
+    paragraphs: [
+      'O God, who knowest that we are not sufficient of ourselves to think anything as of ourselves, but that all our sufficiency is of thee, assist us with thy grace in this work which we are about to undertake, direct us in it by thy wisdom, support us by thy power, that, doing our duty diligently, we may bring it to a good end, so that it may be profitable to our souls, and tend to the greater glory of thy Name; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'f1e333e1-936e-59f3-84f9-4017b5adeb20',
+    section: 'Family and Personal Life (Throughout the Day)',
+    title: 'Before Teaching',
+    source: 'A Treasury of Devotion, ed. T. T. Carter, p. 33',
+    paragraphs: [
+      'O ineffable Creator, my Lord, and my God, who art the true Fountain and one essential Principle of light and wisdom, deign to shed the brightness of thy light on the darkness of my understanding. O thou, who madest eloquent the tongues of the speechless, instruct my tongue and pour forth on my lips the grace of thy blessing. Grant to me readiness and acuteness in understanding what I am about to teach, and power, clearness, and ease in expressing it. Give me, I pray thee, the help of thy grace, that I may please thee in this that I would do for thy honour and glory; through Jesus Christ our Lord.',
+    ],
+  },
+  {
+    uuid: 'dec9fa67-e3f4-5974-a4e0-966e5af3b033',
+    section: 'Family and Personal Life (Throughout the Day)',
+    title: 'Before a Journey',
+    source: 'A Treasury of Devotion, ed. T. T. Carter, p. 32',
+    paragraphs: [
+      'O God, who didst cause the children of Israel to pass with dry feet through the midst of the sea, and who, by the guidance of a star, didst show to the three Wise Men the way that led to thyself: grant to us, we beseech thee, a prosperous journey and a peaceful time; that, accompanied by thy holy Angels, we may arrive safely at the place whither we are going, and finally, through thy mercy, enter the haven of eternal rest.',
+    ],
+  },
+  {
+    uuid: 'c4868073-5cb2-54f1-933a-65b5dbc27805',
+    section: 'Thanksgivings',
+    title: 'For a Prayer Granted',
+    source: 'The Book of Common Worship (1906), p. 142',
+    paragraphs: [
+      'Our heavenly Father, who hast mercifully inclined thine ear unto our supplications, and granted our heart’s desire; Let this new proof and token of thy favour, we beseech thee, more closely bind our hearts to thee in grateful love; that the blessing which thou hast bestowed may never be turned from the good purpose of thy giving; that the lives to which thou hast been gracious may be consecrated to thy glory; and that our thankfulness may not be in word only, but in deed and in truth; through our Lord Jesus Christ.',
+    ],
+  },
+  {
+    uuid: 'c7658a5a-7fc9-50c1-9c54-121328f04f03',
+    section: 'Thanksgivings',
+    title: 'For a Family Reunion',
+    source: 'Walter Rauschenbusch, For God and the People (1910), p. 41',
+    paragraphs: [
+      'O Lord, our hearts are full of gratitude and praise, for after the long days of separation thou hast brought us together again to look into the dear faces and read their love as of old. As the happy memories of the years when we were young together rise up to cheer us, may we feel anew how closely our lives were wrought into one another in their early making, and what a treasure we have had in our home. Whatever new friendships we may form, grant that the old loves may abide to the end and grow ever sweeter with the ripening years.',
+    ],
+  },
+  {
+    uuid: '510df9ef-ebbe-51e8-bd8f-d27682f72fe0',
+    section: 'Thanksgivings',
+    title: 'For Our Mothers',
+    source: 'Walter Rauschenbusch, For God and the People (1910), p. 85',
+    paragraphs: [
+      'O God, we offer thee praise and benediction for the sweet ministries of motherhood in human life. We bless thee for our own dear mothers who built up our lives by theirs; who bore us in travail and loved us the more for the pain we gave; who nourished us at their breast and hushed us to sleep in the warm security of their arms. We thank thee for their tireless love, for their voiceless prayers, for the agony with which they followed us through our sins and won us back, for the Christly power of sacrifice and redemption in mother-love. We pray thee to forgive us if in thoughtless selfishness we have taken their love as our due without giving the tenderness which they craved as their sole reward. And if the great treasure of a mother’s life is still spared to us, may we do for her feebleness what she did for ours.',
+    ],
+  },
+  {
+    uuid: '44557fe2-6343-5107-8602-d79aef7647c9',
+    section: 'Thanksgivings',
+    title: 'For Victory over a Bad Habit',
+    source: 'Samuel McComb, A Book of Prayers (1912), pp. 215–216',
+    paragraphs: [
+      'O thou, who proclaimest liberty to the captives, and the opening of the prisons to them that are bound; we rejoice that thou hast brought the soul of this thy servant out of prison that <em>he</em> might praise thy Name. Thou didst inspire <em>him</em> with pure desires. Thou didst rouse <em>him</em> again and again from despair and didst sustain <em>him</em> in the fight for freedom. And now we bless thee that thou hast crowned <em>his</em> efforts with success. Abide with <em>him</em> and in <em>him</em> that henceforth <em>he</em> may bear the fruits of good living. So fill <em>him</em> with love and holiness, with courage and trust, that through all the coming days temptation will lose its power. Let the dead past bury its dead. Go with <em>him</em> into the new world of joy and peace and health. Inspire <em>him</em> with the resolve to do something for thy sake, to tell another imprisoned soul what great things thou hast done that, if it please thee, <em>he</em> may have a double joy. Hear our thanksgiving and bless us through Jesus Christ, our Lord.',
+    ],
+  },
 ];
