@@ -370,6 +370,8 @@ class FeastChoiceTests(TestCase):
         self.assertEqual(self.names(tuesday.all), ["The Holy Innocents", "FERIA"])
         self.assertEqual(self.names(wednesday.all), ["FERIA", "Thomas Becket"])
         self.assertEqual(self.becket.observance_note, "may be transferred from December 29th, the Holy Innocents")
+        self.assertEqual(self.names(tuesday.gave_way), ["Thomas Becket"])
+        self.assertFalse(hasattr(tuesday.gave_way[0], "observance_note"))
 
     def test_a_commemoration_is_not_moved_in_advent_or_lent(self):
         for season, next_season in ("Advent", "Advent"), ("Lent", "Lent"), ("Season After Pentecost", "Advent"):

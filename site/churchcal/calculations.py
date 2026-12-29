@@ -645,7 +645,9 @@ class ChurchYear(object):
         for index, day in enumerate(days):
             if day.kept.rank.name not in feasts:
                 continue
-            moved = day.gave_way = [feast for feast in day.optional if is_commemoration(feast)]
+            moved = [feast for feast in day.optional if is_commemoration(feast)]
+            # As they are here, before a note says that they were moved.
+            day.gave_way = [own_copy(feast) for feast in moved]
             target = next((d for d in days[index + 1 :] if d.kept.rank.name not in (*feasts, "SUNDAY")), None)
             if not moved or not target or target.primary.rank.name == "PRIVILEGED_OBSERVANCE":
                 day.commemoration = None
