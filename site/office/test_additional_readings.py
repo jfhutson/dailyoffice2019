@@ -258,6 +258,13 @@ class OfficeTests(SimpleTestCase):
 
 
 class HomilyTests(SimpleTestCase):
+    # What a scanned text leaves behind: "IIL" for "III.", "11 70" for "1170", "His.enemies", "body. thy", a stray letter
+    # that was the mark of a note, and "Come" where the book has "Some" with a large initial.
+    SCANNING_SLIPS = (
+        r"\b[IVXLC]*I[Ll1]\b|\b\d\d \d\d\b|[a-z][.;:!?,][A-Za-z]|[,;:][,;:.]| [,;:.!?]|[a-z]{3}(?<!Chron)\. [a-z]"
+        r"|(?<![\w’'.])[b-hj-np-z](?![\w’'.])|\bSt [A-Z]|^Come (?!unto Me)"
+    )
+
     def test_a_homily_starts_in_the_lesson(self):
         self.assertEqual(readings.homily_on_lesson("Luke 21:20-28", 2026)["citation"], "Luke 21:25-33")
         # One wholly within the lesson comes first.
@@ -280,6 +287,7 @@ class HomilyTests(SimpleTestCase):
                 for paragraph in reading["paragraphs"]:
                     self.assertRegex(paragraph, r"^[A-Z“(].*[.?!”)]$")
                     self.assertNotRegex(paragraph, r"[\[\]<>{}@&~_\ufffd]|  ")
+                    self.assertNotRegex(paragraph, self.SCANNING_SLIPS)
 
 
 class SermonTests(SimpleTestCase):
