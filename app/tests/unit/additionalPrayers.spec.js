@@ -8,7 +8,13 @@ import {
   withAdditionalPrayers,
 } from '@/helpers/additionalPrayers';
 import { ADDITIONAL_PRAYERS } from '@/helpers/additionalPrayersData';
+import {
+  bySubcategory,
+  inSubcategories,
+  OTHER_PRAYERS,
+} from '@/helpers/prayerSubcategories';
 import UiKit from '@/ui';
+import CollectsSubcategory from '@/components/CollectsSubcategory.vue';
 import CollectsPage from '@/views/CollectsNew.vue';
 import OccasionalPrayersPage from '@/views/OccasionalPrayers.vue';
 import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
@@ -86,19 +92,138 @@ describe('the prayers', () => {
   });
 
   it("follow the Prayer Book's own in their section", () => {
+    const [creation] = withAdditionalPrayers([
+      { name: 'Creation', collects: [{ number: 21 }, { number: 22 }] },
+    ]);
+    const [first, second, ...added] = creation.collects;
+    expect([first.number, second.number]).toEqual([21, 22]);
+    const expected = ADDITIONAL_PRAYERS.filter((p) => p.section === 'Creation');
+    expect(added.map((prayer) => prayer.title)).toEqual(
+      expected.map((p) => p.title)
+    );
+    expect(added[0].attribution).toBe(expected[0].source);
+  });
+});
+
+describe('the subcategories', () => {
+  // The first and last number of each section in the Prayer Book.
+  const NUMBERS = {
+    'The Church': [1, 20],
+    Creation: [21, 26],
+    'The Nation': [27, 33],
+    'Social Order': [40, 51],
+    'Those in Need': [52, 64],
+    'Family and Personal Life': [65, 82],
+    'Family and Personal Life (Throughout the Day)': [83, 86],
+    'Personal Devotion': [87, 96],
+    'At Times of Prayer and Worship': [97, 108],
+    'Death, the Departed, and the Communion of Saints': [109, 115],
+    Thanksgivings: [116, 125],
+  };
+
+  it.each(SECTIONS)('take in every prayer once, if over 20: %s', (name) => {
+    const [first, last] = NUMBERS[name];
+    const collects = Array.from({ length: last - first + 1 }, (_, index) => ({
+      uuid: `bcp-${first + index}`,
+      number: first + index,
+    }));
+    const [section] = withAdditionalPrayers([{ name, collects }]);
+    const ids = section.collects.map((prayer) => prayer.uuid);
+    const added = ADDITIONAL_PRAYERS.filter((p) => p.section === name);
+    expect([...ids].sort()).toEqual(
+      [...collects, ...added].map((prayer) => prayer.uuid).sort()
+    );
+
+    const groups = bySubcategory(section.collects);
+    if (ids.length <= 20) {
+      expect(groups.map((group) => group.name)).toEqual(['']);
+      return;
+    }
+    expect(groups.length).toBeGreaterThan(1);
+    for (const group of groups) {
+      expect(group.name).toBeTruthy();
+      expect(group.name).not.toBe(OTHER_PRAYERS);
+      expect(group.collects.length).toBeLessThanOrEqual(12);
+      // The Prayer Book's own come first, in its order.
+      const numbers = group.collects.map((prayer) => prayer.number || 999);
+      expect(numbers).toEqual([...numbers].sort((a, b) => a - b));
+    }
+  });
+
+  it('put a prayer that is not listed at the end', () => {
+    const [last] = inSubcategories('The Church', [
+      { title: 'New' },
+      { number: 1 },
+    ]).slice(-1);
+    expect(last).toEqual({ title: 'New', subcategory: OTHER_PRAYERS });
+  });
+
+  describe('on the page', () => {
     const [church] = withAdditionalPrayers(
       GROUPED_COLLECTS[0].subcategories.slice(0, 1)
     );
-    const [first, second, ...added] = church.collects;
-    expect([first.number, second.number]).toEqual([1, 2]);
-    expect(added.map((prayer) => prayer.title)).toEqual(
-      ADDITIONAL_PRAYERS.filter((p) => p.section === 'The Church').map(
-        (p) => p.title
-      )
-    );
-    expect(added[0].attribution).toBe('A Book of Offices (1917), p. 169');
+    const show = (props) =>
+      mount(CollectsSubcategory, {
+        props: { subcategory: church, ...props },
+        global: { plugins: [UiKit] },
+      });
+    const parts = (wrapper) =>
+      wrapper.findAll('details.collects-group__part').map((part) => ({
+        title: part.get('.ui-disclosure__title').text(),
+        meta: part.get('.ui-disclosure__meta').text(),
+        open: part.element.open,
+      }));
+
+    it('are folded, with their counts and the chosen ones', () => {
+      const wrapper = show({ extraCollects: { compline: [RETREAT.uuid] } });
+      const shown = parts(wrapper);
+      expect(shown).toHaveLength(5);
+      expect(shown.some((part) => part.open)).toBe(false);
+      expect(shown[0]).toMatchObject({
+        title: 'The Whole Church and Its Unity',
+        meta: '3',
+      });
+      expect(shown[1]).toMatchObject({
+        title: 'The Congregation',
+        meta: '1 chosen · 4',
+      });
+    });
+
+    it('open for a search and for the chosen prayers', async () => {
+      const wrapper = show();
+      await wrapper.setProps({ searching: true });
+      expect(parts(wrapper).every((part) => part.open)).toBe(true);
+      await wrapper.setProps({ searching: false });
+      expect(parts(wrapper).some((part) => part.open)).toBe(false);
+
+      wrapper.vm.showOnlySelected([RETREAT.uuid]);
+      await flushPromises();
+      const open = parts(wrapper).filter((part) => part.open);
+      expect(open.map((part) => part.title)).toEqual(['The Congregation']);
+    });
+
+    it('open and fold with the whole section', async () => {
+      const wrapper = show();
+      const [expand, collapse] = wrapper.findAll('.collects-group__tool');
+      expect(collapse.element.disabled).toBe(true);
+      await expand.trigger('click');
+      expect(parts(wrapper).every((part) => part.open)).toBe(true);
+      expect(expand.element.disabled).toBe(true);
+      await collapse.trigger('click');
+      expect(parts(wrapper).some((part) => part.open)).toBe(false);
+    });
+
+    it('are not there without the additional prayers', () => {
+      const [section] = GROUPED_COLLECTS[0].subcategories;
+      const wrapper = show({ subcategory: section });
+      expect(parts(wrapper)).toEqual([]);
+      expect(wrapper.findAll('.collect')).toHaveLength(2);
+    });
   });
 });
+
+const byUuid = ({ collects }, uuid) =>
+  collects.find((collect) => collect.uuid === uuid);
 
 describe.each([
   ['the Occasional Prayers', OccasionalPrayersPage],
@@ -184,7 +309,7 @@ describe('a prayer', () => {
       { name: 'The Church', collects: [] },
     ]);
     const wrapper = mount(Collect, {
-      props: { collect: church.collects[0], traditional, open: true },
+      props: { collect: byUuid(church, RETREAT.uuid), traditional, open: true },
       global: { plugins: [UiKit] },
     });
     expect(wrapper.text()).toContain(words);
@@ -208,7 +333,7 @@ describe('a prayer without a contemporary version', () => {
       { name: 'The Church', collects: [] },
     ]);
     const wrapper = mount(Collect, {
-      props: { collect: church.collects.at(-1), traditional, open: true },
+      props: { collect: byUuid(church, 'x'), traditional, open: true },
       global: { plugins: [UiKit] },
     });
     expect(wrapper.text()).toContain('Come ye apart');

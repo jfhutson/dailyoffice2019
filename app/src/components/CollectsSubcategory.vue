@@ -38,16 +38,24 @@
     </div>
 
     <div class="collects-group__list">
-      <Collect
-        v-for="collect in subcategory.collects"
-        :key="collect.uuid"
-        :collect="collect"
-        :traditional="traditional"
-        :extra-collects="extraCollects"
-        :open="openedItems.includes(collect.uuid)"
-        @update:open="setOpen(collect.uuid, $event)"
-        @extra-collects-changed="emit('extraCollectsChanged')"
-      />
+      <component
+        :is="group.name ? UiDisclosure : 'div'"
+        v-for="group in groups"
+        :key="group.name"
+        v-bind="group.name ? disclosure(group) : {}"
+        class="collects-group__part"
+      >
+        <Collect
+          v-for="collect in group.collects"
+          :key="collect.uuid"
+          :collect="collect"
+          :traditional="traditional"
+          :extra-collects="extraCollects"
+          :open="openedItems.includes(collect.uuid)"
+          @update:open="setOpen(collect.uuid, $event)"
+          @extra-collects-changed="emit('extraCollectsChanged')"
+        />
+      </component>
     </div>
   </UiDisclosure>
 </template>
@@ -55,10 +63,14 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import Collect from '@/components/Collect.vue';
+import { bySubcategory } from '@/helpers/prayerSubcategories';
+import UiDisclosure from '@/ui/UiDisclosure.vue';
 
 /*
   One subcategory of collects ("Advent", "The Church"…), folded by default.
   The parent drives it through expandAll / collapseAll / showOnlySelected.
+  A long one may have divisions of its own (helpers/prayerSubcategories.js),
+  which fold in the same way.
 */
 const props = defineProps({
   subcategory: { type: Object, required: true },
@@ -72,46 +84,85 @@ const emit = defineEmits(['extraCollectsChanged']);
 const groupOpen = ref(false);
 const openedItems = ref([]);
 
+// The divisions, or one without a name when there are none.
+const groups = computed(() => bySubcategory(props.subcategory.collects));
+const groupNames = computed(() =>
+  groups.value.map((group) => group.name).filter(Boolean)
+);
+const openedGroups = ref(props.searching ? groupNames.value : []);
+
 watch(
   () => props.searching,
   (searching) => {
     groupOpen.value = searching;
+    openedGroups.value = searching ? groupNames.value : [];
   }
 );
-
-const chosenCount = computed(() => {
-  const chosen = new Set(
-    Object.values(props.extraCollects || {}).flatMap((uuids) =>
-      Array.isArray(uuids) ? uuids : []
-    )
-  );
-  return props.subcategory.collects.filter((c) => chosen.has(c.uuid)).length;
+// Another search can bring other divisions.
+watch(groupNames, (names) => {
+  if (props.searching) openedGroups.value = names;
 });
 
-const disableShowAll = computed(
-  () => openedItems.value.length === props.subcategory.collects.length
+const chosen = computed(
+  () =>
+    new Set(
+      Object.values(props.extraCollects || {}).flatMap((uuids) =>
+        Array.isArray(uuids) ? uuids : []
+      )
+    )
 );
-const disableHideAll = computed(() => openedItems.value.length === 0);
+const countChosen = (collects) =>
+  collects.filter((c) => chosen.value.has(c.uuid)).length;
+const chosenCount = computed(() => countChosen(props.subcategory.collects));
+
+const disableShowAll = computed(
+  () =>
+    openedItems.value.length === props.subcategory.collects.length &&
+    openedGroups.value.length === groupNames.value.length
+);
+const disableHideAll = computed(
+  () => openedItems.value.length === 0 && openedGroups.value.length === 0
+);
 
 function setOpen(uuid, value) {
   const without = openedItems.value.filter((id) => id !== uuid);
   openedItems.value = value ? [...without, uuid] : without;
 }
 
+function disclosure({ name, collects }) {
+  const count = countChosen(collects);
+  return {
+    title: name,
+    meta: `${count ? `${count} chosen · ` : ''}${collects.length}`,
+    metaTone: 'neutral',
+    open: openedGroups.value.includes(name),
+    'onUpdate:open': (open) => {
+      const without = openedGroups.value.filter((other) => other !== name);
+      openedGroups.value = open ? [...without, name] : without;
+    },
+  };
+}
+
 function expandAll() {
   groupOpen.value = true;
+  openedGroups.value = groupNames.value;
   openedItems.value = props.subcategory.collects.map((c) => c.uuid);
 }
 
 // closeGroup: also fold the subcategory itself (the page-level "Collapse all").
 function collapseAll(closeGroup = true) {
   openedItems.value = [];
+  openedGroups.value = [];
   if (closeGroup) groupOpen.value = false;
 }
 
 function showOnlySelected(checkList) {
   const uuids = props.subcategory.collects.map((c) => c.uuid);
   openedItems.value = checkList.filter((uuid) => uuids.includes(uuid));
+  openedGroups.value = groups.value
+    .filter(({ collects }) => collects.some((c) => checkList.includes(c.uuid)))
+    .map((group) => group.name)
+    .filter(Boolean);
   groupOpen.value = openedItems.value.length > 0;
 }
 
@@ -166,6 +217,16 @@ defineExpose({ expandAll, collapseAll, showOnlySelected });
   text-underline-offset: 0.18em;
 }
 
+/* A division of a long group stands between the group and its collects. */
+.collects-group__part.ui-disclosure > :deep(.ui-disclosure__summary) {
+  font-size: var(--text-md);
+  font-style: italic;
+}
+
+.collects-group__part.ui-disclosure > :deep(.ui-disclosure__body) {
+  padding: 0 0 var(--space-3) var(--space-4);
+}
+
 /* The collects sit indented under their group, separated by hairlines. */
 .collects-group__list {
   border-top: 1px solid var(--rule);
@@ -177,7 +238,9 @@ defineExpose({ expandAll, collapseAll, showOnlySelected });
   }
 }
 
-.collects-group__list > :last-child {
+.collects-group__list > :last-child,
+.collects-group__part > :last-child,
+.collects-group__part > :deep(.ui-disclosure__body) > :last-child {
   border-bottom: 0;
 }
 </style>
