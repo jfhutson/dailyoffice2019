@@ -2,6 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'vuex';
 
+import Collect from '@/components/Collect.vue';
 import {
   addPrayersToOffice,
   withAdditionalPrayers,
@@ -57,7 +58,9 @@ describe('the prayers', () => {
       expect(SECTIONS).toContain(prayer.section);
       expect(prayer.source).toBeTruthy();
       expect(prayer.paragraphs.every(Boolean)).toBe(true);
-      expect(prayer.paragraphs.join(' ')).not.toMatch(/Amen|[<>&*[\]]/);
+      expect(prayer.paragraphs.join(' ').replace(/<\/?em>/g, '')).not.toMatch(
+        /Amen|[<>&*[\]]/
+      );
       // The server fails on an id that isn't a uuid.
       expect(prayer.uuid).toMatch(
         /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
@@ -120,6 +123,23 @@ describe.each([
   });
 });
 
+describe('a prayer', () => {
+  it.each([
+    [false, true],
+    [true, false],
+  ])('in traditional %s, says so: %s', (traditional, says) => {
+    const [church] = withAdditionalPrayers([
+      { name: 'The Church', collects: [] },
+    ]);
+    const wrapper = mount(Collect, {
+      props: { collect: church.collects[0], traditional, open: true },
+      global: { plugins: [UiKit] },
+    });
+    expect(wrapper.text()).toContain('Come ye apart');
+    expect(wrapper.text().includes('contemporary version')).toBe(says);
+  });
+});
+
 describe('in an office', () => {
   const module = (name) => ({
     name,
@@ -155,6 +175,17 @@ describe('in an office', () => {
       'leader',
       'congregation',
     ]);
+  });
+
+  it('have no italics there', () => {
+    const accident = ADDITIONAL_PRAYERS.find(
+      (prayer) => prayer.title === 'After an Accident'
+    );
+    expect(accident.paragraphs[0]).toContain('that <em>he</em>, calling');
+    const [prayers] = addPrayersToOffice([module('Prayers')], 'compline', [
+      accident.uuid,
+    ]);
+    expect(prayers.lines[3].content).toContain('that he, calling');
   });
 
   it('change nothing when none is chosen', () => {

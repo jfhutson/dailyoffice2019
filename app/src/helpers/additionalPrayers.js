@@ -33,6 +33,8 @@ function asCollect({ uuid, title, source, paragraphs }) {
     text,
     traditional_text: text,
     attribution: source,
+    // There is no contemporary version: Collect.vue says so.
+    traditional_only: true,
   };
 }
 
@@ -70,7 +72,11 @@ export function addPrayersToOffice(modules, office, uuids) {
           { line_type: 'spacer', content: '' },
           { line_type: 'subheading', content: prayer.title },
         ]),
-    ...prayer.paragraphs.map((content) => ({ line_type: 'leader', content })),
+    // Without the italics, as the server gives its own.
+    ...prayer.paragraphs.map((text) => ({
+      line_type: 'leader',
+      content: text.replace(/<\/?em>/g, ''),
+    })),
     { line_type: 'congregation', content: 'Amen.' },
   ]);
   const at = names.lastIndexOf(place);

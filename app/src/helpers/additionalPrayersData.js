@@ -11,6 +11,9 @@
   left out, and the endings that The Priest's Prayer Book shortens ("Through.",
   "Who livest.") are written out as it directs. "Amen." is added when shown.
 
+  In a prayer for another person, the words to change for that person are in
+  <em>, as in the Prayer Book; otherwise the text has no markup.
+
   Never change a uuid: readers' choices for the offices are stored with it.
 */
 export const ADDITIONAL_PRAYERS = [
@@ -137,7 +140,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'After an Accident',
     source: 'The Priest’s Prayer Book (1906), p. 70',
     paragraphs: [
-      'O Lord Jesu Christ, who didst stretch out thine hand to save thine Apostle, Saint Peter, when sinking in the water; mercifully grant thy help unto this thy servant whom thou hast suffered to fall into affliction, and vouchsafe that he, calling upon thee in faith, may be restored by thy loving-kindness; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+      'O Lord Jesu Christ, who didst stretch out thine hand to save thine Apostle, Saint Peter, when sinking in the water; mercifully grant thy help unto this thy servant whom thou hast suffered to fall into affliction, and vouchsafe that <em>he</em>, calling upon thee in faith, may be restored by thy loving-kindness; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
   },
   {
@@ -146,7 +149,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'After an Attempted Suicide',
     source: 'The Priest’s Prayer Book (1906), p. 78',
     paragraphs: [
-      'O Almighty God, who givest us our life in this world that we may prepare for the life to come; have pity, we beseech thee, upon this thy servant, who would rashly have thrown away thy gift, and as thou hast in mercy defeated his designs, so do thou grant unto him time and grace for repentance; through Jesus Christ our Lord.',
+      'O Almighty God, who givest us our life in this world that we may prepare for the life to come; have pity, we beseech thee, upon this thy servant, who would rashly have thrown away thy gift, and as thou hast in mercy defeated <em>his</em> designs, so do thou grant unto <em>him</em> time and grace for repentance; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -164,7 +167,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'For the Deaf',
     source: 'The Priest’s Prayer Book (1906), p. 137',
     paragraphs: [
-      'O Lord Jesu Christ, who at the intercession of thy disciples didst heal one that was deaf, and had an impediment in his speech; graciously hearken unto our prayers in behalf of this thy servant, and so open his ears unto discipline that he may in all things be ready to fulfil thy holy commandments; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
+      'O Lord Jesu Christ, who at the intercession of thy disciples didst heal one that was deaf, and had an impediment in his speech; graciously hearken unto our prayers in behalf of this thy servant, and so open <em>his</em> ears unto discipline that <em>he</em> may in all things be ready to fulfil thy holy commandments; who livest and reignest with the Father and the Holy Ghost, one God, world without end.',
     ],
   },
   {
@@ -298,7 +301,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'Before Making a Will',
     source: 'The Priest’s Prayer Book (1906), p. 91',
     paragraphs: [
-      'O Lord, whose loving-kindness is everlasting, and whose justice is infinite; mercifully grant thy Holy Spirit unto thy servant, that he may be a faithful steward of that which thou hast committed unto his charge, so as not to wrong any to whom he is bound by kindred or duty, and that showing compassion unto thy poor, he may obtain thy mercy; through Jesus Christ our Lord.',
+      'O Lord, whose loving-kindness is everlasting, and whose justice is infinite; mercifully grant thy Holy Spirit unto thy servant, that <em>he</em> may be a faithful steward of that which thou hast committed unto <em>his</em> charge, so as not to wrong any to whom <em>he</em> is bound by kindred or duty, and that showing compassion unto thy poor, <em>he</em> may obtain thy mercy; through Jesus Christ our Lord.',
     ],
   },
   {
@@ -326,7 +329,7 @@ export const ADDITIONAL_PRAYERS = [
     title: 'When Sleepless',
     source: 'The Priest’s Prayer Book (1906), p. 138',
     paragraphs: [
-      'O Lord God Almighty, whom Angels praise without ceasing day or night, and who hast framed the stars, that faint not in their watches; grant unto thy servant that, in the watches of the night his soul may be so stayed on thee, that he may continually praise and bless thy holy Name; through Jesus Christ our Lord.',
+      'O Lord God Almighty, whom Angels praise without ceasing day or night, and who hast framed the stars, that faint not in their watches; grant unto thy servant that, in the watches of the night <em>his</em> soul may be so stayed on thee, that <em>he</em> may continually praise and bless thy holy Name; through Jesus Christ our Lord.',
     ],
   },
   {
