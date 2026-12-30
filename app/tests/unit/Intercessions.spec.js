@@ -1,11 +1,23 @@
 // @vitest-environment jsdom
 
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import MyIntercessions from '@/components/MyIntercessions.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import ShareSettings from '@/components/ShareSettings.vue';
+import {
+  ACNA_CYCLE_PRAYER,
+  ACNA_CYCLE_URL,
+  acnaCycleEnds,
+  acnaCycleFor,
+} from '@/helpers/acnaCycle';
+import {
+  DIOCESES,
+  dioceseCycleEnds,
+  dioceseCycleFor,
+  findDiocese,
+} from '@/helpers/dioceseCycles';
 import {
   STORAGE_KEY,
   addIntercession,
@@ -23,6 +35,8 @@ import {
   reloadIntercessions,
   removeIntercession,
   restoreIntercession,
+  setAcnaCycle,
+  setDioceseCycle,
   setShowInOffice,
   updateIntercession,
 } from '@/helpers/intercessions';
@@ -658,6 +672,210 @@ describe('sharing settings', () => {
     expect(wrapper.text()).toContain(NOTE);
     expect(wrapper.get('input').element.value).not.toMatch(/Mom|surgery/);
     panels.share = false;
+  });
+});
+
+describe('the ACNA Cycle of Prayer', () => {
+  // The setting is offered only until the cycle ends, so fix today's date.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(MONDAY);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('keeps each entry from its Sunday to the Saturday after', () => {
+    const sunday = acnaCycleFor(new Date(2026, 11, 13));
+    expect(sunday).toContain(
+      'Cycle of Prayer today, we pray for the Anglican Province of Papua New Guinea: for'
+    );
+    expect(acnaCycleFor(new Date(2026, 11, 19, 23, 59))).toBe(
+      sunday.replace('today', 'this week')
+    );
+    expect(acnaCycleFor(new Date(2026, 11, 20))).toContain(
+      'the Diocese of All Saints'
+    );
+    // A week that crosses into the new year.
+    expect(acnaCycleFor(new Date(2027, 0, 2))).toContain(
+      'Global Anglican Future Conference'
+    );
+  });
+
+  it('covers every day of the published cycle, and none outside it', () => {
+    expect(acnaCycleFor(new Date(2026, 7, 15))).toBeNull();
+    const end = acnaCycleEnds();
+    expect(dayKey(end)).toBe('2027-09-04');
+    for (
+      let day = new Date(2026, 7, 16);
+      day <= end;
+      day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1)
+    ) {
+      expect(acnaCycleFor(day), dayKey(day)).toBeTruthy();
+    }
+    expect(acnaCycleFor(new Date(2027, 8, 5))).toBeNull();
+  });
+
+  it('is off until chosen, then comes before the list and is remembered', async () => {
+    addIntercession({ name: 'Mom' });
+    const wrapper = mountWith(MyIntercessions, { date: MONDAY });
+    expect(wrapper.text()).not.toContain('ACNA');
+
+    setAcnaCycle(true);
+    reloadIntercessions();
+    await flushPromises();
+    const text = wrapper.text();
+    expect(text).toContain('Papua New Guinea');
+    expect(text.indexOf(ACNA_CYCLE_PRAYER)).toBeGreaterThan(-1);
+    expect(text.indexOf(ACNA_CYCLE_PRAYER)).toBeLessThan(
+      text.indexOf('My intercessions')
+    );
+  });
+
+  it('shows without the list when the list is turned off', () => {
+    setAcnaCycle(true);
+    setShowInOffice(false);
+    const wrapper = mountWith(MyIntercessions, { date: MONDAY });
+    expect(wrapper.text()).toContain('Papua New Guinea');
+    expect(wrapper.text()).not.toContain('My intercessions');
+  });
+
+  it('is turned on from the list page', async () => {
+    const wrapper = mountWith(IntercessionsPage);
+    expect(wrapper.text()).toContain('runs to September 4, 2027');
+    await wrapper
+      .get('[aria-label="Show the ACNA Cycle of Prayer before them"]')
+      .trigger('click');
+    expect(intercessions.acnaCycle).toBe(true);
+    expect(wrapper.find(`a[href="${ACNA_CYCLE_URL}"]`).exists()).toBe(true);
+  });
+
+  it('is offered through its last day, and not after', () => {
+    vi.setSystemTime(new Date(2027, 8, 4, 23, 59));
+    expect(mountWith(IntercessionsPage).text()).toContain('ACNA');
+
+    vi.setSystemTime(new Date(2027, 8, 5));
+    setAcnaCycle(true);
+    const page = mountWith(IntercessionsPage);
+    expect(page.text()).not.toContain('ACNA');
+    expect(page.text()).not.toContain('Cycle of Prayer');
+    expect(page.text()).toContain('Show my intercessions in the offices');
+    // Turned on earlier, it leaves the office too.
+    const office = mountWith(MyIntercessions, { date: new Date() });
+    expect(office.text()).not.toContain('ACNA');
+  });
+});
+
+describe('a diocesan cycle of prayer', () => {
+  // Dioceses are offered only until their cycles end, so fix today's date.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(MONDAY);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it.each(DIOCESES.map((d) => [d.name, d]))(
+    'has an entry for every day of the published cycle: %s',
+    (name, diocese) => {
+      const [year, month, first] = Object.keys(diocese.entries)[0]
+        .split('-')
+        .map(Number);
+      const start = new Date(year, month - 1, first);
+      if (diocese.every === 'week') expect(start.getDay()).toBe(0);
+      const at = (n) => new Date(year, month - 1, first + n);
+      const bidding = (day) => dioceseCycleFor(diocese.key, day)?.bidding;
+      expect(bidding(at(-1))).toBeUndefined();
+      const end = dioceseCycleEnds(diocese);
+      let days = 0;
+      for (; at(days) <= end; days += 1) {
+        expect(bidding(at(days)), dayKey(at(days))).toBeTruthy();
+      }
+      expect(bidding(at(days))).toBeUndefined();
+      // No entry is left over on a date that is never looked up.
+      expect(Object.keys(diocese.entries)).toHaveLength(
+        diocese.every === 'week' ? days / 7 : days
+      );
+    }
+  );
+
+  it('keeps a weekly entry to the Saturday, and a daily one for its day', () => {
+    const on = (key, ...date) =>
+      dioceseCycleFor(key, new Date(...date)).bidding;
+    expect(on('pittsburgh', 2027, 0, 3)).toBe(
+      'In our diocesan Cycle of Prayer today, we pray for Abundant Grace Church, West Hills.'
+    );
+    expect(on('pittsburgh', 2027, 0, 9, 23, 59)).toBe(
+      'In our diocesan Cycle of Prayer this week, we pray for Abundant Grace Church, West Hills.'
+    );
+    expect(on('fort-worth', 2027, 0, 1)).toContain('today, we pray for St. L');
+    expect(on('fort-worth', 2027, 0, 2)).toContain('today, we pray for St. C');
+  });
+
+  it('is off until chosen, then comes between the ACNA cycle and the list', async () => {
+    addIntercession({ name: 'Mom' });
+    const wrapper = mountWith(MyIntercessions, { date: MONDAY });
+    expect(wrapper.text()).not.toContain('diocesan');
+
+    setAcnaCycle(true);
+    setDioceseCycle('mid-atlantic');
+    reloadIntercessions();
+    await flushPromises();
+    const text = wrapper.text();
+    expect(text).toContain('Diocese of the Mid-Atlantic Cycle of Prayer');
+    expect(text).toContain('Christ the King, Alexandria, Virginia');
+    expect(text).toContain('Bless our Bishop Chris, and other clergy');
+    const places = [
+      ACNA_CYCLE_PRAYER,
+      'In our diocesan Cycle of Prayer',
+      'My intercessions',
+    ].map((part) => text.indexOf(part));
+    expect(places[0]).toBeGreaterThan(-1);
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+  });
+
+  it('is chosen on the list page, and turned off there', async () => {
+    const wrapper = mountWith(IntercessionsPage);
+    const select = wrapper.get('#diocese-cycle');
+    expect(select.element.value).toBe('');
+    await select.setValue('pittsburgh');
+    expect(intercessions.dioceseCycle).toBe('pittsburgh');
+    expect(wrapper.text()).toContain('runs to January 1, 2028');
+    const { source } = findDiocese('pittsburgh');
+    expect(wrapper.find(`a[href="${source}"]`).exists()).toBe(true);
+    await select.setValue('');
+    expect(intercessions.dioceseCycle).toBe('');
+  });
+
+  it('is offered while current; a chosen one stays, to say it has ended', async () => {
+    vi.setSystemTime(new Date(2027, 1, 1)); // the day after Fort Worth's ends
+    const wrapper = mountWith(IntercessionsPage);
+    const names = () => wrapper.get('#diocese-cycle').text();
+    expect(names()).toContain('Pittsburgh');
+    expect(names()).not.toContain('Fort Worth');
+
+    setDioceseCycle('fort-worth');
+    await flushPromises();
+    expect(names()).toContain('Fort Worth');
+    expect(wrapper.text()).toContain('It ended on January 31, 2027');
+    const office = mountWith(MyIntercessions, { date: new Date() });
+    expect(office.text()).not.toContain('Fort Worth');
+
+    // With every cycle over and none chosen, there is nothing to offer.
+    setDioceseCycle('');
+    vi.setSystemTime(new Date(2028, 0, 2));
+    expect(mountWith(IntercessionsPage).find('#diocese-cycle').exists()).toBe(
+      false
+    );
+  });
+
+  it('ignores a diocese it does not know', () => {
+    setDioceseCycle('nowhere');
+    expect(dioceseCycleFor('nowhere', MONDAY)).toBeNull();
+    expect(
+      mountWith(IntercessionsPage).get('#diocese-cycle').element.value
+    ).toBe('');
   });
 });
 
