@@ -44,6 +44,7 @@ CONTEMPORARY_SETTINGS = {
     "language_style_for_our_father": "traditional",
     "national_holidays": "all",
     "suffrages": "rotating",
+    "commemoration_collects": "all",
     "collects": "rotating",
     "mp_great_litany": "mp_litany_w_f_s",
     "commemoration_info": "full_hagiography",
