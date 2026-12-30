@@ -1747,21 +1747,19 @@ describe('the Occasional Prayers in the e-book', () => {
   const monday = { ...MP, date: new Date(2026, 11, 21) };
   const sections = occasionalPrayers(GROUPED_COLLECTS);
 
-  it('are linked where prayers are offered, above my intercessions', () => {
+  it('are linked from the words of the rubric, above my intercessions', () => {
     const page = officePage(monday, FAMILY_MIDDAY, 'en', {
       occasionalPrayers: true,
       intercessions: [{ id: 'a', name: 'Anna', days: [], offices: [] }],
     });
-    const link = parseXhtml(page.xhtml).querySelector(
-      '.occasional-prayers-link'
-    );
-    expect(link.querySelector('a').getAttribute('href')).toBe(
-      'occasional-prayers.xhtml'
-    );
-    expect(link.previousElementSibling.textContent).toBe(
+    const link = parseXhtml(page.xhtml).querySelector('.rubric a');
+    expect(link.getAttribute('href')).toBe('occasional-prayers.xhtml');
+    expect(link.textContent).toBe('Prayers');
+    const rubric = link.parentElement;
+    expect(rubric.textContent).toBe(
       'Prayers may be offered for ourselves and others.'
     );
-    expect(link.nextElementSibling.getAttribute('class')).toBe(
+    expect(rubric.nextElementSibling.getAttribute('class')).toBe(
       'my-intercessions'
     );
   });
@@ -1770,7 +1768,7 @@ describe('the Occasional Prayers in the e-book', () => {
     const links = (options) =>
       parseXhtml(
         officePage(monday, FAMILY_MIDDAY, 'en', options).xhtml
-      ).querySelectorAll('.occasional-prayers-link, .my-intercessions');
+      ).querySelectorAll('.rubric a, .my-intercessions');
     expect(links({ occasionalPrayers: true })).toHaveLength(1);
     expect(links({})).toHaveLength(0);
   });

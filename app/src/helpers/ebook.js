@@ -55,6 +55,7 @@ import { readingFaceCss } from '@/helpers/ebookFonts';
 import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
 import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessionsPlace } from '@/helpers/intercessions';
+import { linkedRubric } from '@/helpers/occasionalPrayers';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
 const XML_NS = 'http://www.w3.org/XML/1998/namespace';
@@ -941,18 +942,18 @@ export function appendLines(
     // The reader's own intercessions due in this office (see
     // helpers/intercessions.js), set where the office page shows them.
     myIntercessions = [],
-    // Link to the Occasional Prayers at the back of the book, above them.
+    // Link the rubrics that allow other prayers to the Occasional Prayers at
+    // the back of the book.
     occasionalPrayers = false,
     // The cycles of prayer to pray above the list (cyclesFor).
     cycles = [],
   } = {}
 ) {
   const place =
-    occasionalPrayers || cycles.length || myIntercessions.length
+    cycles.length || myIntercessions.length
       ? intercessionsPlace(modules)
       : { module: -1, line: -1 };
   const appendIntercessions = () => {
-    if (occasionalPrayers) appendOccasionalPrayersLink(doc, body);
     cycles.forEach((cycle) => appendCycle(doc, body, cycle));
     if (myIntercessions.length) {
       appendMyIntercessions(doc, body, myIntercessions);
@@ -1019,7 +1020,7 @@ export function appendLines(
           break;
         }
         case 'rubric':
-          into.append(el(doc, 'p', { className: 'rubric', text: content }));
+          into.append(rubricNode(doc, content, occasionalPrayers));
           break;
         case 'spacer':
           into.append(el(doc, 'div', { className: 'spacer' }));
@@ -1090,13 +1091,16 @@ export function appendLines(
   return [...used];
 }
 
-// The offices and the Occasional Prayers are in the same folder.
-function appendOccasionalPrayersLink(doc, body) {
-  const p = el(doc, 'p', { className: 'occasional-prayers-link' });
-  const link = el(doc, 'a', { text: OCCASIONAL_PRAYERS });
+// A rubric, with its words for other prayers linked as OfficeRubric.vue has
+// them. The offices and the Occasional Prayers are in the same folder.
+function rubricNode(doc, content, occasionalPrayers) {
+  const linked = occasionalPrayers ? linkedRubric(content) : null;
+  if (!linked) return el(doc, 'p', { className: 'rubric', text: content });
+  const p = el(doc, 'p', { className: 'rubric' });
+  const link = el(doc, 'a', { text: linked.link });
   link.setAttribute('href', OCCASIONAL_PRAYERS_FILE);
-  p.append(link);
-  body.append(p);
+  p.append(linked.before, link, linked.after);
+  return p;
 }
 
 /*
@@ -1662,7 +1666,6 @@ p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
 .my-intercessions .start, .my-intercessions li { page-break-inside: avoid; }
 .my-intercessions .name { font-weight: bold; }
 .my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
-p.occasional-prayers-link { margin: 0.6em 0; }
 .prayer-sections { list-style-type: none; margin: 0 0 1.5em; padding: 0; }
 .prayer-sections li { margin: 0 0 0.4em; }
 .prayer-sections ul { list-style-type: none; margin: 0.3em 0 0.6em; padding: 0 0 0 1.5em; font-size: 0.9em; }
