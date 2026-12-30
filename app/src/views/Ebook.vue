@@ -148,6 +148,7 @@ import { withLectionary1979 } from '@/helpers/lectionary1979Fallback';
 import { withHistoricLectionaries } from '@/helpers/historicLectionariesFallback';
 import { withKjvParagraphs } from '@/helpers/kjvParagraphsFallback';
 import { withDailyExamen } from '@/helpers/dailyExamenFallback';
+import { markSelectedPrayers } from '@/helpers/officeIntercessions';
 import { withOtherIntercessions } from '@/helpers/otherIntercessionsFallback';
 import { withAelfricCustomary } from '@/helpers/aelfricCustomaryFallback';
 import { withAdditionalReadings } from '@/helpers/additionalReadingsFallback';
@@ -373,19 +374,25 @@ async function build() {
           await keepFeasts(await withEucharistLessons(live, context), context),
           context
         );
-        const data = morePrayers
-          ? {
-              ...dayOffice,
-              modules: addPrayersToOffice(
-                dayOffice?.modules,
-                item.office,
-                extraCollectsFor(item.serviceType, item.office, collects).split(
-                  ','
-                ),
-                settings.language_style
-              ),
-            }
-          : dayOffice;
+        const added = extraCollectsFor(
+          item.serviceType,
+          item.office,
+          collects
+        ).split(',');
+        const marked = markSelectedPrayers(
+          dayOffice?.modules,
+          item.office,
+          added
+        );
+        const data = {
+          ...dayOffice,
+          modules: addPrayersToOffice(
+            marked,
+            item.office,
+            morePrayers ? added : [],
+            settings.language_style
+          ),
+        };
         const lectionaryContext = {
           office: item.serviceType === 'office' ? item.office : null,
           date: item.date,

@@ -99,8 +99,10 @@ export function addPrayersToOffice(modules, office, uuids, languageStyle) {
     ).map(leaderLine),
     { line_type: 'congregation', content: 'Amen.' },
   ]);
+  // helpers/officeIntercessions.js moves them to the intercessions.
+  const added = lines.map((line) => ({ ...line, selected: true }));
   const at = names.lastIndexOf(place);
   return modules.map((module, index) =>
-    index === at ? { ...module, lines: [...module.lines, ...lines] } : module
+    index === at ? { ...module, lines: [...module.lines, ...added] } : module
   );
 }

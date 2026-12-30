@@ -8,10 +8,11 @@
     >
       <template #after-line="{ module: moduleIndex, line: index }">
         <MyIntercessions
-          v-if="intercessionsFollow(moduleIndex, index)"
+          v-for="part in intercessionsAfter(moduleIndex, index)"
+          :key="part"
+          :part="part"
           :date="intercessionsDate"
           :office="intercessionsOffice"
-          :rubric="intercessionsRubric"
         />
         <OfficeHymn
           v-if="hymnFollows(moduleIndex, index)"
@@ -36,10 +37,11 @@
             :woodcut="module.woodcuts.has(index)"
           />
           <MyIntercessions
-            v-if="intercessionsFollow(moduleIndex, index)"
+            v-for="part in intercessionsAfter(moduleIndex, index)"
+            :key="part"
+            :part="part"
             :date="intercessionsDate"
             :office="intercessionsOffice"
-            :rubric="intercessionsRubric"
           />
           <OfficeHymn
             v-if="hymnFollows(moduleIndex, index)"
@@ -48,10 +50,11 @@
           />
         </div>
         <MyIntercessions
-          v-if="intercessionsFollow(moduleIndex, -1)"
+          v-for="part in intercessionsAfter(moduleIndex, -1)"
+          :key="part"
+          :part="part"
           :date="intercessionsDate"
           :office="intercessionsOffice"
-          :rubric="intercessionsRubric"
         />
         <OfficeHymn
           v-if="hymnFollows(moduleIndex, -1)"
@@ -82,8 +85,7 @@ import { role } from '@/chant/settings';
 import { toast } from '@/ui/feedback';
 import { notifyOnce } from '@/helpers/errorReporting';
 import { displayState } from '@/helpers/displayPreferences';
-import { intercessionsPlace } from '@/helpers/intercessions';
-import { otherPrayersRubric } from '@/helpers/occasionalPrayers';
+import { arrangeIntercessions } from '@/helpers/officeIntercessions';
 import {
   keepRoomBesideInitials,
   officeDropCapLines,
@@ -152,16 +154,15 @@ const props = defineProps({
   readingSources: { type: Boolean, default: false },
 });
 
-// Where the reader's intercessions go (see intercessionsPlace).
-const intercessionsWhere = computed(() => intercessionsPlace(props.modules));
-const intercessionsAt = computed(() => intercessionsWhere.value.module);
-const intercessionsLine = computed(() => intercessionsWhere.value.line);
-const intercessionsRubric = computed(() =>
-  otherPrayersRubric(props.modules, intercessionsWhere.value)
+// The office with its intercessions in order, and where the reader's go.
+const arranged = computed(() =>
+  props.intercessionsDate
+    ? arrangeIntercessions(props.modules)
+    : { modules: props.modules, module: -1 }
 );
 
 const moduleHeaded = (heading) =>
-  props.modules.findIndex((module) => headingOf(module) === heading);
+  arranged.value.modules.findIndex((module) => headingOf(module) === heading);
 
 const hymnPlaceFor = computed(() => {
   const place = (props.hymnFor && hymnPlace(props.hymnFor.office)) || {};
@@ -190,7 +191,9 @@ const NO_DROP_CAPS = new Set();
 
 // TEST SITE ONLY (see helpers/dropCapFallback.js): where the server sends no
 // drop-cap marks, find the openings in the app.
-const guessDropCaps = computed(() => serverMarksNoDropCaps(props.modules));
+const guessDropCaps = computed(() =>
+  serverMarksNoDropCaps(arranged.value.modules)
+);
 function withGuesses(opening, lines, name) {
   if (!guessDropCaps.value) return opening;
   return new Set([...opening, ...guessedDropCapLines(lines, name)]);
@@ -207,7 +210,7 @@ const shownModules = computed(() => {
   const style = displayState.initialStyle;
   const markPictures =
     style === 'black' ? markEngravedInitials : markPrayerInitials;
-  const shown = props.modules.map((module) => {
+  const shown = arranged.value.modules.map((module) => {
     const spoken = markIncipits(
       markCrossLines(
         module.lines
@@ -254,13 +257,14 @@ const shownModules = computed(() => {
 // it ends the one before the Great Litany.
 const hymnAt = computed(() => {
   const { after, before, inModule } = hymnPlaceFor.value;
-  if (inModule) return props.modules.findIndex(({ name }) => name === inModule);
+  if (inModule)
+    return arranged.value.modules.findIndex(({ name }) => name === inModule);
   if (before) return moduleHeaded(before) - 1;
   return after ? moduleHeaded(after) : -1;
 });
 
 const hymnLine = computed(() => {
-  const module = props.modules[hymnAt.value];
+  const module = arranged.value.modules[hymnAt.value];
   const rubric = hymnPlaceFor.value.afterRubric;
   if (!module || !rubric) return -1;
   return (module.lines || [])
@@ -272,12 +276,12 @@ const hymnLine = computed(() => {
     );
 });
 
-// Whether the reader's intercessions, or the hymn, come after this line (-1
-// for the end of the section).
-const intercessionsFollow = (module, line) =>
-  Boolean(props.intercessionsDate) &&
-  module === intercessionsAt.value &&
-  line === intercessionsLine.value;
+// Which of the reader's intercessions, and whether the hymn, come after this
+// line (-1 for the end of the section).
+const intercessionsAfter = (module, line) =>
+  module === arranged.value.module
+    ? ['cycles', 'list'].filter((part) => arranged.value[part] === line)
+    : [];
 const hymnFollows = (module, line) =>
   Boolean(hymn.value) && module === hymnAt.value && line === hymnLine.value;
 

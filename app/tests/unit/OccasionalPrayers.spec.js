@@ -218,10 +218,10 @@ describe('the link in the office', () => {
     );
   });
 
-  it('has only the Litany’s own rubric at its other ending', () => {
+  it('is in the first part of the Litany’s own rubric at its other ending', () => {
     const own =
       'The Officiant may add other prayers, and may end the Litany, saying';
-    expect(linkIn(litany(own))).not.toContain('add other prayers.');
+    expect(linkIn(litany(own)).match(/other prayers/g)).toHaveLength(1);
   });
 
   it('is in no other rubric', () => {

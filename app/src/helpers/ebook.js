@@ -54,8 +54,9 @@ import { saintPortraits } from '@/helpers/saintPortrait';
 import { readingFaceCss } from '@/helpers/ebookFonts';
 import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
 import { dioceseCycleFor } from '@/helpers/dioceseCycles';
-import { dueOn, intercessionsPlace } from '@/helpers/intercessions';
-import { linkedRubric, otherPrayersRubric } from '@/helpers/occasionalPrayers';
+import { dueOn } from '@/helpers/intercessions';
+import { linkedRubric } from '@/helpers/occasionalPrayers';
+import { arrangeIntercessions } from '@/helpers/officeIntercessions';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
 const XML_NS = 'http://www.w3.org/XML/1998/namespace';
@@ -949,21 +950,19 @@ export function appendLines(
     cycles = [],
   } = {}
 ) {
-  const place =
-    occasionalPrayers || cycles.length || myIntercessions.length
-      ? intercessionsPlace(modules)
-      : { module: -1, line: -1 };
-  const appendIntercessions = () => {
-    const rubric = occasionalPrayers && otherPrayersRubric(modules, place);
-    if (rubric) body.append(rubricNode(doc, rubric.content, true));
-    cycles.forEach((cycle) => appendCycle(doc, body, cycle));
-    if (myIntercessions.length) {
+  const place = arrangeIntercessions(modules);
+  const appendIntercessions = (at, index) => {
+    if (at !== place.module) return;
+    if (index === place.cycles) {
+      cycles.forEach((cycle) => appendCycle(doc, body, cycle));
+    }
+    if (index === place.list && myIntercessions.length) {
       appendMyIntercessions(doc, body, myIntercessions);
     }
   };
   const shown = dropCaps
-    ? markInitials(modules, blackInitials, (file) => initials.has(file))
-    : (modules || []).map((module) => ({ lines: spokenLines(module) }));
+    ? markInitials(place.modules, blackInitials, (file) => initials.has(file))
+    : place.modules.map((module) => ({ lines: spokenLines(module) }));
   const used = new Set();
   const letters = (letter, woodcut) => {
     const image = initials.get(letterFile(letter, woodcut)) || null;
@@ -1080,13 +1079,9 @@ export function appendLines(
         const kind = woodcuts.has(index) ? 'woodcut' : null;
         markOpening(doc, into, start, kind, letters);
       }
-      if (at === place.module && index === place.line) {
-        appendIntercessions();
-      }
+      appendIntercessions(at, index);
     });
-    if (at === place.module && place.line === -1) {
-      appendIntercessions();
-    }
+    appendIntercessions(at, -1);
   });
   keepLettersWithText(doc, body);
   keepPicturesWithText(doc, body);

@@ -583,7 +583,13 @@ describe('in the office', () => {
       }).text();
       expect(text.match(/My intercessions/g)).toHaveLength(1);
       expect(
-        order(text, 'Last collect of the Litany', 'My intercessions', ending)
+        order(
+          text,
+          'Last collect of the Litany',
+          'El Oficiante puede agregar otras oraciones.',
+          'My intercessions',
+          ending.replace(/.* y (?=puede terminar)/, '')
+        )
       ).toBe(true);
     }
   );

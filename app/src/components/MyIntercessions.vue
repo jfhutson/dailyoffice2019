@@ -1,5 +1,4 @@
 <template>
-  <OfficeRubric v-if="rubric" :line="rubric" />
   <section
     v-if="cycle"
     class="my-intercessions"
@@ -22,7 +21,11 @@
     <p v-if="AMEN.test(diocese.prayer)"><strong>Amen.</strong></p>
   </section>
   <section
-    v-if="intercessions.show && (due.length || !intercessions.items.length)"
+    v-if="
+      part !== 'cycles' &&
+      intercessions.show &&
+      (due.length || !intercessions.items.length)
+    "
     class="my-intercessions"
     aria-label="My intercessions"
   >
@@ -63,7 +66,6 @@
 */
 import { computed } from 'vue';
 
-import OfficeRubric from '@/components/OfficeRubric.vue';
 import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
 import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessions } from '@/helpers/intercessions';
@@ -76,17 +78,23 @@ const props = defineProps({
   date: { type: Date, default: null },
   // The office (a key from OFFICES): leaves out items chosen for other offices.
   office: { type: String, default: null },
-  // A rubric to set above them all (otherPrayersRubric).
-  rubric: { type: Object, default: null },
+  // 'cycles' or 'list': the occasional prayers that the reader has added to
+  // the office stand between them (helpers/officeIntercessions.js). Both if not
+  // given.
+  part: { type: String, default: null },
 });
 
 const day = computed(() => props.date || new Date());
 const due = computed(() => dueOn(intercessions.items, day.value, props.office));
 const cycle = computed(() =>
-  intercessions.acnaCycle ? acnaCycleFor(day.value) : null
+  props.part !== 'list' && intercessions.acnaCycle
+    ? acnaCycleFor(day.value)
+    : null
 );
 const diocese = computed(() =>
-  dioceseCycleFor(intercessions.dioceseCycle, day.value)
+  props.part !== 'list'
+    ? dioceseCycleFor(intercessions.dioceseCycle, day.value)
+    : null
 );
 </script>
 

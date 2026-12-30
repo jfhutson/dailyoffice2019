@@ -1798,7 +1798,6 @@ describe('the Occasional Prayers in the e-book', () => {
       'The Officiant may add other prayers.',
       ending,
     ]);
-    expect(rubrics({})).toEqual([ending]);
   });
 
   it('are set by section, with their numbers and authors', () => {

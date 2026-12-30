@@ -214,6 +214,7 @@ import {
   addPrayersToOffice,
   showsAdditionalPrayers,
 } from '@/helpers/additionalPrayers';
+import { markSelectedPrayers } from '@/helpers/officeIntercessions';
 import { getKept, keepFeast } from '@/helpers/feastChoice';
 import { apiUrl, extraCollectsFor, officeUrl } from '@/offline/urls';
 import {
@@ -605,7 +606,15 @@ export default {
         data.data = {
           ...data.data,
           modules: addPrayersToOffice(
-            data.data.modules,
+            markSelectedPrayers(
+              data.data.modules,
+              office,
+              extraCollectsFor(
+                this.serviceType,
+                office,
+                this.extraCollects
+              ).split(',')
+            ),
             office,
             this.additionalPrayers,
             settings.language_style

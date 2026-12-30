@@ -113,8 +113,9 @@ describe('the office with chant on', () => {
       const wrapper = await office({
         intercessionsDate: new Date(2026, 11, 1),
       });
-      expect(wrapper.findAll('.mine')).toHaveLength(1);
-      expect(wrapper.text()).toMatch(/thanksgivings\.\s*MINE\s*Before/);
+      // The cycles of prayer, then the list
+      expect(wrapper.findAll('.mine')).toHaveLength(2);
+      expect(wrapper.text()).toMatch(/thanksgivings\.\s*MINE\s*MINE\s*Before/);
     }
   );
 

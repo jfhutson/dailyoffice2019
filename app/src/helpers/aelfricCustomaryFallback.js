@@ -754,6 +754,8 @@ function complinePrayerLines(lines, cal, settings) {
         line('Amen.', 'congregation'),
       ];
     }),
+    // The prayers the reader has added (helpers/officeIntercessions.js).
+    ...lines.filter((l) => l.selected),
   ];
 }
 
