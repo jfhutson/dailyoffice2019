@@ -16,7 +16,7 @@ export const DEVICE_SETTINGS = [
     category: 'Readings',
     setting_type: 2,
     order: 1000, // after the API's settings in its group
-    keywords: ['argumentum', 'thomasius', 'incipit', 'latin'],
+    keywords: ['argumentum', 'tomasi', 'thomasius', 'incipit', 'latin'],
     options: [
       { value: 'off', name: 'Off' },
       { value: 'on', name: 'On' },
