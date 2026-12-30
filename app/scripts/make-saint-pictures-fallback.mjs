@@ -3,7 +3,8 @@
   pictures for the test site, which talks to the live server (no pictures yet).
 
   It follows site/churchcal/saint_images.py: each commemoration's Wikidata
-  items come from site/churchcal/data/saint_wikidata.json; each item's image
+  items come from site/churchcal/data/saint_wikidata.json. The picture at the
+  top of the item's English Wikipedia article, or else the item's own image
   (P18), or the Commons file the list chose instead, is kept only if it is
   public domain (or CC0), or CC BY / CC BY-SA with a named author to credit.
   Unlike the server, it keeps no copy and needs no approval: the test site
@@ -41,8 +42,10 @@ async function getJson(url, params) {
       headers: { 'User-Agent': USER_AGENT },
     });
     if (response.ok) return response.json();
-    if (attempt >= 3) throw new Error(`${response.status} from ${url}`);
-    await sleep(PAUSE * 5 * (attempt + 1));
+    if (attempt >= 5) throw new Error(`${response.status} from ${url}`);
+    // Wikimedia says how long to wait when it is asked too often.
+    const wait = Number(response.headers.get('Retry-After')) * 1000;
+    await sleep((wait || PAUSE * 5 * (attempt + 1)) + PAUSE);
   }
 }
 
@@ -168,8 +171,9 @@ for (const ids of chunks(allIds)) {
   const data = await getJson('https://www.wikidata.org/w/api.php', {
     action: 'wbgetentities',
     ids: ids.join('|'),
-    props: 'labels|claims',
+    props: 'labels|claims|sitelinks',
     languages: 'en',
+    sitefilter: 'enwiki',
   });
   for (const [qid, entity] of Object.entries(data.entities || {})) {
     // Best first: preferred images, then normal ones; deprecated ones never count.
@@ -182,13 +186,42 @@ for (const ids of chunks(allIds)) {
     );
     items[qid] = {
       subject: entity.labels?.en?.value || '',
+      article: entity.sitelinks?.enwiki?.title || '',
       files: [...new Set(ranked)],
     };
   }
   await sleep(PAUSE);
 }
 
-// 2. Each file's thumbnail and licence, 50 files a request.
+// 2. The picture at the top of each English Wikipedia article comes first.
+const withArticle = Object.values(items).filter((item) => item.article);
+for (const some of chunks(withArticle)) {
+  const data = await getJson('https://en.wikipedia.org/w/api.php', {
+    action: 'query',
+    titles: some.map((item) => item.article).join('|'),
+    redirects: '1',
+    prop: 'pageimages',
+    piprop: 'name',
+    pilicense: 'any',
+    pilimit: String(BATCH),
+  });
+  const redirected = {};
+  for (const { from, to } of data.query?.redirects || []) redirected[from] = to;
+  const top = {};
+  for (const page of Object.values(data.query?.pages || {}))
+    top[page.title] = (page.pageimage || '').replace(/_/g, ' ');
+  for (const item of some) {
+    const name = top[redirected[item.article] || item.article];
+    if (name)
+      item.files = [
+        name,
+        ...item.files.filter((file) => file.replace(/_/g, ' ') !== name),
+      ];
+  }
+  await sleep(PAUSE);
+}
+
+// 3. Each file's thumbnail and licence, 50 files a request.
 // The files an item may show, best first: the one the list chose, or its images.
 const filesFor = (entry, qid) => {
   const chosen = (entry.files?.[qid] || '').replace(/^File:/, '').trim();
@@ -220,7 +253,7 @@ for (const names of chunks(allFiles)) {
   await sleep(PAUSE);
 }
 
-// 3. The pictures each commemoration may show, as the API would send them.
+// 4. The pictures each commemoration may show, as the API would send them.
 const byUuid = {};
 const byName = {};
 const skipped = [];
@@ -230,7 +263,7 @@ for (const entry of entries) {
     const candidates = filesFor(entry, qid);
     // The first file that may be shown; if none, the best one's reason.
     let found = null;
-    let why = candidates.length ? '' : 'no image (P18)';
+    let why = candidates.length ? '' : 'no image';
     for (const fileName of candidates) {
       const info = files[fileName];
       if (!info) {
