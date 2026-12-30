@@ -201,15 +201,13 @@ const SUBCATEGORIES = {
       'For Those in Doubt',
       'For Those in Perplexity',
     ],
-    'The Desire for a Child': [
+    'Pregnancy and Childbirth': [
       'For a Woman Longing for a Child',
       'For the Gift of a Child',
       'For a Husband and Wife Who Desire Children',
       'That a Woman May Be a Mother',
       'When Hope of a Child Is Failing',
       'For a Child Beyond Hope',
-    ],
-    'Pregnancy and Childbirth': [
       'For a Woman with Child',
       'For a Woman in Childbirth',
       'After a Miscarriage',
