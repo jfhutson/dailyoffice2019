@@ -3166,18 +3166,14 @@ class MiddayScripture(ReadingModule):
 
     def made_up_lines(self):
         """The 1979 lectionary's lessons that holy days displaced, on a day without a supplementary reading."""
-        notes, passages = {}, []
-        for note, lessons in midday_readings.made_up(self.office.settings, self.office.date.date):
-            notes[lessons[0]] = note
-            passages += lessons
-        return self.supplementary_lines(passages, lectionary_1979.NAME, notes) if passages else []
+        made_up = midday_readings.made_up(self.office.settings, self.office.date.date)
+        passages = [passage for _, lessons in made_up for passage in lessons]
+        return self.supplementary_lines(passages, midday_readings.made_up_source(made_up)) if passages else []
 
-    def supplementary_lines(self, passages, source, notes=None):
+    def supplementary_lines(self, passages, source):
         texts = {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
         lines = [sourced(Line("The Reading", "heading"), source)]
         for passage in passages:
-            if notes and passage in notes:
-                lines.append(Line(notes[passage], "rubric"))
             testament = lectionary_1979.testament(passage)
             scripture = texts.get(passage)
             text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)

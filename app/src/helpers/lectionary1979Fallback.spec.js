@@ -15,6 +15,7 @@ import {
   longerPassage,
   madeUp,
   madeUpNote,
+  madeUpSource,
   middayPassages,
   migratedLectionarySettings,
   passage,
@@ -423,9 +424,8 @@ describe('1979 lectionary stand-in', () => {
   });
 
   it('names what displaced the lessons it makes up', () => {
-    const [first] = madeUp(date(2026, 12, 30));
-    expect(madeUpNote(first.day, first.feasts)).toBe(
-      'Made up from Tuesday, December 29, when the lessons read were those of the Holy Innocents.'
+    expect(madeUpSource(madeUp(date(2026, 12, 30)))).toBe(
+      '1979 Daily Office Lectionary. Made up from Tuesday, December 29, when the lessons read were those of the Holy Innocents.'
     );
     expect(madeUpNote(date(2027, 11, 25), { feast: 'thanksgiving' })).toBe(
       'Made up from Thursday, November 25, when the lessons read were those of Thanksgiving Day.'
@@ -593,14 +593,12 @@ describe('1979 lectionary stand-in', () => {
       available: [],
     });
     const madeUpLines = sunday[1].lines.map((l) => l.content);
-    expect(madeUpLines.slice(0, 3)).toEqual([
-      'The Reading',
-      'Made up from Monday, February 1, when the lessons read at Evening Prayer were those of the Eve of the Presentation.',
-      'Mark 7:24-37',
-    ]);
-    expect(madeUpLines.filter((l) => l?.startsWith('Made up from'))).toEqual([
-      'Made up from Monday, February 1, when the lessons read at Evening Prayer were those of the Eve of the Presentation.',
-      'Made up from Tuesday, February 2, when the lessons read were those of the Presentation of Our Lord Jesus Christ in the Temple.',
+    expect(madeUpLines.slice(0, 2)).toEqual(['The Reading', 'Mark 7:24-37']);
+    expect(madeUpLines.join()).not.toContain('Made up from');
+    expect(sunday[1].lines[0].source.split('\n')).toEqual([
+      '1979 Daily Office Lectionary',
+      'Mark 7:24-37: Made up from Monday, February 1, when the lessons read at Evening Prayer were those of the Eve of the Presentation.',
+      'Isaiah 52:1-12; Galatians 4:12-20: Made up from Tuesday, February 2, when the lessons read were those of the Presentation of Our Lord Jesus Christ in the Temple.',
     ]);
     vi.unstubAllGlobals();
     expect(
