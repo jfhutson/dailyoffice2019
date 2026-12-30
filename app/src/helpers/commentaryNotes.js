@@ -1,8 +1,8 @@
 /*
   Commentary notes
   ================
-  Short notes on where the texts of the office come from, with a word from the
-  old commentaries on the Prayer Book. The notes are in
+  Quotations from the old commentaries on the Prayer Book, with the text that
+  each prayer comes from and its Scripture references. The notes are in
   src/data/commentaryNotes.js.
 
   A note is found by the opening words of its text, in contemporary or

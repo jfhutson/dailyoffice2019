@@ -3,37 +3,53 @@
 
   `opens` is how a text begins in contemporary and in traditional language,
   in small letters without punctuation; `section` is the name of a section
-  whose text changes from day to day. `source` says where the text comes from.
-  Quotations from Wheatly are his own words. Name a source only when a book
-  in `works` has it, and otherwise say that it has not been traced.
+  whose text changes from day to day.
+
+  Everything a note says is quoted from a book in WORKS; add no words or
+  references of your own. `texts` are the prayer in the books that it comes
+  from: each part is [words, references], and `lines` gives each part its own
+  line. The references are all those printed beside the words in the 1839
+  book, checked against its scanned pages, with numbers written as "Ps 51:15".
 */
 export const WORKS = {
+  bcp1662: {
+    name: 'The Book of Common Prayer: with marginal references to texts in the Holy Scriptures, 1839',
+    url: 'https://archive.org/details/thebookofcommonp00churiala',
+  },
   wheatly: {
-    name: 'Wheatly, 1720',
+    name: 'Wheatly, A Rational Illustration of the Book of Common Prayer',
     url: 'https://www.scripturalbcp.com/prayer_books/1662_cofe/morning_prayer',
   },
+  wheatlyThanks: {
+    name: 'Wheatly, A Rational Illustration of the Book of Common Prayer',
+    url: 'https://www.scripturalbcp.com/prayer_books/1662_cofe/prayers_and_thanksgivings',
+  },
+  wheatlyScan: {
+    name: 'Wheatly, A Rational Illustration of the Book of Common Prayer',
+    url: 'https://archive.org/details/rationalillustra00whearich',
+  },
   blunt: {
-    name: 'Blunt, Annotated Book of Common Prayer',
+    name: 'Blunt, The Annotated Book of Common Prayer',
     url: 'https://archive.org/details/annotatedbookofc00blun',
   },
   procter: {
-    name: 'Procter and Frere, New History',
+    name: 'Procter and Frere, A New History of the Book of Common Prayer',
     url: 'https://archive.org/details/newhistoryofbook00proc_0',
   },
   bcp1928: {
-    name: '1928 American Prayer Book',
+    name: 'The Book of Common Prayer, 1928',
     url: 'http://justus.anglican.org/resources/bcp/1928/MP.htm',
   },
   bcp1928evening: {
-    name: '1928 American Prayer Book',
+    name: 'The Book of Common Prayer, 1928',
     url: 'http://justus.anglican.org/resources/bcp/1928/EP.htm',
   },
   bcp1979: {
-    name: '1979 American Prayer Book',
+    name: 'The Book of Common Prayer, 1979',
     url: 'https://www.bcponline.org/DailyOffice/mp2.html',
   },
   bcp1979prayers: {
-    name: '1979 American Prayer Book',
+    name: 'The Book of Common Prayer, 1979',
     url: 'https://www.bcponline.org/Misc/Prayers.html',
   },
 };
@@ -41,11 +57,64 @@ export const WORKS = {
 export const COMMENTARY_NOTES = [
   {
     id: 'opening-sentence',
-    title: 'The opening sentence',
+    title: 'The sentences',
     section: 'Opening Sentence',
-    source: 'A custom begun in 1552',
-    text: 'The first Prayer Book, of 1549, began with the Lord’s Prayer. The next put sentences of Scripture first, all of them calls to repentance; this book has others for the seasons. Wheatly: “The sentences are gathered out of Scripture, that so we may not dare to disobey them.”',
-    works: ['wheatly'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'The sentences are gathered out of Scripture, that so we may not dare to disobey them; since they come from the mouth of that God whom we address ourselves to in our prayers, and who may justly reject our petitions, if we hearken not to his word.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'When the wicked man turneth away from his wickedness that he hath committed, and doeth that which is lawful and right, he shall save his soul alive.',
+            'Ezek 18:27',
+          ],
+          [
+            'I acknowledge my transgressions, and my sin is ever before me.',
+            'Ps 51:3',
+          ],
+          [
+            'Hide thy face from my sins, and blot out all mine iniquities.',
+            'Ps 51:9',
+          ],
+          [
+            'The sacrifices of God are a broken spirit: a broken and a contrite heart, O God, thou wilt not despise.',
+            'Ps 51:17',
+          ],
+          [
+            'Rend your heart, and not your garments, and turn unto the Lord your God: for he is gracious and merciful, slow to anger, and of great kindness, and repenteth him of the evil.',
+            'Joel 2:13',
+          ],
+          [
+            'To the Lord our God belong mercies and forgivenesses, though we have rebelled against him; neither have we obeyed the voice of the Lord our God, to walk in his laws which he set before us.',
+            'Dan 9:9-10',
+          ],
+          [
+            'O Lord, correct me, but with judgement; not in thine anger, lest thou bring me to nothing.',
+            'Jer 10:24; Ps 6:1',
+          ],
+          ['Repent ye; for the Kingdom of Heaven is at hand.', 'Matt 3:2'],
+          [
+            'I will arise and go to my father, and will say unto him, Father, I have sinned against heaven, and before thee, and am no more worthy to be called thy son.',
+            'Luke 15:18-19',
+          ],
+          [
+            'Enter not into judgement with thy servant, O Lord; for in thy sight shall no man living be justified.',
+            'Ps 143:2',
+          ],
+          [
+            'If we say that we have no sin, we deceive ourselves, and the truth is not in us; but if we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.',
+            '1 John 1:8-9',
+          ],
+        ],
+        lines: true,
+      },
+    ],
   },
   {
     id: 'exhortation',
@@ -54,273 +123,1183 @@ export const COMMENTARY_NOTES = [
       'dearly beloved the scriptures teach us',
       'dearly beloved the scripture teacheth us',
     ],
-    source: 'Shortened from the 1662 Prayer Book',
-    text: 'Wheatly says that it is meant “to apply and set home the preceding sentences, and to direct us how to perform the following confession.”',
-    scripture: 'Proverbs 28:13; 1 John 1:8-9',
-    works: ['wheatly'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'The design of the exhortation is to apply and set home the preceding sentences, and to direct us how to perform the following confession. It collects the necessity of it from the word of God; and when it hath convinced us of that, it instructeth us in the right manner, and then invites us to that necessary duty, for which it hath so well prepared us.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Dearly beloved brethren,',
+            'Luke 8:21; Phil 4:1; 1 Thess 4:1; 1 Pet 2:11; 1 Cor 15:58; 2 Cor 1:24',
+          ],
+          [
+            'the Scripture moveth us, in sundry places, to acknowledge and confess our manifold sins and wickedness;',
+            'Lev 26:40, 42; Ezra 10:1; Neh 1:6; 9:2; Ps 32; 51; Prov 28:13; Dan 9:3-23; 1 John 1:8-9; Lev 5:5; Ps 40:12; 2 Pet 1:21',
+          ],
+          [
+            'and that we should not dissemble nor cloak them before the face of Almighty God our heavenly Father;',
+            '1 Sam 15:10-23; 2 Kings 5:20-27; Job 13:16; Prov 28:13; Is 30:1; Jer 2:35; Amos 5:12; John 15:22; Acts 5:1-10; Job 34:22; Ps 34:16; 94:4-11; Is 29:15; Jer 23:24; 42:20',
+          ],
+          [
+            'but confess them with an humble, lowly, penitent, and obedient heart;',
+            'Num 5:7; Deut 4:30-31; 1 Sam 15:22; 1 Kings 21:29; 2 Kings 20:1-19; 2 Chron 32:25-26; 33:12-16; Ezra 9:6; Job 42:6; Ps 51:17; 138:6; Is 6:5; Jer 3:13; Lam 3:40-43; Hos 5:15; Matt 11:29; Luke 18:13; Lev 5:5; Deut 8:20; 2 Sam 24:10; 1 Kings 8:47-48; Ps 38:18; Prov 3:34; 23:26; Is 1:19; Jer 14:20-21; Jonah 3:6-8; Matt 15:8; James 4:10',
+          ],
+          [
+            'to the end that we may obtain forgiveness of the same, by his infinite goodness and mercy.',
+            '2 Chron 7:14; Ps 32:5; 86:5; Is 1:18; 55:7; Jer 3:12; Acts 3:19; Lev 26:40-42; 2 Chron 30:9; Ps 36:5; 136; Hos 14:4; Rom 10:10',
+          ],
+          [
+            'And although we ought, at all times, humbly to acknowledge our sins before God;',
+            'Josh 7:19; Ps 40:12; 51:3; Eccles 7:20; Dan 9:4; Acts 17:30; James 3:2; Job 34:31-32; Ps 106:3; Mic 6:8; 1 Tim 5:5',
+          ],
+          [
+            'yet ought we chiefly so to do, when we assemble and meet together',
+            'Ex 3:5; 2 Chron 7:16; Ps 89:7; 132:7; Hos 14:2; Joel 1:14; Acts 2:41-46; 11:26; 2 Chron 6:18; Ezra 8:21; 10:9, 11; Neh 9:1-2; Luke 4:16; Heb 10:25',
+          ],
+          [
+            'to render thanks for the great benefits that we have received at his hands,',
+            '1 Chron 16:8-9; Ps 22:22; 35:18; 100:4; 103:2-4; Is 63:7; Deut 12:5-7; Ps 66:8-9; 68:19; 104:28; 116:12, 17, 19; 122:4; 139:17',
+          ],
+          [
+            'to set forth his most worthy praise,',
+            'Ps 43:4; 48; 65:1; 107:32; 149:1; 150:1-2; Is 43:21; Acts 4:24; 2 Sam 22:4; 1 Chron 29:9-10, 13; Ps 7:17; 22:25; 84:4; 102:21-22; 134:2',
+          ],
+          [
+            'to hear his most holy Word,',
+            'Deut 31:11-12; Neh 8:8; Luke 4:16; John 8:43; Acts 13:5, 44; 15:21; 1 Thess 5:27; Rev 1:3; Josh 8:34; Ps 119:140; Luke 5:1; 11:28; John 5:24; Rom 10:17; 2 Tim 3:15',
+          ],
+          [
+            'and to ask those things which are requisite and necessary, as well for the body as the soul.',
+            '2 Chron 7:15; Ps 62:8; Is 56:7; Matt 6:8; 7:7; Mark 11:17; Luke 11:3; Phil 4:6, 19; 2 Chron 6:40; Ps 65:2; Ezek 36:37; Acts 1:14; James 1:5; 1 John 3:22; 5:16',
+          ],
+          [
+            'Wherefore I pray and beseech you, as many as are here present,',
+            'Ps 95:6; Matt 18:19; 2 Cor 5:20; 10:1; Heb 13:17; Rom 12:1; 1 Cor 4:16; 2 Cor 2:8; 1 Thess 4:1, 10',
+          ],
+          [
+            'to accompany me with a pure heart, and humble voice,',
+            'Lev 10:3; Ps 9:12; 10:17; 24:3-6; 42:4; 66:18; Jer 50:4; Acts 4:24; 1 Tim 2:8; Heb 12:28; James 4:8; Prov 15:8; Mal 1:11; 1 John 3:3',
+          ],
+          [
+            'unto the throne of the heavenly grace, saying after me;',
+            'Ex 25:21-22; Is 66:1; John 6:37; Heb 4:16; 1 Sam 18:7; 2 Chron 5:13; Ezra 3:11',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'bidding',
-    title: 'The bidding',
+    title: 'The exhortation',
     opens: ['let us humbly confess our sins'],
-    source: '1928 American Prayer Book',
-    text: 'The 1662 book has only a long exhortation here. The American book of 1928 let the minister say this one sentence instead.',
-    works: ['bcp1928'],
+    quotes: [
+      {
+        work: 'bcp1928',
+        text: 'Or he shall say, Let us humbly confess our sins unto Almighty God.',
+      },
+    ],
+    texts: [],
   },
   {
     id: 'confession',
-    title: 'The general confession',
+    title: 'A general confession',
     opens: ['almighty and most merciful father'],
-    source: '1662, first in 1552',
-    text: 'It begins, Wheatly says, with “our original corruption in the wicked devices and desires of our hearts,” and then divides actual guilt “into sins of omission and commission.” It names no particular sins, so that everyone present may truly say it.',
-    scripture: 'Psalm 119:176; Matthew 23:23; Luke 15',
-    works: ['wheatly', 'procter'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'It begins with an acknowledgment of our original corruption in the wicked devices and desires of our hearts, and then descends to actual guilt, which it divides into sins of omission and commission, under which two heads all sins whatever must necessarily be reduced.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Almighty and most merciful Father;',
+            'Ps 86:5; Is 63:16; Luke 6:36; 2 Cor 1:3; 6:17-18; Ex 34:6; Ps 108:4; Luke 23:34; Gal 4:6; 2 Thess 2:16',
+          ],
+          [
+            'We have erred, and strayed from thy ways like lost sheep.',
+            'Deut 5:33; Ps 58:3; 119:176; Is 53:6; Jer 50:6; Rom 3:12; 1 Pet 2:25; Ex 32:8; Ps 119:3; Prov 14:22; Eccles 7:29; Jer 2:13; Luke 15:6',
+          ],
+          [
+            'We have followed too much the devices and desires of our own hearts.',
+            'Gen 6:5; 8:21; Prov 12:2; 19:21; Eccles 8:11; Jer 8:6; 18:12; Eph 2:2-3; James 1:14; Job 21:27; Ps 21:11; Prov 11:18; Jer 22:17; Mic 2:1',
+          ],
+          [
+            'We have offended against thy holy laws.',
+            '2 Chron 28:13; Ps 19:7-14; 51:3-4; Jer 14:20; Ezek 20:19, 21; Dan 9:9-10; Rom 7:12; James 2:10; 3:2; Neh 9:13-14, 33; Lam 1:18; Rom 3:31; Phil 1:10',
+          ],
+          [
+            'We have left undone those things which we ought to have done;',
+            'Neh 1:7; Jer 6:19; Matt 23:23; Josh 5:6; Neh 9:16-17; Gal 3:1; 5:7, 22-23',
+          ],
+          [
+            'And we have done those things which we ought not to have done;',
+            '1 Kings 8:46; 2 Kings 21:15; Eccles 7:20; Lam 3:40-42; Rom 3:23; 7:14-15; 1 John 3:4; Gen 3:11-12; Num 5:7; Jud 6:10; Jer 3:13; Dan 9:5-6',
+          ],
+          [
+            'And there is no health in us.',
+            'Job 40:4; Ps 38:3; 49:7; 51:5; Is 64:6; Jer 17:9; Hos 13:9; John 15:5; Rom 7:24; Gal 5:17; Job 15:14; Ps 42:11; 53:3; 103:3; Prov 4:22; Eccles 7:29; 9:3; Is 1:5-6; Jer 30:17; Rom 3:12',
+          ],
+          [
+            'But thou, O Lord, have mercy upon us, miserable offenders.',
+            'Deut 30:1-3; Ps 6:2, 4; 25:11; 31:9-10; 41:4; 51:1; Jer 30:17; 31:20; Lam 3:22; Hab 3:2; Luke 18:13; Rom 2:8-9; 6:23; Eccles 8:6; Is 30:18; Dan 9:18-19; Rom 3:16; 11:32; Rev 3:17',
+          ],
+          [
+            'Spare thou them, O God, which confess their faults.',
+            'Neh 13:22; Ps 25:7; 32:5; 130:3; Prov 28:13; Joel 2:17; Mal 3:17; Job 33:27-28; Ps 19:12; 39:13; Jonah 4:11',
+          ],
+          [
+            'Restore thou them that are penitent;',
+            'Ps 23:3; 51:12; 119:176; Jer 3:22; Hos 14:2; Luke 15; 2 Sam 12:13; 2 Chron 7:14; Is 57:15, 18; Jer 30:17; Hos 5:15; James 4:10',
+          ],
+          [
+            'According to thy promises declared unto mankind in Christ Jesu our Lord.',
+            'Ps 103:3; 119:58; Is 1:18; Jer 31:34; 33:8; Ezek 33:16; 36:26-27; Zech 13:1; Matt 12:31-32; John 3:16; Acts 3:12, 26; 10:43; 13:38; 2 Cor 1:20; Heb 8:12; 10:17; Lev 26:40-42; Ps 130:4, 8; Is 52:10; 53:5-6; Ezek 37:23-24; Hos 14:4; Rom 5:1; 8:1; Col 1:20, 22; 1 Tim 1:15; Heb 5:9; 2 Pet 1:4; 1 John 1:7',
+          ],
+          [
+            'And grant, O most merciful Father, for his sake; That we may hereafter live a godly, righteous, and sober life,',
+            'Deut 6:5; Matt 7:12; John 16:23-24; 1 Cor 9:27; 2 Cor 7:1; Eph 2:10; 4:32; 1 Thess 5:6; Tit 2:11-12; 3:8; 1 Pet 1:13; 4:1-3; 5:8; Lev 20:7; Ps 4:3; Prov 14:32; Matt 13:42; John 15:8; Rom 15:6; 1 Cor 6:20; Gal 5:24; Eph 2:10; 1 Tim 6:11; Tit 2:12; 3:8',
+          ],
+          [
+            'To the glory of thy holy Name.',
+            'Ps 99:3; 111:9; Matt 5:16; John 14:13; 15:8; 1 Cor 6:20; 10:31; Eph 3:20-21; Phil 1:11; 1 Pet 4:11; Matt 5:16; John 14:13; 15:8; 1 Cor 6:20',
+          ],
+          [
+            'Amen.',
+            'Deut 27:15; 1 Kings 1:36; 1 Chron 16:36; Ps 72:19; 89:52; 106:48; Jer 11:5; Matt 6:13; 1 Cor 14:16; Rev 19:4; 22:20; Ps 41:13',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'absolution-lay',
-    title: 'The prayer for pardon',
+    title: 'The one and twentieth Sunday after Trinity',
     opens: [
       'grant to your faithful people merciful lord',
       'grant we beseech thee merciful lord to thy faithful people',
     ],
-    source: '1662, from the Gelasian Sacramentary',
-    text: 'In 1662 this is the collect of the Twenty-First Sunday after Trinity. The Latin begins “Largire, quaesumus, Domine, fidelibus tuis indulgentiam placatus et pacem.” Here a deacon or lay person prays for the pardon that a priest declares.',
-    works: ['blunt'],
+    quotes: [],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Grant, we beseech thee, merciful Lord, to thy faithful people pardon and peace,',
+            '2 Chron 30:18-19; Neh 9:17; Ps 85:8; 103:8; Is 43:25; 57:19; Jer 33:8; John 14:27; Rom 5:1; Phil 4:7; Col 1:1-2; 2 Thess 2:16-17; Ps 6:4; 116:4',
+          ],
+          [
+            'that they may be cleansed from all their sins,',
+            'Zech 13:1; Heb 9:13-14; 1 John 1:7; 1 Cor 6:11; Rev 7:14',
+          ],
+          [
+            'and serve thee with a quiet mind; through Jesus Christ our Lord. Amen.',
+            'Is 26:3; 32:17; 54:7-13; Matt 11:28; Luke 1:74-75; Acts 9:31; Heb 10:16-17, 19-22',
+          ],
+        ],
+      },
+      {
+        label: 'Latin text',
+        work: 'blunt',
+        parts: [
+          [
+            'Largire, quaesumus, Domine, fidelibus Tuis indulgentiam placatus et pacem; ut pariter ab omnibus mundentur offensis, et secura Tibi mente deserviant. Per.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'absolution-long',
-    title: 'The absolution',
+    title: 'The absolution, or remission of sins',
     opens: [
       'almighty god the father of our lord jesus christ desires not',
       'almighty god the father of our lord jesus christ desireth not',
       'almighty god the father of our lord jesus christ who desir',
     ],
-    source: '1662, first in 1552',
-    text: 'Wheatly: “The congregation being now humbled by the preceding confession, may justly be supposed to stand in need of consolation.”',
-    scripture: 'Ezekiel 18:23; 33:11; 2 Peter 3:9',
-    works: ['wheatly', 'procter'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'The congregation being now humbled by the preceding confession, may justly be supposed to stand in need of consolation. And therefore since God has committed to his ambassadors the ministry of reconciliation, they can never more seasonably exercise it than now.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Almighty God, the Father of our Lord Jesus Christ,',
+            'Gen 17:1-2; 2 Cor 1:3; Heb 1:5; 1 Pet 1:3; 1 John 4:9; Rev 19:6; Gen 28:3-4; Ex 6:3; John 3:35',
+          ],
+          [
+            'who desireth not the death of a sinner, but rather that he may turn from his wickedness, and live;',
+            'Deut 4:29; Ezek 18:23, 31-32; 33:11; Hos 11:8-9; 1 Tim 2:3-4; 2 Pet 3:9; Deut 5:29; Ps 81:13-16; Is 48:18',
+          ],
+          [
+            'and hath given power, and commandment, to his Ministers, to declare and pronounce to his people, being penitent, the Absolution and Remission of their sins:',
+            'Matt 16:19; 18:18; 28:20; Mark 16:15, 18; Luke 24:47; John 5:6; 17:22; 20:21, 23; Acts 3:19; 10:43; 2 Cor 2:10; 5:18-20; Gal 6:1; Luke 13:3; Acts 17:30; 1 Cor 4:1',
+          ],
+          [
+            'He pardoneth and absolveth all them that truly repent, and unfeignedly believe his holy Gospel.',
+            'Job 42:6; Ps 86:5; Is 43:25; Ezek 18:27; Mark 1:4, 14-15; 2:7; 9:24; Acts 2:38; 13:39; 20:21; 1 Tim 1:5; Ps 130:4; Jer 31:34; Dan 9:9; Heb 4:1-2; 1 Pet 4:17',
+          ],
+          [
+            'Wherefore let us beseech him to grant us true repentance,',
+            'Job 34:32; Acts 5:31; 2 Cor 7:10; Eph 4:23-24; 2 Tim 2:25; James 1:17; Is 55:7; 1 Cor 3:16; 2 Pet 3:9',
+          ],
+          [
+            'and his Holy Spirit,',
+            'Prov 1:23; Ezek 36:26-27; Luke 11:13; 1 Thess 4:8; Ps 51:11; John 7:39; 1 Cor 12:3; 2 Tim 1:14',
+          ],
+          [
+            'that those things may please him, which we do at this present;',
+            'Ps 19:14; 89:7; Eccles 5:1-2; Rom 8:8-9; 12:1; Col 1:10; Heb 11:5-6; 13:20-21; John 8:29; 1 Cor 10:5; Phil 2:13; 1 John 3:22',
+          ],
+          [
+            'and that the rest of our life hereafter may be pure, and holy;',
+            'Rom 14:17-18; 2 Cor 7:1; Eph 5:9; Heb 10:38-39; 1 Pet 1:15; 4:2-3; 2 Pet 3:14; Acts 17:30; 2 Cor 6:6; Eph 4:17-18; Phil 4:8; 1 Tim 5:22; Tit 2:11-13; James 1:18; 1 John 3:3; Rev 20:6',
+          ],
+          [
+            'so that at the last we may come to his eternal joy;',
+            'Ps 37:38; 58:11; Is 51:11; Matt 5:8; 13:43; 24:13; 25:21, 46; Rom 2:7, 10; 1 Pet 1:9, 13; Ps 16:11; 2 Cor 4:17-18; Heb 12:22; Jude 21',
+          ],
+          [
+            'through Jesus Christ our Lord.',
+            'John 14:6; Acts 4:12; Heb 7:25; 1 John 5:11; Is 53:11; Rom 3:22; 1 Cor 15:3; Gal 3:13; Eph 3:21; 4:32; Heb 7:25; Rev 12:10',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'absolution-short',
-    title: 'The absolution',
+    title: 'Absolution and remission',
     opens: ['the almighty and merciful lord grant you absolution'],
-    source: 'The medieval offices of Prime and Compline',
-    text: 'The priest said it to the choir after the confession: “Absolutionem et remissionem omnium peccatorum vestrorum.” It is not in the 1662 office. The American book of 1928 has it at Evening Prayer.',
-    works: ['procter', 'bcp1928evening'],
+    quotes: [
+      {
+        work: 'bcp1928evening',
+        text: 'The Almighty and Merciful God grant you Absolution and Remission of all your sins, true repentance, amendment of life, and the grace and consolation of the Holy Spirit.',
+      },
+    ],
+    texts: [
+      {
+        label: 'Latin text',
+        work: 'procter',
+        parts: [
+          [
+            'Absolutionem et remissionem omnium peccatorum vestrorum, spatium verae poenitentiae, emendationem vitae, gratiam et consolationem Sancti Spiritus: tribuat vobis omnipotens et misericors Dominus. Amen.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'preces',
-    title: 'The preces',
+    title: 'The responses',
     opens: ['o lord open our lips', 'o lord open thou our lips'],
-    source: '1662, from the Psalms',
-    text: 'David asks this in his penitential psalm. Guilt had “almost sealed up his lips,” Wheatly says, until God should speak “peace to his soul.” So the office asks for open lips after the confession and before the psalms.',
-    scripture: 'Psalms 51:15; 70:1',
-    works: ['wheatly'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'And if we were as sensible of our guilt as we ought to be, it will be needful for us to beg such evidences of our pardon, as may free us from the terrors which seal up our lips, and then we shall be fit to praise God heartily in the following psalms.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O Lord, open thou our lips.\nAnswer. And our mouth shall shew forth thy praise.',
+            'Ps 51:15; 63:5; Ezek 29:21; Heb 13:15; Is 6:5; Jer 1:6, 9',
+          ],
+          [
+            'Priest. O God, make speed to save us.\nAnswer. O Lord, make haste to help us.',
+            'Ps 40:13; 70:1; 118:25; Matt 8:25; Ps 28:2',
+          ],
+          [
+            'Glory be to the Father, and to the Son, and to the Holy Ghost;',
+            'Is 6:3; Matt 6:9; 28:19; Luke 2:14; Rom 16:27; 1 Cor 6:19-20; 2 Pet 3:18; Rev 15:4; Ps 50:23; John 13:32; 17:1; Rom 15:6; Rev 5:13',
+          ],
+          [
+            'Answer. As it was in the beginning, is now, and ever shall be, world without end. Amen.',
+            'Job 38:7; Ps 104:31; 106:48; 145:4; Is 66:23; Eph 3:21; Matt 16:18; Rev 4:8',
+          ],
+          [
+            'Priest. Praise ye the Lord.',
+            'Ps 118:1-4; 135:1-2; 150:6; Rev 19:1; Ps 146:1; 148:1; 149:1',
+          ],
+          [
+            'Answer. The Lord’s Name be praised.',
+            'Neh 9:5; Rev 5:11, 13; Ps 113:2',
+          ],
+        ],
+        lines: true,
+      },
+    ],
   },
   {
     id: 'venite',
-    title: 'The Venite',
+    title: 'Venite, exultemus Domino',
     opens: ['o come let us sing unto the lord'],
-    source: '1662; Psalm 95',
-    text: 'The Latin services called it the Invitatory Psalm. Wheatly finds three calls in it: to praise God, to pray to him, and “to hear God’s word speedily and willingly.” The last comes from its closing verses, which may be omitted.',
-    scripture: 'Hebrews 3:7-15',
-    works: ['wheatly'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'For it exhorts us, first, to praise God, shewing us in what manner and for what reasons we ought to do it; secondly, it exhorts us to pray to him, shewing us also the manner and reasons. Lastly, it exhorts us to hear God’s word speedily and willingly …',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O come, let us sing unto the Lord: let us heartily rejoice in the strength of our salvation.\nLet us come before his presence with thanksgiving: and shew ourselves glad in him with Psalms.\nFor the Lord is a great God: and a great King above all gods.\nIn his hand are all the corners of the earth: and the strength of the hills is his also.\nThe sea is his, and he made it: and his hands prepared the dry land.\nO come, let us worship and fall down: and kneel before the Lord our Maker.\nFor he is the Lord our God: and we are the people of his pasture, and the sheep of his hand.\nTo day if ye will hear his voice, harden not your hearts: as in the provocation, and as in the day of temptation in the wilderness;\nWhen your fathers tempted me: proved me, and saw my works.\nForty years long was I grieved with this generation, and said: It is a people that do err in their hearts, for they have not known my ways.\nUnto whom I sware in my wrath: that they should not enter into my rest.',
+            'Ps 95:1-11',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'te-deum',
-    title: 'The Te Deum',
+    title: 'Te Deum laudamus',
     opens: ['we praise you o god', 'we praise thee o god'],
-    source: '1662, from the Latin of Matins',
-    text: 'Legend had Ambrose and Augustine improvise it, verse by verse, at Augustine’s baptism. Procter and Frere give it to Niceta, bishop of Remesiana at the end of the fourth century. In medieval England it was sung at Matins on Sundays and festivals.',
-    works: ['procter'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'The hymn itself is rational and majestic, and in all particulars worthy of the spouse of Christ; being above all the composures of men uninspired, fittest for the tongues of men and angels.',
+      },
+      {
+        work: 'procter',
+        text: 'Recent researches have discovered the real author in Niceta, missionary Bishop of Remesiana in Dacia at the end of the fourth century.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'We praise thee, O God: we acknowledge thee to be the Lord.',
+            '1 Chron 29:13; Ps 86:9-10; 113:1; Is 12:1-2; Rev 15:4; 19:5; Ps 135:1-3',
+          ],
+          [
+            'All the earth doth worship thee: the Father everlasting.',
+            'Gen 21:33; Ps 66:4; 90:2; 96:1; 98:4, 7; 145:4, 10; Is 9:6; 40:28; 63:16; Is 45:23; Jer 10:10; Phil 2:10; Rev 5:11, 13',
+          ],
+          [
+            'To thee all Angels cry aloud: the Heavens, and all the Powers therein.',
+            'Neh 9:6; Ps 19:1-2; 103:20-21; 148:2-4; Dan 7:10; Rev 7:11',
+          ],
+          [
+            'To thee Cherubin and Seraphin: continually do cry, Holy, Holy, Holy: Lord God of Sabaoth;\nHeaven and earth are full of the Majesty: of thy glory.',
+            'Ex 15:11; Is 6:2-3; Jer 23:24; James 5:4; Rev 4:8; 15:3; Num 14:21; 1 Chron 16:27; Neh 9:6-7; Ps 99:1; 104:24; 119:64; Rom 9:29',
+          ],
+          [
+            'The glorious company of the Apostles: praise thee.\nThe goodly fellowship of the Prophets: praise thee.\nThe noble army of Martyrs: praise thee.',
+            'Acts 4:24; 10:43; 16:25; Rev 7:9-15; 20:4; Ps 145:10-11',
+          ],
+          [
+            'The holy Church throughout all the world: doth acknowledge thee;\nThe Father: of an infinite Majesty;\nThine honourable, true: and only Son: Also the Holy Ghost: the Comforter.',
+            '1 Chron 29:11; Ps 72:15, 17, 19; 104:1; 145:10, 12; Matt 28:19; John 5:23; 14:26; Acts 9:31; 19:1-6; 20:28; 1 Cor 1:2; 2 Cor 3:17; Col 1:5-6, 18; Heb 1:5-6; 1 Pet 2:7; 1 John 5:20; Ps 2:7; Matt 11:25; John 14:6; 15:26; 2 Pet 1:17; 1 John 2:22-23; 4:3; 5:7',
+          ],
+          [
+            'Thou art the King of Glory: O Christ.',
+            'Ps 24:10; Matt 19:28; Heb 1:8; James 2:1; Is 40:5; 44:6',
+          ],
+          [
+            'Thou art the everlasting Son: of the Father.',
+            'Ps 2:7; Prov 8:22-31; Is 9:6; Mic 5:2; Acts 9:20; Rev 22:13; John 1:18; 3:35; 5:23; Rom 15:16; Heb 13:8; Rev 1:8',
+          ],
+          [
+            'When thou tookest upon thee to deliver man: thou didst not abhor the Virgin’s womb.',
+            'Is 7:14; 63:5; Matt 1:20-23; Luke 1:35; Gal 4:4-5; Eph 4:9; Phil 2:7; 1 Thess 1:10; Heb 2:9, 14-15',
+          ],
+          [
+            'When thou hadst overcome the sharpness of death: thou didst open the Kingdom of Heaven to all believers.',
+            'Matt 13:43; John 3:36; 14:2; 17:24; 1 Cor 15:20, 23, 55, 57; 2 Pet 1:11; Eph 2:18; 1 Thess 4:14-17; Heb 3:19; 12:2',
+          ],
+          [
+            'Thou sittest at the right hand of God: in the glory of the Father.',
+            'Ps 110:1; Mark 16:19; John 17:5; Acts 7:55-56; Heb 8:1; 1 Pet 3:22; Eph 1:20-21; Col 3:1; 1 Pet 1:21',
+          ],
+          [
+            'We believe that thou shalt come: to be our Judge.',
+            'Gen 18:25; 1 Sam 2:10; Matt 16:27; 25:31-46; John 5:22; Acts 10:42; Rom 14:10; Heb 9:27; Rev 20:12; Jude 14-15',
+          ],
+          [
+            'We therefore pray thee, help thy servants: whom thou hast redeemed with thy precious blood.',
+            'Ps 72:15; 79:9; Acts 7:59; Rom 6:16; Eph 1:7; Heb 4:16; 1 Pet 1:18-19; Ps 119:49; Mark 9:24; John 15:5; 1 Cor 7:23',
+          ],
+          [
+            'Make them to be numbered with thy Saints: in glory everlasting.',
+            'Ezek 9:4, 6; Mal 3:17; Rom 9:23-24; Phil 4:3; Col 1:12; 2 Tim 4:8; 1 Pet 5:10; Rev 7:4, 9; Acts 15:11; Eph 1:18; 2 Thess 1:10; 2 Tim 2:10',
+          ],
+          [
+            'O Lord, save thy people: and bless thine heritage.\nGovern them: and lift them up for ever.',
+            'Ps 3:3; 28:9; 67:4; 80:19; 115:12-13; Matt 2:6; John 12:32; 1 Sam 2:7; Ps 72:4, 13; 113:7; 145:19; Prov 3:6; Is 61:8; Jer 31:7, 33',
+          ],
+          [
+            'Day by day: we magnify thee;',
+            'Ps 34:3; 40:16; 72:15; 145:2; 2 Sam 7:26',
+          ],
+          [
+            'And we worship thy Name: ever world without end.',
+            'Ps 35:27; 84:4; Matt 28:9; Phil 2:10; Rev 7:15; Ps 29:2; 145:1; Is 26:13; Matt 2:2; Phil 2:9; Heb 1:6; 2 Pet 3:18',
+          ],
+          [
+            'Vouchsafe, O Lord: to keep us this day without sin.',
+            'Gen 20:6; 1 Sam 2:9; Ps 19:13; 119:11, 133; Matt 6:13; Rom 6:6-7; Ps 141:3; 1 John 2:1',
+          ],
+          [
+            'O Lord, have mercy upon us: have mercy upon us.\nO Lord, let thy mercy lighten upon us: as our trust is in thee.',
+            'Ps 4:6; 33:18, 22; 57:1; 123:3; Matt 9:29; Luke 18:13; 1 Pet 2:6; 2 Sam 22:29; Ps 5:7; 32:10; 69:13, 16',
+          ],
+          [
+            'O Lord, in thee have I trusted: let me never be confounded.',
+            'Ps 13:5; 22:4-5; 31:1; 71:1; Is 45:17; Ps 25:3; 34:22; Is 54:4; 66:5',
+          ],
+        ],
+        lines: true,
+      },
+    ],
   },
   {
     id: 'benedictus',
-    title: 'The Benedictus',
+    title: 'Benedictus',
     opens: [
       'blessed be the lord the god of israel',
       'blessed be the lord god of israel',
     ],
-    source: '1662; the song of Zechariah',
-    text: 'Zechariah sang it at the circumcision of his son, John the Baptist. Wheatly calls it a thanksgiving “for the incarnation of our Saviour, and for those unspeakable mercies” that were not yet complete. So it answers the lesson from the New Testament.',
-    scripture: 'Luke 1:68-79',
-    works: ['wheatly'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: '… the hymn that was composed by good old Zacharias, at the circumcision of his son, St. John the Baptist, and containing a thanksgiving to God for the incarnation of our Saviour, and for those unspeakable mercies which (though they were not then fully completed) were quickly afterwards the subject of the whole Church’s praises.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Blessed be the Lord God of Israel: for he hath visited and redeemed his people;\nAnd hath raised up a mighty salvation for us: in the house of his servant David;\nAs he spake by the mouth of his holy Prophets: which have been since the world began;\nThat we should be saved from our enemies: and from the hands of all that hate us.\nTo perform the mercy promised to our forefathers: and to remember his holy Covenant;\nTo perform the oath which he sware to our forefather Abraham: that he would give us;\nThat we being delivered out of the hand of our enemies: might serve him without fear;\nIn holiness and righteousness before him: all the days of our life.\nAnd thou, Child, shalt be called the Prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways;\nTo give knowledge of salvation unto his people: for the remission of their sins,\nThrough the tender mercy of our God: whereby the day-spring from on high hath visited us;\nTo give light to them that sit in darkness, and in the shadow of death: and to guide our feet into the way of peace.',
+            'Luke 1:68-79',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'apostles-creed',
-    title: 'The Apostles’ Creed',
+    title: 'The Creed',
     opens: ['i believe in god the father almighty'],
-    source: '1662, from the Roman baptismal creed',
-    text: 'It was taking shape by the middle of the second century, and is first cited, in an early form, in 341. Wheatly calls it “one plain and short summary of fundamental doctrines, which might easily be understood and remembered by all Christians.”',
-    works: ['wheatly', 'procter'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'Though the Scriptures be a perfect revelation of all divine truths necessary to salvation; yet the fundamental articles of our faith are so dispersed there, that it was thought necessary to collect out of those sacred writings one plain and short summary of fundamental doctrines, which might easily be understood and remembered by all Christians.',
+      },
+      {
+        work: 'procter',
+        text: 'What is called the Apostles’ Creed is the old Roman baptismal creed; it is first definitely cited by Marcellus of Ancyra in 341 in an early form …',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'I believe in God',
+            'Deut 4:35; 2 Chron 20:20; John 4:24; 1 Cor 8:4; 1 Thess 1:9; Heb 11:6; Gen 15:6; Is 43:10; Acts 14:17; Rom 1:19-20',
+          ],
+          [
+            'the Father Almighty,',
+            'Jer 32:17-18, 27; Mal 2:10; Matt 19:26; John 10:29; 1 Cor 8:6; Rev 19:6; Gen 17:1; 18:14; 35:11',
+          ],
+          [
+            'Maker of heaven and earth:',
+            'Gen 1:1; Ex 20:11; Ps 102:25; Is 45:18; 48:12-13; Mal 2:10; Ps 33:6-9; 104:24; 148:4-5; Is 64:8; Acts 4:24',
+          ],
+          [
+            'And in Jesus Christ his only Son our Lord:',
+            'Matt 1:21; Luke 2:11; John 3:18; 6:29, 67-69; 13:13; 14:1; 20:31; Acts 8:37; 1 John 4:9; Gen 49:10; Ps 2:7; Luke 1:31, 35; John 1:18; 2 Cor 1:3; 1 Tim 1:15; Heb 2:14; 1 Pet 1:20',
+          ],
+          [
+            'Who was conceived by the Holy Ghost, Born of the Virgin Mary:',
+            'Is 7:14; Matt 1:20, 22-25; Luke 1:26-35; Is 9:6; Luke 2:7, 21; Gal 4:4; Phil 2:7; Heb 2:17',
+          ],
+          [
+            'Suffered under Pontius Pilate, Was crucified, dead, and buried:',
+            'Matt 12:40; 26:38; 27:1-2, 26-31, 50, 59-60; Mark 9:12; Luke 22:44; 1 Pet 4:1; Dan 9:26; Mark 14:21; Luke 23:46; John 19:30; Acts 26:23',
+          ],
+          [
+            'He descended into hell; The third day he rose again from the dead:',
+            'Ps 16:10; Is 5:14; Acts 2:24, 27; Rom 4:24-25; 1 Cor 15:4; Eph 4:9; Matt 28:1; Luke 23:43; 24:39; John 20:20, 27',
+          ],
+          [
+            'He ascended into heaven, And sitteth on the right hand of God the Father Almighty:',
+            'Mark 16:19; Luke 24:51; Acts 1:9; 7:56; Eph 4:10; Heb 6:20; 10:12; 1 Pet 3:21-22; Ps 68:18; John 6:62; 20:17',
+          ],
+          [
+            'From thence he shall come to judge the quick and the dead.',
+            'Matt 25:31-46; John 5:22, 27; Acts 10:42; 1 Thess 4:16-17; 2 Tim 4:1; Ps 96:13; 98:9; Matt 24:30-31; Rom 14:9; 1 Cor 15:51; Jude 14-15',
+          ],
+          [
+            'I believe in the Holy Ghost:',
+            'Matt 28:19; Mark 3:29; Acts 5:3-4; 19:1-6; 2 Cor 13:14; Matt 12:31; John 15:26; 16:7; Heb 3:7; Eph 1:17; 2 Pet 1:21; 1 John 5:7',
+          ],
+          [
+            'The holy Catholick Church;',
+            'Matt 13:24-30, 47-48; 16:18; 22:9-10; John 10:16; 17:20-21; 1 Cor 10:17; 12:12; Eph 2:19-22; 5:25-27; Col 1:18; 2 Tim 1:9; Heb 11:40; 12:22-23; Rev 5:9; Acts 7:38; 1 Cor 15:9; Eph 1:22-23',
+          ],
+          [
+            'The Communion of Saints:',
+            'John 17:21; Acts 2:42; Rom 1:7; 1 Cor 12:12-27; Eph 4:4; Phil 3:20; 1 Pet 1:15-16; 1 John 1:3, 7; Rev 1:9; Mal 3:16; Rom 12:5; 15:25; 2 Cor 13:14; Eph 1:1; Heb 12:22-23',
+          ],
+          [
+            'The Forgiveness of sins:',
+            'Ps 130:4; Luke 24:47; Acts 13:38; Rom 4:7-8; Eph 1:7; Heb 9:22; 1 John 2:1-2; Jer 31:34; Luke 6:37; 2 Cor 5:19; Heb 10:12; James 5:15; 1 John 3:4',
+          ],
+          [
+            'The Resurrection of the body,',
+            'Is 26:19; John 5:28-29; Rom 8:23; 1 Cor 15:22, 52; Rev 20:12-13; Dan 12:2; Matt 22:32; Rom 8:11; 1 Thess 4:17',
+          ],
+          [
+            'And the Life everlasting. Amen.',
+            'Matt 13:43; 25:46; Mark 9:44; John 3:16; Rev 14:11; 22:3, 5; Ps 16:11; Eccles 11:3; John 12:50; 2 Cor 5:10; Gal 6:8; 1 Tim 1:16',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'salutation',
+    title: 'The Lord be with you',
+    opens: ['the lord be with you'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: '… the minister first blesses them with The Lord be with you; which, it must be observed too, is a very proper salutation in this place, viz. after a public and solemn profession of their faith.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'The Lord be with you.\nAnswer. And with thy spirit.',
+            'Ruth 2:4; Ps 129:8; Gal 6:18; 2 Thess 3:16; 2 Tim 4:22; Philem 25; 2 John 10',
+          ],
+          ['Priest. Let us pray.', 'Phil 4:6; James 5:13; Acts 21:5'],
+        ],
+        lines: true,
+      },
+    ],
+  },
+  {
+    id: 'kyrie',
+    title: 'Lord, have mercy upon us',
+    opens: ['lord have mercy upon us'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'But being unclean, like the lepers recorded by St. Luke, before we come to address ourselves to God, we begin to cry, Lord have mercy on us …',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Lord, have mercy upon us.\nChrist, have mercy upon us.\nLord, have mercy upon us.',
+            'Ps 6:2; 123:3; Luke 17:13',
+          ],
+        ],
+        lines: true,
+      },
+    ],
   },
   {
     id: 'lords-prayer',
     title: 'The Lord’s Prayer',
     opens: ['our father who art in heaven', 'our father in heaven'],
-    source: '1662, from the Gospels',
-    text: 'Wheatly, on praying in the words of Christ: the Father, “if he cannot deny us when we ask in his Son’s name, can much less do so when we speak in his words also.”',
-    scripture: 'Matthew 6:9-13; Luke 11:2-4',
-    works: ['wheatly'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: '… its being drawn up by our glorious Advocate, who knew both his Father’s sufficiency and our wants, may assure us, that it contains every thing fit for us to ask, or his Father to grant.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Our Father, which art in heaven, Hallowed be thy Name. Thy kingdom come. Thy will be done in earth, As it is in heaven. Give us this day our daily bread. And forgive us our trespasses, As we forgive them that trespass against us. And lead us not into temptation, But deliver us from evil. For thine is the kingdom, and the power, and the glory, For ever and ever. Amen.',
+            'Matt 6:9-13; Luke 11:2-4',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'suffrages',
-    title: 'The suffrages',
+    title: 'The versicles',
     opens: ['o lord show your mercy upon us', 'o lord show thy mercy upon us'],
-    source: '1662, with a petition from 1979',
-    text: 'These versicles are, Wheatly says, “taken chiefly out of the Psalms, and containing the sum of all the following collects.” The petition for the needy is not in 1662; it is in the American book of 1979.',
-    scripture: 'Psalms 85:7; 28:9; 51:10-11',
-    works: ['wheatly', 'bcp1979'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'Before the minister begins to pray alone for the people, they are to join with him (according to the primitive way of praying) in some short versicles and responsals taken chiefly out of the Psalms, and containing the sum of all the following collects.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O Lord, shew thy mercy upon us.\nAnswer. And grant us thy salvation.',
+            'Ps 50:23; 85:7; Jer 42:12; Ps 35:3; 119:41',
+          ],
+          [
+            'Priest. O Lord, save the Queen.',
+            '1 Sam 10:24; 2 Kings 11:12; 1 Kings 1:34',
+          ],
+          [
+            'Answer. And mercifully hear us when we call upon thee.',
+            '1 Kings 8:30; 2 Chron 6:42; Ps 20:9; Ps 4:1; 69:13',
+          ],
+          [
+            'Priest. Endue thy Ministers with righteousness.\nAnswer. And make thy chosen people joyful.',
+            '2 Chron 6:41; Ps 132:9, 16; Is 61:10; Ps 5:11; 72:1; Is 56:7',
+          ],
+          [
+            'Priest. O Lord, save thy people.\nAnswer. And bless thine inheritance.',
+            'Deut 26:15; Ps 28:9; 74:2; Jer 31:7; 2 Sam 22:28; Ps 68:9; Is 19:25',
+          ],
+          [
+            'Priest. Give peace in our time, O Lord.',
+            '1 Chron 22:9; Ps 22:11; 29:11; 108:12; Is 26:12; John 14:27',
+          ],
+          [
+            'Answer. Because there is none other that fighteth for us, but only thou, O God.',
+            'Ex 14:14; Josh 10:14; 2 Chron 32:8; Ps 20:7-8; 33:16-20; 60:11; 62:2; Josh 23:3, 10',
+          ],
+          [
+            'Priest. O God, make clean our hearts within us.\nAnswer. And take not thy Holy Spirit from us.',
+            'Gen 6:3; Ps 51:10-11; Ezek 36:27, 29; Matt 5:8; Zech 13:1; Rom 12:2; Eph 4:23',
+          ],
+        ],
+        lines: true,
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        lines: true,
+        parts: [
+          [
+            'V. Show us your mercy, O Lord;\nR. And grant us your salvation.\nV. Clothe your ministers with righteousness;\nR. Let your people sing with joy.\nV. Give peace, O Lord, in all the world;\nR. For only in you can we live in safety.\nV. Lord, keep this nation under your care;\nR. And guide us in the way of justice and truth.\nV. Let your way be known upon earth;\nR. Your saving health among all nations.\nV. Let not the needy, O Lord, be forgotten;\nR. Nor the hope of the poor be taken away.\nV. Create in us clean hearts, O God;\nR. And sustain us with your Holy Spirit.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'advent-4',
-    title: 'The collect of Advent 4',
+    title: 'The fourth Sunday in Advent',
     opens: ['stir up your power o lord', 'stir up thy power o lord'],
-    source: '1662, from the Gelasian Sacramentary',
-    text: 'The Latin begins “Excita, quaesumus, Domine, potentiam tuam et veni.” The 1662 book has “raise up”; “stir up” is closer to the Latin.',
-    scripture: 'Psalm 80:2; Hebrews 12:1',
-    works: ['blunt'],
+    quotes: [],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O Lord, raise up (we pray thee) thy power, and come among us, and with great might succour us;',
+            'Ps 22:19; 80:2; Is 40:29; 51:9; 2 Cor 6:2; Eph 1:19; 6:10',
+          ],
+          [
+            'that whereas, through our sins and wickedness, we are sore let and hindered in running the race that is set before us,',
+            'Ps 31:10; 119:32; Is 38:14; Rom 7:5, 22; Heb 12:1; Is 59:2',
+          ],
+          [
+            'thy bountiful grace and mercy may speedily help and deliver us;',
+            'Ps 31:2; 40:13, 17; 44:26; 70:1; 2 Cor 12:9; Ps 130:8',
+          ],
+          [
+            'through the satisfaction of thy Son our Lord, to whom with thee and the Holy Ghost be honour and glory, world without end. Amen.',
+            'Is 53:4-6, 12; Rom 3:24-26; 1 John 2:1-2; James 5:11',
+          ],
+        ],
+      },
+      {
+        label: 'Latin text',
+        work: 'blunt',
+        parts: [
+          [
+            'Excita, quaesumus, Domine, potentiam Tuam et veni, et magna nobis virtute succurre; ut per auxilium gratiae Tuae quod nostra peccata praepediunt, indulgentia Tuae propitiationis acceleret. Qui vivis et regnas cum Deo Patre.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'collect-of-the-day',
-    title: 'The collect of the day',
+    title: 'The collects',
     section: 'Collect(s) of the Day',
-    source: 'The source of this collect is not yet noted',
-    text: 'Wheatly on why the prayers are short: each begins “with some of the attributes or perfections of God,” which are easy to keep in mind for so long, “which in a long one would be too apt to scatter and vanish away.”',
-    scripture: 'John 16:23',
-    works: ['wheatly'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'For every one of them beginning with some of the attributes or perfections of God, and so suggesting to us right apprehensions of him at first, it is easy to preserve them in our minds during the space of a short prayer, which in a long one would be too apt to scatter and vanish away.',
+      },
+    ],
+    texts: [],
   },
   {
     id: 'collect-sunday',
-    title: 'The collect for Sunday',
+    title: 'On Sunday',
     opens: ['o god our king by the resurrection of'],
-    source: '1979 American Prayer Book',
-    text: 'It is among the prayers at the end of that book, under the title “On Sunday.” The 1662 office has the same two collects every morning, for peace and for grace.',
-    works: ['bcp1979prayers'],
+    quotes: [],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979prayers',
+        parts: [
+          [
+            'O God our King, by the resurrection of your Son Jesus Christ on the first day of the week, you conquered sin, put death to flight, and gave us the hope of everlasting life: Redeem all our days by this victory; forgive our sins, banish our fears, make us bold to praise you and to do your will; and steel us to wait for the consummation of your kingdom on the last great Day; through the same Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'collect-renewal',
-    title: 'The collect for the renewal of life',
+    title: 'A Collect for the Renewal of Life',
     opens: ['o god the king eternal'],
-    source: '1979 American Prayer Book',
-    text: 'It is one of the collects of Morning Prayer in that book. The 1662 office has the same two collects every morning, for peace and for grace.',
-    works: ['bcp1979'],
+    quotes: [],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'O God, the King eternal, whose light divides the day from the night and turns the shadow of death into the morning: Drive far from us all wrong desires, incline our hearts to keep your law, and guide our feet into the way of peace; that, having done your will with cheerfulness during the day, we may, when night comes, rejoice to give you thanks; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'collect-peace',
-    title: 'The collect for peace',
+    title: 'The second collect, for peace',
     opens: [
       'o god the author of peace and lover of concord',
       'o god who art the author of peace and lover of concord',
     ],
-    source: '1662, from the Gelasian Sacramentary',
-    text: 'The Latin has “cui servire, regnare est”: to serve you is to reign. The English made it “whose service is perfect freedom.” In the morning, Wheatly says, “we pray for outward peace”; the evening collect asks for inward.',
-    scripture: 'John 17:3; 8:36',
-    works: ['blunt', 'wheatly'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'The second collect, for peace, both for the morning and evening service, are, word for word, translated out of the Sacramentary of St. Gregory; each of them being suited to the office it is assigned to.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O God, who art the author of peace',
+            'Ps 46:9; Ezek 34:25; Luke 2:14; Rom 15:33; 1 Cor 14:33; Is 45:7; Jer 14:13; Hag 2:9; 2 Thess 3:16',
+          ],
+          [
+            'and lover of concord,',
+            'Ps 133:1; Matt 5:9; John 13:34-35; Rom 15:5; Eph 4:3; 2 Cor 13:11',
+          ],
+          [
+            'in knowledge of whom standeth our eternal life,',
+            'John 17:3; 1 John 5:20; John 8:19, 54-55; 2 Cor 4:6; 2 Thess 1:8',
+          ],
+          [
+            'whose service is perfect freedom;',
+            'Matt 11:29-30; John 8:32, 36; Rom 6:20, 22; Gal 5:1; Ps 119:45; Is 61:1; 1 Cor 7:22; James 1:25',
+          ],
+          [
+            'Defend us thy humble servants in all assaults of our enemies;',
+            'Ps 7:1; 59:1; 143:12; Neh 1:10-11; Ps 9:12; 10:12; 79:2-6',
+          ],
+          [
+            'that we, surely trusting in thy defence, may not fear the power of any adversaries,',
+            'Ps 27:1, 3; 28:7; 59:16; Phil 1:28; Eph 6:11-18',
+          ],
+          [
+            'through the might of Jesus Christ our Lord. Amen.',
+            'Ps 118:6; John 15:5; Rom 8:31, 35, 37; 2 Cor 12:9; Phil 4:13; Heb 2:18; 1 Cor 1:18; Col 1:29; 2:15; 2 Tim 1:9, 12; 4:18',
+          ],
+        ],
+      },
+      {
+        label: 'Latin text',
+        work: 'blunt',
+        parts: [
+          [
+            'Deus Auctor pacis et Amator, Quem nosse vivere: Cui servire, regnare est; protege ab omnibus impugnationibus supplices Tuos; ut qui in defensione Tua confidimus, nullius hostilitatis arma timeamus. Per Jesum Christum Dominum nostrum. Amen.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'collect-grace',
-    title: 'The collect for grace',
+    title: 'The third collect, for grace',
     opens: ['o lord our heavenly father almighty and everlasting god'],
-    source: '1662, from the medieval office of Prime',
-    text: 'Its beginning is the Latin “qui nos ad principium hujus diei.” Prime was the prayer of the first hour. Wheatly finds it fit for a time “when we are probably going to be exposed to various dangers and temptations.”',
-    scripture: 'Psalm 121:3; Lamentations 3:22-23',
-    works: ['blunt', 'procter'],
+    quotes: [
+      {
+        work: 'wheatlyScan',
+        text: 'That in the morning service, for grace, is very proper to be used in the beginning of the day, when we are probably going to be exposed to various dangers and temptations.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O Lord, our heavenly Father,',
+            'Is 64:8; Matt 6:6, 9; 23:9; 2 Chron 20:6',
+          ],
+          [
+            'Almighty and everlasting God,',
+            'Ps 90:2; 102:27; Hab 1:12; Matt 19:26; Rev 11:17',
+          ],
+          [
+            'who hast safely brought us to the beginning of this day;',
+            'Neh 9:6; Ps 3:5; 30:3; 66:9; Lam 3:22-23; Acts 17:28; 1 Sam 7:12; 2 Sam 7:18; Ps 71:6',
+          ],
+          [
+            'Defend us in the same with thy mighty power;',
+            'Ps 59:9; 94:22; 106:8; Prov 18:10; Ps 25:20; 89:13; 127:1; Zech 12:8; 1 Pet 1:5',
+          ],
+          [
+            'and grant that this day we fall into no sin,',
+            'Ps 17:5; 119:10, 133; 1 Sam 2:9; Ps 19:13; Rom 6:12-14',
+          ],
+          [
+            'neither run into any kind of danger;',
+            'Ps 71:12; 121:3, 8; Matt 6:13; 1 Chron 4:10; Prov 30:8-9; John 17:15; 2 Cor 12:7-8',
+          ],
+          [
+            'but that all our doings may be ordered by thy governance,',
+            'Ps 139:24; Prov 3:5-6; 8:20; Ps 119:5, 36, 168',
+          ],
+          [
+            'to do always that is righteous in thy sight;',
+            'Ps 37:23; 119:112, 117; Heb 13:20-21; Job 1:1; Ps 119:35; Luke 1:6; Acts 23:1',
+          ],
+          [
+            'through Jesus Christ our Lord. Amen.',
+            'John 16:23-24; Eph 2:18; Col 3:17; Jude 24-25; John 14:6; 2 Cor 12:9; Phil 4:13',
+          ],
+        ],
+      },
+      {
+        label: 'Latin text',
+        work: 'procter',
+        parts: [
+          [
+            'Domine sancte, pater omnipotens, aeterne Deus, qui nos ad principium hujus diei pervenire fecisti, tua nos hodie salva virtute: et concede ut in hac die ad nullum declinemus peccatum, nec ullum incurramus periculum: sed semper ad tuam justitiam faciendam omnis nostra actio tuo moderamine dirigatur. Per.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'collect-guidance',
-    title: 'The collect for guidance',
+    title: 'A Collect for Guidance',
     opens: [
       'heavenly father in you we live',
       'heavenly father in whom we live',
     ],
-    source: '1979 American Prayer Book',
-    text: 'It is one of the collects of Morning Prayer in that book. It opens with the words that Paul quoted to the Athenians.',
-    scripture: 'Acts 17:28',
-    works: ['bcp1979'],
+    quotes: [],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Heavenly Father, in you we live and move and have our being: We humbly pray you so to guide and govern us by your Holy Spirit, that in all the cares and occupations of our life we may not forget you, but may remember that we are ever walking in your sight; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'collect-endurance',
-    title: 'The collect for endurance',
+    title: 'A Collect for Fridays',
     opens: ['almighty god whose most dear son went not up to joy'],
-    source: '1979 American Prayer Book',
-    text: 'That book too has it at Morning Prayer on Fridays, the day of the Crucifixion.',
-    scripture: 'Luke 24:26',
-    works: ['bcp1979'],
+    quotes: [],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Almighty God, whose most dear Son went not up to joy but first he suffered pain, and entered not into glory before he was crucified: Mercifully grant that we, walking in the way of the cross, may find it none other than the way of life and peace; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'collect-sabbath',
-    title: 'The collect for Sabbath rest',
+    title: 'A Collect for Saturdays',
     opens: ['almighty god who after the creation of the world'],
-    source: '1979 American Prayer Book',
-    text: 'That book too has it at Morning Prayer on Saturdays, the seventh day.',
-    scripture: 'Genesis 2:2-3; Hebrews 4:9',
-    works: ['bcp1979'],
+    quotes: [],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Almighty God, who after the creation of the world rested from all your works and sanctified a day of rest for all your creatures: Grant that we, putting away all earthly anxieties, may be duly prepared for the service of your sanctuary, and that our rest here upon earth may be a preparation for the eternal rest promised to your people in heaven; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'clergy-and-people',
-    title: 'The prayer for clergy and people',
+    title: 'A Prayer for the Clergy and people',
     opens: [
       'almighty and everlasting god who alone works great marvels',
       'almighty and everlasting god who alone workest great marvels',
     ],
-    source: '1662, from the Gelasian Sacramentary',
-    text: 'The Latin is “qui facis mirabilia magna solus.” To gather and keep a Church, Wheatly says, is “a greater miracle of love than to create the world”; the words may also recall Pentecost.',
-    scripture: 'Psalm 136:4',
-    works: ['wheatly', 'procter'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'And because to gather a Church at first out of infidels, and then to protect it continually from its enemies, is an act of as great power, and a greater miracle of love than to create the world …',
+      },
+      {
+        work: 'procter',
+        text: '… it is found as early as the old Roman Sacramentary called Gelasian.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Almighty and everlasting God, who alone workest great marvels;',
+            'Gen 17:1; Ex 15:11; Ps 72:18; 90:2; 136:3-4; Acts 2:1-7, 11; Eph 1:18-19; Job 5:9; Ps 83:18; 135:6; Dan 4:2-3; 6:27; Rev 15:3',
+          ],
+          [
+            'Send down upon our Bishops, and Curates, and all Congregations committed to their charge,',
+            'John 17:20; Acts 20:28; 2 Cor 1:11; 4:7; 8:23; Eph 4:11-13; Phil 1:1; Col 4:3; 2 Thess 1:11; 3:1; Acts 2:17',
+          ],
+          [
+            'the healthful Spirit of thy grace;',
+            'Ps 67; 92:12-14; 104:30; 132:16; Is 44:3; Joel 2:28; Mal 4:2; Eph 2:1-2; Tit 2:11; 3:5; Neh 9:20; Luke 11:13',
+          ],
+          [
+            'and that they may truly please thee,',
+            'Col 1:9-10; 1 Thess 4:1; Heb 13:20-21; Prov 16:7; John 8:29; Col 3:23',
+          ],
+          [
+            'pour upon them the continual dew of thy blessing.',
+            'Deut 33:28; Ps 133:3; Is 32:15; 44:3; Ezek 34:26; Hos 14:5; Eph 1:3; Luke 24:49; 1 Pet 1:12; 1 John 2:20, 27',
+          ],
+          [
+            'Grant this, O Lord, for the honour of our Advocate and Mediator, Jesus Christ. Amen.',
+            'Ps 38:15; John 8:29; Rom 8:34; Eph 4:8; 2 Thess 1:11-12; 1 Tim 2:5; 1 John 2:1',
+          ],
+        ],
+      },
+      {
+        label: 'Latin text',
+        work: 'procter',
+        parts: [
+          [
+            'Omnipotens sempiterne deus, qui facis mirabilia magna solus, praetende super famulos tuos pontifices et super cunctas congregationes illis commissas spiritum gratiae salutaris, et ut in veritate tibi complaceant perpetuum eis rorem tuae benedictionis infunde. Per.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'mission-peoples',
-    title: 'The prayer for mission',
+    title: 'Prayers for mission',
     opens: [
       'o god you have made of one blood',
       'o god who hast made of one blood',
     ],
-    source: '1979 American Prayer Book',
-    text: 'It is one of the prayers for mission at Morning Prayer in that book. The 1662 office prays here for the king, the royal family, and the clergy and people.',
-    scripture: 'Acts 17:26; Ephesians 2:17',
-    works: ['bcp1979'],
+    quotes: [],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'O God, you have made of one blood all the peoples of the earth, and sent your blessed Son to preach peace to those who are far off and to those who are near: Grant that people everywhere may seek after you and find you; bring the nations into your fold; pour out your Spirit upon all flesh; and hasten the coming of your kingdom; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'mission-arms',
-    title: 'The prayer for mission',
+    title: 'Prayers for mission',
     opens: [
       'lord jesus christ you stretched out your arms of love',
       'lord jesus christ who didst stretch out thine arms of love',
     ],
-    source: '1979 American Prayer Book',
-    text: 'It is one of the prayers for mission at Morning Prayer in that book. The 1662 office prays here for the king, the royal family, and the clergy and people.',
-    scripture: 'John 12:32',
-    works: ['bcp1979'],
+    quotes: [],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Lord Jesus Christ, you stretched out your arms of love on the hard wood of the cross that everyone might come within the reach of your saving embrace: So clothe us in your Spirit that we, reaching forth our hands in love, may bring those who do not know you to the knowledge and love of you; for the honor of your Name. Amen.',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'general-thanksgiving',
-    title: 'The General Thanksgiving',
+    title: 'A General Thanksgiving',
     opens: ['almighty god father of all mercies'],
-    source: '1662; written for that book',
-    text: 'Blunt gives it to Edward Reynolds, bishop of Norwich, whose opening seems to borrow from a thanksgiving of Queen Elizabeth I. Wheatly had heard that it was Bishop Sanderson’s.',
-    scripture: 'Psalm 145:7-20; Isaiah 29:13; Romans 12:1',
-    works: ['blunt', 'wheatly'],
+    quotes: [
+      {
+        work: 'blunt',
+        text: 'It was composed or compiled by Reynolds, Bishop of Norwich, for the revision of 1661.',
+      },
+      {
+        work: 'wheatlyThanks',
+        text: '… drawn up (as it is said) by Bishop Sanderson, and so admirably composed, that it is fit to be said by all men who would give God thanks for common blessings …',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Almighty God, Father of all mercies, we thine unworthy servants do give thee most humble and hearty thanks for all thy goodness and loving-kindness to us, and to all men; [particularly to those who desire now to offer up their praises and thanksgivings for thy late mercies vouchsafed unto them.]',
+            'Gen 32:10; 2 Sam 7:18; 1 Chron 29:10, 13; Ps 63:3; 75:1; 106:2; 139:18; 145:7-20; Is 63:7; 2 Cor 1:3; 1 Thess 5:18; Tit 3:5; Ps 57:10; 107:8; 138:2; Luke 17:17-18',
+          ],
+          ['We bless thee for our creation,', 'Ps 139:14; Rev 4:10-11'],
+          ['preservation,', 'Neh 9:5-7; Ps 71:6; Luke 12:6-7'],
+          [
+            'and all the blessings of this life;',
+            'Deut 8:10-14; Ps 103:2-5; Eph 5:20',
+          ],
+          [
+            'but above all, for thine inestimable love in the redemption of the world by our Lord Jesus Christ;',
+            'John 3:16-17; Col 1:12-14; Rev 1:5-6',
+          ],
+          [
+            'for the means of grace,',
+            'Ps 122:1; Acts 2:41-42; Rom 10:17; Eph 1:3; 4:11, 13; 2 Tim 3:16-17; Heb 4:16; 2 Pet 1:2, 4; John 1:17',
+          ],
+          [
+            'and for the hope of glory.',
+            'Rom 5:1-2; Col 1:3-5, 26-27; 1 Pet 1:3-4',
+          ],
+          [
+            'And, we beseech thee, give us that due sense of all thy mercies, that our hearts may be unfeignedly thankful,',
+            '1 Sam 12:24; Ezra 9:13-14; Ps 9:1; 33:1; 40:5; 107:8; 147:1',
+          ],
+          [
+            'and that we may shew forth thy praise, not only with our lips, but in our lives; by giving up ourselves to thy service, and by walking before thee in holiness and righteousness all our days; through Jesus Christ our Lord, to whom with thee and the Holy Ghost be all honour and glory, world without end. Amen.',
+            'Ps 50:23; 63:3, 5; 103:1-2; 111:1-2; Prov 15:8; Mic 4:5; Matt 5:16; 12:34-35; John 14:23; Rom 12:1; 16:27; Eph 4:24; 5:20; Jude 20-21; Is 29:13; 54:17; 58:13-14',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'chrysostom',
-    title: 'The prayer of St. John Chrysostom',
+    title: 'A Prayer of St. Chrysostom',
     opens: [
       'almighty god you have given us grace at this time',
       'almighty god who hast given us grace at this time',
     ],
-    source: '1662, from the Byzantine Liturgy',
-    text: 'It is found in the Liturgies of Basil and Chrysostom from at least the ninth century, but was written by neither. Wheatly notes that we leave our requests to God’s will, and ask outright for only two things: knowledge of his truth, and life everlasting.',
-    scripture: 'Matthew 18:19-20',
-    works: ['procter', 'wheatly'],
+    quotes: [
+      {
+        work: 'procter',
+        text: 'The Prayer of St. Chrysostom is found in the Liturgies of S. Basil and S. Chrysostom; the composition of it cannot be ascribed to either of those fathers, but the prayer forms part of the Byzantine Liturgy from at least the ninth century onward …',
+      },
+      {
+        work: 'wheatly',
+        text: '… we do not peremptorily desire that he would give us all we have prayed for, but submit our prayers to his heavenly will …',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          ['Almighty God,', 'Ps 45:3; Is 9:6; Rom 9:5; Rev 1:8, 18'],
+          [
+            'who hast given us grace at this time with one accord to make our common supplications unto thee;',
+            'Ps 10:17; Luke 11:1; Acts 1:14; 2:1; 4:24; Eph 6:18; 1 Tim 1:12, 14; Heb 12:28; Ps 62:8; 66:8; Is 8:19; 2 Tim 4:22',
+          ],
+          [
+            'and dost promise, that when two or three are gathered together in thy Name thou wilt grant their requests;',
+            'Ex 20:24; Is 56:7; Matt 18:19-20; John 14:14; Acts 12:12; 1 John 5:14-15',
+          ],
+          [
+            'Fulfil now, O Lord, the desires and petitions of thy servants, as may be most expedient for them;',
+            'Ps 20:1, 4-5; 21:2; 145:18-19; Jonah 2:7; Luke 22:42; 1 Cor 10:23; Phil 1:22-23; Ps 17:1; 88:2; 1 Cor 6:12; 2 Cor 8:10',
+          ],
+          [
+            'granting us in this world knowledge of thy truth,',
+            'Hab 2:14; Matt 6:33; John 17:3; 1 Tim 2:3-4; 1 John 5:20; Tit 2:12; Heb 13:14; 1 John 2:3',
+          ],
+          [
+            'and in the world to come life everlasting. Amen.',
+            'Matt 13:43; Rom 6:22-23; 2 Pet 3:18; 2 Cor 4:18; Heb 2:5; 11:10, 14',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'the-grace',
-    title: 'The Grace',
+    title: '2 Cor. 13',
     opens: ['the grace of our lord jesus christ and the love of god'],
-    source: '1662, from St. Paul',
-    text: 'Wheatly thinks that it took the place of the blessing with which the priest dismissed the people under the law, now that the three Persons are revealed. He calls it “rather a prayer than a blessing.”',
-    scripture: '2 Corinthians 13:14; Numbers 6:24-26',
-    works: ['wheatly'],
+    quotes: [
+      {
+        work: 'wheatly',
+        text: 'The whole service being thus finished, the minister closes it with that benedictory prayer of St. Paul, with which he concludes most of his Epistles …',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'The grace of our Lord Jesus Christ, and the love of God, and the fellowship of the Holy Ghost, be with us all evermore. Amen.',
+            '2 Cor 13:14',
+          ],
+        ],
+      },
+    ],
   },
 ];

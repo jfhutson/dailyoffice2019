@@ -60,13 +60,21 @@ describe('commentary notes', () => {
       COMMENTARY_NOTES.length
     );
     for (const note of COMMENTARY_NOTES) {
-      expect(note.title && note.source && note.text, note.id).toBeTruthy();
-      expect(note.text.split(' ').length, note.id).toBeLessThanOrEqual(60);
-      expect(note.works.length, note.id).toBeGreaterThan(0);
-      expect(
-        note.works.every((key) => WORKS[key]),
-        note.id
-      ).toBe(true);
+      expect(note.title, note.id).toBeTruthy();
+      const quoted = [...note.quotes, ...note.texts];
+      expect(quoted.length, note.id).toBeGreaterThan(0);
+      for (const { work } of quoted) {
+        expect(WORKS[work], `${note.id}: ${work}`).toBeTruthy();
+      }
+      for (const [words, verses] of note.texts.flatMap((t) => t.parts)) {
+        expect(words, note.id).toBeTruthy();
+        // "Ps 51:15; 63:5; 1 John 2:1-2", "Ps 32; 51", "Jude 24-25"
+        if (verses) {
+          expect(verses, note.id).toMatch(
+            /^((^|; )([123] )?([A-Z][a-z]+ )?\d+(-\d+)?(:\d+(-\d+)?(, \d+(-\d+)?)*)?)+$/
+          );
+        }
+      }
       for (const words of note.opens || []) {
         expect(words).toMatch(/^[a-z ]+$/);
       }
@@ -114,11 +122,15 @@ describe('notes in the office', () => {
     wrapper = mount(OfficeLines, { props: { modules, commentary: true } });
     await nextTick();
     const button = wrapper.get('button');
-    expect(button.attributes('aria-label')).toBe('Note: The preces');
+    expect(button.attributes('aria-label')).toBe('Note: The responses');
     expect(wrapper.find('aside').exists()).toBe(false);
     await button.trigger('click');
     expect(button.attributes('aria-expanded')).toBe('true');
-    expect(wrapper.get('aside').text()).toContain('Psalms 51:15');
+    const [text, references] = wrapper.findAll('aside details');
+    expect(text.get('summary').text()).toBe('1662 text');
+    expect(text.text()).toContain('O Lord, open thou our lips.');
+    expect(references.get('summary').text()).toBe('Scripture references');
+    expect(references.text()).toContain('Ps 51:15; 63:5; Ezek 29:21');
     await button.trigger('click');
     expect(wrapper.find('aside').exists()).toBe(false);
   });

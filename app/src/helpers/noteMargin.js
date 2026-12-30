@@ -32,7 +32,8 @@ export function noteOffsets(notes) {
 const shown = new Set();
 let observer = null;
 
-async function arrange() {
+/** Places every note again, for example when one of them opens. */
+export async function arrange() {
   const notes = [...shown].sort((a, b) =>
     a.anchor.compareDocumentPosition(b.anchor) &
     window.Node.DOCUMENT_POSITION_FOLLOWING

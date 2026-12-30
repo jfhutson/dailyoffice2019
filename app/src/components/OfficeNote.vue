@@ -18,7 +18,7 @@
         width: `${place.width}px`,
       }"
     >
-      <OfficeNoteText :note="note" />
+      <OfficeNoteText :note="note" @resize="arrange" />
     </aside>
     <template v-else>
       <button
@@ -46,7 +46,7 @@
 <script setup>
 import { ref, useId } from 'vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
-import { useNoteMargin } from '@/helpers/noteMargin';
+import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 
 defineProps({
   // From src/data/commentaryNotes.js
@@ -80,6 +80,18 @@ const { anchor, place, gap } = useNoteMargin();
   position: absolute;
   padding-left: var(--space-3);
   border-left: 1px solid var(--rule-strong);
+}
+
+/* A long text or list scrolls, so that the notes below stay by their texts. */
+.office-note--margin :deep(.note-body) {
+  max-height: 16rem;
+  overflow-y: auto;
+  /* A shade at the foot while there is more, covered at the end of the list */
+  background:
+    linear-gradient(transparent, var(--paper) 75%) bottom / 100% 2rem no-repeat
+      local,
+    linear-gradient(transparent, var(--rule-strong)) bottom / 100% 0.75rem
+      no-repeat;
 }
 
 .office-note:not(.office-note--margin) .office-note__body {

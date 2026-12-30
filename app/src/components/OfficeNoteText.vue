@@ -1,28 +1,48 @@
 <template>
   <div class="note-title">{{ note.title }}</div>
-  <div class="note-source">{{ note.source }}</div>
-  <div>{{ note.text }}</div>
-  <div class="note-foot">
-    <span v-if="note.scripture">{{ note.scripture }}. </span
-    ><template v-for="(work, index) in works" :key="work.url"
-      ><template v-if="index">; </template
-      ><a :href="work.url" target="_blank" rel="noopener noreferrer">{{
-        work.name
-      }}</a></template
-    >
+  <div v-for="quote in note.quotes" :key="quote.text" class="note-quote">
+    “{{ quote.text }}”
+    <OfficeNoteWork :work="quote.work" />
   </div>
+  <template v-for="text in note.texts" :key="text.label">
+    <details class="note-more" @toggle="$emit('resize')">
+      <summary>{{ text.label }}</summary>
+      <div class="note-body" tabindex="0">
+        <div class="note-words">{{ words(text) }}</div>
+        <OfficeNoteWork :work="text.work" />
+      </div>
+    </details>
+    <details
+      v-if="references(text).length"
+      class="note-more"
+      @toggle="$emit('resize')"
+    >
+      <summary>Scripture references</summary>
+      <div class="note-body" tabindex="0">
+        <div v-for="[phrase, verses] in references(text)" :key="phrase">
+          <template v-if="text.parts.length > 1">
+            <i>{{ phrase }}</i
+            >{{ ' ' }}</template
+          >{{ verses }}
+        </div>
+        <OfficeNoteWork :work="text.work" />
+      </div>
+    </details>
+  </template>
 </template>
 
 <script setup>
-import { computed } from 'vue';
-import { WORKS } from '@/data/commentaryNotes';
+import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 
-const props = defineProps({
+defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
 });
+defineEmits(['resize']);
 
-const works = computed(() => props.note.works.map((key) => WORKS[key]));
+const words = ({ parts, lines }) =>
+  parts.map(([phrase]) => phrase).join(lines ? '\n' : ' ');
+const references = ({ parts }) => parts.filter(([, verses]) => verses);
 </script>
 
 <style scoped>
@@ -34,20 +54,35 @@ const works = computed(() => props.note.works.map((key) => WORKS[key]));
   letter-spacing: var(--tracking-caps);
 }
 
-.note-source {
-  margin-bottom: var(--space-1);
-  color: var(--ink);
-  font-style: italic;
+.note-quote + .note-quote {
+  margin-top: var(--space-2);
 }
 
-.note-foot {
+.note-words {
+  white-space: pre-line;
+}
+
+.note-body > div + div {
   margin-top: var(--space-1);
-  font-size: var(--text-xs);
 }
 
-.note-foot a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+.note-more summary {
+  padding: var(--space-1) 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.note-more summary:focus-visible,
+.note-body:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--focus-ring);
+}
+
+/* A comfortable touch target where notes open in the text */
+@media (pointer: coarse) {
+  .note-more summary {
+    padding: var(--space-3) 0;
+  }
 }
 </style>
