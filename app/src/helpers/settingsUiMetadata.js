@@ -20,6 +20,22 @@ export const SETTING_CATEGORIES = [
   { key: 'Expert', label: 'Advanced' },
 ];
 
+/*
+  Settings that refine a choice of another setting: shown inside that
+  setting's open panel, under the choice they wait for, once it is made.
+*/
+export const NESTED_SETTINGS = {
+  evening_prayer_examen_confession: {
+    within: 'daily_examen',
+    when: 'evening_prayer',
+  },
+  compline_examen_confession: { within: 'daily_examen', when: 'compline' },
+  matins_sermons_office: { within: 'additional_readings', when: 'sermons' },
+  christian_year_office: { within: 'additional_readings', when: 'keble' },
+  rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
+  saints_lives_office: { within: 'additional_readings', when: 'lives' },
+};
+
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
     category: 'Language',
@@ -81,6 +97,46 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 35,
     keywords: ['apocrypha', 'alternate', 'deuterocanon', 'first lesson'],
   },
+  additional_readings: {
+    category: 'Readings',
+    priority: 225,
+    keywords: [
+      'patristic',
+      'church fathers',
+      'homily',
+      'sermon',
+      'saints',
+      'gospel',
+      'matins',
+      'breviary',
+      'keble',
+      'christian year',
+      'poem',
+      'benedict',
+      'oblate',
+      'monastic',
+    ],
+  },
+  matins_sermons_office: {
+    category: 'Readings',
+    priority: 226,
+    keywords: ['sermon', 'church fathers', 'patristic', 'matins', 'breviary'],
+  },
+  christian_year_office: {
+    category: 'Readings',
+    priority: 227,
+    keywords: ['keble', 'christian year', 'poem'],
+  },
+  rule_of_benedict_office: {
+    category: 'Readings',
+    priority: 228,
+    keywords: ['benedict', 'oblate', 'monastic'],
+  },
+  saints_lives_office: {
+    category: 'Readings',
+    priority: 229,
+    keywords: ['saints', 'lives', 'legends', 'biography', 'matins', 'breviary'],
+  },
   reading_audio: {
     category: 'Audio',
     priority: 40,
@@ -106,6 +162,27 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Prayer',
     priority: 200,
     keywords: ['priest', 'lay', 'deacon'],
+  },
+  daily_examen: {
+    category: 'Prayer',
+    priority: 205,
+    keywords: [
+      'examen',
+      'evening prayer',
+      'compline',
+      'confession',
+      'examination of conscience',
+    ],
+  },
+  evening_prayer_examen_confession: {
+    category: 'Prayer',
+    priority: 206,
+    keywords: ['examen', 'evening prayer', 'confession'],
+  },
+  compline_examen_confession: {
+    category: 'Prayer',
+    priority: 207,
+    keywords: ['examen', 'compline', 'confession'],
   },
   morning_prayer_invitatory: {
     category: 'Prayer',
@@ -302,6 +379,78 @@ export function matchesSettingSearch(setting, query) {
     return true;
   }
   return buildSettingSearchText(setting).includes(normalizedQuery);
+}
+
+// Every choice from a list, by the name the server gives it ("a-c").
+const everyChoice = (names) =>
+  names
+    .reduce((sets, name) => [...sets, ...sets.map((s) => [...s, name])], [[]])
+    .reduce((all, set) => ({ ...all, [set.join('-') || 'off']: set }), {});
+
+/*
+  Settings shown as checkboxes, such as one for each office, rather than one
+  choice from a list. The setting still holds a single value; each is listed here with the
+  boxes it checks. The boxes are the options that check just one.
+*/
+const MULTI_CHOICE_SETTINGS = {
+  daily_examen: {
+    off: [],
+    evening_prayer: ['evening_prayer'],
+    compline: ['compline'],
+    both: ['evening_prayer', 'compline'],
+  },
+  additional_readings: everyChoice([
+    'homilies',
+    'sermons',
+    'keble',
+    'rule',
+    'lives',
+  ]),
+};
+
+export function isMultiChoice(setting) {
+  return Boolean(MULTI_CHOICE_SETTINGS[setting.name]);
+}
+
+/*
+  What a reader can pick in a setting: each option, whether it is selected,
+  and the value the setting takes when it is picked (or, for a checkbox,
+  picked or cleared).
+*/
+export function settingChoices(setting, value) {
+  const options = setting.options || [];
+  const boxesByValue = MULTI_CHOICE_SETTINGS[setting.name];
+  if (!boxesByValue) {
+    return options.map((option) => ({
+      option,
+      selected: option.value === value,
+      next: option.value,
+    }));
+  }
+  const checked = boxesByValue[value] || [];
+  return options
+    .filter(({ value: box }) => boxesByValue[box]?.length === 1)
+    .map((option) => {
+      const selected = checked.includes(option.value);
+      const after = selected
+        ? checked.filter((box) => box !== option.value)
+        : [...checked, option.value];
+      const next = Object.keys(boxesByValue).find(
+        (each) =>
+          boxesByValue[each].length === after.length &&
+          boxesByValue[each].every((box) => after.includes(box))
+      );
+      return { option, selected, next };
+    });
+}
+
+// How many rows a search finds: a nested setting is in its parent's row.
+export function countMatchingRows(settings, query) {
+  return new Set(
+    settings
+      .filter((setting) => matchesSettingSearch(setting, query))
+      .map(({ name }) => NESTED_SETTINGS[name]?.within ?? name)
+  ).size;
 }
 
 export function slugifyLabel(value) {

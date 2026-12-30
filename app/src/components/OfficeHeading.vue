@@ -1,5 +1,5 @@
 <template>
-  <h2>{{ line.content }}</h2>
+  <h2 v-html="line.content" />
 </template>
 
 <script>
