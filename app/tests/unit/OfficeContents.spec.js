@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import OfficeContents from '@/components/OfficeContents.vue';
-import UiSheet from '@/ui/UiSheet.vue';
 
 let wrapper;
 
@@ -13,7 +12,6 @@ async function mountContents(titles) {
   wrapper = mount(OfficeContents, {
     attachTo: document.body,
     global: {
-      components: { UiSheet },
       stubs: { UiIcon: true, transition: true },
     },
   });

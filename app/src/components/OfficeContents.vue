@@ -59,6 +59,7 @@
 
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import UiSheet from '@/ui/UiSheet.vue';
 
 /*
   An index of the office's headings, like a ribbon in a printed book: in the
