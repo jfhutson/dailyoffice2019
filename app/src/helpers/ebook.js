@@ -438,6 +438,18 @@ function verseText(content) {
     .replace('*', ' *');
 }
 
+// The asterisk is not said, so it has a class of its own, for red rubrics.
+function verseNodes(doc, content) {
+  const text = verseText(content);
+  const at = text.indexOf('*');
+  if (at === -1) return [text];
+  return [
+    text.slice(0, at),
+    el(doc, 'span', { className: 'verse-asterisk', text: '*' }),
+    text.slice(at + 1),
+  ].filter(Boolean);
+}
+
 const INDENTS = {
   hangingIndent: 'hanging-indent',
   'hanging-indent': 'hanging-indent',
@@ -582,11 +594,14 @@ export function appendLines(doc, body, modules) {
               ' '
             );
           }
-          p.append(
-            people
-              ? el(doc, 'strong', { text: verseText(content) })
-              : doc.createTextNode(verseText(content))
-          );
+          const words = verseNodes(doc, content);
+          if (people) {
+            const strong = el(doc, 'strong');
+            strong.append(...words);
+            p.append(strong);
+          } else {
+            p.append(...words);
+          }
           body.append(p);
         }
       }
@@ -658,6 +673,18 @@ span.sc { font-size: 0.78em; }
 .title-page p { margin: 0.6em 0; }
 .title-page .note { font-size: 0.85em; font-style: italic; margin-top: 2em; }
 nav ol { list-style-type: none; padding-left: 1em; }
+`;
+
+/*
+  Red rubrics (a Display option), set upright, with everything else that is
+  not said: headings, psalm incipits, citations, verse numbers and the
+  asterisk in a psalm verse, as in the app's book.css. The name of the office
+  (h1) stays black.
+*/
+const RED_RUBRICS = `/* Red rubrics */
+p.rubric, p.rubric em, p.versicle .who { font-style: normal; }
+h2, h3, p.citation, p.rubric, p.versicle .who, .verse-asterisk,
+sup, .versenum, .chapternum, .verse-num, .vnumVis { color: #a3201d; }
 `;
 
 function escapeXml(text) {
@@ -876,6 +903,8 @@ export function buildEpub({
   now = new Date(),
   // The cover (a JPEG file's bytes; see ebookCover.js), if there is one.
   cover = null,
+  // All that is not said in red, when the reader has red rubrics.
+  redRubrics = false,
 }) {
   const lang = LANGUAGE_CODES[language] || 'en';
   const id = uuid();
@@ -889,7 +918,7 @@ export function buildEpub({
     ),
     'OEBPS/nav.xhtml': strToU8(navDocument(title, pages, lang)),
     'OEBPS/toc.ncx': strToU8(ncxDocument(id, title, pages)),
-    'OEBPS/style.css': strToU8(STYLE),
+    'OEBPS/style.css': strToU8(STYLE + (redRubrics ? RED_RUBRICS : '')),
     'OEBPS/title.xhtml': strToU8(
       titlePage({ title, subtitle, offices, note, lang })
     ),

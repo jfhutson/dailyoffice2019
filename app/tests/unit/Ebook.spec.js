@@ -203,6 +203,7 @@ describe('office pages', () => {
     const verse = doc.querySelector('p.leader.hanging-indent');
     expect(verse.querySelector('sup').textContent).toBe('1');
     expect(verse.textContent).toContain('<of> the Lord *');
+    expect(verse.querySelector('.verse-asterisk').textContent).toBe('*');
     expect(
       doc.querySelector('p.congregation.space-before strong')
     ).not.toBeNull();
@@ -317,6 +318,14 @@ describe('the EPUB', () => {
     const name = strFromU8(bytes.slice(30, 38));
     expect(name).toBe('mimetype');
     expect(strFromU8(bytes.slice(38, 58))).toBe('application/epub+zip');
+  });
+
+  it('keeps hanging indents on versicles with drop caps', () => {
+    const { bytes } = book();
+    const css = strFromU8(unzipSync(bytes)['OEBPS/style.css']);
+    expect(css).toContain(
+      'p.versicle.drop-cap { margin-left: 5em; text-indent: -5em; }'
+    );
   });
 
   it('lists every page in the package, spine and contents', () => {
