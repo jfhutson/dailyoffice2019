@@ -1490,15 +1490,19 @@ class RuleOfBenedict(Module):
 def with_additional_readings(office, modules):
     """Add the readings from outside Scripture that the reader has chosen, if any."""
     chosen = readings_at(office.settings, office.name.lower().replace(" ", "_"))
+    lessons = (MPFirstReading, EPFirstReading, MPSecondReading, EPSecondReading, MPThirdReading, EPThirdReading)
     if "homilies" in chosen:
-        lessons = (MPFirstReading, EPFirstReading, MPSecondReading, EPSecondReading, MPThirdReading, EPThirdReading)
         modules = [
             added
             for module in modules
             for added in ([module, MatinsHomily(office, module)] if isinstance(module, lessons) else [module])
         ]
     if "sermons" in chosen:
-        modules = modules + [MatinsSermon(office)]
+        # After the last lesson and its homily: at Morning and Evening Prayer before the Creed, at Midday after the
+        # rubric for a meditation, and at Compline before the prayers, where the book has silence and a hymn.
+        readings = lessons + (MatinsHomily, MiddayScripture, ComplineScripture)
+        place = max(index for index, module in enumerate(modules, 1) if isinstance(module, readings))
+        modules = modules[:place] + [MatinsSermon(office)] + modules[place:]
     if "lives" in chosen:
         modules = modules + [SaintsLife(office)]
     if "rule" in chosen:
