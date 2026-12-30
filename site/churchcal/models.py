@@ -109,7 +109,7 @@ class Commemoration(BaseModel):
         max_length=255,
         blank=True,
         default="",
-        help_text="The Wikidata item of the saint or feast, e.g. Q44344, whose image (P18) is fetched. "
+        help_text="The Wikidata item of the saint or feast, e.g. Q44344, whose Wikipedia article's top picture is fetched. "
         "For a pair or group, list each in the order shown, separated by commas: Q212647, Q320136.",
     )
 
@@ -269,7 +269,7 @@ class CommemorationImage(models.Model):
         max_length=255,
         blank=True,
         default="",
-        help_text="A file on Wikimedia Commons to use instead of the Wikidata item's image, "
+        help_text="A file on Wikimedia Commons to use instead of the one from Wikipedia or Wikidata, "
         "e.g. Guido Reni - Saint James the Greater - Google Art Project.jpg. Its licence is checked the same way.",
     )
     subject = models.CharField(max_length=256, blank=True, default="", help_text="Whom it shows (from Wikidata).")

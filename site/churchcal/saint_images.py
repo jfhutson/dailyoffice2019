@@ -4,8 +4,11 @@ Freely licensed pictures of the saints, kept on this site
 Each commemoration can name its Wikidata item (``wikidata_ids``), or one item
 for each saint of a pair or group ("Q212647, Q320136" for Timothy and Titus);
 each item gets its own ``CommemorationImage``, shown side by side in that
-order. An item's image (property P18) is a file on Wikimedia Commons. This
-module:
+order. The picture is the one at the top of the item's English Wikipedia
+article. The item's own image (property P18) is used only where the article has
+no picture or this site can't use it, or where the list names it because it is
+plainly better (``files``, below). Either way it is a file on Wikimedia Commons.
+This module:
 
 1. reads the file's licence from the Commons API (``extmetadata``) and keeps it
    only if it is in the public domain (or CC0), or under CC BY or CC BY-SA
@@ -24,7 +27,8 @@ and to keep their request rate low; ``USER_AGENT`` and ``PAUSE`` do that.
 
 The list of which Wikidata item each commemoration is lives in
 ``churchcal/data/saint_wikidata.json`` and is loaded by the
-``fetch_saint_images`` command.
+``fetch_saint_images`` command. Its ``files`` name a Commons file to use for an
+item instead of the one chosen above.
 """
 
 import json
@@ -39,6 +43,7 @@ from django.utils import timezone
 
 USER_AGENT = "DailyOffice2019/1.0 (https://dailyoffice2019.com; feedback@dailyoffice2019.com) python-requests"
 WIKIDATA_ENTITY = "https://www.wikidata.org/wiki/Special:EntityData/{qid}.json"
+WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 WIDTH = 800
 MAX_BYTES = 8 * 1024 * 1024
@@ -88,6 +93,43 @@ def image_file_names(entity, qid):
     return names
 
 
+def article_title(entity, qid):
+    """The title of the item's English Wikipedia article, or ""."""
+    sitelinks = (entity.get("entities", {}).get(qid) or {}).get("sitelinks", {})
+    return (sitelinks.get("enwiki") or {}).get("title", "")
+
+
+def article_image(title, http):
+    """The name of the picture at the top of an English Wikipedia article, or "". It may be
+    a file kept only on Wikipedia (fair use), which ``describe_file`` won't find on Commons."""
+    time.sleep(PAUSE)
+    response = http.get(
+        WIKIPEDIA_API,
+        params={
+            "action": "query",
+            "format": "json",
+            "titles": title,
+            "redirects": 1,
+            "prop": "pageimages",
+            "piprop": "name",
+            "pilicense": "any",
+        },
+        timeout=30,
+    )
+    response.raise_for_status()
+    pages = response.json().get("query", {}).get("pages", {})
+    return next(iter(pages.values()), {}).get("pageimage", "").replace("_", " ")
+
+
+def candidate_files(entity, qid, http):
+    """The Commons files to try, best first: the picture at the top of the Wikipedia
+    article, then the item's own images."""
+    title = article_title(entity, qid)
+    top = article_image(title, http) if title else ""
+    names = image_file_names(entity, qid)
+    return ([top] if top else []) + [name for name in names if name.replace("_", " ") != top]
+
+
 def licence(metadata):
     """(may be used, short name, url) from Commons ``extmetadata``. CC BY and CC BY-SA
     also need an author to credit; ``find_image`` checks that."""
@@ -130,16 +172,16 @@ def session():
 
 def find_image(qid, http, file_name=None):
     """Everything about the item's image (or about ``file_name``, a Commons file chosen
-    instead), or NoImage. If the item has several images, the first one this site may use
-    is taken, best rank first; if none may be used, the best one's reason is given."""
+    instead), or NoImage. The first of ``candidate_files`` this site may use is taken; if
+    none may be used, the best one's reason is given."""
     response = http.get(WIKIDATA_ENTITY.format(qid=qid), timeout=30)
     response.raise_for_status()
     entity = response.json()
     subject = item_label(entity, qid)
     chosen = re.sub(r"^File:", "", (file_name or "").strip())
-    names = [chosen] if chosen else image_file_names(entity, qid)
+    names = [chosen] if chosen else candidate_files(entity, qid, http)
     if not names:
-        raise NoImage("The Wikidata item has no image (P18).", subject)
+        raise NoImage("Neither the Wikipedia article nor the Wikidata item has an image.", subject)
     first_reason = None
     for name in names:
         try:

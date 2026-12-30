@@ -17,7 +17,7 @@ class Migration(migrations.Migration):
             field=models.CharField(
                 blank=True,
                 default="",
-                help_text="The Wikidata item of the saint or feast, e.g. Q44344, whose image (P18) is fetched. For a pair or group, list each in the order shown, separated by commas: Q212647, Q320136.",
+                help_text="The Wikidata item of the saint or feast, e.g. Q44344, whose Wikipedia article's top picture is fetched. For a pair or group, list each in the order shown, separated by commas: Q212647, Q320136.",
                 max_length=255,
                 verbose_name="Wikidata IDs",
             ),
@@ -44,7 +44,7 @@ class Migration(migrations.Migration):
                     models.CharField(
                         blank=True,
                         default="",
-                        help_text="A file on Wikimedia Commons to use instead of the Wikidata item's image, e.g. Guido Reni - Saint James the Greater - Google Art Project.jpg. Its licence is checked the same way.",
+                        help_text="A file on Wikimedia Commons to use instead of the one from Wikipedia or Wikidata, e.g. Guido Reni - Saint James the Greater - Google Art Project.jpg. Its licence is checked the same way.",
                         max_length=255,
                         verbose_name="Commons file",
                     ),

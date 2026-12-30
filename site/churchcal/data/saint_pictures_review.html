@@ -38,7 +38,7 @@ article.flagged{outline:3px solid var(--warn)}
 <body>
 <header>
 <h1>Saint pictures for review</h1>
-<p>Every picture the <code>saint-images</code> branch would fetch, loaded live from Wikidata and Wikimedia Commons with the same licence rules as the code. Mark any that show the wrong person or look unsuitable, then copy the list.</p>
+<p>Every picture the <code>saint-images</code> branch would fetch, loaded live from Wikipedia, Wikidata and Wikimedia Commons with the same licence rules as the code. Mark any that show the wrong person or look unsuitable, then copy the list.</p>
 </header>
 <div class="bar"><div>
 <button data-f="all" aria-pressed="true">All</button>
@@ -55,7 +55,7 @@ article.flagged{outline:3px solid var(--warn)}
 <script>
 {
 const LIST = 'https://raw.githubusercontent.com/jfhutson/dailyoffice2019/saint-images/site/churchcal/data/saint_wikidata.json';
-const W = 'https://www.wikidata.org/w/api.php?', C = 'https://commons.wikimedia.org/w/api.php?';
+const W = 'https://www.wikidata.org/w/api.php?', P = 'https://en.wikipedia.org/w/api.php?', C = 'https://commons.wikimedia.org/w/api.php?';
 const qs = o => new URLSearchParams({format:'json',origin:'*',...o});
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -82,12 +82,25 @@ async function load() {
   const items = {};
   for (let k = 0; k < ids.length; k += 50) {
     status(`Reading Wikidata… ${k}/${ids.length}`);
-    const d = await get(W + qs({action:'wbgetentities', ids: ids.slice(k, k + 50).join('|'), props:'claims|labels', languages:'en'}));
-    for (const [id, e] of Object.entries(d.entities)) items[id] = {label: e.labels?.en?.value || id, file: (e.claims?.P18 || []).find(c => c.rank !== 'deprecated')?.mainsnak?.datavalue?.value};
+    const d = await get(W + qs({action:'wbgetentities', ids: ids.slice(k, k + 50).join('|'), props:'claims|labels|sitelinks', languages:'en', sitefilter:'enwiki'}));
+    for (const [id, e] of Object.entries(d.entities)) {
+      const images = ['preferred', 'normal'].flatMap(rank => (e.claims?.P18 || []).filter(c => c.rank === rank)).map(c => c.mainsnak?.datavalue?.value).filter(Boolean);
+      items[id] = {label: e.labels?.en?.value || id, article: e.sitelinks?.enwiki?.title, files: images};
+    }
     await sleep(300);
   }
-  const fileOf = (e, id) => (e.files && e.files[id]) || items[id]?.file;
-  const files = [...new Set(entries.flatMap(e => e.wikidata_ids.map(id => fileOf(e, id))).filter(Boolean))];
+  // The picture at the top of each Wikipedia article comes before the item's own images.
+  const articles = Object.values(items).filter(i => i.article);
+  for (let k = 0; k < articles.length; k += 50) {
+    status(`Reading Wikipedia… ${k}/${articles.length}`);
+    const d = await get(P + qs({action:'query', titles: articles.slice(k, k + 50).map(i => i.article).join('|'), redirects:1, prop:'pageimages', piprop:'name', pilicense:'any', pilimit:50}));
+    const to = {}; for (const r of d.query.redirects || []) to[r.from] = r.to;
+    const top = {}; for (const p of Object.values(d.query.pages)) top[p.title] = (p.pageimage || '').replaceAll('_', ' ');
+    for (const i of articles.slice(k, k + 50)) { const t = top[to[i.article] || i.article]; if (t) i.files = [t, ...i.files.filter(f => f.replaceAll('_', ' ') !== t)]; }
+    await sleep(300);
+  }
+  const filesOf = (e, id) => e.files?.[id] ? [e.files[id]] : items[id]?.files || [];
+  const files = [...new Set(entries.flatMap(e => e.wikidata_ids.flatMap(id => filesOf(e, id))))];
   const info = {};
   for (let k = 0; k < files.length; k += 40) {
     status(`Reading Commons… ${k}/${files.length}`);
@@ -97,7 +110,7 @@ async function load() {
     await sleep(300);
   }
   rows = entries.map(e => {
-    const pics = e.wikidata_ids.map(id => { const f = fileOf(e, id); return {id, who: items[id]?.label, file: f, chosen: !!(e.files && e.files[id]), ...(f ? info[f] || {kind:'bad', why:'file not found'} : {kind:'bad', why:'no image on Wikidata'})}; });
+    const pics = e.wikidata_ids.map(id => { const all = filesOf(e, id), f = all.find(x => ['pd', 'cc'].includes(info[x]?.kind)) || all[0]; return {id, who: items[id]?.label, file: f, chosen: !!(e.files && e.files[id]), ...(f ? info[f] || {kind:'bad', why:'file not found'} : {kind:'bad', why:'no image on Wikipedia or Wikidata'})}; });
     const kinds = pics.map(p => p.kind);
     const kind = !pics.length ? 'none' : kinds.includes('bad') ? 'bad' : kinds.includes('cc') ? 'cc' : 'pd';
     return {uuid: e.uuid, name: e.name, checked: e.checked, pics, kind};
