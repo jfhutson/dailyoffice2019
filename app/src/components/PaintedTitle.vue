@@ -8,7 +8,7 @@
   stands alone (see helpers/paintedInitials.js).
 -->
 <template>
-  <div v-if="initial" class="painted-title">
+  <div v-if="initial" class="painted-title" :style="{ '--size': size }">
     <a
       class="painted-title__link"
       :href="place.link"
@@ -17,7 +17,6 @@
       rel="noopener"
       ><img
         class="painted-title__initial"
-        :style="{ '--size': size }"
         :src="address"
         :width="initial.width"
         :height="initial.height"
@@ -95,6 +94,7 @@ const address = computed(
 
 <style scoped>
 .painted-title {
+  --initial-height: calc(var(--size) * clamp(6rem, 30vw, 9.25rem));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -116,7 +116,7 @@ const address = computed(
 .painted-title__initial {
   display: block;
   width: auto;
-  height: calc(var(--size) * clamp(6rem, 30vw, 9.25rem));
+  height: var(--initial-height);
   border-radius: var(--radius-sm);
 }
 
