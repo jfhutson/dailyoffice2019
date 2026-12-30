@@ -9,9 +9,6 @@
       <UiIcon name="chevron-left" />
     </router-link>
     <div class="day-line__center">
-      <router-link :to="calendarTo" class="day-line__date">
-        {{ formattedDate }}
-      </router-link>
       <router-link
         v-if="!isToday"
         :to="todayTo"
@@ -19,6 +16,10 @@
         @click="toTop"
       >
         Return to today
+      </router-link>
+      <!-- Last, as the pages name the day directly below. -->
+      <router-link :to="calendarTo" class="day-line__date">
+        {{ formattedDate }}
       </router-link>
     </div>
     <router-link

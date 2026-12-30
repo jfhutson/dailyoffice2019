@@ -56,7 +56,7 @@
           v-if="!loading && card"
           :show-feast-note="feastChoices.length < 2"
           :calendar-date="calendarDate"
-          :card="card"
+          :card="headingCard"
           service-type="readings"
           office="readings"
         />
@@ -481,6 +481,19 @@ export default {
         ...feasts,
         ...services.filter((s) => s !== kept && !names.includes(s.name)),
       ];
+    },
+    // The day named as what was chosen: the weekday, say, whose readings are
+    // shown instead of the feast's.
+    headingCard() {
+      const chosen = this.card?.commemorations?.find(
+        ({ name }) => name === this.service
+      );
+      if (!chosen) return this.card;
+      return {
+        ...this.card,
+        primary_feast: chosen.name,
+        primary_color: chosen.colors?.[0] || this.card.primary_color,
+      };
     },
     // Morning Prayer, Evening Prayer, and Holy Eucharist, as tabs
     serviceGroups() {

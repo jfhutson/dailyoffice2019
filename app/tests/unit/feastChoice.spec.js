@@ -242,6 +242,42 @@ describe('choosing between two feasts', () => {
     expect(life().text()).toBe('');
   });
 
+  it("names the day first, and the season's day only when it is kept", async () => {
+    const day = (name, rank) => ({ name, rank: { name: rank } });
+    const weekday = day('Monday after Christmas', 'FERIA');
+    const card = {
+      primary_feast: 'John',
+      primary_color: 'white',
+      commemorations: [
+        day('John', 'HOLY_DAY'),
+        weekday,
+        day('The Second Sunday of Christmas', 'SUNDAY'),
+        day('Thomas Becket', 'COMMEMORATION_ANGLICAN'),
+      ],
+    };
+    const wrapper = mount(CalendarCard, {
+      props: { card, office: 'morning_prayer' },
+      global: {
+        stubs: ['Ornament', 'UiTag', 'UiIcon', 'router-link'],
+        mocks: { $store: { state: {} } },
+      },
+    });
+    const header = wrapper.find('header').element;
+    expect(header.firstElementChild.textContent.trim()).toBe('John');
+    expect(header.lastElementChild.tagName).toBe('H1');
+    const others = () =>
+      wrapper.findAll('.commemoration__name').map((name) => name.text());
+    expect(others()).toEqual(['Thomas Becket']);
+
+    // Chosen on the Readings page, the weekday names the day.
+    const heading = (service) =>
+      Readings.computed.headingCard.call({ card, service });
+    expect(heading('Morning Prayer (John)')).toBe(card);
+    await wrapper.setProps({ card: heading(weekday.name) });
+    expect(wrapper.find('.office-title__feast').text()).toBe(weekday.name);
+    expect(others()).toEqual(['John', 'Thomas Becket']);
+  });
+
   it('loads the office of the feast chosen', async () => {
     const get = vi.fn().mockResolvedValue({
       data: { modules: [], calendar_day: { feast_choices: choices } },
