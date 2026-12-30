@@ -4,23 +4,22 @@
     <sup v-if="line.preface">{{ line.preface }}&nbsp;</sup>
     <strong v-if="chant"
       ><ChantText :segments="chant" /><template v-if="asterisk"
-        >&nbsp;*</template
+        >&nbsp;<span class="verse-asterisk">*</span></template
       ></strong
     >
-    <strong v-else>{{
-      line.content.replace(' *', '*').replace('*', '&nbsp;*')
-    }}</strong>
+    <strong v-else><VerseText :content="line.content" /></strong>
   </p>
 </template>
 
 <script>
 // @ is an alias to /src
 import ChantText from '@/components/ChantText.vue';
+import VerseText from '@/components/VerseText.vue';
 import { displayState } from '@/helpers/displayPreferences';
 
 export default {
   name: 'Office Congregation',
-  components: { ChantText },
+  components: { ChantText, VerseText },
   props: ['line'],
   computed: {
     // Psalm lines carry plainsong pointing when the verse has been pointed.

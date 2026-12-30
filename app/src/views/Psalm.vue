@@ -195,7 +195,8 @@
                   :segments="verse.chant.first_half"
                   :active="activeIndex(verse.number, 0)"
                 />
-                <template v-else>{{ verse.first_half }}</template> *
+                <template v-else>{{ verse.first_half }}</template
+                >&nbsp;<span class="verse-asterisk">*</span>
               </p>
               <p class="indent">
                 <ChantText
@@ -218,7 +219,10 @@
             </h4>
             <span v-if="verse.first_half_tle">
               <p class="hangingIndent extra-space-before">
-                <sup>{{ verse.number }}</sup> {{ verse.first_half_tle }} *
+                <sup>{{ verse.number }}</sup>
+                {{ verse.first_half_tle }}&nbsp;<span class="verse-asterisk"
+                  >*</span
+                >
               </p>
               <p class="indent">
                 {{ verse.second_half_tle }}
