@@ -84,7 +84,8 @@ export function withLiveReadingSources(data, date) {
     return liveEucharistSource({ rank: { name: service.rank } }, date);
   };
   const labelled = (service, format) =>
-    format && !('source' in format)
+    // One that names another lectionary isn't the 2019's.
+    format && !service.lectionary && !('source' in format)
       ? { ...format, source: sourceOf(service, format) }
       : format;
   return {

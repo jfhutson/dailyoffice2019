@@ -154,9 +154,7 @@
             class="readings-service"
             v-html="serviceTitle.subtitle"
           />
-          <div v-if="lectionary" class="readings-lectionary">
-            {{ lectionary }}
-          </div>
+          <ReadingsSource v-bind="readingsSource" tooltips />
           <CitationGroup
             v-for="(readings, number) in groupedReadings"
             :key="number"
@@ -202,6 +200,7 @@
           :subtitle="bookSubtitle"
           :feast="serviceTitle.subtitle || ''"
         >
+          <ReadingsSource v-bind="readingsSource" />
           <Collects
             v-if="showCollects"
             :collects="collectsToShow"
@@ -259,9 +258,11 @@ import { network } from '@/offline';
 import { isNetworkFailure } from '@/offline/network';
 // @ is an alias to /src
 import CalendarCard from '@/components/CalendarCard.vue';
+import ReadingsSource from '@/components/ReadingsSource.vue';
 import FeastChoice from '@/components/FeastChoice.vue';
 import { getKept, keepFeast, keptAlternates } from '@/helpers/feastChoice';
 import { withLiveReadingSources } from '@/helpers/liveSourcesFallback';
+import { serviceSource } from '@/helpers/readingSources';
 import { withReadingsKept } from '@/helpers/feastChoiceFallback';
 import { withReadingsLectionary } from '@/helpers/readingsLectionaryFallback';
 import { withSaintAtMorningPrayer } from '@/helpers/saintAtMorningPrayerFallback';
@@ -326,6 +327,7 @@ function datePath(date) {
 export default {
   name: 'Readings',
   components: {
+    ReadingsSource,
     CalendarCard,
     FeastChoice,
     DayLine,
@@ -538,9 +540,9 @@ export default {
       }
       return { title: sanitizeHtml(name), subtitle: '' };
     },
-    // The alternative lectionary these readings are from, if one is chosen.
-    lectionary() {
-      return this.services?.[this.service]?.lectionary || '';
+    // The lectionary these readings are from, with its year and day.
+    readingsSource() {
+      return serviceSource(this.services?.[this.service], this.psalmCycle);
     },
     versionsSummary() {
       const translation = this.translations.find(
@@ -1306,13 +1308,6 @@ export default {
 
 .readings-service {
   text-wrap: balance;
-}
-
-.readings-lectionary {
-  margin-bottom: 0.4em;
-  color: var(--ink-soft);
-  font-size: 0.9em;
-  text-align: center;
 }
 
 .readings-credit {
