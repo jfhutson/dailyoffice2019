@@ -41,7 +41,8 @@ class QuerySettingsTests(SimpleTestCase):
             patch.object(module, "get_reading", return_value=["reading"]) as reading,
         ):
             self.assertEqual(module.get_lines_for_reading("mp", 1), ["reading"])
-        reading.assert_called_once_with("mp_reading_1", False, "esv", selection=None)
+        source = "BCP 2019 Daily Office Lectionary"
+        reading.assert_called_once_with("mp_reading_1", False, "esv", selection=None, source=source)
 
     def test_last_supported_option_wins_and_invalid_values_keep_defaults(self):
         settings = self.settings("reading_cycle=1,2,unknown&psalter=invalid&reading_length=&unknown=2")

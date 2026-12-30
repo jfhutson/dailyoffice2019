@@ -168,6 +168,7 @@
           <h4 v-if="serviceTitle.subtitle" class="readings-service">
             {{ serviceTitle.subtitle }}
           </h4>
+          <ReadingsSource v-bind="readingsSource" tooltips />
           <CitationGroup
             v-for="(readings, number) in groupedReadings"
             :key="number"
@@ -213,6 +214,7 @@
           :subtitle="bookSubtitle"
           :feast="serviceTitle.subtitle || ''"
         >
+          <ReadingsSource v-bind="readingsSource" />
           <Collects
             v-if="showCollects"
             :collects="collectsToShow"
@@ -270,6 +272,8 @@ import { network } from '@/offline';
 import { isNetworkFailure } from '@/offline/network';
 // @ is an alias to /src
 import CalendarCard from '@/components/CalendarCard.vue';
+import ReadingsSource from '@/components/ReadingsSource.vue';
+import { serviceSource } from '@/helpers/readingSources';
 import DayLine from '@/components/DayLine.vue';
 import PrayModeSwitch from '@/components/PrayModeSwitch.vue';
 import PageNotFound from '@/views/PageNotFound.vue';
@@ -322,6 +326,7 @@ function datePath(date) {
 export default {
   name: 'Readings',
   components: {
+    ReadingsSource,
     CalendarCard,
     DayLine,
     PrayModeSwitch,
@@ -492,6 +497,10 @@ export default {
         return { title: match[1], subtitle: match[2] };
       }
       return { title: name, subtitle: '' };
+    },
+    // The lectionary these readings are from, with its year and day.
+    readingsSource() {
+      return serviceSource(this.services?.[this.service], this.psalmCycle);
     },
     versionsSummary() {
       const translation = this.translations.find(

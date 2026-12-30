@@ -28,7 +28,7 @@ from pathlib import Path
 
 from churchcal.calculations import get_church_year
 from churchcal.utils import advent, easter
-from office import lectionary_1979
+from office import lectionary_1979, reading_sources
 
 PRAYER_BOOK = "2019"
 AELFRIC_WEEK = "aelfric-week"
@@ -133,7 +133,7 @@ def _feasts(date):
 
 
 def made_up(settings, date):
-    """The displaced 1979 lessons to make up on the day, as [(their rubric, [passage, ...]), ...], or []."""
+    """The displaced 1979 lessons to make up on the day, as [(their note, [passage, ...]), ...], or []."""
     if chosen(settings) != SUPPLEMENT_1979 or lectionary_1979.midday(date):
         return []
     once = lectionary_1979.chosen(settings, "mp") == lectionary_1979.THREE_READINGS
@@ -143,6 +143,22 @@ def made_up(settings, date):
         (lectionary_1979.made_up_note(day, *feasts[day]), [lesson.passage(abbreviated) for lesson in lessons])
         for day, lessons in lectionary_1979.made_up(date, feasts, once)
     ]
+
+
+def supplementary_source(settings, date):
+    """Where the passages of ``supplementary`` come from."""
+    if chosen(settings) == AELFRIC_SUPPLEMENT:
+        return f"{reading_sources.CUSTOMARY}, Supplemental Lectionary"
+    year = "Year One" if lectionary_1979.year_number(date) == 1 else "Year Two"
+    return f"Supplementary readings for the {lectionary_1979.NAME}, {year}"
+
+
+def made_up_source(made_up):
+    """Where the lessons of ``made_up`` come from, for the heading over them all: a line for each of their days."""
+    if len(made_up) == 1:
+        return f"{lectionary_1979.NAME}. {made_up[0][0]}"
+    days = [f"{'; '.join(passages)}: {note}" for note, passages in made_up]
+    return "\n".join([lectionary_1979.NAME, *days])
 
 
 def all_aelfric_passages():
