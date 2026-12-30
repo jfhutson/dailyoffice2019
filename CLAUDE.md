@@ -30,6 +30,8 @@ site, and offer them upstream as pull requests. It is not a separate product. So
 - **`master`** (fork): an exact copy of upstream's `master`. Never commit or merge features into it; update it with
   `git push origin upstream/master:master`.
 - **`gh-pages`**: built output only. Never edit it by hand, force-push it or branch from it.
+- **`upstream-backlog`**: the list of finished work that waits to be sent upstream (see "Adding a change to the test
+  site and the backlog"). It shares no history with the other branches, so never merge it with one.
 
 ### Upstream pull requests
 
@@ -49,6 +51,33 @@ site, and offer them upstream as pull requests. It is not a separate product. So
 - The test site uses the production API, which runs upstream code, so features that need new server data are imitated
   in front-end code marked `TEST SITE ONLY` (e.g. `app/src/helpers/lectionary1979Fallback.js`,
   `saintPicturesFallback.js`). Each switches itself off once the API sends the real field.
+
+### Adding a change to the test site and the backlog
+
+"Add it to the test site and the backlog" means these steps. It does not mean opening a pull request.
+
+1. **Finish the feature on its own branch**, started from `master`, with its tests, and push it. In a cloud session that
+   is the session's `claude/...` branch.
+2. **Merge it into `test-site`**, in a separate worktree (`git worktree add`): fetch, start from `origin/test-site`, then
+   `git merge --no-ff <branch>`. The subject says what a reader will see: "Merge branch '<branch>' into test-site: the
+   contents button". Where a conflict joins two features, keep both. If the merge shows a fault in the feature, correct
+   it on the feature's branch and merge again; only joins and `TEST SITE ONLY` code belong on `test-site` itself.
+3. **Test the merged code**, not only the feature branch: `npm ci` in the worktree, the unit tests, the browser tests, and
+   a look at the page at phone, tablet and desktop widths. A failed test in the workflow stops the publishing.
+4. **Push `test-site`**, never with force. Several sessions push to it, so if the push is refused, fetch, merge
+   `origin/test-site` and test again. Then follow the workflow until it, and the Pages run on `gh-pages` after it, have
+   succeeded. A newer push cancels a run that is still going; the newer run publishes both changes.
+5. **Add it to the backlog**: `README.md` on `upstream-backlog`, also in a worktree, on the day the branch is pushed.
+   - A new feature gets a row in the section it belongs to (corrections, settings, and so on), with a link to
+     `compare/master...<branch>`. Mark a `claude/...` branch "(not a feature branch yet)".
+   - A change to a feature that is already listed belongs in that feature's branch and row. If it is only on the test
+     site so far, note it under "Not yet in a feature branch" in section 8.
+   - Fill in every column: what it does for the reader, what it needs first, whether the test site has it, and its
+     state, including what was not checked. Find overlaps with the open pull requests and the other `feature/`
+     branches by trying the merges: `git merge-tree --write-tree --name-only origin/<other> <branch>`.
+   - The page explains its columns at the top, and how to keep the list at the end. Commit as "Backlog: <what>".
+
+Ideas and bugs that are not finished work go in the fork's issues, not in the backlog.
 
 ### Initials
 
