@@ -176,6 +176,7 @@ import { openPanel } from '@/helpers/panels';
 import {
   countMatchingRows,
   createNormalizedApiSetting,
+  matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
 import { DynamicStorage } from '@/helpers/storage';
 import { confirm, toast } from '@/ui/feedback';
