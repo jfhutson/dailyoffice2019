@@ -37,13 +37,18 @@
           ' '
         }}</span
       >
-      <span class="phrase-note__verses">{{ phrase.verses }}</span>
+      <OfficeNoteVerses
+        v-if="phrase.verses"
+        class="phrase-note__verses"
+        :references="phrase.verses"
+      />
     </div>
   </div>
 </template>
 
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue';
+import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 

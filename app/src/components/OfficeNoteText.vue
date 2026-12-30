@@ -25,7 +25,7 @@
           <template v-if="text.parts.length > 1">
             <i>{{ phrase }}</i
             >{{ ' ' }}</template
-          >{{ verses }}
+          ><OfficeNoteVerses :references="verses" />
         </div>
         <OfficeNoteWork work="references" />
       </div>
@@ -41,6 +41,7 @@
 
 <script setup>
 import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
+import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { hasPhrases } from '@/helpers/commentaryNotes';
 

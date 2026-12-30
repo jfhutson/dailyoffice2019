@@ -3,6 +3,7 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
+import { createStore } from 'vuex';
 
 import OfficeLines from '@/components/OfficeLines.vue';
 import { COMMENTARY_NOTES, PASSAGES, WORKS } from '@/data/commentaryNotes';
@@ -10,6 +11,7 @@ import passages from '@/data/commentaryPassages';
 import { notesForModules, phrasesOf } from '@/helpers/commentaryNotes';
 import { displayState } from '@/helpers/displayPreferences';
 import { noteOffsets, noteWidth } from '@/helpers/noteMargin';
+import { passageUrl, splitReferences } from '@/helpers/scriptureLinks';
 
 const line = (content, line_type = 'congregation') => ({ content, line_type });
 const module = (name, ...lines) => ({ name, lines });
@@ -146,6 +148,34 @@ describe('commentary notes', () => {
     }
   });
 
+  it('knows the book of every reference', () => {
+    for (const note of COMMENTARY_NOTES) {
+      for (const [, verses] of note.texts.flatMap((t) => t.parts)) {
+        if (!verses) continue;
+        for (const { text, citation } of splitReferences(verses)) {
+          expect(citation, `${note.id}: ${text}`).toBeTruthy();
+        }
+      }
+    }
+  });
+
+  it('gives each reference its whole citation, and its address', () => {
+    const cited = (list) => splitReferences(list).map((r) => r.citation);
+    expect(cited('2 Cor 1:3; 6:17-18; Ps 32; 51; Jude 24-25')).toEqual([
+      '2 Corinthians 1:3',
+      '2 Corinthians 6:17-18',
+      'Psalm 32',
+      'Psalm 51',
+      'Jude 24-25',
+    ]);
+    expect(passageUrl('Psalm 86:5', 'esv')).toBe(
+      'https://www.esv.org/Psalm%2086%3A5/'
+    );
+    expect(passageUrl('1 John 1:8-9', 'nrsvce')).toBe(
+      'https://www.biblegateway.com/passage/?search=1%20John%201%3A8-9&version=NRSVCE'
+    );
+  });
+
   it('has whole passages of commentary, with their footnotes', () => {
     expect(Object.keys(passages)).toEqual(Object.keys(PASSAGES));
     for (const [key, { paragraphs, notes = [] }] of Object.entries(passages)) {
@@ -195,7 +225,11 @@ describe('notes in the office', () => {
     ),
   ];
   let wrapper;
+  let store;
+  const mountOffice = (props) =>
+    mount(OfficeLines, { props, global: { plugins: [store] } });
   beforeEach(() => {
+    store = createStore({ state: { settings: { bible_translation: 'kjv' } } });
     displayState.commentaryNotes = true;
   });
   afterEach(() => {
@@ -204,7 +238,7 @@ describe('notes in the office', () => {
   });
 
   it('opens and closes a note above its text', async () => {
-    wrapper = mount(OfficeLines, { props: { modules, commentary: true } });
+    wrapper = mountOffice({ modules, commentary: true });
     await nextTick();
     const button = wrapper.get('button');
     expect(button.attributes('aria-label')).toBe('Note: The responses');
@@ -220,7 +254,7 @@ describe('notes in the office', () => {
   });
 
   it('loads a passage of commentary when it is opened', async () => {
-    wrapper = mount(OfficeLines, { props: { modules, commentary: true } });
+    wrapper = mountOffice({ modules, commentary: true });
     await nextTick();
     await wrapper.get('button').trigger('click');
     const passage = wrapper
@@ -243,17 +277,15 @@ describe('notes in the office', () => {
   });
 
   it('opens the note on a phrase from its number', async () => {
-    wrapper = mount(OfficeLines, {
-      props: {
-        modules: [
-          module(
-            'Confession',
-            line('Almighty and most merciful Father,'),
-            line('we have erred and strayed from your ways like lost sheep.')
-          ),
-        ],
-        commentary: true,
-      },
+    wrapper = mountOffice({
+      modules: [
+        module(
+          'Confession',
+          line('Almighty and most merciful Father,'),
+          line('we have erred and strayed from your ways like lost sheep.')
+        ),
+      ],
+      commentary: true,
     });
     await nextTick();
     const number = wrapper.get('#note-confession-1');
@@ -267,6 +299,14 @@ describe('notes in the office', () => {
     expect(number.attributes('aria-expanded')).toBe('true');
     const note = wrapper.get('.phrase-note__body');
     expect(note.text()).toContain('Ps 86:5; Is 63:16; Luke 6:36');
+    // In the reader's translation, and in another when that changes
+    const link = note.get('a');
+    expect(link.attributes('href')).toMatch(
+      /search=Psalm%2086%3A5&version=KJV$/
+    );
+    store.state.settings = { bible_translation: 'esv' };
+    await nextTick();
+    expect(link.attributes('href')).toMatch(/^https:\/\/www\.esv\.org\/Psalm/);
     // The words of 1662 are folded.
     expect(note.text()).not.toContain('Almighty');
     await note.get('button').trigger('click');
@@ -276,7 +316,7 @@ describe('notes in the office', () => {
   });
 
   it('shows none in the book view, or when they are off', async () => {
-    wrapper = mount(OfficeLines, { props: { modules } });
+    wrapper = mountOffice({ modules });
     expect(wrapper.find('.office-note').exists()).toBe(false);
     await wrapper.setProps({ commentary: true });
     expect(wrapper.find('.office-note').exists()).toBe(true);
