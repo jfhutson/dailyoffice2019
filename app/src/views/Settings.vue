@@ -58,6 +58,16 @@
         />
       </div>
 
+      <UiField label="Show only settings relevant to:">
+        <UiSegmented
+          v-model="service"
+          class="settings-service"
+          :options="services"
+          block
+          aria-label="Show only settings relevant to"
+        />
+      </UiField>
+
       <div class="settings-tabs">
         <UiSegmented
           :model-value="openTab"
@@ -67,7 +77,7 @@
           aria-label="Which settings to show"
           @update:model-value="toggleOffice"
         />
-        <p class="settings-tabs__note">{{ tabNote }}</p>
+        <p class="settings-tabs__note">{{ currentTab.note }}</p>
       </div>
 
       <p
@@ -123,9 +133,10 @@
         <SettingsPanel
           :key="`${openTab}-${panelVersion}`"
           :available-settings="availableSettings"
+          :service="service"
           :search-query="searchQuery"
           :show-empty="!(isFiltering && displayMatches)"
-          :site="openTab === 'family' ? 'Family Prayer' : 'Daily Office'"
+          :tab="openTab"
         />
       </section>
 
@@ -153,16 +164,50 @@
 import DisplaySettings from '@/components/DisplaySettings.vue';
 import Loading from '@/components/Loading.vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
+import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
 import {
+  ALL_SERVICES,
+  DAILY_OFFICE,
+  FAMILY_PRAYER,
+  SETTING_TABS,
   createNormalizedApiSetting,
+  isUsedIn,
   matchesSettingSearch,
 } from '@/helpers/settingsUiMetadata';
 import { DynamicStorage } from '@/helpers/storage';
 import { confirm, toast } from '@/ui/feedback';
 import { effectiveDays, network, syncState } from '@/offline';
 import { friendlyDate } from '@/offline/format';
+
+const TABS = [
+  ...SETTING_TABS,
+  {
+    value: 'display',
+    label: 'Display',
+    note: 'How the prayers look on this device. Also under Aa at the top of every page.',
+  },
+];
+
+const SERVICES = [
+  { value: DAILY_OFFICE, label: 'Daily Office' },
+  { value: FAMILY_PRAYER, label: 'Family Prayer' },
+  { value: ALL_SERVICES, label: 'Show all' },
+];
+
+// Every setting shown under a tab but Display, whatever keeps it.
+function settingsOf(tab, availableSettings, service) {
+  return [...(availableSettings || []), ...DEVICE_SETTINGS]
+    .map((setting) => ({
+      setting,
+      normalized: createNormalizedApiSetting(setting, () => {}),
+    }))
+    .filter(
+      ({ normalized }) =>
+        normalized.tab === tab && isUsedIn(normalized, service)
+    );
+}
 
 const DISPLAY_TERMS = [
   'display',
@@ -181,8 +226,6 @@ const DISPLAY_TERMS = [
   'gothic',
   'sans',
   'legible',
-  'audio',
-  'player',
   'rubric',
   'italic',
   'red',
@@ -204,16 +247,15 @@ export default {
       now: Date.now(),
       availableSettings: null,
       loading: true,
-      openTab: 'office',
+      openTab: TABS[0].value,
       searchQuery: '',
+      // Leaves out the settings that change nothing in the others.
+      service: ALL_SERVICES,
+      services: SERVICES,
       lastTrackedSearchTerm: '',
       // Bumped to redraw the settings list after restoring defaults.
       panelVersion: 0,
-      tabs: [
-        { value: 'office', label: 'Daily Office' },
-        { value: 'family', label: 'Family Prayer' },
-        { value: 'display', label: 'Display' },
-      ],
+      tabs: TABS,
     };
   },
   computed: {
@@ -239,9 +281,11 @@ export default {
       }
       return `Keeps ${days} days ahead on this device.`;
     },
+    currentTab() {
+      return TABS.find((tab) => tab.value === this.openTab);
+    },
     openTabLabel() {
-      if (this.openTab === 'display') return 'Display';
-      return this.openTab === 'family' ? 'Family Prayer' : 'Daily Office';
+      return this.currentTab.label;
     },
     isDisplayTab() {
       return this.openTab === 'display';
@@ -257,43 +301,23 @@ export default {
     },
     // While searching, the other tabs that also have matches.
     otherTabMatches() {
-      const countFor = (site) =>
-        (this.availableSettings || [])
-          .filter((setting) => setting.site_name === site)
-          .map((setting) => createNormalizedApiSetting(setting, () => {}))
-          .filter((setting) => matchesSettingSearch(setting, this.searchQuery))
-          .length;
+      const countFor = (tab) =>
+        settingsOf(tab, this.availableSettings, this.service).filter(
+          ({ normalized }) => matchesSettingSearch(normalized, this.searchQuery)
+        ).length;
       return (
-        [
-          {
-            value: 'office',
-            label: 'Daily Office',
-            count: countFor('Daily Office'),
-          },
-          {
-            value: 'family',
-            label: 'Family Prayer',
-            count: countFor('Family Prayer'),
-          },
-          {
-            value: 'display',
-            label: 'Display',
-            count: this.displayMatches ? 1 : 0,
-          },
-        ]
+        TABS.map((tab) => ({
+          ...tab,
+          count:
+            tab.value === 'display'
+              ? Number(this.displayMatches)
+              : countFor(tab.value),
+        }))
           .filter((tab) => tab.value !== this.openTab && tab.count)
           // Display shows alongside the other tabs' results already.
           .filter((tab) => tab.value !== 'display' || this.isDisplayTab)
           .map((tab) => (tab.value === 'display' ? { ...tab, count: 0 } : tab))
       );
-    },
-    tabNote() {
-      if (this.openTab === 'display') {
-        return 'How the prayers look on this device. Also under Aa at the top of every page.';
-      }
-      return this.openTab === 'family'
-        ? 'Short services for households and for children, from the Prayer Book’s Family Prayer.'
-        : 'Morning, Midday, and Evening Prayer and Compline.';
     },
   },
   watch: {
@@ -333,10 +357,10 @@ export default {
       }
 
       const storedPane = await DynamicStorage.getItem('settingsPane');
-      if (['office', 'family', 'display'].includes(storedPane)) {
+      if (TABS.some((tab) => tab.value === storedPane)) {
         this.openTab = storedPane;
       } else {
-        await DynamicStorage.setItem('settingsPane', 'office');
+        await DynamicStorage.setItem('settingsPane', this.openTab);
       }
 
       this.loading = false;
@@ -350,7 +374,7 @@ export default {
         const ok = await confirm({
           title: 'Restore display defaults?',
           message:
-            'Theme, text size, typeface, rubrics, margin contents, and the audio player go back to their defaults.',
+            'Theme, text size, typeface, rubrics, and margin contents go back to their defaults.',
           confirmText: 'Restore defaults',
           tone: 'danger',
         });
@@ -359,27 +383,35 @@ export default {
         toast.success('Display settings restored to their defaults.');
         return;
       }
-      const site = this.openTabLabel;
+      const label = this.openTabLabel;
       const ok = await confirm({
-        title: `Restore ${site} defaults?`,
-        message: `Every ${site} setting goes back to the Prayer Book’s default. Display settings are not affected.`,
+        title: `Restore ${label} defaults?`,
+        message:
+          this.service !== ALL_SERVICES
+            ? `The ${this.service} settings under ${label} go back to their defaults, including those that Family Prayer and the Daily Office share. The others are not affected.`
+            : `Every setting under ${label} goes back to its default, for the Daily Office and Family Prayer. The other tabs are not affected.`,
         confirmText: 'Restore defaults',
         tone: 'danger',
       });
       if (!ok) return;
       const updated = { ...(this.$store.state.settings || {}) };
-      (this.availableSettings || [])
-        .filter((setting) => setting.site_name === site)
-        .forEach((setting) => {
-          const first = setting.options?.[0];
-          if (first) {
-            updated[setting.name] = first.value;
-            setting.active = first.value;
-          }
-        });
+      const settings = settingsOf(
+        this.openTab,
+        this.availableSettings,
+        this.service
+      )
+        .map(({ setting }) => setting)
+        .filter((setting) => setting.options?.length);
+      for (const setting of settings.filter(({ save }) => !save)) {
+        updated[setting.name] = setting.options[0].value;
+        setting.active = setting.options[0].value;
+      }
       await this.$store.dispatch('saveSettings', updated);
+      for (const setting of settings.filter(({ save }) => save)) {
+        await setting.save(setting.options[0].value);
+      }
       this.panelVersion += 1;
-      toast.success(`${site} settings restored to their defaults.`);
+      toast.success(`${label} settings restored to their defaults.`);
     },
     trackSearch(query) {
       if (!this.$gtag?.event) {
@@ -542,6 +574,12 @@ export default {
   font-style: italic;
   text-align: center;
   color: var(--ink-faint);
+}
+
+/* As wide as their words, so all three fit on a phone; enlarged text wraps */
+.settings-service.ui-segmented--block :deep(.ui-segmented__option) {
+  flex: 1 1 auto;
+  white-space: normal;
 }
 
 .settings-tabs__note {

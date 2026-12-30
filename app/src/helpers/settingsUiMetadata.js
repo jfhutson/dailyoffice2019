@@ -5,20 +5,156 @@ const SETTING_TYPE_DEFAULTS = {
 };
 
 /*
-  Settings are grouped on the Settings page by category, in this order.
-  Unknown categories from the API are shown after these, alphabetically.
+  The tabs of the Settings page (Display, the last, is its own component):
+  what a reader wants to change, not which service it is for. Within a tab,
+  settings follow the order of `names`; under Prayers, that of the service.
+  A setting not named here goes to the group that takes its category.
 */
-export const SETTING_CATEGORIES = [
-  { key: 'Language', label: 'Language & translation' },
-  { key: 'Readings', label: 'Readings & psalms' },
-  { key: 'Prayer', label: 'Prayers' },
-  { key: 'Calendar', label: 'Calendar & seasons' },
-  { key: 'Litany', label: 'The Great Litany' },
-  { key: 'Conclusion', label: 'Closing prayers' },
-  { key: 'Audio', label: 'Audio' },
-  { key: 'More Options', label: 'More options' },
-  { key: 'Expert', label: 'Advanced' },
+export const SETTING_TABS = [
+  {
+    value: 'language',
+    label: 'Language',
+    note: 'The language and translations, and what is read aloud.',
+    groups: [
+      {
+        key: 'language',
+        label: 'Language & translation',
+        categories: ['Language'],
+        names: [
+          'display_language',
+          'language_style',
+          'bible_translation',
+          'psalm_translation',
+          'language_style_for_our_father',
+        ],
+      },
+      {
+        key: 'audio',
+        label: 'Audio',
+        categories: ['Audio'],
+        names: ['audio_player', 'reading_audio', 'family_reading_audio'],
+      },
+    ],
+  },
+  {
+    value: 'readings',
+    label: 'Readings',
+    note: 'Which psalms and lessons are read, and how.',
+    groups: [
+      {
+        key: 'psalms',
+        label: 'Psalms',
+        names: ['psalter', 'psalm_style', 'chant_mode'],
+      },
+      {
+        key: 'lessons',
+        label: 'Lessons',
+        categories: ['Readings'],
+        names: [
+          'reading_cycle',
+          'reading_length',
+          'family_readings',
+          'lectionary',
+          'apocrypha_readings',
+          'reading_headings',
+        ],
+      },
+    ],
+  },
+  {
+    value: 'prayers',
+    label: 'Prayers',
+    note: 'The rest of each service, in the order it is prayed.',
+    groups: [
+      {
+        key: 'opening',
+        label: 'Opening & confession',
+        names: [
+          'family-opening-sentence',
+          'confession',
+          'absolution',
+          'morning_prayer_invitatory',
+        ],
+      },
+      {
+        key: 'prayers',
+        label: 'Canticles, creed & collects',
+        categories: ['Prayer'],
+        names: [
+          'canticle_rotation',
+          'family-creed',
+          'suffrages',
+          'collects',
+          'family_collect',
+          'pandemic_prayers',
+        ],
+      },
+      {
+        key: 'litany',
+        label: 'The Great Litany',
+        categories: ['Litany'],
+        names: ['mp_great_litany', 'ep_great_litany', 'great_litany_ending'],
+      },
+      {
+        key: 'closing',
+        label: 'Closing prayers',
+        categories: ['Conclusion'],
+        names: ['general_thanksgiving', 'chrysostom', 'grace'],
+      },
+      {
+        key: 'seasons',
+        label: 'Seasons & saints',
+        categories: ['Calendar'],
+        names: ['commemoration_info', 'o_antiphons', 'national_holidays'],
+      },
+      // The last group takes whatever no other does.
+      { key: 'more', label: 'More options', names: [] },
+    ],
+  },
 ];
+
+const GROUPS = SETTING_TABS.flatMap((tab) =>
+  tab.groups.map((group) => ({ ...group, tab: tab.value }))
+);
+
+// Where a setting goes: its tab, its group, and its place in the group.
+function placeSetting(name, category) {
+  const group =
+    GROUPS.find(({ names }) => names.includes(name)) ||
+    GROUPS.find(({ categories }) => categories?.includes(category)) ||
+    GROUPS.at(-1);
+  const place = group.names.indexOf(name);
+  return {
+    tab: group.tab,
+    group: group.key,
+    place: place < 0 ? group.names.length : place,
+  };
+}
+
+export const DAILY_OFFICE = 'Daily Office';
+export const FAMILY_PRAYER = 'Family Prayer';
+export const ALL_SERVICES = 'all';
+
+// The API files these under the Daily Office, but Family Prayer reads them too.
+const SHARED_SETTINGS = [
+  'display_language',
+  'language_style',
+  'language_style_for_our_father',
+  'bible_translation',
+  'psalm_translation',
+  'psalm_style',
+  'reading_headings',
+  'reading_audio',
+  'commemoration_info',
+];
+
+/** The services a setting changes: Daily Office, Family Prayer or both. */
+export function settingServices(setting) {
+  if (setting.services) return setting.services;
+  return SHARED_SETTINGS.includes(setting.name)
+    ? [DAILY_OFFICE, FAMILY_PRAYER]
+    : [setting.site_name].filter(Boolean);
+}
 
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
@@ -177,6 +313,7 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     priority: 40,
     keywords: ['family prayer audio', 'esv'],
     helpShort: 'Controls whether scripture content audio is included.',
+    note: 'Works only while Reading Audio is on as well.',
   },
   family_collect: {
     category: 'Prayer',
@@ -267,18 +404,29 @@ export function resolveSettingUiMetadata(setting) {
     priority,
     keywords,
     helpShort,
+    note: fallback.note || '',
   };
 }
 
 export function createNormalizedApiSetting(setting, persist) {
   const metadata = resolveSettingUiMetadata(setting);
+  const services = settingServices(setting);
+  const familyOnly = services.length === 1 && services[0] === FAMILY_PRAYER;
   return {
     source: 'api',
     site: setting.site_name || 'global',
     persist,
     ...metadata,
+    ...placeSetting(setting.name, metadata.category),
     ...setting,
+    title: familyOnly ? `${setting.title} at ${FAMILY_PRAYER}` : setting.title,
+    services,
   };
+}
+
+/** Whether a service uses the setting, or any does (ALL_SERVICES). */
+export function isUsedIn({ services }, service) {
+  return service === ALL_SERVICES || services.includes(service);
 }
 
 export function buildSettingSearchText(setting) {
