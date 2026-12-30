@@ -1,7 +1,7 @@
 /*
   The Occasional Prayers of the Book of Common Prayer (2019), numbered 1 to
   125, for their own page (OccasionalPrayers.vue), which the office links to
-  where prayers are offered for ourselves and others (MyIntercessions.vue).
+  from the rubrics that allow other prayers (OfficeRubric.vue).
 
   They come with the rest of the collects (`grouped_collects`, which is also
   kept for offline use), as the category with the key "occasional". That has a
@@ -11,6 +11,42 @@
 import { apiUrl } from '@/offline/urls';
 
 export const OCCASIONAL_PRAYERS_PATH = '/occasional-prayers';
+
+/*
+  The rubrics that allow prayers of one's own choosing, in each language
+  (site/office/api/translations.py), as [what comes before, the words to link]:
+  in the Daily Office, after the collects of Midday Prayer and Compline, in
+  Family Prayer, and at the end of the Great Litany.
+*/
+const RUBRICS = [
+  /^(The Officiant may invite the People to offer )(intercessions and thanksgivings)/,
+  /^(El Oficiante puede invitar al Pueblo a ofrecer )(intercesiones y acciones de gracias)/,
+  /^(主禮可邀請會眾)(代禱及感恩)/,
+  /^(Silence may be kept, and )(other intercessions and thanksgivings)/,
+  /^(Se puede guardar silencio, y se pueden ofrecer )(otras intercesiones y acciones de gracias)/,
+  /^(可靜默片刻，亦可獻上)(其他代禱及感恩)/,
+  /^()(Prayers)(?= may be offered for ourselves)/,
+  /^(Se pueden ofrecer )(oraciones)(?= por nosotros)/,
+  /^(可為自己和他人)(祈禱)/,
+  /^(The Officiant may add )(other prayers)/,
+  /^(El Oficiante puede agregar )(otras oraciones)/,
+];
+
+/**
+ * A rubric's words as { before, link, after }, where `link` are those that
+ * lead to the Occasional Prayers; null for any other rubric.
+ */
+export function linkedRubric(content) {
+  const text = String(content ?? '').trim();
+  for (const rubric of RUBRICS) {
+    const match = rubric.exec(text);
+    if (match) {
+      const [whole, before, link] = match;
+      return { before, link, after: text.slice(whole.length) };
+    }
+  }
+  return null;
+}
 
 /** The sections of the Occasional Prayers, from the grouped collects. */
 export function occasionalPrayers(categories) {

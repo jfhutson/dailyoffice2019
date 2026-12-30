@@ -8,7 +8,11 @@ import {
   intercessions,
   setShowInOffice,
 } from '@/helpers/intercessions';
-import { occasionalPrayers, searchPrayers } from '@/helpers/occasionalPrayers';
+import {
+  linkedRubric,
+  occasionalPrayers,
+  searchPrayers,
+} from '@/helpers/occasionalPrayers';
 import UiKit from '@/ui';
 import OccasionalPrayersPage from '@/views/OccasionalPrayers.vue';
 import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
@@ -128,17 +132,20 @@ describe('the link in the office', () => {
       .findAllComponents(RouterLinkStub)
       .filter((link) => link.props('to') === '/occasional-prayers');
 
-  it('stands where prayers are offered, above my intercessions', () => {
+  it('is on the words of the rubric, above my intercessions', () => {
     addIntercession({ name: 'Mom' });
     const wrapper = mountWith(OfficeLines, {
       modules: FAMILY_MIDDAY,
       intercessionsDate: new Date(2026, 11, 21),
     });
-    expect(links(wrapper)).toHaveLength(1);
+    expect(links(wrapper).map((link) => link.text())).toEqual(['Prayers']);
+    expect(wrapper.find('.rubric').text()).toBe(
+      'Prayers may be offered for ourselves and others.'
+    );
     const text = wrapper.text();
+    expect(text).not.toContain('Occasional Prayers');
     const order = [
       'for ourselves and others',
-      'Occasional Prayers',
       'My intercessions',
       "The Lord's Prayer",
     ].map((words) => text.indexOf(words));
@@ -154,5 +161,37 @@ describe('the link in the office', () => {
     });
     expect(links(wrapper)).toHaveLength(1);
     expect(wrapper.text()).not.toContain('Start a list');
+  });
+
+  it.each([
+    [
+      'The Officiant may invite the People to offer intercessions and thanksgivings.',
+      'intercessions and thanksgivings',
+    ],
+    [
+      'Silence may be kept, and other intercessions and thanksgivings may be offered.',
+      'other intercessions and thanksgivings',
+    ],
+    [
+      'The Officiant may add other prayers, and may end the Litany, saying',
+      'other prayers',
+    ],
+    [
+      'El Oficiante puede agregar otras oraciones y puede terminar la Letanía diciendo',
+      'otras oraciones',
+    ],
+    ['可靜默片刻，亦可獻上其他代禱及感恩。', '其他代禱及感恩'],
+  ])('is in the rubric “%s”', (rubric, words) => {
+    const { before, link, after } = linkedRubric(rubric);
+    expect(link).toBe(words);
+    expect(before + link + after).toBe(rubric);
+  });
+
+  it('is in no other rubric', () => {
+    expect(linkedRubric('The Officiant and People pray together')).toBeNull();
+    expect(
+      linkedRubric('The Supplication may end here, or may conclude with')
+    ).toBeNull();
+    expect(linkedRubric(null)).toBeNull();
   });
 });
