@@ -2,7 +2,11 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { saintPortraits } from '@/helpers/saintPortrait';
+import {
+  pictureKind,
+  pictureWidth,
+  saintPortraits,
+} from '@/helpers/saintPortrait';
 
 const BASE = 'https://api.dailyoffice2019.com/';
 const image = {
@@ -27,7 +31,7 @@ describe('saintPortraits', () => {
       url: 'https://api.dailyoffice2019.com/uploads/saints/abc-Q44344.jpg',
       subject: 'Hilary of Poitiers',
       alt: 'Hilary of Poitiers: Saint Hilary',
-      credit: 'Saint Hilary. Public domain, via Wikimedia Commons',
+      credit: 'Public domain',
       source: 'https://commons.wikimedia.org/wiki/File:Hilary.jpg',
       license: 'Public domain',
       licenseUrl: '',
@@ -39,7 +43,12 @@ describe('saintPortraits', () => {
       {
         name: 'Timothy and Titus',
         images: [
-          { ...image, url: '/uploads/saints/t1.jpg', subject: 'Timothy', title: 'Saint Timothy' },
+          {
+            ...image,
+            url: '/uploads/saints/t1.jpg',
+            subject: 'Timothy',
+            title: 'Saint Timothy',
+          },
           {
             ...image,
             url: '/uploads/saints/t2.jpg',
@@ -76,5 +85,68 @@ describe('saintPortraits', () => {
       BASE
     );
     expect(portrait.alt).toBe('Thursday (O Adonai)');
+  });
+});
+
+describe('the size of a picture', () => {
+  const height = (shape) => pictureWidth(shape) / shape;
+
+  it('shows a portrait 9em tall, also before its shape is known', () => {
+    expect(pictureWidth(3 / 4)).toBe(6.75);
+    expect(height(3 / 4)).toBe(9);
+    expect(pictureWidth(undefined)).toBe(6.75);
+    expect(pictureWidth(0)).toBe(6.75);
+  });
+
+  it('gives a wide scene more height than a portrait, not less', () => {
+    // The Holy Innocents, the widest picture: 6598 x 3005.
+    expect(pictureWidth(2.2)).toBeGreaterThan(28);
+    expect(height(2.2)).toBeGreaterThan(13);
+    expect(height(1.35)).toBeGreaterThan(height(3 / 4));
+  });
+
+  it('keeps a tall, narrow figure from becoming a sliver', () => {
+    // Theodore of Tarsus, the narrowest picture: 538 x 1668.
+    expect(pictureWidth(0.32)).toBeGreaterThan(4.5);
+    expect(height(0.32)).toBeLessThan(16);
+  });
+
+  it('says which pictures are too wide to go beside text', () => {
+    expect([0.75, 1.1, 1.35, 1.5, 1.75, 2.2].map(pictureKind)).toEqual([
+      '',
+      '',
+      'wide',
+      'wide',
+      'panorama',
+      'panorama',
+    ]);
+    expect(pictureKind(undefined)).toBe('');
+  });
+});
+
+describe('picture credits', () => {
+  it('names the artist only where the licence requires it, and never the title', () => {
+    const [cc, pd] = saintPortraits(
+      {
+        images: [
+          {
+            ...image,
+            url: '/a.jpg',
+            artist: 'Jane Doe',
+            license: 'CC BY-SA 4.0',
+          },
+          {
+            ...image,
+            url: '/b.jpg',
+            artist: 'Rubens',
+            license: 'Public domain',
+          },
+        ],
+      },
+      'Saints',
+      BASE
+    );
+    expect(cc.credit).toBe('Jane Doe, CC BY-SA 4.0');
+    expect(pd.credit).toBe('Public domain');
   });
 });

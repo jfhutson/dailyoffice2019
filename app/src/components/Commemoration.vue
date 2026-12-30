@@ -1,5 +1,10 @@
 <template>
   <article class="commemoration">
+    <SaintPortraits
+      :commemoration="commemoration"
+      small
+      class="commemoration__portraits"
+    />
     <h2 class="commemoration__name">
       <span class="swatch" :class="`swatch--${colorName}`" aria-hidden="true" />
       <span v-html="commemoration.name" />
@@ -31,7 +36,10 @@
 </template>
 
 <script>
+import SaintPortraits from '@/components/SaintPortraits.vue';
+
 export default {
+  components: { SaintPortraits },
   props: ['commemoration'],
   computed: {
     link() {
@@ -98,5 +106,35 @@ export default {
 
 .commemoration__links .ui-icon {
   vertical-align: -0.1em;
+}
+
+/* The picture sits to the right of the saint's name and short life, which
+   wrap beside it. */
+.commemoration {
+  display: flow-root;
+}
+
+.commemoration__portraits {
+  float: right;
+  justify-content: flex-end;
+  max-width: 45%;
+  margin: 0.3em 0 0.3em 0.9em;
+}
+
+/* A picture too wide to be made out in that space goes above the name. */
+.commemoration__portraits.saint-portraits--panorama {
+  float: none;
+  justify-content: center;
+  max-width: none;
+  margin: 0.3em 0 0.6em;
+}
+
+@media (max-width: 559px) {
+  .commemoration__portraits.saint-portraits--wide {
+    float: none;
+    justify-content: center;
+    max-width: none;
+    margin: 0.3em 0 0.6em;
+  }
 }
 </style>
