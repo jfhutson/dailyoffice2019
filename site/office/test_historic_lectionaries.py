@@ -25,6 +25,7 @@ from office.models import Scripture, Setting, SettingOption
 
 migration = importlib.import_module("office.migrations.0043_historic_lectionaries")
 consolidation = importlib.import_module("office.migrations.0044_one_office_lectionary")
+eucharist = importlib.import_module("office.migrations.0045_lectionary_at_the_eucharist")
 D = datetime.date
 TABLES = ("rec-2005", "1945", "1928")
 
@@ -274,7 +275,7 @@ def fake_office(date, **settings):
     )
     office.settings.update(settings)
     commemoration = SimpleNamespace(name="Thursday", rank=SimpleNamespace(precedence_rank=10, name="FERIA"))
-    office.date = SimpleNamespace(date=date, primary=commemoration, primary_evening=commemoration)
+    office.date = SimpleNamespace(date=date, primary=commemoration, primary_evening=commemoration, all=[commemoration])
     return office
 
 
@@ -345,7 +346,7 @@ class SettingTests(TestCase):
         self.assertEqual(SETTING_UI_METADATA[name]["ui_category"], "Readings")
         settings = {setting["name"]: setting for setting in settings_dict}
         self.assertEqual(
-            (settings[name]["title"], settings[name]["help_text"]), (consolidation.TITLE, consolidation.DESCRIPTION)
+            (settings[name]["title"], settings[name]["help_text"]), (consolidation.TITLE, eucharist.DESCRIPTION)
         )
         values = [option["value"] for option in settings[name]["options"]]
         self.assertEqual(values[-3:], [value for _, value, _ in migration.OFFICE_OPTIONS])

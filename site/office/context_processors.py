@@ -142,7 +142,7 @@ settings_dict = [
         ],
     },
     # The 1979 Daily Office Lectionary and other alternatives
-    # (office/migrations/0040_lectionary_1979.py to 0044_one_office_lectionary.py; the app shows the rest
+    # (office/migrations/0040_lectionary_1979.py to 0045_lectionary_at_the_eucharist.py; the app shows the rest
     # only when Alternative Lectionaries is on).
     {
         "title": "Alternative Lectionaries",
@@ -168,7 +168,7 @@ settings_dict = [
     {
         "title": "Morning & Evening Prayer Lectionary",
         "name": "morning_evening_prayer_lectionary",
-        "help_text": "The psalms and readings at Morning and Evening Prayer. Every lectionary but the 2019 brings its own psalms, in place of the Psalter Cycle above.",
+        "help_text": "The psalms and readings at Morning and Evening Prayer. Every lectionary but the 2019 brings its own psalms, in place of the Psalter Cycle above. On the Readings page, the Holy Eucharist has the readings of the same Prayer Book: the three-year lectionary of 1979, or the Epistles and Gospels of 1928 or of the Reformed Episcopal Church.",
         "options": [
             {
                 "value": "2019",
@@ -276,22 +276,30 @@ minor_settings_dict = [
     {
         "title": "Substitute Sunday/Holy Day (Eucharistic) Lectionary",
         "name": "lectionary",
-        "help_text": "On Sundays and major holy days, do you want to use the standard Daily Office readings or substitute the 3-year Sunday/Holy Day cycle? When the Daily Office is used for the principal service of a church, the prayer book instructs you to replace the Daily Office readings with the three year cycle of Sunday and Holy Day readings.  This is generally done only in churches and not when using the Daily Office as a personal devotion at home.",
+        "help_text": "When Morning Prayer is the principal liturgy on a Sunday or Holy Day, the prayer book instructs you to replace the psalms and lessons of the Daily Office with those of the three-year cycle of Sunday and Holy Day readings. On which days do you want to do so? This is generally done only in churches and not when using the Daily Office as a personal devotion at home. Evening Prayer always keeps its own psalms and lessons.",
         "options": [
             {
                 "value": "daily-office-readings",
                 "hide": ["mass-readings-feria", "mass-readings-sunday"],
                 "show": ["daily-office-readings-sunday", "daily-office-readings-feria"],
-                "heading": "Standard Daily Office",
-                "text": "",
+                "heading": "Standard",
+                "text": "The psalms and lessons of the Daily Office every day",
+                "tags": {},
+            },
+            {
+                "value": "mass-readings-holy-days",
+                "hide": [],
+                "show": [],
+                "heading": "Holy Days",
+                "text": "The Eucharistic psalm and lessons on holy days and the days of lesser saints, but those of the Daily Office on every Sunday",
                 "tags": {},
             },
             {
                 "value": "mass-readings",
                 "hide": ["mass-reading-feria", "daily-office-readings-sunday"],
                 "show": ["mass-readings-sunday", "mass-readingss-feria"],
-                "heading": "Sundays & Holy Days",
-                "text": "",
+                "heading": "Holy Days & Sundays",
+                "text": "The Eucharistic psalm and lessons on holy days, the days of lesser saints and Sundays",
                 "tags": {},
             },
         ],

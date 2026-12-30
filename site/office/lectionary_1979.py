@@ -45,7 +45,7 @@ Saturday (Sir 35:1-22; printed 35:1-17), Proper 26 Sunday (Sir 36:1-22; printed
 import datetime
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
@@ -79,6 +79,7 @@ def uses(settings, office):
     return chosen(settings, office) in OFFICE_CHOICES
 
 
+NAME = "1979 Daily Office Lectionary"
 DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 CHRISTMAS = "Christmas Day and Following"
 EPIPHANY = "The Epiphany and Following"
@@ -522,6 +523,7 @@ class Appointed:
     title: str = ""
     psalms: list = field(default_factory=list)
     lessons: list = field(default_factory=list)
+    occasion: str = ""  # "feast" or "eve" when read for the calendar's feast, or the eve of this evening's
 
 
 def _split(lessons):
@@ -591,12 +593,12 @@ def appointed(date, office, feast=None, evening_feast=None, once=False):
     if office == "ep" and evening_feast and evening_feast != feast and evening_feast != "thanksgiving":
         eve = eve_of(*evening_feast)
         if eve:
-            return _from_entry(number, eve, None, office, once)
+            return replace(_from_entry(number, eve, None, office, once), occasion="eve")
 
     if feast:
         entry = holy_day(title="Thanksgiving Day") if feast == "thanksgiving" else holy_day(*feast)
         if entry:
-            return _from_entry(number, entry, None, office, once)
+            return replace(_from_entry(number, entry, None, office, once), occasion="feast")
 
     morning_key, evening_key = temporal_keys(date)
     if office == "ep" and evening_key:

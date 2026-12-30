@@ -37,7 +37,15 @@ from churchcal.api.permissions import ReadOnly
 from churchcal.api.serializer import DaySerializer, CommemorationSerializer
 from churchcal.calculations import get_calendar_date, get_church_year
 from churchcal.models import Commemoration
-from office import audio_builds, historic_lectionaries, lectionary_1979, midday_psalms, midday_readings, response_cache
+from office import (
+    audio_builds,
+    eucharistic_lectionaries,
+    historic_lectionaries,
+    lectionary_1979,
+    midday_psalms,
+    midday_readings,
+    response_cache,
+)
 from office.alternate_readings import ReadingSelection, alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
@@ -413,21 +421,8 @@ class MPOpeningSentence(Module):
         ]
 
 
-class Office(object):
-    tag = "office"
-
-    def __init__(self, request, year, month, day):
-
-        self.settings = Settings(request)
-
-        self.date = get_calendar_date("{}-{}-{}".format(year, month, day))
-
-        try:
-            self.office_readings = HolyDayOfficeDay.objects.get(commemoration=self.date.primary)
-        except (HolyDayOfficeDay.DoesNotExist, ValueError):
-            self.office_readings = StandardOfficeDay.objects.get(month=self.date.date.month, day=self.date.date.day)
-
-        self.thirty_day_psalter_day = ThirtyDayPsalterDay.objects.get(day=self.date.date.day)
+class AlternativeLectionaries(object):
+    """The psalms and lessons of the 1979 or an older lectionary, for an object with ``settings`` and a ``date``."""
 
     @staticmethod
     def _feast_1979(commemoration):
@@ -515,6 +510,25 @@ class Office(object):
             for abbreviated in (False, True)
         ]
         return {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
+
+
+class Office(AlternativeLectionaries):
+    tag = "office"
+    # False where Psalm 95 isn't said as the Invitatory, so a lectionary that appoints it first reads it with the psalms.
+    has_invitatory = True
+
+    def __init__(self, request, year, month, day):
+
+        self.settings = Settings(request)
+
+        self.date = get_calendar_date("{}-{}-{}".format(year, month, day))
+
+        try:
+            self.office_readings = HolyDayOfficeDay.objects.get(commemoration=self.date.primary)
+        except (HolyDayOfficeDay.DoesNotExist, ValueError):
+            self.office_readings = StandardOfficeDay.objects.get(month=self.date.date.month, day=self.date.date.day)
+
+        self.thirty_day_psalter_day = ThirtyDayPsalterDay.objects.get(day=self.date.date.day)
 
     @cached_property
     def readings(self):
@@ -939,7 +953,59 @@ class ReadingModule(Module):
 
     @cached_property
     def has_mass_reading(self):
-        return self.office.date.primary.rank.precedence_rank <= 4
+        return self.office.date.primary.rank.precedence_rank <= 4 or self.lesser_saint is not None
+
+    @cached_property
+    def lesser_saint(self):
+        """The first lesser saint of a day without a Sunday, holy day or other feast, or None."""
+        date = self.office.date
+        if date.primary.rank.precedence_rank <= 4:
+            return None
+        return next((c for c in date.all if getattr(c, "saint_type", None)), None)
+
+    @cached_property
+    def mass_readings(self):
+        """The Eucharist's readings of the day, or of its lesser saint: most often those of a common."""
+        date = self.office.date
+        if self.lesser_saint:
+            return self.lesser_saint.get_mass_readings_for_year(date.year.mass_year)
+        return date.mass_readings
+
+    @cached_property
+    def eucharist_1979(self):
+        """(psalm, lessons) of the 1979 book's Eucharist today, if its lectionary is chosen, or (None, [])."""
+        settings, date = self.office.settings, self.office.date
+        if not lectionary_1979.uses(settings, "mp"):
+            return None, []
+        psalm, lessons = eucharistic_lectionaries.at_morning_prayer(
+            eucharistic_lectionaries.chosen(settings),
+            self.lesser_saint or date.primary,
+            date.date,
+            settings["psalm_translation"],
+        )
+        return psalm, eucharistic_lectionaries.with_scriptures(lessons)
+
+    def get_1979_eucharist_reading(self, number, abbreviated=False):
+        lessons = self.eucharist_1979[1]
+        if number > len(lessons):
+            return []
+        lesson = lessons[number - 1]
+        if abbreviated and lesson.short_citation:
+            return self.passage_lines(lesson.short_citation, lesson.short_scripture)
+        return self.passage_lines(lesson.long_citation, lesson.long_scripture)
+
+    def uses_mass_readings(self, office):
+        """
+        Whether this office ("mp" or "ep") has the psalm and lessons of the Sunday, holy day or lesser saint today.
+
+        They are for Morning Prayer as the principal liturgy, so Evening Prayer never has them.
+        """
+        lectionary = self.office.settings["lectionary"]
+        if office != "mp" or lectionary not in ("mass-readings", "mass-readings-holy-days"):
+            return False
+        if lectionary == "mass-readings-holy-days" and self.office.date.date.weekday() == 6:  # Sunday
+            return False
+        return self.has_mass_reading
 
     def get_mass_reading_lines(self, reading):
         translation = self.bible_translation
@@ -1027,7 +1093,7 @@ class ReadingModule(Module):
         if not self.has_mass_reading:
             return []
         number = number + 1 if number > 1 else number
-        for reading in self.office.date.mass_readings:
+        for reading in self.mass_readings:
             if reading.reading_number == number:
                 return self.get_mass_reading_lines(reading)
         return []
@@ -1036,7 +1102,7 @@ class ReadingModule(Module):
         if not self.has_mass_reading:
             return []
 
-        for reading in self.office.date.mass_readings:
+        for reading in self.mass_readings:
             if reading.reading_number == number:
                 if not reading.short_citation:
                     return self.get_mass_reading(number)
@@ -1046,9 +1112,10 @@ class ReadingModule(Module):
     def get_lines_for_reading(self, office="mp", number=1):
         reading_cycle = self.office.settings["reading_cycle"]
         reading_length = self.office.settings["reading_length"]
-        lectionary = self.office.settings["lectionary"]
         translation = self.bible_translation
-        if lectionary == "mass-readings" and self.has_mass_reading:
+        if self.uses_mass_readings(office):
+            if self.eucharist_1979[1]:
+                return self.get_1979_eucharist_reading(number, reading_length == "abbreviated")
             return (
                 self.abbreviated_mass_reading(number)
                 if reading_length == "abbreviated"
@@ -1085,8 +1152,10 @@ class ReadingModule(Module):
         if number > len(lessons):
             return [] if number < 3 else None
         passage = lessons[number - 1].passage(self.office.settings["reading_length"] == "abbreviated")
+        return self.passage_lines(passage, self.office.readings_1979.get(passage))
+
+    def passage_lines(self, passage, scripture):
         testament = lectionary_1979.testament(passage)
-        scripture = self.office.readings_1979.get(passage)
         text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
         if text:
             selection = ReadingSelection(scripture, testament, text, translation)
@@ -1326,8 +1395,9 @@ class MPPsalms(CanticleModule, ReadingModule):
         return [Line(heading, "heading"), Line("Sixty Day Cycle", "subheading")] + psalms
 
     def mass_psalms(self):
-        mass_psalm = None
-        for reading in self.office.date.mass_readings:
+        psalm_1979 = self.eucharist_1979[0]
+        mass_psalm = psalm_1979.long_psalms if psalm_1979 else None
+        for reading in [] if psalm_1979 else self.mass_readings:
             if reading.reading_type == "psalm":
                 if reading.long_citation == "ISAIAH 12:2-6":
                     return self.get_canticle(S8(), as_psalm=True)
@@ -1350,8 +1420,7 @@ class MPPsalms(CanticleModule, ReadingModule):
 
     def get_psalm_lines(self):
         setting = self.office.settings["psalter"]
-        lectionary = self.office.settings["lectionary"]
-        if lectionary == "mass-readings" and self.has_mass_reading:
+        if self.uses_mass_readings(self.attribute[:2]):
             mass_psalms = self.mass_psalms()
             if mass_psalms:
                 return mass_psalms
@@ -1370,7 +1439,7 @@ class MPPsalms(CanticleModule, ReadingModule):
     def historic_lectionary_psalms(self):
         office = self.attribute[:2]
         citations = self.office.historic_psalms(office)
-        if office == "mp" and citations[:1] == ["95"] and len(citations) > 1:
+        if self.office.has_invitatory and office == "mp" and citations[:1] == ["95"] and len(citations) > 1:
             # Said as the Invitatory instead (see MPInvitatory).
             citations = citations[1:]
         psalms = ",".join(citations)
@@ -1386,7 +1455,7 @@ class MPPsalms(CanticleModule, ReadingModule):
     def lectionary_1979_psalms(self):
         office = self.attribute[:2]
         citations = self.office.appointed_1979(office).psalms
-        if office == "mp" and citations[:1] == ["95"]:
+        if self.office.has_invitatory and office == "mp" and citations[:1] == ["95"]:
             # Said as the Invitatory instead (see MPInvitatory).
             citations = citations[1:]
         language_style = self.office.settings["psalm_translation"]
@@ -1396,7 +1465,7 @@ class MPPsalms(CanticleModule, ReadingModule):
         psalms = get_psalms(
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
-        return [Line(heading, "heading"), Line("1979 Daily Office Lectionary", "subheading")] + psalms
+        return [Line(heading, "heading"), Line(lectionary_1979.NAME, "subheading")] + psalms
 
     def gloria_patri(self):
         language_style = self.office.settings["language_style"]
@@ -3273,7 +3342,7 @@ class Compline(Office):
         ]
 
 
-class Readings(Module):
+class Readings(AlternativeLectionaries, Module):
     def __init__(self, request, year, month, day, translation="esv", psalms="contemporary", style="whole_verse"):
         self.settings = Settings(request)
 
@@ -4591,7 +4660,77 @@ def standard_evening_prayer_reading_2(obj):
     return office_lesson_formats(obj, obj.standard_readings, "ep", 2)
 
 
+def alternative_lectionary_service(obj, office):
+    """Morning ("mp") or Evening ("ep") Prayer by the 1979 or an older lectionary, as the Office reads it.
+
+    None when the settings keep the 2019 lectionary. There is no choice of
+    psalm cycle: these lectionaries appoint their own psalms, and the 1928
+    table's other days have the monthly Psalter. Psalm 95 is listed even where
+    the Office says it as the Invitatory.
+    """
+    if lectionary_1979.uses(obj.settings, office):
+        lectionary = lectionary_1979.NAME
+        appointed = obj.appointed_1979(office)
+        psalms = lectionary_1979.psalms(appointed.psalms, obj.psalms)
+        lessons = [[(lesson.passage(short),) for short in (False, True)] for lesson in appointed.lessons]
+        scriptures = obj.readings_1979
+    elif historic_lectionaries.uses(obj.settings, office):
+        lectionary = historic_lectionaries.SUBHEADINGS[historic_lectionaries.chosen(obj.settings, office)]
+        appointed = obj.appointed_historic(office)
+        psalms = appointed.psalms and historic_lectionaries.psalms(appointed.psalms, obj.psalms)
+        psalms = psalms or getattr(obj.thirty_day_psalter_day, f"{office}_psalms")
+        lessons = [[lesson.passages] * 2 for lesson in appointed.lessons]
+        scriptures = obj.readings_historic
+    else:
+        return None
+
+    plural = "s" if "," in psalms else ""
+    psalm_format = reading_format(
+        name=f"The Psalm{plural}",
+        citation=f"Psalm{plural} {psalms}",
+        text=get_psalms(
+            psalms,
+            simplified_citations=True,
+            language_style=obj.psalms,
+            headings=obj.style,
+            display_language=obj.settings.get("display_language", "english"),
+        ),
+        testament="OT",
+        reading_number=0,
+    )
+    readings = [{"full": psalm_format, "abbreviated": psalm_format}]
+    for number, lengths in enumerate(lessons, start=1):
+        formats = [
+            reading_format(
+                name=f"The {('First', 'Second', 'Third')[number - 1]} Lesson",
+                citation="; ".join(passages).replace(", ", ","),
+                text="".join(scripture_or_notice(scriptures.get(passage), obj.translation) for passage in passages),
+                testament=lectionary_1979.testament(passages[0]),
+                reading_number=number,
+            )
+            for passages in lengths
+        ]
+        readings.append({"full": formats[0], "abbreviated": formats[1]})
+
+    commemoration = obj.date.primary_evening if appointed.occasion == "eve" else obj.date.primary
+    named = appointed.occasion or obj.holy_day_readings or obj.standard_readings.holy_day_name
+    return {
+        "name": {"mp": "Morning Prayer", "ep": "Evening Prayer"}[office]
+        + (f" ({commemoration.name})" if named else ""),
+        "lectionary": lectionary,
+        "readings": readings,
+    }
+
+
+def scripture_or_notice(scripture, translation):
+    text = scripture_translation(scripture, translation)[0] if scripture else None
+    # Without text, it has not been imported yet (see the import_scripture command).
+    return text or "<p>The text of this reading is not yet available here.</p>"
+
+
 def get_reading_name_from_reading_number(reading):
+    if isinstance(reading, eucharistic_lectionaries.Reading):
+        return reading.name
     reading_number = reading.reading_number
     service = reading.service
     book = reading.book
@@ -4662,33 +4801,58 @@ def service_readings_to_citations(readings):
     return groups
 
 
+def eucharist_readings(commemoration, mass_year, calendar_date, settings, psalm_style="contemporary"):
+    """The commemoration's readings at the Eucharist, in the lectionary chosen for Morning and Evening Prayer.
+
+    The 1979 and the older Prayer Books' own (see ``eucharistic_lectionaries``), or else the BCP 2019's.
+    """
+    lectionary = eucharistic_lectionaries.chosen(settings)
+    if not lectionary:
+        return commemoration.get_all_mass_readings_for_year(mass_year)
+    readings = eucharistic_lectionaries.readings(lectionary, commemoration, calendar_date.date, psalm_style)
+    return eucharistic_lectionaries.with_scriptures(readings)
+
+
 def mass_readings(
-    commemoration, mass_year, calendar_date, translation="esv", psalm_style="contemporary", display_language="english"
+    commemoration,
+    mass_year,
+    calendar_date,
+    translation="esv",
+    psalm_style="contemporary",
+    display_language="english",
+    settings=None,
+    readings=None,
 ):
-    readings = commemoration.get_all_mass_readings_for_year(mass_year)
-    passages = []
-    for reading in readings:
-        passages.append(reading.long_citation)
-        if reading.short_citation:
-            passages.append(reading.short_citation)
+    """The Eucharists of a commemoration, by service; of ``readings`` alone, if they are given."""
+    settings = settings or {}
+    alternative = eucharistic_lectionaries.chosen(settings)
+    if readings is None:
+        readings = eucharist_readings(commemoration, mass_year, calendar_date, settings, psalm_style)
+
+    def passage_text(citation, scripture, psalms):
+        if "psalm" in citation.lower():
+            return get_psalms(
+                psalms or citation.replace("Psalms", ""),
+                simplified_citations=True,
+                language_style=psalm_style,
+                headings="none",
+                display_language=display_language,
+            )
+        if alternative:
+            return scripture_or_notice(scripture, translation)
+        return getattr(scripture, translation)
+
+    def shown(citation):
+        return citation.replace(", ", ",") if alternative else citation  # reading_format puts the spaces back
+
     final_readings = {}
     for reading in readings:
         service_name = reading.service or "-"
         name = get_reading_name_from_reading_number(reading)
         full = reading_format(
             name=name,
-            citation=reading.long_citation,
-            text=(
-                getattr(reading.long_scripture, translation)
-                if "psalm" not in reading.long_citation.lower()
-                else get_psalms(
-                    reading.long_citation.replace("Psalms", ""),
-                    simplified_citations=True,
-                    language_style=psalm_style,
-                    headings="none",
-                    display_language=display_language,
-                )
-            ),
+            citation=shown(reading.long_citation),
+            text=passage_text(reading.long_citation, reading.long_scripture, getattr(reading, "long_psalms", None)),
             testament=reading.testament,
             reading_number=reading.reading_number,
         )
@@ -4696,17 +4860,9 @@ def mass_readings(
         if reading.short_citation:
             abbreviated = reading_format(
                 name=name,
-                citation=reading.short_citation,
-                text=(
-                    getattr(reading.short_scripture, translation)
-                    if "psalm" not in reading.short_citation.lower()
-                    else get_psalms(
-                        reading.short_citation.replace("Psalms", ""),
-                        simplified_citations=True,
-                        language_style=psalm_style,
-                        headings="none",
-                        display_language=display_language,
-                    )
+                citation=shown(reading.short_citation),
+                text=passage_text(
+                    reading.short_citation, reading.short_scripture, getattr(reading, "short_psalms", None)
                 ),
                 testament=reading.testament,
             )
@@ -4728,8 +4884,59 @@ def mass_readings(
             "readings": final_readings[service],
             "citations": service_readings_to_citations(final_readings[service]),
             "type": "mass",
+            # The alternative lectionary these are from, or None.
+            "lectionary": eucharistic_lectionaries.NAMES[alternative] if alternative else None,
         }
     return result
+
+
+def lesser_saint_service(obj):
+    """Morning Prayer with the psalm and lessons of a lesser saint, on the days when the Office reads them, or None.
+
+    The setting for them, and the readings, are the Office's (``ReadingModule``): one for each place.
+    """
+    office = ReadingModule(obj)
+    if not office.uses_mass_readings("mp") or not office.lesser_saint:
+        return None
+    saint, settings = office.lesser_saint, {}
+    psalm, lessons = None, []
+    if lectionary_1979.uses(obj.settings, "mp"):
+        psalm, lessons = eucharistic_lectionaries.at_morning_prayer(
+            eucharistic_lectionaries.chosen(obj.settings), saint, obj.date.date, obj.psalms
+        )
+    if lessons:
+        settings = obj.settings
+        lessons = eucharistic_lectionaries.with_scriptures(lessons)
+    else:
+        places = {}
+        for reading in office.mass_readings:
+            places.setdefault(reading.reading_number, reading)
+        psalm = places.pop(2, None)
+        lessons = [places[number] for number in sorted(places)]
+    if not lessons:
+        return None
+
+    [service] = mass_readings(
+        saint,
+        obj.mass_year,
+        obj.date,
+        obj.translation,
+        obj.psalms,
+        display_language=obj.settings.get("display_language", "english"),
+        settings=settings,
+        readings=[psalm, *lessons] if psalm else lessons,
+    ).values()
+    # In the order, and with the names, that they have in the Office.
+    names = ["The Psalm"] if psalm else []
+    names += [f"The {number} Lesson" for number in ("First", "Second", "Third")]
+    return {
+        "name": f"Morning Prayer ({saint.name})",
+        "lectionary": service["lectionary"],
+        "readings": [
+            {length: {**reading[length], "name": name, "reading_number": number} for length in ("full", "abbreviated")}
+            for number, (name, reading) in enumerate(zip(names, service["readings"]), start=0 if psalm else 1)
+        ],
+    }
 
 
 class ReadingsSerializer(serializers.Serializer):
@@ -4738,7 +4945,10 @@ class ReadingsSerializer(serializers.Serializer):
 
     def get_services(self, obj):
         services = {}
-        if obj.holy_day_readings:
+        alternative = [service for office in ("mp", "ep") if (service := alternative_lectionary_service(obj, office))]
+        if alternative:
+            services = {service["name"]: service["readings"] for service in alternative}
+        elif obj.holy_day_readings:
             name = obj.holy_day_readings.commemoration.name
             services[f"Morning Prayer ({name})"] = [
                 morning_prayer_30_day_psalms(obj),
@@ -4778,6 +4988,12 @@ class ReadingsSerializer(serializers.Serializer):
                 standard_evening_prayer_reading_1(obj),
                 standard_evening_prayer_reading_2(obj),
             ]
+        saint = lesser_saint_service(obj)
+        if saint:
+            services = {
+                saint["name"]: saint["readings"],
+                **{name: readings for name, readings in services.items() if not name.startswith("Morning Prayer")},
+            }
         for key, value in services.items():
             services[key] = {
                 "collects": [],
@@ -4785,6 +5001,12 @@ class ReadingsSerializer(serializers.Serializer):
                 "readings": value,
                 "type": "daily_office",
                 "name": key,
+                # The alternative lectionary these are from, or None.
+                "lectionary": (
+                    saint["lectionary"]
+                    if saint and key == saint["name"]
+                    else alternative[0]["lectionary"] if alternative else None
+                ),
             }
         ferias = {}
         non_ferias = {}
@@ -4796,6 +5018,7 @@ class ReadingsSerializer(serializers.Serializer):
                 obj.translation,
                 obj.psalms,
                 display_language=obj.settings.get("display_language", "english"),
+                settings=obj.settings,
             )
             for mass, readings in masses.items():
                 name = f"{commemoration.name} ({mass}) " if mass not in ["", "-"] else f"{commemoration.name}"
@@ -5066,7 +5289,7 @@ SETTING_UI_METADATA = {
     "lectionary": {
         "ui_category": "Calendar",
         "ui_priority": 180,
-        "ui_keywords": ["sunday", "holy day", "eucharistic readings"],
+        "ui_keywords": ["sunday", "holy day", "eucharistic readings", "morning prayer", "principal liturgy", "psalms"],
     },
     "confession": {
         "ui_category": "Prayer",
