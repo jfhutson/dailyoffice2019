@@ -97,6 +97,15 @@ export const WORKS = {
     url: 'https://anglicanhistory.org/bcp/chorley1929/08.html',
     author: 'Chorley',
   },
+  bcp1928burial: {
+    name: 'The Book of Common Prayer, 1928',
+    url: 'http://justus.anglican.org/resources/bcp/1928/Burial.htm',
+  },
+  julian: {
+    name: 'Julian, A Dictionary of Hymnology',
+    url: 'https://archive.org/details/bub_gb_I-0sAAAAYAAJ',
+    author: 'Julian',
+  },
 };
 
 /** The passages of commentary: their headings, and the pages they begin on. The
@@ -396,6 +405,31 @@ export const PASSAGES = {
     work: 'blunt',
     title: 'The Third Collect, for Grace',
     leaf: 228,
+  },
+  'evening-procter': {
+    work: 'procter',
+    title: 'Evening Prayer',
+    leaf: 428,
+  },
+  'evening-peace-blunt': {
+    work: 'blunt',
+    title: 'The Second Collect at Evening Prayer',
+    leaf: 241,
+  },
+  'perils-blunt': {
+    work: 'blunt',
+    title: 'The Third Collect, for Aid against all Perils',
+    leaf: 241,
+  },
+  'easter-anthems': {
+    work: 'wheatly',
+    title: 'The anthems instead of the Venite Exultemus, why appointed',
+    leaf: 249,
+  },
+  'gloria-in-excelsis': {
+    work: 'wheatly',
+    title: 'Of the Gloria in Excelsis, or the Angelic Hymn',
+    leaf: 331,
   },
   benedicite: {
     work: 'wheatly',

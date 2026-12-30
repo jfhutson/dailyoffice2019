@@ -201,29 +201,14 @@ describe('commentary notes', () => {
     }
   });
 
-  it('has the canticles of 1662, but not on the appointed psalms', () => {
-    const { canticles } = canticleFixture;
-    const found = (language) =>
-      canticles
-        .filter(({ texts }) => {
-          const lines = texts[language];
-          return notesForModules([{ name: 'Canticle', lines }])[0][0];
-        })
-        .map(({ slug }) => slug)
-        .sort();
-    const expected = [
-      'benedicite',
-      'benedictus',
-      'cantate-domino',
-      'deus-misereatur',
-      'jubilate',
-      'magnificat',
-      'nunc-dimittis',
-      'te-deum',
-      'venite',
-    ];
-    expect(found('contemporary')).toEqual(expected);
-    expect(found('traditional')).toEqual(expected);
+  it('has every canticle, but not on the appointed psalms', () => {
+    for (const { slug, texts } of canticleFixture.canticles) {
+      for (const lines of Object.values(texts)) {
+        const [found] = notesForModules([{ name: 'Canticle', lines }]);
+        expect(Object.keys(found), slug).toEqual(['0']);
+        expect(slug.startsWith(found[0].id), slug).toBe(true);
+      }
+    }
 
     const lines = [
       {
@@ -288,11 +273,54 @@ describe('commentary notes', () => {
     expect(general.source.length).toBe(1);
   });
 
-  it('says where the texts of the offices come from', () => {
+  it('says where the texts of 1662 come from', () => {
     const without = commentaryNotes.value
-      .filter(({ id, source }) => !source && !/^(collect|sentence)-/.test(id))
+      .filter(
+        ({ source, texts }) =>
+          !source && texts.some(({ work }) => work === 'bcp1662')
+      )
       .map(({ id }) => id);
     expect(without).toEqual([]);
+  });
+
+  it('has the collects of Evening Prayer, with a note on each phrase', () => {
+    const lines = [
+      'O God, the source of all holy desires, all good counsels, and all just works: Give to your servants that peace which the world cannot give, that our hearts may be set to obey your commandments, and that we, being defended from the fear of our enemies, may pass our time in rest and quietness; through the merits of Jesus Christ our Savior.',
+      'Lighten our darkness, we beseech you, O Lord; and by your great mercy defend us from all perils and dangers of this night; for the love of your only Son, our Savior Jesus Christ.',
+    ].map((content) => ({ line_type: 'leader', content }));
+    const [notes] = notesForModules([{ name: 'Additional Collects', lines }]);
+    expect(Object.values(notes).map(({ id }) => id)).toEqual([
+      'evening-peace',
+      'evening-perils',
+    ]);
+    const phrases = phrasesOf(lines, notes);
+    expect(phrases[0].map(({ at }) => lines[0].content.slice(0, at))).toEqual(
+      [
+        /desires,$/,
+        /counsels,$/,
+        /works:$/,
+        /cannot give,$/,
+        /commandments,$/,
+        /enemies,$/,
+        /Savior\.$/,
+      ].map((end) => expect.stringMatching(end))
+    );
+    expect(phrases[1].length).toBe(3);
+  });
+
+  it('shows the note on an antiphon where it is first said', () => {
+    const antiphon = {
+      line_type: 'leader',
+      content: 'The earth is the Lord’s for he made it:',
+    };
+    const lines = [
+      antiphon,
+      { line_type: 'congregation', content: 'O come, let us adore him.' },
+      antiphon,
+    ];
+    const [notes] = notesForModules([{ name: 'Invitatory', lines }]);
+    expect(Object.keys(notes)).toEqual(['0']);
+    expect(notes[0].id).toBe('antiphon-earth');
   });
 
   it('knows the book of every reference', () => {
