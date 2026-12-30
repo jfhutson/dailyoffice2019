@@ -201,6 +201,7 @@ class EmbeddedGreatLitanyTests(SimpleTestCase):
                                         "language_style": style,
                                     },
                                 )
+                                office.name = office_class.name
                                 modules = office_class.get_modules(office)
                                 self.assertEqual(isinstance(modules[-1], litany_class), active)
                                 for tail_class in (Intercessions, FinalPrayers, Dismissal):
@@ -234,6 +235,7 @@ class EmbeddedGreatLitanyTests(SimpleTestCase):
             office = self.make_office(**{f"{active_prefix}_great_litany": f"{active_prefix}_litany_everyday"})
             for office_class, _, litany_class, prefix in self.office_classes:
                 with self.subTest(active=active_prefix, office=prefix):
+                    office.name = office_class.name
                     self.assertEqual(
                         isinstance(office_class.get_modules(office)[-1], litany_class), prefix == active_prefix
                     )
