@@ -104,6 +104,22 @@
       />
     </section>
 
+    <section class="display-row display-row--inline">
+      <div class="display-row__copy">
+        <h3 class="display-row__label">Commentary notes</h3>
+        <p class="display-row__hint">
+          Where the texts of the office come from, with a word from old
+          commentaries on the Prayer Book: in the margin on wide screens,
+          otherwise behind a small button. Being tested on Morning Prayer.
+        </p>
+      </div>
+      <UiSwitch
+        :model-value="state.commentaryNotes"
+        label="Show commentary notes"
+        @update:model-value="setCommentaryNotes"
+      />
+    </section>
+
     <!-- Under Readings on the Settings page; kept at hand here -->
     <section v-if="compact" class="display-row display-row--inline">
       <div class="display-row__copy">
@@ -137,6 +153,7 @@ import {
   displayState as state,
   fontSizePercent,
   setChantMode,
+  setCommentaryNotes,
   setVerseNumbers,
   setFontSize,
   setReadingFont,

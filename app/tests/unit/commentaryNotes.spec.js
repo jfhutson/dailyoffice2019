@@ -1,0 +1,242 @@
+// @vitest-environment jsdom
+
+import { mount } from '@vue/test-utils';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { nextTick } from 'vue';
+
+import OfficeLines from '@/components/OfficeLines.vue';
+import { COMMENTARY_NOTES, WORKS } from '@/data/commentaryNotes';
+import { notesForModules, phrasesOf } from '@/helpers/commentaryNotes';
+import { displayState } from '@/helpers/displayPreferences';
+import { noteOffsets, noteWidth } from '@/helpers/noteMargin';
+
+const line = (content, line_type = 'congregation') => ({ content, line_type });
+const module = (name, ...lines) => ({ name, lines });
+const ids = (modules) =>
+  notesForModules(modules).map((notes) =>
+    Object.fromEntries(Object.entries(notes).map(([i, n]) => [i, n.id]))
+  );
+
+describe('commentary notes', () => {
+  it('finds a text in contemporary and in traditional language', () => {
+    for (const words of [
+      'We praise you, O God; we acclaim you as Lord; *',
+      'We praise thee, O God; we acknowledge thee to be the Lord. *',
+    ]) {
+      expect(
+        ids([module('First Canticle', line('TE DEUM', 'heading'), line(words))])
+      ).toEqual([{ 1: 'te-deum' }]);
+    }
+  });
+
+  it('gives a changing text the note of its section, unless it has its own', () => {
+    const day = (words) => [
+      module(
+        'Collect(s) of the Day',
+        line('Collect of the Day', 'heading'),
+        line(words, 'leader')
+      ),
+    ];
+    expect(ids(day('Almighty God, give us grace'))).toEqual([
+      { 1: 'collect-of-the-day' },
+    ]);
+    expect(ids(day('Stir up your power, O Lord, and come'))).toEqual([
+      { 1: 'advent-4' },
+    ]);
+  });
+
+  it('shows each note once, and none for headings or rubrics', () => {
+    const grace = 'The grace of our Lord Jesus Christ, and the love of God';
+    expect(
+      ids([
+        module('One', line(grace, 'rubric'), line(grace)),
+        module('Two', line(grace)),
+      ])
+    ).toEqual([{ 1: 'the-grace' }, {}]);
+  });
+
+  it('gives each phrase of a text a note at its place, in both languages', () => {
+    const office = (...texts) => {
+      const lines = texts.map((text) => line(text));
+      const [notes] = notesForModules([{ name: 'Confession', lines }]);
+      return Object.entries(phrasesOf(lines, notes)).map(([i, phrases]) =>
+        phrases.map((p) => [p.number, texts[i].slice(0, p.at)])
+      );
+    };
+    expect(
+      office(
+        'Almighty and most merciful Father,',
+        'we have erred and strayed from your ways like lost sheep.',
+        'We have followed too much the devices and desires',
+        'of our own hearts.'
+      ).slice(0, 2)
+    ).toEqual([
+      [[1, 'Almighty and most merciful Father,']],
+      [[2, 'we have erred and strayed from your ways like lost sheep.']],
+    ]);
+    // Several in one line; one that the office lacks goes with the one before.
+    const prayer =
+      'Almighty and everlasting God, who alone workest great marvels: Send down upon our clergy and the congregations committed to their charge the life-giving Spirit of thy grace, shower them with the continual dew of thy blessing; through Jesus Christ our Lord.';
+    const [places] = office(prayer);
+    expect(places.map(([number]) => number)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(places[2][1]).toMatch(/Spirit of thy grace,$/);
+    expect(places[3][1]).toBe(places[2][1]);
+    expect(places[5][1]).toBe(prayer);
+  });
+
+  it('has complete notes', () => {
+    expect(new Set(COMMENTARY_NOTES.map((n) => n.id)).size).toBe(
+      COMMENTARY_NOTES.length
+    );
+    for (const note of COMMENTARY_NOTES) {
+      expect(note.title, note.id).toBeTruthy();
+      const quoted = [...note.quotes, ...note.texts];
+      expect(quoted.length, note.id).toBeGreaterThan(0);
+      for (const { work } of quoted) {
+        expect(WORKS[work], `${note.id}: ${work}`).toBeTruthy();
+      }
+      for (const [words, verses, where] of note.texts.flatMap((t) => t.parts)) {
+        expect(words, note.id).toBeTruthy();
+        for (const text of where || []) {
+          expect(text, note.id).toMatch(/^[a-z]+( [a-z]+)*$/);
+        }
+        // "Ps 51:15; 63:5; 1 John 2:1-2", "Ps 32; 51", "Jude 24-25"
+        if (verses) {
+          expect(verses, note.id).toMatch(
+            /^((^|; )([123] )?([A-Z][a-z]+ )?\d+(-\d+)?(:\d+(-\d+)?(, \d+(-\d+)?)*)?)+$/
+          );
+        }
+      }
+      for (const words of note.opens || []) {
+        expect(words).toMatch(/^[a-z ]+$/);
+      }
+    }
+  });
+});
+
+describe('the place of a note', () => {
+  it('uses the margin only when it is wide enough', () => {
+    expect(noteWidth(1082, 1440)).toBe(302);
+    expect(noteWidth(1322, 1920)).toBe(420);
+    expect(noteWidth(1100, 1400)).toBe(244);
+    expect(noteWidth(962, 1200)).toBe(0);
+  });
+
+  it('moves a note down that would run into the one above', () => {
+    expect(
+      noteOffsets([
+        { top: 0, height: 100 },
+        { top: 50, height: 100 },
+        { top: 130, height: 50, space: 5 },
+        { top: 400, height: 50 },
+      ])
+    ).toEqual([0, 70, 95, 0]);
+  });
+});
+
+describe('notes in the office', () => {
+  const modules = [
+    module(
+      'Preces',
+      line('The Preces', 'heading'),
+      line('Speaker', 'speaker'),
+      line('O Lord, open our lips;', 'leader_dialogue')
+    ),
+  ];
+  let wrapper;
+  beforeEach(() => {
+    displayState.commentaryNotes = true;
+  });
+  afterEach(() => {
+    wrapper?.unmount();
+    displayState.commentaryNotes = false;
+  });
+
+  it('opens and closes a note above its text', async () => {
+    wrapper = mount(OfficeLines, { props: { modules, commentary: true } });
+    await nextTick();
+    const button = wrapper.get('button');
+    expect(button.attributes('aria-label')).toBe('Note: The responses');
+    expect(wrapper.find('aside').exists()).toBe(false);
+    await button.trigger('click');
+    expect(button.attributes('aria-expanded')).toBe('true');
+    const text = wrapper.get('aside details');
+    expect(text.get('summary').text()).toBe('1662 text');
+    expect(text.text()).toContain('O Lord, open thou our lips.');
+    await button.trigger('click');
+    expect(wrapper.find('aside').exists()).toBe(false);
+  });
+
+  it('opens the note on a phrase from its number', async () => {
+    wrapper = mount(OfficeLines, {
+      props: {
+        modules: [
+          module(
+            'Confession',
+            line('Almighty and most merciful Father,'),
+            line('we have erred and strayed from your ways like lost sheep.')
+          ),
+        ],
+        commentary: true,
+      },
+    });
+    await nextTick();
+    const number = wrapper.get('#note-confession-1');
+    // The number is not among the words, which the audio player follows.
+    expect(number.attributes('data-number')).toBe('1');
+    expect(number.element.closest('p').textContent).toBe(
+      'Almighty and most merciful Father,'
+    );
+    expect(wrapper.find('.phrase-note__body').exists()).toBe(false);
+    await number.trigger('click');
+    expect(number.attributes('aria-expanded')).toBe('true');
+    const note = wrapper.get('.phrase-note__body');
+    expect(note.text()).toContain('Ps 86:5; Is 63:16; Luke 6:36');
+    // The words of 1662 are folded.
+    expect(note.text()).not.toContain('Almighty');
+    await note.get('button').trigger('click');
+    expect(note.text()).toContain('Almighty and most merciful Father;');
+  });
+
+  it('keeps the sign of the cross, the pause and the words beside the numbers', async () => {
+    displayState.signOfTheCross = true;
+    displayState.signOfTheCrossPlaces = { creed_body: true };
+    const lines = [
+      line('I believe in God, the Father almighty,'),
+      line('the resurrection of the body,'),
+    ];
+    const canticle = [
+      line('We praise you, O God; we acclaim you as Lord; *'),
+      line('all creation worships you, the Father everlasting.'),
+    ];
+    wrapper = mount(OfficeLines, {
+      props: {
+        modules: [module('Creed', ...lines), module('Canticle', ...canticle)],
+        commentary: true,
+      },
+    });
+    await nextTick();
+    const words = (id) =>
+      wrapper
+        .get(id)
+        .element.closest('p')
+        .textContent.replace(/\u00a0/g, ' ');
+    expect(words('#note-apostles-creed-2')).toBe(lines[0].content);
+    expect(words('#note-apostles-creed-14')).toBe(
+      'the resurrection ✠ of the body,'
+    );
+    expect(words('#note-te-deum-1')).toBe(canticle[0].content);
+    displayState.signOfTheCross = false;
+    displayState.signOfTheCrossPlaces = {};
+  });
+
+  it('shows none in the book view, or when they are off', async () => {
+    wrapper = mount(OfficeLines, { props: { modules } });
+    expect(wrapper.find('.office-note').exists()).toBe(false);
+    await wrapper.setProps({ commentary: true });
+    expect(wrapper.find('.office-note').exists()).toBe(true);
+    displayState.commentaryNotes = false;
+    await nextTick();
+    expect(wrapper.find('.office-note').exists()).toBe(false);
+  });
+});

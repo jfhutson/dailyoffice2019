@@ -11,7 +11,9 @@
         :class="{ 'drop-cap': dropCap, 'drop-cap--dialogue': dropCap }"
         v-bind="painted"
       >
-        <strong><SignedText :text="shown" /></strong>
+        <strong
+          ><slot><SignedText :text="shown" /></slot
+        ></strong>
       </p>
     </div>
   </div>

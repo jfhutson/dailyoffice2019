@@ -10,8 +10,8 @@
   Values persist through DynamicStorage under the same keys the app has
   always used ('user-theme', 'fontSize', 'audioEnabled') plus 'readingFont',
   'rubricStyle', 'showContents', 'chantMode', 'dropCaps', 'initialStyle',
-  'verseNumbers', 'signOfTheCross', 'signOfTheCrossPlaces', and
-  'psalmArgumenta'.
+  'verseNumbers', 'signOfTheCross', 'signOfTheCrossPlaces',
+  'psalmArgumenta', and 'commentaryNotes'.
 */
 import { reactive } from 'vue';
 import { DynamicStorage } from '@/helpers/storage';
@@ -127,6 +127,8 @@ export const displayState = reactive({
   // Show a summary beside each psalm's incipit (helpers/psalmArgumenta.js).
   // Set under Readings, not under Display (deviceSettings.js).
   psalmArgumenta: false,
+  // Notes on the sources of the texts (helpers/commentaryNotes.js).
+  commentaryNotes: false,
   loaded: false,
 });
 
@@ -279,6 +281,7 @@ export async function loadDisplayPreferences() {
     signOfTheCross,
     signOfTheCrossPlaces,
     psalmArgumenta,
+    commentaryNotes,
   ] = await Promise.all([
     DynamicStorage.getItem('user-theme'),
     DynamicStorage.getItem('fontSize'),
@@ -293,6 +296,7 @@ export async function loadDisplayPreferences() {
     DynamicStorage.getItem('signOfTheCross'),
     DynamicStorage.getItem('signOfTheCrossPlaces'),
     DynamicStorage.getItem('psalmArgumenta'),
+    DynamicStorage.getItem('commentaryNotes'),
   ]);
   displayState.theme = THEME_VALUES.includes(theme) ? theme : 'auto';
   displayState.fontSize = parseFontSize(fontSize ?? DEFAULT_FONT_SIZE);
@@ -319,6 +323,8 @@ export async function loadDisplayPreferences() {
   displayState.signOfTheCrossPlaces = parsePlaces(signOfTheCrossPlaces);
   displayState.psalmArgumenta =
     psalmArgumenta === 'true' || psalmArgumenta === true;
+  displayState.commentaryNotes =
+    commentaryNotes === 'true' || commentaryNotes === true;
   displayState.loaded = true;
   mirror('user-theme', displayState.theme);
   mirror('fontSize', displayState.fontSize);
@@ -452,6 +458,15 @@ export async function setPsalmArgumenta(enabled) {
   );
 }
 
+/** Show notes on where the texts of the office come from. */
+export async function setCommentaryNotes(enabled) {
+  displayState.commentaryNotes = Boolean(enabled);
+  await DynamicStorage.setItem(
+    'commentaryNotes',
+    displayState.commentaryNotes ? 'true' : 'false'
+  );
+}
+
 // Audio, chant, the sign of the cross and the argumenta are reset with the
 // tabs they are under (helpers/deviceSettings.js).
 export async function resetDisplayPreferences() {
@@ -464,5 +479,6 @@ export async function resetDisplayPreferences() {
     setDropCaps(false),
     setInitialStyle('color'),
     setVerseNumbers(true),
+    setCommentaryNotes(false),
   ]);
 }

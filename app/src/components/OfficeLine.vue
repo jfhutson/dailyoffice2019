@@ -11,23 +11,27 @@
     :line="line"
     :drop-cap="dropCap"
     :woodcut="woodcut"
-  />
+    ><slot
+  /></OfficeLeader>
   <OfficeLeaderDialogue
     v-if="line.line_type === 'leader_dialogue'"
     :line="line"
     :drop-cap="dropCap"
-  />
+    ><slot
+  /></OfficeLeaderDialogue>
   <OfficeCongregation
     v-if="line.line_type === 'congregation'"
     :line="line"
     :drop-cap="dropCap"
     :woodcut="woodcut"
-  />
+    ><slot
+  /></OfficeCongregation>
   <OfficeCongregationDialogue
     v-if="line.line_type === 'congregation_dialogue'"
     :line="line"
     :drop-cap="dropCap"
-  />
+    ><slot
+  /></OfficeCongregationDialogue>
   <OfficeRubric v-if="line.line_type === 'rubric'" :line="line" />
   <OfficeSpacer v-if="line.line_type === 'spacer'" />
 </template>

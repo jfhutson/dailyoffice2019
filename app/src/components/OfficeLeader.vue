@@ -20,14 +20,16 @@
         >&nbsp;<span class="verse-asterisk">*</span></template
       ></template
     >
-    <template v-else-if="segments"
-      ><template
-        v-for="(segment, index) in segments"
-        :key="`${index}-${segment.t}`"
-        ><em v-if="segment.em"><SignedText :text="segment.t" /></em
-        ><SignedText v-else :text="segment.t" /></template
-    ></template>
-    <VerseText v-else :content="shown" />
+    <slot v-else
+      ><template v-if="segments"
+        ><template
+          v-for="(segment, index) in segments"
+          :key="`${index}-${segment.t}`"
+          ><em v-if="segment.em"><SignedText :text="segment.t" /></em
+          ><SignedText v-else :text="segment.t" /></template
+      ></template>
+      <VerseText v-else :content="shown"
+    /></slot>
   </p>
   <p
     v-if="line.extra_space_before"
@@ -43,7 +45,7 @@
       class="verse-number"
       :class="{ 'drop-cap-number': dropCap || line.initial }"
       >{{ line.preface }}</sup
-    >{{ ' ' }}<VerseText :content="shown" />
+    >{{ ' ' }}<slot><VerseText :content="shown" /></slot>
   </p>
 </template>
 

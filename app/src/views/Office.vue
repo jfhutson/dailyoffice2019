@@ -88,6 +88,7 @@
             :hymn-for="hymnFor"
             :intercessions-office="intercessionsOffice"
             reading-sources
+            commentary
           />
         </div>
         <div class="office-body__margin" aria-hidden="true" />

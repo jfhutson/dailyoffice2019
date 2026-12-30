@@ -31,10 +31,28 @@
             'beside-initial-gloria': line.beside === 'gloria',
           }"
         >
+          <OfficeNote
+            v-if="notes[moduleIndex]?.[index]"
+            :key="notes[moduleIndex][index].id"
+            :note="notes[moduleIndex][index]"
+          />
           <OfficeLine
             :line="line"
             :drop-cap="module.dropCaps.has(index)"
             :woodcut="module.woodcuts.has(index)"
+            ><OfficePhraseMarks
+              v-if="phrases[moduleIndex]?.[index]"
+              :line="line"
+              :phrases="phrases[moduleIndex][index]"
+              :open="open"
+              @toggle="toggle"
+          /></OfficeLine>
+          <OfficePhraseNote
+            v-for="phrase in phrases[moduleIndex]?.[index] || []"
+            :key="phrase.id"
+            :phrase="phrase"
+            :open="open.has(phrase.id)"
+            @toggle="toggle(phrase.id)"
           />
           <MyIntercessions
             v-for="part in intercessionsAfter(moduleIndex, index)"
@@ -74,6 +92,7 @@ import {
   onErrorCaptured,
   onMounted,
   onUpdated,
+  reactive,
   ref,
   shallowRef,
   watch,
@@ -81,9 +100,13 @@ import {
 import MyIntercessions from '@/components/MyIntercessions.vue';
 import OfficeHymn from '@/components/OfficeHymn.vue';
 import OfficeLine from '@/components/OfficeLine.vue';
+import OfficeNote from '@/components/OfficeNote.vue';
+import OfficePhraseMarks from '@/components/OfficePhraseMarks.vue';
+import OfficePhraseNote from '@/components/OfficePhraseNote.vue';
 import { role } from '@/chant/settings';
 import { toast } from '@/ui/feedback';
 import { notifyOnce } from '@/helpers/errorReporting';
+import { notesForModules, phrasesOf } from '@/helpers/commentaryNotes';
 import { displayState } from '@/helpers/displayPreferences';
 import { arrangeIntercessions } from '@/helpers/officeIntercessions';
 import {
@@ -152,6 +175,9 @@ const props = defineProps({
   // Whether the readings' headings tell where they come from, on hover or a
   // tap. Not in the book view, where a tap turns the page.
   readingSources: { type: Boolean, default: false },
+  // Whether commentary notes may show, when the reader has turned them on.
+  // Not in the book view, for the same reason, nor beside chant.
+  commentary: { type: Boolean, default: false },
 });
 
 // The office with its intercessions in order, and where the reader's go.
@@ -254,6 +280,21 @@ const shownModules = computed(() => {
         : NO_DROP_CAPS,
   }));
 });
+
+const notes = computed(() =>
+  props.commentary && displayState.commentaryNotes
+    ? notesForModules(shownModules.value)
+    : []
+);
+const phrases = computed(() =>
+  notes.value.map((found, index) =>
+    phrasesOf(shownModules.value[index].lines, found)
+  )
+);
+
+// The ids of the phrases whose notes are open
+const open = reactive(new Set());
+const toggle = (id) => (open.has(id) ? open.delete(id) : open.add(id));
 
 // The office hymn goes in the section where the Prayer Book allows a hymn:
 // right after its rubric where the office text has one ("A hymn or anthem

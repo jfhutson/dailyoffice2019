@@ -19,7 +19,9 @@
         >&nbsp;<span class="verse-asterisk">*</span></template
       ></strong
     >
-    <strong v-else><VerseText :content="shown" /></strong>
+    <strong v-else
+      ><slot><VerseText :content="shown" /></slot
+    ></strong>
   </p>
 </template>
 

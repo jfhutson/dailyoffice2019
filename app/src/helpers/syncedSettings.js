@@ -34,6 +34,7 @@ export const SYNCED_KEYS = [
   'signOfTheCross',
   'signOfTheCrossPlaces',
   'psalmArgumenta',
+  'commentaryNotes',
   'dailyHours',
   'sundayHolyDays',
   'extraCollects',
