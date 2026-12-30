@@ -190,16 +190,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 457,
-        text: 'Gel. ii 80',
+        work: 'daniel',
+        leaf: 215,
+        text: 'The Collect is an expansion of one in the Sacr. of Gelasius',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 84,
+      text: 'Stir up thy might, we beseech thee, O Lord, and come; and succour us with great power; that by the help of thy grace, the indulgence of thy mercy may accelerate what our sins impede.',
+    },
   },
   {
     id: 'collect-the-nativity-of-our-lord',
@@ -292,6 +297,16 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
+        work: 'daniel',
+        leaf: 221,
+        text: 'The Collect is an expansion of one in the Sacr. of Gregory.',
+      },
+      {
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
+      },
+      {
         work: 'brightman1',
         leaf: 475,
         text: 'Leon. 476',
@@ -302,6 +317,11 @@ export const COLLECT_NOTES = [
         text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 97,
+      text: 'Mercifully illustrate thy Church, O Lord; that, enlightened by the doctrines of thy blessed Apostle and Evangelist John, she may arrive at gifts everlasting.',
+    },
   },
   {
     id: 'collect-the-innocents-day',
@@ -358,6 +378,16 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
+        work: 'daniel',
+        leaf: 222,
+        text: 'The Collect is based on one in the Sacr. of Gregory.',
+      },
+      {
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
+      },
+      {
         work: 'brightman1',
         leaf: 479,
         text: 'Gel. i 8',
@@ -368,6 +398,11 @@ export const COLLECT_NOTES = [
         text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 99,
+      text: 'O God, whose praise the martyred Innocents confessed on this day not by speaking, but by dying: mortify in us all the evils of vices; that our life also may confess by actions thy faith which our tongue proclaims.',
+    },
   },
   {
     id: 'collect-the-epiphany',
@@ -405,16 +440,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 493,
-        text: 'Greg. 16',
+        work: 'daniel',
+        leaf: 225,
+        text: 'The Collect is taken from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 112,
+      text: 'O God, who didst this day reveal thy only-begotten Son to the gentiles by the guidance of a star: grant in thy mercy that we who already know thee by faith, may be brought to contemplate the beauty of thy Majesty.',
+    },
   },
   {
     id: 'collect-the-second-sunday-after-the-epiphany',
@@ -455,16 +495,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 501,
-        text: 'Greg. 159',
+        work: 'daniel',
+        leaf: 226,
+        text: 'The Collect is taken from the Sacramentary of Gregory, and is evidently based on the Gospel.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 119,
+      text: 'Almighty and eternal God, who governest all things in heaven and on earth: mercifully hear the supplications of thy people, and grant thy peace in our days.',
+    },
   },
   {
     id: 'collect-the-fourth-sunday-after-the-epiphany',
@@ -502,16 +547,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 509,
-        text: 'Greg. 33',
+        work: 'daniel',
+        leaf: 227,
+        text: 'The Collect is an expansion of one in the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 126,
+      text: 'O God, who knowest that amidst so many dangers we cannot subsist, through human frailty: grant us safety of mind and body, that we may surmount those things, by thy grace, which we suffer for our sins.',
+    },
   },
   {
     id: 'collect-the-fifth-sunday-after-the-epiphany',
@@ -549,16 +599,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 515,
-        text: 'Greg. 39',
+        work: 'daniel',
+        leaf: 228,
+        text: 'The Collect is taken from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 127,
+      text: 'Preserve, we beseech thee, O Lord, thy family, by continued mercy: that relying solely on the hope of heavenly grace, it may be always defended by thy protection.',
+    },
   },
   {
     id: 'collect-the-sixth-sunday-after-the-epiphany',
@@ -753,16 +808,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 543,
-        text: 'Greg. 35',
+        work: 'daniel',
+        leaf: 237,
+        text: 'The Collect is taken, with the exception of two clauses (‘in ourselves’ and ‘which may assault and hurt the soul’), from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 178,
+      text: 'O God, who beholdest us destitute of every virtue, preserve us interiorly and exteriorly, that we may be defended from all adversities in body, and be purified from all evil thoughts in mind.',
+    },
   },
   {
     id: 'collect-the-fourth-sunday-in-lent',
@@ -795,16 +855,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 551,
-        text: 'Greg. 43',
+        work: 'daniel',
+        leaf: 238,
+        text: 'The Collect is found in the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 222,
+      text: 'Grant, we beseech thee, O Almighty God, that we who are afflicted for our deeds as we deserve, may be relieved by the comfort of thy grace.',
+    },
   },
   {
     id: 'collect-the-fifth-sunday-in-lent',
@@ -837,16 +902,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 555,
-        text: 'Greg. 47',
+        work: 'daniel',
+        leaf: 239,
+        text: 'The Collect is taken from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 245,
+      text: 'We beseech thee, Almighty God, mercifully look upon thy family: that by thy bounty, it may be governed in body, and, by thy preservation, be kept in mind.',
+    },
   },
   {
     id: 'collect-the-sunday-next-before-easter',
@@ -897,6 +967,16 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
+        work: 'daniel',
+        leaf: 240,
+        text: 'The Collect is taken from the Sacramentary of Gelasius.',
+      },
+      {
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
+      },
+      {
         work: 'brightman1',
         leaf: 559,
         text: 'Greg. 51',
@@ -907,6 +987,11 @@ export const COLLECT_NOTES = [
         text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 276,
+      text: 'O Almighty and eternal God, who wouldst have our Saviour take flesh, and undergo the cross, for man to imitate the example of his humility, grant, we beseech thee, that we may both deserve the instruction of his patience, and the fellowship of his resurrection.',
+    },
   },
   {
     id: 'collect-good-friday',
@@ -949,16 +1034,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 613,
-        text: 'Greg. 54',
+        work: 'daniel',
+        leaf: 245,
+        text: 'There are three Collects for Good Friday. The first is from the Sacramentary of Gregory',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 306,
+      text: 'Look down, we beseech thee, O Lord, upon this thy family, for which our Lord Jesus Christ did not hesitate to be delivered up to the hands of the wicked, and to undergo the torments of the cross.',
+    },
   },
   {
     id: 'collect-good-friday-28',
@@ -994,16 +1084,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 617,
-        text: 'Gel. i 41',
+        work: 'daniel',
+        leaf: 245,
+        text: 'There are three Collects for Good Friday. The first is from the Sacramentary of Gregory; the second is from that of Gelasius',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 330,
+      text: 'O Almighty and eternal God, by whose Spirit the whole body of the Church is sanctified and governed, graciously hear our supplications for all orders of it; that by the gift of thy grace all degrees may serve thee faithfully.',
+    },
   },
   {
     id: 'collect-good-friday-30',
@@ -1123,16 +1218,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 641,
-        text: 'Gel. i 46',
+        work: 'daniel',
+        leaf: 253,
+        text: 'The Collect is an expansion of one contained in the old Sacramentaries.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 373,
+      text: 'O God, who this day didst open to us the approach to eternity by thy only Son victorious over death; prosper our vows by thy grace, which thou dost anticipate by thy inspiration.',
+    },
   },
   {
     id: 'collect-the-first-sunday-after-easter',
@@ -1250,6 +1350,16 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
+        work: 'daniel',
+        leaf: 256,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
+      },
+      {
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
+      },
+      {
         work: 'brightman1',
         leaf: 667,
         text: 'Leon. 301',
@@ -1260,6 +1370,11 @@ export const COLLECT_NOTES = [
         text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 396,
+      text: 'O God, who dost shew to those that go astray the light of thy truth, that they may return to the way of justice; grant to all who are numbered in the profession of Christianity, to reject those things which are inimical to this name and to pursue those which are becoming.',
+    },
   },
   {
     id: 'collect-the-fourth-sunday-after-easter',
@@ -1297,16 +1412,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 671,
-        text: 'Gel. i 59',
+        work: 'daniel',
+        leaf: 256,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 398,
+      text: 'O God who makest the minds of the faithful to be of one will, grant to thy people to love what thou commandest, to desire what thou promisest; that among the changes of this world, our hearts may be fixed on that place, where true joys reside.',
+    },
   },
   {
     id: 'collect-the-fifth-sunday-after-easter',
@@ -1344,16 +1464,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 675,
-        text: 'Gel. i 60',
+        work: 'daniel',
+        leaf: 257,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 400,
+      text: 'O God from whom all good things proceed, grant to thy supplicants that, by thy inspiration we may think those things that are right, and by thy direction perform them.',
+    },
   },
   {
     id: 'collect-the-ascension-day',
@@ -1389,16 +1514,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 679,
-        text: 'Greg. 85',
+        work: 'daniel',
+        leaf: 259,
+        text: 'The Collect is found in the Sacramentary of Gregory',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 416,
+      text: 'Grant, we beseech thee, Almighty God, that we who believe that the only-begotten Son, our Redeemer, ascended this day into heaven, may ourselves also in mind dwell in heavenly things.',
+    },
   },
   {
     id: 'collect-sunday-after-ascension-day',
@@ -1473,16 +1603,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman1',
-        leaf: 687,
-        text: 'Greg. 90',
+        work: 'daniel',
+        leaf: 263,
+        text: 'The Collect is from the Sacramentary of Gregory',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 423,
+      text: 'O God, who on this day didst instruct the hearts of the faithful by the light of the Holy Spirit, grant that we may be truly wise in the same spirit, and ever rejoice in his consolation.',
+    },
   },
   {
     id: 'collect-trinity-sunday',
@@ -1533,16 +1668,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 9,
-        text: 'Greg. 381',
+        work: 'daniel',
+        leaf: 266,
+        text: 'The Collect is from the Sacramentary of Gregory',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 442,
+      text: 'O Almighty and eternal God, who hast granted thy servants to acknowledge the glory of the eternal Trinity in the confession of the true faith, and to adore the unity in the power of thy majesty; we beseech thee, that by firmness in the same faith, we may be ever protected from all adversities.',
+    },
   },
   {
     id: 'collect-the-first-sunday-after-trinity',
@@ -1590,16 +1730,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 15,
-        text: 'Gel. i 62',
+        work: 'daniel',
+        leaf: 267,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 442,
+      text: 'O God, the strength of them that hope in thee, favourably give ear to our supplications, and since without thee mortal infirmity can do nothing, grant the help of thy grace, that in fulfilling thy commandments, we may please thee both in will and action.',
+    },
   },
   {
     id: 'collect-the-second-sunday-after-trinity',
@@ -1642,21 +1787,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 19,
-        text: 'Gel. i 65',
+        work: 'daniel',
+        leaf: 268,
+        text: 'The Collect is adapted from the Sacramentary of Gelasius, and was substituted for the more literal translation which had preceded it in 1661.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
-      },
-      {
-        work: 'procter',
-        leaf: 580,
-        text: 'The second Collect dates from 1661.',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 449,
+      text: 'Grant, O Lord, that we may have a perpetual fear and love of thy holy name, for thou never ceasest to direct and govern by thy grace, those whom thou instructest in the solidity of thy love.',
+    },
   },
   {
     id: 'collect-the-third-sunday-after-trinity',
@@ -1699,16 +1844,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 23,
-        text: 'Greg. 44',
+        work: 'daniel',
+        leaf: 269,
+        text: 'The Collect is an expansion of one in the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 228,
+      text: 'Mercifully hear our prayer, O Lord, we beseech thee; and to those to whom thou givest a mind to pray, grant the help of thy protection.',
+    },
   },
   {
     id: 'collect-the-fourth-sunday-after-trinity',
@@ -1756,11 +1906,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'procter',
-        leaf: 577,
-        text: 'The Collects, Epistles, and Gospels for the Sundays after Trinity are taken in the order in which they stood in the Sarum Missal.',
+        work: 'daniel',
+        leaf: 270,
+        text: 'The Collect is from the Sacramentary of Gregory.',
+      },
+      {
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 452,
+      text: 'O God, the protector of those who hope in thee, without whom nothing is valid, nothing is holy, multiply thy mercy upon us, that under thy rule and guidance, we may so pass through the goods of time, as not to forfeit those of eternity.',
+    },
   },
   {
     id: 'collect-the-fifth-sunday-after-trinity',
@@ -1798,16 +1958,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 29,
-        text: 'Leon. xviii 38',
+        work: 'daniel',
+        leaf: 270,
+        text: 'The Collect is found in the Sacramentaries of Leo and Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 454,
+      text: 'Grant, we beseech thee, O Lord, that the course of the world by thy direction may in our regard be peaceful; and that thy church may rejoice in tranquil devotion.',
+    },
   },
   {
     id: 'collect-the-seventh-sunday-after-trinity',
@@ -1865,16 +2030,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 37,
-        text: 'Gel. iii 2',
+        work: 'daniel',
+        leaf: 272,
+        text: 'The Collect is from the Sacramentary of Gelasius',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 459,
+      text: 'O God of hosts, to whom belongeth all that is best, infuse into our breasts the love of thy name, and grant within us an increase of devotion, that thou mayest nourish what is good, and by the pursuit of piety preserve what thou hast nourished.',
+    },
   },
   {
     id: 'collect-the-eighth-sunday-after-trinity',
@@ -1920,16 +2090,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 41,
-        text: 'Gel. iii 3',
+        work: 'daniel',
+        leaf: 272,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 461,
+      text: 'O God, whose providence is not deceived in its appointments, we humbly beseech thee to remove from us all that is hurtful, and grant all that will prove profitable.',
+    },
   },
   {
     id: 'collect-the-ninth-sunday-after-trinity',
@@ -1973,16 +2148,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 43,
-        text: 'Leon.: Gel. ii 4',
+        work: 'daniel',
+        leaf: 273,
+        text: 'The Collect is from the Sacramentary of Leo.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum; Leon. = Sacramentarium Leonianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 463,
+      text: 'Grant us, in thy mercy, we beseech thee, O Lord, at all times the spirit of thinking and doing what is right; that we who cannot exist without thee, may be able to live according to thee.',
+    },
   },
   {
     id: 'collect-the-tenth-sunday-after-trinity',
@@ -2020,6 +2200,16 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
+        work: 'daniel',
+        leaf: 274,
+        text: 'The Collect is from the Sacramentary of Leo.',
+      },
+      {
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
+      },
+      {
         work: 'brightman2',
         leaf: 47,
         text: 'Gel. iii 5',
@@ -2030,6 +2220,11 @@ export const COLLECT_NOTES = [
         text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 466,
+      text: 'Let the ears of thy mercy, O Lord, be open to the prayers of thy suppliants; and that thou mayest grant what thy petitioners desire, make them ask those things which are pleasing to thee.',
+    },
   },
   {
     id: 'collect-the-eleventh-sunday-after-trinity',
@@ -2072,16 +2267,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 51,
-        text: 'Gel. iii 6',
+        work: 'daniel',
+        leaf: 274,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 468,
+      text: 'O God, who dost particularly manifest thy omnipotence by sparing and shewing mercy, multiply thy mercy towards us; that running to the possession of what thou hast promised, thou mayest make us partakers of heavenly goods.',
+    },
   },
   {
     id: 'collect-the-twelfth-sunday-after-trinity',
@@ -2137,6 +2337,16 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
+        work: 'daniel',
+        leaf: 275,
+        text: 'The Collect is from the Sacramentary of Leo.',
+      },
+      {
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
+      },
+      {
         work: 'brightman2',
         leaf: 55,
         text: 'Gel. iii 7',
@@ -2147,6 +2357,11 @@ export const COLLECT_NOTES = [
         text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 470,
+      text: 'O Almighty and everlasting God, who, by the abundance of thy mercy, dost exceed the desires and deserts of thy suppliants; pour forth thy mercy upon us, that thou mayest forgive what our conscience fears, and grant what our prayer does not presume to ask.',
+    },
   },
   {
     id: 'collect-the-thirteenth-sunday-after-trinity',
@@ -2185,16 +2400,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 57,
-        text: 'Leon. xviii 29: Gel. iii 8',
+        work: 'daniel',
+        leaf: 275,
+        text: 'The Collect is from the Sacramentary of Leo.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum; Leon. = Sacramentarium Leonianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 473,
+      text: 'O almighty and merciful God, from whose gift it comes that thou art worthily and laudably served by thy faithful; grant us we beseech thee, to run without offence to the attainment of thy promises.',
+    },
   },
   {
     id: 'collect-the-fourteenth-sunday-after-trinity',
@@ -2233,16 +2453,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 63,
-        text: 'Leon. xviii 33: Gel. iii 9',
+        work: 'daniel',
+        leaf: 277,
+        text: 'The Collect is from the Sacramentary of Leo',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum; Leon. = Sacramentarium Leonianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 475,
+      text: 'O almighty and eternal God, grant to us an increase of faith, hope, and charity; and that we may deserve to obtain what thou promisest, make us love what thou commandest.',
+    },
   },
   {
     id: 'collect-the-fifteenth-sunday-after-trinity',
@@ -2290,16 +2515,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 65,
-        text: 'Gel. iii 10',
+        work: 'daniel',
+        leaf: 278,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 478,
+      text: 'Preserve thy Church, we beseech thee, O Lord, with perpetual mercy: and since without thee mortal man goes astray, may he be ever withheld by thy grace from what is hurtful, and directed to what is profitable.',
+    },
   },
   {
     id: 'collect-the-sixteenth-sunday-after-trinity',
@@ -2342,16 +2572,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 69,
-        text: 'Gel. iii 11',
+        work: 'daniel',
+        leaf: 278,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 480,
+      text: 'May continued mercy purify and defend thy Church, O Lord; and since without thee it cannot remain safe, may it ever be governed by thy bounty.',
+    },
   },
   {
     id: 'collect-the-seventeenth-sunday-after-trinity',
@@ -2389,16 +2624,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 73,
-        text: 'Greg. 172',
+        work: 'daniel',
+        leaf: 279,
+        text: 'The Collect is from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 482,
+      text: 'May thy grace, O Lord, ever precede and follow us; and make us ever intent upon good works.',
+    },
   },
   {
     id: 'collect-the-eighteenth-sunday-after-trinity',
@@ -2436,16 +2676,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 77,
-        text: 'Gel. iii 13',
+        work: 'daniel',
+        leaf: 279,
+        text: 'The Collect is adapted from one in the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 485,
+      text: 'Grant to thy people, we beseech thee, O Lord, to avoid the contagion of the devil, and with a pure mind to seek thee, the only God.',
+    },
   },
   {
     id: 'collect-the-nineteenth-sunday-after-trinity',
@@ -2483,16 +2728,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 79,
-        text: 'Gel. iii 14',
+        work: 'daniel',
+        leaf: 280,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 499,
+      text: 'We beseech thee, O Lord, that the work of thy mercy may direct our hearts; for, without thy grace, we cannot be pleasing to thee.',
+    },
   },
   {
     id: 'collect-the-twenty-second-sunday-after-trinity',
@@ -2535,16 +2785,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 91,
-        text: 'Greg. 175',
+        work: 'daniel',
+        leaf: 283,
+        text: 'The Collect is from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 505,
+      text: 'Preserve, we beseech thee, O Lord, thy family, by continued mercy; that by thy protection they may be free from all adversity, and in good works devoted to thy name.',
+    },
   },
   {
     id: 'collect-the-twenty-third-sunday-after-trinity',
@@ -2597,16 +2852,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 95,
-        text: 'Greg. 175',
+        work: 'daniel',
+        leaf: 284,
+        text: 'The Collect is from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 508,
+      text: 'O God, our refuge and strength: thou who art the author of mercy, attend to the pious prayers of thy Church, and grant that what we ask in faith we may effectually obtain.',
+    },
   },
   {
     id: 'collect-the-twenty-fifth-sunday-after-trinity',
@@ -2649,16 +2909,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 101,
-        text: 'Greg. 176',
+        work: 'daniel',
+        leaf: 285,
+        text: 'The Collect is from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 513,
+      text: 'Stir up the wills of thy faithful, O Lord, we beseech thee; that more earnestly seeking after the fruit of good works, they may receive more abundant helps from thy mercy.',
+    },
   },
   {
     id: 'collect-the-sixth-sunday-after-trinity',
@@ -2706,16 +2971,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 33,
-        text: 'Gel. iii 1',
+        work: 'daniel',
+        leaf: 271,
+        text: 'The Collect is from the Sacramentary of Gelasius, and is based upon the Epistle.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 456,
+      text: 'O God, who hast prepared invisible goods for them that love thee, infuse into our hearts the affection of thy love, that loving thee in all things, and above all, we may obtain thy promises, which surpass every desire.',
+    },
   },
   {
     id: 'collect-the-twentieth-sunday-after-trinity',
@@ -2758,16 +3028,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 83,
-        text: 'Gel. iii 15',
+        work: 'daniel',
+        leaf: 281,
+        text: 'The Collect is expanded from one in the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 501,
+      text: 'O almighty and merciful God, graciously defend us from all that is hurtful, that free in mind and body, we may with ready minds perform all that belongs to thy service.',
+    },
   },
   {
     id: 'collect-the-twenty-first-sunday-after-trinity',
@@ -2814,16 +3089,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 87,
-        text: 'Gel. iii 16',
+        work: 'daniel',
+        leaf: 282,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 503,
+      text: 'Be appeased, O Lord, we beseech thee, and grant to thy faithful pardon and peace; that they may both be cleansed from all their offences, and serve thee with secure mind.',
+    },
   },
   {
     id: 'collect-saint-andrews-day',
@@ -2936,16 +3216,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 113,
-        text: 'Men. 22',
+        work: 'daniel',
+        leaf: 291,
+        text: 'The Collect is expanded from one in the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Men. = the 10th cent. Gregorianum in Ménard D. Gregorii Liber Sacramentorum, Paris 1642',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 550,
+      text: 'O God, who didst teach the whole world by the preaching of blessed Paul the apostle; grant us, we beseech thee, that we who this day celebrate his conversion, may advance towards thee by his example.',
+    },
   },
   {
     id: 'collect-the-presentation-of-christ-in-the-temple',
@@ -2978,16 +3263,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 119,
-        text: 'Greg. 23',
+        work: 'daniel',
+        leaf: 291,
+        text: 'The Collect is from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 566,
+      text: 'O Almighty and everlasting God, we suppliantly beseech thy Majesty; that as thy only-begotten Son was this day presented in the temple in the substance of our flesh, so thou wouldst grant us to be presented to thee with purified souls.',
+    },
   },
   {
     id: 'collect-saint-matthias-day',
@@ -3065,6 +3355,16 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
+        work: 'daniel',
+        leaf: 294,
+        text: 'The Collect is from the Sacramentary of Gelasius',
+      },
+      {
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
+      },
+      {
         work: 'brightman2',
         leaf: 127,
         text: 'Greg. 26',
@@ -3075,6 +3375,11 @@ export const COLLECT_NOTES = [
         text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 67,
+      text: 'Pour forth, we beseech thee, O Lord, thy grace into our hearts; that we, to whom the incarnation of Christ thy Son was made known by the message of an angel, may, by his passion and cross, be brought to the glory of his resurrection.',
+    },
   },
   {
     id: 'collect-saint-marks-day',
@@ -3286,6 +3591,16 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
+        work: 'daniel',
+        leaf: 301,
+        text: 'The Collect is adapted from one in the Sacramentary of Gregory.',
+      },
+      {
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
+      },
+      {
         work: 'brightman2',
         leaf: 167,
         text: 'Leon. 474',
@@ -3296,6 +3611,11 @@ export const COLLECT_NOTES = [
         text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 705,
+      text: 'Almighty, everlasting God, who hast granted us a venerable and holy joy on this day in the festival of thy blessed apostle Bartholomew; grant to thy Church, we beseech thee, both to love what he believed, and to preach what he taught.',
+    },
   },
   {
     id: 'collect-saint-matthew-the-apostle',
@@ -3365,16 +3685,21 @@ export const COLLECT_NOTES = [
     },
     source: [
       {
-        work: 'brightman2',
-        leaf: 173,
-        text: 'Greg. 125',
+        work: 'daniel',
+        leaf: 303,
+        text: 'The Collect is from the Sacramentary of Gregory.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
+    translation: {
+      work: 'husenbeth',
+      leaf: 607,
+      text: 'O God, who with wonderful order dost direct the ministry of angels and men, mercifully grant that our life on earth may be protected by those who ever minister before thee in heaven.',
+    },
   },
   {
     id: 'collect-saint-luke-the-evangelist',

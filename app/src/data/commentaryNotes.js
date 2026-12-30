@@ -25,6 +25,7 @@
 
   `source` is what the books say of where the text comes from, and `original`
   the page that has it in its first language, which is linked, not copied.
+  `translation` is that text in English, from an old book of its own.
   `leaf` is the page of a book's scan.
 */
 export const COMMENTARY_NOTES = [
@@ -1363,20 +1364,25 @@ export const COMMENTARY_NOTES = [
     passages: ['after-trinity-procter', 'gelasian'],
     source: [
       {
-        work: 'brightman2',
-        leaf: 87,
-        text: 'Gel. iii 16',
+        work: 'daniel',
+        leaf: 282,
+        text: 'The Collect is from the Sacramentary of Gelasius.',
       },
       {
-        work: 'brightman1',
-        leaf: 16,
-        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+        work: 'daniel',
+        leaf: 208,
+        text: 'The Collects are mainly derived from the Sacramentaries of Gelasius, A.D. 494, and Gregory, A.D. 590, but are probably of much earlier date.',
       },
     ],
     original: {
       work: 'brightman2',
       leaf: 87,
       label: 'Latin text',
+    },
+    translation: {
+      work: 'husenbeth',
+      leaf: 503,
+      text: 'Be appeased, O Lord, we beseech thee, and grant to thy faithful pardon and peace; that they may both be cleansed from all their offences, and serve thee with secure mind.',
     },
   },
   {
@@ -2937,6 +2943,11 @@ export const COMMENTARY_NOTES = [
       leaf: 228,
       label: 'Latin text',
     },
+    translation: {
+      work: 'missal1861',
+      leaf: 727,
+      text: 'O God, the author and lover of peace, whom to know is to live, and whom to serve is to reign; protect thy suppliants from all hostile attempts; and grant that we who put our trust in thy defence may not fear the might of any enemy.',
+    },
   },
   {
     id: 'collect-grace',
@@ -3156,6 +3167,11 @@ export const COMMENTARY_NOTES = [
       leaf: 241,
       label: 'Latin text',
     },
+    translation: {
+      work: 'husenbeth',
+      leaf: 410,
+      text: 'O God, from whom are holy desires, right counsels, and just works, give to thy servants that peace which the world cannot give; that both our hearts may be disposed to keep thy commandments, and, the fear of enemies being removed, the times, by thy protection, may be peaceable.',
+    },
   },
   {
     id: 'evening-perils',
@@ -3346,6 +3362,11 @@ export const COMMENTARY_NOTES = [
       work: 'procter',
       leaf: 427,
       label: 'Latin text',
+    },
+    translation: {
+      work: 'husenbeth',
+      leaf: 847,
+      text: 'O almighty and everlasting God, who alone dost great wonders; extend to thy servants, and to the congregations committed to them, the spirit of thy grace; and pour forth upon them the perpetual dew of thy benediction, that they may please thee in truth.',
     },
   },
   {

@@ -236,6 +236,18 @@ describe('commentary notes', () => {
     }
   });
 
+  it('gives the Latin of the collects in English', () => {
+    const translated = commentaryNotes.value.filter(({ original, id }) =>
+      Boolean(original && id.startsWith('collect-the-'))
+    );
+    expect(translated.length).toBeGreaterThan(30);
+    for (const { id, source, translation } of translated) {
+      expect(source[0].text, id).toMatch(/^The Collect .*Sacr/);
+      expect(WORKS[translation.work], id).toBeDefined();
+      expect(translation.text, id).toMatch(/^[A-Z].*\.$/);
+    }
+  });
+
   it('gives a collect of a later Prayer Book its own note', () => {
     const noteOn = (content) =>
       notesForModules([
