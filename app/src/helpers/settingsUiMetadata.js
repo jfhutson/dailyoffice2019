@@ -73,6 +73,9 @@ export const SETTING_TABS = [
           'family-opening-sentence',
           'confession',
           'absolution',
+          'daily_examen',
+          'evening_prayer_examen_confession',
+          'compline_examen_confession',
           'morning_prayer_invitatory',
         ],
       },
@@ -153,6 +156,18 @@ export function settingServices(setting) {
     ? [DAILY_OFFICE, FAMILY_PRAYER]
     : [setting.site_name].filter(Boolean);
 }
+
+/*
+  Settings that refine a choice of another setting: shown inside that
+  setting's open panel, under the choice they wait for, once it is made.
+*/
+export const NESTED_SETTINGS = {
+  evening_prayer_examen_confession: {
+    within: 'daily_examen',
+    when: 'evening_prayer',
+  },
+  compline_examen_confession: { within: 'daily_examen', when: 'compline' },
+};
 
 export const SETTINGS_UI_FALLBACK_METADATA = {
   display_language: {
@@ -251,6 +266,16 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'confession',
       'examination of conscience',
     ],
+  },
+  evening_prayer_examen_confession: {
+    category: 'Prayer',
+    priority: 206,
+    keywords: ['examen', 'evening prayer', 'confession'],
+  },
+  compline_examen_confession: {
+    category: 'Prayer',
+    priority: 207,
+    keywords: ['examen', 'compline', 'confession'],
   },
   morning_prayer_invitatory: {
     category: 'Prayer',
@@ -541,6 +566,15 @@ export function settingChoices(setting, value) {
       );
       return { option, selected, next };
     });
+}
+
+// How many rows a search finds: a nested setting is in its parent's row.
+export function countMatchingRows(settings, query) {
+  return new Set(
+    settings
+      .filter((setting) => matchesSettingSearch(setting, query))
+      .map(({ name }) => NESTED_SETTINGS[name]?.within ?? name)
+  ).size;
 }
 
 export function slugifyLabel(value) {

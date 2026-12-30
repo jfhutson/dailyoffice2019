@@ -25,6 +25,19 @@
           @update:open="(open) => toggleOpen(setting.name, open)"
           @change="(value) => onSettingChange(setting, value)"
         >
+          <template #within="{ option }">
+            <SettingRow
+              v-for="inner in nestedSettings(setting, option)"
+              :key="inner.uuid || inner.name"
+              nested
+              :setting="inner"
+              :value="getActiveSettingValue(inner)"
+              :saved="savedSettingName === inner.name"
+              :offline="offlineEditing && !inner.save"
+              :unavailable="offlineUnavailable[inner.name] || []"
+              @change="(value) => onSettingChange(inner, value)"
+            />
+          </template>
           <template #parts>
             <SettingRow
               v-for="each in setting.parts.filter(({ hidden }) => !hidden)"
@@ -49,6 +62,7 @@ import SettingRow from '@/components/SettingRow.vue';
 import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import {
   ALL_SERVICES,
+  NESTED_SETTINGS,
   SETTING_TABS,
   createNormalizedApiSetting,
   isUsedIn,
@@ -140,12 +154,18 @@ export default {
       });
     },
     filteredSettings() {
+      // A nested setting is found by way of the setting it belongs to.
       return withCombinedSettings(
-        this.normalizedSettings.filter((setting) =>
-          isUsedIn(setting, this.service)
+        this.normalizedSettings.filter(
+          (setting) =>
+            !NESTED_SETTINGS[setting.name] && isUsedIn(setting, this.service)
         ),
         this.getActiveSettingValue
-      ).filter((setting) => matchesSettingSearch(setting, this.searchQuery));
+      ).filter((setting) =>
+        [setting, ...this.settingsWithin(setting)].some((each) =>
+          matchesSettingSearch(each, this.searchQuery)
+        )
+      );
     },
     // The tab's groups that have settings to show, each in its own order;
     // settings without a place there follow, in the order set in the admin.
@@ -181,6 +201,17 @@ export default {
     }
   },
   methods: {
+    settingsWithin(setting) {
+      return this.normalizedSettings.filter(
+        ({ name }) => NESTED_SETTINGS[name]?.within === setting.name
+      );
+    },
+    // Those that refine this option of the setting.
+    nestedSettings(setting, option) {
+      return this.settingsWithin(setting).filter(
+        ({ name }) => NESTED_SETTINGS[name].when === option.value
+      );
+    },
     // While searching, a handful of matches open themselves so the options
     // are visible without another tap.
     isOpen(setting) {
