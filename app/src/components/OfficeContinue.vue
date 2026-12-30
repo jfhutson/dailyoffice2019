@@ -21,6 +21,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { HOURS, hoursState, isComposedHour } from '@/helpers/hours';
 
 const props = defineProps({
   office: { type: String, required: true },
@@ -43,6 +44,17 @@ const SEQUENCES = {
   ],
 };
 
+const EIGHT = HOURS.map(({ name, text }) => [name, text]);
+
+// The eight hours, when they are chosen or this is one of them.
+const sequence = computed(() => {
+  if (props.serviceType === 'family') return SEQUENCES.family;
+  const known = EIGHT.some(([name]) => name === props.office);
+  return isComposedHour(props.office) || (hoursState.eight && known)
+    ? EIGHT
+    : SEQUENCES.office;
+});
+
 function shift(date, days) {
   const result = new Date(date);
   result.setDate(result.getDate() + days);
@@ -50,8 +62,7 @@ function shift(date, days) {
 }
 
 function build(index, dayOffset) {
-  const sequence = SEQUENCES[props.serviceType] || SEQUENCES.office;
-  const [name, label] = sequence[index];
+  const [name, label] = sequence.value[index];
   const date = shift(props.calendarDate, dayOffset);
   const prefix = props.serviceType === 'family' ? '/family' : '';
   const sameDay = dayOffset === 0;
@@ -62,20 +73,20 @@ function build(index, dayOffset) {
   };
 }
 
-const position = computed(() => {
-  const sequence = SEQUENCES[props.serviceType] || SEQUENCES.office;
-  return Math.max(
+const position = computed(() =>
+  Math.max(
     0,
-    sequence.findIndex(([name]) => name === props.office)
-  );
-});
+    sequence.value.findIndex(([name]) => name === props.office)
+  )
+);
+const last = computed(() => sequence.value.length - 1);
 
 const previous = computed(() =>
-  position.value === 0 ? build(3, -1) : build(position.value - 1, 0)
+  position.value === 0 ? build(last.value, -1) : build(position.value - 1, 0)
 );
 
 const next = computed(() =>
-  position.value === 3 ? build(0, 1) : build(position.value + 1, 0)
+  position.value === last.value ? build(0, 1) : build(position.value + 1, 0)
 );
 
 function top() {
