@@ -15,10 +15,11 @@ SOURCES = [
         "homilies",
         "Homilies on the Gospel",
         "Homilies",
-        "After a Gospel lesson at any office, the homily by one of the Church Fathers that was read with it at Matins, "
-        "from the "
+        "After a Gospel lesson at any office, a homily by one of the Church Fathers: the one that was read with it at "
+        "Matins, from the "
         + LINK.format("https://archive.org/details/romanbreviaryref01cathuoft", "Roman Breviary")
-        + ", where there is one",
+        + ", or else an excerpt from St. John Chrysostom on Matthew, St. Cyril of Alexandria on Luke or St. Augustine on "
+        "John. After a lesson from Mark, it is often a homily on the same story in another Gospel",
     ),
     (
         "sermons",
