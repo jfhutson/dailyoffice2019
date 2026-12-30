@@ -334,6 +334,8 @@
       </ul>
     </section>
 
+    <PrayerMateImport />
+
     <UiDisclosure title="Move your list to another device">
       <div class="stack">
         <p>
@@ -378,6 +380,7 @@
 */
 import { computed, nextTick, reactive, ref } from 'vue';
 
+import PrayerMateImport from '@/components/PrayerMateImport.vue';
 import {
   OFFICES,
   WEEKDAYS,
