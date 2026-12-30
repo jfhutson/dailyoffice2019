@@ -1,6 +1,6 @@
 <!--
-  The note on a phrase: its words in the book it comes from, and their
-  Scripture references. In the margin the words always show; elsewhere the
+  The note on a phrase: its Scripture references and, folded, its words in the
+  book it comes from. In the margin the references always show; elsewhere the
   note opens under the line, from the number in the text.
 -->
 <template>
@@ -10,57 +10,65 @@
     :class="{ 'phrase-note--margin': place.width }"
   >
     <div
-      v-if="place.width"
+      v-if="place.width || open"
       class="phrase-note__body"
-      :style="{
-        left: `calc(100% + ${gap}px)`,
-        top: `${place.offset}px`,
-        width: `${place.width}px`,
-      }"
+      :style="
+        place.width
+          ? {
+              left: `calc(100% + ${gap}px)`,
+              top: `${place.offset}px`,
+              width: `${place.width}px`,
+            }
+          : null
+      "
     >
       <button
         type="button"
-        class="phrase-note__words"
-        :aria-expanded="open ? 'true' : 'false'"
-        @click="$emit('toggle')"
+        class="phrase-note__toggle"
+        :aria-label="`Note ${phrase.number}: ${label}`"
+        :title="label"
+        :aria-expanded="wordsShown ? 'true' : 'false'"
+        @click="toggleWords"
       >
-        <span class="phrase-note__number">{{ phrase.number }}</span>
-        {{ phrase.words }}
+        {{ phrase.number }}
       </button>
-      <div v-if="open">{{ phrase.verses }}</div>
-    </div>
-    <div v-else-if="open" class="phrase-note__body">
-      <div class="phrase-note__words">
-        <span class="phrase-note__number">{{ phrase.number }}</span>
-        {{ phrase.words }}
-      </div>
-      <div>{{ phrase.verses }}</div>
+      <span v-if="wordsShown" class="phrase-note__words">{{
+        phrase.words
+      }}</span>
+      <span class="phrase-note__verses">{{ phrase.verses }}</span>
     </div>
   </div>
 </template>
 
 <script setup>
-import { nextTick, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 
 const props = defineProps({
   // From phrasesOf in helpers/commentaryNotes.js
   phrase: { type: Object, required: true },
+  // Opened from the number in the text: the words in the margin, where the
+  // references show anyway, and the note itself elsewhere
   open: { type: Boolean, default: false },
 });
-defineEmits(['toggle']);
+const emit = defineEmits(['toggle']);
 
 const { anchor, place, gap } = useNoteMargin({
   target: () => document.getElementById(props.phrase.id),
   space: 6,
 });
-watch(
-  () => props.open,
-  async () => {
-    await nextTick();
-    arrange();
-  }
-);
+
+const label = computed(() => props.phrase.label);
+const words = ref(false);
+const wordsShown = computed(() => (place.width ? props.open : words.value));
+function toggleWords() {
+  if (place.width) emit('toggle');
+  else words.value = !words.value;
+}
+watch(wordsShown, async () => {
+  await nextTick();
+  arrange();
+});
 </script>
 
 <style scoped>
@@ -77,7 +85,10 @@ watch(
   text-align: left;
 }
 
+/* The lists are long: small type keeps them nearer to their phrases. */
 .phrase-note--margin .phrase-note__body {
+  font-size: var(--text-xs);
+  line-height: 1.3;
   position: absolute;
   padding-left: var(--space-3);
   border-left: 1px solid var(--rule-strong);
@@ -91,36 +102,42 @@ watch(
   background-color: var(--paper-raised);
 }
 
+.phrase-note__words + .phrase-note__verses {
+  display: block;
+}
+
 .phrase-note__words {
   font-style: italic;
-  text-align: left;
   white-space: pre-line;
 }
 
-.phrase-note__number {
+.phrase-note__toggle {
+  position: relative;
+  margin-right: 0.35em;
   color: var(--accent);
+  font: inherit;
   font-size: 0.8em;
-  font-style: normal;
-  line-height: 0;
+  line-height: 1;
   vertical-align: 0.35em;
 }
 
 /* Like the marker of the folded parts of the other notes */
-button.phrase-note__words::after {
-  content: ' \25B8' / '';
-  color: var(--accent);
-  font-style: normal;
+.phrase-note__toggle::after {
+  content: '\2009\25B8' / '';
 }
 
-button.phrase-note__words[aria-expanded='true']::after {
-  content: ' \25BE' / '';
+.phrase-note__toggle[aria-expanded='true']::after {
+  content: '\2009\25BE' / '';
 }
 
-button.phrase-note__words:hover {
-  color: var(--accent);
+/* A larger target around the small number */
+.phrase-note__toggle::before {
+  content: '';
+  position: absolute;
+  inset: -0.4rem -0.3rem;
 }
 
-button.phrase-note__words:focus-visible {
+.phrase-note__toggle:focus-visible {
   outline: none;
   border-radius: var(--radius-sm);
   box-shadow: var(--focus-ring);

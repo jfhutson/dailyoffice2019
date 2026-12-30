@@ -116,7 +116,8 @@ describe('commentary notes', () => {
 
 describe('the place of a note', () => {
   it('uses the margin only when it is wide enough', () => {
-    expect(noteWidth(1082, 1440)).toBe(300);
+    expect(noteWidth(1082, 1440)).toBe(302);
+    expect(noteWidth(1322, 1920)).toBe(420);
     expect(noteWidth(1100, 1400)).toBe(244);
     expect(noteWidth(962, 1200)).toBe(0);
   });
@@ -189,9 +190,12 @@ describe('notes in the office', () => {
     expect(wrapper.find('.phrase-note__body').exists()).toBe(false);
     await number.trigger('click');
     expect(number.attributes('aria-expanded')).toBe('true');
-    const note = wrapper.get('.phrase-note__body').text();
-    expect(note).toContain('Almighty and most merciful Father;');
-    expect(note).toContain('Ps 86:5; Is 63:16; Luke 6:36');
+    const note = wrapper.get('.phrase-note__body');
+    expect(note.text()).toContain('Ps 86:5; Is 63:16; Luke 6:36');
+    // The words of 1662 are folded.
+    expect(note.text()).not.toContain('Almighty');
+    await note.get('button').trigger('click');
+    expect(note.text()).toContain('Almighty and most merciful Father;');
   });
 
   it('shows none in the book view, or when they are off', async () => {

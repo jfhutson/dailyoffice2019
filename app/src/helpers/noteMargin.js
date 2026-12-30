@@ -10,7 +10,7 @@ import { nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 
 const GAP = 28;
 const MIN_WIDTH = 220;
-const MAX_WIDTH = 300;
+const MAX_WIDTH = 420;
 const BETWEEN = 20;
 
 /** The width for a note, or 0 if the margin is too narrow for one. */
