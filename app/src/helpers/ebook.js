@@ -1125,7 +1125,14 @@ function appendCycle(doc, body, { title, bidding, prayer }) {
   // The title stays on one page with the bidding.
   const start = el(doc, 'div', { className: 'start' });
   start.append(el(doc, 'h3', { text: title }), el(doc, 'p', { text: bidding }));
-  section.append(start, el(doc, 'p', { text: prayer }));
+  // The Amen is said by all, on a line of its own, as after a collect.
+  const amen = /\s*Amen\.$/;
+  section.append(start, el(doc, 'p', { text: prayer.replace(amen, '') }));
+  if (amen.test(prayer)) {
+    const p = el(doc, 'p', { className: 'congregation' });
+    p.append(el(doc, 'strong', { text: 'Amen.' }));
+    section.append(p);
+  }
   body.append(section);
 }
 
@@ -1659,13 +1666,10 @@ span.cross.leading { margin: 0 0.15em 0 0; }
 p.saint-name { font-variant: small-caps; letter-spacing: 0.05em; margin: 0.2em 0 0; }
 p.saint-note { font-size: 0.85em; margin: 0.2em 1em 0; }
 p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
-.my-intercessions { margin: 0.8em 0 1em; padding: 0.5em 0.8em; border: 1px solid #999; }
-.my-intercessions h3 { margin: 0 0 0.3em; text-align: left; font-style: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #a3201d; }
 .my-intercessions ul { list-style-type: none; margin: 0; padding: 0; }
 .my-intercessions li { margin: 0 0 0.3em; }
 .my-intercessions .start, .my-intercessions li { page-break-inside: avoid; }
-.my-intercessions .name { font-weight: bold; }
-.my-intercessions .note { display: block; font-size: 0.92em; font-style: italic; }
+.my-intercessions .note { display: block; padding-left: 1em; font-size: 0.92em; font-style: italic; }
 .prayer-sections { list-style-type: none; margin: 0 0 1.5em; padding: 0; }
 .prayer-sections li { margin: 0 0 0.4em; }
 .prayer-sections ul { list-style-type: none; margin: 0.3em 0 0.6em; padding: 0 0 0 1.5em; font-size: 0.9em; }

@@ -616,6 +616,13 @@ describe('in the office', () => {
     expect(wrapper.find('input').exists()).toBe(false);
   });
 
+  it('is set as the office is, with a subheading and a rubric', () => {
+    addIntercession({ name: 'Mom' });
+    const wrapper = mountWith(MyIntercessions, { date: MONDAY });
+    expect(wrapper.get('h4.subheading').text()).toBe('My intercessions');
+    expect(wrapper.get('p.rubric').text()).toBe('Edit my list');
+  });
+
   it('invites starting a list when there is none, and hides when turned off', async () => {
     const wrapper = mountWith(MyIntercessions, { date: MONDAY });
     expect(wrapper.text()).toContain('Start a list');
@@ -624,13 +631,13 @@ describe('in the office', () => {
     expect(wrapper.html()).not.toContain('my-intercessions');
   });
 
-  it('shows no box on a day with nothing to pray for', () => {
+  it('shows nothing on a day with nothing to pray for', () => {
     addIntercession({ name: 'Mom', days: [2] });
     const wrapper = mountWith(MyIntercessions, { date: MONDAY });
     expect(wrapper.find('.my-intercessions').exists()).toBe(false);
   });
 
-  it('names its box without hidden text, which leaves blank pages in Safari’s book view', () => {
+  it('names its section without hidden text, which leaves blank pages in Safari’s book view', () => {
     const box = () => mountWith(MyIntercessions, { date: MONDAY });
     const empty = box();
     addIntercession({ name: 'Mom' });

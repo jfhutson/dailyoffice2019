@@ -4,22 +4,21 @@
     class="my-intercessions"
     aria-labelledby="acna-cycle-title"
   >
-    <h3 id="acna-cycle-title" class="my-intercessions__title">
-      ACNA Cycle of Prayer
-    </h3>
-    <p class="my-intercessions__cycle">{{ cycle }}</p>
-    <p class="my-intercessions__cycle">{{ ACNA_CYCLE_PRAYER }}</p>
+    <h4 id="acna-cycle-title" class="subheading">ACNA Cycle of Prayer</h4>
+    <p>{{ cycle }}</p>
+    <p>{{ ACNA_CYCLE_PRAYER }}</p>
   </section>
   <section
     v-if="diocese"
     class="my-intercessions"
     aria-labelledby="diocese-cycle-title"
   >
-    <h3 id="diocese-cycle-title" class="my-intercessions__title">
+    <h4 id="diocese-cycle-title" class="subheading">
       {{ diocese.title }}
-    </h3>
-    <p class="my-intercessions__cycle">{{ diocese.bidding }}</p>
-    <p class="my-intercessions__cycle">{{ diocese.prayer }}</p>
+    </h4>
+    <p>{{ diocese.bidding }}</p>
+    <p>{{ diocese.prayer.replace(AMEN, '') }}</p>
+    <p v-if="AMEN.test(diocese.prayer)"><strong>Amen.</strong></p>
   </section>
   <section
     v-if="intercessions.show && (due.length || !intercessions.items.length)"
@@ -27,20 +26,20 @@
     aria-label="My intercessions"
   >
     <template v-if="due.length">
-      <h3 class="my-intercessions__title">My intercessions</h3>
+      <h4 class="subheading">My intercessions</h4>
       <ul class="my-intercessions__list">
         <li v-for="item in due" :key="item.id">
-          <span class="my-intercessions__name">{{ item.name }}</span>
+          {{ item.name }}
           <span v-if="item.note" class="my-intercessions__note">{{
             item.note
           }}</span>
         </li>
       </ul>
-      <p class="my-intercessions__edit">
+      <p class="rubric">
         <router-link to="/intercessions">Edit my list</router-link>
       </p>
     </template>
-    <p v-else class="my-intercessions__empty">
+    <p v-else class="rubric">
       Keep a list of people and needs to pray for here.
       <router-link to="/intercessions">Start a list</router-link>
     </p>
@@ -55,7 +54,10 @@
   The ACNA Cycle of Prayer (helpers/acnaCycle.js) and then a diocese's
   (helpers/dioceseCycles.js) come before them when they are turned on.
 
-  An attribute names the box, not hidden text (.visually-hidden): in Safari,
+  They are set as the office is: its subheadings, prayers and rubrics
+  (book.css), with no box around them.
+
+  An attribute names the section, not hidden text (.visually-hidden): in Safari,
   the book view can leave pages blank around text positioned that way.
 */
 import { computed } from 'vue';
@@ -63,6 +65,9 @@ import { computed } from 'vue';
 import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
 import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessions } from '@/helpers/intercessions';
+
+// Said by all, on a line of its own, as after the office's collects.
+const AMEN = /\s*Amen\.$/;
 
 const props = defineProps({
   // The office's day: decides which weekday's names are shown.
@@ -82,68 +87,16 @@ const diocese = computed(() =>
 </script>
 
 <style scoped>
-.my-intercessions {
-  margin: 0.75em 0 1.25em;
-  padding: 0.9em 1.1em;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sm, 6px);
-  background: color-mix(in srgb, var(--paper) 92%, var(--accent) 8%);
-}
-
-.my-intercessions__title,
-/* The book's heading spacing is for the office's own headings. */
-:is(#main, .book) .my-intercessions__title {
-  margin: 0 0 0.4em;
-  padding: 0;
-  font-size: 1em;
-  font-weight: normal;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-}
-
-:is(#main, .book) .my-intercessions__cycle {
-  margin: 0;
-}
-
-:is(#main, .book) .my-intercessions__cycle + .my-intercessions__cycle {
-  margin-top: 0.5em;
-}
-
 .my-intercessions__list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.my-intercessions__list li + li {
-  margin-top: 0.35em;
-}
-
-.my-intercessions__name {
-  font-weight: 600;
-}
-
 .my-intercessions__note {
   display: block;
+  padding-left: 1em;
   font-size: 0.92em;
-  color: var(--ink-soft);
-}
-
-.my-intercessions__edit,
-.my-intercessions__empty {
-  margin: 0.6em 0 0;
-  font-size: 0.9em;
   font-style: italic;
-  color: var(--ink-soft);
-}
-
-.my-intercessions__empty {
-  margin: 0;
-}
-
-.my-intercessions__edit a,
-.my-intercessions__empty a {
-  color: var(--accent);
 }
 </style>
