@@ -300,7 +300,7 @@ class HomilyTests(SimpleTestCase):
     def test_a_homily_by_augustine_names_its_tractate_and_links_to_it(self):
         instance = office()
         for passage, citation, page in (
-            ("John 7:37-52", "On John 7:37-39, abridged from Tractate 32 on John", "iii.xxxiii"),
+            ("John 7:37-52", "On John 7:37-39, from Tractate 32 on John", "iii.xxxiii"),
             ("John 8:31-36", "On John 8:34-36, from Tractate 41 on John", "iii.xlii"),
         ):
             with self.subTest(passage=passage):

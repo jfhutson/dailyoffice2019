@@ -6,8 +6,9 @@ here, with the volume and page of its scan. References in brackets have been rem
 
 data/augustine_on_john.json: excerpts from St. Augustine's Tractates on the Gospel of John, for lessons that have no homily
 in the Breviary, in the translation of John Gibb and James Innes (Nicene and Post-Nicene Fathers, 1888, public domain),
-from ccel.org, with the number of the tractate and the page of its copy there. Each starts and ends with a sentence of the
-translation; "abridged" ones leave out others between. Brackets have been removed, and a few slips of the scan corrected.
+from ccel.org, with the number of the tractate and the page of its copy there. Each is a continuous passage of
+the translation, with nothing left out between its first sentence and its last. Brackets have been removed, and a few slips
+of the scan corrected.
 
 data/matins_sermons.json: the sermons and other writings of the Fathers read in the second nocturn of Matins, from the
 same book, with how the names of their days start in our calendar, and the feast whose octave they are for, if any.
@@ -129,7 +130,7 @@ def homily_on_lesson(passage, year):
         return {**homily, "source": "from the Breviary", "source_url": breviary_url(homily)}
     homily = _homily_starting_in(passage, year, "augustine_on_john.json")
     if homily:
-        source = f"{'abridged ' if homily.get('abridged') else ''}from Tractate {homily['tractate']} on John"
+        source = f"from Tractate {homily['tractate']} on John"
         return {**homily, "source": source, "source_url": tractate_url(homily)}
     return None
 
