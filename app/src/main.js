@@ -10,6 +10,7 @@ import UiKit from './ui';
 import './styles/index.css';
 import { createMetaManager } from 'vue-meta';
 import { installViewportCssVars } from './helpers/viewport';
+import { installAccount } from './helpers/account';
 import { getClientId } from './helpers/clientId';
 import { identifyUser, startErrorReporting } from './helpers/errorReporting';
 import { loadDisplayPreferences } from './helpers/displayPreferences';
@@ -237,6 +238,8 @@ const bootstrap = async () => {
   app.mount('#app');
   // Pages that voice assistants and shortcuts open the app at.
   installVoiceLaunch(router);
+  // Sync settings for a reader who has signed in.
+  installAccount({ store });
 };
 
 // The native apps keep the cover-art splash up until the first page renders

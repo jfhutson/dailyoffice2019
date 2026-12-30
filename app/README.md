@@ -126,5 +126,32 @@ Native iOS and Android builds use [`@capacitor-firebase/analytics`](https://www.
 
 All route changes in the native apps automatically log detailed `screen_view` events and print success or error messages to the console for debugging.
 
+## Signing in to sync settings
+
+On the web and in the Android app, readers can sign in with Google so their settings follow them to other devices
+(`src/helpers/account.js`). It needs a Firebase project; without one, the app doesn't offer it. The free Spark plan
+is enough, and needs no card.
+
+1. In the [Firebase console](https://console.firebase.google.com/), create a project and add a web app to it.
+2. Authentication > Sign-in method: enable Google, and nothing else.
+3. Authentication > Settings > Authorized domains: add the site's domain.
+4. Firestore Database: create the `(default)` database in production mode, then paste `firestore.rules` into Rules
+   and publish it. Without these rules nothing can be read or saved.
+5. Build with the web app's values, which are public: they ship in the bundle, and the rules protect the data.
+   ```
+   VITE_FIREBASE_API_KEY=
+   VITE_FIREBASE_AUTH_DOMAIN=
+   VITE_FIREBASE_PROJECT_ID=
+   ```
+6. For the Android app, add an Android app to the project (Project settings > Your apps) with its application ID and
+   the SHA-1 of the certificate that signs it (for Google Play, both the app signing key and the upload key). Nothing
+   needs to be downloaded. Build with the web client ID, from Authentication > Sign-in method > Google >
+   Web SDK configuration, as `VITE_FIREBASE_GOOGLE_CLIENT_ID`; without it the app doesn't offer sign-in.
+
+A new setting syncs once its storage key is in `SYNCED_KEYS` (`src/helpers/syncedSettings.js`); the API's settings
+all do. Android shows its own Google sign-in window
+(`GoogleSignInPlugin.kt`), because Google blocks its page in web views. The iPhone app has no such plugin yet, so it
+doesn't offer sign-in.
+
 ### Customize configuration
 See [Vite configuration](https://vite.dev/config/).

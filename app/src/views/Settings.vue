@@ -45,6 +45,8 @@
         <UiIcon name="chevron-right" class="settings-offline-card__chevron" />
       </button>
 
+      <AccountCard v-if="hasAccounts" />
+
       <div class="settings-search">
         <label for="settings-search" class="visually-hidden">
           Search settings
@@ -150,9 +152,11 @@
 </template>
 
 <script>
+import AccountCard from '@/components/AccountCard.vue';
 import DisplaySettings from '@/components/DisplaySettings.vue';
 import Loading from '@/components/Loading.vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
+import { account, accountsAvailable } from '@/helpers/account';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
 import {
@@ -194,12 +198,15 @@ const DISPLAY_TERMS = [
 export default {
   name: 'Settings',
   components: {
+    AccountCard,
     DisplaySettings,
     Loading,
     SettingsPanel,
   },
   data() {
     return {
+      account,
+      hasAccounts: accountsAvailable(),
       network,
       now: Date.now(),
       availableSettings: null,
@@ -297,6 +304,11 @@ export default {
     },
   },
   watch: {
+    // Settings came from the reader's account: show them.
+    'account.arrivals'() {
+      this.showCurrentSettings();
+      this.panelVersion += 1;
+    },
     searchQuery(value) {
       const normalized = value.trim().toLowerCase();
       if (normalized.length < 2 || normalized === this.lastTrackedSearchTerm) {
@@ -324,13 +336,7 @@ export default {
       this.loading = true;
       this.availableSettings = this.$store.state.availableSettings || [];
       await this.$store.dispatch('initializeSettings');
-      const settings = this.$store.state.settings || {};
-
-      if (this.availableSettings) {
-        this.availableSettings.forEach((setting, i) => {
-          this.availableSettings[i].active = settings[setting.name];
-        });
-      }
+      this.showCurrentSettings();
 
       const storedPane = await DynamicStorage.getItem('settingsPane');
       if (['office', 'family', 'display'].includes(storedPane)) {
@@ -340,6 +346,12 @@ export default {
       }
 
       this.loading = false;
+    },
+    showCurrentSettings() {
+      const settings = this.$store.state.settings || {};
+      (this.availableSettings || []).forEach((setting) => {
+        setting.active = settings[setting.name];
+      });
     },
     async toggleOffice(value) {
       this.openTab = value;
