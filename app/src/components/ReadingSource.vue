@@ -107,6 +107,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
   text-align: center;
   text-transform: none;
   text-wrap: balance;
+  white-space: pre-line;
   transform: translateX(-50%);
   pointer-events: none;
 }

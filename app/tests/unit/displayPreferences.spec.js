@@ -123,7 +123,7 @@ describe('display preferences', () => {
     expect(DynamicStorage.setItem).toHaveBeenCalledWith('verseNumbers', 'true');
   });
 
-  it('shows initials in color unless black and white was chosen', async () => {
+  it('shows initials in color unless engravings were chosen', async () => {
     const { dataset } = document.documentElement;
     // As saved by earlier versions, which had no choice of style
     stubStorage({ dropCaps: 'true' });
@@ -164,7 +164,7 @@ describe('display preferences', () => {
     expect(options.map(name)).toEqual([
       'Painted',
       'Woodcuts',
-      'Black and white',
+      'Engraved',
     ]);
     const { dataset } = document.documentElement;
     for (const [index, style] of ['color', 'woodcut', 'black'].entries()) {

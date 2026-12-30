@@ -4,11 +4,12 @@
       <p class="eyebrow">Make it yours</p>
       <h1 class="page-title">My intercessions</h1>
       <p class="page-lede">
-        People and needs to pray for. They appear under Intercessions,
+        Prayers you choose from the Collects page, and custom intercessions for
+        people and needs of your own. They appear under Intercessions,
         Thanksgivings, and Praise in Morning and Evening Prayer (after the Great
-        Litany when it is said, before its closing prayers), after the collects
-        in Midday Prayer and Compline, and in the intercessions of Family
-        Prayer: in every office, or only the ones you choose.
+        Litany when it is said, before its closing prayers), and after the
+        collects in Midday Prayer and Compline. Your custom intercessions can be
+        in Family Prayer too.
       </p>
     </header>
 
@@ -17,20 +18,16 @@
       lost when you leave the page.
     </UiAlert>
 
-    <section class="surface intercessions-show">
-      <label class="intercessions-show__row">
-        <span>Show my intercessions in the offices</span>
-        <UiSwitch
-          :model-value="intercessions.show"
-          label="Show my intercessions in the offices"
-          @update:model-value="setShowInOffice"
-        />
-      </label>
+    <section
+      v-if="showCycleSetting || dioceseOptions.length > 1"
+      class="surface intercessions-show"
+      aria-label="Cycles of prayer"
+    >
       <label v-if="showCycleSetting" class="intercessions-show__row">
-        <span>Show the ACNA Cycle of Prayer before them</span>
+        <span>Show the ACNA Cycle of Prayer</span>
         <UiSwitch
           :model-value="intercessions.acnaCycle"
-          label="Show the ACNA Cycle of Prayer before them"
+          label="Show the ACNA Cycle of Prayer"
           @update:model-value="setAcnaCycle"
         />
       </label>
@@ -72,6 +69,30 @@
           </template>
         </p>
       </template>
+    </section>
+
+    <ChosenPrayers />
+
+    <section
+      class="surface intercessions-show"
+      aria-labelledby="custom-intercessions-title"
+    >
+      <h2 id="custom-intercessions-title" class="section-title">
+        Custom intercessions
+      </h2>
+      <label class="intercessions-show__row">
+        <span>Show my custom intercessions in the offices</span>
+        <UiSwitch
+          :model-value="intercessions.show"
+          label="Show my custom intercessions in the offices"
+          aria-describedby="custom-intercessions-note"
+          @update:model-value="setShowInOffice"
+        />
+      </label>
+      <p id="custom-intercessions-note" class="intercessions-cycle">
+        This switch is only for the custom intercessions you add on this page.
+        Prayers from the Collects page are shown whether it is on or off.
+      </p>
       <p class="intercessions-private">
         <template v-if="synced">
           <UiIcon name="cloud-check" />
@@ -435,6 +456,7 @@
 */
 import { computed, nextTick, reactive, ref } from 'vue';
 
+import ChosenPrayers from '@/components/ChosenPrayers.vue';
 import {
   ACNA_CYCLE_URL,
   acnaCycleEnds,

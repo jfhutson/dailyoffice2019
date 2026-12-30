@@ -427,7 +427,7 @@ describe('sermons for any saint of a class', () => {
           )
         )
       )
-        .at(-1)
+        .find(({ name }) => name === 'Sermon for the Day')
         .lines.map((line) => line.content);
     expect((await lines('Patrick, Bishop and Apostle, 461'))[1]).toMatch(
       /^This sermon is the same for any bishop\.$/
@@ -499,7 +499,7 @@ describe('the office', () => {
             }
           )
         )
-      ).at(-1).lines;
+      ).find((module) => module.name === 'Sermon for the Day').lines;
     const morning = await sermon('morning_prayer');
     expect(morning.slice(0, 3).map((l) => l.content)).toEqual([
       'A Sermon of St. Augustine',
@@ -513,6 +513,45 @@ describe('the office', () => {
     const evening = await sermon('evening_prayer');
     expect(evening[0].content).toBe('A Sermon of St. Leo the Great');
     expect(evening.some((l) => l.line_type === 'rubric')).toBe(false);
+  });
+
+  // As test_the_sermon_follows_the_lessons in office/test_additional_readings.py.
+  it.each([
+    ['morning_prayer', ['Second Canticle', 'Creed']],
+    ['evening_prayer', ['Second Canticle', 'Third Reading', 'Creed']],
+    ['midday_prayer', ['Scripture', 'Prayers']],
+    ['compline', ['Scripture', 'Prayers', 'Nunc Dimittis']],
+  ])('has the sermon after the lessons at %s', async (name, sections) => {
+    const modules = await withAdditionalReadings(
+      ['Psalms', ...sections, 'Dismissal'].map((section) => ({
+        name: section,
+        lines: [],
+      })),
+      context(
+        {
+          additional_readings: 'sermons-rule',
+          matins_sermons_office: name,
+          rule_of_benedict_office: name,
+        },
+        {
+          office: name,
+          calendarDay: {
+            primary_feast: 'Thomas the Apostle',
+            primary_evening_feast: 'Thomas the Apostle',
+          },
+        }
+      )
+    );
+    const next = sections.includes('Creed') ? 'Creed' : 'Prayers';
+    const at = sections.indexOf(next);
+    expect(names(modules)).toEqual([
+      'Psalms',
+      ...sections.slice(0, at),
+      'Sermon for the Day',
+      ...sections.slice(at),
+      'Dismissal',
+      'The Rule of St. Benedict',
+    ]);
   });
 
   it('is unchanged unless a reading is chosen', async () => {

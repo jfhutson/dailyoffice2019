@@ -6,6 +6,7 @@ import OfficeLines from '../../src/components/OfficeLines.vue';
 import initials from '../../src/data/engravedInitials.json';
 import { resetCanticleLibrary } from '../../src/helpers/canticles';
 import { displayState } from '../../src/helpers/displayPreferences';
+import { markDropCap } from '../../src/helpers/dropCap';
 import { collectPictures } from '../../src/helpers/engravedCollects';
 import {
   engravedPsalm,
@@ -55,7 +56,7 @@ const pictures = (wrapper) =>
     .map((i) =>
       i.attributes('src').replace(/^\/engraved-initials\/|\.webp$/g, '')
     );
-// The words of the paragraphs that open with a woodcut or Lombardic initial
+// The words of the paragraphs that open with a Lombardic initial
 const others = (wrapper) =>
   wrapper.findAll('p.drop-cap').map((p) => p.text().split(' ')[0]);
 
@@ -69,7 +70,7 @@ afterEach(() => {
   displayState.chantMode = false;
 });
 
-describe('an office in black and white', () => {
+describe('an office in the engraved style', () => {
   it('opens each psalm with its engraving, at the first verse', () => {
     const wrapper = mountLines(
       heading('The Psalms Appointed'),
@@ -125,7 +126,9 @@ describe('an office in black and white', () => {
       verse(1, 'Escucha, oh Señor, mis palabras; *')
     );
     expect(pictures(wrapper)).toEqual(['43']);
-    expect(wrapper.findAll('p')[1].classes()).toContain('drop-cap--woodcut');
+    const spanish = wrapper.findAll('p')[1].classes();
+    expect(spanish).toContain('drop-cap');
+    expect(spanish).not.toContain('drop-cap--woodcut');
   });
 
   it('starts the text level with a letter that is low in its picture', () => {
@@ -246,6 +249,113 @@ describe('an office in black and white', () => {
     expect(collectPictures('O God, of whom nothing is said')).toEqual([]);
   });
 
+  it('has no woodcuts, in a reading either', () => {
+    const wrapper = mount(OfficeLines, {
+      props: {
+        modules: [
+          {
+            name: 'Prayers',
+            lines: [
+              heading('A Collect'),
+              opening('Mercifully hear us, O Lord'),
+              line('html', '<p>There came some Sadducees.</p>'),
+            ],
+          },
+        ],
+      },
+    });
+    expect(others(wrapper)).toEqual(['Mercifully', 'There']);
+    expect(wrapper.find('.drop-cap--woodcut').exists()).toBe(false);
+    const reading = '<p>There came some Sadducees.</p>';
+    expect(markDropCap(reading)).not.toContain('woodcut');
+    displayState.initialStyle = 'woodcut';
+    expect(markDropCap(reading)).toContain('drop-cap--woodcut');
+  });
+
+  // Every opening sentence, grace and blessing of the offices, in contemporary
+  // and in traditional English, as the server has them
+  it.each([
+    ['Is it nothing to you, all you who pass by?', '30'],
+    ['Is it nothing to you, all ye that pass by?', '30'],
+    ['Repent, for the kingdom of heaven', 'advent-4-epistle'],
+    ['Repent ye: for the kingdom of heaven', 'advent-4-epistle'],
+    ['Turn your face from my sins', 'ash-wednesday-supplication'],
+    ['Turn thy face from my sins', 'ash-wednesday-supplication'],
+    ['If anyone would come after me', 'nicene-creed'],
+    ['Whosoever will come after me', 'lent-1-epistle'],
+    ['In the wilderness prepare the way', 'christmas-gospel'],
+    ['Prepare ye the way of the Lord', 'easter-monday-epistle'],
+    ['From the rising of the sun to its setting', 'epiphany-epistle'],
+    ['For from the rising of the sun even unto', 'epiphany-epistle'],
+    ['Since then we have a great high priest', 'st-stephen-epistle'],
+    ['Seeing then that we have a great high priest', 'st-stephen-epistle'],
+    ['You will receive power when', 'quinquagesima-epistle'],
+    ['Ye shall receive power, after', 'quinquagesima-epistle'],
+    ['Holy, holy, holy, is the Lord God Almighty', '55'],
+    ['Holy, holy, holy is the Lord of Hosts', '55'],
+    ['If then you have been raised with Christ', 'easter-epistle'],
+    ['If ye then be risen with Christ', 'easter-epistle'],
+    ['Grace to you and peace from God', 'deus-misereatur'],
+    ['Grace be unto you and peace, from God', 'deus-misereatur'],
+    ['I was glad when they said unto me', '122'],
+    ['Let the words of my mouth and', 'trinity-18-collect'],
+    ['The Lord is in his holy temple', 'sentences'],
+    ['O send out your light and your truth', 'jubilate'],
+    ['O send out thy light and thy truth', 'jubilate'],
+    ['Thus says the One who is high', '97'],
+    ['Thus saith the high and lofty One', '97'],
+    ['The hour is coming, and is now here', 'evening-sentences'],
+    ['The hour cometh, and now is', 'evening-sentences'],
+    ['The Lord by wisdom founded the earth', '65'],
+    ['All we like sheep have gone astray', 'easter-2-collect'],
+    ['To the Lord our God belong mercy', 'ash-wednesday-epistle'],
+    ['I acknowledge my transgressions', '40'],
+    ['If we say we have no sin', 'nicene-creed'],
+    ['If we say that we have no sin', 'nicene-creed'],
+    ['Therefore stay awake—for you', 'ascension-1-epistle'],
+    ['Watch ye therefore: for ye know not', 'easter-even-gospel'],
+    ['Behold, the dwelling place of God', 'epiphany-6-epistle'],
+    ['Behold, the tabernacle of God', 'epiphany-6-epistle'],
+    ['Nations shall come to your light', 'st-thomas-epistle'],
+    ['And the Gentiles shall come', 'easter-1-collect'],
+    ['The Spirit and the Bride say', 'whitmonday-epistle'],
+    ['The Spirit and the bride say', 'whitmonday-epistle'],
+    ['There is a river whose streams', '125'],
+    ['Christ is not entered into the holy places', 'lent-5-epistle'],
+    ['Thanks be to God, who gives us', 'easter-gospel'],
+    ['Thanks be to God, which giveth us', 'easter-gospel'],
+    ['Jesus spoke to them, saying', 'lent-5-gospel'],
+    ['Then spake Jesus again unto them', '119-nun'],
+    ['Lord, I have loved the habitation', '15'],
+    ['Let my prayer be set forth', '3'],
+    ['O worship the Lord in the beauty', '47'],
+    ['I will thank the Lord for giving me', '145'],
+    ['O Lord, open my lips', 'venite'],
+    ['O Lord, open thou my lips', 'venite'],
+    ['Blessed be the God and Father of our Lord', 'trinity-23-epistle'],
+    ['How excellent is your mercy, O God!', '17'],
+    ['How excellent is thy mercy, O God!', '17'],
+    ['I will lay me down in peace', '121'],
+    ['The Lord Almighty grant us a peaceful night', '23'],
+    ['The almighty and merciful Lord, Father', 'evening-grace'],
+    ['The grace of our Lord Jesus Christ', 'the-grace'],
+    ['May the God of hope fill us', 'easter-tuesday-epistle'],
+    ['Glory to God whose power', 'gloria-in-excelsis'],
+  ])('opens a sentence or grace: %s', (text, picture) => {
+    expect(pictures(mountLines(opening(text)))).toEqual([picture]);
+  });
+
+  it('keeps a capital for a sentence without a fitting picture', () => {
+    const wrapper = mountLines(
+      heading('Opening Sentence'),
+      opening('Fear not, for behold, I bring you good news'),
+      heading('Dismissal'),
+      opening('Thanks be to God.')
+    );
+    expect(pictures(wrapper)).toEqual([]);
+    expect(others(wrapper)).toEqual(['Fear', 'Thanks']);
+  });
+
   it('is left alone where nothing opens', () => {
     const module = {
       name: 'Psalms',
@@ -295,7 +405,7 @@ describe('an office in black and white', () => {
   });
 });
 
-describe('the Psalter in black and white', () => {
+describe('the Psalter in the engraved style', () => {
   const makeVerse = (number, first_half, first_half_tle, more) => ({
     id: number,
     number,

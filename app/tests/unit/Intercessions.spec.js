@@ -2,6 +2,7 @@
 
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createStore } from 'vuex';
 
 import MyIntercessions from '@/components/MyIntercessions.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
@@ -42,7 +43,13 @@ import {
 } from '@/helpers/intercessions';
 import { panels } from '@/helpers/panels';
 import UiKit from '@/ui';
+import { DynamicStorage } from '@/helpers/storage';
+import { ADDITIONAL_PRAYERS } from '@/helpers/additionalPrayersData';
 import IntercessionsPage from '@/views/Intercessions.vue';
+import { GROUPED_COLLECTS } from './occasionalPrayers.fixture';
+
+const { getMock } = vi.hoisted(() => ({ getMock: vi.fn() }));
+vi.mock('axios', () => ({ default: { get: getMock } }));
 
 vi.mock('@/ui/feedback', () => ({
   confirm: vi.fn(() => Promise.resolve(true)),
@@ -284,10 +291,19 @@ describe('the list', () => {
   });
 });
 
-const mountWith = (component, props) =>
+const mountWith = (component, props, settings = {}) =>
   mount(component, {
     props,
-    global: { plugins: [UiKit], stubs: { RouterLink: RouterLinkStub } },
+    global: {
+      plugins: [
+        UiKit,
+        createStore({
+          state: { settings },
+          actions: { initializeSettings: () => {} },
+        }),
+      ],
+      stubs: { RouterLink: RouterLinkStub },
+    },
   });
 
 describe('in the office', () => {
@@ -738,7 +754,7 @@ describe('the ACNA Cycle of Prayer', () => {
     const wrapper = mountWith(IntercessionsPage);
     expect(wrapper.text()).toContain('runs to September 4, 2027');
     await wrapper
-      .get('[aria-label="Show the ACNA Cycle of Prayer before them"]')
+      .get('[aria-label="Show the ACNA Cycle of Prayer"]')
       .trigger('click');
     expect(intercessions.acnaCycle).toBe(true);
     expect(wrapper.find(`a[href="${ACNA_CYCLE_URL}"]`).exists()).toBe(true);
@@ -753,7 +769,9 @@ describe('the ACNA Cycle of Prayer', () => {
     const page = mountWith(IntercessionsPage);
     expect(page.text()).not.toContain('ACNA');
     expect(page.text()).not.toContain('Cycle of Prayer');
-    expect(page.text()).toContain('Show my intercessions in the offices');
+    expect(page.text()).toContain(
+      'Show my custom intercessions in the offices'
+    );
     // Turned on earlier, it leaves the office too.
     const office = mountWith(MyIntercessions, { date: new Date() });
     expect(office.text()).not.toContain('ACNA');
@@ -1023,5 +1041,98 @@ describe('the list page', () => {
     await wrapper.find('[aria-label="Remove Mom"]').trigger('click');
     await flushPromises();
     expect(intercessions.items).toEqual([]);
+  });
+});
+
+describe('the prayers from the Collects page', () => {
+  const additional = ADDITIONAL_PRAYERS.find((p) => p.section === 'The Church');
+  const choose = (chosen) =>
+    DynamicStorage.setItem('extraCollects', JSON.stringify(chosen));
+  const opened = async (settings) => {
+    const wrapper = mountWith(IntercessionsPage, {}, settings);
+    await flushPromises();
+    return wrapper;
+  };
+  const titles = (wrapper) =>
+    wrapper.findAll('.collect__title').map((title) => title.text());
+
+  beforeEach(async () => {
+    getMock.mockReset();
+    getMock.mockResolvedValue({ data: GROUPED_COLLECTS });
+    await choose({});
+  });
+
+  it('come before the custom intercessions, each once, with its offices', async () => {
+    addIntercession({ name: 'Mom' });
+    await choose({
+      'Morning Prayer': ['a1', 'c2', additional.uuid],
+      Compline: ['c2'],
+    });
+    const wrapper = await opened();
+    expect(titles(wrapper)).toEqual([
+      '2For the Universal Church',
+      additional.title,
+      '1Advent I',
+    ]);
+    expect(wrapper.get('.collect').text()).toContain('Morning, Compline');
+    const text = wrapper.text();
+    const order = [
+      'From the Collects page',
+      'Advent I',
+      'Custom intercessions',
+      'Show my custom intercessions',
+      'Mom',
+    ].map((words) => text.indexOf(words));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+
+  it('stay when the switch for the custom intercessions is off', async () => {
+    await choose({ Compline: ['c1'] });
+    const wrapper = await opened();
+    await wrapper
+      .get('[aria-label="Show my custom intercessions in the offices"]')
+      .trigger('click');
+    expect(intercessions.show).toBe(false);
+    expect(titles(wrapper)).toHaveLength(1);
+    expect(wrapper.text()).toContain('shown whether it is on or off');
+  });
+
+  it('are read, and taken out of an office, here', async () => {
+    await choose({ Compline: ['c1'] });
+    const wrapper = await opened({ language_style: 'traditional' });
+    const prayer = wrapper.get('details.collect');
+    prayer.element.open = true;
+    await prayer.trigger('toggle');
+    expect(prayer.text()).toContain('upon thy whole Church');
+    await prayer.get('input[value="Compline"]').setValue(false);
+    await flushPromises();
+    expect(JSON.parse(await DynamicStorage.getItem('extraCollects'))).toEqual(
+      expect.objectContaining({ Compline: [] })
+    );
+    // Still there, to be put back.
+    expect(titles(wrapper)).toHaveLength(1);
+    expect(wrapper.find('.chosen-prayers__count').exists()).toBe(false);
+  });
+
+  it('are not asked for when none are chosen', async () => {
+    const wrapper = await opened();
+    expect(getMock).not.toHaveBeenCalled();
+    expect(wrapper.text()).toContain("haven't added any prayers");
+    const links = wrapper.findAllComponents(RouterLinkStub);
+    expect(links.map((link) => link.props('to'))).toContain('/collects');
+  });
+
+  it('can be tried again when they do not load', async () => {
+    await choose({ Compline: ['c1'] });
+    getMock.mockRejectedValueOnce(new Error('Network Error'));
+    const wrapper = await opened();
+    expect(wrapper.text()).toContain("Couldn't load these prayers");
+    await wrapper
+      .findAll('button')
+      .find((b) => b.text() === 'Try again')
+      .trigger('click');
+    await flushPromises();
+    expect(titles(wrapper)).toHaveLength(1);
   });
 });

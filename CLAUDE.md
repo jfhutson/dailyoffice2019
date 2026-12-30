@@ -88,7 +88,7 @@ For the fork:
 - **No initial may show God the Father or the Holy Spirit as a man** (decided 2026-12-26). Signs such as the hand of
   God, the dove or the eye of Providence are fine, and so is Christ. Look at the picture itself, not only its title.
 - **Continue on `engraved-initials`**, then merge it into `ebook-initials`, and that into `test-site`. It adds black and
-  white, the prayers' painted letters, the painted alphabet with the three styles (painted, woodcuts, black and white),
+  white, the prayers' painted letters, the painted alphabet with the three styles (painted, woodcuts, engraved),
   and that documentation to `prayer-initials`. That branch gave the prayers Owen Jones's printed letters, which
   the painted ones replaced, and builds on `drop-caps` (the typefaces, the psalms' painted letters, the server's flags;
   upstream pull request #346).

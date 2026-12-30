@@ -14,7 +14,49 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  server-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dailyoffice
+          POSTGRES_PASSWORD: password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dailyoffice"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: site/requirements.txt
+
+      # Two of the audio tests make real sound files.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      # tblib lets the parallel runner report a failure in full.
+      - run: pip install -r requirements.txt tblib
+
+      - name: Make the settings from the example
+        run: |
+          sed -e 's/^SECRET_KEY=.*/SECRET_KEY=only-for-these-tests/' \
+            -e 's/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=password/' \
+            website/.env.example > website/.env
+
+      - run: python manage.py test --parallel
+
   deploy:
+    needs: server-tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

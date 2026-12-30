@@ -165,8 +165,8 @@ import {
 import { loadOccasionalPrayers } from '@/helpers/occasionalPrayers';
 
 // With the Initials setting or the sign of the cross on, the book embeds the
-// Lombardic capitals and cross the app uses, and with initials the woodcut ones
-// too, as TrueType, the one format Kindle takes.
+// Lombardic capitals and cross the app uses, and with woodcuts those too,
+// as TrueType, the one format Kindle takes.
 async function loadFont(file) {
   try {
     const response = await window.fetch(
@@ -484,7 +484,9 @@ async function build() {
       displayState.dropCaps || displayState.signOfTheCross
         ? loadFont('JunicodeLombardic.ttf')
         : null,
-      displayState.dropCaps ? loadFont('ShawWoodcut.ttf') : null,
+      displayState.dropCaps && !blackInitials
+        ? loadFont('ShawWoodcut.ttf')
+        : null,
     ]);
     const cover = await coverImage({
       title: 'Daily Office',

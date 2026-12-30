@@ -311,5 +311,22 @@
   "ordination": {"leaf": 76, "box": [1151, 134, 1657, 635]},
   "safe-return": {"leaf": 84, "box": [956, 73, 1495, 678]},
   "convention": {"leaf": 79, "box": [2293, 228, 2873, 818]},
-  "prisoners": {"leaf": 79, "box": [687, 254, 1235, 808], "oval": true}
+  "prisoners": {"leaf": 79, "box": [687, 254, 1235, 808], "oval": true},
+  "evening-sentences": {"leaf": 52, "box": [2059, 389, 2630, 983]},
+  "evening-grace": {"leaf": 64, "box": [557, 145, 1130, 706]},
+  "nicene-creed": {"leaf": 46, "box": [2415, 117, 3153, 820], "scale": 0.55},
+  "christmas-gospel": {"leaf": 101, "box": [553, 320, 1077, 864]},
+  "epiphany-6-epistle": {"leaf": 127, "box": [586, 293, 1104, 842]},
+  "ash-wednesday-supplication": {"leaf": 139, "box": [2012, 320, 2544, 848]},
+  "ash-wednesday-epistle": {"leaf": 140, "box": [634, 105, 1154, 634]},
+  "lent-1-epistle": {"leaf": 143, "box": [558, 322, 1085, 846]},
+  "lent-5-gospel": {"leaf": 155, "box": [2026, 340, 2555, 875]},
+  "easter-epistle": {"leaf": 194, "box": [2616, 152, 3128, 682]},
+  "easter-gospel": {"leaf": 195, "box": [1104, 278, 1634, 800]},
+  "easter-monday-epistle": {"leaf": 197, "box": [573, 310, 1095, 843]},
+  "ascension-1-epistle": {"leaf": 220, "box": [553, 84, 1080, 615]},
+  "whitmonday-epistle": {"leaf": 224, "box": [2542, 162, 3060, 676]},
+  "trinity-18-collect": {"leaf": 280, "box": [2290, 172, 2776, 696], "outline": [[195, 2290], [696, 2290], [696, 2776], [172, 2776], [172, 2640], [195, 2630]]},
+  "trinity-23-epistle": {"leaf": 294, "box": [525, 132, 1057, 637]},
+  "st-thomas-epistle": {"leaf": 305, "box": [532, 324, 1057, 854]}
 }

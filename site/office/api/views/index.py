@@ -1866,15 +1866,19 @@ class RuleOfBenedict(Module):
 def with_additional_readings(office, modules):
     """Add the readings from outside Scripture that the reader has chosen, if any."""
     chosen = readings_at(office.settings, office.name.lower().replace(" ", "_"))
+    lessons = (MPFirstReading, EPFirstReading, MPSecondReading, EPSecondReading, MPThirdReading, EPThirdReading)
     if "homilies" in chosen:
-        lessons = (MPFirstReading, EPFirstReading, MPSecondReading, EPSecondReading, MPThirdReading, EPThirdReading)
         modules = [
             added
             for module in modules
             for added in ([module, MatinsHomily(office, module)] if isinstance(module, lessons) else [module])
         ]
     if "sermons" in chosen:
-        modules = modules + [MatinsSermon(office)]
+        # After the last lesson and its homily: at Morning and Evening Prayer before the Creed, at Midday after the
+        # rubric for a meditation, and at Compline before the prayers, where the book has silence and a hymn.
+        readings = lessons + (MatinsHomily, MiddayScripture, ComplineScripture)
+        place = max(index for index, module in enumerate(modules, 1) if isinstance(module, readings))
+        modules = modules[:place] + [MatinsSermon(office)] + modules[place:]
     if "lives" in chosen:
         modules = modules + [SaintsLife(office)]
     if "rule" in chosen:
@@ -3166,18 +3170,14 @@ class MiddayScripture(ReadingModule):
 
     def made_up_lines(self):
         """The 1979 lectionary's lessons that holy days displaced, on a day without a supplementary reading."""
-        notes, passages = {}, []
-        for date, lessons in midday_readings.made_up(self.office.settings, self.office.date.date):
-            notes[lessons[0]] = f"Appointed on {date:%A, %B} {date.day}, and displaced by a holy day."
-            passages += lessons
-        return self.supplementary_lines(passages, lectionary_1979.NAME, notes) if passages else []
+        made_up = midday_readings.made_up(self.office.settings, self.office.date.date)
+        passages = [passage for _, lessons in made_up for passage in lessons]
+        return self.supplementary_lines(passages, midday_readings.made_up_source(made_up)) if passages else []
 
-    def supplementary_lines(self, passages, source, notes=None):
+    def supplementary_lines(self, passages, source):
         texts = {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
         lines = [sourced(Line("The Reading", "heading"), source)]
         for passage in passages:
-            if notes and passage in notes:
-                lines.append(Line(notes[passage], "rubric"))
             testament = lectionary_1979.testament(passage)
             scripture = texts.get(passage)
             text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)

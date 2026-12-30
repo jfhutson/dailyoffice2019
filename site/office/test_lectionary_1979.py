@@ -11,6 +11,7 @@ from django.test import SimpleTestCase, TestCase
 from bible.esv_xml_adapter import ESV_CANON
 from churchcal.utils import advent, easter
 from office import lectionary_1979 as lectionary
+from office import midday_readings
 from office.api.views.index import (
     SETTING_UI_METADATA,
     EPPsalms,
@@ -505,6 +506,31 @@ class DisplacedLessonsTests(SimpleTestCase):
         )
         self.assertEqual(self.made_up(D(2027, 7, 4), feasts), [(D(2027, 6, 24), ["Luke 22:24-30"])])
 
+    def test_the_note_names_what_displaced_them(self):
+        for (date, feast, evening_feast), expected in {
+            (D(2026, 12, 29), (12, 28), (12, 28)): "Tuesday, December 29, when the lessons read were those of "
+            "the Holy Innocents.",
+            (D(2027, 11, 25), "thanksgiving", None): "Thursday, November 25, when the lessons read were those of "
+            "Thanksgiving Day.",
+            (D(2027, 2, 1), None, (2, 2)): "Monday, February 1, when the lessons read at Evening Prayer were those of "
+            "the Eve of the Presentation.",
+            (D(2027, 2, 23), None, (2, 24)): "Tuesday, February 23, when the lessons read at Evening Prayer were "
+            "those of the Eve of Saint Matthias the Apostle.",
+            (D(2027, 9, 13), (9, 21), (9, 14)): "Monday, September 13, when the lessons read were those of "
+            "Saint Matthew, Apostle and Evangelist and, at Evening Prayer, of the Eve of Holy Cross.",
+        }.items():
+            self.assertEqual(lectionary.made_up_note(date, feast, evening_feast), f"Made up from {expected}")
+
+    def test_every_displaced_lesson_has_a_note(self):
+        noted = set()
+        for date, feasts in kept_feasts(2025, 2029).items():
+            if lectionary.displaced(date, *feasts):
+                note = lectionary.made_up_note(date, *feasts)
+                self.assertRegex(note, r"^Made up from \w+, \w+ \d+, when the lessons read .*those of \S.*\.$")
+                self.assertNotRegex(note, "of (The|Eve) ")
+                noted.add(note.split("those of ")[1])
+        self.assertGreater(len(noted), 40)
+
     def test_not_on_holy_days_or_principal_feasts(self):
         feasts = {D(2026, 11, 30): ((11, 30), None), D(2026, 12, 6): ((11, 30), None)}
         self.assertEqual(self.made_up(D(2026, 12, 6), feasts), [])
@@ -676,7 +702,8 @@ class MiddayOfficeTests(TestCase):
     def midday(self, date, **settings):
         office = fake_office(date, language_style="contemporary", **settings)
         with patch("office.midday_readings.get_church_year", return_value=self.church_year) as self.calendar:
-            return [line["content"] for line in MiddayScripture(office).get_lines()]
+            self.lines = MiddayScripture(office).get_lines()
+        return [line["content"] for line in self.lines]
 
     def test_supplementary_readings_with_the_1979_lectionary(self, *mocks):
         Scripture.objects.create(passage="Zechariah 12:10-14", esv="<p>they shall mourn for him</p>")
@@ -694,20 +721,33 @@ class MiddayOfficeTests(TestCase):
         saint_andrew = SimpleNamespace(name="Andrew the Apostle", month=11, day=30)
         self.church_year = [SimpleNamespace(date=D(2026, 11, 30), primary=saint_andrew, primary_evening=saint_andrew)]
         contents = self.midday(D(2026, 12, 6))
+        note = "Made up from Monday, November 30, when the lessons read were those of Saint Andrew the Apostle."
         self.assertEqual(
-            contents[:3],
-            ["The Reading", "Appointed on Monday, November 30, and displaced by a holy day.", "Isaiah 1:10-20"],
+            contents[:2],
+            ["The Reading", "Isaiah 1:10-20"],
         )
+        self.assertEqual(self.lines[0]["source"], f"1979 Daily Office Lectionary. {note}")
         self.assertTrue(any("Hear the word of the LORD" in str(content) for content in contents))
         self.assertIn("I Thessalonians 1:1-10", contents)
         self.assertIn("Luke 20:1-8", contents)
-        self.assertEqual(sum("displaced" in str(content) for content in contents), 1)
+        self.assertFalse(any("Made up from" in str(content) for content in contents))
         self.assertEqual(contents[-1], "A meditation, silent or spoken, may follow.")
 
         self.assertEqual(self.midday(D(2026, 12, 13))[2], "JOHN 12:31-32")  # nothing left to make up
         for settings in ({"midday_prayer_lectionary": "aelfric-week"}, {"alternative_lectionaries": "off"}):
             self.assertEqual(self.midday(D(2026, 12, 6), **settings)[2], "JOHN 12:31-32")
             self.calendar.assert_not_called()
+
+    def test_the_source_tells_the_lessons_of_several_days_apart(self, *mocks):
+        made_up = [("Made up from Monday.", ["Mark 7:24-37"]), ("Made up from Tuesday.", ["Isaiah 1", "Mark 8:1-10"])]
+        self.assertEqual(
+            midday_readings.made_up_source(made_up).split("\n"),
+            [
+                "1979 Daily Office Lectionary",
+                "Mark 7:24-37: Made up from Monday.",
+                "Isaiah 1; Mark 8:1-10: Made up from Tuesday.",
+            ],
+        )
 
     def test_usual_reading_without_a_supplementary_one(self, *mocks):
         contents = self.midday(D(2026, 12, 20))  # Sunday

@@ -2095,7 +2095,7 @@ html.has-reader body {
 }
 
 /* A prayer stays on one page with its letter's picture (PrayerInitial.vue) and
-   the heading and rubric above it, and so does a psalm in black and white.
+   the heading and rubric above it, and so does a psalm in the engraved style.
    Each of these lines begins with a block that takes no room but can't be
    parted: when it doesn't fit at the foot of a page, they all start the next
    one. It is as tall as the letter and what stands above that. */
@@ -2154,7 +2154,7 @@ html.has-reader body {
   --above: 10em;
 }
 
-/* In black and white the tallest letters are not as tall. A psalm's stands below
+/* In the engraved style the tallest letters are not as tall. A psalm's stands below
    its number and its Latin title, and those below the name of the whole section:
    on a small page, all of them only fit if they claim no more than they need. */
 :root[data-initials='black'] .reader__flow {
