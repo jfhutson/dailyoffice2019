@@ -1072,6 +1072,7 @@ export function appendLines(
       }
       if (picture && !titled) {
         markOpening(doc, into, start, 'pictured');
+        lowerText(into, picture);
       } else if (openings?.has(index)) {
         const kind = woodcuts.has(index) ? 'woodcut' : null;
         markOpening(doc, into, start, kind, letters);
@@ -1148,6 +1149,7 @@ function appendMyIntercessions(doc, body, items) {
 // from its words.
 const PICTURE_EM = 6.5;
 const TALLEST_EM = 8.4;
+const pictureEm = ({ size }) => Math.min(size * PICTURE_EM, TALLEST_EM);
 
 /*
   The block for a text that a picture opens: the picture, floated, and the rest
@@ -1156,8 +1158,8 @@ const TALLEST_EM = 8.4;
   picture in it alone, centered, with the text below. Kindle Previewer does not.
 */
 function appendPictured(doc, body, picture, image, line) {
-  const { letter, title, about, size, width, height } = picture;
-  const em = Math.min(size * PICTURE_EM, TALLEST_EM);
+  const { letter, title, about, top = 0, width, height } = picture;
+  const em = pictureEm(picture);
   const canticle = Boolean(title) && line.line_type === 'heading';
   const block = el(doc, 'div', {
     className: [
@@ -1175,9 +1177,28 @@ function appendPictured(doc, body, picture, image, line) {
   if (title) {
     block.append(el(doc, canticle ? 'h2' : 'h3', { text: title.slice(1) }));
   }
-  block.setAttribute('data-em', em);
+  // The text beside it starts at the letter's top (lowerText).
+  block.setAttribute('data-em', em * (1 - top));
   body.append(block);
   return block;
+}
+
+/*
+  In some engravings the scene rises above the letter. The text then starts
+  lower, so that its first line is level with the top of the letter, as on the
+  pages (.prayer-initial-drop in book.css). The space is padding on the text's
+  own paragraph, since e-readers may drop an empty block.
+*/
+function lowerText(block, picture) {
+  if (!picture.top) return;
+  const em = pictureEm(picture);
+  const pad = (node, by) =>
+    node?.setAttribute('style', `padding-top: ${by.toFixed(2)}em`);
+  pad(block.querySelector('.drop-cap--pictured'), picture.top * em);
+  // A cross before it stands halfway down the letter (2.8em beside a square
+  // picture, whose middle is at 3.25em).
+  const middle = ((1 + picture.top) / 2) * em;
+  pad(block.querySelector('.cross.leading'), middle - 0.45);
 }
 
 /*

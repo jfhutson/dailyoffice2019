@@ -1,6 +1,7 @@
 import { displayState } from '../../src/helpers/displayPreferences';
 import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it, vi } from 'vitest';
+import { textInitial } from '../../src/helpers/initialPictures';
 import {
   buildEpub,
   downloadOffices,
@@ -1397,6 +1398,23 @@ describe('pictures for initials in the e-book', () => {
     expect(grace.lastElementChild.getAttribute('class')).toBe('pictured');
     expect(grace.textContent).toContain('Amen.');
     expect(grace.textContent).not.toContain('Mission');
+  });
+
+  it('start the text level with a letter that is low in its picture', async () => {
+    const { doc } = await make({ blackInitials: true });
+    // The M of the Magnificat, under its scene, in a picture that is 8.4 em
+    // tall, as the tallest are, and the O of the Collect for Grace
+    const low = [...doc.querySelectorAll('.pictured p[style]')];
+    expect(low.map((p) => p.textContent)).toEqual([
+      'y soul magnifies the Lord,\u00a0*',
+      ' Lord, our heavenly Father, almighty and everlasting God,',
+    ]);
+    const { top } = textInitial('magnificat', true);
+    expect(low[0].getAttribute('style')).toBe(
+      `padding-top: ${(top * 8.4).toFixed(2)}em`
+    );
+    const color = await make();
+    expect(color.doc.querySelector('.pictured p[style]')).toBeNull();
   });
 
   it('give way to letters where they could not be fetched', async () => {

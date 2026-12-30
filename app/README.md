@@ -251,6 +251,10 @@ that can't be loaded gives way to a letter from the typefaces.
   than about half a page, so don't raise `TALLEST_EM`. The taller the block, too, the
   more of a page it can leave empty above it. On a very small screen with
   large type it still can, where a prayer's first paragraph nearly fills the page.
+- Where an engraving's scene rises above its letter (`top`), `lowerText` pads the text's
+  first paragraph, so that it starts level with the letter, as on the pages. The padding is
+  in em. A Kindle that doesn't scale the picture with the type (below) lines them up only
+  near the default size of type.
 - The `<img>` itself floats, with its width on it, never a box around it. The Kindle app
   on Android sets a floated box with a picture in it alone, centered, with the text
   below, though Kindle Previewer shows the text beside it.
@@ -290,7 +294,7 @@ that can't be loaded gives way to a letter from the typefaces.
   a margin above it, which `book.css` repeats for the engraving: change both together.
   Where the scene rises above the letter (`top`), the text starts lower instead, level
   with the letter: `PrayerInitial.vue` puts a `.prayer-initial-drop` of that height
-  above it. An e-book doesn't do this yet: its text starts at the top of the picture.
+  above it. In an e-book `lowerText` does the same.
 - **Text under a painted letter.** Beside the scene at a Latin title the text goes on
   below the picture, as beside a prayer's. Don't make the lines blocks that keep to
   their column (`flow-root`): on a phone a long verse then leaves a blank under the
