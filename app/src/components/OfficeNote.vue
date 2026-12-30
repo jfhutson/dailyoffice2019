@@ -19,12 +19,12 @@
       }"
     >
       <!-- Folded where the notes on its phrases need the room -->
-      <details v-if="folded" @toggle="arrange">
+      <details v-if="folded" @toggle="toggle">
         <summary class="office-note__title">{{ note.title }}</summary>
         <OfficeNoteText :note="note" untitled @resize="arrange" />
       </details>
       <OfficeNoteText v-else :note="note" @resize="arrange" />
-      <OfficeNoteSource v-if="folded" :note="note" />
+      <OfficeNoteSource v-if="folded && !unfolded" :note="note" />
     </aside>
     <template v-else>
       <button
@@ -50,7 +50,7 @@
 </template>
 
 <script setup>
-import { computed, ref, useId } from 'vue';
+import { computed, nextTick, ref, useId } from 'vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
 import { hasPhrases } from '@/helpers/commentaryNotes';
@@ -62,6 +62,13 @@ const props = defineProps({
 });
 
 const folded = computed(() => props.note.texts.some(hasPhrases));
+const unfolded = ref(false);
+// The source stands under the title, whether the rest is folded or not.
+const toggle = async ({ target }) => {
+  unfolded.value = target.open;
+  await nextTick();
+  arrange();
+};
 const id = useId();
 const open = ref(false);
 const { anchor, place, gap } = useNoteMargin();
