@@ -87,6 +87,7 @@
             :intercessions-date="hasPrayers ? calendarDate : null"
             :hymn-for="hymnFor"
             :intercessions-office="intercessionsOffice"
+            reading-sources
           />
         </div>
         <div class="office-body__margin" aria-hidden="true" />
@@ -204,6 +205,7 @@ import { resolveColorFromCard, setSeasonAccent } from '@/helpers/seasonAccent';
 import { trackEvent } from '@/helpers/analytics';
 import { fetchAudioTrack, isWithinAudioWindow } from '@/helpers/officeAudio';
 import { isLocalTrackUrl } from '@/helpers/audioTrack';
+import { withReadingSources } from '@/helpers/readingSources';
 import { chosenHymns } from '@/helpers/officeHymns';
 import { donateActivity, takeAutoplayRequest } from '@/helpers/voice';
 import { saveNativeAudioRequests } from '@/helpers/nativeAudioRequests';
@@ -680,9 +682,14 @@ export default {
               lectionaryContext
             )) || modules
         )
+        // Last, when the readings are those that will stay on the page.
         .then((modules) => {
-          if (!modules || !current()) return;
-          this.modules = show(withRubric(withExamen(modules)));
+          if (!current()) return;
+          const sourced = withReadingSources(
+            modules || whole,
+            lectionaryContext
+          );
+          this.modules = show(withRubric(withExamen(sourced)));
         });
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);

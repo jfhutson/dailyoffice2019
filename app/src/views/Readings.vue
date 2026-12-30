@@ -179,6 +179,7 @@
             :id="readingName(index)"
             :key="index"
             :reading="reading"
+            :from="readingSources[index]"
             :psalm-cycle="psalmCycle"
             :length="reading.length"
             :translation="translation"
@@ -216,6 +217,7 @@
             v-for="(reading, index) in readingsToShow"
             :key="index"
             :reading="reading"
+            :from="readingSources[index]"
             :psalm-cycle="psalmCycle"
             :length="reading.length"
             :translation="translation"
@@ -261,6 +263,7 @@ import { isNetworkFailure } from '@/offline/network';
 import CalendarCard from '@/components/CalendarCard.vue';
 import FeastChoice from '@/components/FeastChoice.vue';
 import { getKept, keepFeast, keptAlternates } from '@/helpers/feastChoice';
+import { serviceSources } from '@/helpers/readingSources';
 import { withReadingsKept } from '@/helpers/feastChoiceFallback';
 import { withReadingsLectionary } from '@/helpers/readingsLectionaryFallback';
 import { withSaintAtMorningPrayer } from '@/helpers/saintAtMorningPrayerFallback';
@@ -540,6 +543,14 @@ export default {
     // The alternative lectionary these readings are from, if one is chosen.
     lectionary() {
       return this.services?.[this.service]?.lectionary || '';
+    },
+    // Where each of the readings comes from, in order.
+    readingSources() {
+      return serviceSources(this.services?.[this.service], {
+        date: this.calendarDate,
+        settings: this.$store.state.settings,
+        calendarDay: this.card,
+      });
     },
     versionsSummary() {
       const translation = this.translations.find(

@@ -19,6 +19,7 @@
       >
       <span v-else class="reading__source">({{ source.label }})</span>
     </h4>
+    <p v-if="from" class="reading__from">{{ from }}</p>
     <div
       v-if="showAbbreviatedToggle || showPsalterCycleToggle"
       class="reading__options"
@@ -57,6 +58,8 @@ export default {
     'translation',
     'psalmsTranslation',
     'psalmStyle',
+    // Where the reading comes from (helpers/readingSources.js)
+    'from',
   ],
   data() {
     return {
@@ -242,6 +245,16 @@ export default {
 
 span.reading__source {
   color: var(--ink-soft);
+}
+
+/* .book p has an id selector, hence !important, as below. */
+.reading__from {
+  margin: 0 0 1em !important;
+  color: var(--ink-soft);
+  font-size: 0.8em !important;
+  line-height: var(--leading-ui) !important;
+  text-align: center !important;
+  text-wrap: balance;
 }
 
 .reading__options {
