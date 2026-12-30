@@ -9,7 +9,7 @@
   The book gives several for most psalms; src/data/psalmArgumenta.json has the
   one chosen for each, as { psalm: { source, text, page } }, where page is the
   number of the web page that has all of that psalm's (pageUrl). Those from
-  Thomasius are only the opening statement of what the book prints. It has none
+  Tomasi are only the opening statement of what the book prints. It has none
   for Psalm 54.
 */
 import argumenta from '@/data/psalmArgumenta.json';
@@ -21,10 +21,10 @@ const pageUrl = (page) =>
 /** The book, at its table of contents. */
 export const ARGUMENTA_BOOK_URL = pageUrl('827');
 
-// "Arg. Thomas." in the book is Cardinal Thomasius (G. M. Tomasi), who printed
+// "Arg. Thomas." in the book is Cardinal G. M. Tomasi (Thomasius), who printed
 // them from old manuscripts, and not Thomas Aquinas.
 export const ARGUMENTA_SOURCES = {
-  thomasius: 'Thomasius',
+  thomasius: 'Tomasi',
   bede: 'Bede',
   eusebius: 'Eusebius',
   athanasius: 'Athanasius',

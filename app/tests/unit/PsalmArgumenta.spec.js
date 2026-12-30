@@ -125,7 +125,7 @@ describe('turning argumenta on', () => {
     await setPsalmArgumenta(true);
     expect(argumentumFor(1)).toEqual({
       text: 'That CHRIST is the Tree of Life.',
-      source: 'Thomasius',
+      source: 'Tomasi',
       url: 'https://www.ecatholic2000.com/neale/untitled-09.shtml',
     });
     expect(argumentumFor(54)).toBeNull();
@@ -206,13 +206,13 @@ describe('showing argumenta', () => {
     // Psalm 54 has none in the book, so its incipit stands alone.
     expect(incipits).toHaveLength(1);
     expect(incipits[0].text()).toMatch(
-      /^Beatus vir qui non abiit *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
+      /^Beatus vir qui non abiit *\| *That Christ is the Tree of Life\. \(Tomasi\)$/
     );
     expect(incipits[0].find('em').text()).toBe(
       'That Christ is the Tree of Life.'
     );
     const link = incipits[0].find('.argumentum a');
-    expect(link.text()).toBe('Thomasius');
+    expect(link.text()).toBe('Tomasi');
     expect(link.attributes('href')).toBe(argumentumFor(1).url);
     expect(wrapper.text()).toContain('Deus, in nomine');
   });
@@ -241,7 +241,7 @@ describe('showing argumenta', () => {
     });
     await flushPromises();
     expect(wrapper.find('.page-lede').text()).toMatch(
-      /^Beatus vir *\| *That Christ is the Tree of Life\. \(Thomasius\)$/
+      /^Beatus vir *\| *That Christ is the Tree of Life\. \(Tomasi\)$/
     );
   });
 });

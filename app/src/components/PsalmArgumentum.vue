@@ -21,7 +21,7 @@ import { smallCapsParts } from '@/helpers/psalmArgumenta';
 
 /*
   The argumentum that follows a psalm's incipit on its own line: "Beatus vir |
-  That Christ is the Tree of Life. (Thomasius)". The name is a link to the
+  That Christ is the Tree of Life. (Tomasi)". The name is a link to the
   psalm's argumenta in the book. Spans, so it can sit inside a paragraph.
 */
 defineProps({

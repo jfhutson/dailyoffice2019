@@ -57,7 +57,7 @@ export const DEVICE_SETTINGS = [
     title: 'Psalm Argumenta',
     description: `An early or medieval summary of each psalm, beside its Latin title. From <a href="${ARGUMENTA_BOOK_URL}" target="_blank" rel="noopener noreferrer">Neale and Littledale’s Commentary on the Psalms</a>.`,
     services: BOTH,
-    keywords: ['argumentum', 'thomasius', 'incipit', 'latin'],
+    keywords: ['argumentum', 'tomasi', 'thomasius', 'incipit', 'latin'],
     options: [OFF, ON],
     get active() {
       return displayState.psalmArgumenta ? 'on' : 'off';
