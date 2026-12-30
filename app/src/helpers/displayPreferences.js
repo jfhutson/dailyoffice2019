@@ -114,7 +114,7 @@ export const displayState = reactive({
   // Mark psalms for singing to plainsong tones (where they are pointed).
   chantMode: false,
   // Open each psalm, canticle, reading and prayer with an initial: painted
-  // ('color'), a red woodcut, or 'black' and white.
+  // ('color'), a red woodcut, or an engraving ('black').
   dropCaps: false,
   initialStyle: 'color',
   // Verse and chapter numbers in Bible readings and psalms.
@@ -407,7 +407,7 @@ export async function setDropCaps(enabled) {
   );
 }
 
-/** Show painted initials ('color'), woodcuts, or black and white ones. */
+/** Show painted initials ('color'), woodcuts, or engravings ('black'). */
 export async function setInitialStyle(style) {
   if (!INITIAL_STYLES.includes(style)) return;
   displayState.initialStyle = style;

@@ -234,18 +234,21 @@ describe('the initials of the e-book', () => {
   afterEach(() => {
     Object.assign(displayState, { dropCaps: false, initialStyle: 'color' });
     vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 
   it.each([
     ['Off', false, 'color', null],
     ['Painted', true, 'color', 'painted/psalms/121.webp'],
     ['Woodcuts', true, 'woodcut', null],
-    ['Black and white', true, 'black', 'engraved-initials/121.webp'],
+    ['Engraved', true, 'black', 'engraved-initials/121.webp'],
   ])('follow the setting: %s', async (_, dropCaps, initialStyle, picture) => {
     Object.assign(displayState, { dropCaps, initialStyle });
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 11, 16, 12));
     saveMock.mockClear();
+    const fetchMock = vi.fn(async () => ({ ok: false }));
+    vi.stubGlobal('fetch', fetchMock);
     pictureMock.mockReset();
     pictureMock.mockImplementation(async () => ({
       href: 'images/letter.jpg',
@@ -275,6 +278,11 @@ describe('the initials of the e-book', () => {
     // Two painted alphabets, for the texts without a scene
     expect(alphabet).toHaveLength(
       dropCaps && initialStyle === 'color' ? 52 : 0
+    );
+    // The engraved style has no woodcuts.
+    const fonts = fetchMock.mock.calls.flat();
+    expect(fonts.some((url) => url.includes('ShawWoodcut'))).toBe(
+      dropCaps && initialStyle !== 'black'
     );
     expect('OEBPS/images/letter.jpg' in files).toBe(Boolean(picture));
     const black = 'span.initial { color: inherit; }';

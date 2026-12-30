@@ -310,7 +310,7 @@ describe('the tabs of the Settings page', () => {
     );
   });
 
-  it.each(['initials', 'black and white', 'painted', 'woodcuts'])(
+  it.each(['initials', 'engraved', 'black and white', 'painted', 'woodcuts'])(
     'finds the choice of initials by "%s"',
     async (words) => {
       const { wrapper } = await mountSettings('prayers');

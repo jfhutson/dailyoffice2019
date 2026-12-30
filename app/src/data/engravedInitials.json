@@ -2887,5 +2887,158 @@
     "leaf": 79,
     "width": 349,
     "height": 345
+  },
+  "evening-sentences": {
+    "letter": "T",
+    "opens": "the Sentences at Evening Prayer",
+    "scene": "Worshippers kneeling beneath a pillar of the Lord’s temple",
+    "page": 17,
+    "leaf": 52,
+    "width": 374,
+    "height": 360
+  },
+  "evening-grace": {
+    "letter": "T",
+    "opens": "the Grace at Evening Prayer",
+    "scene": "A blessing given beneath the dove of the Holy Spirit",
+    "page": 29,
+    "leaf": 64,
+    "width": 353,
+    "height": 361
+  },
+  "nicene-creed": {
+    "letter": "I",
+    "opens": "the Nicene Creed",
+    "scene": "The prayer of faith, before the cross in rays of light",
+    "page": 11,
+    "leaf": 46,
+    "width": 387,
+    "height": 406
+  },
+  "christmas-gospel": {
+    "letter": "I",
+    "opens": "the Gospel for Christmas Day",
+    "scene": "John the Baptist and his hearers",
+    "page": 66,
+    "leaf": 101,
+    "width": 343,
+    "height": 330
+  },
+  "epiphany-6-epistle": {
+    "letter": "B",
+    "opens": "the Epistle for the Sixth Sunday after the Epiphany",
+    "scene": "The Holy Family",
+    "page": 92,
+    "leaf": 127,
+    "width": 346,
+    "height": 326
+  },
+  "ash-wednesday-supplication": {
+    "letter": "T",
+    "opens": "the Supplication for Ash Wednesday",
+    "scene": "One who turns to the Lord in weeping, fasting and praying",
+    "page": 104,
+    "leaf": 139,
+    "width": 333,
+    "height": 335
+  },
+  "ash-wednesday-epistle": {
+    "letter": "T",
+    "opens": "the Epistle for Ash Wednesday",
+    "scene": "Two penitents, rending their hearts",
+    "page": 105,
+    "leaf": 140,
+    "width": 333,
+    "height": 328
+  },
+  "lent-1-epistle": {
+    "letter": "W",
+    "opens": "the Epistle for the First Sunday in Lent",
+    "scene": "Paul stoned at Lystra",
+    "page": 108,
+    "leaf": 143,
+    "width": 330,
+    "height": 332
+  },
+  "lent-5-gospel": {
+    "letter": "J",
+    "opens": "the Gospel for the Fifth Sunday in Lent",
+    "scene": "Jesus reasoning with the Jews",
+    "page": 120,
+    "leaf": 155,
+    "width": 337,
+    "height": 333
+  },
+  "easter-epistle": {
+    "letter": "I",
+    "opens": "the Epistle for Easter Day",
+    "scene": "Fleeing from covetousness",
+    "page": 159,
+    "leaf": 194,
+    "width": 334,
+    "height": 323
+  },
+  "easter-gospel": {
+    "letter": "T",
+    "opens": "the Gospel for Easter Day",
+    "scene": "The two disciples running to the sepulchre",
+    "page": 160,
+    "leaf": 195,
+    "width": 329,
+    "height": 334
+  },
+  "easter-monday-epistle": {
+    "letter": "P",
+    "opens": "the Epistle for the Monday in Easter Week",
+    "scene": "Peter teaching Cornelius",
+    "page": 162,
+    "leaf": 197,
+    "width": 336,
+    "height": 329
+  },
+  "ascension-1-epistle": {
+    "letter": "T",
+    "opens": "the Epistle for the Sunday after Ascension Day",
+    "scene": "Watching unto prayer",
+    "page": 185,
+    "leaf": 220,
+    "width": 335,
+    "height": 332
+  },
+  "whitmonday-epistle": {
+    "letter": "T",
+    "opens": "the Epistle for the Monday in Whitsun Week",
+    "scene": "Cornelius baptized",
+    "page": 189,
+    "leaf": 224,
+    "width": 324,
+    "height": 326
+  },
+  "trinity-18-collect": {
+    "letter": "L",
+    "opens": "the Collect for the Eighteenth Sunday after Trinity",
+    "scene": "David singing praises with the harp",
+    "page": 245,
+    "leaf": 280,
+    "width": 330,
+    "height": 306
+  },
+  "trinity-23-epistle": {
+    "letter": "B",
+    "opens": "the Epistle for the Twenty-third Sunday after Trinity",
+    "scene": "Those whose conversation is in heaven",
+    "page": 259,
+    "leaf": 294,
+    "width": 318,
+    "height": 335
+  },
+  "st-thomas-epistle": {
+    "letter": "N",
+    "opens": "the Epistle for St. Thomas’s Day",
+    "scene": "Strangers and foreigners made welcome",
+    "page": 270,
+    "leaf": 305,
+    "width": 334,
+    "height": 331
   }
 }

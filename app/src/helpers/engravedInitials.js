@@ -1,14 +1,15 @@
 /*
-  Which engraved initial opens which text, in black and white. The pictures
+  Which engraved initial opens which text, in the engraved style. The pictures
   come from the Illustrated Book of Common Prayer (New York, 1843), where each
   letter holds a scene from the words that it opens
   (scripts/make-engraved-initials.py). They stand at the text's first line, as
   they do in that book. A text that opens with another letter, as in another
-  translation, keeps its woodcut or Lombardic initial.
+  translation, keeps its Lombardic initial.
 */
 import initials from '@/data/engravedInitials.json';
 import { displayState } from '@/helpers/displayPreferences';
 import { collectPictures } from '@/helpers/engravedCollects';
+import { sentencePictures } from '@/helpers/engravedSentences';
 import { OPENING_MARKS } from '@/helpers/openingMarks';
 import {
   GLORIA_PATRI,
@@ -134,7 +135,12 @@ export function markEngravedInitials({ lines, dropCaps, title, ...module }) {
       return line;
     }
     const initial = fitting(
-      [...names, prayerPicture(line.content), ...collectPictures(line.content)],
+      [
+        ...names,
+        prayerPicture(line.content),
+        ...collectPictures(line.content),
+        ...sentencePictures(line.content),
+      ],
       line.content
     );
     if (!initial) return line;

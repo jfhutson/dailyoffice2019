@@ -1435,7 +1435,8 @@ describe('pictures for initials in the e-book', () => {
       blackInitials: true,
     });
     expect(black.page.images).toEqual([1, 2, 3].map((i) => image(ENGRAVED[i])));
-    expect(letters(black.doc)).toEqual(['[I]', 'G', '[I]', '[O]', 'A']);
+    // The engraved style has no woodcuts to fall back on.
+    expect(letters(black.doc)).toEqual(['I', 'G', 'I', 'O', 'A']);
   });
 
   it('have the sign of the cross before them, not over their text', () => {
@@ -1493,7 +1494,7 @@ describe('pictures for initials in the e-book', () => {
     expect(page.xhtml).toContain('Levavi oculos');
   });
 
-  it('are in the book once each, with black letters in black and white', async () => {
+  it('are in the book once each, with black letters in the engraved style', async () => {
     const { page } = await make({ blackInitials: true });
     const book = (options) =>
       unzipSync(
@@ -1554,7 +1555,7 @@ describe('pictures for initials in the e-book', () => {
     });
 
     it.each([
-      ['a woodcut', { load: async () => null, blackInitials: true }],
+      ['a woodcut', { load: async () => null }],
       ['an engraving', { blackInitials: true }],
     ])('keeps them on one page with %s and the title', async (_, options) => {
       const { doc } = await make({ ...options, argumenta: true });

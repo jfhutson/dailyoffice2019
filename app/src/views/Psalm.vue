@@ -201,7 +201,7 @@
               />
               <p
                 class="hangingIndent extra-space-before"
-                v-bind="woodcut(verse)"
+                v-bind="letterInitial(verse)"
               >
                 <sup
                   v-if="!(showChant && verse.chant)"
@@ -252,7 +252,7 @@
               />
               <p
                 class="hangingIndent extra-space-before"
-                v-bind="woodcut(verse)"
+                v-bind="letterInitial(verse)"
               >
                 <sup :class="{ 'drop-cap-number': openings[verse.number] }">{{
                   verse.number
@@ -403,7 +403,7 @@ export default {
     },
     // With initials on, the psalm opens with one at its first verse, and so
     // does each section of Psalm 119: an engraving, if it has one (`initial`),
-    // or a woodcut. A verse whose number is the chant player's "play from
+    // or a letter. A verse whose number is the chant player's "play from
     // here" button has none.
     openings() {
       const openings = {};
@@ -466,15 +466,20 @@ export default {
       this.initials = text ? keepRoomBesideInitials(text) : null;
       this.initialsFor = text || null;
     },
-    // The class and, in color, the painted letter of a verse that opens so.
-    woodcut(verse) {
+    // The class and, in color, the painted letter of a verse that opens so: a
+    // woodcut's place, but in the engraved style, which has none.
+    letterInitial(verse) {
       const opening = this.openings[verse.number];
       if (!opening || opening.initial) return null;
       const letter = paintedLetter(
         this.traditional ? verse.first_half_tle : verse.first_half
       );
       return {
-        class: ['drop-cap', 'drop-cap--woodcut', letter?.class],
+        class: [
+          'drop-cap',
+          { 'drop-cap--woodcut': this.display.initialStyle !== 'black' },
+          letter?.class,
+        ],
         style: letter?.style,
       };
     },

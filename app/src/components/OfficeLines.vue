@@ -204,8 +204,9 @@ function withGuesses(opening, lines, name) {
 // helpers/dropCap.js): a woodcut initial for each psalm, reading, canticle,
 // creed, confession and run of prayers, a Lombardic one for the rest. In
 // color, painted letters take their places, and psalms, canticles and some
-// prayers open with a painted scene. In black and white, engravings open all
-// of these. With woodcuts, no text has a picture.
+// prayers open with a painted scene. In the engraved style, engravings open
+// all of these, and a text without one has a Lombardic initial. With woodcuts,
+// no text has a picture.
 const shownModules = computed(() => {
   const style = displayState.initialStyle;
   const markPictures =
@@ -247,7 +248,10 @@ const shownModules = computed(() => {
   );
   return shown.map((module, index) => ({
     ...markPictures(module),
-    woodcuts: displayState.dropCaps ? woodcuts[index] : NO_DROP_CAPS,
+    woodcuts:
+      displayState.dropCaps && style !== 'black'
+        ? woodcuts[index]
+        : NO_DROP_CAPS,
   }));
 });
 

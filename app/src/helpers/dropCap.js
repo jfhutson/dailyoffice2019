@@ -19,13 +19,16 @@
   one at its first verse. In the Offices psalms arrive as lines, marked by
   officeDropCapLines below, with the Gloria Patri and the other texts the
   server flags (canticles, creeds, collects and so on); officeWoodcutLines
-  picks the openings among them that take a woodcut.
+  picks the openings among them that take a woodcut. The engraved style
+  ('black') has no woodcuts: what has no engraving opens with a Lombardic
+  capital.
 */
 import { displayState } from '@/helpers/displayPreferences';
 import { OPENING_MARKS } from '@/helpers/openingMarks';
 import { GLORIA_PATRI, paintedInitial } from '@/helpers/paintedInitials';
 import { paintedLetter } from '@/helpers/paintedLetters';
 
+const PLAIN = ['drop-cap'];
 const WOODCUT = ['drop-cap', 'drop-cap--woodcut'];
 
 const NUMBER_CLASSES = [
@@ -140,8 +143,14 @@ function markSecondaryParagraphs(container) {
   }
 }
 
-/** The reading's HTML with its opening paragraph marked for a drop cap. */
-export function markDropCap(html) {
+/**
+ * The reading's HTML with its opening paragraph marked for a drop cap: a
+ * woodcut, but not in the engraved style.
+ */
+export function markDropCap(
+  html,
+  woodcuts = displayState.initialStyle !== 'black'
+) {
   if (!html || typeof window === 'undefined' || !window.DOMParser) return html;
   const doc = new window.DOMParser().parseFromString(
     `<body>${html}</body>`,
@@ -156,13 +165,14 @@ export function markDropCap(html) {
     body.append(paragraph);
   }
   const psalms = body.querySelectorAll('.psalm');
+  const classes = woodcuts ? WOODCUT : PLAIN;
   let marked;
   if (psalms.length) {
     marked =
-      Array.from(psalms).filter((psalm) => markOpening(psalm, WOODCUT)).length >
+      Array.from(psalms).filter((psalm) => markOpening(psalm, classes)).length >
       0;
   } else {
-    marked = markOpening(body, WOODCUT);
+    marked = markOpening(body, classes);
     if (marked) markSecondaryParagraphs(body);
   }
   return marked ? body.innerHTML : html;
@@ -360,11 +370,10 @@ function adjust(line) {
 }
 
 // The typefaces that the initials of each style need for sure
-const TYPEFACES = ['Junicode Lombardic', 'Shaw Woodcut'];
 const INITIAL_FONTS = {
   color: ['Painted Letters'],
-  woodcut: TYPEFACES,
-  black: TYPEFACES,
+  woodcut: ['Junicode Lombardic', 'Shaw Woodcut'],
+  black: ['Junicode Lombardic'],
 };
 
 function firstCharacter(paragraph, after = 0) {

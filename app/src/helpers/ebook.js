@@ -602,10 +602,10 @@ function appendHtml(
   doc,
   parent,
   html,
-  { dropCaps = false, verseNumbers = true, letters } = {}
+  { dropCaps = false, woodcuts = true, verseNumbers = true, letters } = {}
 ) {
   const clean = DOMPurify.sanitize(
-    String(dropCaps ? markDropCap(html) : html || ''),
+    String(dropCaps ? markDropCap(html, woodcuts) : html || ''),
     {
       FORBID_TAGS: ['a', 'iframe', 'script', 'style', 'audio', 'video', 'form'],
       FORBID_ATTR: ['style', 'id'],
@@ -862,9 +862,9 @@ function withTextBeside(lines, openings) {
   Each module comes back with its lines and, by their indexes, the `pictures`
   that open some of its texts, the `openings`, where another text starts with a
   letter from a typeface, and the `woodcuts`, the openings that take a woodcut
-  and not a Lombardic capital. In color the pictures are painted, and stand at
-  a psalm's or canticle's Latin title or at a prayer's first words. In black
-  and white they are engraved, and stand at the first words of all of these.
+  and not a Lombardic capital (none in the engraved style). In color the pictures are painted, and stand at
+  a psalm's or canticle's Latin title or at a prayer's first words. In the
+  engraved style (`black`) they are engravings, and stand at the first words of all of these.
   `has(file)` says whether the book has a picture; a text without its picture
   opens with a letter.
 */
@@ -894,7 +894,12 @@ function markInitials(modules, black, has = () => true) {
     pictures.forEach((picture, index) => {
       if (picture) openings.delete(index);
     });
-    return { lines: marked, pictures, openings, woodcuts: woodcuts[at] };
+    return {
+      lines: marked,
+      pictures,
+      openings,
+      woodcuts: black ? new Set() : woodcuts[at],
+    };
   });
 }
 
@@ -1027,7 +1032,12 @@ export function appendLines(
           into.append(el(doc, 'div', { className: 'spacer' }));
           break;
         case 'html':
-          appendHtml(doc, into, content, { dropCaps, verseNumbers, letters });
+          appendHtml(doc, into, content, {
+            dropCaps,
+            woodcuts: !blackInitials,
+            verseNumbers,
+            letters,
+          });
           break;
         case 'leader_dialogue':
         case 'congregation_dialogue': {
@@ -1713,8 +1723,8 @@ h2, h3, h4, p.citation, p.argumentum, p.rubric, p.versicle .who, .verse-asterisk
 sup, .versenum, .chapternum, .verse-num, .vnumVis { color: #a3201d; }
 `;
 
-/* The Display option "Initials", in black and white: the woodcuts and capitals
-   in the color of the text. */
+/* The Display option "Initials", engraved: the capitals in the color of the
+   text. */
 const BLACK_INITIALS = `/* Black initials */
 span.initial { color: inherit; }
 `;

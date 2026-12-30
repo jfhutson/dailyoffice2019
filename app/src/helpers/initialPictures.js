@@ -1,7 +1,7 @@
 /*
   The pictures that stand for the first letter of a text (PrayerInitial.vue,
   and helpers/ebook.js for e-books). In color they are painted and open some
-  prayers (prayerInitials.js); in black and white they are engraved, and open
+  prayers (prayerInitials.js); in the engraved style they are engravings, and open
   psalms and canticles too (engravedInitials.js).
 */
 import engravedInitials from '@/data/engravedInitials.json';

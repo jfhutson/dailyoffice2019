@@ -90,19 +90,20 @@ hides it; `capacitor.config.ts` hides it after four seconds regardless).
 The **Initials** setting, in the Display panel and in Settings, opens each psalm,
 canticle, reading and prayer with a large letter, as old prayer books do. It is off
 by default. Switched on, it offers three styles, each with an example and a word on
-where its letters come from: Painted, Woodcuts, and Black and white. This section is
+where its letters come from: Painted, Woodcuts, and Engraved. This section is
 for whoever works on it next.
 
 ### What opens with what
 
-| Text | Painted (`color`) | Woodcuts (`woodcut`) | Black and white (`black`) |
+| Text | Painted (`color`) | Woodcuts (`woodcut`) | Engraved (`black`) |
 | --- | --- | --- | --- |
 | A psalm, or a section of Psalm 119 | Scene, or a letter among flowers if it has none, at the Latin title | Red woodcut, at the first verse | Engraving, at the first verse |
 | A canticle | The same, at the Latin name | Red woodcut, at the first verse | Engraving, at the first verse |
 | 19 fixed prayers, such as the Creed and the Lord's Prayer | Scene, beside the first words | Red woodcut | Engraving, for most of them |
 | A collect of the day or the week, or a prayer of Midday or Compline | Letter among flowers | Red woodcut | Engraving, for most of them |
-| A reading, another prayer, or any of the above without a picture | Letter among flowers, three lines tall | Red woodcut, three lines tall | Black woodcut |
-| The Gloria Patri, versicles, opening sentences, absolutions without a picture, dismissals, later paragraphs of a reading | Gold letter, two lines tall | Red Lombardic capital, two lines tall | Black Lombardic capital |
+| A reading, another prayer, or any of the above without a picture | Letter among flowers, three lines tall | Red woodcut, three lines tall | Black Lombardic capital, two lines tall |
+| An opening sentence, a grace or a closing blessing | Gold letter, two lines tall; a scene for the Grace | Red Lombardic capital, two lines tall | Engraving, for most of them |
+| The Gloria Patri, versicles, absolutions without a picture, dismissals, later paragraphs of a reading | Gold letter, two lines tall | Red Lombardic capital, two lines tall | Black Lombardic capital |
 
 - A picture stands for the first letter of the words beside it, so it is used only
   where it is that letter. The engravings come from an English book, and the painted
@@ -113,7 +114,8 @@ for whoever works on it next.
 - Of prayers that follow one another only the first gets the larger letter. The others get
   the smaller one, or their picture.
 - On the Readings page psalms open as readings do, without scenes.
-- With woodcuts, no text has a picture.
+- With woodcuts, no text has a picture. The engraved style has no woodcuts: a text
+  without an engraving opens with a Lombardic capital, whatever it is.
 - The painted alphabet has A to Z. A text in another script, or one that opens with an
   accented letter, keeps the woodcut or Lombardic initial.
 - E-books follow the setting too, with the same pictures as the offices' pages.
@@ -125,7 +127,7 @@ for whoever works on it next.
 | `painted/psalms/`, 170 painted letters | Lewis Psalter, Paris, about 1220 to 1245, 120; Bute Psalter, about 1285, 44; Ruskin Hours, about 1300, 4; two Bibles from Bologna, 1250 to 1290, 2 | `make-psalm-initials.py` |
 | `painted/prayers/`, 19 painted letters | Lewis Psalter, 7; French and Flemish manuscripts of about 1270 to 1325, 10; Flemish, 1450s, 1; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
 | `painted/letters/`, two painted alphabets: `flowers` and `gold` | Alphabet Book, 16th century, perhaps Paris, Walters Art Museum W.200 | `make-painted-letters.py` |
-| `engraved-initials/`, 313 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
+| `engraved-initials/`, 330 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
 | `assets/fonts/PaintedLetters.*` | Made for this: a square for each letter | `make-painted-letters-font.py` |
 | `assets/fonts/ShawWoodcut.*` | Henry Shaw's Alphabets, 1843 | `make-woodcut-font.py` |
 | `assets/fonts/JunicodeLombardic.*` | Junicode (SIL Open Font License) | `make-lombardic-font.py` |
@@ -159,7 +161,9 @@ To add or change an engraving:
    of a section of Psalm 119 by the Hebrew letter (`119-beth`; Aleph has the psalm's
    own, `119`). The canticles are listed in `src/helpers/engravedInitials.js`, and the
    prayers in `src/helpers/prayerInitials.js`, by their first words and not by the day.
-   `src/helpers/engravedCollects.js` does the same for the collects, in this style only.
+   `src/helpers/engravedCollects.js` does the same for the collects, and
+   `src/helpers/engravedSentences.js` for the opening sentences, graces and blessings,
+   both in this style only.
    A psalm that opens with another letter than in 1843 has another text's engraving,
    listed in `OTHER_PSALMS`. A picture that is not a psalm's own needs a name that is not
    a number and doesn't begin with `119-`, since a test counts those.
@@ -198,7 +202,7 @@ file, an `outline` in pixels of the full-size page, and in `src/data/` its own `
 | File | What it does |
 | --- | --- |
 | `line.py` and `views/index.py`, in `site/office/api/` | `drop_cap()` flags the line that opens each text of an office and of the Great Litany. The app finds psalms, the Gloria Patri and readings itself, and `Canticle.vue` flags its own text |
-| `src/helpers/displayPreferences.js` | Keeps the setting as `dropCaps` (its first name; on or off) and `initialStyle` (`color` for painted, `woodcut` or `black`). Black and white also sets `data-initials` on `<html>`, for the styles |
+| `src/helpers/displayPreferences.js` | Keeps the setting as `dropCaps` (its first name; on or off) and `initialStyle` (`color` for painted, `woodcut` or `black`). The engraved style, stored under its first name, also sets `data-initials` on `<html>`, for the styles |
 | `src/components/InitialsSettings.vue` | The setting: a switch, and the three styles with their examples and sources |
 | `src/helpers/dropCap.js` | Finds the lines that open a text, and which of them take a woodcut; marks readings, which come as HTML; makes room beside an initial |
 | `src/helpers/paintedLetters.js` | Gives a paragraph its letter from the painted alphabet, or a Latin title one among flowers |
@@ -206,6 +210,7 @@ file, an `outline` in pixels of the full-size page, and in `src/data/` its own `
 | `src/helpers/prayerInitials.js` | Knows the prayers by their first words, and gives them painted letters |
 | `src/helpers/engravedInitials.js` | Chooses the engravings for psalms, canticles and prayers |
 | `src/helpers/engravedCollects.js` | Knows the collects by their first words, and names the engravings that suit them |
+| `src/helpers/engravedSentences.js` | Does the same for the opening sentences, graces and blessings |
 | `src/components/OfficeLines.vue` | Brings these together for the offices, a canticle's page and the Great Litany's book view |
 | `src/views/Psalm.vue` | Does the same for a psalm's own page, in `openings` |
 | `src/components/PaintedTitle.vue` | Draws a Latin title with its painted letter |
@@ -223,8 +228,9 @@ In `OfficeLines.vue`, `shownModules` goes through these steps:
 2. `officeDropCapLines` finds the lines that open a text, and
    `withoutPaintedOpenings` drops those under a painted letter.
 3. `officeWoodcutLines` picks the lines for the larger letter: a woodcut, or a painted
-   one among flowers. The rest are Lombardic, or gold.
-4. `markPrayerInitials` (painted) or `markEngravedInitials` (black and white) gives a
+   one among flowers. The rest are Lombardic, or gold. In the engraved style all are
+   Lombardic.
+4. `markPrayerInitials` (painted) or `markEngravedInitials` (engraved) gives a
    line its picture instead, as `initial`.
 
 A further style needs its value in `INITIAL_STYLES`, a choice in
@@ -312,7 +318,7 @@ that can't be loaded gives way to a letter from the typefaces.
   reserves room for a picture and the headings above it, so if you change that size,
   change `--letter` and `--tall-letter` in `BookReader.vue` too: a little more than the
   tallest picture up to 1.4 times a square one, and than the tallest of all. The first
-  pair is for the painted style, the second for black and white. No unit test notices.
+  pair is for the painted style, the second for the engraved one. No unit test notices.
 - **Safari.** The hidden first letter is 0.1px, not 0, which filled the book view with
   blank pages. A quotation mark before an initial is drawn after the text, because
   one placed before it hid the first letter from Safari during audio.
@@ -352,9 +358,11 @@ Worth a look each time:
 
 - The readings have no pictures, in either style, and the collects none in the painted
   one. The book of 1843 has letters for more Epistles and Gospels than are cut so far.
-- In black and white, a few collects of the year still have a woodcut (the Easter Vigil's,
+- In the engraved style, a few collects of the year still have a Lombardic capital (the Easter Vigil's,
   the sixth and eighth Sundays of Epiphany), and so do the national days and most of the
-  occasional prayers.
+  occasional prayers. So do four opening sentences, as the book has no letter that suits
+  them: "Honor the Lord", "Fear not", and in contemporary English "For I acknowledge"
+  and "For Christ has entered".
 - The Great Litany's own page has no initials, though its book view has: `Litany.vue`
   draws the page's lines without `OfficeLines.vue`.
 - Without a scene, and so with a letter among flowers, are Psalms 10, 100 and 115, which have none in the
