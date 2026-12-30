@@ -9,6 +9,8 @@ import {
   markPaintedTitles,
   psalmSection,
 } from '../../src/helpers/paintedInitials';
+import engravedInitials from '../../src/data/engravedInitials.json';
+import prayerInitials from '../../src/data/prayerInitials.json';
 import initials from '../../src/data/psalmInitials.json';
 import library from './canticles.fixture.json';
 import crops from '../../scripts/psalm-initials.json';
@@ -26,6 +28,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   displayState.dropCaps = false;
+  displayState.initialStyle = 'color';
 });
 
 describe('PaintedTitle', () => {
@@ -81,10 +84,23 @@ describe('PaintedTitle', () => {
     expect(tooltip(43, 'Judica me, Deus')).toMatch(/^Historiated initial I: /);
   });
 
-  it('shows the title alone for a psalm without an initial', () => {
+  it('gives a psalm without a scene its letter among flowers', () => {
     const wrapper = mountTitle(100, 'Jubilate Deo');
-    expect(wrapper.find('img').exists()).toBe(false);
+    const about =
+      'Painted initial I, with pink flowers. ' +
+      'Alphabet Book, 16th century, Walters Art Museum W.200, fol. 15v';
+    expect(wrapper.get('img').attributes('src')).toBe(
+      '/painted/letters/flowers/J.webp'
+    );
+    expect(wrapper.get('img').attributes('alt')).toBe(about);
     expect(wrapper.text()).toBe('Jubilate Deo');
+  });
+
+  it.each(['woodcut', 'black'])('shows the title alone for %s', (style) => {
+    displayState.initialStyle = style;
+    const wrapper = mountTitle(130, 'De profundis');
+    expect(wrapper.find('img').exists()).toBe(false);
+    expect(wrapper.text()).toBe('De profundis');
   });
 
   it('shows the title alone with the Initials setting off', async () => {
@@ -138,8 +154,8 @@ describe('the psalms of an office', () => {
       verse,
       gloria,
       { ...verse, content: 'as it was in the beginning' },
-      heading('Psalm 100'), // has no initial
-      subheading('Jubilate Deo'),
+      heading('Psalm 100'), // stands alone, as in another language
+      subheading('詩篇'),
       verse,
     ];
     expect(markPaintedTitles(lines).map(({ beside }) => beside)).toEqual([
@@ -157,9 +173,11 @@ describe('the psalms of an office', () => {
     expect(wrapper.findAll('.beside-initial-gloria')).toHaveLength(2);
   });
 
-  it('keep a title that the picture is not the first letter of', () => {
+  it('have a plain letter if the picture is not the title’s first', () => {
     const wrapper = mountLines(heading('Psalm 130'), subheading('Another'));
-    expect(wrapper.find('img').exists()).toBe(false);
+    expect(wrapper.get('img').attributes('src')).toBe(
+      '/painted/letters/flowers/A.webp'
+    );
     expect(wrapper.get('h4').text()).toBe('Another');
   });
 
@@ -264,14 +282,14 @@ describe('the canticles', () => {
     const without = [];
     for (const { latin_name: name } of canticles) {
       const picture = canticlePicture(name);
-      if (picture) expect(initials[picture].letter, name).toBe(name[0]);
-      else without.push(name);
+      expect(picture, name).toBeTruthy();
+      if (!initials[picture]) without.push(name);
+      else expect(initials[picture].letter, name).toBe(name[0]);
     }
     expect(without.sort()).toEqual([
       'Gloria in excelsis',
       'Pascha nostrum',
       'Phos hilaron',
-      'Surge, illuminare',
     ]);
   });
 
@@ -297,14 +315,18 @@ describe('the painted initials', () => {
   // The psalter shows God the Father as a man in many letters. Those are
   // replaced: only signs may stand for him or for the Holy Spirit.
   it('show neither the Father nor the Holy Spirit as a man', () => {
-    const scenes = Object.values(initials).map(({ scene }) => scene);
+    const scenes = [initials, prayerInitials, engravedInitials]
+      .flatMap((list) => Object.values(list))
+      .map(({ scene }) => scene);
+    // These two scenes show only the people who pray.
     const signs = /hand of God|dove of the Holy Spirit/g;
     const named = scenes.filter((scene) =>
-      /God|Father|Holy Spirit|Trinity|Creator/.test(
-        scene.replace(signs, '')
-      )
+      /God|Father|Holy Spirit|Trinity|Creator/.test(scene.replace(signs, ''))
     );
-    expect(named).toEqual([]);
+    expect(named).toEqual([
+      'An old man praising God upon the harp (verse 20)',
+      'Zacharias blessing God',
+    ]);
   });
 
   it('describes every scene', () => {

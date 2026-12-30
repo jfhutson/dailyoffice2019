@@ -642,12 +642,17 @@ describe('makeRoomBesideInitials', () => {
       displayState.dropCaps = true;
       vi.restoreAllMocks();
       keepRoomBesideInitials(layout()).stop();
+      expect(load.mock.calls).toEqual([['1em "Painted Letters"']]);
+      load.mockClear();
+      displayState.initialStyle = 'woodcut';
+      keepRoomBesideInitials(layout()).stop();
       expect(load.mock.calls).toEqual([
         ['1em "Junicode Lombardic"'],
         ['1em "Shaw Woodcut"'],
       ]);
     } finally {
       displayState.dropCaps = false;
+      displayState.initialStyle = 'color';
       if (fonts) Object.defineProperty(document, 'fonts', fonts);
       else delete document.fonts;
     }

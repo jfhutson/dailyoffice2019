@@ -122,6 +122,18 @@
    from Henry Shaw, Alphabets, Numerals & Devices of the Middle Ages (1843),
    the plate "From Wood Cuts" (early sixteenth century), public domain; see
    /assets/fonts/ShawWoodcut.txt. Built by scripts/make-woodcut-font.py. */
+/* Squares, behind which book.css draws the painted alphabet's letters
+   (scripts/make-painted-letters-font.py) */
+@font-face {
+  font-family: 'Painted Letters';
+  src:
+    url('/assets/fonts/PaintedLetters.woff2') format('woff2'),
+    url('/assets/fonts/PaintedLetters.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
 @font-face {
   font-family: 'Shaw Woodcut';
   src:
@@ -136,8 +148,8 @@
    every face. */
 :root[data-reading-font='garamond'] {
   --font-reading:
-    'EB Garamond', 'Adobe Caslon Pro', Georgia, 'Noto Serif SC', 'Noto Serif TC',
-    serif;
+    'EB Garamond', 'Adobe Caslon Pro', Georgia, 'Noto Serif SC',
+    'Noto Serif TC', serif;
   --reading-scale: 1.02;
 }
 
