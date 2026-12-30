@@ -15,6 +15,7 @@ import {
   withLiveReadingSources,
   withLiveSources,
 } from '@/helpers/liveSourcesFallback';
+import { serviceSource } from '@/helpers/readingSources';
 import { withReadingsLectionary } from '@/helpers/readingsLectionaryFallback';
 
 const NAME = '1979 Daily Office Lectionary';
@@ -227,6 +228,56 @@ describe('what the live server built', () => {
     expect(sources('sunday')).toEqual([`${eucharist}, Year B`]);
     expect(sources('feast')).toEqual([eucharist]);
     expect(sources('sent')).toEqual([null]);
+  });
+});
+
+describe('the head of the Readings page', () => {
+  const service = (lectionary, ...readings) => ({
+    lectionary,
+    readings: readings.map(([name, source, cycle = null]) => ({
+      full: { name, source, cycle },
+    })),
+  });
+
+  it('has the year and day once, and the lesson of the other year', () => {
+    const evening = service(
+      NAME,
+      ['The Psalm', EVENING[0]],
+      ['The First Lesson', EVENING[1]],
+      ['The Second Lesson', EVENING[2]]
+    );
+    expect(serviceSource(evening, '30')).toEqual({
+      lectionary: NAME,
+      day: 'Year One: December 29',
+      others: ['The First Lesson: Year Two'],
+    });
+  });
+
+  it('names the 2019 lectionary, and the cycle of psalms shown', () => {
+    const own = 'BCP 2019 Daily Office Lectionary';
+    const thirty = 'BCP 2019 Psalter, 30-day cycle: day 29';
+    const sixty = 'BCP 2019 Psalter, 60-day cycle';
+    const daily = service(
+      null,
+      ['The Psalms', thirty, '30'],
+      ['The Psalm', sixty, '60'],
+      ['The First Lesson', own],
+      ['The Second Lesson', own]
+    );
+    expect(serviceSource(daily, '60')).toEqual({
+      lectionary: own,
+      day: '',
+      others: [`The Psalm: ${sixty}`],
+    });
+    expect(serviceSource(daily, '30').others).toEqual([
+      `The Psalms: ${thirty}`,
+    ]);
+  });
+
+  it('is empty without sources', () => {
+    const nothing = { lectionary: '', day: '', others: [] };
+    expect(serviceSource(undefined, '30')).toEqual(nothing);
+    expect(serviceSource(service(null, ['The Psalm']), '30')).toEqual(nothing);
   });
 });
 
