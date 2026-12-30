@@ -79,7 +79,8 @@ class AelfricSupplementTests(SimpleTestCase):
 class MiddayScriptureTests(TestCase):
     def midday(self, date, **settings):
         office = fake_office(date, language_style="contemporary", **settings)
-        return [line["content"] for line in MiddayScripture(office).get_lines()]
+        with patch("office.midday_readings.get_church_year", return_value=()):  # without holy days
+            return [line["content"] for line in MiddayScripture(office).get_lines()]
 
     def test_customary_by_the_week(self, *mocks):
         contents = self.midday(D(2026, 12, 19), midday_prayer_lectionary="aelfric-week")  # Saturday
@@ -97,7 +98,7 @@ class MiddayScriptureTests(TestCase):
         self.assertEqual(contents[2], "MALACHI 1:11")
 
     def test_1979_supplement_without_a_reading_keeps_the_customarys_division(self, *mocks):
-        contents = self.midday(D(2028, 2, 14))  # Monday of 6 Epiphany, which some years skip
+        contents = self.midday(D(2026, 12, 21))  # Monday of 4 Advent, which some years skip
         self.assertEqual(contents[2], "2 CORINTHIANS 5:17-18")
 
 
