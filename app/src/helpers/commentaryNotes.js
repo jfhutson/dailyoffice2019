@@ -30,6 +30,7 @@ export function loadCommentaryNotes() {
       commentaryNotes.value = [
         ...office.COMMENTARY_NOTES,
         ...collects.COLLECT_NOTES,
+        ...collects.LATER_COLLECT_NOTES,
         ...litany.LITANY_NOTES,
       ];
     })
@@ -53,6 +54,15 @@ const plain = (text) =>
     .replace(/[^a-z\s]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+
+/** Whether a text begins so; "…" stands for the name of a saint. */
+const opensWith = (text, words) => {
+  const [start, afterName] = words.split(' … ');
+  return (
+    text.startsWith(start) &&
+    (!afterName || text.includes(` ${afterName}`, start.length))
+  );
+};
 
 /**
  * The notes of an office: for each module, { index of a line: note }. Each
@@ -79,7 +89,7 @@ export function notesForModules(modules) {
       add(
         index,
         commentaryNotes.value.find(({ opens = [] }) =>
-          opens.some((words) => text.startsWith(words))
+          opens.some((words) => opensWith(text, words))
         )
       );
     });

@@ -4,7 +4,8 @@
   commentaryCollects.js, in the same form.
 
   `opens` is how a text begins in contemporary and in traditional language,
-  in small letters without punctuation; `section` is the name of a section
+  in small letters without punctuation, with "…" for the name of a saint;
+  `section` is the name of a section
   whose text changes from day to day, and `citation`, in small letters, the
   one verse of that section which the note is for.
 
@@ -16,7 +17,8 @@
   spelled as in `opens`, after which the part's own note goes; if it is empty,
   or the office lacks them, the note goes with the one before. The references
   are all those printed beside the words in the 1839 book, checked against its
-  scanned pages, with numbers written as "Ps 51:15".
+  scanned pages, with numbers written as "Ps 51:15". Texts from 1979 have
+  only the citation that book prints.
 
   With `adapted`, the office has the parts in another order or leaves some out:
   a part that it lacks has no note, and stands only in the whole text.
@@ -31,7 +33,7 @@ export const COMMENTARY_NOTES = [
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: 'matthew 3:2',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -41,13 +43,20 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-51-3',
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: 'psalm 51:3',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -60,13 +69,20 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-51-9',
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: 'psalm 51:9',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -79,13 +95,20 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+      },
+    ],
   },
   {
     id: 'sentence-daniel-9-9',
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: 'daniel 9:9',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -98,13 +121,20 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+      },
+    ],
   },
   {
     id: 'sentence-1-john-1-8-9',
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: '1 john 1:8-9',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -115,6 +145,13 @@ export const COMMENTARY_NOTES = [
             '1 John 1:8-9',
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
       },
     ],
   },
@@ -163,6 +200,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-mark-8-34',
@@ -209,6 +254,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-luke-2-10-11',
@@ -235,6 +288,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -265,6 +326,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-hebrews-4-14-16',
@@ -281,6 +350,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -339,6 +416,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-colossians-3-1',
@@ -365,6 +450,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -395,6 +488,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-122-1',
@@ -421,6 +522,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -451,6 +560,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-habakkuk-2-20',
@@ -479,6 +596,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-43-3',
@@ -505,6 +630,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -561,6 +694,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -637,6 +778,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-revelation-21-3',
@@ -663,6 +812,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -711,6 +868,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-46-4',
@@ -727,6 +892,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -757,6 +930,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-isaiah-6-3',
@@ -773,6 +954,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -839,6 +1028,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-141-2',
@@ -865,6 +1062,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -895,6 +1100,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-16-8-9',
@@ -921,7 +1134,7 @@ export const COMMENTARY_NOTES = [
       'dearly beloved the scriptures teach us',
       'dearly beloved the scripture teacheth us',
     ],
-    passages: ['exhortation'],
+    passages: ['opening-procter', 'exhortation'],
     texts: [
       {
         label: '1662 text',
@@ -1000,6 +1213,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'blunt',
+        leaf: 209,
+        text: 'it must be concluded that those who revised the Prayer Book in 1552 were entirely responsible for its composition',
+      },
+    ],
   },
   {
     id: 'bidding',
@@ -1012,12 +1232,18 @@ export const COMMENTARY_NOTES = [
       },
     ],
     texts: [],
+    source: [
+      {
+        work: 'bcp1892',
+        text: 'he may omit the Exhortation following, saying instead thereof, Let us humbly confess our sins unto Almighty God',
+      },
+    ],
   },
   {
     id: 'confession',
     title: 'A general confession',
     opens: ['almighty and most merciful father'],
-    passages: ['confession'],
+    passages: ['opening-procter', 'confession'],
     texts: [
       {
         label: '1662 text',
@@ -1096,6 +1322,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'blunt',
+        leaf: 209,
+        text: 'As far as present researches shew, the general Confession appears to be an original composition of some of the revisers of 1552',
+      },
+    ],
   },
   {
     id: 'absolution-lay',
@@ -1154,7 +1387,7 @@ export const COMMENTARY_NOTES = [
       'almighty god the father of our lord jesus christ desireth not',
       'almighty god the father of our lord jesus christ who desir',
     ],
-    passages: ['absolution', 'amen'],
+    passages: ['opening-procter', 'absolution', 'amen'],
     texts: [
       {
         label: '1662 text',
@@ -1213,6 +1446,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'blunt',
+        leaf: 210,
+        text: 'The Absolution was composed by the Revisers of 1552, evidently with the old form of Absolution, which was used in the Prime and Compline Services, before them.',
+      },
+    ],
   },
   {
     id: 'absolution-short',
@@ -1230,12 +1470,18 @@ export const COMMENTARY_NOTES = [
       leaf: 294,
       label: 'Latin text',
     },
+    source: [
+      {
+        work: 'chorley8',
+        text: 'A new and shorter alternative Absolution is added to Evening Prayer',
+      },
+    ],
   },
   {
     id: 'preces',
     title: 'The responses',
     opens: ['o lord open our lips', 'o lord open thou our lips'],
-    passages: ['responses'],
+    passages: ['old-introduction-procter', 'responses'],
     texts: [
       {
         label: '1662 text',
@@ -1275,12 +1521,409 @@ export const COMMENTARY_NOTES = [
         lines: true,
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 401,
+        text: 'The Versicles have certainly been used since the sixth century. The first is taken from Ps. li. 15',
+      },
+      {
+        work: 'procter',
+        leaf: 402,
+        text: 'the second versicle with its response is drawn from the opening verse of the 70th Psalm',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-advent',
+    title: 'The antiphon',
+    opens: ['our king and savior'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          ['Our King and Saviour draweth nigh: O come, let us adore him.', ''],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          ['Our King and Savior now draws near: Come let us adore him.', ''],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-christmas',
+    title: 'The antiphon',
+    opens: [
+      'alleluia to us a child is born',
+      'alleluia unto us a child is born',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          ['Alleluia. Unto us a child is born: O come, let us adore him.', ''],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Alleluia. To us a child is born: Come let us adore him. Alleluia.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-epiphany',
+    title: 'The antiphon',
+    opens: [
+      'the lord has shown forth his glory',
+      'the lord hath manifested forth his glory',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'The Lord hath manifested forth his glory: O come, let us adore him.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          ['The Lord has shown forth his glory: Come let us adore him.', ''],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-lent',
+    title: 'The antiphon',
+    opens: ['the lord is full of compassion and mercy'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'The Lord is full of compassion and mercy: Come let us adore him.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-easter',
+    title: 'The antiphon',
+    opens: ['alleluia the lord is risen indeed'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Alleluia. The Lord is risen indeed: O come let us adore him. Alleluia.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Alleluia. The Lord is risen indeed: Come let us adore him. Alleluia.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-ascension',
+    title: 'The antiphon',
+    opens: ['alleluia christ the lord'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Alleluia. Christ the Lord ascended into heaven: O come, let us adore him. Alleluia.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Alleluia. Christ the Lord has ascended into heaven: Come let us adore him. Alleluia.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-pentecost',
+    title: 'The antiphon',
+    opens: ['alleluia the spirit of the lord'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Alleluia. The Spirit of the Lord filleth the world: O come, let us adore him. Alleluia.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Alleluia. The Spirit of the Lord renews the face of the earth: Come let us adore him. Alleluia.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-trinity',
+    title: 'The antiphon',
+    opens: [
+      'father son and holy spirit one god',
+      'father son and holy ghost one god',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Father, Son, and Holy Ghost, One God: O come, let us adore him.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          ['Father, Son, and Holy Spirit, one God: Come let us adore him.', ''],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-earth',
+    title: 'The antiphon',
+    opens: ['the earth is the lords for he made it'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'The earth is the Lord’s for he made it: Come let us adore him.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-worship',
+    title: 'The antiphon',
+    opens: ['worship the lord in the beauty of holiness'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Worship the Lord in the beauty of holiness: Come let us adore him.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-mercy',
+    title: 'The antiphon',
+    opens: ['the mercy of the lord is everlasting'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          ['The mercy of the Lord is everlasting: Come let us adore him.', ''],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-incarnation',
+    title: 'The antiphon',
+    opens: ['the word was made flesh and dwelt'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [['The Word was made flesh: O come, let us adore him.', '']],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            '[Alleluia.] The Word was made flesh and dwelt among us: Come let us adore him. [Alleluia.]',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
+  },
+  {
+    id: 'antiphon-saints',
+    title: 'The antiphon',
+    opens: ['the lord is glorious in his saints'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          ['The Lord is glorious in his saints: O come, let us adore him.', ''],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            '[Alleluia.] The Lord is glorious in his saints: Come let us adore him. [Alleluia.]',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+      },
+    ],
   },
   {
     id: 'venite',
     title: 'Venite, exultemus Domino',
     opens: ['o come let us sing unto the lord'],
-    passages: ['venite'],
+    passages: ['venite-procter', 'venite'],
     texts: [
       {
         label: '1662 text',
@@ -1291,6 +1934,13 @@ export const COMMENTARY_NOTES = [
             'Ps 95:1-11',
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The 95th Psalm has been sung in the Western Church from a very remote period, before the Psalms of the first nocturn.',
       },
     ],
   },
@@ -1509,7 +2159,7 @@ export const COMMENTARY_NOTES = [
     id: 'magnificat',
     title: 'Magnificat',
     opens: ['my soul magnifies the lord', 'my soul doth magnify the lord'],
-    passages: ['magnificat'],
+    passages: ['evening-procter', 'magnificat'],
     texts: [
       {
         label: '1662 text',
@@ -1534,7 +2184,7 @@ export const COMMENTARY_NOTES = [
     id: 'cantate-domino',
     title: 'Cantate Domino',
     opens: ['o sing unto the lord a new song'],
-    passages: ['cantate-domino'],
+    passages: ['evening-procter', 'cantate-domino'],
     texts: [
       {
         label: '1662 text',
@@ -1562,7 +2212,7 @@ export const COMMENTARY_NOTES = [
       'lord now let your servant depart in peace',
       'lord now lettest thou thy servant depart',
     ],
-    passages: ['nunc-dimittis'],
+    passages: ['evening-procter', 'nunc-dimittis'],
     texts: [
       {
         label: '1662 text',
@@ -1590,7 +2240,7 @@ export const COMMENTARY_NOTES = [
       'may god be merciful unto us and bless us',
       'god be merciful unto us and bless us',
     ],
-    passages: ['deus-misereatur'],
+    passages: ['evening-procter', 'deus-misereatur'],
     texts: [
       {
         label: '1662 text',
@@ -1610,6 +2260,301 @@ export const COMMENTARY_NOTES = [
         text: 'one of those that was introduced in king Edward’s second Liturgy',
       },
     ],
+  },
+  {
+    id: 'cantemus-domino',
+    title: 'Cantemus Domino',
+    opens: [
+      'i will sing to the lord for he is lofty',
+      'i will sing unto the lord for he hath triumphed',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'I will sing to the Lord, for he is lofty and uplifted; the horse and its rider has he hurled into the sea.\nThe Lord is my strength and my refuge; the Lord has become my Savior.\nThis is my God and I will praise him, the God of my people and I will exalt him.\nThe Lord is a mighty warrior; Yahweh is his Name.\nThe chariots of Pharaoh and his army has he hurled into the sea; the finest of those who bear armor have been drowned in the Red Sea.\nThe fathomless deep has overwhelmed them; they sank into the depths like a stone.\nYour right hand, O Lord, is glorious in might; your right hand, O Lord, has overthrown the enemy.\nWho can be compared with you, O Lord, among the gods? who is like you, glorious in holiness, awesome in renown, and worker of wonders?\nYou stretched forth your right hand; the earth swallowed them up.\nWith your constant love you led the people you redeemed; with your might you brought them in safety to your holy dwelling.\nYou will bring them in and plant them on the mount of your possession,\nThe resting-place you have made for yourself, O Lord, the sanctuary, O Lord, that your hand has established.\nThe Lord shall reign for ever and for ever.',
+            'Ex 15:1-6, 11-13, 17-18',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ecce-deus',
+    title: 'Ecce, Deus',
+    opens: [
+      'surely it is god who saves me',
+      'surely it is god who doth save me',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Surely, it is God who saves me; I will trust in him and not be afraid.\nFor the Lord is my stronghold and my sure defense, and he will be my Savior.\nTherefore you shall draw water with rejoicing from the springs of salvation.\nAnd on that day you shall say, Give thanks to the Lord and call upon his Name;\nMake his deeds known among the peoples; see that they remember that his Name is exalted.\nSing the praises of the Lord, for he has done great things, and this is known in all the world.\nCry aloud, inhabitants of Zion, ring out your joy, for the great one in the midst of you is the Holy One of Israel.',
+            'Is 12:2-6',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'quaerite-dominum',
+    title: 'Quaerite Dominum',
+    opens: ['seek the lord while he wills', 'seek the lord while he willeth'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Seek the Lord while he wills to be found; call upon him when he draws near.\nLet the wicked forsake their ways and the evil ones their thoughts;\nAnd let them turn to the Lord, and he will have compassion, and to our God, for he will richly pardon.\nFor my thoughts are not your thoughts, nor your ways my ways, says the Lord.\nFor as the heavens are higher than the earth, so are my ways higher than your ways, and my thoughts than your thoughts.\nFor as rain and snow fall from the heavens and return not again, but water the earth,\nBringing forth life and giving growth, seed for sowing and bread for eating,\nSo is my word that goes forth from my mouth; it will not return to me empty;\nBut it will accomplish that which I have purposed, and prosper in that for which I sent it.',
+            'Is 55:6-11',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'surge-illuminare',
+    title: 'Surge, illuminare',
+    opens: [
+      'arise shine for your light has come',
+      'arise shine for thy light has come',
+      'arise shine for thy light is come',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Arise, shine, for your light has come, and the glory of the Lord has dawned upon you.\nFor behold, darkness covers the land; deep gloom enshrouds the peoples.\nBut over you the Lord will rise, and his glory will appear upon you.\nNations will stream to your light, and kings to the brightness of your dawning.\nYour gates will always be open; by day or night they will never be shut.\nThey will call you, The City of the Lord, The Zion of the Holy One of Israel.\nViolence will no more be heard in your land, ruin or destruction within your borders.\nYou will call your walls, Salvation, and all your portals, Praise.\nThe sun will no more be your light by day; by night you will not need the brightness of the moon.\nThe Lord will be your everlasting light, and your God will be your glory.',
+            'Is 60:1-3, 11, 14, 18-19',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'kyrie-pantokrator',
+    title: 'Kyrie Pantokrator',
+    opens: ['o lord and ruler of the hosts of heaven'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'A Song of Penitence. Prayer of Manasseh, 1-2, 4, 6-7, 11-15\nO Lord and Ruler of the hosts of heaven, God of Abraham, Isaac, and Jacob, and of all their righteous offspring:\nYou made the heavens and the earth, with all their vast array.\nAll things quake with fear at your presence; they tremble because of your power.\nBut your merciful promise is beyond all measure; it surpasses all that our minds can fathom.\nO Lord, you are full of compassion, long-suffering, and abounding in mercy.\nYou hold back your hand; you do not punish as we deserve.\nIn your great goodness, Lord, you have promised forgiveness to sinners, that they may repent of their sin and be saved.\nAnd now, O Lord, I bend the knee of my heart, and make my appeal, sure of your gracious goodness.\nI have sinned, O Lord, I have sinned, and I know my wickedness only too well.\nTherefore I make this prayer to you: Forgive me, Lord, forgive me.\nDo not let me perish in my sin, nor condemn me to the depths of the earth.\nFor you, O Lord, are the God of those who repent, and in me you will show forth your goodness.\nUnworthy as I am, you will save me, in accordance with your great mercy, and I will praise you without ceasing all the days of my life.\nFor all the powers of heaven sing your praises, and yours is the glory to ages of ages. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'dignus-es',
+    title: 'Dignus es',
+    opens: [
+      'splendor and honor and kingly power',
+      'thou art worthy o lord our god',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Splendor and honor and kingly power are yours by right, O Lord our God,\nFor you created everything that is, and by your will they were created and have their being;\nAnd yours by right, O Lamb that was slain, for with your blood you have redeemed for God,\nFrom every family, language, people, and nation, a kingdom of priests to serve our God.\nAnd so, to him who sits upon the throne, and to Christ the Lamb,\nBe worship and praise, dominion and splendor, for ever and for evermore.',
+            'Rev 4:11; 5:9-10, 13',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'magna-et-mirabilia',
+    title: 'Magna et mirabilia',
+    opens: ['o ruler of the universe lord god'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'O ruler of the universe, Lord God, great deeds are they that you have done, surpassing human understanding.\nYour ways are ways of righteousness and truth, O King of all the ages.\nWho can fail to do you homage, Lord, and sing the praises of your Name? for you only are the Holy One.\nAll nations will draw near and fall down before you, because your just and holy works have been revealed.',
+            'Rev 15:3-4',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'benedictus-es',
+    title: 'Benedictus es, Domine',
+    opens: [
+      'glory to you lord god of our fathers',
+      'blessed art thou o lord god of our fathers',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Blessed art thou, O Lord God of our fathers; praised and exalted above all for ever.\nBlessed art thou for the Name of thy Majesty; praised and exalted above all for ever.\nBlessed art thou in the temple of thy holiness; praised and exalted above all for ever.\nBlessed art thou that beholdest the depths, and dwellest between the Cherubim: praised and exalted above all for ever.\nBlessed art thou on the glorious throne of thy Kingdom: praised and exalted above all for ever.\nBlessed art thou in the firmament of heaven: praised and exalted above all for ever.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'A Song of Praise. Song of the Three Young Men, 29-34\nGlory to you, Lord God of our fathers; you are worthy of praise; glory to you.\nGlory to you for the radiance of your holy Name; we will praise you and highly exalt you for ever.\nGlory to you in the splendor of your temple; on the throne of your majesty, glory to you.\nGlory to you, seated between the Cherubim; we will praise you and highly exalt you for ever.\nGlory to you, beholding the depths; in the high vault of heaven, glory to you.\nGlory to you, Father, Son, and Holy Spirit; we will praise you and highly exalt you for ever.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 407,
+        text: 'The Benedictus es domine, the Mozarabic form of Benedicite, is sung daily in Lent according to that use.',
+      },
+    ],
+  },
+  {
+    id: 'gloria-in-excelsis',
+    title: 'Gloria in excelsis',
+    opens: ['glory to god in the highest', 'glory be to god on high'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Glory be to God on high, and in earth peace, good will towards men.',
+            'Is 57:19; Matt 21:9; 26:30; Luke 2:14; John 14:27; 2 Cor 5:19; 1 John 4:9-10; Rev 4:9-11',
+            ['his people on earth', 'good will towards men'],
+          ],
+          [
+            'We praise thee, we bless thee, we worship thee,',
+            '1 Chron 29:13; Neh 9:5; Ps 29:2; 72:18-19; 86:9-10; 145:10, 21; Rev 5:13; 7:11-12; Ps 95:6',
+            ['we worship you', 'we worship thee'],
+          ],
+          [
+            'we glorify thee, we give thanks to thee for thy great glory, O Lord God, heavenly King, God the Father Almighty.',
+            'Gen 17:1; Ex 6:3; Ps 41:13; 75:1; 86:9; 104:31; Jer 10:10; Ezek 3:12; Dan 4:37; Matt 5:16; John 15:8; Rev 11:17',
+            ['praise you for your glory', 'god the father almighty'],
+          ],
+          [
+            'O Lord, the only-begotten Son Jesu Christ; O Lord God, Lamb of God, Son of the Father, that takest away the sins of the world, have mercy upon us. Thou that takest away the sins of the world, have mercy upon us. Thou that takest away the sins of the world, receive our prayer. Thou that sittest at the right hand of God the Father, have mercy upon us.',
+            'Ps 4:1; 143:1; Matt 3:17; Mark 16:19; Luke 17:13; John 1:14, 29; 13:13; 14:14; Acts 7:59; 13:38; 1 Cor 1:1-2; 1 John 5:14; 1 Tim 1:15; 1 John 1:7',
+            [
+              'at the right hand of the father',
+              'at the right hand of god the father',
+            ],
+          ],
+          [
+            'For thou only art holy; thou only art the Lord; thou only, O Christ, with the Holy Ghost, art most high in the glory of God the Father. Amen.',
+            '1 Sam 2:2; Ps 92:8; 99:9; John 17:5, 11, 21; Rom 9:5; 1 Cor 8:6; Eph 2:18; 1 Tim 6:15; Rev 15:3-4',
+            ['in the glory of god the father'],
+          ],
+        ],
+      },
+    ],
+    adapted: true,
+    passages: ['gloria-in-excelsis'],
+    source: [
+      {
+        work: 'blunt',
+        leaf: 422,
+        text: 'The Gloria in Excelsis,—or, as it is called in the Oriental Church, ‘The Angelical Hymn,’ or ‘Great Doxology,’—is of great antiquity, having been used from very early times as a daily morning hymn',
+      },
+    ],
+    original: {
+      work: 'blunt',
+      leaf: 422,
+      label: 'Greek text',
+    },
+  },
+  {
+    id: 'pascha-nostrum',
+    title: 'Pascha nostrum',
+    opens: ['alleluia christ our passover', 'christ our passover'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        lines: true,
+        parts: [
+          [
+            'Christ our passover is sacrificed for us: therefore let us keep the feast;\nNot with the old leaven, nor with the leaven of malice and wickedness: but with the unleavened bread of sincerity and truth.',
+            '1 Cor 5:7',
+            ['sincerity and truth'],
+          ],
+          [
+            'Christ being raised from the dead dieth no more: death hath no more dominion over him.\nFor in that he died, he died unto sin once: but in that he liveth, he liveth unto God.\nLikewise reckon ye also yourselves to be dead indeed unto sin: but alive unto God through Jesus Christ our Lord.',
+            'Rom 6:9',
+            ['jesus christ our lord'],
+          ],
+          [
+            'Christ is risen from the dead: and become the first-fruits of them that slept.\nFor since by man came death: by man came also the resurrection of the dead.\nFor as in Adam all die: even so in Christ shall all be made alive.',
+            '1 Cor 15:20',
+            ['shall all be made alive'],
+          ],
+        ],
+      },
+    ],
+    passages: ['easter-anthems', 'easter-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 567,
+        text: 'From this service are derived the present Easter anthems.',
+      },
+    ],
+  },
+  {
+    id: 'phos-hilaron',
+    title: 'Phos hilaron',
+    opens: ['o gladsome light'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'O gracious Light,\npure brightness of the everliving Father in heaven,\nO Jesus Christ, holy and blessed!\nNow as we come to the setting of the sun,\nand our eyes behold the vesper light,\nwe sing your praises, O God: Father, Son, and Holy Spirit.\nYou are worthy at all times to be praised by happy voices,\nO Son of God, O Giver of life,\nand to be glorified through all the worlds.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'julian',
+        leaf: 903,
+        text: 'The author of this hymn, which is found in the Service Book of the Greek Church as a Vesper Hymn, is unknown. It was quoted by St. Basil in the 4th century as of unknown authorship and date',
+      },
+      {
+        work: 'julian',
+        leaf: 903,
+        text: 'This hymn was sung in the ancient Church at the Lighting of the Lamps, and hence is known as ‘The Candlelight Hymn.’',
+      },
+    ],
+    original: {
+      work: 'julian',
+      leaf: 903,
+      label: 'Greek text',
+    },
   },
   {
     id: 'apostles-creed',
@@ -1714,7 +2659,7 @@ export const COMMENTARY_NOTES = [
     id: 'salutation',
     title: 'The Lord be with you',
     opens: ['the lord be with you'],
-    passages: ['before-lords-prayer'],
+    passages: ['suffrages-procter', 'before-lords-prayer'],
     texts: [
       {
         label: '1662 text',
@@ -1734,12 +2679,19 @@ export const COMMENTARY_NOTES = [
         lines: true,
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 420,
+        text: 'the mutual salutation of minister and people, which is of primitive if not Apostolic origin',
+      },
+    ],
   },
   {
     id: 'kyrie',
     title: 'Lord, have mercy upon us',
     opens: ['lord have mercy upon us'],
-    passages: ['before-lords-prayer'],
+    passages: ['suffrages-procter', 'before-lords-prayer'],
     texts: [
       {
         label: '1662 text',
@@ -1753,12 +2705,23 @@ export const COMMENTARY_NOTES = [
         lines: true,
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 421,
+        text: 'In the old Latin Offices the Greek words Kyrie eleison were retained here, as at Mass, and each clause was usually thrice repeated.',
+      },
+    ],
   },
   {
     id: 'lords-prayer',
     title: 'The Lord’s Prayer',
     opens: ['our father who art in heaven', 'our father in heaven'],
-    passages: ['lords-prayer', 'lords-prayer-again'],
+    passages: [
+      'old-introduction-procter',
+      'lords-prayer',
+      'lords-prayer-again',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1771,12 +2734,19 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 400,
+        text: 'The first allusion to its use at the beginning of the Hours comes from S. Benedict of Aniane (810)',
+      },
+    ],
   },
   {
     id: 'suffrages',
     title: 'The versicles',
     opens: ['o lord show your mercy upon us', 'o lord show thy mercy upon us'],
-    passages: ['after-lords-prayer'],
+    passages: ['suffrages-procter', 'after-lords-prayer'],
     texts: [
       {
         label: '1662 text',
@@ -1836,13 +2806,32 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 421,
+        text: 'The Versicles seem to have been taken not directly from the suffrages of the Breviary … but rather from the following similar selection which was used in the form of ‘Bidding the Bedes’',
+      },
+    ],
+    original: {
+      work: 'procter',
+      leaf: 421,
+      label: 'Latin text',
+    },
   },
   {
     id: 'collect-of-the-day',
     title: 'The collects',
     section: 'Collect(s) of the Day',
-    passages: ['collects', 'three-collects'],
+    passages: ['suffrages-procter', 'collects', 'three-collects'],
     texts: [],
+    source: [
+      {
+        work: 'procter',
+        leaf: 423,
+        text: 'The Collects are not an ancient feature of the Hour Services: in early days each psalm was followed by private prayer, prostration, and a Collect summing up the private petitions: at a later date these disappeared and the element of prayer was represented only by the suffrages appended to the services other than Nocturns: then the Lord’s prayer was added to these and then the Collect was borrowed from the Mass to form their close.',
+      },
+    ],
   },
   {
     id: 'collect-sunday',
@@ -1865,6 +2854,15 @@ export const COMMENTARY_NOTES = [
     title: 'A Collect for the Renewal of Life',
     opens: ['o god the king eternal'],
     texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928family',
+        parts: [
+          [
+            'O God, the King eternal, who dividest the day from the darkness, and turnest the shadow of death into the morning; Drive far off from us all wrong desires, incline our hearts to keep thy law, and guide our feet into the way of peace; that having done thy will with cheerfulness while it was day, we may, when the night cometh, rejoice to give thee thanks; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
       {
         label: '1979 text',
         work: 'bcp1979',
@@ -2045,6 +3043,17 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'bcp1662',
+        leaf: 266,
+        text: 'he himself went not up to joy, but first he suffered pain; he entered not into his glory before he was crucified. So truly our way to eternal joy is to suffer here with Christ',
+      },
+      {
+        work: 'chorley8',
+        text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
+      },
+    ],
   },
   {
     id: 'collect-sabbath',
@@ -2057,6 +3066,224 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Almighty God, who after the creation of the world rested from all your works and sanctified a day of rest for all your creatures: Grant that we, putting away all earthly anxieties, may be duly prepared for the service of your sanctuary, and that our rest here upon earth may be a preparation for the eternal rest promised to your people in heaven; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'evening-sundays',
+    title: 'A Collect for Sundays',
+    opens: ['lord god whose son our savior jesus christ'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'Lord God, whose Son our Savior Jesus Christ triumphed over the powers of death and prepared for us our place in the new Jerusalem: Grant that we, who have this day given thanks for his resurrection, may praise you in that City of which he is the light, and where he lives and reigns for ever and ever. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'evening-peace',
+    title: 'The second collect at Evening Prayer',
+    opens: [
+      'o god the source of all holy desires',
+      'o god from whom all holy desires',
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O God, from whom all holy desires,',
+            'Prov 16:1; Phil 2:13; James 1:17; Ps 38:9; Jer 32:40',
+            ['holy desires'],
+          ],
+          [
+            'all good counsels,',
+            'Prov 8:14; 19:21; Jer 10:23; Job 33:23-24',
+            ['good counsels'],
+          ],
+          [
+            'and all just works do proceed;',
+            '1 Chron 29:14, 16; Ezra 1:5; 7:27; 2 Cor 8:16; Ps 23:3; Prov 8:20; 2 Cor 3:5',
+            ['just works do proceed', 'just works'],
+          ],
+          [
+            'Give unto thy servants that peace which the world cannot give;',
+            'Is 26:12; John 14:27; Rom 5:1; 2 Cor 1:12; 13:11; 2 Thess 3:16',
+            ['world cannot give'],
+          ],
+          [
+            'that both our hearts may be set to obey thy commandments,',
+            'Deut 5:29; Ps 119:5, 32; Ezek 11:19-20; Rev 22:14; Deut 32:46; John 14:15',
+            ['obey your commandments', 'obey thy commandments'],
+          ],
+          [
+            'and also that by thee we being defended from the fear of our enemies,',
+            'Ps 89:18; Is 54:13-14; Luke 1:70-75; Ps 17:8; 90:1',
+            ['fear of our enemies'],
+          ],
+          [
+            'may pass our time in rest and quietness; through the merits of Jesus Christ our Saviour. Amen.',
+            '1 Kings 5:4; Is 32:17-18; Ezek 34:25; Rom 5:1; Phil 4:7; 2 Thess 3:16; 1 Kings 4:25; Mic 4:3-4; Acts 10:36; Rom 1:7; Col 1:20; 1 Pet 5:14',
+            ['jesus christ our savior'],
+          ],
+        ],
+      },
+    ],
+    passages: [
+      'evening-peace-blunt',
+      'evening-procter',
+      'gelasian',
+      'three-collects',
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 430,
+        text: 'The Second Collect, for Peace, is from the old Roman storehouse, and occurs in the Gelasian Sacramentary.',
+      },
+    ],
+    original: {
+      work: 'blunt',
+      leaf: 241,
+      label: 'Latin text',
+    },
+  },
+  {
+    id: 'evening-perils',
+    title: 'The third collect, for aid against all perils',
+    opens: ['lighten our darkness'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Lighten our darkness, we beseech thee, O Lord;',
+            '2 Sam 22:29; Job 29:3; Ps 13:3; 97:11; 112:4; Is 60; Mal 4:2; Luke 2:30, 32; John 1; 8:12-46; Ps 18:28; 84:11',
+            ['we beseech you o lord', 'we beseech thee o lord'],
+          ],
+          [
+            'and by thy great mercy defend us from all perils and dangers of this night;',
+            '1 Sam 2:9; Ps 3:5; 4:8; 78:15; 91:5-6; 121:4-5; Prov 3:24; Ps 94:18; 139:12; Heb 13:6',
+            ['dangers of this night'],
+          ],
+          [
+            'for the love of thy only Son, our Saviour, Jesus Christ. Amen.',
+            'John 10:17; 15:9, 13; 16:23, 27; Eph 3:19; 1 John 3:16; 4:14; 2 Cor 1:20; Heb 10:5, 9; 1 Pet 1:24',
+            ['our savior jesus christ'],
+          ],
+        ],
+      },
+    ],
+    passages: ['perils-blunt', 'evening-procter', 'gelasian', 'three-collects'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 430,
+        text: 'The Third Collect, for Aid against all Perils, which is also in the Gelasian Sacramentary, is the invariable Collect of Compline in the Sarum Breviary.',
+      },
+    ],
+    original: {
+      work: 'blunt',
+      leaf: 241,
+      label: 'Latin text',
+    },
+  },
+  {
+    id: 'evening-fridays',
+    title: 'A Collect for Fridays',
+    opens: [
+      'lord jesus christ by your death you took',
+      'lord jesus christ by thy death thou',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928burial',
+        parts: [
+          [
+            'O Lord Jesus Christ, who by thy death didst take away the sting of death; Grant unto us thy servants so to follow in faith where thou hast led the way, that we may at length fall asleep peacefully in thee, and awake up after thy likeness; through thy mercy, who livest with the Father and the Holy Ghost, one God, world without end. Amen.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'Lord Jesus Christ, by your death you took away the sting of death: Grant to us your servants so to follow in faith where you have led the way, that we may at length fall asleep peacefully in you and wake up in your likeness; for your tender mercies’ sake. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'evening-saturdays',
+    title: 'A Collect for Saturdays',
+    opens: ['o god the source of eternal light'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'O God, the source of eternal light: Shed forth your unending day upon us who watch for you, that our lips may praise you, our lives may bless you, and our worship on the morrow give you glory; through Jesus Christ our Lord. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'evening-protection',
+    title: 'A Collect for Protection',
+    opens: ['o god the life of all who live'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928family',
+        parts: [
+          [
+            'O God, who art the life of mortal men, the light of the faithful, the strength of those who labour, and the repose of the dead; We thank thee for the timely blessings of the day, and humbly supplicate thy merciful protection all this night. Bring us, we beseech thee, in safety to the morning hours; through him who died for us and rose again, thy Son, our Saviour Jesus Christ. Amen.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'O God, the life of all who live, the light of the faithful, the strength of those who labor, and the repose of the dead: We thank you for the blessings of the day that is past, and humbly ask for your protection through the coming night. Bring us in safety to the morning hours; through him who died and rose again for us, your Son our Savior Jesus Christ. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'evening-presence',
+    title: 'A Collect for the Presence of Christ',
+    opens: ['lord jesus stay with us'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'Lord Jesus, stay with us, for evening is at hand and the day is past; be our companion in the way, kindle our hearts, and awaken hope, that we may know you as you are revealed in Scripture and the breaking of bread. Grant this for the sake of your love. Amen.',
+            '',
           ],
         ],
       },
@@ -2130,6 +3357,15 @@ export const COMMENTARY_NOTES = [
     ],
     texts: [
       {
+        label: '1928 text',
+        work: 'bcp1928prayers',
+        parts: [
+          [
+            'O God, who hast made of one blood all nations of men for to dwell on the face of the whole earth, and didst send thy blessed Son to preach peace to them that are far off and to them that are nigh; Grant that all men everywhere may seek after thee and find thee. Bring the nations into thy fold, pour out thy Spirit upon all flesh, and hasten thy kingdom; through the same thy Son Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
         label: '1979 text',
         work: 'bcp1979',
         parts: [
@@ -2137,6 +3373,12 @@ export const COMMENTARY_NOTES = [
             'O God, you have made of one blood all the peoples of the earth, and sent your blessed Son to preach peace to those who are far off and to those who are near: Grant that people everywhere may seek after you and find you; bring the nations into your fold; pour out your Spirit upon all flesh; and hasten the coming of your kingdom; through Jesus Christ our Lord. Amen.',
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'chorley6',
+        text: 'The occasional prayers were enriched by the addition of three new ones: “For Unity”; “For Missions”',
       },
     ],
   },
@@ -2158,12 +3400,73 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'brent',
+        leaf: 46,
+        text: 'Lord Jesus, who didst stretch out Thine arms of love on the hard wood of the Cross that all men might come within the reach of Thy saving embrace, clothe us in Thy Spirit, that we, stretching forth our hands in loving labor for others, may bring those who know Thee not to the knowledge and love of Thee, who with the Father and the Holy Ghost livest and reignest God. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'mission-heavens',
+    title: 'A prayer for mission',
+    opens: ['o god and father of all whom the whole heavens adore'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'O God and Father of all, whom the whole heavens adore: Let the whole earth also worship you, all nations obey you, all tongues confess and bless you, and men and women everywhere love you and serve you in peace; through Jesus Christ our Lord. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'mission-watch',
+    title: 'A prayer for mission',
+    opens: ['keep watch dear lord'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'Keep watch, dear Lord, with those who work, or watch, or weep this night, and give your angels charge over those who sleep. Tend the sick, Lord Christ; give rest to the weary, bless the dying, soothe the suffering, pity the afflicted, shield the joyous; and all for your love’s sake. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'mission-signs',
+    title: 'A prayer for mission',
+    opens: [
+      'o god you manifest in your servants',
+      'o god who dost manifest in thy servants',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'O God, you manifest in your servants the signs of your presence: Send forth upon us the Spirit of love, that in companionship with one another your abounding grace may increase among us; through Jesus Christ our Lord. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
   },
   {
     id: 'general-thanksgiving',
     title: 'A General Thanksgiving',
     opens: ['almighty god father of all mercies'],
-    passages: ['thanksgivings', 'thanksgiving-blunt'],
+    passages: ['thanksgivings-procter', 'thanksgivings', 'thanksgiving-blunt'],
     texts: [
       {
         label: '1662 text',
@@ -2215,6 +3518,18 @@ export const COMMENTARY_NOTES = [
             ['throughout all ages', 'world without end'],
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 455,
+        text: 'the Convocation accepted a form of General Thanksgiving, composed by Bishop Reynolds',
+      },
+      {
+        work: 'blunt',
+        leaf: 266,
+        text: 'The first portion of it appears to be borrowed from the following opening of a Thanksgiving composed by Queen Elizabeth after one of her progresses',
       },
     ],
   },
@@ -2273,10 +3588,22 @@ export const COMMENTARY_NOTES = [
     ],
   },
   {
+    id: 'let-us-bless',
+    title: 'Let us bless the Lord',
+    opens: ['let us bless the lord', 'alleluia alleluia let us bless the lord'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [['Let us bless the Lord. Thanks be to God.', '']],
+      },
+    ],
+  },
+  {
     id: 'the-grace',
     title: '2 Cor. 13',
     opens: ['the grace of our lord jesus christ and the love of god'],
-    passages: ['grace'],
+    passages: ['close-procter', 'grace'],
     texts: [
       {
         label: '1662 text',
@@ -2285,6 +3612,47 @@ export const COMMENTARY_NOTES = [
           [
             'The grace of our Lord Jesus Christ, and the love of God, and the fellowship of the Holy Ghost, be with us all evermore. Amen.',
             '2 Cor 13:14',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 428,
+        text: 'the ‘Grace’ was first added as a conclusion to service in ‘The Litany used in the Queen’s chapel’ of 1559: thence it found its way as the fifth of the five prayers into the Elizabethan Prayer Book.',
+      },
+    ],
+  },
+  {
+    id: 'god-of-hope',
+    title: 'May the God of hope',
+    opens: ['may the god of hope fill us'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'May the God of hope fill us with all joy and peace in believing through the power of the Holy Spirit. Amen.',
+            'Rom 15:13',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'glory-to-god-whose-power',
+    title: 'Glory to God whose power',
+    opens: ['glory to god whose power working in us'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'Glory to God whose power, working in us, can do infinitely more than we can ask or imagine: Glory to him from generation to generation in the Church, and in Christ Jesus for ever and ever. Amen.',
+            'Eph 3:20-21',
           ],
         ],
       },

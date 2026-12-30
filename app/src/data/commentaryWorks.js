@@ -53,6 +53,59 @@ export const WORKS = {
     url: 'https://archive.org/details/englishrite0002febr',
     author: 'Brightman',
   },
+  bcp1892: {
+    name: 'The Book of Common Prayer, 1892',
+    url: 'http://justus.anglican.org/resources/bcp/1892/MP_1892.htm',
+  },
+  bcp1928propers: {
+    name: 'The Book of Common Prayer, 1928',
+    url: 'http://justus.anglican.org/resources/bcp/1928/Propers.pdf',
+  },
+  bcp1928family: {
+    name: 'The Book of Common Prayer, 1928',
+    url: 'http://justus.anglican.org/resources/bcp/1928/Family_Prayer.htm',
+  },
+  bcp1928prayers: {
+    name: 'The Book of Common Prayer, 1928',
+    url: 'http://justus.anglican.org/resources/bcp/1928/Pray&Thanks.htm',
+  },
+  bcp1979collects: {
+    name: 'The Book of Common Prayer, 1979',
+    url: 'http://justus.anglican.org/resources/bcp/collect_contemp.pdf',
+  },
+  sarum: {
+    name: 'The Sarum Missal in English, part 1',
+    url: 'https://archive.org/details/TheSarumMissalInEnglishIssue11Part1',
+  },
+  bright: {
+    name: 'Bright, Ancient Collects and Other Prayers',
+    url: 'https://archive.org/details/ancientcollects00briggoog',
+    author: 'Bright',
+  },
+  brent: {
+    name: 'Brent, With God in Prayer',
+    url: 'https://archive.org/details/WithGodInPrayer',
+    author: 'Brent',
+  },
+  chorley6: {
+    name: 'Chorley, The New American Prayer Book',
+    url: 'https://anglicanhistory.org/bcp/chorley1929/06.html',
+    author: 'Chorley',
+  },
+  chorley8: {
+    name: 'Chorley, The New American Prayer Book',
+    url: 'https://anglicanhistory.org/bcp/chorley1929/08.html',
+    author: 'Chorley',
+  },
+  bcp1928burial: {
+    name: 'The Book of Common Prayer, 1928',
+    url: 'http://justus.anglican.org/resources/bcp/1928/Burial.htm',
+  },
+  julian: {
+    name: 'Julian, A Dictionary of Hymnology',
+    url: 'https://archive.org/details/bub_gb_I-0sAAAAYAAJ',
+    author: 'Julian',
+  },
 };
 
 /** The passages of commentary: their headings, and the pages they begin on. The
@@ -218,6 +271,36 @@ export const PASSAGES = {
     title: 'Of the Prayer of St. Chrysostom, and 2 Cor. xiii. 14',
     leaf: 200,
   },
+  'opening-procter': {
+    work: 'procter',
+    title: 'The Sentences, Exhortation, Confession, and Absolution',
+    leaf: 395,
+  },
+  'old-introduction-procter': {
+    work: 'procter',
+    title: 'The Old Introduction',
+    leaf: 400,
+  },
+  'venite-procter': {
+    work: 'procter',
+    title: 'Venite exultemus',
+    leaf: 403,
+  },
+  'suffrages-procter': {
+    work: 'procter',
+    title: 'The Suffrages; The Collects',
+    leaf: 419,
+  },
+  'close-procter': {
+    work: 'procter',
+    title: 'The close',
+    leaf: 428,
+  },
+  'thanksgivings-procter': {
+    work: 'procter',
+    title: 'Thanksgivings',
+    leaf: 455,
+  },
   'litany-procter': {
     work: 'procter',
     title: 'The Litany: Mediaeval Use; The English Litany',
@@ -322,6 +405,31 @@ export const PASSAGES = {
     work: 'blunt',
     title: 'The Third Collect, for Grace',
     leaf: 228,
+  },
+  'evening-procter': {
+    work: 'procter',
+    title: 'Evening Prayer',
+    leaf: 428,
+  },
+  'evening-peace-blunt': {
+    work: 'blunt',
+    title: 'The Second Collect at Evening Prayer',
+    leaf: 241,
+  },
+  'perils-blunt': {
+    work: 'blunt',
+    title: 'The Third Collect, for Aid against all Perils',
+    leaf: 241,
+  },
+  'easter-anthems': {
+    work: 'wheatly',
+    title: 'The anthems instead of the Venite Exultemus, why appointed',
+    leaf: 249,
+  },
+  'gloria-in-excelsis': {
+    work: 'wheatly',
+    title: 'Of the Gloria in Excelsis, or the Angelic Hymn',
+    leaf: 331,
   },
   benedicite: {
     work: 'wheatly',
