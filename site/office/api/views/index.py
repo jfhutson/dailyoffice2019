@@ -2694,8 +2694,8 @@ class MiddayScripture(ReadingModule):
     def made_up_lines(self):
         """The 1979 lectionary's lessons that holy days displaced, on a day without a supplementary reading."""
         notes, passages = {}, []
-        for date, lessons in midday_readings.made_up(self.office.settings, self.office.date.date):
-            notes[lessons[0]] = f"Appointed on {date:%A, %B} {date.day}, and displaced by a holy day."
+        for note, lessons in midday_readings.made_up(self.office.settings, self.office.date.date):
+            notes[lessons[0]] = note
             passages += lessons
         return self.supplementary_lines(passages, notes) if passages else []
 

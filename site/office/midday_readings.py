@@ -133,14 +133,15 @@ def _feasts(date):
 
 
 def made_up(settings, date):
-    """The displaced 1979 lessons to make up on the day, as [(their day, [passage, ...]), ...], or []."""
+    """The displaced 1979 lessons to make up on the day, as [(their rubric, [passage, ...]), ...], or []."""
     if chosen(settings) != SUPPLEMENT_1979 or lectionary_1979.midday(date):
         return []
     once = lectionary_1979.chosen(settings, "mp") == lectionary_1979.THREE_READINGS
     abbreviated = settings.get("reading_length") == "abbreviated"
+    feasts = _feasts(date)
     return [
-        (day, [lesson.passage(abbreviated) for lesson in lessons])
-        for day, lessons in lectionary_1979.made_up(date, _feasts(date), once)
+        (lectionary_1979.made_up_note(day, *feasts[day]), [lesson.passage(abbreviated) for lesson in lessons])
+        for day, lessons in lectionary_1979.made_up(date, feasts, once)
     ]
 
 

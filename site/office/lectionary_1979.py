@@ -729,6 +729,26 @@ def displaced(date, feast, evening_feast, once=False):
     return tuple(Lesson(citation) for citation in lost)
 
 
+def made_up_note(date, feast, evening_feast):
+    """The rubric over the made-up lessons of ``date``: their day, and the holy day or eve that displaced them."""
+
+    def named(entry):
+        return re.sub("^Eve ", "the Eve ", entry["title"].replace("The ", "the "))
+
+    kept = None
+    if feast:
+        kept = holy_day(title="Thanksgiving Day") if feast == "thanksgiving" else holy_day(*feast)
+    eve = None
+    if evening_feast and evening_feast not in (feast, "thanksgiving"):
+        eve = eve_of(*evening_feast)
+    note = f"Made up from {date:%A, %B} {date.day}, when the lessons read "
+    if kept and eve:
+        return f"{note}were those of {named(kept)} and, at Evening Prayer, of {named(eve)}."
+    if eve:
+        return f"{note}at Evening Prayer were those of {named(eve)}."
+    return f"{note}were those of {named(kept)}."
+
+
 def made_up(date, feasts, once=False):
     """The displaced lessons to read at Midday Prayer on ``date``, as [(their day, [Lesson, ...]), ...].
 
