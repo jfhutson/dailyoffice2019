@@ -1359,7 +1359,7 @@ def paragraph_lines(paragraphs):
 
 
 class MatinsHomily(Module):
-    """The homily for the lesson just read, when that lesson is from a Gospel: from Matins, or by St. Augustine."""
+    """The homily for the lesson just read, when that lesson is from a Gospel: from Matins, or another work."""
 
     name = "Homily on the Gospel"
 
@@ -1382,7 +1382,7 @@ class MatinsHomily(Module):
                 Line(f"A homily of {homily['father']}.", "speaker"),
             ]
             + paragraph_lines(homily["paragraphs"])
-            + [Line(f"On {homily['citation']}, {homily['source']}", "citation", source_url=homily["source_url"])]
+            + [Line(f"On {homily['citation']}, from {homily['source']}", "citation", source_url=homily["url"])]
         )
 
 

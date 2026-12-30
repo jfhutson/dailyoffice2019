@@ -4,11 +4,16 @@ data/matins_homilies.json: the homilies on the Gospel read at Matins in the Roma
 translation (1908, public domain), from Divinum Officium's transcription. Only homilies found in the 1908 book are
 here, with the volume and page of its scan. References in brackets have been removed.
 
-data/augustine_on_john.json: excerpts from St. Augustine's Tractates on the Gospel of John, for lessons that have no homily
-in the Breviary, in the translation of John Gibb and James Innes (Nicene and Post-Nicene Fathers, 1888, public domain),
-from ccel.org, with the number of the tractate and the page of its copy there. Each is a continuous passage of
-the translation, with nothing left out between its first sentence and its last. Brackets have been removed, and a few slips
-of the scan corrected.
+data/homilies_of_the_fathers.json: excerpts for Gospel lessons that have no homily in the Breviary, all from translations in
+the public domain, with the name of the work and the page of its copy online. On Matthew, St. John Chrysostom's homilies;
+on John, St. Augustine's tractates; and on the canticles and preface of Luke, St. Irenaeus (Nicene and Post-Nicene Fathers,
+and Ante-Nicene Fathers, from ccel.org). On the rest of Luke, St. Cyril of Alexandria's commentary, in the translation of
+Robert Payne Smith (1859), from tertullian.org. Homilies have the numbers printed over them, which from 54 are not those of
+the pages at ccel.org. Each excerpt is a continuous passage of the translation, with nothing left out between its first
+sentence and its last. Brackets have been removed, and slips of the scans corrected.
+
+data/gospel_parallels.json: for passages of Mark and Luke without a homily, the passage of another Gospel, or another of the
+same one, that tells the same thing and has one, named as in the two files above.
 
 data/matins_sermons.json: the sermons and other writings of the Fathers read in the second nocturn of Matins, from the
 same book, with how the names of their days start in our calendar, and the feast whose octave they are for, if any.
@@ -123,32 +128,40 @@ def breviary_url(reading):
 def homily_on_lesson(passage, year):
     """The homily to read with this lesson, or None when it is not from a Gospel or has none.
 
-    It is the one read with it at Matins or, where the Breviary has none, one from St. Augustine's Tractates on John.
+    It is the one read with it at Matins or, where the Breviary has none, one from another work of the Fathers. Where
+    neither has one, it is a homily on the parallel passage of another Gospel.
     """
-    homily = _homily_starting_in(passage, year, "matins_homilies.json")
-    if homily:
-        return {**homily, "source": "from the Breviary", "source_url": breviary_url(homily)}
-    homily = _homily_starting_in(passage, year, "augustine_on_john.json")
-    if homily:
-        source = f"from Tractate {homily['tractate']} on John"
-        return {**homily, "source": source, "source_url": tractate_url(homily)}
-    return None
+    for homilies in (_breviary_homilies(), _load("homilies_of_the_fathers.json")):
+        homily = _homily_starting_in(passage, year, homilies)
+        if homily:
+            return homily
+    match = _homily_starting_in(passage, year, _load("gospel_parallels.json"))
+    if not match:
+        return None
+    parallels = [
+        homily
+        for homily in _breviary_homilies() + _load("homilies_of_the_fathers.json")
+        if f"{homily['book']} {homily['passage']}" == match["parallel"]
+    ]
+    return {**parallels[year % len(parallels)], "citation": f"the parallel passage, {match['parallel']}"}
 
 
-def tractate_url(homily):
-    """Where the tractate that a homily is from can be read."""
-    return f"https://www.ccel.org/ccel/schaff/npnf107.{homily['page']}.html"
+@lru_cache(maxsize=None)
+def _breviary_homilies():
+    return [
+        {**homily, "source": "the Breviary", "url": breviary_url(homily)} for homily in _load("matins_homilies.json")
+    ]
 
 
-def _homily_starting_in(passage, year, name):
-    """The homily in a file on a passage that starts in this lesson, or None.
+def _homily_starting_in(passage, year, homilies):
+    """The one of these homilies on a passage that starts in this lesson, or None.
 
     A homily on a passage wholly within the lesson is preferred to one on a passage that only starts in it. Where there
     are several, they take turns by year.
     """
     book, spans = gospel_spans(passage)
     within, starting = [], []
-    for homily in _load(name) if book else []:
+    for homily in homilies if book else []:
         if homily["book"] != book:
             continue
         parts = gospel_spans(f"{book} {homily['passage']}")[1]

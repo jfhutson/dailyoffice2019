@@ -263,7 +263,7 @@ class HomilyTests(SimpleTestCase):
     # What a scanned text leaves behind: "IIL" for "III.", "11 70" for "1170", "His.enemies", "body. thy", a stray letter
     # that was the mark of a note, and "Come" where the book has "Some" with a large initial.
     SCANNING_SLIPS = (
-        r"\b[IVXLC]*I[Ll1]\b|\b\d\d \d\d\b|[a-z][.;:!?,][A-Za-z]|[,;:][,;:.]| [,;:.!?]|[a-z]{3}(?<!Chron)\. [a-z]"
+        r"\b[IVXLC]*I[Ll1]\b|\b\d\d \d\d\b|[a-z][.;:!?,][A-Za-z]|[,;:][,;:.]| [,;:.!?]|[a-z]{3}(?<!Chron)(?<!viz)\. [a-z]"
         r"|(?<![\w’'.])[b-hj-np-z](?![\w’'.])|\bSt [A-Z]|^Come (?!unto Me)"
     )
 
@@ -271,20 +271,20 @@ class HomilyTests(SimpleTestCase):
         self.assertEqual(readings.homily_on_lesson("Luke 21:20-28", 2026)["citation"], "Luke 21:25-33")
         # One wholly within the lesson comes first.
         self.assertEqual(readings.homily_on_lesson("Luke 21:5-28", 2026)["citation"], "Luke 21:9-19")
-        for passage in ("Luke 21:26-38", "Romans 8", "Mark 15"):
+        for passage in ("Mark 4:26-29", "Mark 8:22-26", "Romans 8"):
             with self.subTest(passage=passage):
                 self.assertIsNone(readings.homily_on_lesson(passage, 2026))
 
     def test_a_lesson_with_optional_verses_first_has_a_homily(self):
         for passage in ("John 1:(29-34)35-42", "John 14:(1-7)8-17"):
             with self.subTest(passage=passage):
-                self.assertEqual(readings.homily_on_lesson(passage, 2026)["source"], "from the Breviary")
+                self.assertEqual(readings.homily_on_lesson(passage, 2026)["source"], "the Breviary")
 
-    def test_augustine_is_read_only_where_the_breviary_has_no_homily(self):
+    def test_another_work_is_read_only_where_the_breviary_has_no_homily(self):
         homily = readings.homily_on_lesson("John 7:37-52", 2026)
         self.assertEqual((homily["father"], homily["citation"]), ("St. Augustine", "John 7:37-39"))
         # The Breviary's homily on John 7:32-39 starts in this lesson.
-        self.assertEqual(readings.homily_on_lesson("John 7:25-52", 2026)["source"], "from the Breviary")
+        self.assertEqual(readings.homily_on_lesson("John 7:25-52", 2026)["source"], "the Breviary")
 
     def test_every_lesson_from_john_without_a_homily_at_matins_has_one_by_augustine(self):
         for passage in (
@@ -297,20 +297,71 @@ class HomilyTests(SimpleTestCase):
             with self.subTest(passage=passage):
                 self.assertIn("on John", readings.homily_on_lesson(passage, 2026)["source"])
 
-    def test_a_homily_by_augustine_names_its_tractate_and_links_to_it(self):
+    def test_lessons_without_a_homily_at_matins_have_one_on_their_own_gospel(self):
+        for passage, father in (
+            ("Matthew 3:1-12", "St. John Chrysostom"),
+            ("Matthew 13:1-9", "St. John Chrysostom"),
+            ("Matthew 27:57-66", "St. John Chrysostom"),
+            ("Luke 1:46-55", "St. Irenaeus"),
+            ("Luke 4:14-30", "St. Cyril of Alexandria"),
+            ("Luke 23:32-43", "St. Cyril of Alexandria"),
+        ):
+            with self.subTest(passage=passage):
+                homily = readings.homily_on_lesson(passage, 2026)
+                self.assertEqual(homily["father"], father)
+                self.assertTrue(homily["citation"].startswith(passage.split()[0]))
+
+    def test_a_lesson_without_a_homily_on_its_gospel_has_one_on_the_parallel_passage(self):
+        for passage, citation, source in (
+            ("Mark 1:9-11", "the parallel passage, Matthew 3:13-15", "Homily 12 on Matthew"),
+            ("Mark 2:1-12", "the parallel passage, Matthew 9:1-8", "the Breviary"),
+            ("Luke 21:29-33", "the parallel passage, Matthew 24:32-34", "Homily 77 on Matthew"),
+        ):
+            with self.subTest(passage=passage):
+                homily = readings.homily_on_lesson(passage, 2026)
+                self.assertEqual((homily["citation"], homily["source"]), (citation, source))
+        # Mark has homilies of its own in the Breviary.
+        self.assertEqual(readings.homily_on_lesson("Mark 7:31-37", 2026)["citation"], "Mark 7:31-37")
+
+    def test_every_parallel_passage_has_a_homily(self):
+        homilies = readings._breviary_homilies() + readings._load("homilies_of_the_fathers.json")
+        passages = {f"{homily['book']} {homily['passage']}" for homily in homilies}
+        for match in readings._load("gospel_parallels.json"):
+            with self.subTest(**match):
+                self.assertTrue(readings.gospel_spans(f"{match['book']} {match['passage']}")[1])
+                self.assertIn(match["parallel"], passages)
+
+    def test_a_homily_names_the_work_it_is_from_and_links_to_it(self):
         instance = office()
-        for passage, citation, page in (
-            ("John 7:37-52", "On John 7:37-39, from Tractate 32 on John", "iii.xxxiii"),
-            ("John 8:31-36", "On John 8:34-36, from Tractate 41 on John", "iii.xlii"),
+        ccel = "https://www.ccel.org/ccel/schaff/"
+        for passage, father, citation, url in (
+            (
+                "John 7:37-52",
+                "St. Augustine",
+                "On John 7:37-39, from Tractate 32 on John",
+                f"{ccel}npnf107.iii.xxxiii.html",
+            ),
+            # The number printed over the homily, which is not that of its page.
+            (
+                "Matthew 28:1-7",
+                "St. John Chrysostom",
+                "On Matthew 28:1-7, from Homily 89 on Matthew",
+                f"{ccel}npnf110.iii.LXXXV.html",
+            ),
+            (
+                "Luke 22:1-6",
+                "St. Cyril of Alexandria",
+                "On Luke 22:3-6, from Sermon 140 on Luke",
+                "https://www.tertullian.org/fathers/cyril_on_luke_13_sermons_135_145.htm",
+            ),
         ):
             with self.subTest(passage=passage):
                 lines = index.MatinsHomily(instance, Lesson(instance, passage)).json["lines"]
-                self.assertEqual(lines[0]["content"], "A Homily of St. Augustine")
-                self.assertEqual(lines[-1]["content"], citation)
-                self.assertEqual(lines[-1]["source_url"], f"https://www.ccel.org/ccel/schaff/npnf107.{page}.html")
+                self.assertEqual(lines[0]["content"], f"A Homily of {father}")
+                self.assertEqual((lines[-1]["content"], lines[-1]["source_url"]), (citation, url))
 
     def test_every_homily_has_a_gospel_passage(self):
-        for homily in readings._load("matins_homilies.json") + readings._load("augustine_on_john.json"):
+        for homily in readings._load("matins_homilies.json") + readings._load("homilies_of_the_fathers.json"):
             with self.subTest(passage=homily["passage"], father=homily["father"]):
                 self.assertTrue(readings.gospel_spans(f"{homily['book']} {homily['passage']}")[1])
 
@@ -321,10 +372,12 @@ class HomilyTests(SimpleTestCase):
         for reading in breviary:
             with self.subTest(volume=reading["volume"], page=reading["page"]):
                 self.assertIn(reading["volume"], (1, 2, 3, 4))
-        for reading in breviary + readings._load("augustine_on_john.json"):
-            with self.subTest(source=reading.get("volume") or reading["tractate"], page=reading["page"]):
+        for reading in breviary + readings._load("homilies_of_the_fathers.json"):
+            with self.subTest(
+                source=reading.get("source") or reading["volume"], paragraph=reading["paragraphs"][0][:40]
+            ):
                 for paragraph in reading["paragraphs"]:
-                    self.assertRegex(paragraph, r"^[A-Z“(].*[.?!”)]$")
+                    self.assertRegex(paragraph, r"^[A-Z“‘(].*[.?!”’)]$")
                     self.assertNotRegex(paragraph, r"[\[\]<>{}@&~_\ufffd]|  ")
                     self.assertNotRegex(paragraph, self.SCANNING_SLIPS)
 
