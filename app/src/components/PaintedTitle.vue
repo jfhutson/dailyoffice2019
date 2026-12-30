@@ -16,6 +16,7 @@
   >
     <a
       class="painted-title__link"
+      :style="{ shapeOutside: shape }"
       :href="place.link"
       :title="about"
       target="_blank"
@@ -52,6 +53,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { displayState } from '@/helpers/displayPreferences';
+import { initialShape } from '@/helpers/initialShapes';
 import {
   initialPlace,
   initialSize,
@@ -93,6 +95,11 @@ const about = computed(() => {
   return `${name}: ${scene}. ${place.value.source}`;
 });
 const size = computed(() => initialSize(initial.value));
+// Where the text stands beside the picture, it comes in under a letter with a
+// tail. (A letter among flowers has its own file, and is square.)
+const shape = computed(() =>
+  initial.value.file ? null : initialShape('psalms', props.picture)
+);
 const address = computed(
   () =>
     import.meta.env.BASE_URL +
