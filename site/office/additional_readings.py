@@ -4,6 +4,12 @@ data/matins_homilies.json: the homilies on the Gospel read at Matins in the Roma
 translation (1908, public domain), from Divinum Officium's transcription. Only homilies found in the 1908 book are
 here, with the volume and page of its scan. References in brackets have been removed.
 
+data/augustine_on_john.json: excerpts from St. Augustine's Tractates on the Gospel of John, for lessons that have no homily
+in the Breviary, in the translation of John Gibb and James Innes (Nicene and Post-Nicene Fathers, 1888, public domain),
+from ccel.org, with the number of the tractate and the page of its copy there. Each is a continuous passage of
+the translation, with nothing left out between its first sentence and its last. Brackets have been removed, and a few slips
+of the scan corrected.
+
 data/matins_sermons.json: the sermons and other writings of the Fathers read in the second nocturn of Matins, from the
 same book, with how the names of their days start in our calendar, and the feast whose octave they are for, if any.
 
@@ -59,7 +65,8 @@ def _load(name):
 def gospel_spans(passage):
     """The book and the ((chapter, verse), (chapter, verse)) spans of a Gospel citation, or (None, []).
 
-    Reads the forms the lectionaries use: "John 20", "Luke 14:25-15:10", "Luke 2:1-14(15-20)", "Mark 1:1-3, 9-11".
+    Reads the forms the lectionaries use: "John 20", "Luke 14:25-15:10", "Luke 2:1-14(15-20)", "John 14:(1-7)8-17",
+    "Mark 1:1-3, 9-11".
     """
     match = GOSPEL.fullmatch(passage.strip().replace("–", "-"))
     if not match:
@@ -68,6 +75,10 @@ def gospel_spans(passage):
     chapter = None
     for part in re.split(r"[,;()]+", match[2].replace(" ", "")):
         if not part:
+            continue
+        if part.endswith(":"):
+            # The chapter of verses in parentheses: "John 14:(1-7)8-17".
+            chapter = int(part[:-1])
             continue
         span = SPAN.fullmatch(part)
         if not span:
@@ -113,14 +124,34 @@ def breviary_url(reading):
 
 
 def homily_on_lesson(passage, year):
-    """The homily read at Matins with this lesson, or None when it is not from a Gospel or has none.
+    """The homily to read with this lesson, or None when it is not from a Gospel or has none.
+
+    It is the one read with it at Matins or, where the Breviary has none, one from St. Augustine's Tractates on John.
+    """
+    homily = _homily_starting_in(passage, year, "matins_homilies.json")
+    if homily:
+        return {**homily, "source": "from the Breviary", "source_url": breviary_url(homily)}
+    homily = _homily_starting_in(passage, year, "augustine_on_john.json")
+    if homily:
+        source = f"from Tractate {homily['tractate']} on John"
+        return {**homily, "source": source, "source_url": tractate_url(homily)}
+    return None
+
+
+def tractate_url(homily):
+    """Where the tractate that a homily is from can be read."""
+    return f"https://www.ccel.org/ccel/schaff/npnf107.{homily['page']}.html"
+
+
+def _homily_starting_in(passage, year, name):
+    """The homily in a file on a passage that starts in this lesson, or None.
 
     A homily on a passage wholly within the lesson is preferred to one on a passage that only starts in it. Where there
     are several, they take turns by year.
     """
     book, spans = gospel_spans(passage)
     within, starting = [], []
-    for homily in _load("matins_homilies.json") if book else []:
+    for homily in _load(name) if book else []:
         if homily["book"] != book:
             continue
         parts = gospel_spans(f"{book} {homily['passage']}")[1]
@@ -133,7 +164,7 @@ def homily_on_lesson(passage, year):
     if not choices:
         return None
     homily = choices[year % len(choices)]
-    return {**homily, "citation": f"{book} {homily['passage']}", "source_url": breviary_url(homily)}
+    return {**homily, "citation": f"{book} {homily['passage']}"}
 
 
 def breviary_sunday(date):
