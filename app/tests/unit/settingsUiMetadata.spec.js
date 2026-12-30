@@ -97,3 +97,20 @@ it('places alternate Apocrypha readings in Readings and supports discovery', () 
   expect(matchesSettingSearch(setting, 'deuterocanon')).toBe(true);
   expect(matchesSettingSearch(setting, 'alternate')).toBe(true);
 });
+
+it.each(['church fathers', 'homily', 'sermon', 'saints', 'keble', 'oblate'])(
+  'places Additional Readings in Readings and finds it by "%s"',
+  (keyword) => {
+    const setting = createNormalizedApiSetting(
+      {
+        name: 'additional_readings',
+        setting_type: 2,
+        title: 'Additional Readings',
+        options: [],
+      },
+      () => Promise.resolve()
+    );
+    expect(setting.category).toBe('Readings');
+    expect(matchesSettingSearch(setting, keyword)).toBe(true);
+  }
+);

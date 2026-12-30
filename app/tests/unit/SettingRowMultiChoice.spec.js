@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import SettingRow from '@/components/SettingRow.vue';
+import { settingChoices } from '@/helpers/settingsUiMetadata';
 
 const examen = {
   name: 'daily_examen',
@@ -60,6 +61,94 @@ describe('the Daily Examen setting', () => {
       false,
       true,
     ]);
+  });
+});
+
+describe('the Additional Readings setting', () => {
+  const withoutLives = [
+    'off',
+    'homilies',
+    'sermons',
+    'keble',
+    'rule',
+    'homilies-sermons',
+    'homilies-keble',
+    'homilies-rule',
+    'sermons-keble',
+    'sermons-rule',
+    'keble-rule',
+    'homilies-sermons-keble',
+    'homilies-sermons-rule',
+    'homilies-keble-rule',
+    'sermons-keble-rule',
+    'homilies-sermons-keble-rule',
+  ];
+  const values = [
+    ...withoutLives,
+    ...withoutLives.map((value) =>
+      value === 'off' ? 'lives' : `${value}-lives`
+    ),
+  ];
+  const setting = {
+    name: 'additional_readings',
+    title: 'Additional Readings',
+    options: values.map((value) => ({ value, name: value })),
+  };
+
+  it('has a checkbox for each source, in any combination', async () => {
+    const wrapper = row('homilies-rule', { setting });
+    expect(names(wrapper)).toEqual([
+      'homilies',
+      'sermons',
+      'keble',
+      'rule',
+      'lives',
+    ]);
+    expect(boxes(wrapper).map((box) => box.element.checked)).toEqual([
+      true,
+      false,
+      false,
+      true,
+      false,
+    ]);
+    for (const box of boxes(wrapper)) await box.trigger('change');
+    expect(wrapper.emitted('change')).toEqual([
+      ['rule'],
+      ['homilies-sermons-rule'],
+      ['homilies-keble-rule'],
+      ['homilies'],
+      ['homilies-rule-lives'],
+    ]);
+  });
+
+  it('sets the title of a book in italics', () => {
+    const name = 'Poem from the <em>Christian Year</em>';
+    const wrapper = row('keble', {
+      setting: {
+        ...setting,
+        title: name,
+        options: [{ value: 'keble', name }],
+      },
+    });
+    for (const place of ['title', 'value']) {
+      expect(wrapper.get(`.setting-row__${place} em`).text()).toBe(
+        'Christian Year'
+      );
+    }
+    expect(wrapper.get('.setting-option__name em').text()).toBe(
+      'Christian Year'
+    );
+    expect(wrapper.get('[role="group"]').attributes('aria-label')).toBe(
+      'Poem from the Christian Year'
+    );
+  });
+
+  it('can be cleared and filled from any value', () => {
+    for (const value of values) {
+      for (const { next } of settingChoices(setting, value)) {
+        expect(values).toContain(next);
+      }
+    }
   });
 });
 

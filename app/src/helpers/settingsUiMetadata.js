@@ -30,6 +30,10 @@ export const NESTED_SETTINGS = {
     when: 'evening_prayer',
   },
   compline_examen_confession: { within: 'daily_examen', when: 'compline' },
+  matins_sermons_office: { within: 'additional_readings', when: 'sermons' },
+  christian_year_office: { within: 'additional_readings', when: 'keble' },
+  rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
+  saints_lives_office: { within: 'additional_readings', when: 'lives' },
 };
 
 export const SETTINGS_UI_FALLBACK_METADATA = {
@@ -92,6 +96,46 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Readings',
     priority: 35,
     keywords: ['apocrypha', 'alternate', 'deuterocanon', 'first lesson'],
+  },
+  additional_readings: {
+    category: 'Readings',
+    priority: 225,
+    keywords: [
+      'patristic',
+      'church fathers',
+      'homily',
+      'sermon',
+      'saints',
+      'gospel',
+      'matins',
+      'breviary',
+      'keble',
+      'christian year',
+      'poem',
+      'benedict',
+      'oblate',
+      'monastic',
+    ],
+  },
+  matins_sermons_office: {
+    category: 'Readings',
+    priority: 226,
+    keywords: ['sermon', 'church fathers', 'patristic', 'matins', 'breviary'],
+  },
+  christian_year_office: {
+    category: 'Readings',
+    priority: 227,
+    keywords: ['keble', 'christian year', 'poem'],
+  },
+  rule_of_benedict_office: {
+    category: 'Readings',
+    priority: 228,
+    keywords: ['benedict', 'oblate', 'monastic'],
+  },
+  saints_lives_office: {
+    category: 'Readings',
+    priority: 229,
+    keywords: ['saints', 'lives', 'legends', 'biography', 'matins', 'breviary'],
   },
   reading_audio: {
     category: 'Audio',
@@ -337,9 +381,15 @@ export function matchesSettingSearch(setting, query) {
   return buildSettingSearchText(setting).includes(normalizedQuery);
 }
 
+// Every choice from a list, by the name the server gives it ("a-c").
+const everyChoice = (names) =>
+  names
+    .reduce((sets, name) => [...sets, ...sets.map((s) => [...s, name])], [[]])
+    .reduce((all, set) => ({ ...all, [set.join('-') || 'off']: set }), {});
+
 /*
-  Settings shown as a checkbox for each office rather than one choice from a
-  list. The setting still holds a single value; each is listed here with the
+  Settings shown as checkboxes, such as one for each office, rather than one
+  choice from a list. The setting still holds a single value; each is listed here with the
   boxes it checks. The boxes are the options that check just one.
 */
 const MULTI_CHOICE_SETTINGS = {
@@ -349,6 +399,13 @@ const MULTI_CHOICE_SETTINGS = {
     compline: ['compline'],
     both: ['evening_prayer', 'compline'],
   },
+  additional_readings: everyChoice([
+    'homilies',
+    'sermons',
+    'keble',
+    'rule',
+    'lives',
+  ]),
 };
 
 export function isMultiChoice(setting) {

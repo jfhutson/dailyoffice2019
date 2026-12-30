@@ -8,6 +8,7 @@ import re
 import subprocess
 from collections import defaultdict
 from contextvars import ContextVar
+from itertools import groupby
 from urllib.parse import quote
 
 import mailchimp_marketing as MailchimpMarketing
@@ -38,6 +39,15 @@ from churchcal.api.serializer import DaySerializer, CommemorationSerializer
 from churchcal.calculations import get_calendar_date, get_church_year
 from churchcal.models import Commemoration
 from office import audio_builds, response_cache
+from office.additional_readings import (
+    christian_year_poem,
+    homily_on_lesson,
+    readings_at,
+    rule_of_benedict_for,
+    rule_source_url,
+    saints_life_for,
+    sermon_for,
+)
 from office.alternate_readings import alternate_first_lesson, scripture_translation
 from office.audio_builds import AudioNotReady, ensure_generation_allowed, generation_deferred, release_db_connections
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
@@ -1356,6 +1366,148 @@ class EPThirdReading(ReadingModule):
         return None
 
 
+def paragraph_lines(paragraphs):
+    """Lines for the paragraphs of a long reading, with a space between them."""
+    return [Line(text, "reader", extra_space_before=index > 0) for index, text in enumerate(paragraphs)]
+
+
+class MatinsHomily(Module):
+    """The homily read at Matins with the lesson just read, when that lesson is from a Gospel."""
+
+    name = "Homily on the Gospel"
+
+    def __init__(self, office, lesson):
+        super().__init__(office)
+        self.lesson = lesson
+
+    @property
+    def passage(self):
+        lines = self.lesson.json["lines"] or []
+        return next((line["content"] for line in lines if line["line_type"] == "subheading"), "")
+
+    def get_lines(self):
+        homily = homily_on_lesson(self.passage, self.office.date.date.year)
+        if not homily:
+            return None
+        return (
+            [
+                Line(f"A Homily of {homily['father']}", "subheading"),
+                Line(f"A homily of {homily['father']}.", "speaker"),
+            ]
+            + paragraph_lines(homily["paragraphs"])
+            + [Line(f"On {homily['citation']}, from the Breviary", "citation", source_url=homily["source_url"])]
+        )
+
+
+def day_shown(office):
+    """The date, the feast shown at the head of an office, and the names of all that is kept."""
+    date = office.date
+    # The page shows these too: see primary_evening_feast in CalendarCard.vue.
+    evening = isinstance(office, (EveningPrayer, Compline))
+    feast, observances = (date.primary_evening, date.all_evening) if evening else (date.primary, date.all)
+    return date.date, feast.name, [observance.name for observance in observances]
+
+
+class MatinsSermon(Module):
+    """The sermon read at Matins on the feast shown at the head of the office."""
+
+    name = "Sermon for the Day"
+
+    def get_lines(self):
+        sermon = sermon_for(*day_shown(self.office))
+        if not sermon:
+            return None
+        title = "sermon of" if sermon["kind"] == "sermon" else "reading from"
+        note = None
+        if "octave" in sermon:
+            note = f"for the Octave of {sermon['octave']}, the eight days for which the feast was kept"
+        elif "for" in sermon:
+            note = f"the same for {sermon['for']}"
+        return (
+            [Line(f"A {title.capitalize()} {sermon['father']}", "heading")]
+            + ([Line(f"This {sermon['kind']} is {note}.", "rubric")] if note else [])
+            + [Line(f"A {title} {sermon['father']}.", "speaker")]
+            + paragraph_lines(sermon["paragraphs"])
+            + [Line(f"For {sermon['occasion']}, from the Breviary", "citation", source_url=sermon["source_url"])]
+        )
+
+
+class SaintsLife(Module):
+    """The life read at Matins of the saint shown at the head of the office."""
+
+    name = "Life of the Saint"
+
+    def get_lines(self):
+        life = saints_life_for(*day_shown(self.office))
+        if not life:
+            return None
+        return (
+            [Line(life["title"], "heading"), Line(f"{life['title']}.", "speaker")]
+            + paragraph_lines(life["paragraphs"])
+            + [Line("From the Breviary", "citation", source_url=life["source_url"])]
+        )
+
+
+class ChristianYear(Module):
+    """John Keble's poem for the Sunday or holy day kept."""
+
+    name = "Poem from the Christian Year"
+
+    def get_lines(self):
+        poem = christian_year_poem(self.office.date.date, self.office.date.primary.name)
+        if not poem:
+            return None
+        lines = [
+            Line("Poem from the <em>Christian Year</em>", "heading"),
+            Line(poem["day"], "subheading"),
+            Line(poem["epigraph"], "reader"),
+        ]
+        for stanza in poem["stanzas"]:
+            lines.extend(
+                Line(
+                    verse.strip(),
+                    "reader",
+                    indented="indent" if verse.startswith(" ") else False,
+                    extra_space_before=index == 0,
+                )
+                for index, verse in enumerate(stanza)
+            )
+        return lines + [Line("John Keble, The Christian Year", "citation", source_url=poem["source_url"])]
+
+
+class RuleOfBenedict(Module):
+    name = "The Rule of St. Benedict"
+
+    def get_lines(self):
+        lines = [Line("The Rule of St. Benedict", "heading")]
+        for title, portions in groupby(rule_of_benedict_for(self.office.date.date), key=lambda p: p["title"]):
+            lines.append(Line(title, "subheading"))
+            lines.extend(paragraph_lines([text for portion in portions for text in portion["paragraphs"]]))
+            lines.append(Line("Translated by Leonard J. Doyle", "citation", source_url=rule_source_url(title)))
+        return lines
+
+
+def with_additional_readings(office, modules):
+    """Add the readings from outside Scripture that the reader has chosen, if any."""
+    chosen = readings_at(office.settings, office.name.lower().replace(" ", "_"))
+    if "homilies" in chosen:
+        lessons = (MPFirstReading, EPFirstReading, MPSecondReading, EPSecondReading, MPThirdReading, EPThirdReading)
+        modules = [
+            added
+            for module in modules
+            for added in ([module, MatinsHomily(office, module)] if isinstance(module, lessons) else [module])
+        ]
+    if "sermons" in chosen:
+        modules = modules + [MatinsSermon(office)]
+    if "lives" in chosen:
+        modules = modules + [SaintsLife(office)]
+    if "rule" in chosen:
+        modules = modules + [RuleOfBenedict(office)]
+    if "keble" in chosen:
+        modules = modules + [ChristianYear(office)]
+    return modules
+
+
 class Creed(Module):
     name = "The Apostle's Creed"
 
@@ -1874,12 +2026,16 @@ class MorningPrayer(Office):
         ]
         # When used here, the Litany concludes the Office (BCP 2019, pp. 24/50).
         if litany.show_great_litany:
-            return modules
-        return modules + [
-            Intercessions(self),
-            FinalPrayers(self),
-            Dismissal(self),
-        ]
+            return with_additional_readings(self, modules)
+        return with_additional_readings(
+            self,
+            modules
+            + [
+                Intercessions(self),
+                FinalPrayers(self),
+                Dismissal(self),
+            ],
+        )
 
 
 class FamilyRubricSection(Module):
@@ -2494,12 +2650,16 @@ class EveningPrayer(Office):
         ]
         # When used here, the Litany concludes the Office (BCP 2019, pp. 24/50).
         if litany.show_great_litany:
-            return modules
-        return modules + [
-            Intercessions(self),
-            FinalPrayers(self),
-            Dismissal(self),
-        ]
+            return with_additional_readings(self, modules)
+        return with_additional_readings(
+            self,
+            modules
+            + [
+                Intercessions(self),
+                FinalPrayers(self),
+                Dismissal(self),
+            ],
+        )
 
 
 class MiddayInvitatory(Module):
@@ -2722,7 +2882,7 @@ class MiddayPrayer(Office):
     name = "Midday Prayer"
 
     def get_modules(self):
-        return [
+        modules = [
             MiddayInvitatory(self),
             MiddayPsalms(self),
             MiddayScripture(self),
@@ -2730,6 +2890,7 @@ class MiddayPrayer(Office):
             MiddayAdditonalCollects(self),
             MiddayConclusion(self),
         ]
+        return with_additional_readings(self, modules)
 
 
 class ComplineOpeningSentence(Module):
@@ -3077,7 +3238,7 @@ class Compline(Office):
     name = "Compline"
 
     def get_modules(self):
-        return [
+        modules = [
             ComplineOpeningSentence(self),
             *examen_and_confession(self, "compline", ComplineConfession(self)),
             ComplineInvitatory(self),
@@ -3087,6 +3248,7 @@ class Compline(Office):
             ComplineCanticle(self),
             ComplineConclusion(self),
         ]
+        return with_additional_readings(self, modules)
 
 
 class Readings(Module):
@@ -4836,6 +4998,46 @@ SETTING_UI_METADATA = {
         "ui_category": "Readings",
         "ui_priority": 35,
         "ui_keywords": ["apocrypha", "alternate", "deuterocanon", "first lesson"],
+    },
+    "additional_readings": {
+        "ui_category": "Readings",
+        "ui_priority": 225,
+        "ui_keywords": [
+            "patristic",
+            "church fathers",
+            "homily",
+            "sermon",
+            "saints",
+            "gospel",
+            "matins",
+            "breviary",
+            "keble",
+            "christian year",
+            "poem",
+            "benedict",
+            "oblate",
+            "monastic",
+        ],
+    },
+    "matins_sermons_office": {
+        "ui_category": "Readings",
+        "ui_priority": 226,
+        "ui_keywords": ["sermon", "church fathers", "patristic", "matins", "breviary"],
+    },
+    "christian_year_office": {
+        "ui_category": "Readings",
+        "ui_priority": 227,
+        "ui_keywords": ["keble", "christian year", "poem"],
+    },
+    "rule_of_benedict_office": {
+        "ui_category": "Readings",
+        "ui_priority": 228,
+        "ui_keywords": ["benedict", "oblate", "monastic"],
+    },
+    "saints_lives_office": {
+        "ui_category": "Readings",
+        "ui_priority": 229,
+        "ui_keywords": ["saints", "lives", "legends", "biography", "matins", "breviary"],
     },
     "reading_audio": {
         "ui_category": "Audio",
