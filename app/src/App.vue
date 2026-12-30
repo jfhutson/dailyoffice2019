@@ -214,6 +214,11 @@ export default {
     onAudioVisibilityEvent(event) {
       const payload = event.detail || {};
       this.audioBarHeight = payload.visible ? Number(payload.height) || 0 : 0;
+      // For anything else fixed along the bottom (the office's contents button).
+      document.documentElement.style.setProperty(
+        '--audio-bar-height',
+        `${this.audioBarHeight}px`
+      );
     },
   },
 };

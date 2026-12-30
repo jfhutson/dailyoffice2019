@@ -372,7 +372,7 @@ export async function setRubricStyle(style) {
   await save('rubricStyle', style);
 }
 
-/** The list of an office's sections beside the text on wide screens. */
+/** The list of an office's sections: in the margin, or behind a button. */
 export async function setShowContents(show) {
   displayState.showContents = Boolean(show);
   await DynamicStorage.setItem(

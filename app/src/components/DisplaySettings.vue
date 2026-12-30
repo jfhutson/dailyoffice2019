@@ -76,14 +76,15 @@
 
     <section class="display-row display-row--inline">
       <div class="display-row__copy">
-        <h3 class="display-row__label">Contents in the margin</h3>
+        <h3 class="display-row__label">Office contents</h3>
         <p class="display-row__hint">
-          On wide screens, a list of the office’s sections beside the text.
+          A list of the office’s sections: beside the text on wide screens,
+          behind a small button on phones.
         </p>
       </div>
       <UiSwitch
         :model-value="state.showContents"
-        label="Show contents in the margin"
+        label="Show office contents"
         @update:model-value="setShowContents"
       />
     </section>
