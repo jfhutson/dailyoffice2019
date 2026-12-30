@@ -7,9 +7,11 @@
         >&nbsp;*</template
       ></template
     >
-    <template v-else>{{
-      line.content.replace(' *', '*').replace('*', '&nbsp;*')
-    }}</template>
+    <template v-else
+      ><slot>{{
+        line.content.replace(' *', '*').replace('*', '&nbsp;*')
+      }}</slot></template
+    >
   </p>
   <p
     v-if="line.extra_space_before"
@@ -17,7 +19,7 @@
     :class="indentClass"
   >
     <sup v-if="line.preface">{{ line.preface }}</sup>
-    {{ line.content.replace(' *', '*').replace('*', '&nbsp;*') }}
+    <slot>{{ line.content.replace(' *', '*').replace('*', '&nbsp;*') }}</slot>
   </p>
 </template>
 

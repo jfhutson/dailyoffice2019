@@ -8,7 +8,9 @@
     </div>
     <div class="column right">
       <p>
-        <strong>{{ line.content }}</strong>
+        <strong
+          ><slot>{{ line.content }}</slot></strong
+        >
       </p>
     </div>
   </div>

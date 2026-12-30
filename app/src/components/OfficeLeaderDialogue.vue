@@ -7,7 +7,9 @@
     </div>
     <div class="column right">
       <span :data-line-id="line.id"></span>
-      <p>{{ line.content }}</p>
+      <p>
+        <slot>{{ line.content }}</slot>
+      </p>
     </div>
   </div>
 </template>

@@ -6,7 +6,7 @@ import { nextTick } from 'vue';
 
 import OfficeLines from '@/components/OfficeLines.vue';
 import { COMMENTARY_NOTES, WORKS } from '@/data/commentaryNotes';
-import { notesForModules } from '@/helpers/commentaryNotes';
+import { notesForModules, phrasesOf } from '@/helpers/commentaryNotes';
 import { displayState } from '@/helpers/displayPreferences';
 import { noteOffsets, noteWidth } from '@/helpers/noteMargin';
 
@@ -55,6 +55,35 @@ describe('commentary notes', () => {
     ).toEqual([{ 1: 'the-grace' }, {}]);
   });
 
+  it('gives each phrase of a text a note at its place, in both languages', () => {
+    const office = (...texts) => {
+      const lines = texts.map((text) => line(text));
+      const [notes] = notesForModules([{ name: 'Confession', lines }]);
+      return Object.entries(phrasesOf(lines, notes)).map(([i, phrases]) =>
+        phrases.map((p) => [p.number, texts[i].slice(0, p.at)])
+      );
+    };
+    expect(
+      office(
+        'Almighty and most merciful Father,',
+        'we have erred and strayed from your ways like lost sheep.',
+        'We have followed too much the devices and desires',
+        'of our own hearts.'
+      ).slice(0, 2)
+    ).toEqual([
+      [[1, 'Almighty and most merciful Father,']],
+      [[2, 'we have erred and strayed from your ways like lost sheep.']],
+    ]);
+    // Several in one line; one that the office lacks goes with the one before.
+    const prayer =
+      'Almighty and everlasting God, who alone workest great marvels: Send down upon our clergy and the congregations committed to their charge the life-giving Spirit of thy grace, shower them with the continual dew of thy blessing; through Jesus Christ our Lord.';
+    const [places] = office(prayer);
+    expect(places.map(([number]) => number)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(places[2][1]).toMatch(/Spirit of thy grace,$/);
+    expect(places[3][1]).toBe(places[2][1]);
+    expect(places[5][1]).toBe(prayer);
+  });
+
   it('has complete notes', () => {
     expect(new Set(COMMENTARY_NOTES.map((n) => n.id)).size).toBe(
       COMMENTARY_NOTES.length
@@ -66,8 +95,11 @@ describe('commentary notes', () => {
       for (const { work } of quoted) {
         expect(WORKS[work], `${note.id}: ${work}`).toBeTruthy();
       }
-      for (const [words, verses] of note.texts.flatMap((t) => t.parts)) {
+      for (const [words, verses, where] of note.texts.flatMap((t) => t.parts)) {
         expect(words, note.id).toBeTruthy();
+        for (const text of where || []) {
+          expect(text, note.id).toMatch(/^[a-z]+( [a-z]+)*$/);
+        }
         // "Ps 51:15; 63:5; 1 John 2:1-2", "Ps 32; 51", "Jude 24-25"
         if (verses) {
           expect(verses, note.id).toMatch(
@@ -94,9 +126,10 @@ describe('the place of a note', () => {
       noteOffsets([
         { top: 0, height: 100 },
         { top: 50, height: 100 },
+        { top: 130, height: 50, space: 5 },
         { top: 400, height: 50 },
       ])
-    ).toEqual([0, 70, 0]);
+    ).toEqual([0, 70, 95, 0]);
   });
 });
 
@@ -126,13 +159,37 @@ describe('notes in the office', () => {
     expect(wrapper.find('aside').exists()).toBe(false);
     await button.trigger('click');
     expect(button.attributes('aria-expanded')).toBe('true');
-    const [text, references] = wrapper.findAll('aside details');
+    const text = wrapper.get('aside details');
     expect(text.get('summary').text()).toBe('1662 text');
     expect(text.text()).toContain('O Lord, open thou our lips.');
-    expect(references.get('summary').text()).toBe('Scripture references');
-    expect(references.text()).toContain('Ps 51:15; 63:5; Ezek 29:21');
     await button.trigger('click');
     expect(wrapper.find('aside').exists()).toBe(false);
+  });
+
+  it('opens the note on a phrase from its number', async () => {
+    wrapper = mount(OfficeLines, {
+      props: {
+        modules: [
+          module(
+            'Confession',
+            line('Almighty and most merciful Father,'),
+            line('we have erred and strayed from your ways like lost sheep.')
+          ),
+        ],
+        commentary: true,
+      },
+    });
+    await nextTick();
+    const number = wrapper.get('#note-confession-1');
+    expect(number.element.closest('p').textContent).toContain(
+      'Almighty and most merciful Father,'
+    );
+    expect(wrapper.find('.phrase-note__body').exists()).toBe(false);
+    await number.trigger('click');
+    expect(number.attributes('aria-expanded')).toBe('true');
+    const note = wrapper.get('.phrase-note__body').text();
+    expect(note).toContain('Almighty and most merciful Father;');
+    expect(note).toContain('Ps 86:5; Is 63:16; Luke 6:36');
   });
 
   it('shows none in the book view, or when they are off', async () => {

@@ -1,5 +1,5 @@
 <template>
-  <div class="note-title">{{ note.title }}</div>
+  <div v-if="!untitled" class="note-title">{{ note.title }}</div>
   <div v-for="quote in note.quotes" :key="quote.text" class="note-quote">
     “{{ quote.text }}”
     <OfficeNoteWork :work="quote.work" />
@@ -13,7 +13,7 @@
       </div>
     </details>
     <details
-      v-if="references(text).length"
+      v-if="references(text).length && !hasPhrases(text)"
       class="note-more"
       @toggle="$emit('resize')"
     >
@@ -33,10 +33,13 @@
 
 <script setup>
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
+import { hasPhrases } from '@/helpers/commentaryNotes';
 
 defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
+  // When the title stands elsewhere
+  untitled: { type: Boolean, default: false },
 });
 defineEmits(['resize']);
 

@@ -18,7 +18,12 @@
         width: `${place.width}px`,
       }"
     >
-      <OfficeNoteText :note="note" @resize="arrange" />
+      <!-- Folded where the notes on its phrases need the room -->
+      <details v-if="note.texts.some(hasPhrases)" @toggle="arrange">
+        <summary class="office-note__title">{{ note.title }}</summary>
+        <OfficeNoteText :note="note" untitled @resize="arrange" />
+      </details>
+      <OfficeNoteText v-else :note="note" @resize="arrange" />
     </aside>
     <template v-else>
       <button
@@ -46,6 +51,7 @@
 <script setup>
 import { ref, useId } from 'vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
+import { hasPhrases } from '@/helpers/commentaryNotes';
 import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 
 defineProps({
@@ -80,6 +86,20 @@ const { anchor, place, gap } = useNoteMargin();
   position: absolute;
   padding-left: var(--space-3);
   border-left: 1px solid var(--rule-strong);
+}
+
+.office-note__title {
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-caps);
+  cursor: pointer;
+}
+
+.office-note__title:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--focus-ring);
 }
 
 /* A long text or list scrolls, so that the notes below stay by their texts. */

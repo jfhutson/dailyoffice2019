@@ -7,9 +7,11 @@
         >&nbsp;*</template
       ></strong
     >
-    <strong v-else>{{
-      line.content.replace(' *', '*').replace('*', '&nbsp;*')
-    }}</strong>
+    <strong v-else
+      ><slot>{{
+        line.content.replace(' *', '*').replace('*', '&nbsp;*')
+      }}</slot></strong
+    >
   </p>
 </template>
 

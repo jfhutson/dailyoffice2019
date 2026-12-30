@@ -19,18 +19,47 @@
       <OfficeLeader
         v-if="line.line_type === 'leader' || line.line_type === 'reader'"
         :line="line"
-      />
+        ><OfficePhraseMarks
+          v-if="phrases[moduleIndex]?.[index]"
+          :text="line.content"
+          :phrases="phrases[moduleIndex][index]"
+          :open="open"
+          @toggle="toggle"
+      /></OfficeLeader>
       <OfficeLeaderDialogue
         v-if="line.line_type === 'leader_dialogue'"
         :line="line"
-      />
-      <OfficeCongregation
-        v-if="line.line_type === 'congregation'"
-        :line="line"
-      />
+        ><OfficePhraseMarks
+          v-if="phrases[moduleIndex]?.[index]"
+          :text="line.content"
+          :phrases="phrases[moduleIndex][index]"
+          :open="open"
+          @toggle="toggle"
+      /></OfficeLeaderDialogue>
+      <OfficeCongregation v-if="line.line_type === 'congregation'" :line="line"
+        ><OfficePhraseMarks
+          v-if="phrases[moduleIndex]?.[index]"
+          :text="line.content"
+          :phrases="phrases[moduleIndex][index]"
+          :open="open"
+          @toggle="toggle"
+      /></OfficeCongregation>
       <OfficeCongregationDialogue
         v-if="line.line_type === 'congregation_dialogue'"
         :line="line"
+        ><OfficePhraseMarks
+          v-if="phrases[moduleIndex]?.[index]"
+          :text="line.content"
+          :phrases="phrases[moduleIndex][index]"
+          :open="open"
+          @toggle="toggle"
+      /></OfficeCongregationDialogue>
+      <OfficePhraseNote
+        v-for="phrase in phrases[moduleIndex]?.[index] || []"
+        :key="phrase.id"
+        :phrase="phrase"
+        :open="open.has(phrase.id)"
+        @toggle="toggle(phrase.id)"
       />
       <OfficeRubric v-if="line.line_type === 'rubric'" :line="line" />
       <OfficeSpacer v-if="line.line_type === 'spacer'" />
@@ -39,7 +68,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, reactive } from 'vue';
 import OfficeCitation from '@/components/OfficeCitation.vue';
 import OfficeCongregation from '@/components/OfficeCongregation.vue';
 import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
@@ -48,10 +77,12 @@ import OfficeHeading from '@/components/OfficeHeading.vue';
 import OfficeLeader from '@/components/OfficeLeader.vue';
 import OfficeLeaderDialogue from '@/components/OfficeLeaderDialogue.vue';
 import OfficeNote from '@/components/OfficeNote.vue';
+import OfficePhraseMarks from '@/components/OfficePhraseMarks.vue';
+import OfficePhraseNote from '@/components/OfficePhraseNote.vue';
 import OfficeRubric from '@/components/OfficeRubric.vue';
 import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
-import { notesForModules } from '@/helpers/commentaryNotes';
+import { notesForModules, phrasesOf } from '@/helpers/commentaryNotes';
 import { displayState } from '@/helpers/displayPreferences';
 
 /*
@@ -78,4 +109,13 @@ const notes = computed(() =>
     ? notesForModules(shownModules.value)
     : []
 );
+const phrases = computed(() =>
+  notes.value.map((found, index) =>
+    phrasesOf(shownModules.value[index].lines, found)
+  )
+);
+
+// The ids of the phrases whose notes are open
+const open = reactive(new Set());
+const toggle = (id) => (open.has(id) ? open.delete(id) : open.add(id));
 </script>

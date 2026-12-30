@@ -19,12 +19,15 @@ export function noteWidth(textRight, windowWidth) {
   return width < MIN_WIDTH ? 0 : Math.min(width, MAX_WIDTH);
 }
 
-/** How far to move each note down, from [{ top, height }] in page order. */
+/**
+ * How far to move each note down, from [{ top, height, space }] in page order;
+ * `space` is the least distance from the note above.
+ */
 export function noteOffsets(notes) {
   let free = -Infinity;
-  return notes.map(({ top, height }) => {
-    const place = Math.max(top, free);
-    free = place + height + BETWEEN;
+  return notes.map(({ top, height, space = BETWEEN }) => {
+    const place = Math.max(top, free + space);
+    free = place + height;
     return place - top;
   });
 }
@@ -48,25 +51,33 @@ export async function arrange() {
   const beside = notes.filter(
     ({ anchor, place }) => place.width && anchor.isConnected
   );
+  const tops = beside.map(
+    ({ anchor, target }) => (target?.() || anchor).getBoundingClientRect().top
+  );
   const offsets = noteOffsets(
-    beside.map(({ anchor }) => ({
-      top: anchor.getBoundingClientRect().top,
+    beside.map(({ anchor, space }, index) => ({
+      top: tops[index],
       height: anchor.firstElementChild?.offsetHeight || 0,
+      space,
     }))
   );
-  beside.forEach(({ place }, index) => {
-    place.offset = offsets[index];
+  beside.forEach(({ anchor, place }, index) => {
+    place.offset =
+      tops[index] + offsets[index] - anchor.getBoundingClientRect().top;
   });
 }
 
-/** For a note's component: `anchor` goes on its root element. */
-export function useNoteMargin() {
+/**
+ * For a note's component: `anchor` goes on its root element. The note stands
+ * level with the element that `target` returns, or else with its anchor.
+ */
+export function useNoteMargin({ target, space } = {}) {
   const anchor = ref(null);
   const place = reactive({ width: 0, offset: 0 });
   let note = null;
 
   onMounted(() => {
-    note = { anchor: anchor.value, place };
+    note = { anchor: anchor.value, place, target, space };
     shown.add(note);
     if (!observer && typeof window.ResizeObserver !== 'undefined') {
       // The page's height changes with the text size and typeface.
