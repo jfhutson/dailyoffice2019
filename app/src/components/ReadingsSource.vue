@@ -4,21 +4,31 @@
     <div v-if="day">{{ day }}</div>
     <div
       v-for="other in others"
-      :key="other"
+      :key="other.text"
       class="readings-lectionary__other"
     >
-      {{ other }}
+      <ReadingSource
+        v-if="tooltips && other.rule"
+        :title="other.text"
+        :source="other.rule"
+      />
+      <template v-else>{{ other.text }}</template>
     </div>
   </div>
 </template>
 
 <script setup>
+import ReadingSource from '@/components/ReadingSource.vue';
+
 // Where a service's readings come from (serviceSource in
 // helpers/readingSources.js), at the head of the Readings page and its book.
 defineProps({
   lectionary: { type: String, default: '' },
   day: { type: String, default: '' },
   others: { type: Array, default: () => [] },
+  // Whether a reading of another year explains itself, on hover or a tap. Not
+  // in the book view, where a tap turns the page.
+  tooltips: { type: Boolean, default: false },
 });
 </script>
 

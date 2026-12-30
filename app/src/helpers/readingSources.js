@@ -64,20 +64,25 @@ export function sourced(lines, source) {
 }
 
 const NAMES = [OFFICE_2019, EUCHARIST_2019];
+// Why the 1979 lectionary's Evening Prayer has a lesson of the other year.
+export const OTHER_YEAR_RULE =
+  'The 1979 lectionary gives three lessons a day in each year, but Morning and Evening Prayer with two lessons each need four. So Evening Prayer takes its first lesson, from the Old Testament, from the other year (1979 Prayer Book, p. 934).';
+const OTHER_YEAR_NOTE = / \(at Evening Prayer .*\)$/;
 
 /*
   The sources of a service of the Readings page, for its head: the lectionary,
   the year and day that its lessons are of, and the readings that are of
-  others ("The First Lesson: Year Two", as Evening Prayer has by the 1979).
+  others ("The First Lesson: Year Two", as Evening Prayer has by the 1979),
+  each with the rule for it, if there is one.
 */
 export function serviceSource(service, psalmCycle) {
   const shown = (service?.readings || [])
     .map(({ full }) => full)
     .filter(({ cycle }) => !cycle || String(cycle) === String(psalmCycle))
-    // The note on a lesson of the other year: "(at Evening Prayer ...)".
     .map((format) => ({
       name: format.name,
-      source: (format.source || '').replace(/ \(at .*\)$/, ''),
+      source: (format.source || '').replace(OTHER_YEAR_NOTE, ''),
+      rule: OTHER_YEAR_NOTE.test(format.source || '') ? OTHER_YEAR_RULE : '',
     }))
     .filter(({ source }) => source);
   // The last lesson is always of the day's own year.
@@ -92,14 +97,18 @@ export function serviceSource(service, psalmCycle) {
   const ofDay = day.match(/(?:^|: )([^:]*)$/)?.[1];
   const others = shown
     .filter(({ source }) => source !== main)
-    .map(({ name, source }) => {
+    .map(({ name, source, rule }) => {
       const own = within(source);
       // The day is the same, so only the year or table is said.
       const short =
         ofDay && own.endsWith(`: ${ofDay}`)
           ? own.slice(0, -ofDay.length - 2)
           : own;
-      return `${name}: ${short}`;
-    });
-  return { lectionary, day, others: [...new Set(others)] };
+      return { text: `${name}: ${short}`, rule };
+    })
+    .filter(
+      ({ text }, index, list) =>
+        list.findIndex((other) => other.text === text) === index
+    );
+  return { lectionary, day, others };
 }

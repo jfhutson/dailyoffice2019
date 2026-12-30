@@ -15,7 +15,8 @@ import {
   withLiveReadingSources,
   withLiveSources,
 } from '@/helpers/liveSourcesFallback';
-import { serviceSource } from '@/helpers/readingSources';
+import ReadingsSource from '@/components/ReadingsSource.vue';
+import { OTHER_YEAR_RULE, serviceSource } from '@/helpers/readingSources';
 import { withReadingsLectionary } from '@/helpers/readingsLectionaryFallback';
 
 const NAME = '1979 Daily Office Lectionary';
@@ -249,8 +250,26 @@ describe('the head of the Readings page', () => {
     expect(serviceSource(evening, '30')).toEqual({
       lectionary: NAME,
       day: 'Year One: December 29',
-      others: ['The First Lesson: Year Two'],
+      others: [{ text: 'The First Lesson: Year Two', rule: OTHER_YEAR_RULE }],
     });
+  });
+
+  it('explains the lesson of the other year, but not in the book', async () => {
+    const props = {
+      lectionary: NAME,
+      others: [
+        { text: 'The First Lesson: Year Two', rule: 'Because' },
+        { text: 'The Psalms: Proper Psalms', rule: '' },
+      ],
+    };
+    const head = mount(ReadingsSource, { props: { ...props, tooltips: true } });
+    expect(head.findAll('button')).toHaveLength(1);
+    await head.get('button').trigger('click');
+    expect(head.get('[role=tooltip]').text()).toBe('Because');
+    head.unmount();
+    const book = mount(ReadingsSource, { props });
+    expect(book.find('button').exists()).toBe(false);
+    expect(book.text()).toContain('The First Lesson: Year Two');
   });
 
   it('names the 2019 lectionary, and the cycle of psalms shown', () => {
@@ -267,10 +286,10 @@ describe('the head of the Readings page', () => {
     expect(serviceSource(daily, '60')).toEqual({
       lectionary: own,
       day: '',
-      others: [`The Psalm: ${sixty}`],
+      others: [{ text: `The Psalm: ${sixty}`, rule: '' }],
     });
     expect(serviceSource(daily, '30').others).toEqual([
-      `The Psalms: ${thirty}`,
+      { text: `The Psalms: ${thirty}`, rule: '' },
     ]);
   });
 

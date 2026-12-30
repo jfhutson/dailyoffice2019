@@ -1,5 +1,6 @@
 <!--
-  A heading that tells where its reading comes from: on hover, on keyboard
+  A heading that tells where its reading comes from (or a line at the head of
+  the Readings page that tells the rule for it): on hover, on keyboard
   focus, and on a tap (see helpers/readingSources.js). Goes inside the heading.
 -->
 <template>
