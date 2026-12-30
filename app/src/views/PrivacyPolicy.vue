@@ -109,11 +109,11 @@
           Signing in with Google is optional. If you do, the Application stores
           the name, email address, and profile picture address of your Google
           account, your settings for the Application, and the list you keep in
-          My intercessions, with its names, notes, and answers, so that your
-          other devices can use them. These describe how and for whom you pray,
-          and so may indicate your religious practice. They are stored with
-          Google Firebase, are used only to sync your devices, and are not used
-          for marketing.
+          My intercessions, with its headings, prayers, and answers, so that
+          your other devices can use them. These describe how and for whom you
+          pray, and so may indicate your religious practice. They are stored
+          with Google Firebase, are used only to sync your devices, and are not
+          used for marketing.
         </p>
         <p>
           Signing out stops syncing on that device. To delete your account and

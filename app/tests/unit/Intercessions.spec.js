@@ -614,7 +614,7 @@ describe('in the office', () => {
     expect(wrapper.text()).not.toContain('My intercessions');
   });
 
-  it('shows names and notes with no boxes to tick', () => {
+  it('shows headings and prayers with no boxes to tick', () => {
     addIntercession({ name: 'Mom', note: 'her surgery' });
     const wrapper = mountWith(MyIntercessions, { date: new Date() });
     expect(wrapper.text()).toContain('Mom');
@@ -622,11 +622,24 @@ describe('in the office', () => {
     expect(wrapper.find('input').exists()).toBe(false);
   });
 
-  it('is set as the office is, with a subheading and a rubric', () => {
-    addIntercession({ name: 'Mom' });
+  it('is set as the collects are, under a heading, with a rubric', () => {
+    addIntercession({ name: 'Mom', note: 'Heal her, O Lord. Amen.' });
+    addIntercession({ name: 'Our parish' });
     const wrapper = mountWith(MyIntercessions, { date: MONDAY });
-    expect(wrapper.get('h4.subheading').text()).toBe('My intercessions');
+    expect(
+      wrapper
+        .findAll('h2, h4.subheading, p')
+        .map((el) => [el.element.tagName, el.text()])
+    ).toEqual([
+      ['H2', 'My intercessions'],
+      ['H4', 'Mom'],
+      ['P', 'Heal her, O Lord.'],
+      ['P', 'Amen.'],
+      ['H4', 'Our parish'],
+      ['P', 'Edit my list'],
+    ]);
     expect(wrapper.get('p.rubric').text()).toBe('Edit my list');
+    expect(wrapper.get('strong').text()).toBe('Amen.');
   });
 
   it('invites starting a list when there is none, and hides when turned off', async () => {

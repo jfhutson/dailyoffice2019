@@ -1607,7 +1607,13 @@ describe('my intercessions in the e-book', () => {
     ],
   };
   const LIST = [
-    { id: 'a', name: 'Anna', note: 'Healing', days: [], offices: [] },
+    {
+      id: 'a',
+      name: 'Anna',
+      note: 'Healing for her. Amen.',
+      days: [],
+      offices: [],
+    },
     // Mondays only (21 December 2026 is a Monday).
     { id: 'b', name: 'Benedict', note: '', days: [1], offices: [] },
     { id: 'c', name: 'Clare', note: '', days: [2], offices: [] },
@@ -1627,12 +1633,12 @@ describe('my intercessions in the e-book', () => {
     const page = officePage(monday, PRAYERS, 'en', { intercessions: LIST });
     const doc = parseXhtml(page.xhtml);
     const section = doc.querySelector('section.my-intercessions');
-    expect(section.querySelector('h3').textContent).toBe('My intercessions');
-    const names = [...section.querySelectorAll('.name')].map(
-      (n) => n.textContent
-    );
+    expect(section.querySelector('h2').textContent).toBe('My intercessions');
+    const names = [...section.querySelectorAll('h3')].map((n) => n.textContent);
     expect(names).toEqual(['Anna', 'Benedict']);
-    expect(section.querySelector('.note').textContent).toBe('Healing');
+    expect(
+      [...section.querySelectorAll('h3 + p, p + p')].map((p) => p.textContent)
+    ).toEqual(['Healing for her.', 'Amen.']);
     // Right after the rubric, before the office's own prayers go on.
     expect(section.previousElementSibling.textContent).toMatch(
       /^The Officiant may invite/
@@ -1648,7 +1654,7 @@ describe('my intercessions in the e-book', () => {
           officePage({ ...monday, date }, PRAYERS, 'en', options).xhtml
         ).querySelectorAll('.my-intercessions'),
       ].map((box) =>
-        [...box.querySelectorAll('h3, p')].map((child) => child.textContent)
+        [...box.querySelectorAll('h2, h3, p')].map((child) => child.textContent)
       );
     const both = boxes(monday.date, { intercessions: LIST, cycles });
     expect(both.map(([title]) => title)).toEqual([
@@ -1681,7 +1687,7 @@ describe('my intercessions in the e-book', () => {
       { intercessions: LIST }
     );
     const names = [
-      ...parseXhtml(page.xhtml).querySelectorAll('.my-intercessions .name'),
+      ...parseXhtml(page.xhtml).querySelectorAll('.my-intercessions h3'),
     ].map((n) => n.textContent);
     expect(names).toEqual(['Anna', 'Benedict', 'Dunstan']);
   });

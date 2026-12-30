@@ -94,20 +94,20 @@
         {{ editingId ? 'Edit' : 'Add someone to pray for' }}
       </h2>
       <form class="stack intercession-form" @submit.prevent="submit">
-        <UiField label="Name" for-id="intercession-name">
+        <UiField label="Heading" for-id="intercession-name">
           <UiInput
             id="intercession-name"
             v-model="form.name"
             placeholder="Mom, our parish, a friend looking for work"
           />
         </UiField>
-        <UiField label="Note" for-id="intercession-note" optional>
+        <UiField label="Prayer" for-id="intercession-note" optional>
           <UiInput
             id="intercession-note"
             v-model="form.note"
             multiline
             :rows="2"
-            placeholder="What to pray for"
+            placeholder="What to pray for, or the words of a prayer"
           />
         </UiField>
         <UiField label="Answer" for-id="intercession-answer" optional>
@@ -215,7 +215,7 @@
         <span v-if="active.length" class="count">{{ active.length }}</span>
       </h2>
       <p v-if="!active.length" class="intercessions-none">
-        No one yet. Add a name above.
+        No one yet. Add a heading above.
       </p>
       <ol v-else class="intercession-list">
         <li

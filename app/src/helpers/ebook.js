@@ -1122,31 +1122,32 @@ function appendCycle(doc, body, { title, bidding, prayer }) {
   // The title stays on one page with the bidding.
   const start = el(doc, 'div', { className: 'start' });
   start.append(el(doc, 'h3', { text: title }), el(doc, 'p', { text: bidding }));
-  // The Amen is said by all, on a line of its own, as after a collect.
-  const amen = /\s*Amen\.$/;
-  section.append(start, el(doc, 'p', { text: prayer.replace(amen, '') }));
-  if (amen.test(prayer)) {
-    const p = el(doc, 'p', { className: 'congregation' });
-    p.append(el(doc, 'strong', { text: 'Amen.' }));
-    section.append(p);
-  }
+  section.append(start, ...prayerNodes(doc, prayer));
   body.append(section);
 }
 
-// The reader's own intercessions, as MyIntercessions.vue shows them.
+// A prayer, its Amen said by all, on a line of its own, as after a collect.
+function prayerNodes(doc, prayer) {
+  const amen = /\s*\bAmen\.?$/;
+  const words = prayer.replace(amen, '');
+  const nodes = words ? [el(doc, 'p', { text: words })] : [];
+  if (amen.test(prayer)) {
+    const p = el(doc, 'p', { className: 'congregation' });
+    p.append(el(doc, 'strong', { text: 'Amen.' }));
+    nodes.push(p);
+  }
+  return nodes;
+}
+
+// The reader's own intercessions, set as the collects are, as
+// MyIntercessions.vue shows them.
 function appendMyIntercessions(doc, body, items) {
   const section = el(doc, 'section', { className: 'my-intercessions' });
-  section.append(el(doc, 'h3', { text: 'My intercessions' }));
-  const list = el(doc, 'ul');
-  for (const item of items) {
-    const li = el(doc, 'li');
-    li.append(el(doc, 'span', { className: 'name', text: item.name }));
-    if (item.note) {
-      li.append(el(doc, 'span', { className: 'note', text: item.note }));
-    }
-    list.append(li);
+  section.append(el(doc, 'h2', { text: 'My intercessions' }));
+  for (const { name, note } of items) {
+    section.append(el(doc, 'h3', { text: name }));
+    if (note) section.append(...prayerNodes(doc, note));
   }
-  section.append(list);
   body.append(section);
 }
 
@@ -1663,10 +1664,7 @@ span.cross.leading { margin: 0 0.15em 0 0; }
 p.saint-name { font-variant: small-caps; letter-spacing: 0.05em; margin: 0.2em 0 0; }
 p.saint-note { font-size: 0.85em; margin: 0.2em 1em 0; }
 p.saint-life { font-size: 0.9em; font-style: italic; margin: 0.2em 1em 0; }
-.my-intercessions ul { list-style-type: none; margin: 0; padding: 0; }
-.my-intercessions li { margin: 0 0 0.3em; }
-.my-intercessions .start, .my-intercessions li { page-break-inside: avoid; }
-.my-intercessions .note { display: block; padding-left: 1em; font-size: 0.92em; font-style: italic; }
+.my-intercessions .start { page-break-inside: avoid; }
 .prayer-sections { list-style-type: none; margin: 0 0 1.5em; padding: 0; }
 .prayer-sections li { margin: 0 0 0.4em; }
 .prayer-sections ul { list-style-type: none; margin: 0.3em 0 0.6em; padding: 0 0 0 1.5em; font-size: 0.9em; }

@@ -30,15 +30,16 @@
     aria-label="My intercessions"
   >
     <template v-if="due.length">
-      <h4 class="subheading">My intercessions</h4>
-      <ul class="my-intercessions__list">
-        <li v-for="item in due" :key="item.id">
-          {{ item.name }}
-          <span v-if="item.note" class="my-intercessions__note">{{
-            item.note
-          }}</span>
-        </li>
-      </ul>
+      <h2>My intercessions</h2>
+      <template v-for="item in due" :key="item.id">
+        <h4 class="subheading">{{ item.name }}</h4>
+        <template v-if="item.note">
+          <p v-if="item.note.replace(AMEN, '')">
+            {{ item.note.replace(AMEN, '') }}
+          </p>
+          <p v-if="AMEN.test(item.note)"><strong>Amen.</strong></p>
+        </template>
+      </template>
       <p class="rubric">
         <router-link to="/intercessions">Edit my list</router-link>
       </p>
@@ -58,8 +59,9 @@
   The ACNA Cycle of Prayer (helpers/acnaCycle.js) and then a diocese's
   (helpers/dioceseCycles.js) come before them when they are turned on.
 
-  They are set as the office is: its subheadings, prayers and rubrics
-  (book.css), with no box around them.
+  They are set as the office is: its headings, subheadings, prayers and rubrics
+  (book.css), with no box around them. The list is set as the collects are: its
+  title a heading, and over each prayer a subheading.
 
   An attribute names the section, not hidden text (.visually-hidden): in Safari,
   the book view can leave pages blank around text positioned that way.
@@ -71,7 +73,7 @@ import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessions } from '@/helpers/intercessions';
 
 // Said by all, on a line of its own, as after the office's collects.
-const AMEN = /\s*Amen\.$/;
+const AMEN = /\s*\bAmen\.?$/;
 
 const props = defineProps({
   // The office's day: decides which weekday's names are shown.
@@ -97,18 +99,3 @@ const diocese = computed(() =>
     : null
 );
 </script>
-
-<style scoped>
-.my-intercessions__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.my-intercessions__note {
-  display: block;
-  padding-left: 1em;
-  font-size: 0.92em;
-  font-style: italic;
-}
-</style>
