@@ -18,7 +18,11 @@ const NAME = '1979 Daily Office Lectionary';
 const EUCHARIST = '1979 Eucharistic Lectionary';
 
 function service(name, type, lectionary = null) {
-  const lesson = { name: 'The First Lesson', citation: name, reading_number: 1 };
+  const lesson = {
+    name: 'The First Lesson',
+    citation: name,
+    reading_number: 1,
+  };
   return {
     name,
     type,
@@ -39,7 +43,12 @@ async function page(params, settings = ON) {
   ];
   wrapper = shallowMount(Readings, {
     global: {
-      stubs: { RouterLink: true, UiDisclosure: true, UiIcon: true },
+      stubs: {
+        RouterLink: true,
+        UiDisclosure: true,
+        UiIcon: true,
+        ReadingsSource: false,
+      },
       mocks: {
         $http: {
           get: async () => ({
@@ -87,7 +96,7 @@ describe('Readings with an alternative lectionary', () => {
     expect(wrapper.find('.readings-lectionary').text()).toBe(EUCHARIST);
   });
 
-  it('names nothing with the 2019 lectionary', async () => {
+  it('names nothing without a source', async () => {
     await page({ service: 'morning_prayer' }, {});
     expect(wrapper.find('.readings-lectionary').exists()).toBe(false);
   });

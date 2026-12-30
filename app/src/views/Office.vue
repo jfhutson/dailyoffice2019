@@ -75,7 +75,7 @@
         </aside>
         <!-- The office text, set like the printed book -->
         <div id="main" class="book">
-          <OfficeLines :modules="modules || []" />
+          <OfficeLines :modules="modules || []" reading-sources />
         </div>
         <div class="office-body__margin" aria-hidden="true" />
       </div>

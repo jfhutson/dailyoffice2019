@@ -45,11 +45,12 @@ Saturday (Sir 35:1-22; printed 35:1-17), Proper 26 Sunday (Sir 36:1-22; printed
 import datetime
 import json
 import re
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
 from churchcal.utils import advent, easter
+from office import reading_sources
 
 DATA_FILE = Path(__file__).parent / "data" / "lectionary_1979.json"
 # The supplementary Midday readings: what the table above leaves unread.
@@ -513,6 +514,7 @@ def eve_of(month, day):
 @dataclass
 class Lesson:
     citation: str
+    source: str = field(default="", compare=False)  # see reading_sources.py
 
     def passage(self, abbreviated=False):
         return passage(self.citation, abbreviated)
@@ -524,6 +526,7 @@ class Appointed:
     psalms: list = field(default_factory=list)
     lessons: list = field(default_factory=list)
     occasion: str = ""  # "feast" or "eve" when read for the calendar's feast, or the eve of this evening's
+    source: str = ""  # of the psalms; each lesson has its own
 
 
 def _split(lessons):
@@ -556,10 +559,18 @@ def _three_readings(number, entry, other, office, once=False):
     return [c for c in (other_first, last) if c]
 
 
-def _from_entry(number, entry, other, office, once=False):
+def _source(number, entry, occasion=""):
+    """Where the lessons of an entry come from: "1979 Daily Office Lectionary, Year One: December 29"."""
+    table = "Holy Days" if occasion else "Year One" if number == 1 else "Year Two"
+    day = entry.get("title") or reading_sources.row_name(entry.get("week"), entry["day"])
+    return reading_sources.with_day(f"{NAME}, {table}", day)
+
+
+def _from_entry(number, entry, other, office, once=False, occasion=""):
     when = "morning" if office == "mp" else "evening"
     morning, evening = _split(entry["lessons"])
     explicit = morning if office == "mp" else evening
+    borrows = False
     if not morning and not evening and "morning" not in entry["psalms"]:
         # An evening-only eve (Eve of 1 Epiphany) gives just its two lessons.
         explicit = entry["lessons"]
@@ -573,9 +584,17 @@ def _from_entry(number, entry, other, office, once=False):
         # carries the day's three readings in "morning").
         source = dict(entry, lessons=morning or evening)
         citations = _three_readings(number, source, other, office, once)
+        borrows = True
     else:
         citations = _three_readings(number, entry, other, office, once)
-    return Appointed(entry.get("title") or "", entry["psalms"].get(when, []), [Lesson(c) for c in citations])
+        borrows = True
+    source = _source(number, entry, occasion)
+    lessons = [Lesson(citation, source) for citation in citations]
+    if borrows and other and office == "ep" and not once:
+        # The first lesson at Evening Prayer is the other year's (see _three_readings).
+        other_source = _source(2 if number == 1 else 1, other)
+        lessons[0].source = f"{other_source} (at Evening Prayer the first lesson is the other year’s)"
+    return Appointed(entry.get("title") or "", entry["psalms"].get(when, []), lessons, occasion, source)
 
 
 def appointed(date, office, feast=None, evening_feast=None, once=False):
@@ -593,12 +612,12 @@ def appointed(date, office, feast=None, evening_feast=None, once=False):
     if office == "ep" and evening_feast and evening_feast != feast and evening_feast != "thanksgiving":
         eve = eve_of(*evening_feast)
         if eve:
-            return replace(_from_entry(number, eve, None, office, once), occasion="eve")
+            return _from_entry(number, eve, None, office, once, occasion="eve")
 
     if feast:
         entry = holy_day(title="Thanksgiving Day") if feast == "thanksgiving" else holy_day(*feast)
         if entry:
-            return replace(_from_entry(number, entry, None, office, once), occasion="feast")
+            return _from_entry(number, entry, None, office, once, occasion="feast")
 
     morning_key, evening_key = temporal_keys(date)
     if office == "ep" and evening_key:
