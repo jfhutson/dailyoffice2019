@@ -4,9 +4,9 @@ Below are 31 places where dailyoffice2019.com differs from the 2019 Prayer Book,
 
 | Numbers | What | Branch |
 |---|---|---|
-| 1-21 | The stored tables of lessons and psalms | [`lectionary-2019-corrections`](https://github.com/jfhutson/dailyoffice2019/compare/master...lectionary-2019-corrections) |
+| 1-21 | The stored tables of lessons and psalms | [`feature/lectionary-2019-corrections`](https://github.com/jfhutson/dailyoffice2019/compare/master...feature/lectionary-2019-corrections) |
 | 22-23 | Lessons at the end of the church year | the same branch |
-| 24-31 | ESV lessons that stop early | [`esv-last-verses`](https://github.com/jfhutson/dailyoffice2019/compare/master...esv-last-verses) |
+| 24-31 | ESV lessons that stop early | [`esv-last-verses`](https://github.com/jfhutson/dailyoffice2019/compare/master...esv-last-verses), also part of `feature/lectionary-1979` |
 
 ## How to check a row
 
