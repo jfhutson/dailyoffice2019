@@ -12,7 +12,7 @@ Robert Payne Smith (1859), from tertullian.org. Homilies have the numbers printe
 the pages at ccel.org. Each excerpt is a continuous passage of the translation, with nothing left out between its first
 sentence and its last. Brackets have been removed, and slips of the scans corrected.
 
-data/gospel_parallels.json: for passages of Mark and Luke without a homily, the passage of another Gospel, or another of the
+data/gospel_parallels.json: for passages without a homily, mostly of Mark, the passage of another Gospel, or another of the
 same one, that tells the same thing and has one, named as in the two files above.
 
 data/matins_sermons.json: the sermons and other writings of the Fathers read in the second nocturn of Matins, from the

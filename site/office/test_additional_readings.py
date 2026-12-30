@@ -316,6 +316,9 @@ class HomilyTests(SimpleTestCase):
             ("Mark 1:9-11", "the parallel passage, Matthew 3:13-15", "Homily 12 on Matthew"),
             ("Mark 2:1-12", "the parallel passage, Matthew 9:1-8", "the Breviary"),
             ("Luke 21:29-33", "the parallel passage, Matthew 24:32-34", "Homily 77 on Matthew"),
+            ("Luke 3:23-38", "the parallel passage, Matthew 1:1-16", "the Breviary"),
+            ("Luke 12:4-12", "the parallel passage, Matthew 10:24-26", "Homily 34 on Matthew"),
+            ("Matthew 22:16-21", "the parallel passage, Luke 20:21-25", "Sermon 135 on Luke"),
         ):
             with self.subTest(passage=passage):
                 homily = readings.homily_on_lesson(passage, 2026)
