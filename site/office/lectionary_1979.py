@@ -751,7 +751,7 @@ def displaced(date, feast, evening_feast, once=False):
 
 
 def made_up_note(date, feast, evening_feast):
-    """The rubric over the made-up lessons of ``date``: their day, and the holy day or eve that displaced them."""
+    """The note on the made-up lessons of ``date``: their day, and the holy day or eve that displaced them."""
 
     def named(entry):
         return re.sub("^Eve ", "the Eve ", entry["title"].replace("The ", "the "))

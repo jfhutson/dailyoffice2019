@@ -11,6 +11,7 @@ from django.test import SimpleTestCase, TestCase
 from bible.esv_xml_adapter import ESV_CANON
 from churchcal.utils import advent, easter
 from office import lectionary_1979 as lectionary
+from office import midday_readings
 from office.api.views.index import (
     SETTING_UI_METADATA,
     EPPsalms,
@@ -701,7 +702,8 @@ class MiddayOfficeTests(TestCase):
     def midday(self, date, **settings):
         office = fake_office(date, language_style="contemporary", **settings)
         with patch("office.midday_readings.get_church_year", return_value=self.church_year) as self.calendar:
-            return [line["content"] for line in MiddayScripture(office).get_lines()]
+            self.lines = MiddayScripture(office).get_lines()
+        return [line["content"] for line in self.lines]
 
     def test_supplementary_readings_with_the_1979_lectionary(self, *mocks):
         Scripture.objects.create(passage="Zechariah 12:10-14", esv="<p>they shall mourn for him</p>")
@@ -721,19 +723,31 @@ class MiddayOfficeTests(TestCase):
         contents = self.midday(D(2026, 12, 6))
         note = "Made up from Monday, November 30, when the lessons read were those of Saint Andrew the Apostle."
         self.assertEqual(
-            contents[:3],
-            ["The Reading", note, "Isaiah 1:10-20"],
+            contents[:2],
+            ["The Reading", "Isaiah 1:10-20"],
         )
+        self.assertEqual(self.lines[0]["source"], f"1979 Daily Office Lectionary. {note}")
         self.assertTrue(any("Hear the word of the LORD" in str(content) for content in contents))
         self.assertIn("I Thessalonians 1:1-10", contents)
         self.assertIn("Luke 20:1-8", contents)
-        self.assertEqual(sum("Made up from" in str(content) for content in contents), 1)
+        self.assertFalse(any("Made up from" in str(content) for content in contents))
         self.assertEqual(contents[-1], "A meditation, silent or spoken, may follow.")
 
         self.assertEqual(self.midday(D(2026, 12, 13))[2], "JOHN 12:31-32")  # nothing left to make up
         for settings in ({"midday_prayer_lectionary": "aelfric-week"}, {"alternative_lectionaries": "off"}):
             self.assertEqual(self.midday(D(2026, 12, 6), **settings)[2], "JOHN 12:31-32")
             self.calendar.assert_not_called()
+
+    def test_the_source_tells_the_lessons_of_several_days_apart(self, *mocks):
+        made_up = [("Made up from Monday.", ["Mark 7:24-37"]), ("Made up from Tuesday.", ["Isaiah 1", "Mark 8:1-10"])]
+        self.assertEqual(
+            midday_readings.made_up_source(made_up).split("\n"),
+            [
+                "1979 Daily Office Lectionary",
+                "Mark 7:24-37: Made up from Monday.",
+                "Isaiah 1; Mark 8:1-10: Made up from Tuesday.",
+            ],
+        )
 
     def test_usual_reading_without_a_supplementary_one(self, *mocks):
         contents = self.midday(D(2026, 12, 20))  # Sunday

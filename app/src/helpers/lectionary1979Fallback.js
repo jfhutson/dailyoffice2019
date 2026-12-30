@@ -1439,7 +1439,7 @@ function displaced(date, feasts, once) {
   );
 }
 
-// The rubric over the made-up lessons (lectionary_1979.py made_up_note): their
+// The note on the made-up lessons (lectionary_1979.py made_up_note): their
 // day, and the holy day or eve that displaced them.
 export function madeUpNote(date, { feast, eveningFeast }) {
   const named = (entry) =>
@@ -1487,16 +1487,29 @@ export function madeUp(date, once = false) {
   return waiting.slice(0, 3);
 }
 
+// For the heading over them all: a line for each of their days
+// (midday_readings.py made_up_source).
+export function madeUpSource(lessons, abbreviated = false) {
+  const days = new Map();
+  for (const { day: on, feasts, citation } of lessons) {
+    const note = madeUpNote(on, feasts);
+    days.set(note, [...(days.get(note) || []), passage(citation, abbreviated)]);
+  }
+  if (days.size === 1) return `${OFFICE_1979}. ${[...days.keys()][0]}`;
+  return [
+    OFFICE_1979,
+    ...[...days].map(([note, passages]) => `${passages.join('; ')}: ${note}`),
+  ].join('\n');
+}
+
 async function madeUpLines(lessons, settings, apiUrl) {
   const lines = [line('The Reading', 'heading')];
-  for (const [i, { day: on, feasts, citation }] of lessons.entries()) {
-    if (on !== lessons[i - 1]?.day) {
-      lines.push(line(madeUpNote(on, feasts), 'rubric'));
-    }
+  for (const { citation } of lessons) {
     lines.push(...(await readingLines(citation, settings, apiUrl)));
   }
   lines.push(line('A meditation, silent or spoken, may follow.', 'rubric'));
-  return sourced(lines, OFFICE_1979);
+  const abbreviated = settings.reading_length === 'abbreviated';
+  return sourced(lines, madeUpSource(lessons, abbreviated));
 }
 
 /*
