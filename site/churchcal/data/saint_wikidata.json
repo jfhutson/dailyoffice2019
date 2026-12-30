@@ -8,9 +8,9 @@
     "Q13510036"
    ],
    "wikipedia": "Circumcision of Jesus",
-   "checked": "matched by hand; Wikidata's image kept, as Wikipedia's is a close-up of the knife",
+   "checked": "matched by hand; picture chosen by hand",
    "files": {
-    "Q13510036": "CircumcisionofChrist.JPG"
+    "Q13510036": "The Circumcision, by Luca Signorelli.jpg"
    }
   },
   {
@@ -29,7 +29,10 @@
     "Q132001"
    ],
    "wikipedia": "Epiphany (holiday)",
-   "checked": "matched by hand"
+   "checked": "matched by hand; picture chosen by hand",
+   "files": {
+    "Q132001": "Epifanía Gentile 02.JPG"
+   }
   },
   {
    "uuid": "247ee656-c1da-4a77-8e3c-bb63e55494c1",
@@ -92,10 +95,7 @@
     "Q131159"
    ],
    "wikipedia": "Pope Fabian",
-   "checked": "death year matches Wikidata; Wikidata's image kept, as Wikipedia's is shared with Saint Sebastian",
-   "files": {
-    "Q131159": "Saint Fabian1.jpg"
-   }
+   "checked": "death year matches Wikidata"
   },
   {
    "uuid": "b814bf94-2786-48a8-b03b-6bf9b5da0fd0",
@@ -188,7 +188,10 @@
     "Q152771"
    ],
    "wikipedia": "Presentation of Jesus",
-   "checked": "matched by hand"
+   "checked": "matched by hand; picture chosen by hand",
+   "files": {
+    "Q152771": "Fra Bartolomeo 007.jpg"
+   }
   },
   {
    "uuid": "80354745-5210-436e-9c6f-2997a2ec7d53",
@@ -776,7 +779,10 @@
     "Q39864"
    ],
    "wikipedia": "Pentecost",
-   "checked": "matched by hand"
+   "checked": "matched by hand; picture chosen by hand",
+   "files": {
+    "Q39864": "Ingeborg Psalter 02f 1200 (cropped).jpg"
+   }
   },
   {
    "uuid": "e4ea6df2-26d5-46e9-b2e1-e7fbd2901fc7",
