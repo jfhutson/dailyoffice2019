@@ -32,9 +32,11 @@
       >
         {{ phrase.number }}
       </button>
-      <span v-if="wordsShown" class="phrase-note__words">{{
-        phrase.words
-      }}</span>
+      <span v-if="wordsShown" class="phrase-note__words"
+        >{{ phrase.words }} <OfficeNoteWork :work="phrase.work" />{{
+          ' '
+        }}</span
+      >
       <span class="phrase-note__verses">{{ phrase.verses }}</span>
     </div>
   </div>
@@ -42,6 +44,7 @@
 
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue';
+import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 
 const props = defineProps({

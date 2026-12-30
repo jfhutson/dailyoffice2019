@@ -7,7 +7,7 @@
 
   A note is found by the opening words of its text, in contemporary or
   traditional language, or by the name of its section where the text changes
-  from day to day. It stands before the first line of that text. The phrases
+  from day to day; an opening sentence, by its citation. It stands before the first line of that text. The phrases
   of the text have notes of their own, numbered as in the 1839 book.
 */
 import { COMMENTARY_NOTES } from '@/data/commentaryNotes';
@@ -56,9 +56,17 @@ export function notesForModules(modules) {
     });
     const first = spoken[0]?.index;
     if (first !== undefined && !found[first]) {
+      const citations = lines
+        .filter(({ line_type }) => line_type === 'citation')
+        .map(({ content }) => String(content).toLowerCase());
       add(
         first,
-        COMMENTARY_NOTES.find(({ section }) => section && section === name)
+        COMMENTARY_NOTES.find(
+          ({ section, citation }) =>
+            section &&
+            section === name &&
+            (!citation || citations.includes(citation))
+        )
       );
     }
     return found;
@@ -79,7 +87,7 @@ function endOf(words, content, from) {
 
 /**
  * The notes on phrases in a module, given its notes on whole texts:
- * { index of a line: [{ id, number, label, words, verses, at }] }, where `at`
+ * { index of a line: [{ id, number, label, work, words, verses, at }] }, where `at`
  * is the place in the line after which the number goes.
  */
 export function phrasesOf(lines, notes) {
@@ -87,7 +95,9 @@ export function phrasesOf(lines, notes) {
   const found = {};
   for (const start of starts) {
     const note = notes[start];
-    const { label, parts } = note.texts.find(hasPhrases) || { parts: [] };
+    const { label, work, parts } = note.texts.find(hasPhrases) || {
+      parts: [],
+    };
     const end = Math.min(...starts.filter((s) => s > start), lines.length);
     let place = { index: start, at: 0 };
     parts.forEach(([words, verses, where], position) => {
@@ -105,6 +115,7 @@ export function phrasesOf(lines, notes) {
         id: `note-${note.id}-${position + 1}`,
         number: position + 1,
         label,
+        work,
         words,
         verses,
         at: place.at,

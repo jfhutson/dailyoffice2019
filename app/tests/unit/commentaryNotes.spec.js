@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 
-import { mount } from '@vue/test-utils';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { flushPromises, mount } from '@vue/test-utils';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
 import OfficeLines from '@/components/OfficeLines.vue';
-import { COMMENTARY_NOTES, WORKS } from '@/data/commentaryNotes';
+import { COMMENTARY_NOTES, PASSAGES, WORKS } from '@/data/commentaryNotes';
+import passages from '@/data/commentaryPassages';
 import { notesForModules, phrasesOf } from '@/helpers/commentaryNotes';
 import { displayState } from '@/helpers/displayPreferences';
 import { noteOffsets, noteWidth } from '@/helpers/noteMargin';
@@ -43,6 +44,34 @@ describe('commentary notes', () => {
     expect(ids(day('Stir up your power, O Lord, and come'))).toEqual([
       { 1: 'advent-4' },
     ]);
+  });
+
+  it('gives an opening sentence only the source of that sentence', () => {
+    const opening = (words, citation) =>
+      notesForModules([
+        module(
+          'Opening Sentence',
+          line('Opening Sentence', 'heading'),
+          line(words, 'leader'),
+          line(citation, 'citation')
+        ),
+      ])[0][1];
+    const texts = (note) => note.texts.map(({ label }) => label);
+
+    const repent = opening('Repent, for the kingdom', 'MATTHEW 3:2');
+    expect(texts(repent)).toEqual(['1662 text']);
+    expect(repent.texts[0].parts).toEqual([
+      ['Repent ye; for the Kingdom of Heaven is at hand.', 'Matt 3:2'],
+    ]);
+    expect(repent.passages).toEqual(['sentences']);
+
+    // Not in the book of 1662, so without its references and commentary
+    const glad = opening('I was glad when they said', 'PSALM 122:1');
+    expect(texts(glad)).toEqual(['1928 text', '1979 text']);
+    expect(glad.texts.every(({ parts }) => parts.length === 1)).toBe(true);
+    expect(glad.passages).toBeUndefined();
+
+    expect(opening('O Lord, open my lips', 'Psalm 51:15')).toBeUndefined();
   });
 
   it('shows each note once, and none for headings or rubrics', () => {
@@ -90,8 +119,9 @@ describe('commentary notes', () => {
     );
     for (const note of COMMENTARY_NOTES) {
       expect(note.title, note.id).toBeTruthy();
-      const quoted = [...note.quotes, ...note.texts];
-      expect(quoted.length, note.id).toBeGreaterThan(0);
+      const { quotes = [], passages: sections = [], texts } = note;
+      const quoted = [...quotes, ...texts];
+      expect(quoted.length + sections.length, note.id).toBeGreaterThan(0);
       for (const { work } of quoted) {
         expect(WORKS[work], `${note.id}: ${work}`).toBeTruthy();
       }
@@ -110,6 +140,27 @@ describe('commentary notes', () => {
       for (const words of note.opens || []) {
         expect(words).toMatch(/^[a-z ]+$/);
       }
+      for (const key of sections) {
+        expect(PASSAGES[key], `${note.id}: ${key}`).toBeTruthy();
+      }
+    }
+  });
+
+  it('has whole passages of commentary, with their footnotes', () => {
+    expect(Object.keys(passages)).toEqual(Object.keys(PASSAGES));
+    for (const [key, { paragraphs, notes = [] }] of Object.entries(passages)) {
+      expect(WORKS[PASSAGES[key].work].author, key).toBeTruthy();
+      const text = paragraphs.join('\n');
+      expect(text, key).not.toMatch(/…|\[/);
+      const numbers = [...text.matchAll(/<sup>(\d+)<\/sup>/g)];
+      expect(
+        numbers.map(([, number]) => Number(number)),
+        key
+      ).toEqual(notes.map(([number]) => number));
+      const markup = [...paragraphs, ...notes.map(([, words]) => words)]
+        .join('')
+        .replace(/<(b|i|sup)>[^<]*<\/\1>|<br>|&amp;/g, '');
+      expect(markup, key).not.toMatch(/[<>&]/);
     }
   });
 });
@@ -163,8 +214,32 @@ describe('notes in the office', () => {
     const text = wrapper.get('aside details');
     expect(text.get('summary').text()).toBe('1662 text');
     expect(text.text()).toContain('O Lord, open thou our lips.');
+    expect(text.text()).toMatch(/\(The Book of Common Prayer, 1662\)$/);
     await button.trigger('click');
     expect(wrapper.find('aside').exists()).toBe(false);
+  });
+
+  it('loads a passage of commentary when it is opened', async () => {
+    wrapper = mount(OfficeLines, { props: { modules, commentary: true } });
+    await nextTick();
+    await wrapper.get('button').trigger('click');
+    const passage = wrapper
+      .findAll('aside details')
+      .find((d) => d.text().startsWith('Wheatly, Of the Responses'));
+    expect(passage.text()).toBe('Wheatly, Of the Responses');
+    passage.element.open = true;
+    await passage.trigger('toggle');
+    await vi.waitFor(() =>
+      expect(passage.find('.note-body').exists()).toBe(true)
+    );
+    await flushPromises();
+    expect(passage.text()).toContain(
+      'It was a very ancient practice of the Jews'
+    );
+    expect(passage.text()).toMatch(
+      /by each of them respectively\.\s+\(Wheatly, A Rational Illustration/
+    );
+    expect(passage.text()).toContain('29 Psalm li. 15.');
   });
 
   it('opens the note on a phrase from its number', async () => {
@@ -195,7 +270,9 @@ describe('notes in the office', () => {
     // The words of 1662 are folded.
     expect(note.text()).not.toContain('Almighty');
     await note.get('button').trigger('click');
-    expect(note.text()).toContain('Almighty and most merciful Father;');
+    expect(note.text()).toContain(
+      'Almighty and most merciful Father; (The Book of Common Prayer, 1662)'
+    );
   });
 
   it('shows none in the book view, or when they are off', async () => {

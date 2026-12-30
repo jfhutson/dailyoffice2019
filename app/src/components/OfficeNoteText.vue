@@ -8,13 +8,15 @@
     <details class="note-more" @toggle="$emit('resize')">
       <summary>{{ text.label }}</summary>
       <div class="note-body" tabindex="0">
-        <div class="note-words">{{ words(text) }}</div>
-        <OfficeNoteWork :work="text.work" />
+        <div class="note-words">
+          {{ words(text) }} <OfficeNoteWork :work="text.work" />
+        </div>
       </div>
     </details>
     <details
       v-if="references(text).length && !hasPhrases(text)"
       class="note-more"
+      open
       @toggle="$emit('resize')"
     >
       <summary>Scripture references</summary>
@@ -25,13 +27,20 @@
             >{{ ' ' }}</template
           >{{ verses }}
         </div>
-        <OfficeNoteWork :work="text.work" />
+        <OfficeNoteWork work="references" />
       </div>
     </details>
   </template>
+  <OfficeNotePassage
+    v-for="passage in note.passages"
+    :key="passage"
+    :passage="passage"
+    @resize="$emit('resize')"
+  />
 </template>
 
 <script setup>
+import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { hasPhrases } from '@/helpers/commentaryNotes';
 
@@ -68,24 +77,6 @@ const references = ({ parts }) => parts.filter(([, verses]) => verses);
 .note-body > div + div {
   margin-top: var(--space-1);
 }
-
-.note-more summary {
-  padding: var(--space-1) 0;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.note-more summary:focus-visible,
-.note-body:focus-visible {
-  outline: none;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--focus-ring);
-}
-
-/* A comfortable touch target where notes open in the text */
-@media (pointer: coarse) {
-  .note-more summary {
-    padding: var(--space-3) 0;
-  }
-}
 </style>
+
+<style src="./officeNoteMore.css" scoped></style>
