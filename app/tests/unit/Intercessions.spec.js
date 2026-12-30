@@ -769,7 +769,9 @@ describe('the ACNA Cycle of Prayer', () => {
     const page = mountWith(IntercessionsPage);
     expect(page.text()).not.toContain('ACNA');
     expect(page.text()).not.toContain('Cycle of Prayer');
-    expect(page.text()).toContain('Show my typed intercessions in the offices');
+    expect(page.text()).toContain(
+      'Show my custom intercessions in the offices'
+    );
     // Turned on earlier, it leaves the office too.
     const office = mountWith(MyIntercessions, { date: new Date() });
     expect(office.text()).not.toContain('ACNA');
@@ -1060,7 +1062,7 @@ describe('the prayers from the Collects page', () => {
     await choose({});
   });
 
-  it('come before the typed intercessions, each once, with its offices', async () => {
+  it('come before the custom intercessions, each once, with its offices', async () => {
     addIntercession({ name: 'Mom' });
     await choose({
       'Morning Prayer': ['a1', 'c2', additional.uuid],
@@ -1077,19 +1079,19 @@ describe('the prayers from the Collects page', () => {
     const order = [
       'From the Collects page',
       'Advent I',
-      'Typed intercessions',
-      'Show my typed intercessions',
+      'Custom intercessions',
+      'Show my custom intercessions',
       'Mom',
     ].map((words) => text.indexOf(words));
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
 
-  it('stay when the switch for the typed intercessions is off', async () => {
+  it('stay when the switch for the custom intercessions is off', async () => {
     await choose({ Compline: ['c1'] });
     const wrapper = await opened();
     await wrapper
-      .get('[aria-label="Show my typed intercessions in the offices"]')
+      .get('[aria-label="Show my custom intercessions in the offices"]')
       .trigger('click');
     expect(intercessions.show).toBe(false);
     expect(titles(wrapper)).toHaveLength(1);

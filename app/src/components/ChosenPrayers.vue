@@ -6,12 +6,12 @@
     </h2>
     <p class="chosen-prayers__about">
       <template v-if="chosen.size">
-        These come before the intercessions you type, in the offices you chose
+        These come before your custom intercessions, in the offices you chose
         for each. Open one to read it or to change its offices.
       </template>
       <template v-else>
         You haven't added any prayers to the offices yet. Those you choose come
-        before the intercessions you type.
+        before your custom intercessions.
       </template>
       {{ ' ' }}
       <router-link to="/collects">Choose prayers</router-link>

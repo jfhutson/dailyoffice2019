@@ -4,11 +4,12 @@
       <p class="eyebrow">Make it yours</p>
       <h1 class="page-title">My intercessions</h1>
       <p class="page-lede">
-        Prayers you choose from the Collects page, and people and needs you type
-        in yourself. They appear under Intercessions, Thanksgivings, and Praise
-        in Morning and Evening Prayer (after the Great Litany when it is said,
-        before its closing prayers), and after the collects in Midday Prayer and
-        Compline. Those you type can be in Family Prayer too.
+        Prayers you choose from the Collects page, and custom intercessions for
+        people and needs of your own. They appear under Intercessions,
+        Thanksgivings, and Praise in Morning and Evening Prayer (after the Great
+        Litany when it is said, before its closing prayers), and after the
+        collects in Midday Prayer and Compline. Your custom intercessions can be
+        in Family Prayer too.
       </p>
     </header>
 
@@ -74,23 +75,23 @@
 
     <section
       class="surface intercessions-show"
-      aria-labelledby="typed-intercessions-title"
+      aria-labelledby="custom-intercessions-title"
     >
-      <h2 id="typed-intercessions-title" class="section-title">
-        Typed intercessions
+      <h2 id="custom-intercessions-title" class="section-title">
+        Custom intercessions
       </h2>
       <label class="intercessions-show__row">
-        <span>Show my typed intercessions in the offices</span>
+        <span>Show my custom intercessions in the offices</span>
         <UiSwitch
           :model-value="intercessions.show"
-          label="Show my typed intercessions in the offices"
-          aria-describedby="typed-intercessions-note"
+          label="Show my custom intercessions in the offices"
+          aria-describedby="custom-intercessions-note"
           @update:model-value="setShowInOffice"
         />
       </label>
-      <p id="typed-intercessions-note" class="intercessions-cycle">
-        This switch is only for the intercessions you type on this page. Prayers
-        from the Collects page are shown whether it is on or off.
+      <p id="custom-intercessions-note" class="intercessions-cycle">
+        This switch is only for the custom intercessions you add on this page.
+        Prayers from the Collects page are shown whether it is on or off.
       </p>
       <p class="intercessions-private">
         <template v-if="synced">
