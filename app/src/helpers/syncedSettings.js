@@ -5,12 +5,20 @@
   (helpers/account.js), and how this device's copy and the account's are
   merged. Every setting is merged by itself, under one flat list of names:
   'settings.<name>' for the API's settings (stored together as one JSON
-  value) and the DynamicStorage key for the rest.
+  value) and the DynamicStorage key for the rest. My intercessions have names
+  of their own (helpers/syncedIntercessions.js).
 
   Left out on purpose, because they suit one screen or one device: text size,
   the Book view's layout, playback, and offline downloads.
 */
+import { STORAGE_KEY as INTERCESSIONS_KEY } from '@/helpers/intercessions';
 import { DynamicStorage } from '@/helpers/storage';
+import {
+  isIntercessionItem,
+  isIntercessionName,
+  readIntercessions,
+  writeIntercessions,
+} from '@/helpers/syncedIntercessions';
 
 const OFFICE_PREFIX = 'settings.';
 
@@ -33,12 +41,14 @@ export const SYNCED_KEYS = [
 ];
 
 export const isSyncedKey = (key) =>
-  key === 'settings' || SYNCED_KEYS.includes(key);
+  key === 'settings' || key === INTERCESSIONS_KEY || SYNCED_KEYS.includes(key);
 
 export const isOfficeSetting = (name) => name.startsWith(OFFICE_PREFIX);
 
 const isSyncedName = (name) =>
-  isOfficeSetting(name) || SYNCED_KEYS.includes(name);
+  isOfficeSetting(name) ||
+  isIntercessionName(name) ||
+  SYNCED_KEYS.includes(name);
 
 async function readOfficeSettings() {
   try {
@@ -48,9 +58,12 @@ async function readOfficeSettings() {
   }
 }
 
-/** This device's synced settings, as { name: value }. */
-export async function readLocal() {
-  const values = {};
+/**
+ * This device's synced settings, as { name: value }. `base` is what was last
+ * synced: it shows which intercessions were removed here since.
+ */
+export async function readLocal(base = {}) {
+  const values = readIntercessions(base);
   for (const [name, value] of Object.entries(await readOfficeSettings())) {
     if (typeof value === 'string') values[OFFICE_PREFIX + name] = value;
   }
@@ -66,8 +79,11 @@ export async function readLocal() {
 /** Saves { name: value } on this device. */
 export async function writeLocal(values) {
   const office = {};
+  const intercessions = {};
   for (const [name, value] of Object.entries(values)) {
-    if (isOfficeSetting(name)) office[name.slice(OFFICE_PREFIX.length)] = value;
+    if (isIntercessionName(name)) intercessions[name] = value;
+    else if (isOfficeSetting(name))
+      office[name.slice(OFFICE_PREFIX.length)] = value;
     else await DynamicStorage.setItem(name, value);
   }
   if (Object.keys(office).length) {
@@ -76,6 +92,7 @@ export async function writeLocal(values) {
       JSON.stringify({ ...(await readOfficeSettings()), ...office })
     );
   }
+  if (Object.keys(intercessions).length) writeIntercessions(intercessions);
 }
 
 // The account's values this version of the app knows, without damaged ones.
@@ -87,10 +104,16 @@ function known(remote) {
   );
 }
 
-/** Whether the account and this device disagree about any setting. */
+/**
+ * Whether the account and this device disagree about any setting. The people
+ * and needs in My intercessions are combined, so they never do.
+ */
 export function differs(local, remote) {
   return Object.entries(known(remote)).some(
-    ([name, entry]) => local[name] !== undefined && local[name] !== entry.v
+    ([name, entry]) =>
+      !isIntercessionItem(name) &&
+      local[name] !== undefined &&
+      local[name] !== entry.v
   );
 }
 
@@ -98,6 +121,19 @@ export function differs(local, remote) {
 export function plainValues(remote) {
   return Object.fromEntries(
     Object.entries(known(remote)).map(([name, entry]) => [name, entry.v])
+  );
+}
+
+/**
+ * What to take as last synced so that this device's settings win over the
+ * account's. Intercessions that are only in the account are left out: they
+ * are added here, not removed there.
+ */
+export function baseToKeepLocal(local, remote) {
+  return Object.fromEntries(
+    Object.entries(plainValues(remote)).filter(
+      ([name]) => !isIntercessionItem(name) || name in local
+    )
   );
 }
 
