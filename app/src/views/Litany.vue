@@ -50,16 +50,10 @@
       </p>
 
       <div id="main" class="book litany">
-        <div v-for="(line, index) in selected.lines" :key="index">
-          <OfficeHeading v-if="line.line_type == 'heading'" :line="line" />
-          <OfficeLeader v-if="line.line_type == 'leader'" :line="line" />
-          <OfficeCongregation
-            v-if="line.line_type == 'congregation'"
-            :line="line"
-          />
-          <OfficeRubric v-if="line.line_type == 'rubric'" :line="line" />
-          <OfficeSpacer v-if="line.line_type == 'spacer'" />
-        </div>
+        <OfficeLines
+          :modules="[{ name: 'litany', lines: selected.lines }]"
+          commentary
+        />
       </div>
 
       <BookReader
@@ -78,11 +72,6 @@
 // @ is an alias to /src
 import Loading from '@/components/Loading.vue';
 import PageNotFound from '@/views/PageNotFound.vue';
-import OfficeHeading from '@/components/OfficeHeading.vue';
-import OfficeCongregation from '@/components/OfficeCongregation.vue';
-import OfficeLeader from '@/components/OfficeLeader.vue';
-import OfficeRubric from '@/components/OfficeRubric.vue';
-import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import BookReader from '@/components/BookReader.vue';
 import { discoveryState } from '@/helpers/discovery';
 import OfficeLines from '@/components/OfficeLines.vue';
@@ -102,11 +91,6 @@ export default {
   components: {
     Loading,
     PageNotFound,
-    OfficeHeading,
-    OfficeCongregation,
-    OfficeLeader,
-    OfficeRubric,
-    OfficeSpacer,
     BookReader,
     OfficeLines,
   },

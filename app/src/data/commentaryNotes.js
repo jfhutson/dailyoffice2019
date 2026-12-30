@@ -1,202 +1,30 @@
 /*
-  Commentary notes on the office (see helpers/commentaryNotes.js).
+  Commentary notes on the office (see helpers/commentaryNotes.js). Those on the
+  Litany and the collects of the day are in commentaryLitany.js and
+  commentaryCollects.js, in the same form.
 
   `opens` is how a text begins in contemporary and in traditional language,
   in small letters without punctuation; `section` is the name of a section
   whose text changes from day to day, and `citation`, in small letters, the
   one verse of that section which the note is for.
 
-  Everything a note says is quoted from a book in WORKS, whole; add no words
-  or references of your own. `passages` are the sections of the commentaries
-  on the text, listed in PASSAGES. `texts` are the prayer in the books that it
-  comes from: each part is [words, references, where], and `lines` gives each
-  part its own line. `where` is the words of the office, spelled as in
-  `opens`, after which the part's own note goes; if it is empty, or the office
-  lacks them, the note goes with the one before. The references are all those
-  printed beside the words in the 1839 book, checked against its scanned
-  pages, with numbers written as "Ps 51:15".
+  Everything a note says is quoted from a book in WORKS (commentaryWorks.js),
+  whole; add no words or references of your own. `passages` are the sections of
+  the commentaries on the text, listed in PASSAGES. `texts` are the prayer in
+  the books that it comes from: each part is [words, references, where], and
+  `lines` gives each part its own line. `where` is the words of the office,
+  spelled as in `opens`, after which the part's own note goes; if it is empty,
+  or the office lacks them, the note goes with the one before. The references
+  are all those printed beside the words in the 1839 book, checked against its
+  scanned pages, with numbers written as "Ps 51:15".
+
+  With `adapted`, the office has the parts in another order or leaves some out:
+  a part that it lacks has no note, and stands only in the whole text.
+
+  `source` is what the books say of where the text comes from, and `original`
+  the page that has it in its first language, which is linked, not copied.
+  `leaf` is the page of a book's scan.
 */
-export const WORKS = {
-  bcp1662: {
-    name: 'The Book of Common Prayer, 1662',
-    url: 'https://archive.org/details/thebookofcommonp00churiala',
-  },
-  references: {
-    name: 'The Book of Common Prayer: with marginal references to texts in the Holy Scriptures, 1839',
-    url: 'https://archive.org/details/thebookofcommonp00churiala',
-  },
-  wheatly: {
-    name: 'Wheatly, A Rational Illustration of the Book of Common Prayer',
-    url: 'https://archive.org/details/rationalillustra00whearich',
-    author: 'Wheatly',
-  },
-  blunt: {
-    name: 'Blunt, The Annotated Book of Common Prayer',
-    url: 'https://archive.org/details/annotatedbookofc00blun',
-    author: 'Blunt',
-  },
-  procter: {
-    name: 'Procter and Frere, A New History of the Book of Common Prayer',
-    url: 'https://archive.org/details/newhistoryofbook00proc_0',
-    author: 'Procter and Frere',
-  },
-  bcp1928: {
-    name: 'The Book of Common Prayer, 1928',
-    url: 'http://justus.anglican.org/resources/bcp/1928/MP.htm',
-  },
-  bcp1928evening: {
-    name: 'The Book of Common Prayer, 1928',
-    url: 'http://justus.anglican.org/resources/bcp/1928/EP.htm',
-  },
-  bcp1979: {
-    name: 'The Book of Common Prayer, 1979',
-    url: 'http://justus.anglican.org/resources/bcp/mp2.pdf',
-  },
-  bcp1979evening: {
-    name: 'The Book of Common Prayer, 1979',
-    url: 'http://justus.anglican.org/resources/bcp/ep2.pdf',
-  },
-  bcp1979prayers: {
-    name: 'The Book of Common Prayer, 1979',
-    url: 'http://justus.anglican.org/resources/bcp/pray&tnx.pdf',
-  },
-};
-
-/** The passages of commentary: their headings, and the pages they begin on. The
-    text is in commentaryPassages.js, which loads when a reader opens one. */
-export const PASSAGES = {
-  sentences: {
-    work: 'wheatly',
-    title: 'Of the Sentences',
-    leaf: 133,
-  },
-  exhortation: {
-    work: 'wheatly',
-    title: 'Of the Exhortation',
-    leaf: 134,
-  },
-  confession: {
-    work: 'wheatly',
-    title: 'Of the Confession',
-    leaf: 134,
-  },
-  absolution: {
-    work: 'wheatly',
-    title: 'Of the Absolution',
-    leaf: 135,
-  },
-  amen: {
-    work: 'wheatly',
-    title: 'Of the Rubric after the Absolution',
-    leaf: 143,
-  },
-  'lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Lord’s Prayer',
-    leaf: 144,
-  },
-  responses: {
-    work: 'wheatly',
-    title: 'Of the Responses',
-    leaf: 145,
-  },
-  venite: {
-    work: 'wheatly',
-    title: 'Of the Ninety-fifth Psalm',
-    leaf: 147,
-  },
-  hymns: {
-    work: 'wheatly',
-    title: 'Of the Hymns in general',
-    leaf: 163,
-  },
-  'te-deum': {
-    work: 'wheatly',
-    title: 'Of the Hymns after the first Lessons',
-    leaf: 164,
-  },
-  benedictus: {
-    work: 'wheatly',
-    title: 'Of the Hymns after the second Lessons',
-    leaf: 165,
-  },
-  creed: {
-    work: 'wheatly',
-    title: 'Of the Apostles’ Creed',
-    leaf: 167,
-  },
-  'before-lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Versicles before the Lord’s Prayer',
-    leaf: 172,
-  },
-  'lords-prayer-again': {
-    work: 'wheatly',
-    title: 'Of the Lord’s Prayer',
-    leaf: 175,
-  },
-  'after-lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Versicles after the Lord’s Prayer',
-    leaf: 175,
-  },
-  collects: {
-    work: 'wheatly',
-    title: 'Of the Collects and Prayers in general',
-    leaf: 176,
-  },
-  'three-collects': {
-    work: 'wheatly',
-    title: 'Of the three Collects at Morning and Evening Prayer',
-    leaf: 178,
-  },
-  'clergy-and-people': {
-    work: 'wheatly',
-    title: 'Of the Prayer for the Clergy and People',
-    leaf: 181,
-  },
-  chrysostom: {
-    work: 'wheatly',
-    title: 'Of the Prayer of St. Chrysostom',
-    leaf: 182,
-  },
-  grace: {
-    work: 'wheatly',
-    title: 'Of 2 Cor. xiii. 14.',
-    leaf: 183,
-  },
-  thanksgivings: {
-    work: 'wheatly',
-    title: 'Of the Thanksgivings',
-    leaf: 204,
-  },
-  'te-deum-procter': {
-    work: 'procter',
-    title: 'Te Deum laudamus',
-    leaf: 407,
-  },
-  'creed-procter': {
-    work: 'procter',
-    title: 'The Creed',
-    leaf: 413,
-  },
-  'clergy-procter': {
-    work: 'procter',
-    title: 'Prayer for the Clergy and People',
-    leaf: 427,
-  },
-  'chrysostom-procter': {
-    work: 'procter',
-    title: 'A Prayer of S. Chrysostom',
-    leaf: 427,
-  },
-  'thanksgiving-blunt': {
-    work: 'blunt',
-    title: 'The General Thanksgiving',
-    leaf: 266,
-  },
-};
-
 export const COMMENTARY_NOTES = [
   {
     id: 'sentence-matthew-3-2',
@@ -1289,7 +1117,7 @@ export const COMMENTARY_NOTES = [
           [
             'that they may be cleansed from all their sins,',
             'Zech 13:1; Heb 9:13-14; 1 John 1:7; 1 Cor 6:11; Rev 7:14',
-            ['all our sins'],
+            ['all our sins', 'from all their sins'],
           ],
           [
             'and serve thee with a quiet mind; through Jesus Christ our Lord. Amen.',
@@ -1298,16 +1126,25 @@ export const COMMENTARY_NOTES = [
           ],
         ],
       },
+    ],
+    passages: ['after-trinity-procter', 'gelasian'],
+    source: [
       {
-        label: 'Latin text',
-        work: 'blunt',
-        parts: [
-          [
-            'Largire, quaesumus, Domine, fidelibus Tuis indulgentiam placatus et pacem; ut pariter ab omnibus mundentur offensis, et secura Tibi mente deserviant. Per.',
-          ],
-        ],
+        work: 'brightman2',
+        leaf: 87,
+        text: 'Gel. iii 16',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
+    original: {
+      work: 'brightman2',
+      leaf: 87,
+      label: 'Latin text',
+    },
   },
   {
     id: 'absolution-long',
@@ -1387,17 +1224,12 @@ export const COMMENTARY_NOTES = [
         text: 'The Almighty and Merciful God grant you Absolution and Remission of all your sins, true repentance, amendment of life, and the grace and consolation of the Holy Spirit. Amen.',
       },
     ],
-    texts: [
-      {
-        label: 'Latin text',
-        work: 'procter',
-        parts: [
-          [
-            'Absolutionem et remissionem omnium peccatorum vestrorum, spatium verae poenitentiae, emendationem vitae, gratiam et consolationem Sancti Spiritus: tribuat vobis omnipotens et misericors Dominus. Amen.',
-          ],
-        ],
-      },
-    ],
+    texts: [],
+    original: {
+      work: 'procter',
+      leaf: 294,
+      label: 'Latin text',
+    },
   },
   {
     id: 'preces',
@@ -1576,6 +1408,18 @@ export const COMMENTARY_NOTES = [
         lines: true,
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 407,
+        text: 'Recent researches have discovered the real author in Niceta, missionary Bishop of Remesiana in Dacia at the end of the fourth century.',
+      },
+    ],
+    original: {
+      work: 'procter',
+      leaf: 407,
+      label: 'Latin text',
+    },
   },
   {
     id: 'benedictus',
@@ -1595,6 +1439,175 @@ export const COMMENTARY_NOTES = [
             'Luke 1:68-79',
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'wheatly',
+        leaf: 166,
+        text: 'the hymn that was composed by good old Zacharias, at the circumcision of his son, St. John the Baptist',
+      },
+    ],
+  },
+  {
+    id: 'benedicite',
+    title: 'Benedicite, omnia opera Domini',
+    opens: [
+      'glorify the lord all you works of the lord',
+      'o all ye works of the lord',
+    ],
+    passages: ['benedicite'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O all ye Works of the Lord, bless ye the Lord: praise him, and magnify him for ever.\nO ye Angels of the Lord, bless ye the Lord: praise him, and magnify him for ever.\nO ye Heavens, bless ye the Lord: praise him, and magnify him for ever.\nO ye Waters that be above the firmament, bless ye the Lord: praise him, and magnify him for ever.\nO all ye Powers of the Lord, bless ye the Lord: praise him, and magnify him for ever.\nO ye Sun and Moon, bless ye the Lord: praise him, and magnify him for ever.\nO ye Stars of heaven, bless ye the Lord: praise him, and magnify him for ever.\nO ye Showers and Dew, bless ye the Lord: praise him, and magnify him for ever.\nO ye Winds of God, bless ye the Lord: praise him, and magnify him for ever.\nO ye Fire and Heat, bless ye the Lord: praise him, and magnify him for ever.\nO ye Winter and Summer, bless ye the Lord: praise him, and magnify him for ever.\nO ye Dews and Frosts, bless ye the Lord: praise him, and magnify him for ever.\nO ye Frost and Cold, bless ye the Lord: praise him, and magnify him for ever.\nO ye Ice and Snow, bless ye the Lord: praise him, and magnify him for ever.\nO ye Nights and Days, bless ye the Lord: praise him, and magnify him for ever.\nO ye Light and Darkness, bless ye the Lord: praise him, and magnify him for ever.\nO ye Lightnings and Clouds, bless ye the Lord: praise him, and magnify him for ever.\nO let the Earth bless the Lord: yea, let it praise him, and magnify him for ever.\nO ye Mountains and Hills, bless ye the Lord: praise him, and magnify him for ever.\nO all ye Green Things upon the earth, bless ye the Lord: praise him, and magnify him for ever.\nO ye Wells, bless ye the Lord: praise him, and magnify him for ever.\nO ye Seas and Floods, bless ye the Lord: praise him, and magnify him for ever.\nO ye Whales, and all that move in the waters, bless ye the Lord: praise him, and magnify him for ever.\nO all ye Fowls of the air, bless ye the Lord: praise him, and magnify him for ever.\nO all ye Beasts and Cattle, bless ye the Lord: praise him, and magnify him for ever.\nO ye Children of Men, bless ye the Lord: praise him, and magnify him for ever.\nO let Israel bless the Lord: praise him, and magnify him for ever.\nO ye Priests of the Lord, bless ye the Lord: praise him, and magnify him for ever.\nO ye Servants of the Lord, bless ye the Lord: praise him, and magnify him for ever.\nO ye Spirits and Souls of the Righteous, bless ye the Lord: praise him, and magnify him for ever.\nO ye holy and humble Men of heart, bless ye the Lord: praise him, and magnify him for ever.\nO Ananias, Azarias, and Misael, bless ye the Lord: praise him, and magnify him for ever.',
+            '',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'wheatly',
+        leaf: 164,
+        text: 'The other was an ancient hymn in the Jewish Church, and adopted into the public devotions of the Christians from the most early times.',
+      },
+    ],
+  },
+  {
+    id: 'jubilate',
+    title: 'Jubilate Deo',
+    opens: [
+      'o be joyful in the lord all you lands',
+      'o be joyful in the lord all ye lands',
+    ],
+    passages: ['jubilate'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O be joyful in the Lord, all ye lands: serve the Lord with gladness, and come before his presence with a song.\nBe ye sure that the Lord he is God; it is he that hath made us, and not we ourselves: we are his people, and the sheep of his pasture.\nO go your way into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and speak good of his Name.\nFor the Lord is gracious, his mercy is everlasting: and his truth endureth from generation to generation.',
+            'Ps 100',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'wheatly',
+        leaf: 167,
+        text: 'For variety the hundredth psalm was also appointed by king Edward’s second book',
+      },
+    ],
+  },
+  {
+    id: 'magnificat',
+    title: 'Magnificat',
+    opens: ['my soul magnifies the lord', 'my soul doth magnify the lord'],
+    passages: ['magnificat'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'My soul doth magnify the Lord: and my spirit hath rejoiced in God my Saviour.\nFor he hath regarded: the lowliness of his hand-maiden.\nFor behold, from henceforth: all generations shall call me blessed.\nFor he that is mighty hath magnified me: and holy is his Name.\nAnd his mercy is on them that fear him: throughout all generations.\nHe hath shewed strength with his arm: he hath scattered the proud in the imagination of their hearts.\nHe hath put down the mighty from their seat: and hath exalted the humble and meek.\nHe hath filled the hungry with good things: and the rich he hath sent empty away.\nHe remembering his mercy hath holpen his servant Israel: as he promised to our forefathers, Abraham and his seed, for ever.',
+            'Luke 1:46-55',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'wheatly',
+        leaf: 165,
+        text: 'the song of the blessed Virgin, called the Magnificat, from its first word in Latin. It is the first hymn recorded in the New Testament',
+      },
+    ],
+  },
+  {
+    id: 'cantate-domino',
+    title: 'Cantate Domino',
+    opens: ['o sing unto the lord a new song'],
+    passages: ['cantate-domino'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'O sing unto the Lord a new song: for he hath done marvellous things.\nWith his own right hand, and with his holy arm: hath he gotten himself the victory.\nThe Lord declared his salvation: his righteousness hath he openly shewed in the sight of the heathen.\nHe hath remembered his mercy and truth toward the house of Israel: and all the ends of the world have seen the salvation of our God.\nShew yourselves joyful unto the Lord, all ye lands: sing, rejoice, and give thanks.\nPraise the Lord upon the harp: sing to the harp with a psalm of thanksgiving.\nWith trumpets also and shawms: O shew yourselves joyful before the Lord the King.\nLet the sea make a noise, and all that therein is: the round world, and they that dwell therein.\nLet the floods clap their hands, and let the hills be joyful together before the Lord: for he cometh to judge the earth.\nWith righteousness shall he judge the world: and the people with equity.',
+            'Ps 98',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'wheatly',
+        leaf: 166,
+        text: 'This was one of those which, I have already observed, was first added to king Edward’s second Common Prayer.',
+      },
+    ],
+  },
+  {
+    id: 'nunc-dimittis',
+    title: 'Nunc dimittis',
+    opens: [
+      'lord now let your servant depart in peace',
+      'lord now lettest thou thy servant depart',
+    ],
+    passages: ['nunc-dimittis'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Lord, now lettest thou thy servant depart in peace: according to thy word.\nFor mine eyes have seen: thy salvation, Which thou hast prepared: before the face of all people;\nTo be a light to lighten the Gentiles: and to be the glory of thy people Israel.',
+            'Luke 2:29-32',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'wheatly',
+        leaf: 167,
+        text: 'The author of it is supposed to have been he whom the Jews call Simeon the Just, son to the famous Rabbi Hillel, a man of eminent integrity',
+      },
+    ],
+  },
+  {
+    id: 'deus-misereatur',
+    title: 'Deus misereatur',
+    opens: [
+      'may god be merciful unto us and bless us',
+      'god be merciful unto us and bless us',
+    ],
+    passages: ['deus-misereatur'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'God be merciful unto us, and bless us: and shew us the light of his countenance, and be merciful unto us;\nThat thy way may be known upon earth: thy saving health among all nations.\nLet the people praise thee, O God: yea, let all the people praise thee.\nO let the nations rejoice and be glad: for thou shalt judge the folk righteously, and govern the nations upon earth.\nLet the people praise thee, O God: yea, let all the people praise thee.\nThen shall the earth bring forth her increase: and God, even our own God, shall give us his blessing.\nGod shall bless us: and all the ends of the world shall fear him.',
+            'Ps 67',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'wheatly',
+        leaf: 167,
+        text: 'one of those that was introduced in king Edward’s second Liturgy',
       },
     ],
   },
@@ -1687,6 +1700,13 @@ export const COMMENTARY_NOTES = [
             ['life everlasting'],
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 413,
+        text: 'What is called the Apostles’ Creed is the old Roman baptismal creed',
       },
     ],
   },
@@ -1818,48 +1838,6 @@ export const COMMENTARY_NOTES = [
     ],
   },
   {
-    id: 'advent-4',
-    title: 'The fourth Sunday in Advent',
-    opens: ['stir up your power o lord', 'stir up thy power o lord'],
-    texts: [
-      {
-        label: '1662 text',
-        work: 'bcp1662',
-        parts: [
-          [
-            'O Lord, raise up (we pray thee) thy power, and come among us, and with great might succour us;',
-            'Ps 22:19; 80:2; Is 40:29; 51:9; 2 Cor 6:2; Eph 1:19; 6:10',
-            ['might succor us', 'come among us'],
-          ],
-          [
-            'that whereas, through our sins and wickedness, we are sore let and hindered in running the race that is set before us,',
-            'Ps 31:10; 119:32; Is 38:14; Rom 7:5, 22; Heb 12:1; Is 59:2',
-            ['set before us'],
-          ],
-          [
-            'thy bountiful grace and mercy may speedily help and deliver us;',
-            'Ps 31:2; 40:13, 17; 44:26; 70:1; 2 Cor 12:9; Ps 130:8',
-            ['help and deliver us'],
-          ],
-          [
-            'through the satisfaction of thy Son our Lord, to whom with thee and the Holy Ghost be honour and glory, world without end. Amen.',
-            'Is 53:4-6, 12; Rom 3:24-26; 1 John 2:1-2; James 5:11',
-            ['jesus christ our lord'],
-          ],
-        ],
-      },
-      {
-        label: 'Latin text',
-        work: 'blunt',
-        parts: [
-          [
-            'Excita, quaesumus, Domine, potentiam Tuam et veni, et magna nobis virtute succurre; ut per auxilium gratiae Tuae quod nostra peccata praepediunt, indulgentia Tuae propitiationis acceleret. Qui vivis et regnas cum Deo Patre.',
-          ],
-        ],
-      },
-    ],
-  },
-  {
     id: 'collect-of-the-day',
     title: 'The collects',
     section: 'Collect(s) of the Day',
@@ -1905,7 +1883,7 @@ export const COMMENTARY_NOTES = [
       'o god the author of peace and lover of concord',
       'o god who art the author of peace and lover of concord',
     ],
-    passages: ['three-collects'],
+    passages: ['peace-blunt', 'gelasian', 'gregorian', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1948,22 +1926,25 @@ export const COMMENTARY_NOTES = [
           ],
         ],
       },
+    ],
+    source: [
       {
-        label: 'Latin text',
         work: 'blunt',
-        parts: [
-          [
-            'Deus Auctor pacis et Amator, Quem nosse vivere: Cui servire, regnare est; protege ab omnibus impugnationibus supplices Tuos; ut qui in defensione Tua confidimus, nullius hostilitatis arma timeamus. Per Jesum Christum Dominum nostrum. Amen.',
-          ],
-        ],
+        leaf: 228,
+        text: 'This beautiful prayer is translated from one which was used at Lauds in the ancient services, and was also the Post-Communion of a special Eucharistic Office on the subject of peace. It appears in the Sacramentaries of Gelasius and Gregory the Great',
       },
     ],
+    original: {
+      work: 'blunt',
+      leaf: 228,
+      label: 'Latin text',
+    },
   },
   {
     id: 'collect-grace',
     title: 'The third collect, for grace',
     opens: ['o lord our heavenly father almighty and everlasting god'],
-    passages: ['three-collects'],
+    passages: ['grace-blunt', 'gregorian', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2016,16 +1997,19 @@ export const COMMENTARY_NOTES = [
           ],
         ],
       },
+    ],
+    source: [
       {
-        label: 'Latin text',
-        work: 'procter',
-        parts: [
-          [
-            'Domine sancte, pater omnipotens, aeterne Deus, qui nos ad principium hujus diei pervenire fecisti, tua nos hodie salva virtute: et concede ut in hac die ad nullum declinemus peccatum, nec ullum incurramus periculum: sed semper ad tuam justitiam faciendam omnis nostra actio tuo moderamine dirigatur. Per.',
-          ],
-        ],
+        work: 'blunt',
+        leaf: 228,
+        text: 'It is found in Menard’s edition of Gregory the Great’s Sacramentary',
       },
     ],
+    original: {
+      work: 'blunt',
+      leaf: 228,
+      label: 'Latin text',
+    },
   },
   {
     id: 'collect-guidance',
@@ -2085,7 +2069,7 @@ export const COMMENTARY_NOTES = [
       'almighty and everlasting god who alone works great marvels',
       'almighty and everlasting god who alone workest great marvels',
     ],
-    passages: ['clergy-and-people', 'clergy-procter'],
+    passages: ['gelasian', 'clergy-and-people', 'clergy-procter'],
     texts: [
       {
         label: '1662 text',
@@ -2123,16 +2107,19 @@ export const COMMENTARY_NOTES = [
           ],
         ],
       },
+    ],
+    source: [
       {
-        label: 'Latin text',
         work: 'procter',
-        parts: [
-          [
-            'Omnipotens sempiterne deus, qui facis mirabilia magna solus, praetende super famulos tuos pontifices et super cunctas congregationes illis commissas spiritum gratiae salutaris, et ut in veritate tibi complaceant perpetuum eis rorem tuae benedictionis infunde. Per.',
-          ],
-        ],
+        leaf: 427,
+        text: 'it is found as early as the old Roman Sacramentary called Gelasian.',
       },
     ],
+    original: {
+      work: 'procter',
+      leaf: 427,
+      label: 'Latin text',
+    },
   },
   {
     id: 'mission-peoples',
@@ -2238,7 +2225,7 @@ export const COMMENTARY_NOTES = [
       'almighty god you have given us grace at this time',
       'almighty god who hast given us grace at this time',
     ],
-    passages: ['chrysostom', 'chrysostom-procter'],
+    passages: ['chrysostom', 'chrysostom-procter', 'chrysostom-litany'],
     texts: [
       {
         label: '1662 text',
@@ -2275,6 +2262,13 @@ export const COMMENTARY_NOTES = [
             ['life everlasting'],
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 427,
+        text: 'The Prayer of St. Chrysostom is found in the Liturgies of S. Basil and S. Chrysostom',
       },
     ],
   },

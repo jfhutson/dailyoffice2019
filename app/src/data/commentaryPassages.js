@@ -1,7 +1,8 @@
 /*
   The passages of commentary that the notes on the office quote (PASSAGES in
   commentaryNotes.js). Each is an author's whole section on a text, with
-  nothing left out. `notes` are its footnotes, by the numbers in <sup>;
+  nothing left out but the Latin and Greek originals that Procter and Frere and
+  Blunt print, and the footnotes that only give those. `notes` are the author's footnotes, by the numbers in <sup>;
   Procter and Frere's and Wheatly's side headings are the titles and the <b>.
 
   Wheatly's text is that of https://www.scripturalbcp.com, corrected against the
@@ -337,11 +338,8 @@ export default {
     paragraphs: [
       'The first of these is the hymn <i>Te Deum laudamus</i>. In the Breviary it is called the ‘Psalm <i>Te Deum</i>,’ or the ‘Canticle of Ambrose and Augustine,’ from the old legend, that, at the baptism of S. Augustine by S. Ambrose, it was improvised and sung alternately by the two saints by inspiration. Recent researches have discovered the real author in Niceta, missionary Bishop of Remesiana in Dacia at the end of the fourth century. There is no extant testimony to its use earlier than the Rule of S. Benet: by that time it was commonly known throughout Western Christendom, and sung at the end of the night-office. The rubric of the Sarum Breviary appointed it at Mattins on Sundays and Festivals, except in Advent, from Septuagesima to Easter, and on some other days. In 1549 it was ordered to be used ‘<i>daily throughout the year except in Lent</i>,’ when its place was to be taken by <i>Benedicite</i>.<sup>1</sup> The exception was omitted in the rubric of Edward’s Second Prayer Book, but the <i>Benedicite</i> was retained as an alternative.',
       'The following is the Latin original, taken from the printed Sarum Breviary, which gives the text in a form which modern research seems to show to be very generally correct, except in the case of the one word <i>numerari</i> in v. 21. This has no MS. authority at all, and only appeared by mistake for <i>munerari</i> for the first time in the Breviary of 1491; it was, however, unfortunately accepted by the Revisers of the Prayer Book, and has left its mark there.<sup>2</sup>',
-      '1 Te Deum laudamus, te Dominum confitemur:<br>2 Te æternum Patrem omnis terra veneratur.<br>3 Tibi omnes Angeli, tibi cœli et universæ potestates,<br>4 Tibi Cherubin et Seraphin incessabili voce proclamant:<br>5 Sanctus, Sanctus, Sanctus; Dominus Deus Sabaoth:<br>6 Pleni sunt cœli et terra majestatis gloriæ tuæ.<br>7 Te gloriosus Apostolorum chorus,<sup>3</sup><br>8 Te Prophetarum laudabilis numerus,<br>9 Te Martyrum candidatus laudat exercitus.<br>10 Te per orbem terrarum sancta confitetur ecclesia;<br>11 Patrem immensæ majestatis;<br>12 Venerandum tuum verum et unicum Filium;<br>13 Sanctum quoque Paraclytum Spiritum.',
-      '14 Tu Rex gloriæ Christe,<br>15 Tu Patris sempiternus es Filius.<br>16 Tu ad liberandum suscepturus hominem, non horruisti virginis uterum.<br>17 Tu, devicto mortis aculeo, aperuisti credentibus regna cœlorum.<br>18 Tu ad dexteram Dei sedes in gloria Patris.<br>19 Judex crederis esse venturus.<br>20 Te ergo quæsumus, famulis tuis subveni, quos pretioso sanguine redemisti.<br>21 Æterna fac cum sanctis tuis in gloria numerari.',
-      '22 Salvum fac populum tuum Domine: et benedic hæreditati tuæ.<sup>4</sup><br>23 Et rege eos: et extolle illos usque in æternum.<br>24 Per singulos dies benedicimus te:<br>25 Et laudamus nomen tuum in sæculum et in sæculum sæculi.<sup>5</sup><br>26 Dignare Domine die isto: sine peccato nos custodire.<sup>6</sup><br>27 Miserere nostri Domine: miserere nostri.<sup>7</sup><br>28 Fiat misericordia tua Domine super nos: quemadmodum speravimus in te.<sup>8</sup><br>29 In te Domine speravi: non confundar in æternum.',
-      'The hymn contains many phrases which are familiar from their occurrence elsewhere: a specially large part of the language is akin to the <i>contestationes</i>, or prefaces in Gallican liturgies.<sup>9</sup> The verses from 22 onward do not properly form part of the hymn,<sup>10</sup> but were originally suffrages<sup>11</sup> in the form of versicle and response appended to it: many of these still appear in the like relation to the <i>Gloria in excelsis</i> in the Eastern office<sup>12</sup> in a position analogous to that now held by the <i>Te Deum</i> in the West.<sup>13</sup> This suggests the possibility that originally in the West the same was the case, but that when the <i>Gloria in excelsis</i> was transferred to the Mass, the <i>Te Deum</i> was put in to fill the vacant place at Mattins.<sup>14</sup>',
-      'The hymn thus falls into two parts with an appendix: the first part is twofold, comprising (<i>a</i>) a section, analogous to the Preface and <i>Sanctus</i> in the liturgy, setting forth the praise of God the Father, and (<i>b</i>) a section which expresses the Church’s chorus of homage to the blessed Trinity; the second part commemorates, like the liturgy, the work of redemption through Christ, and bases thereon a prayer to Him for help; while the appendix contains the versicles.<sup>15</sup>',
+      'The hymn contains many phrases which are familiar from their occurrence elsewhere: a specially large part of the language is akin to the <i>contestationes</i>, or prefaces in Gallican liturgies.<sup>3</sup> The verses from 22 onward do not properly form part of the hymn,<sup>4</sup> but were originally suffrages<sup>5</sup> in the form of versicle and response appended to it: many of these still appear in the like relation to the <i>Gloria in excelsis</i> in the Eastern office<sup>6</sup> in a position analogous to that now held by the <i>Te Deum</i> in the West.<sup>7</sup> This suggests the possibility that originally in the West the same was the case, but that when the <i>Gloria in excelsis</i> was transferred to the Mass, the <i>Te Deum</i> was put in to fill the vacant place at Mattins.<sup>8</sup>',
+      'The hymn thus falls into two parts with an appendix: the first part is twofold, comprising (<i>a</i>) a section, analogous to the Preface and <i>Sanctus</i> in the liturgy, setting forth the praise of God the Father, and (<i>b</i>) a section which expresses the Church’s chorus of homage to the blessed Trinity; the second part commemorates, like the liturgy, the work of redemption through Christ, and bases thereon a prayer to Him for help; while the appendix contains the versicles.<sup>9</sup>',
     ],
     notes: [
       [
@@ -352,44 +350,26 @@ export default {
         2,
         'There is also an important variation in verse 16, <i>Tu ad liberandum mundum suscepisti hominem</i>: but this is now recognised to be probably an Irish emendation.',
       ],
+      [3, 'See Burn, <i>Introduction to the Creeds</i>, pp. 265—272.'],
       [
-        3,
-        'Cp. S. Cyprian. <i>De Mortalitate</i>, c. 26 (ed. Hartel, I. 313): ‘Illic apostolorum gloriosus chorus: illic prophetarum exultantium numerus: illic martyrum innumerabilis populus...’',
-      ],
-      [4, 'From Ps. xxvii. 9 (Vulgate).'],
-      [
-        5,
-        '(24, 25) Ps. cxliv. 2. The first of the versicles after the Δόξα ἐν ὑψίστοις—Καθ’ ἑκάστην ἡμέραν εὐλογήσω σε, καὶ αἰνέσω τὸ ὄνομά σου εἰς τὸν αἰῶνα καὶ εἰς τὸν αἰῶνα τοῦ αἰῶνος. <i>Horologion</i>, p. 70.',
-      ],
-      [
-        6,
-        '(26) The second Greek versicle:—Καταξίωσον, Κύριε, ἐν τῇ ἡμέρᾳ ταύτῃ ἀναμαρτήτους φυλαχθῆναι ἡμᾶς.',
-      ],
-      [7, '(27) Ps. cxxii. 3.'],
-      [
-        8,
-        '(28) Ps. xxxii. 22. The fourth Greek versicle:—Γένοιτο, Κύριε, τὸ ἔλεός σου ἐφ’ ἡμᾶς, καθάπερ ἠλπίσαμεν ἐπὶ σέ.',
-      ],
-      [9, 'See Burn, <i>Introduction to the Creeds</i>, pp. 265—272.'],
-      [
-        10,
+        4,
         'Some MSS. indeed do not contain them, and the fact is confirmed by the evidence of literary style (see Burn, pp. 248 and ff.), and of the music, which ended at the same point. (See <i>Dict. Hymn.</i> 1131.)',
       ],
-      [11, 'For the history of suffrages, see below, pp. 386 and 392.'],
+      [5, 'For the history of suffrages, see below, pp. 386 and 392.'],
       [
-        12,
+        6,
         'This has been a morning hymn since the fourth century. See <i>Apost. Const.</i> vii. 47, and Pseudo-Athanasius <i>De virginitate</i>, 20: Migne, <i>P. G.</i> XXXVIII. 275.',
       ],
       [
-        13,
+        7,
         'These verses from the Psalms are taken from S. Jerome’s revision, which came into use in Gaul about the end of the fourth century. This makes the beginning of the fifth century the earliest date for these additions. In the body of the hymn it is the pre-Hieronymian version which is quoted, <i>e.g.</i> verse 17 <i>aculeo</i> not <i>stimulo</i> in 1. Cor xv. 55.',
       ],
       [
-        14,
+        8,
         'Cesarius prescribes both <i>Te Deum</i> and <i>Gloria in excelsis</i> with its capitellum or versicle. <i>Regula ad mon.</i> xxi. in Migne <i>P. L.</i> LXVII. 1162, and fuller provision in the <i>Regula</i> xi. printed in <i>Acta SS.</i> Jan. 12.',
       ],
       [
-        15,
+        9,
         'For the whole subject see Burn, <i>l. c.</i> chapter xi. Dowden, <i>Workmanship</i>, ch. vii.',
       ],
     ],
@@ -431,7 +411,7 @@ export default {
     notes: [
       [
         1,
-        '‘Omnipotens sempiterne deus, qui facis mirabilia magna solus, prætende super famulos tuos pontifices et super cunctas congregationes illis commissas spiritum gratiæ salutaris, et ut in veritate tibi complaceant perpetuum eis rorem tuæ benedictionis infunde. Per.’ There has thus been an English version of it in the Primer since the fourteenth century: Maskell, II. p. 107 [III. 111]. It was somewhat altered in the Prayer Book for Scotland (1637); being entitled, ‘<i>A Prayer for the holy clergy</i>,’ and commencing, ‘Almighty and everlasting God, who only workest great and marvellous things: Send down upon our Bishops, Presbyters and Curates, &amp;c.’ In the American Prayer Book the language was again altered, ‘Almighty and everlasting God, from whom cometh every good and perfect gift; Send down upon our Bishops and other Clergy, and upon the Congregations, &amp;c.’',
+        'There has thus been an English version of it in the Primer since the fourteenth century: Maskell, II. p. 107 [III. 111]. It was somewhat altered in the Prayer Book for Scotland (1637); being entitled, ‘<i>A Prayer for the holy clergy</i>,’ and commencing, ‘Almighty and everlasting God, who only workest great and marvellous things: Send down upon our Bishops, Presbyters and Curates, &amp;c.’ In the American Prayer Book the language was again altered, ‘Almighty and everlasting God, from whom cometh every good and perfect gift; Send down upon our Bishops and other Clergy, and upon the Congregations, &amp;c.’',
       ],
     ],
   },
@@ -454,6 +434,567 @@ export default {
       'It was composed or compiled by Reynolds, Bishop of Norwich, for the revision of 1661. The first portion of it appears to be borrowed from the following opening of a Thanksgiving composed by Queen Elizabeth after one of her progresses, and which is printed (from a copy in the State Paper Office) in the “Liturgies of Queen Elizabeth” of the Parker Society, p. 667: “I render unto Thee, O Merciful and Heavenly Father, most humble and hearty thanks for Thy manifold mercies so abundantly bestowed upon me, as well for my creation, preservation, regeneration, and all other Thy benefits and great mercies exhibited in Christ Jesus . . .” But it is possible that there is some older prayer, as yet unnoticed, which was the original of both Queen Elizabeth’s and Bishop Reynolds’.',
       'The remarks which have been made respecting the special clause in the “Prayer for all Conditions of Men,” apply also to the special clause in the General Thanksgiving.',
       'There is no authority whatever for the congregation saying the General Thanksgiving with or after the Minister. Wherever this is intended the several clauses of the formulary are printed with capital initials.',
+    ],
+  },
+  litany: {
+    paragraphs: [
+      '<b>The signification of the word Litany.</b> After the order for the morning and evening prayer in our present Liturgy, as well as in all the old ones, stands <i>the confession of our Christian faith, commonly called the Creed of Athanasius</i>,<sup>1</sup> which hath already been spoken to: and then <i>followeth the Litany or general supplication to be sung or said after morning prayer, upon Sundays, Wednesdays, and Fridays, and at all other times when it shall be commanded by the ordinary.</i> The word <i>Litany</i>, as it is explained by our present Liturgy, signifies <i>a general supplication</i>; and so it is used by the most ancient heathens, viz. “for an earnest supplication to the gods made in time of adverse fortune;<sup>2</sup> and in the same sense it is used in the Christian Church, viz. for a supplication and common intercession to God, when his wrath lies heavy upon us.”<sup>3</sup> Such a kind of supplication was the fifty-first psalm, which may be called David’s litany. Such was that litany of God’s appointing in Joel,<sup>4</sup> where, in a general assembly, the priests were <i>to weep between the porch and the altar</i>, and to say, <i>Spare thy people, O Lord</i>: (in allusion to which place, our Litany, retaining also the same words, is enjoined, by the royal injunctions still in force,<sup>5</sup> to be said or sung in the <i>midst</i> of the church, at a low desk before the chancel door, anciently called the <i>falled stool</i>.<sup>6</sup>) <b>Why sung in the midst of the church.</b> And such was that litany of our Saviour,<sup>7</sup> which he thrice repeated <i>with strong crying and tears</i>.<sup>8</sup>',
+      '<b>§.2. The antiquity of litanies in this form.</b> As for the <i>form</i> in which they are now made, viz. in short requests by the priests, to which the people all answer, it appears to be very ancient; for St. Basil tells us, that litanies were read in the church of Neocæsarea, between Gregory Thaumaturgus’s time and his own.<sup>9</sup> And St. Ambrose hath left a form of litany, which bears his name, agreeing in many things with this of ours. For when miraculous gifts began to cease, they wrote down several of those forms, which were the original of our modern office.',
+      '<b>§.3. Litanies used in procession.</b> About the year 400 they began to be used in procession, the people walking barefoot, and saying them with great devotion; by which means, it is said, several countries were delivered from great calamities.<sup>10</sup> About the year 600, Gregory the Great, out of all the litanies extant, composed that famous sevenfold litany,<sup>11</sup> by which Rome was delivered from a grievous mortality;<sup>12</sup> which hath been a pattern to all the Western Churches since; and to which ours comes nearer than that in the present Roman Missal, wherein later popes had put in the invocation of saints, which our reformers have justly expunged. But here we must observe, that litanies were of use before processions, and remained when they were taken away. For those processional litanies having occasioned much scandal, it was decreed “that the litanies should for the future only be used within the walls of the church;”<sup>13</sup> and so they are used amongst us to this day.',
+      '<b>§.4. Why said on Sundays, Wednesdays, and Fridays.</b> In the Common Prayer Book of 1549, (i. e. in the first book of king Edward,) the Litany was placed between the communion office, and the office for baptism, with this single title, <i>The Letany</i><sup>14</sup> <i>and Suffrages</i>, and without any rubric either before or after it. But at the end of the communion office the first rubric began thus: <i>Upon Wednesdays and Fridays the English Litany shall be said or sung in all places, after such form as is appointed by the King’s Majesty’s Injunctions: or as it shall be otherwise appointed by his Highness.</i> What this <i>form</i> was I shall mention presently from the Injunctions themselves: but first I must observe, that Wednesdays and Fridays are here only mentioned, which were the ancient fasting-days of the primitive Church:<sup>15</sup> the death of Christ being designed on the Wednesday, when he was sold by Judas, and accomplished on the Friday, when he died on the cross.<sup>16</sup> As to Sunday, I find no direction relating to it; though I conclude from two other rubrics, which dispense with the use of it on some particular Sundays, that it was generally used on all the rest. For among the notes of explication at the end of that book, the two last allow that <i>upon Christmas-day, Easter-day, the Ascension-day, Whit-Sunday, and the feast of Trinity, may be used any part of holy Scripture, hereafter to be certainly limited and appointed instead of the Litany.</i> And that <i>if there be a sermon, or for other great cause, the curate by his discretion may leave out the Litany, the Gloria in Excelsis, the Creed, the Homily, and the Exhortation to the Communion.</i> But in the review of the Common Prayer in 1552, the Litany was placed where it stands at this time, with direction at the beginning, that it should <i>be used on Sundays, Wednesdays, and Fridays; and at other times when it shall be commanded by the ordinary.</i> And the order for <i>Sunday</i> has continued ever since; I suppose partly because there is then the greatest assembly to join in so important a supplication, and partly that no day might seem to have a more solemn office than the Lord’s day.',
+      '<b>§.5. What time of the day it is to be used.</b> The particular <i>time of the day</i> when it is to be said seems now different from what it was formerly: in king Edward’s and queen Elizabeth’s time, it seems it was used as preparatory to the second service. For by their Injunctions<sup>17</sup> it was ordered, that <i>immediately before high mass, or the time of communion of the sacrament, the priests with others of the quire should kneel in the midst of the church, and sing or say plainly and distinctly the Litany which is set forth in English, with all the suffrages following.</i> And even long afterwards it was a custom in several churches <i>to toll a bell</i> whilst the Litany was reading, to give notice to the people that the communion service was coming on.<sup>18</sup> And indeed till the last review in 1661 the Litany was designed to be a distinct service by itself, and to be used some time after the morning prayer was over; as may be gathered from the rubric before the commination in all the old Common Prayer Books, which orders, that <i>after morning prayer, the people being called together by the ringing of a bell, and assembled in the church, the English Litany shall be said after the accustomed manner.</i> This custom, as I am informed, is still observed in some cathedrals and chapels:<sup>19</sup> though now, for the most part, it is made one office with the morning prayer; it being ordered by the rubric before the prayer for the king, to be read after the third collect for grace, instead of the intercessional prayers in the daily service. Which order seems to have been formed from the rubric before the litany in the Scotch Common Prayer Book, which I have transcribed in the margin.<sup>20</sup> And accordingly we find that, as the aforementioned rubric before the commination office is now altered, both the morning prayer and Litany are there supposed to be read at one and the same time.',
+      '<b>§.6. One out of every family to attend the Litany.</b> By the fifteenth canon above mentioned, whenever the Litany is read, <i>every householder dwelling within half a mile of the church, is to come or send one at the least of his household fit to join with the minister in prayers.</i>',
+      '<b>§.7. The minister to kneel.</b> The <i>posture</i>, which the minister is to use in saying the Litany, is not prescribed in any present rubric, except that, as it is now a part of the morning service for the days above mentioned, it is included in the rubric at the end of the suffrages after the second Lord’s prayer, which orders <i>all to kneel</i> in that place, after which there is no direction for <i>standing</i>. And the Injunctions of king Edward and queen Elizabeth both appoint, that the <i>priests, with others of the choir, shall kneel in the midst of the church, and sing or say plainly and distinctly the Litany, which is set forth in English, with all the suffrages following, to the intent the people may hear and answer</i>, &amp;c.<sup>21</sup> As to the posture of the people, nothing need to be said in relation to that, because whenever the priest kneels, they are always to do the same.',
+      '<b>§.8. The irregularity of singing the Litany by laymen.</b> The singing of this office by laymen, as practised in several cathedrals and colleges, is certainly very unjustifiable, and deservedly gives offence to all such as are zealous for regularity and decency in divine worship. And therefore (since it is plainly a practice against the express rules of our Church, crept in partly through the indevout laziness of minor canons and others, whose duty it is to perform that solemn office; and partly through the shameful negligence of those who can and ought to correct whatever they see amiss in such matters) it cannot surely be thought impertinent, if I take hold of this opportunity to express my concern at so irreligious a custom. And to shew that I am not singular in my complaint, I shall here transcribe the words of the learned Dr. Bennet, who hath some time since, upon a like occasion, very severely, but with a great deal of decency, inveighed against this practice; though I cannot learn that he has yet been so fortunate as to obtain much reformation.',
+      '“I think myself obliged (saith he<sup>22</sup>) to take notice of a most scandalous practice, which prevails in many such congregations, as ought to be fit precedents for the whole kingdom to follow. It is this; that laymen, and very often young boys of eighteen or nineteen years of age, are not only permitted, but obliged to perform this office, which is one of the most solemn parts of divine service, even though many priests and deacons are at the same time present.',
+      '“Those persons upon whom it must be charged, and in whose power it is to rectify it, cannot but know that this practice is illegal, as well as abominable in itself, and a flat contradiction to all primitive order. And one would think, when the nation swarms with such as ridicule, oppose, and deny the distinction of clergy and laity; those who possess some of the largest and most honourable preferments in the Church, should be ashamed to betray her into the hands of her professed enemies, and to put arguments into their mouths, and declare by their actions that they think any layman whatsoever as truly authorized to minister in holy things as those who are regularly ordained. Besides, with what face can those persons blame the dissenting teachers for officiating without episcopal ordination, when they themselves do not only allow of but require the same thing?”',
+    ],
+    notes: [
+      [
+        1,
+        'The words <i>commonly called the Creed of Athanasius</i> were added at the Restoration.',
+      ],
+      [
+        2,
+        'Πολλὰ δὲ καὶ σπένδων χρυσέῳ δέπαϊ Λιτάνευεν. Hom. Il. Ψ. Φίλως Λιτάνευε τοκῆας Μῆτιν συμφράσασθαι. Hesiod. Theog.',
+      ],
+      [
+        3,
+        'Λιτανεία δέ ἐστι παράκλησις πρὸς Θεὸν, καὶ ἱκεσία—δι’ ὀργὴν ἐπιφερομένην. Symeon. Thessal. Opusc. de Hæret.',
+      ],
+      [4, 'Joel ii.'],
+      [
+        5,
+        'Injunctions of Edward VI. and of queen Elizabeth, A. D. 1559, in bishop Sparrow’s Collect. p. 8 and 72.',
+      ],
+      [
+        6,
+        'See a note of bishop Andrews, in Dr. Nichols’s Additional Notes, p. 22, col. 1.',
+      ],
+      [7, 'Luke xxii. 44.'],
+      [8, 'Heb. v. 7.'],
+      [9, 'Basil. Ep. 63, ad Neocæsar.'],
+      [10, 'Vid. Niceph. Hist. l. 14, c. 3, tom. ii. p. 443, A.'],
+      [
+        11,
+        'It was called <i>Litania septiformis</i>, or the sevenfold litany, because he ordered the Church to make their procession in seven classes: viz. first the clergy, then the laymen, next the monks, after the virgins, then the married women, next the widows, last of all the poor and the children. Vide Greg. lib. 11, Ep. 2, and Strabo de Offic. Eccles. c. 28.',
+      ],
+      [12, 'Paul. Diac. l. 18, et Balæus in Vit. Greg.'],
+      [13, 'Concil. Coloniens.'],
+      [14, 'So the word was spelt in all the old Common Prayer Books.'],
+      [
+        15,
+        'Clem. Alex. Strom. 7, c. 744, B. Tertul. de Jejun. c. 2, p. 545, A. Epiphan. adv. Hæres. l. 3, tom. i. p. 910, B.',
+      ],
+      [
+        16,
+        'Petrus Alexandrinus, ap. Albaspinæum, l. i. Obs. 16, p. 35, col. 1, E.',
+      ],
+      [17, 'Sparrow’s Collections, p. 8, 72.'],
+      [18, 'Heylin’s Antidot. Lincoln. cap. 10, sect. 3, p. 59.'],
+      [
+        19,
+        'As at Worcester Cathedral and Merton College in Oxford, where morning prayer is read at six or seven, and the Litany at ten.',
+      ],
+      [
+        20,
+        'Here followeth the Litany to be used after the third collect at morning prayer, called the collect for grace, upon Sundays, Wednesdays, and Fridays, and at other times, when it shall be commanded by the Ordinary, and without the omission of any part of the other daily service of the Church on those days.',
+      ],
+      [21, 'See Bishop Sparrow, as in page 165, note 17.'],
+      [22, 'Upon the Common Prayer, page 94.'],
+    ],
+  },
+  invocation: {
+    paragraphs: [
+      '<b>The invocation.</b> We have a divine command to call upon God for mercy in the time of trouble;<sup>23</sup> and all the litanies I have seen begin with this solemn word, Κύριε ἐλέησον, <i>Lord have mercy upon us</i>. So that this invocation is the sum of the whole Litany, being a particular address for mercy, first to each person in the glorious Trinity, and then to them all together. The address being urged by two motives, viz. first, because we are <i>miserable</i>; and secondly, because we are <i>sinners</i>: upon both which accounts we extremely need mercy.',
+      '<b>§.2. Why repeated by the whole congregation.</b> The design of the people’s repeating these whole verses after the minister is, that every one may first crave to be heard in his own words: which when they have obtained, they may leave it to the priest to set forth all their needs to Almighty God, provided that they declare their assent to every petition as he delivers it.',
+    ],
+    notes: [[23, 'James v. 13.']],
+  },
+  deprecations: {
+    paragraphs: [
+      '<b>The deprecations.</b> Having opened the way by the preceding invocation, we now begin to ask: and because deliverance from evil is the first step to felicity, we begin with these deprecations for removing it. Both the Eastern and Western Church begin their litanies after the same manner,<sup>24</sup> theirs as well as ours being a paraphrase upon that petition in the Lord’s prayer, <i>deliver us from evil</i>.',
+      '<b>§.2. The method of them.</b> But because our requests ought to ascend by degrees; before we ask for a perfect deliverance, we beg the mercy of forbearance. For we confess <i>we have sinned with our fathers</i>, and that therefore God may justly punish us, not only for our own sins, but for theirs also, which we have made our own by imitation: for which reason we beg of him <i>not to remember</i>, or <i>take vengeance</i> of us for them, especially since he has himself so dearly purchased our pardon with his own <i>most precious blood</i>. But however if we cannot obtain to be wholly spared, but that he may see it good for us to be a little under chastisement; then we beg his correction may be short, and soon removed, and that <i>he would not be angry with us for ever</i>.',
+      'And the sum of all that we pray against being deliverance from the evils of sin and punishment, we begin the next petition with two general words which comprehend both: for <i>evil and mischief</i> signify wickedness and misery: and as the first is caused by the <i>crafts and assaults of the Devil</i>, so the second is brought upon us by the just <i>wrath of God</i> here, and completed by <i>everlasting damnation</i> hereafter: and therefore we desire to be delivered both from sin and the punishment of it; as well from the causes that lead to it, as the consequences that follow it.',
+      'After we have thus prayed against sin and misery in general, we descend regularly to the particulars, reckoning divers kinds of the most notorious sins, some of which have their seat in the heart or mind, and others in the body. And first we begin against those of the heart, where all sins begin, and there recount first the sins concerning ourselves: and, secondly, those concerning our neighbours. Of the former sort are <i>blindness of heart</i>, (which we place in the front as the cause of all the rest,) and <i>pride, vainglory, and hypocrisy</i>, which are united together in this deprecation, as vices which generally accompany one another. Of the other sort are <i>envy, hatred, and malice, and all uncharitableness</i>; in which words are comprehended all those sins which we do, or can, commit against our neighbour in our hearts.',
+      '<b>Deadly sin, what it signifies.</b> From the heart sin spreads further into the life and actions, and thither our Litany now pursues it, beginning with that which St. Paul reckons first among the works of the flesh,<sup>25</sup> but which is notwithstanding the boldest and most barefaced sin in this lewd age, viz. <i>fornication</i>, which is not to be restrained to the defiling of single persons, but comprehends under it all acts of uncleanness whatsoever. But though this be a <i>deadly</i> sin, yet it is not the only one, and therefore we pray to be delivered from <i>all other deadly sins</i>; by which we understand not such as are deadly by way of distinction, or as they stand in opposition to <i>venial</i> sins, (for there are no sins venial in their own nature) but such as are those which David calls <i>presumptuous</i>, and begs particular preservation from,<sup>26</sup> or those which are most heinous and crying above others. For though every sin deserves damnation in its own nature, yet we know that the infinite goodness of God will not inflict it for every sin. But then there are some sins so exceeding great, that they are inconsistent even with the gospel-clemency, and immediately render a man obnoxious to the wrath of God, and in danger of eternal damnation. And these are they which we pray against, together with all other sins, which we are apt to fall into through <i>the deceits of</i> our three great enemies, which we renounced in baptism, <i>the world, the flesh, and the Devil.</i>',
+      '<b>Why we pray against sudden death.</b> When the cause is removed, there are hopes the consequences may be prevented: and therefore, after we have petitioned against all sin, we may regularly pray against all those judgments with which God generally scourges those who offend him; whether they are such as fall upon whole nations and kingdoms, and either come immediately from the hand of God, as <i>lightning and tempest, plague, pestilence, and famine</i>: or else are inflicted by the hands of wicked men, as his instruments, as <i>battle and murder</i>: or whether they are such as fall upon particular persons only, as <i>sudden death</i>; such as happens sometimes by violence, as by stabbing, burning, drowning, or the like; or else on a sudden, and in a moment’s time, without any warning or apparent cause. And though both these kinds of death may sometimes happen to very good men, yet if we consider that by such means we may leave our relations without comfort, and our affairs unsettled; and may ourselves be deprived of the preparative ordinances for death, and have no time to fit our souls for our great account; prudence as well as humility will teach us to pray against them.',
+      'Having thus deprecated those evils which might endanger our lives, we proceed next to pray against such as would deprive us of our peace and truth: as well those which are levelled at the state, as is all <i>sedition, privy conspiracy, and rebellion</i>,<sup>27</sup> as those which portend the ruin of the Church, as <i>all false doctrine, heresy, and schism</i>.<sup>27</sup> And then we conclude with the last and worst of God’s judgments, which he generally inflicts upon those whom neither private nor public calamities will reform, viz. <i>hardness of heart, and contempt of his word and commandment</i>: for when people amend not upon those punishments which are inflicted upon their estates and persons, upon the Church and State; then the patience of God is tired out, and he withdraws his grace, and gives them up to a reprobate sense, the usual prologue to destruction and damnation, from which deplorable state, <i>good Lord deliver us</i>.',
+      'And now to be delivered from all these great and grievous evils, is a mercy so very desirable, that it ought to be begged by the most importunate kind of supplication imaginable; and such are the two next petitions, which the Latins call <i>Obsecrations</i>, in which the Church beseeches our dear Redeemer to deliver us from all the evils we have been praying against, <i>by the mystery of his holy incarnation</i>, &amp;c., i.e. she lays before our Lord all his former mercies to us expressed in his <i>incarnation, nativity, circumcision, baptism</i>, and in every thing else which he has done and suffered for us; and offers these considerations to move him to grant our requests, and to deliver us from those evils.',
+      'And though we are always either under or near some evil, for which reason it is never unseasonable to pray for deliverance; yet there are some particular times when we stand in more especial need of the divine help: and they are either during our lives, or at our deaths. During our lives we particularly want the divine assistance, first in <i>all times of tribulation</i>, when we are usually tempted to murmuring, impatience, sadness, despair, and the like; and these we pray against now, before the evil day comes: not that God would deliver us <i>from</i> all such times, which would be an unlawful request; but that he would support us <i>under</i> them whenever he shall please to inflict them. The other part of our lives which we pray to be delivered in, is <i>all time of</i> our wealth, i.e. of our welfare and prosperity, which are rather more dangerous than our time of adversity: all kinds of prosperity, especially plenty and abundance, being exceedingly apt to increase our pride, to inflame our lusts, to multiply our sins, and in a word, to make us forget God, and grow careless of our souls. And therefore we had need to pray that in all such times God would be pleased <i>to deliver us</i>. But whether we spend our days in prosperity or adversity, they must all end in <i>death, in the hour of</i> which the Devil is always most active, and we least able to resist him. Our pains are grievous, and our fears many, and the danger great of falling into impatience, despair, or security: and therefore we constantly pray for deliverance in that important hour, which if God grant us, we have but one request more, and that is, that he would also deliver us <i>in the day of judgment</i>; which is the last time a man is capable of deliverance, since if we be not delivered then, we are left to perish eternally. How fervently therefore ought we to pray for ourselves all our life long, as St. Paul prayed for Onesiphorus,<sup>28</sup> that <i>the Lord would grant unto us that we may find mercy of the Lord in that day!</i>',
+    ],
+    notes: [
+      [24, 'Liturg. S. Chrysos. et S. Basil.—Miss. sec. Us. Sarisb.'],
+      [25, 'Gal. v. 19.'],
+      [26, 'Psalm xix. 13.'],
+      [
+        27,
+        '<i>Rebellion, schism.</i>] Both these words were added in the review after the restoration of king Charles II., to deprecate for the future the like subversion of Church and State to what they had then so lately felt. After <i>privy conspiracy</i> in both Common Prayer Books of king Edward VI. followed, <i>from the tyranny of the Bishop of Rome and all his detestable enormities</i>: but this has ever since been omitted.',
+      ],
+      [28, '2 Tim. i. 18.'],
+    ],
+  },
+  intercessions: {
+    paragraphs: [
+      '<b>The intercessions.</b> If the institution of God be required to make this part of our Litany necessary, we have his positive command by St. Paul, to <i>make intercession for all men</i>;<sup>29</sup> and if the consent of the universal Church can add any thing to its esteem, it is evident that this kind of prayer is in all the Liturgies in the world, and that every one of the petitions we are now going to discourse of are taken from the best and oldest litanies extant. All therefore that will be necessary here, is to shew the admirable method and order of these intercessions, which are so exact, curious, and natural, that every degree of men follow in their due place; and, at the same time, so comprehensive, that we can think of no sorts of persons but who are enumerated, and for whom all those things are asked which all and every of them stand in need of.',
+      '<b>§.2. The method and order of them.</b> But because it may seem presumptuous for us to pray for others, who are unworthy to pray for ourselves, before we begin, we acknowledge that we are sinners: but yet, if we are penitent, we know our prayers will be acceptable: and therefore in humble confidence of his mercy, and in obedience to his command, <i>We sinners do beseech him to hear us</i> in these our intercessions, which we offer up, first, for the <i>holy Church universal</i>, the common mother of all Christians, as thinking ourselves more concerned for the good of the whole, than of any particular part.',
+      'After this, we pray for our own Church, to which, next the catholic Church, we owe the greatest observance and duty; and therein, in the first place, for the principal members of it, in whose welfare the peace of the Church chiefly consists: such as is the <i>king</i>, whom, because he is the supreme governor of the Church in his dominions, and so the greatest security upon earth to the true religion, we pray for in the three next petitions, that he may be orthodox, pious, and prosperous.<sup>30</sup> And though at present we may be happy under him; yet because his crown doth not render him immortal, and the security of the government ordinarily depends upon the <i>royal family</i>, we pray in the next place for them, (and particularly for the heir apparent,) that they may be supplied with all spiritual blessings, and preserved from all plots and dangers.<sup>31</sup>',
+      'The Jews and Gentiles always reckoned their chief priests to be next in dignity to the king;<sup>32</sup> and all ancient Liturgies pray for the clergy immediately after the royal family, as being the most considerable members of the Christian Church, distinguished here into those three apostolical orders of <i>bishops, priests, and deacons</i>; though in all former Common Prayer Books they were called the <i>bishops, pastors, and ministers of the Church</i>, except in the Scotch Liturgy, which for <i>pastors</i> had <i>presbyters</i>.',
+      'Next to these follow those who are eminent in the state, viz. <i>the lords of the council and all the nobility</i>, who by reason of their dignity and trust have need of our particular prayers, and were always prayed for in the old Liturgies, by the title of the <i>whole palace</i>.',
+      'After we have prayed for all the nobility in general, we pray for such of the nobility and gentry as are <i>magistrates</i>, or more inferior governors of the people, according to the example of the primitive Christians, and in obedience to the positive command of St. Paul, who enjoins us to pray <i>for all that are in authority.</i><sup>33</sup>',
+      'After these we pray for <i>all the people</i>, i.e. all the commons of the land, who are the most numerous, though the least eminent; and unless they be safe and happy, the governors themselves cannot be prosperous, the diseases of the members being a trouble to the head also.',
+      'And though we may be allowed to pray for our own nation first, yet our prayers must extend to all mankind; and therefore in the next place we pray for the whole world, in the very words of ancient Liturgies, viz. that <i>all nations may have unity</i> at home among themselves, <i>peace</i> with one another, <i>and concord</i>, i.e. amity, commerce, and leagues.',
+      'Having thus prayed for temporal blessings both for ourselves and others, it is time now to look inward, and to consider what is wanting for our souls; and therefore we now proceed to pray for spiritual blessings, such as virtue and goodness. And, first, we pray that the principles of it may be planted in our <i>hearts</i>, viz. the <i>love and dread</i> of God, and then that the practice of it may be seen in our lives, by our <i>diligent living after his commandments.</i>',
+      'But though we receive grace, yet if we do not improve it, we shall be in danger of losing it again; and therefore having in the former petition desired that we might become good, we subjoin this that we may grow better: begging <i>increase of grace</i>, and also that we may use proper means thereunto, such as is the <i>meekly hearing God’s word</i>, &amp;c.',
+      'From praying for the sanctification and improvement of those within the Church, we become solicitous for the conversion of those that are without it; being desirous that <i>all should be brought into the way of truth who have erred or are deceived.</i>',
+      'But though those without the Church are the most miserable, yet those within are not yet so happy as not to need our prayers; some of them standing in need of <i>strength</i>, and others of <i>comfort</i>: these blessings therefore we now ask for those that want them.',
+      'Having thus considered the souls of men, we go on next to such things as concern their bodies, and to pray for all the afflicted in general; begging of God to <i>succour all that are in danger</i>, by preventing the mischief that is falling upon them; to <i>help those that are in necessity</i>, by giving them those blessings they want; and <i>to comfort all that are in tribulation</i>, by supporting them under it, and delivering them out of it.',
+      'And because the circumstances of some of these hinder them from being present to pray for themselves; we particularly remember them, since they more especially stand in need of our prayers, such as are <i>all that travel by land or by water</i>, and the rest mentioned in that petition.',
+      'There are other afflicted persons who are unable to help themselves, such as are <i>fatherless children and widows</i>, who are too often destitute of earthly friends; and such as are <i>desolate</i> of maintenance and lodging; or are <i>oppressed</i> by the false and cruel dealings of wicked and powerful men; and therefore these also we particularly recommend to God, and beg of him to <i>defend and provide</i> for them.',
+      'And after this large catalogue of sufferers as well in spiritual as temporal things; lest any should be passed who are already under or in danger of any affliction, we pray next that God would <i>have mercy upon all men</i>.',
+      'And then, to shew we have no reserve or exception in our charity or devotions, we pray particularly for our <i>enemies, persecutors, and slanderers</i>; who we desire may be partakers of all the blessings we have been praying for, and that God would moreover <i>forgive them, and turn their hearts</i>.',
+      'After we have thus prayed, first for ourselves and then for others, we proceed to pray for them and ourselves together: begging, first, whatsoever is necessary for the sustenance of our bodies, comprehended here under the <i>fruits of the earth</i>.',
+      'And then, in the next petition, asking for all things necessary to our souls, in order to bring them to eternal happiness, viz. <i>true repentance, forgiveness of all our sins</i>, &amp;c., <i>and amendment of life</i>. Which last petition is very proper for a conclusion. For we know that if we do not amend our lives, all these intercessions will signify nothing, because God will not hear impenitent sinners. We therefore earnestly beg repentance and amendment of life, that so all our preceding requests may not miscarry.',
+      'And now having presented so many excellent supplications to the throne of grace; if we should conclude them here, and leave them abruptly, it would look as if we were not much concerned whether they were received or not: and therefore the Church has appointed us to pursue them still with vigorous importunities, and redoubled entreaties. And for this reason we now call upon our Saviour, whom we have all this while been praying to, and <i>beseech</i> him by his divinity, as he is the <i>Son of God</i>, and consequently abundantly able to help us in all these things, that he would <i>hear us</i>: and then afterwards invocate him by his humanity, beseeching him by his sufferings for us, when he became <i>the Lamb of God</i>, and was sacrificed to <i>take away the sins of the world</i>, that he would <i>grant us</i> an interest in that <i>peace</i>, which he then made with God, and the peace of conscience following thereupon; and that he would <i>have mercy upon us</i>, and take away our sins, so as to deliver us from guilt and punishment.',
+      'And lastly, we beg of him, as he is the <i>Lord Christ</i>, our anointed Mediator, to <i>hear us</i>, and favour us with a gracious answer to all these intercessions.',
+      'Finally, that our conclusion may be suitable to our beginning, we close up all with an address to the whole Trinity, <i>Father, Son, and Holy Ghost</i>, for that mercy which we have been begging in so many particulars: this one word comprehends them all, and therefore these three sentences are the epitome of the whole Litany; and considering how often and how many ways we need mercy, we can never ask it too often. But of these see more in the former chapter, sect. xvi.',
+    ],
+    notes: [
+      [29, '1 Tim. ii. 1.'],
+      [
+        30,
+        'In king Edward’s Liturgies the first petition for the king was only this: <i>That it may please thee to keep Edward the Sixth, thy servant, our king and governor.</i>',
+      ],
+      [
+        31,
+        'This petition was not added till king James the First’s time, for a reason given in the section upon the prayer for the royal family in the daily service.',
+      ],
+      [32, 'Alex. ab Alex. l. 2, c. 8.'],
+      [33, '1 Tim. ii. 2.'],
+    ],
+  },
+  supplications: {
+    paragraphs: [
+      '<b>The original of the supplications.</b> The following part of this Litany we call the <i>supplications</i>, which were first collected, and put into this form, when the barbarous nations first began to overrun the empire, about six hundred years after Christ: but considering the troubles of the Church militant, and the many enemies it always hath in this world, this part of the Litany is no less suitable than the former at all times whatsoever.',
+      '<b>§.2. The Lord’s Prayer.</b> We begin with the Lord’s prayer, of which we have spoke before,<sup>34</sup> and need only observe here, that the ancients annexed it to every office, to shew both their esteem of that, and their mean opinion of their own composures, which receive life and value from this divine form.',
+      '<b>§.3. Pr. O Lord, deal not, &amp;c. Ans. Neither reward us, &amp;c.</b> After this, we proceed to beg deliverance from our troubles: but because our consciences presently suggest, that our iniquities deserve much greater, and that therefore we cannot expect to be delivered, since we suffer so justly; we are put in mind that <i>God doth not deal with us after our sins, nor reward us according to our iniquities</i>.<sup>35</sup> And therefore we turn these very words into supplication, and thereby clear his justice in punishing us, but apply to his mercy to proportion his chastisements according to our ability of bearing, and not according to the desert of our offences.',
+      '<b>§.4. The prayer against persecution.</b> The way being thus prepared, the priest now begins to pray for the people alone: but lest they should think their duty at an end, as soon as the responses are over, he enjoins them to accompany him in their hearts still by that ancient form <i>Let us pray:</i><sup>36</sup> and then proceeds to the prayer against persecution, which is collected partly out of the Scripture, and partly out of the primitive forms, and is still to be found entire among the offices of the Western Church, with the title, <i>For tribulation of heart.</i><sup>37</sup>',
+      '<b>Ans. O Lord, arise, &amp;c. for thy name’s sake.</b> It is not concluded with Amen, to shew that the same request is continued in another form: and what the priest begged before alone, all the people join to ask in the following alternate supplications taken from the Psalms.<sup>38</sup> When our enemies are rising against us to destroy us, we desire that God will <i>arise and help us</i>, not for any worthiness in ourselves, but <i>for his name’s sake, that he may make his power to be known.</i><sup>39</sup>',
+      '<b>§.5. Pr. O God, we have heard, &amp;c.</b> Whilst the people are praying thus earnestly, the priest, to quicken their faith by another divine sentence,<sup>40</sup> commemorates the great troubles, adversities, and persecutions, which God hath delivered his Church from in all ages: and since he is the same Lord, and we have the same occasion, this is laid down as the ground of our future hope.',
+      'For the wonderful relations which <i>we have heard with our ears, and our fathers have declared unto us</i>, of God’s rescuing this particular Church at first from popery, and of his delivering and preserving it ever since from faction and superstition, from so many secret seditions and open rebellions, fully assure us that his arm is not shortened.',
+      '<b>Ans. O Lord, arise, &amp;c. for thine honour.</b> And therefore the people again say, <i>O Lord, arise, help us, and deliver us for thine honour</i>; which is no vain repetition, but a testimony that they are convinced they did wisely to ask of this God (who hath done so great things for his people in all ages) now to <i>arise and help</i>; that so the honour he hath gotten by the wonders of his mercy may be renewed and confirmed by this new act of his power and goodness.',
+      '<b>§.6. Glory be to the Father, &amp;c.</b> To this is added the Doxology in imitation of David, who would often, in the very midst of his complaints, out of a firm persuasion that God would hear him, suddenly break out into an act of praise.<sup>41</sup> And thus we, having the same God to pray to, in the midst of our mournful supplications, do not only look back on former blessings with joy and comfort, but forward also on the mercies we now pray for: and though we have not yet received them, yet we praise him for them beforehand, and doubt not, but that, as he was <i>glorified in the beginning</i> for past mercies, so he ought to be <i>now</i> for the present, and <i>shall be</i> hereafter for future blessings.',
+      '<b>§.7. The following responses.</b> But though the faithful do firmly believe, that they shall be delivered at the last, and do at present rejoice in hopes thereof; yet because it is probable their afflictions may be continued for a while for a trial of their patience, and the exercise of their other graces; for that reason we continue to pray for support in the mean time, and beg of <i>Christ to defend us from our enemies, and to look graciously upon our afflictions; pitifully to behold the sorrows of our hearts, and mercifully to forgive our sins</i>, which are the cause of them.',
+      'And this we know he will do, if our prayers be accepted; and therefore we beg of him <i>favourably with mercy to hear them</i>, and do beseech him, as he assumed our nature, and became the <i>Son of David</i>, (whereby he took on him our infirmities, and became acquainted with our griefs,) to <i>have mercy upon us</i>.',
+      'And because the hearing of our prayers in the time of distress is so desirable a mercy, that we cannot ask it too fervently nor too often; we therefore redouble our cries, and beg of him as he is <i>Christ</i>, our anointed Lord and Saviour, that he would <i>vouchsafe to hear us now, and whenever</i> we cry to him for relief in our troubles.',
+      'And, to shew we rely on no other helper, we conclude these supplications with David’s words in a like case,<sup>42</sup> <i>O Lord, let thy mercy be shewed upon us, as we do put our trust in thee</i>. To him, and to him only, we have applied ourselves; and as we have no other hope but in him, so we may expect that this hope shall be fulfilled, and that we shall certainly be delivered in his due time.',
+      '<b>§.8. The prayer for sanctifying our troubles.</b> The whole congregation having thus addressed the Son; the priest now calls upon us to make our application to the <i>Father</i> (who knows as well what we suffer as what we can bear) in a most fervent form of address, composed at first by St. Gregory above one thousand one hundred years ago,<sup>43</sup> but afterwards corrupted by the Romish Church, by the addition of the intercession of saints,<sup>44</sup> which our reformers have left out, not only restoring, but improving the form.',
+    ],
+    notes: [
+      [34, 'Chap. iii. sect. vi. page 123.'],
+      [35, 'Psalm ciii. 10.'],
+      [
+        36,
+        '<i>Let us pray.</i>] In ancient Liturgies these words often served as a mark of transition from one sort of prayer to another, viz. from what the Latins call <i>preces</i>, to what they term <i>orationes</i>: the <i>preces</i> were those alternate petitions which passed conjointly between the priest and people; the <i>orationes</i> were those that were said by the priest alone, the people only answering Amen.',
+      ],
+      [37, 'Miss. Sarisb.'],
+      [38, 'Psalm xliv. 26, and lxxix. 9.'],
+      [39, 'Psalm cvi. 8.'],
+      [40, 'Psalm xliv. 1.'],
+      [41, 'Psalm vi. 8, and xxii. 22, &amp;c.'],
+      [42, 'Psalm xxxiii. 21.'],
+      [43, 'Sacram. S. Greg. tom. ii. col. 1535, B.'],
+      [44, 'Miss. Sarisb.'],
+    ],
+  },
+  'chrysostom-litany': {
+    paragraphs: [
+      '<b>The prayer of Saint Chrysostom, and 2 Cor. xiii. 14.</b> The Litany, as I have already observed, was formerly a distinct service by itself, and was used generally after morning prayer was over; and then these two final prayers belonged particularly to this service. But it being now used almost every where with the morning prayer, these latter collects being omitted there (after some occasional prayers, which shall be spoken of next) come in here; and how fit they are for this place may be seen by what is said of them already.',
+    ],
+  },
+  'litany-procter': {
+    paragraphs: [
+      'Some similar form was in universal use in England up to the Reformation. It formed an integral part of certain services, for example the Blessing of the Font on Easter Eve or the Ordination of Deacons and Priests: it was also said kneeling daily throughout Lent after Terce was ended. Further, the Litany was also used as an independent processional service, not only on the Rogation Days and the <i>Litania Maior</i> (S. Mark’s Day) but also on the Wednesdays and Fridays in Lent and on special occasions when there was a call to public prayer. The old features thus survived: the Litany was sometimes processional and sometimes not, and its use was in part regular and in part occasional.<sup>1</sup>',
+      'It was a special occasion calling for public prayer, which first produced an authoritative English translation:<sup>2</sup> but in preparing the Litany for the Processions in 1544 Cranmer was not content to produce a hasty or ill-considered piece of work. It is clear that he had before him not merely the current Latin Litany as used through Lent or on the Rogation Days with the different form prescribed for the dying, but also the form of Litany put out by Luther in 1529,<sup>3</sup> which had already been utilised in Marshall’s Primer. There are also signs that he turned to Eastern sources and used the Deacon’s Litany in the Liturgy of S. Chrysostom.<sup>4</sup> Thus he did not merely translate the old Latin form but enriched it from foreign sources.<sup>5</sup>',
+      'The old Western Litanies generally commenced with the form <i>Kyrie eleison</i>, each part of it being once or thrice repeated.<sup>6</sup> This was omitted in preparing the Litany of 1544, and thus an important point of connexion with the early history of Litany-prayers was lost.<sup>7</sup> At the same time the words <i>miserable sinners</i> were added in the invocations of the Trinity, and also the words, <i>proceeding from the Father and the Son</i> were inserted as a descriptive clause in the third invocation, to balance those in the first two invocations. These changes, and the mode of repeating the clauses whole, instead of saying each as an invocation and response, are special features of the English Litany.<sup>8</sup>',
+      'Next in the old Litanies came the invocation of Saints, beginning with S. Mary, and ending, after a great number of clauses, with <i>Omnes sancti: Orate pro nobis</i>. In Luther’s Litany these were entirely omitted. Cranmer was at first not quite so drastic, but the number of invocations was greatly curtailed and only three such clauses were retained. They stood as follows:—',
+      'Saint Mary, mother of God, our Saviour Jesu Christ, pray for us.<br>All holy angels and archangels, and all holy orders of blessed spirits, pray for us.<br>All holy patriarchs, and prophets, apostles, martyrs, confessors, and virgins, and all the blessed company of heaven, pray for us.',
+      'Each clause was repeated by the choir, in the same way as the preceding invocations of the Trinity. In the revision of this Litany for the King’s Primer (1545) these three clauses still appeared, but only the words <i>pray for us</i> were given to the choir. The clauses were entirely omitted in the Litany of Edward VI.',
+      'The long petition which comes between the Invocations and the Deprecations which follow them, was newly inserted in 1544, in the place of the old and short clause, <i>Propitius esto</i>: while the response <i>Parce nobis Domine</i> was retained. It is a translation of the greater part of the anthem assigned to the Penitential Psalms, which stood in the Breviary immediately before the Litany.',
+      'Then follow, in all the Litanies, the Deprecations, varying both in phrase and number, but preserving a general uniformity of subject; in the Latin form they were given commonly in single clauses, each of which was followed by <i>Libera nos Domine</i>. Cranmer not only selected his Deprecations from his various sources and added to them, but with more doubtful wisdom he combined a number of petitions together under one response: this change made a gain in brevity and rapidity, but sacrificed the simplicity and directness of the old Litany-form.<sup>9</sup> Two points call for special notice. In 1544 the last of the series contained the clause, ‘from the tyranny of the bishop of Rome, and all his detestable enormities,’ after ‘privy conspiracy:’ this held its ground through the reign of Edward, but disappeared in Queen Mary’s Litany. Secondly, it is to be observed with regard to the same deprecation that the words ‘rebellion’ and ‘schism’ were inserted at the last revision of the Prayer Book in 1661.',
+      'The next portion, comprising the Obsecrations as a plea for mercy by or through the redemptive work of Christ, is formed from the same sources by a similar process of compression.',
+      'The next clause, ‘In all time of our tribulation, &amp;c.,’ stands alone: it was formed by combining four separate clauses of Luther’s Litany of which the first two were novel.',
+      'The form of the Intercessions which now follow is common to all the Litanies, but the subjects vary considerably, and the signs of the influence of the Lutheran Litany become far more prominent in the English service. After the suffrage for the Church, those for the ecclesiastical orders usually came first, and were followed by those for the prince and for Christian people.<sup>10</sup> Yet the intercessions for rulers of the Church and of the State were occasionally transposed, and in 1544 the series of petitions for the King was set next after that for the Church: and this order remains.',
+      'The clergy were described by Cranmer, following Luther, under the names of ‘bishops, pastors, and ministers of the Church;’ this was altered at the last revision to ‘bishops, priests, and deacons,’—an expression more distinctly opposed to Presbyterian notions of the Christian ministry.',
+      'The Prayer for the peace of all nations is characteristic of our Litany and of the circumstances which gave rise to it. The Sarum Litany prays, ‘to give peace and concord to all kings and princes,’ and the phraseology seems to have been adopted by Cranmer though modified. The ancient Anglo-Saxon Litany is remarkable in this respect, that it contains a suffrage ‘for our enemies.’',
+      'The remaining suffrages are almost entirely drawn from Luther’s Litany, but the phrase ‘in danger, necessity and tribulation’ seems to come from the Liturgy of Constantinople, and possibly the succeeding petition as well: and the petition for the fruits of the earth is alike both in Luther and in the Sarum Litany.',
+      'The last suffrage has nothing corresponding to it in any other Litany: it is a beautiful summary, expressing what we ought to feel at the conclusion of such petitions as have preceded: it is intended to supply any omission of a request, or of a confession, which ought to have been made: a prayer for repentance, forgiveness, and the grace of amendment of life.<sup>11</sup>',
+      'The Invocations which follow are according to the old form.<sup>12</sup> The Litany proper then ends with the triple <i>Kyrie eleison</i> and the Lord’s Prayer: the former primitive feature of the Litany survives only here in the English form. In the old form a number of suffrages were appended, introducing a Collect; but Cranmer here deserts Sarum in favour of Luther’s Litany, where the present versicle, response, and prayer, ‘O God, merciful Father, &amp;c.,’ occur in this position without preliminary suffrages, but with additional prayers added after the Collect. Cranmer took these three and left the rest, thus reducing this section to very small dimensions.',
+      'The following words, ‘O Lord arise,’ begin a new section, but owing to the accidental omission of <i>Amen</i> at the end of the preceding Collect<sup>13</sup> the fact is obscured. This new section is one which was a special intercession in time of war. It opens with the processional anthem and psalm verse with which it was customary to begin the Procession, and then passes at once to the special versicles. Two changes were made in the process of adaptation of the anthem. First in translating the verse of the Psalm, Cranmer completed the sense by adding the remainder of the sentence, which in the Latin forms the second verse; the whole passage is Ps. xliv. 1 in our translation. Also the order was changed, and the anthem with a slight variation in translation was made to precede instead of following the <i>Gloria patri</i>. It is difficult to explain the latter change, as it makes no improvement in the sense, while it entirely destroys the form.<sup>14</sup>',
+      'The Versicles were taken from the occasional portion added to the Litany in time of war: unlike the suffrages above, they were sung by the choir not the officiant, but they led up to a final sacerdotal versicle and Collect, said by him. The distinction is still retained here; from 1549 to 1661 this couplet was marked ‘<i>The Versicle</i>,’ and ‘<i>The Answer</i>,’ but it is now in each case marked as ‘<i>Priest</i>’ and ‘<i>Answer</i>.’ This particular versicle is unprecedented in this position,<sup>15</sup> but the Collect (with a different sacerdotal versicle) was appointed to be said at the close of the Litany on the last of the Rogation Days. It was freely adapted for the present position, and the intercession of the saints was no longer mentioned in it.',
+      'The closing section of the Litany of 1544 consisted of an appendix of Collects, just as the old Litanies of the English Church ended, for the most part, with a group of seven Collects. Three of these were retained here by Cranmer, viz. the first, second and fifth, and two additions were made: the first of these ran thus:',
+      'Grant, we beseech thee, O Almighty God, that we in our trouble put our whole confidence upon thy mercy, that we may against all adversity be defended under thy protection. Grant this, &amp;c.',
+      'The second addition was the Prayer of S. Chrysostom, which no doubt Cranmer noticed when he turned to the Liturgy of S. Chrysostom for help in the preparation of the Litany:<sup>16</sup> and with this the Litany of 1544 ended.',
+    ],
+    notes: [
+      [
+        1,
+        'For a procession consisting of the Litany sung by the monks of Canterbury standing in the body of the church, while my Lord Cardinal knelt at the choir door, see Cavendish, <i>Life of Wolsey</i> (ed. Morley), p. 69.',
+      ],
+      [
+        2,
+        'See above, pp. 31–33, for the history. There were English versions of the Litany in the fourteenth century; see Maskell, II. 217 [III. 227]; and the early English Prymer, <i>ib.</i> p. 95 [III. 99]. Littlehales, <i>Prymer</i>, and the forms in Marshall’s and Hilsey’s Primer, in Burton’s <i>Three Primers</i>, and above, p. 43.',
+      ],
+      [3, 'Jacobs, <i>Lutheran Movement</i>, 234 and ff.'],
+      [4, 'Dowden, <i>Workmanship</i>, 147 and ff.'],
+      [
+        5,
+        'The form of Litany in Hermann’s <i>Consultation</i> (1543) is derived from the form of Luther, but it is hardly likely that Cranmer was influenced by the <i>Consultation</i> so early as 1544.',
+      ],
+      [
+        6,
+        'In some cases these Kyries were repeated also in the body of the Litany between different sections (see Egbert <i>Pont.</i>, p. 33), as well as said at the beginning and end.',
+      ],
+      [
+        7,
+        'Cranmer also greatly simplified the music, and it is in this form that the Litany is best known now. For the older form of the music see the adaptation published by the Plainsong Society (Vincent and Co., 1900); this also makes plain the structure of the service, which the usual adaptation obscures.',
+      ],
+      [
+        8,
+        'For a discussion of the opening invocations see Dowden, <i>Workmanship</i>, pp. 152 and ff.',
+      ],
+      [
+        9,
+        'For a tracing of the petitions in detail see Blunt, <i>Annotated B. C. P.</i>, who gives the Latin sources fully, but not the Litany of Luther: for which see Jacobs.',
+      ],
+      [
+        10,
+        'The Sarum Processional and Antiphonal differ here from the Breviary.',
+      ],
+      [
+        11,
+        'A Suffrage has been inserted in the American Litany from Luther:—‘That it may please thee to send forth labourers into thy harvest.’ Also the Litany has some verbal differences:—‘from all inordinate and sinful affections’—‘in all time of our prosperity’—‘all Christian Rulers and Magistrates,’ which is the only petition for the civil authority—‘all women in the perils of child-birth.’ The Minister may, at his discretion, omit from the Lesser Litany to the beginning of the Collect: thus destroying the only remains left of the <i>Kyrie</i> and throwing the whole structure into confusion. The Litany may be used at Evening Prayer, after the Collect <i>For Aid against Perils</i>.',
+      ],
+      [
+        12,
+        '‘Dona nobis pacem’ was not in the public Sarum litanies, but was in other English forms (e.g. Egbert, 30) and in the Visitation of the sick.',
+      ],
+      [
+        13,
+        'The Amen was in the early Elizabethan Litanies, but was not filled in with the rest in 1661.',
+      ],
+      [
+        14,
+        'The change which made the <i>Gloria</i> a versicle and response was not made till 1661, and was a well-intentioned suggestion of Wren. <i>Fragm. Ill.</i> 62.',
+      ],
+      [15, 'It was one of the Suffrages of Prime and Compline.'],
+      [16, 'See above, pp. 400, 401.'],
+    ],
+  },
+  'advent-procter': {
+    paragraphs: [
+      'It has already been pointed out that variable Collects figure normally at three points in the mediæval Roman Liturgy. In the English service there is only one such variable prayer, ‘the Collect’ <i>par excellence</i>, which survives in the first of the three points: at the other two places the two Collects, namely, the Secret after the offertory and the Postcommunion at the end of the service, have practically disappeared.<sup>1</sup> At a far earlier date a change came about which affected the position and rationale of the first variable Collect: originally it was connected with the Litany, either processional or stationary, which formed part of the introductory section of the Mass, and was the summing up in Collect-form of the petitions there offered in Litany-form:<sup>2</sup> but as the Litany shrank into smaller dimensions and prominence, this connexion became obsolete, and then the Collect acquired a new connexion and became closely bound to the Epistle and Gospel: this new connexion has been further developed in the course of the changes in the Prayer Book.',
+      'The opening Collects of the collection exemplify this. Those for the first two Sundays in Advent were composed in 1549, and it is noticeable that they were formed from the Epistles of the Sundays: the same is observable about other Collects of that date. In consequence of this change only one was left of the series of Collects beginning ‘Excita’ which were characteristic of Advent in the Latin Books, namely at the Fourth Sunday.<sup>3</sup> For the Third Sunday, which had not one of this series, as it was the Sunday after Embertide, and therefore exceptional, a new Collect was written in 1661 to supplant the translation of the meagre Latin Collect which had till then occupied the position. The direction for the repetition of the first Collect throughout Advent<sup>4</sup> carries on in a simplified form the old system of saying Collects as ‘memorials,’ <i>i.e.</i> in a subsidiary position to the chief Collect of the day. Similar provision is also made in Christmastide and Lent.',
+      'The Epistles and Gospels follow the old Latin series of the <i>Comes</i> in its earliest form,<sup>5</sup> and their appropriateness for Advent is obvious.',
+    ],
+    notes: [
+      [1, 'See above, p. 467.'],
+      [2, 'See above, pp. 409, 418.'],
+      [
+        3,
+        'Another of the series, however, stands at what is now called the Sunday before Advent, but which used to be reckoned with the Advent Sundays as the Fifth Sunday before Christmas. See below, p. 555.',
+      ],
+      [4, 'It was suggested by Wren: <i>Fragm. Ill.</i> 65.'],
+      [
+        5,
+        'See above, p. 465. The Hereford Missal had an unusual Gospel for the first Sunday, while the Roman Missal is here full of innovations. The Epistle for the first Sunday has been considerably lengthened.',
+      ],
+    ],
+  },
+  'christmas-procter': {
+    paragraphs: [
+      'For Christmas the old Roman Books contained three Masses besides the Mass of the Vigil, and at each of them the prophetical lesson was retained side by side with the Epistle and Gospel. This arrangement was at first local and due to the fact that there were three Stational Masses said at Rome on Christmas Day, but afterwards it became general elsewhere. In 1549 the service of the Vigil was dropped out and provision was made for only two Communions on this day: in 1552 the provision for the first Communion was omitted, and thus only the Epistle and Gospel of the High Mass, with a newly composed Collect, which were used at the second or principal Communion, are retained in the present service.',
+      'The first Lessons<sup>1</sup> contain prophecies of the coming of Christ in our nature; and the second Lessons, Epistle, and Gospel point out the completion of those prophecies in the history of the incarnation. In the Collect we pray that we may be partakers of the benefit of His birth; and the Psalms are expressive of praise and thanksgiving for the revelation of this mystery. The words of Ps. xix., <i>The heavens declare the glory of God, &amp;c.</i>, are applicable to the circumstances of the birth of Christ, when a new star appeared, which so plainly declared His glory, that the Wise Men came from the East to worship Him: Ps. xlv., as a marriage song, is mystically applicable to the union between Christ and His Church: Ps. lxxxv. has from early days been applied to the redemption of man by the coming of Christ: Ps. lxxxix. is a commemoration of the mercies performed, and promised to be continued to David and his posterity to the end of the world, the birth of the Messiah being the greatest of those mercies: Ps. cx. is a prophecy of the exaltation of Christ to His kingly and priestly office: and Ps. cxxxii. recounts the promises of God to David that Sion should be the dwelling-place of the Lord Himself. All these Psalms were appointed in the Breviary upon this festival.',
+    ],
+    notes: [
+      [
+        1,
+        'The Morning Lessons had been read among the Lessons at Mattins. Part of the second Evening Lesson was the ‘Little Chapter,’ read ‘ad sextam.’',
+      ],
+    ],
+  },
+  'christmastide-procter': {
+    paragraphs: [
+      'After Christmas Day immediately follow the three Holy Days of S. Stephen, S. John, and The Innocents. S. Stephen was the first martyr; S. John was the disciple whom Jesus loved; and the slaughter of the children at Bethlehem was the first result of the Saviour’s birth. ‘Martyrdom, love, and innocence are first to be magnified, as wherein Christ is most honoured.’',
+      'The Collects in each case went through some amplification in the revision of 1661, but they are still based upon the Latin Collects. Further alteration has been made in the Epistles for S. Stephen’s Day and S. John’s Day. The former was according to Sarum use a composite lesson made up of the beginning of the sixth and the end of the seventh chapter of the Acts. In place of this only the latter part was retained in 1549, the rest of the two chapters was assigned to the second Lessons. On S. John’s Day a new Epistle was provided from the opening words of his First Epistle to take the place of the old Lesson from Ecclesiasticus. In other respects the Lessons for these three days remained substantially the same.<sup>1</sup>',
+      'The Rubric directs the Collect of the Nativity to be said on all these days and until New Year’s Eve: consequently no special Collect is required for the Sunday after Christmas Day. The Epistle is the old Epistle for that day, but in place of the old Gospel is appointed the passage which in the old scheme was assigned to the Mass of Christmas Eve.<sup>2</sup>',
+    ],
+    notes: [
+      [
+        1,
+        'Small differences such as the inclusion of an additional verse for the Gospel of S. John’s day must, in this present survey, be passed over here and elsewhere.',
+      ],
+      [
+        2,
+        'In 1549 it began with the Genealogy (Mat. i. 1), but in 1661 this was excised at Wren’s suggestion, and the Gospel was made to begin as of old at the 18th verse.',
+      ],
+    ],
+  },
+  'epiphany-procter': {
+    paragraphs: [
+      'For the Epiphany the Collect and Gospel are taken from the old services; but a new passage is assigned for the Epistle instead of the old Lesson from Isaiah, which was transferred to be the first Lesson at Mattins. These show clearly the design of the feast, which is to show our gratitude to God for admitting the Gentiles to those religious privileges, which had been confined to the Jews. There are three manifestations of our Saviour commemorated on this day: the first, mentioned in the Collect and the Gospel, the declaration of the birth of Christ to the Wise Men of the East;<sup>1</sup> the second, related in the second Morning Lesson, the manifestation of the Trinity at the baptism of Christ; the third is the manifestation of the glory and divinity of Christ by His first miracle of turning water into wine, related in the second Evening Lesson. The first Lessons contain prophecies of the increase of the Church by the abundant access of the Gentiles; and the Epistle declares that the mystery of the Gospel was revealed to them.',
+      'From Christmas to Epiphany the design of the proper services is to set forth the humanity of our Saviour; and from Epiphany to Septuagesima to show the divine nature of the Son of Man by relating in the Gospels some of His first miracles. The Epistles here show signs of being part of a continuous series which apparently began with the Epistles to the Romans and went through the Pauline Epistles in order at least as far as the end of the Colossians. It must at first have been designed for the uneventful Sundays after Epiphany and after Trinity: in its present shape it has evidently gone through some dislocation, but the outline of the scheme is clearly visible both in that part of the series which comes here and in the longer part which comes after Trinity Sunday.<sup>2</sup>',
+      'The Sundays after Epiphany were differently treated in the different old Latin Service Books. The Sacramentary made provision for six Sundays, the Gradual only for three, the Comes for six Epistles generally and for ten Gospels. After the introduction of the observance of the Octave of the Epiphany the Sundays were reckoned from it and no longer from the day; there was then no need for more than five, and consequently only five were provided for in the Sarum Missal. But in 1549 a return was made to the older and simpler reckoning of the Sundays from the festival itself and not from the octave. Consequently some provision was needed for a sixth Sunday; which, as being seldom required, was supplied by a rubric:—<i>The sixth Sunday (if there be so many) shall have the same Psalm [Introit], Collect, Epistle, and Gospel, that was upon the fifth Sunday.</i>',
+      'Our present Collect, Epistle, and Gospel were appointed in 1661. They do not follow the old lines but are entirely new, and in fact they are designed to refer more particularly to the manifestation of Christ’s glory at His second coming, because they are more commonly read on the second Sunday before Advent,<sup>3</sup> than on the sixth Sunday after the Epiphany.',
+      'The rest of the material is drawn from the old books but there are changes in the fourth Sunday: the ending of the collect was altered in 1661, the Epistle was changed<sup>4</sup> and the Gospel was considerably lengthened.',
+    ],
+    notes: [
+      [1, 'See above, p. 323.'],
+      [
+        2,
+        'Similar signs of dislocation are evident in the series of Gospels for the Sundays after Trinity. The Gospel Books agree as to the portions selected, but place the selections in different order.',
+      ],
+      [3, 'See the rubric, 25th Sunday after Trinity.'],
+      [
+        4,
+        'The Epistle was Rom. xiii. 8–10, which in 1549 was added to the Epistle for the first Sunday in Advent; and the Epistle for this Sunday was taken from the beginning of the same chapter, which had been read on the Friday after the first Sunday: see the Sarum Missal <i>feria vi. post Dominicam i. post octav. Epiph.</i>',
+      ],
+    ],
+  },
+  'before-lent-procter': {
+    paragraphs: [
+      'From this time the Sundays begin to be reckoned with reference to the coming Easter comprising Lent and the three preceding Sundays.',
+      'The design of the services on these Sundays is to call us away from the joy of Christmas, in order to prepare ourselves for the fasting and humiliation of Lent; from the manner of Christ’s coming into the world, to think of our sins, which were the cause of the sufferings of His life. The first Lessons are taken from those chapters of Genesis which relate the creation and the fall of man, and his wickedness and punishment by the deluge. The design of the Epistles and Gospels is to persuade to acts of self-denial and religious duty, and to recommend charity and faith, as the necessary foundation for all religious actions. They follow the old lines, but the collect for Quinquagesima is a new composition based upon the Epistle and dating from 1549.',
+      'The name of Ash-Wednesday has survived, although the touching ceremony of receiving ashes upon the forehead as a sign of penitence has not been retained in the Prayer Book. The special services of that day were all abolished, and, except for the Communion service, the day was reduced to the ordinary level of rigid uniformity. The old Epistle and Gospel were retained but a new Collect was provided in 1549, based to some extent upon the old prayer for blessing the ashes.',
+    ],
+  },
+  'lent-procter': {
+    paragraphs: [
+      'The collect of the first Sunday in Lent is also easily recognisable as modern (1549) from its direct dependence upon the Gospel. The remainder together with the Epistles and Gospels, read during this season, are continued from the old offices. They set before us the duty of self-denial, and teach us to withstand temptation by recounting Christ’s victories over Satan. The fourth Sunday is called Midlent Sunday, or ‘the Sunday of refreshment,’ probably because the Gospel relates our Saviour’s miracle in feeding the five thousand. The fifth is called Passion Sunday, because the commemoration of our Lord’s Passion then begins: the Epistle speaks of him as our High Priest, sprinkling his own blood for us; the Gospel relates to one of those conversations with the unbelieving Jews, in which He endured the contradiction of sinners. According to the old system a marked change of attitude was made at Passiontide and especially the triumphal character of the Passion was brought out, <i>e.g.</i> by the special hymns and the red vestments.<sup>1</sup> The closing stage of the Victory of the Cross dates from the time when our Lord set His face to go to Jerusalem.',
+    ],
+    notes: [
+      [
+        1,
+        'For the old English customs of Lent see Feasey, <i>Holy Week Ceremonial</i>.',
+      ],
+    ],
+  },
+  'good-friday-procter': {
+    paragraphs: [
+      'Good Friday and Easter Even have always been distinguished from the rest of the days of the year by the fact that no celebration of the Eucharist took place on them: the church fasted because the Bridegroom was taken away. The services of those days were originally somewhat similar to the Ante-communion service prescribed by the Prayer Book—that is to say, the earlier part of the Liturgy was used by itself, as was in fact done also on other days of service, such as Station Days, whenever there was no consecration of the Holy Sacrament. This service survived in the peculiar Latin office of Good Friday, which consisted of Lessons divided by collects and singing, and followed by a solemn series of special intercessions. To this primitive service other features were added at a later date. First the veneration of the cross, which began in Jerusalem as early as the fourth century<sup>1</sup> and spread from there to the West, being finally adopted with Gallican embellishments into the Roman Liturgy. The second addition was the solemn Communion from the Sacrament that had been reserved on the previous day, which has been ill-named ‘The Mass of the Presanctified’: it was made with special pomp and circumstance on this day; but in fact it is only what would naturally take place in communicating solemnly from the reserved sacrament: and a similar rite does actually take place in the Eastern Church on solemn days when there is no celebration of the Liturgy proper.',
+      'In the Prayer Book Good Friday is brought into line with all other days of the year, except that the provision of three special collects keeps a slight trace of the old solemn prayers of the day. No direction is given as to celebrating the Eucharist, consequently the old custom must be presumed to stand, though it has not been universally maintained. The solemn reading of the Passion belongs specially to this day. According to the use of the Prayer Book, it is fitly taken from S. John’s Gospel, because he was present at the crucifixion; and from his example we may learn not to be ashamed or afraid of the cross of Christ. The Epistle shows the insufficiency of Jewish sacrifices, and urges that they typified the one oblation of the Saviour, who made full satisfaction for the sins of the whole world: the Collects contain expressions of boundless charity, praying that the effects of His death may be as universal as the design of it. The proper Psalms were selected at the last revision: they were all composed for times of great distress, and most of them belong mystically to the sufferings of our Saviour; especially the 22d, of which several passages were literally fulfilled by the events of the crucifixion.<sup>2</sup> The first Morning Lesson relates Abraham’s readiness to offer up his son Isaac, which has always been regarded as a type of the sacrifice of the Son of God: and the first Evening Lesson contains the clearest prophecy of that sacrifice.<sup>3</sup>',
+    ],
+    notes: [
+      [1, 'It is described by S. Silvia, <i>Peregr.</i> 37.'],
+      [
+        2,
+        'Ps. xxii. was sung on this day in the time of S. Austin: <i>Enar. ii. in Ps. xxi. Opp.</i> IV. 94.',
+      ],
+      [
+        3,
+        'Among the rites practised in England on Good Friday was a ceremony of blessing cramp-rings by the King, which were supposed to prevent the falling-sickness. The form used on these occasions is printed in Maskell, <i>Mon. Rit.</i> III. p. 335 [p. 391]: Stephens, <i>B. C. P. with Notes</i>, pp. 921 and ff.',
+      ],
+    ],
+  },
+  'easter-even-procter': {
+    paragraphs: [
+      'The last day of the Great Week, called Easter Even, was a fast-day of the universal Church. It is kept holy in memory of Christ’s resting in the grave, and of His descent into hell. No services were held on the day itself according to old custom, but with the beginning of the Easter Vigil the liturgical activity recommenced. However, the custom grew up in the early middle age of anticipating the Easter Vigil, and so its services came to be looked upon as those of Easter Even.',
+      'The Prayer Book has deserted the customs of antiquity and has provided special services for this day, but taken no account of the services of the Easter Vigil. The Collect first appeared in the Scottish Book,<sup>1</sup> and after much alteration was inserted here in 1661. The Epistle and Gospel are newly selected with reference to the events of the day.',
+      'The principal ceremonies of the Vigil were the Vigil-service proper, a long series of lessons, chants and collects; then the baptismal ceremonies, hereafter to be discussed, and finally the Vigil Mass, which, like the service of Good Friday, retained its primitive simplicity of form. Prefixed to these were two subsidiary and later ceremonies of great beauty, viz., the blessing of new fire and the solemn blessing of the Paschal Candle: the roots of these probably lie very far back in pagan times; in their christianized form they appear early in church use, and gain great symbolism and beauty from being brought into close connexion with the Resurrection.<sup>2</sup>',
+    ],
+    notes: [
+      [
+        1,
+        '‘O most gracious God, look upon us in mercy, and grant that as we are baptized into the death of thy Son our Saviour Jesus Christ, so by our true and hearty repentance all our sins may be buried with Him, and we not fear the grave: that as Christ was raised up from the dead by the glory of Thee, O Father, so we may walk in newness of life; but our sins never be able to rise in judgment against us, and that for the merit of Jesus Christ, that died, was buried, and rose again for us.’',
+      ],
+      [
+        2,
+        'See Duchesne, 239–246. <i>W. M. G.</i> 270 and ff. Feasey, <i>l. c.</i> and the Sarum Processional for fuller details.',
+      ],
+    ],
+  },
+  'easter-procter': {
+    paragraphs: [
+      'The long fast of Lent and the solemnities of the Holy Week are closed by the festival of Easter. The Latin services of mediæval times began then to revert to their ordinary form after the peculiarities and archaisms of the three preceding days. But one special feature has left its mark upon the Prayer Book. After the veneration of the Cross on Good Friday, the Cross itself with the Reserved Sacrament was laid in the ‘Sepulchre,’ a special place of repose situated generally on the north side of the sanctuary; traces of this are discernible still in a good number of our ancient churches. Before Mattins on Easter morning a procession went to the Sepulchre, the host was taken thence and laid upon the altar; the Cross was then carried in procession to a side altar: meanwhile the Antiphon, ‘Christ rising again from the dead’ and its Verse were sung; then after a versicle and collect the Cross was again venerated.',
+      'From this service are derived the present Easter anthems.',
+      'In 1549 this introductory service was retained:—',
+      '‘<i>In the Morning afore Mattins, the people being assembled in the church, these Anthems shall be first solemnly sung or said.</i><br>Christ rising again from the dead, &amp;c. Hallelujah. Hallelujah.<br>Christ is risen again, the firstfruits, &amp;c. Hallelujah.<br><i>The Priest.</i> Shew forth to all nations the glory of God.<br><i>The Answer.</i> And among all people his wonderful works.<br>Let us pray.<br>O God, who for our redemption didst give thine only-begotten Son to the death of the cross; and by His glorious resurrection hast delivered us from the power of our enemy: Grant us so to die daily from sin, that we may evermore live with Him in the joy of His resurrection; through the same Christ our Lord.’',
+      'There was also provision made for two Communions: the first comprised the old Easter Collect, the Epistle of the Vigil Mass, and the Gospel of the following Saturday; the second had an enlarged edition of the old Epistle and Gospel of Easter Day, with a new collect formed from the Epistle; the Collect for the first Communion was to be said also on Monday, and that for the second Communion on Tuesday and on the following Sunday.',
+      'At the revision of the Prayer Book in 1552, the above two anthems, omitting the <i>Hallelujahs</i>, were appointed to take the place of <i>Venite</i>, and the rest of the service was dropped, as was also the second Communion. The Collect for the first Communion was appointed for Easter Day, Monday in Easter Week, and the Sunday after Easter; and the Collect for the second Communion was appointed for Tuesday in Easter Week. And so it continued until the last revision, when the present new first Anthem was prefixed to the old ones, the Collect for Easter Day appointed to be used throughout the week, and the Collect for the second Communion (1549) appointed for the Sunday after Easter, where it no longer has any connexion with the Epistle.<sup>1</sup>',
+    ],
+    notes: [
+      [
+        1,
+        'A Collect (p. 541) with the Epistle and Gospel (1 Cor. v. 6–8; Mar. xvi. 1–8) for the second Communion in the Book of 1549, was inserted for a first Communion on Easter Day in the American Book (1892).',
+      ],
+    ],
+  },
+  'eastertide-procter': {
+    paragraphs: [
+      'The joyful commemoration of our Saviour’s resurrection, and the promise of the Comforter, are the principal subjects of the Gospels from Easter to Ascension Day; while the Epistles exhort to the practice of those duties which are answerable to the Christian profession.',
+      'The only deviations from the Latin services are in the Collects of the first and second Sundays, which come from 1549.',
+    ],
+  },
+  'ascension-procter': {
+    paragraphs: [
+      'Of the Proper Psalms and Lessons appointed for the day of the Ascension, Ps. viii. is a song of praise for creation, and the appointment of man to be lord of this world; but in a prophetical sense it sets forth the mercy of God in exalting our human nature above all creatures, which was fulfilled when the Son of God took our nature and ascended with it to heaven. Ps. xv. shows how justly our Saviour, as the perfect and the pattern man, ascended to the holy hill of God, and thus points out the qualifications which we must endeavour to attain, if we would follow Him there. Ps. xxi. was eminently fulfilled in our Lord’s victory over death, and in His ascension, when, having put all His enemies to flight, He was exalted in His own strength. Ps. xxiv. which celebrates the occasion of bringing the ark into the place which David had prepared for it on Mount Sion, has always been interpreted with reference to the exaltation of Christ, the King of Glory, who passed through the everlasting doors, when He went back to His own glory in Heaven: Ps. xlvii. likewise, a song of praise for the victories of Israel over the surrounding nations, is applied to the Christian Church, whose Head and Lord is the great King upon all the earth, and has gone up with a merry noise: and Ps. cviii. calls upon us to give thanks to God, for setting Himself above the heavens, and being Lord both of Jews and heathens. In the first Lessons, the Son of Man is seen coming with the clouds of heaven—a vision first of the incarnation, then of the glorified humanity of the Saviour: and Elijah taken up, and the communication of a double portion of his spirit to Elisha, which prefigured our Saviour, who after His ascension sent down the Holy Ghost upon His Apostles.',
+      'The Collect, Epistle and Gospel for Ascension Day were taken from the old offices.',
+      'The ten days after the Ascension are sometimes called Expectation Tide: they commemorate that anxious period during which the Apostles tarried at Jerusalem, in earnest expectation of the promised gift of the Comforter.',
+      'A new Collect was composed in 1549 for the Sunday after Ascension Day, taken from an Anthem which had been sung at Evensong on Ascension Day; but the old Epistle and Gospel were kept.',
+    ],
+  },
+  'whitsun-procter': {
+    paragraphs: [
+      'The festival of Whitsuntide corresponds with the Jewish feast of Pentecost. That commemorated the delivery of the Law on Mount Sinai, fifty days after the Passover; and after the same interval<sup>1</sup> from the true Passover when Christ was offered for us, the Holy Ghost was given to the Christian Church. The name of Pentecost has therefore been retained for the festival, and this has passed into the English Whitsunday.<sup>2</sup> The Vigil no longer retains the special services by which in old days it rivalled the Easter Vigil, nor any special baptismal significance as formerly.',
+      'Proper Psalms are appointed, the first three of which were sung at Mattins in the old offices. Ps. xlviii. is a hymn in honour of Jerusalem, as particularly chosen for the place of God’s worship, and also an expression of thankfulness that we are permitted to meet in His service, and wait for His loving-kindness. Ps. lxviii. contains a prophetical description of the ascension of Christ, who went up on high, and led captivity captive, and gave gifts unto men; and, when the Lord gave the word, great was the company of the preachers. Ps. civ. was probably selected for this day from the similitude between the natural and spiritual creation; and because it speaks of the renewal of the earth by the breath of God. Ps. cxlv. is a song of thanksgiving, recounting the attributes of God, and His care over His creatures, which is chiefly seen in opening His kingdom to them by the atonement of His Son, and the gift of His Spirit.',
+      'The first Lessons contain the law of the Jewish Pentecost, and a prophecy of the conversion of Jews and Gentiles through the ministration of the Spirit of God; and from the New Testament we read our Lord’s promise of this gift, its fulfilment, and the manner of life of those who are led by the Spirit.<sup>3</sup>',
+      'The Collect Epistle and Gospel are taken from the old Offices.',
+    ],
+    notes: [
+      [
+        1,
+        'The fifty days are not counted from the Passover, but from the Sunday following; according to the direction given to the Jews for their feast of Weeks, Levit. xxiii. 15, 16.',
+      ],
+      [
+        2,
+        'Professor Skeat is certain that Pentecost was called White Sunday in the northern Churches, and probably because it was the more usual time of Baptism. In England, <i>white</i> was corrupted into <i>whit</i>, and this confused with Wit, as by a writer of the fourteenth century. ‘This day Witsonday is cald,<br>For wisdom and wit seuene fald<br>Was giuen to þe apostles at þis day.’<br><i>Camb. Univ. Libr. MS.</i> Dd. 1. i. p. 234. The terms in the Annexed Book, are <i>Whitsunday</i>, and <i>Monday, Tuesday in Whitsun Week</i>.',
+      ],
+      [
+        3,
+        'The Acts of the Apostles have been read during Pentecost from very early times: Chrysost. <i>In Princ. Act.</i> iv. 5 (Migne <i>P. G.</i> LI. 103).',
+      ],
+    ],
+  },
+  'trinity-procter': {
+    paragraphs: [
+      'In early days the Sunday following Whitsunday was kept merely as its octave. The service of the Trinity came into existence first as a Votive Mass: it then became customary (apparently first in England and in the Xth or XIth century) to use this upon the Octave of Pentecost as a day more especially appropriate:<sup>1</sup> and from this arose the festival of Trinity Sunday, designed to sum up all the dogmatic teaching of the first half of the year in a solemn commemoration of God the Blessed Trinity. Following English custom, the succeeding Sundays are in the Prayer Book reckoned after Trinity and not after Pentecost.',
+      'The Jews, living among idolatrous nations, were especially enjoined to remember the unity of God: hence the mystery of the Trinity was not clearly delivered to them. Yet portions of the Old Testament receive their full interpretation from this doctrine, and are therefore read on Trinity Sunday:—the song of the Seraphim; the appearance of Jehovah to Abraham, when three men stood by him; and the work of the Word of God, and of the spirit of God in creation, and the phrase, <i>Let us make man</i>. In the Lessons from the New Testament, the vision is read of the Eternal One, the seven Spirits before His throne, and Jesus Christ, the Saviour and the Judge: S. Paul’s seven unities—one body, one Spirit, one hope, one Lord, one faith, one baptism—one God and Father of all: and the baptism of Jesus, with the testimony of the voice from heaven, and the descent of the Holy Ghost upon the beloved Son. The Epistle and Gospel are the same that were read in the old offices on the Octave of Pentecost, the last day of the more solemn time of baptism, to which the Gospel refers. Yet they are well suited to the festival, under its more modern name of Trinity Sunday: for the three Persons of the Godhead are mentioned in the Gospel; and the portion appointed for the Epistle contains the Hymn of the Angels, with its threefold ascription of praise to God.',
+      'The Collect, Epistle and Gospel are continued from the old service.',
+    ],
+    notes: [
+      [1, 'Another favourite day was the Sunday before Advent. Guericke, 160.'],
+    ],
+  },
+  'after-trinity-procter': {
+    paragraphs: [
+      'The Collects,<sup>1</sup> Epistles, and Gospels for the Sundays after Trinity are taken in the order in which they stood in the Sarum Missal.<sup>2</sup> The Epistles<sup>3</sup> are a series of exhortations to the practice of Christian virtues, and form part of that dislocated series of readings taken in order from S. Paul’s Epistles which has already been noticed.<sup>4</sup> The Gospels are selected from the parables, miracles, and conversations of our Lord, and in many cases are meant to be illustrative of the teaching of the Epistle.',
+      'The Epistles and Gospels for the first four Sundays of the series are later additions: the former are taken from the Epistles of S. John and S. Peter, and are outside the Pauline series;<sup>5</sup> the corresponding Gospels are wanting in many ancient books.',
+    ],
+    notes: [
+      [
+        1,
+        'See additional Note, p. 553, for the originals of all these excepting the second Sunday, which has a new Collect.',
+      ],
+      [
+        2,
+        'The oldest books vary greatly in contents for this second half of the year: originally provision was made only for a certain few dominical services, which were repeated as required; and the gradual change from this to the fuller later system has not proceeded with the uniformity which is elsewhere characteristic of the old Roman rite in its early days. The variation is especially noticeable in the Gospels.',
+      ],
+      [3, 'For the more important changes, see Additional Note.'],
+      [4, 'Above, p. 531.'],
+      [
+        5,
+        'One evidence of dislocation occurs here: the Petrine Epistle is now placed on the fifth Sunday and a Pauline Epistle on the fourth. There has evidently been some transposition here. Another break in the series is at the 18th Sunday, which is the Sunday of the September Embertide, and therefore treated differently.',
+      ],
+    ],
+  },
+  'saints-procter': {
+    paragraphs: [
+      'In the services of the Holy Days the arrangement follows the order of the later Latin Service-books; when the course for the Sundays and fixed festivals of the ecclesiastical year beginning with Advent, has been completed, the Collects are given for those Saints’ days, the position of which will continually vary with respect to the Sundays. When the Kalendar was reformed it was necessary to compose a considerable number of new Collects, since many of the old Collects were mainly prayers for the saints’ intercession. The Epistles and Gospels that had been read on these days were generally retained; and proper first Lessons were appointed from the Books of Proverbs and Ecclesiastes, or from the Apocryphal Books of Ecclesiasticus and Wisdom. Only four chapters are now read from the Apocrypha on these days. For some few, which have their own proper history, second Lessons are appointed.',
+      'The Collect for S. Andrew’s Day, composed in 1549, referred to the sufferings of his death:<sup>1</sup> this was changed in 1552 for an entirely new Collect, making mention of his ready obedience to the calling of Christ. The Collect for S. Thomas’ Day dates from 1549: that of the Conversion of S. Paul is derived from the Latin: and then follow a series with a similar origin comprising those for the Purification, Annunciation, and S. Mark’s Day broken only by the Collect of S. Matthias’ Day which was written in 1549. Then follows a series of Reformation Collects for the festivals of SS. Philip and James (which has also a new Epistle), of S. Barnabas (which has the Roman in place of the Sarum Gospel), of S. John Baptist (with a new Epistle), of S. Peter and of S. James (with a new Epistle). The Prayer Book in 1549 also retained a Collect in commemoration of S. Mary Magdalene.<sup>2</sup> The feast of S. John the Baptist differs from the other festivals in commemorating his birth. It is the only nativity, besides those of Jesus Christ Himself and His Blessed Mother, that is kept by the Church. The reason for this difference appears to be, that the birth of the Baptist was foretold by an angel, and brought to pass after an uncommon manner. He was also the forerunner of our Blessed Lord, and by preaching repentance prepared the road for the publishing of the Gospel.',
+      'Of the remainder the festivals of S. Bartholomew and Michaelmas are alike in taking Collect and Gospel from the Latin but having a new Epistle, while the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle, and All Saints’ Day has a new Collect.',
+    ],
+    notes: [
+      [
+        1,
+        '‘Almighty God, which hast given such grace to thy Apostle Saint Andrew, that he counted the sharp and painful death of the cross to be an high honour, and a great glory: Grant us to take and esteem all troubles and adversities, which shall come unto us for thy sake, as things profitable for us toward the obtaining of everlasting life: through Jesus Christ our Lord.’',
+      ],
+      [
+        2,
+        '‘Merciful Father, give us grace that we never presume to sin through the example of any creature; but if it shall chance us at any time to offend thy divine majesty, that then we may truly repent, and lament the same, after the example of Mary Magdalene, and by lively faith obtain remission of all our sins: through the only merits of thy Son our Saviour Christ.’',
+      ],
+    ],
+  },
+  gregorian: {
+    paragraphs: [
+      'In response to a request of Charles the Great, at some date between 784 and 791, the Pope, Hadrian I (772–795), sent him an authentic copy of the <i>Sacramentarium</i> then in use in the Roman Church. This form of the book is described in Hadrian’s covering letter as ‘arranged by my holy predecessor, the inspired pope Gregory’; that is to say, the Sacramentary as it then stood was regarded—whether rightly or wrongly is a question still discussed—as the outcome of a revision and reorganisation of the rite, effected by S. Gregory the Great (590–604). But the Sacramentary so received was found to be insufficient for the purposes of the Frankish Church; it did not cover all the ground of Frankish observance. Accordingly a supplement, compiled, probably by Alcuin, out of material derived partly from the Sacramentary itself, partly from other sources, with an explanatory preface (<i>Hucusque</i>) prefixed, was appended to Hadrian’s text; and it was the whole so formed that became known as the <i>Sacramentarium Gregorianum</i>. Later on, the preface was omitted, and the two parts of the book were finally intermixed and fused; and the resulting arrangement became the generally accepted arrangement, which, by the 11th cent. at least, had been adopted by the Roman Church itself.',
+      'For the ‘Gregorian’ text see Muratori <i>Liturgia romana vetus</i> ii (where Hadrian’s text occupies cols. 1–138, 241–272, 357–361; the supplement, cols. 139–240, and perhaps cols. 273–356, 362–380; and the preface <i>Hucusque</i>, col. 271 note). On its character and history see Duchesne <i>Origines du culte chrétien</i> pp. 114 sqq., corrected by E. Bishop ‘The earliest Roman mass-book’ in <i>Dublin Review</i> Oct. 1894 and separately, and ‘Liturgical note’ in Kuypers <i>The Book of Cerne</i>, Cambridge 1904, pp. 237 sq.; A. Ebner <i>Quellen u. Forschungen zur Gesch. d. Missale Rom.</i> pp. 380 sqq. If the fragments published by Dom Wilmart (p. viii above) are rightly dated as of the 7th cent., part at least of the supplement was in existence a century earlier than the Carlovingian Sacramentary.',
+    ],
+  },
+  gelasian: {
+    paragraphs: [
+      'At the time when Hadrian’s book was received, a Roman Sacramentary of an older type was already known and was in partial use in the Frankish dominions; and it was from it that a great part of the material of Alcuin’s supplement was derived. This type of Sacramentary was known among the Frankish writers of the 9th cent. as ‘Gelasian’; that is to say, it was supposed, rightly or wrongly, to be the work of S. Gregory’s predecessor in the chair of Peter, S. Gelasius I (492–496). The book as we know it makes no claim to be Gelasian; much of its contents is certainly later than the time of Gelasius; and there is no independent tradition that Gelasius compiled a Sacramentary. But in the <i>Liber Pontificalis</i>, the papal history compiled in the 6th or the 7th cent., Gelasius is the only pontiff between S. Leo and S. Gregory the Great to whom any liturgical work is attributed: ‘he made prefaces and prayers of the sacraments.’<sup>1</sup> It has been argued that the Franks interpreted this to mean that he was the author or reviser of the Sacramentary, and that they inferred that the book which had long been current in Gaul represented the work of Gelasius. On the other hand it has been argued with some considerable force that the title <i>Gelasianum</i> represents with substantial accuracy the truth of the matter. In any case the <i>Gelasianum</i> as we have it is not a pure Roman book, but is marked by a ‘Gallican’ admixture; nor is the text uniform in the remaining documents which contain it, the later MSS showing some approximation to the Gregorian type.',
+      'For the <i>Gelasianum</i> see Muratori <i>Liturgia romana vetus</i> i; H. A. Wilson <i>The Gelasian Sacramentary</i>. On its character and history, Duchesne <i>Origines</i> pp. 119 sqq.; S. Bäumer <i>Das sogenannte Sacramentarium Gelasianum</i> in <i>Hist. Jahrb. d. Görres-Gesellsch.</i> xiv (1893) pp. 241 sqq.; Wilson <i>op. cit.</i> introd.; Ebner <i>Quellen</i> pp. 374 sqq.',
+    ],
+    notes: [[1, '<i>Lib. pontif.</i>, ed. Duchesne, i pp. 255, 257.']],
+  },
+  leonine: {
+    paragraphs: [
+      'A stage in the history of the Sacramentary earlier than the <i>Gelasianum</i> is, incompletely, represented by the so-called <i>Sacramentarium Leonianum</i>. This, a pure Roman book without ‘Gallican’ admixture, is a collection of masses, now mutilated at the beginning and covering the year only from April to December, together with Ordinations, the Veiling of Virgins, and the Marriage rite, compiled in the 5th or 6th cent. and found only in a single MS (Chapter Library of Verona, cod. lxxxv) written in the 7th cent. While it contains much official matter, some of which recurs in the later Gelasian and Gregorian books, regarded as a whole it appears to be a private collection rather than an official service-book.',
+      'For the text see Muratori <i>Lit. rom. vet.</i> i; C. L. Feltoe <i>Sacramentarium Leonianum</i>. For its character and history see Duchesne <i>Origines</i> pp. 128 sqq.; M. Rule ‘The Leonian Sacramentary’ in <i>Journ. of Theol. Studies</i> ix pp. 515 sqq.; x pp. 54 sqq.',
+    ],
+  },
+  'peace-blunt': {
+    paragraphs: [
+      'This beautiful prayer is translated from one which was used at Lauds in the ancient services, and was also the Post-Communion of a special Eucharistic Office on the subject of peace. It appears in the Sacramentaries of Gelasius and Gregory the Great, and has probably been in use among us at Mattins ever since the time of the latter, nearly thirteen centuries.',
+      'It must be taken as a prayer for the peace of the Church Militant, even more than as one for that of the Christian warrior: a devout acknowledgement in the case of both that the events of every day are ruled by the Providence of Almighty God, Who doeth according to His will in the army of Heaven, and among the inhabitants of the earth; and none can stay His hand, or say unto Him, “What doest Thou?” The expression, “In knowledge of Whom standeth our eternal life,” is founded on our Lord’s words, “And this is life eternal, that they might know Thee the only true God, and Jesus Christ, Whom Thou hast sent.” [John xvii. 3.] The following beautiful and terse phrase, “Whose service is perfect freedom” (though inferior to the “Whom to serve is to reign” of the Latin<sup>1</sup>), is a daily reminder to us of our position as soldiers of Christ, bound to Him as those who have vowed to “continue His faithful soldiers and servants unto their lives’ end,” but yet bound by the yoke of a loving Captain, Whose object is to save us from the slavery of sin and carry us on to the eternal freedom of Heaven. There is a mixture of humility and confidence in this Collect, which fits it well for the lips of those who are faithfully endeavouring to do their duty day by day. They “seek peace and pursue it,” yet know that spiritual enemies are ever on the watch to assault them: they know their danger, yet have no fear for the end while the might of Him Who “goes forth conquering and to conquer” is given for their defence: of Him Who can say to the troubled waves around the ark of His Church, “Peace, be still.”',
+    ],
+    notes: [
+      [
+        1,
+        'There is a touching memorial of the comfort given by these words in an inscription which remains in the Beauchamp tower of the Tower of London:—DEO SERVIRE PENITENTIAM INIRE FATO OBEDIRE REGNARE EST A POOLE 1564 IHS Arthur Poole was claimant of the royal dukedom of Clarence, and, with his brother Edmund, died a prisoner in the Tower.',
+      ],
+    ],
+  },
+  'grace-blunt': {
+    paragraphs: [
+      'This Collect occupied a similar position in the Prime Office of the ancient use of the Church of England as it does in our present Morning Prayer. It is found in Menard’s edition of Gregory the Great’s Sacramentary, among the “Orationes ad Matutinas lucescente die;” and is of almost as venerable an antiquity as the preceding one. It will be interesting to notice the difference between the old English use given above, the Roman use, and the ancient form in which the Collect appears in the Sacramentary of St. Gregory.',
+    ],
+  },
+  benedicite: {
+    paragraphs: [
+      '<b>II. Of the Benedicite, or Song of the three Children: its antiquity.</b> The other was an ancient hymn in the Jewish Church, and adopted into the public devotions of the Christians from the most early times. St. Cyprian quotes it as part of the holy Scriptures:<sup>1</sup> in which opinion he is seconded by Ruffinus, who very severely inveighs against St. Jerome for doubting of its divine authority; and informs us, that it was used in the Church long before his time, who himself lived A.D. 390.<sup>2</sup> And when afterwards it was left out by some that performed divine service, the fourth Council of Toledo, in the year 633, commanded it to be used, and excommunicated the priests that omitted it.<sup>3</sup> Our Church indeed does not receive it for canonical Scripture, because it is not to be found in the Hebrew, nor was allowed in the Jewish canon; but it is notwithstanding an exact paraphrase of the hundred and forty-eighth psalm, and so like it in words and sense, that whoever despiseth this, reproacheth that part of the canonical writings.',
+      "<b>§.2. The subject of it.</b> As to the subject of it, it is an elegant summons to all God's works to praise him; intimating that they all set out his glory, and invite us, who have the benefit of them, to join with these <i>three children</i> (to whom so great and wonderful a deliverance was given) in <i>praising and magnifying the Lord for ever</i>.",
+      "<b>§.3. When proper to be used.</b> So that when we would glorify God for his works, which is one main end of the Lord's day; or when the Lesson treats of the creation, or sets before us the wonderful works of God in any of his creatures, or the use he makes of them either ordinary or miraculous for the good of the Church; this hymn may very seasonably be used. Though in the first Common Prayer Book of king Edward VI., <i>Te Deum</i> was appointed <i>daily throughout the year, except in Lent, all the which time, in the place of Te Deum, Benedicite was to be used</i>. So that, as I have already observed, they were not originally inserted for choice; but to be used at different parts of the year. But when the second book came out with double hymns for the other Lessons; these also were left indifferent at the discretion of the minister, and the words, <i>Or this Canticle</i>, inserted before the hymn we are now speaking of.",
+    ],
+    notes: [
+      [1, 'De Orat. Dom. p. 142.'],
+      [2, 'Ruffin. l. 2, adv. Hieron.'],
+      [3, 'Can. 14, Concil. tom. v. col. 1710, C. D.'],
+    ],
+  },
+  jubilate: {
+    paragraphs: [
+      "<b>II. Of the hundredth psalm.</b> For variety the hundredth psalm was also appointed by king Edward's second book, in which all lands and nations are invited and called upon to <i>serve the Lord with gladness, and come before his presence with a song</i>, for his exceeding grace, mercy, and truth, which are so eminently set forth in the Gospels.",
+    ],
+  },
+  magnificat: {
+    paragraphs: [
+      '<b>III. Of the Magnificat, or the Song of the Blessed Virgin Mary.</b> After the first Lesson at <i>evening prayer</i>, two other hymns are appointed, both of them taken out of canonical Scripture: the first is the song of the blessed Virgin, called the <i>Magnificat</i>, from its first word in Latin. It is the first hymn recorded in the New Testament, and, from its ancient use among the primitive Christians, has been continued in the offices of the Reformed Churches abroad,<sup>1</sup> as well as in ours.',
+      'For as the Holy Virgin, when she reflected upon the promises of the Old Testament, now about to be fulfilled in the mysterious conception and happy birth, of which God had designed her to be the instrument, expressed her joy in this form; so we, when we hear in the Lessons like examples of his mercy, and are told of those prophecies and promises which were then fulfilled, may not improperly rejoice with her in the same words, as having a proportionable share of interest in the same blessing.',
+    ],
+    notes: [[1, "See Durell's View of the Reformed Churches, page 38."]],
+  },
+  'cantate-domino': {
+    paragraphs: [
+      '<b>IV. Of the ninety-eighth psalm.</b> But when the first Lesson treats of some great and temporal deliverance granted to the peculiar people of God, we have the ninety-eighth psalm for variety; which, though made on occasion of some of David’s victories, may yet be very properly applied to ourselves, who, being God’s adopted children, are a <i>spiritual Israel</i>, and therefore have all imaginable reason to bless God for the same, and to call upon the whole creation to join with us in thanksgiving. This was one of those which, I have already observed, was first added to king Edward’s second Common Prayer.',
+    ],
+  },
+  'nunc-dimittis': {
+    paragraphs: [
+      '<b>III. Of the Nunc Dimittis.</b> After the second Lesson at evening, which is always out of the Epistles, the Song of Simeon, called <i>Nunc Dimittis</i>, is most commonly used. The author of it is supposed to have been he whom the Jews call Simeon the Just, son to the famous Rabbi Hillel,<sup>1</sup> a man of eminent integrity, and one who opposed the then common opinion of the Messiah’s temporal kingdom. The occasion of his composing it was his meeting Christ in the temple, when he came to be presented there, wherein God fulfilled his promise to him, that he should not die till he had seen the Lord’s Christ.<sup>2</sup> And though we cannot see our Saviour with our bodily eyes, as he did, yet he is by the writings of the Apostles daily presented to the eyes of our faith: and therefore if we were much concerned for heaven, and as loose from the love of the world as old Simeon was, and we ought to be; we might, upon the view of Christ in his holy word, be daily ready to sing this hymn, which is taken into the services of all Christian Churches in the world, Greek, Roman, and Reformed, and was formerly very frequently sung by saints and martyrs a little before their deaths.',
+    ],
+    notes: [
+      [
+        1,
+        "Vid. Scultet. Exercit. Evang. l. 1, c. 61, and Lightfoot's Harmony on the place.",
+      ],
+      [2, 'Luke ii. 26.'],
+    ],
+  },
+  'deus-misereatur': {
+    paragraphs: [
+      '<b>IV. Of the sixty-seventh psalm.</b> Instead of it sometimes the sixty-seventh psalm is used, (being one of those that was introduced in king Edward’s second Liturgy,) which being a prayer of David for the coming of the Gospel, is a proper form wherein to express our desires for the further propagation of it.',
+      'N.B. It ought to be noted, that both the sixty-seventh and hundredth psalms, being inserted in the Common Prayer Books in the ordinary version, ought so to be used, and not to be sung in Sternhold and Hopkins, or any other metre, as is now the custom in too many churches, to the jostling out of the psalms themselves, expressly contrary to the design of the rubric: which, if not prevented, may in time make way for further innovations and gross irregularities.',
     ],
   },
 };

@@ -1,5 +1,8 @@
 <template>
-  <div v-if="!untitled" class="note-title">{{ note.title }}</div>
+  <template v-if="!untitled">
+    <div class="note-title">{{ note.title }}</div>
+    <OfficeNoteSource :note="note" />
+  </template>
   <div v-for="quote in note.quotes" :key="quote.text" class="note-quote">
     “{{ quote.text }}”
     <OfficeNoteWork :work="quote.work" />
@@ -9,7 +12,8 @@
       <summary>{{ text.label }}</summary>
       <div class="note-body" tabindex="0">
         <div class="note-words">
-          {{ words(text) }} <OfficeNoteWork :work="text.work" />
+          {{ words(text) }}
+          <OfficeNoteWork :work="text.work" :leaf="text.leaf" />
         </div>
       </div>
     </details>
@@ -25,7 +29,7 @@
           <template v-if="text.parts.length > 1">
             <i>{{ phrase }}</i
             >{{ ' ' }}</template
-          >{{ verses }}
+          ><OfficeNoteVerses :references="verses" />
         </div>
         <OfficeNoteWork work="references" />
       </div>
@@ -41,13 +45,15 @@
 
 <script setup>
 import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
+import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
+import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { hasPhrases } from '@/helpers/commentaryNotes';
 
 defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
-  // When the title stands elsewhere
+  // When the title and the source stand elsewhere
   untitled: { type: Boolean, default: false },
 });
 defineEmits(['resize']);

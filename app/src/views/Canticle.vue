@@ -73,7 +73,7 @@
       </div>
 
       <div id="main" class="book canticle-text">
-        <OfficeLines :modules="modules" />
+        <OfficeLines :modules="modules" commentary />
       </div>
 
       <UiDisclosure

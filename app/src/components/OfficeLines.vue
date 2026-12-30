@@ -95,7 +95,9 @@ import {
   reactive,
   ref,
   shallowRef,
+  useId,
   watch,
+  watchEffect,
 } from 'vue';
 import MyIntercessions from '@/components/MyIntercessions.vue';
 import OfficeHymn from '@/components/OfficeHymn.vue';
@@ -106,7 +108,11 @@ import OfficePhraseNote from '@/components/OfficePhraseNote.vue';
 import { role } from '@/chant/settings';
 import { toast } from '@/ui/feedback';
 import { notifyOnce } from '@/helpers/errorReporting';
-import { notesForModules, phrasesOf } from '@/helpers/commentaryNotes';
+import {
+  loadCommentaryNotes,
+  notesForModules,
+  phrasesOf,
+} from '@/helpers/commentaryNotes';
 import { displayState } from '@/helpers/displayPreferences';
 import { arrangeIntercessions } from '@/helpers/officeIntercessions';
 import {
@@ -281,14 +287,19 @@ const shownModules = computed(() => {
   }));
 });
 
-const notes = computed(() =>
-  props.commentary && displayState.commentaryNotes
-    ? notesForModules(shownModules.value)
-    : []
+const annotated = computed(
+  () => props.commentary && displayState.commentaryNotes
 );
+watchEffect(() => {
+  if (annotated.value) loadCommentaryNotes();
+});
+const notes = computed(() =>
+  annotated.value ? notesForModules(shownModules.value) : []
+);
+const uid = useId();
 const phrases = computed(() =>
   notes.value.map((found, index) =>
-    phrasesOf(shownModules.value[index].lines, found)
+    phrasesOf(shownModules.value[index].lines, found, `${uid}-`)
   )
 );
 
