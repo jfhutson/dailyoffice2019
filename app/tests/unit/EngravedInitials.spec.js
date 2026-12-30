@@ -6,6 +6,7 @@ import OfficeLines from '../../src/components/OfficeLines.vue';
 import initials from '../../src/data/engravedInitials.json';
 import { resetCanticleLibrary } from '../../src/helpers/canticles';
 import { displayState } from '../../src/helpers/displayPreferences';
+import { collectPictures } from '../../src/helpers/engravedCollects';
 import {
   engravedPsalm,
   markEngravedInitials,
@@ -114,15 +115,34 @@ describe('an office in black and white', () => {
     expect(wrapper.get('p').text()).toContain('“Many a time');
   });
 
-  it('keeps the woodcut of a psalm that begins with another letter', () => {
-    // "Ponder my words, O Lord", in the book
+  it('opens a psalm that begins with another letter with another scene', () => {
+    // "Ponder my words, O Lord", in the book: this is the G of Psalm 43
     const wrapper = mountLines(
       heading('Psalm 5'),
       subheading('Verba mea auribus'),
-      verse(1, 'Give ear to my words, O Lord; *')
+      verse(1, 'Give ear to my words, O Lord; *'),
+      heading('Psalm 5'),
+      verse(1, 'Escucha, oh Señor, mis palabras; *')
     );
-    expect(pictures(wrapper)).toEqual([]);
-    expect(wrapper.get('p').classes()).toContain('drop-cap--woodcut');
+    expect(pictures(wrapper)).toEqual(['43']);
+    expect(wrapper.findAll('p')[1].classes()).toContain('drop-cap--woodcut');
+  });
+
+  it('starts the text level with a letter that is low in its picture', () => {
+    const wrapper = mountLines(
+      heading('PHOS HILARON'),
+      opening('O gladsome light,'),
+      heading('Psalm 23'),
+      verse(1, 'The Lord is my shepherd; *')
+    );
+    expect(pictures(wrapper)).toEqual(['136', '23']);
+    const [low, ...rest] = wrapper.findAll('.prayer-initial-drop');
+    expect(rest).toEqual([]);
+    expect(low.attributes('style')).toContain(`--top: ${initials[136].top}`);
+    // Between the picture and its paragraph (book.css)
+    expect(low.element.previousElementSibling.className).toContain(
+      'prayer-initial'
+    );
   });
 
   it('opens each section of Psalm 119', () => {
@@ -136,9 +156,8 @@ describe('an office in black and white', () => {
       section('Gimel'),
       verse(17, 'O do well to your servant, that I may live *')
     );
-    expect(pictures(wrapper)).toEqual(['119', '119-gimel']);
-    expect(wrapper.findAll('p.drop-cap--woodcut')).toHaveLength(1);
-    expect(wrapper.get('p.drop-cap--woodcut').text()).toContain('How shall');
+    expect(pictures(wrapper)).toEqual(['119', '51', '119-gimel']);
+    expect(wrapper.find('p.drop-cap--woodcut').exists()).toBe(false);
     expect(wrapper.findAll('h4').map((h) => h.text())).toEqual([
       'Beati immaculati',
       'Aleph',
@@ -199,10 +218,32 @@ describe('an office in black and white', () => {
       heading('The Apostles’ Creed'),
       opening('I believe in God, the Father almighty,'),
       heading('A Collect for Aid against Perils'),
-      opening('Lighten our darkness, we beseech you, O Lord; and by your')
+      opening('Lighten our darkness, we beseech you, O Lord; and by your'),
+      heading('A Collect'),
+      opening('Mercifully hear us, O Lord')
     );
-    expect(pictures(wrapper)).toEqual(['creed']);
-    expect(others(wrapper)).toEqual(['Lighten']);
+    expect(pictures(wrapper)).toEqual(['creed', 'advent-3-epistle']);
+    expect(others(wrapper)).toEqual(['Mercifully']);
+  });
+
+  it('opens the collects of the year, in either English', () => {
+    const wrapper = mountLines(
+      heading('Collect of the Day'),
+      opening('Stir up your power, O Lord, and with great might come among us'),
+      heading('Collect of the Day'),
+      opening('Set us free, loving Father, from the bondage of our sins'),
+      heading('Collect of the Day'),
+      opening('Pour your grace into our hearts, O Lord'),
+      heading('Collect of the Day'),
+      opening('We beseech thee, O Lord, pour thy grace into our hearts')
+    );
+    expect(pictures(wrapper)).toEqual([
+      'trinity-25-collect',
+      'st-stephen-epistle',
+      'benedic-anima-mea',
+      'annunciation-collect',
+    ]);
+    expect(collectPictures('O God, of whom nothing is said')).toEqual([]);
   });
 
   it('is left alone where nothing opens', () => {
@@ -307,19 +348,20 @@ describe('the Psalter in black and white', () => {
 
   it('opens the psalm and its sections, in the words shown', async () => {
     const wrapper = await mountPsalm();
-    expect(pictures(wrapper)).toEqual(['119']);
-    const woodcuts = wrapper.findAll('p.drop-cap--woodcut');
-    expect(woodcuts.map((p) => p.text())).toEqual([
-      expect.stringContaining('How shall'),
-    ]);
+    expect(pictures(wrapper)).toEqual(['119', '51']);
+    expect(wrapper.find('p.drop-cap').exists()).toBe(false);
     // Only the number before an initial is left out.
     const numbers = wrapper.findAll('.psalm-text sup');
     expect(numbers.map((n) => n.classes().includes('drop-cap-number'))).toEqual(
       [true, false, true]
     );
-    // The picture stands right before its paragraph (book.css).
-    const link = wrapper.get('a.prayer-initial');
-    expect(link.element.nextElementSibling.tagName).toBe('P');
+    // The picture stands right before its paragraph (book.css), but for the
+    // space above the text where the letter is low, as in the first.
+    const [link, second] = wrapper.findAll('a.prayer-initial');
+    const drop = link.element.nextElementSibling;
+    expect(drop.className).toBe('prayer-initial-drop');
+    expect(drop.nextElementSibling.tagName).toBe('P');
+    expect(second.element.nextElementSibling.tagName).toBe('P');
     expect(link.classes()).toContain('prayer-initial--hanging');
     // The Latin title stays at the top of the page, and none is added below.
     expect(wrapper.get('.psalm-head .page-lede').text()).toBe(
@@ -419,6 +461,8 @@ describe('the engraved initials', () => {
   it('are described as they are', () => {
     for (const [name, initial] of Object.entries(initials)) {
       const { letter, opens, scene, page, leaf, book, width, height } = initial;
+      const { top = 0.1 } = initial;
+      expect(top >= 0.1 && top < 0.6, name).toBe(true);
       expect(letter, name).toMatch(/^[A-Z]$/);
       expect(opens, name).toMatch(/\S/);
       expect(scene, name).toMatch(/\S.*[^.\s]$/);

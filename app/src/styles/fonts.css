@@ -148,8 +148,8 @@
    every face. */
 :root[data-reading-font='garamond'] {
   --font-reading:
-    'EB Garamond', 'Adobe Caslon Pro', Georgia, 'Noto Serif SC', 'Noto Serif TC',
-    serif;
+    'EB Garamond', 'Adobe Caslon Pro', Georgia, 'Noto Serif SC',
+    'Noto Serif TC', serif;
   --reading-scale: 1.02;
 }
 
