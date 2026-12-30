@@ -179,7 +179,7 @@ class FetchTests(SimpleTestCase):
         item = picture()
         entity = {"entities": {"Q44344": {"labels": {"en": {"value": "Hilary"}}, "claims": {}}}}
         self.assertFalse(fetch_image(item, FakeHttp(entity=entity)))
-        self.assertEqual(item.note, "The Wikidata item has no image (P18).")
+        self.assertEqual(item.note, "Neither the Wikipedia article nor the Wikidata item has an image.")
         self.assertEqual(item.subject, "Hilary")
 
     def test_only_pictures(self):
@@ -236,6 +236,49 @@ class FetchTests(SimpleTestCase):
         self.assertTrue(fetch_image(item, http))
         self.assertEqual(self.commons_titles(http), ["File:Best.jpg", "File:Early.jpg"])
         self.assertEqual(item.license, "Public domain")
+
+    def with_article(self, **page):
+        """A client whose item has a Wikipedia article with this top picture."""
+        entity = json.loads(json.dumps(ENTITY))
+        entity["entities"]["Q44344"]["sitelinks"] = {"enwiki": {"title": "Hilary of Poitiers"}}
+        http = FakeHttp(entity=entity)
+        ask = http.get
+
+        def get(url, **kwargs):
+            response = ask(url, **kwargs)  # records the request
+            return Response({"query": {"pages": {"1": page}}}) if "wikipedia.org" in url else response
+
+        http.get = get
+        return http
+
+    def test_takes_the_picture_at_the_top_of_the_wikipedia_article(self):
+        http = self.with_article(pageimage="Top_of_the_article.jpg")
+        self.assertTrue(fetch_image(picture(), http))
+        self.assertEqual(self.commons_titles(http), ["Hilary of Poitiers", "File:Top of the article.jpg"])
+
+    def test_takes_the_items_image_when_the_article_has_none(self):
+        http = self.with_article(title="Hilary of Poitiers")
+        self.assertTrue(fetch_image(picture(), http))
+        self.assertEqual(self.commons_titles(http)[-1], "File:Hilarius von Poitiers.jpg")
+
+    def test_takes_the_items_image_when_the_articles_is_not_on_commons(self):
+        http = self.with_article(pageimage="Fair_use.jpg")
+        ask = http.get
+
+        def get(url, **kwargs):
+            response = ask(url, **kwargs)
+            if (kwargs.get("params") or {}).get("titles") == "File:Fair use.jpg":
+                return Response({"query": {"pages": {"-1": {"missing": ""}}}})
+            return response
+
+        http.get = get
+        self.assertTrue(fetch_image(picture(), http))
+        self.assertEqual(self.commons_titles(http)[1:], ["File:Fair use.jpg", "File:Hilarius von Poitiers.jpg"])
+
+    def test_a_chosen_file_is_used_instead_of_the_articles_picture(self):
+        http = self.with_article(pageimage="Top.jpg")
+        self.assertTrue(fetch_image(picture(commons_file="Better.jpg"), http))
+        self.assertEqual(self.commons_titles(http), ["File:Better.jpg"])
 
     def test_gives_the_preferred_images_reason_when_none_can_be_used(self):
         item = picture()

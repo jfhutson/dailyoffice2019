@@ -1,5 +1,5 @@
 {
- "about": "Which Wikidata item each commemoration is, for its pictures (see churchcal/saint_images.py); a pair or group lists one item per saint, in the order shown. Matched by uuid (from the live calendar API, December 2026), then by exact name. 'checked' says how: 'death year matches Wikidata' (the year in the name agrees with the item's date of death), 'matched by hand' (chosen by reading the item), or why there is none. Edit freely; IDs set in the admin win unless --overwrite-ids. 'files' names a Commons file to use instead of an item's own image, where that one is missing or can't be used; its licence is checked the same way.",
+ "about": "Which Wikidata item each commemoration is, for its pictures (see churchcal/saint_images.py); a pair or group lists one item per saint, in the order shown. Matched by uuid (from the live calendar API, December 2026), then by exact name. 'checked' says how: 'death year matches Wikidata' (the year in the name agrees with the item's date of death), 'matched by hand' (chosen by reading the item), or why there is none. Edit freely; IDs set in the admin win unless --overwrite-ids. The picture is the one at the top of the English Wikipedia article, or else the item's own image. 'files' names a Commons file to use instead: the item's own image where it is plainly better, the article's top picture where Wikipedia's API doesn't report it, or another where neither can be used; its licence is checked the same way.",
  "commemorations": [
   {
    "uuid": "ee981324-bc75-4258-89f8-fb0261f61906",
@@ -8,7 +8,10 @@
     "Q13510036"
    ],
    "wikipedia": "Circumcision of Jesus",
-   "checked": "matched by hand"
+   "checked": "matched by hand; picture chosen by hand",
+   "files": {
+    "Q13510036": "The Circumcision, by Luca Signorelli.jpg"
+   }
   },
   {
    "uuid": "d9555a8f-b053-4bb5-834b-6a5f857a95f4",
@@ -26,7 +29,10 @@
     "Q132001"
    ],
    "wikipedia": "Epiphany (holiday)",
-   "checked": "matched by hand"
+   "checked": "matched by hand; picture chosen by hand",
+   "files": {
+    "Q132001": "Epifanía Gentile 02.JPG"
+   }
   },
   {
    "uuid": "247ee656-c1da-4a77-8e3c-bb63e55494c1",
@@ -182,7 +188,10 @@
     "Q152771"
    ],
    "wikipedia": "Presentation of Jesus",
-   "checked": "matched by hand"
+   "checked": "matched by hand; picture chosen by hand",
+   "files": {
+    "Q152771": "Fra Bartolomeo 007.jpg"
+   }
   },
   {
    "uuid": "80354745-5210-436e-9c6f-2997a2ec7d53",
@@ -209,10 +218,7 @@
     "Q578963"
    ],
    "wikipedia": "26 Martyrs of Japan",
-   "checked": "matched by hand; the item's own image can't be used, so a Commons file was chosen",
-   "files": {
-    "Q578963": "Les Martyrs du Japon (The Martyrs of Japan) Met DP890514.jpg"
-   }
+   "checked": "matched by hand"
   },
   {
    "uuid": "e8de5501-3ded-4c6d-b6e5-45fbad6c5f17",
@@ -601,7 +607,10 @@
     "Q154326"
    ],
    "wikipedia": "Annunciation",
-   "checked": "matched by hand"
+   "checked": "matched by hand; the picture at the top of the Wikipedia article, named here because its API doesn't report it",
+   "files": {
+    "Q154326": "Leonardo da Vinci - Annunciazione - Google Art Project.jpg"
+   }
   },
   {
    "uuid": "8f3f398b-f5cf-49ea-bf68-ef8d030ea194",
@@ -664,7 +673,10 @@
     "Q43939"
    ],
    "wikipedia": "Anselm of Canterbury",
-   "checked": "death year matches Wikidata"
+   "checked": "death year matches Wikidata; Wikidata's image kept, as Wikipedia's is a drawing of his seal",
+   "files": {
+    "Q43939": "Anselm-CanterburyVit.jpg"
+   }
   },
   {
    "uuid": "116a412f-9f88-4cb1-844c-d23c03589a2e",
@@ -673,7 +685,10 @@
     "Q48438"
    ],
    "wikipedia": "Saint George",
-   "checked": "death year matches Wikidata"
+   "checked": "death year matches Wikidata; the picture at the top of the Wikipedia article, named here because its API doesn't report it",
+   "files": {
+    "Q48438": "Saint George - Carlo Crivelli.jpg"
+   }
   },
   {
    "uuid": "c16f1e31-1d6f-4d58-b94c-0987223fc9c4",
@@ -764,7 +779,10 @@
     "Q39864"
    ],
    "wikipedia": "Pentecost",
-   "checked": "matched by hand"
+   "checked": "matched by hand; picture chosen by hand",
+   "files": {
+    "Q39864": "Ingeborg Psalter 02f 1200 (cropped).jpg"
+   }
   },
   {
    "uuid": "e4ea6df2-26d5-46e9-b2e1-e7fbd2901fc7",
@@ -780,7 +798,10 @@
     "Q332130"
    ],
    "wikipedia": "Dunstan",
-   "checked": "death year matches Wikidata"
+   "checked": "death year matches Wikidata; Wikidata's image kept, as Wikipedia's is very small",
+   "files": {
+    "Q332130": "Saint Dunstan.jpg"
+   }
   },
   {
    "uuid": "b774af75-da34-4826-b516-82a99eedca33",
@@ -832,7 +853,10 @@
     "Q32520"
    ],
    "wikipedia": "Augustine of Canterbury",
-   "checked": "death year matches Wikidata"
+   "checked": "death year matches Wikidata; Wikidata's image kept, as Wikipedia's is a very small initial letter",
+   "files": {
+    "Q32520": "Augustinus von Canterbury.jpg"
+   }
   },
   {
    "uuid": "7a9f0bbb-4c90-4aa6-889f-6114a5254fd1",
@@ -941,7 +965,10 @@
     "Q236326"
    ],
    "wikipedia": "Columba",
-   "checked": "death year matches Wikidata"
+   "checked": "death year matches Wikidata; Wikidata's image kept, as Wikipedia's is a small scene at a gate",
+   "files": {
+    "Q236326": "Stained Glass Window in St Margaret's Chapel.jpg"
+   }
   },
   {
    "uuid": "ce3d55ea-3a27-42fd-8774-c855561ba80b",
@@ -1083,7 +1110,10 @@
     "Q14974"
    ],
    "wikipedia": "Olga of Kiev; Vladimir the Great",
-   "checked": "matched by hand: one picture for each"
+   "checked": "matched by hand: one picture for each; Wikidata's image kept, as Wikipedia's is a coin",
+   "files": {
+    "Q14974": "Vladimir I of Kiev.PNG"
+   }
   },
   {
    "uuid": "458e3059-f4c5-4f33-a1ee-7ec89fceb4b9",
@@ -1146,10 +1176,7 @@
     "Q43999"
    ],
    "wikipedia": "James the Great",
-   "checked": "matched by hand; the item's own image can't be used, so a Commons file was chosen",
-   "files": {
-    "Q43999": "Guido Reni - Saint James the Greater - Google Art Project.jpg"
-   }
+   "checked": "matched by hand"
   },
   {
    "uuid": "4bae884b-5eb0-402c-a4fa-e13fd03b1e45",
@@ -1314,10 +1341,7 @@
     "Q15521711"
    ],
    "wikipedia": "Jonathan Daniels",
-   "checked": "death year matches Wikidata; the item's own image can't be used, so a Commons file was chosen",
-   "files": {
-    "Q15521711": "Jonathan Myrick Daniels with children.jpg"
-   }
+   "checked": "death year matches Wikidata"
   },
   {
    "uuid": "7db45cac-c7af-41c6-8acc-cac989909033",
@@ -1610,9 +1634,9 @@
     "Q506645"
    ],
    "wikipedia": "Paulinus of York",
-   "checked": "death year matches Wikidata; the item's own image can't be used, so a Commons file was chosen",
+   "checked": "death year matches Wikidata; the picture at the top of the Wikipedia article, named here because its API doesn't report it",
    "files": {
-    "Q506645": "SAINT PAULINUS OF YORK Stained Glass Rochester Cathedral.jpg"
+    "Q506645": "Paulinus Rochester Cathedral pulpitum screen.jpg"
    }
   },
   {
@@ -1844,7 +1868,10 @@
     "Q230507"
    ],
    "wikipedia": "Saint Margaret of Scotland",
-   "checked": "matched by hand"
+   "checked": "matched by hand; Wikidata's image kept, as Wikipedia's is very small",
+   "files": {
+    "Q230507": "StMargareth edinburgh castle2.jpg"
+   }
   },
   {
    "uuid": "b9627643-285b-4bf6-8b90-b6fb2bef8528",
