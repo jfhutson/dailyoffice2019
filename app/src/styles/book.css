@@ -163,7 +163,8 @@
 
 :is(#main, .book) .beside-initial .painted-title__link {
   float: left;
-  margin: 0.35rem calc(var(--space-4) + 1em) 0.4rem 0;
+  --initial-gap: calc(var(--space-4) + 1em);
+  margin: 0.35rem var(--initial-gap) 0.4rem 0;
 }
 
 /* All the lines of the title and the argumentum start there. */
@@ -560,10 +561,13 @@
 
 /* A letter from an old book, painted or engraved (PrayerInitial.vue). A square
    one is as tall as five lines of text, from the top of the first line's
-   letters to the foot of the fifth's; on a phone, a little less. */
+   letters to the foot of the fifth's; on a phone, a little less. Under a letter
+   with a tail the text comes in beside it (helpers/initialShapes.js), as far
+   from it as from the rest: --initial-gap. */
 :is(#main, .book) .prayer-initial {
   float: left;
-  margin: 0.4em 0.6em 0.25em 0;
+  --initial-gap: 0.6em;
+  margin: 0.4em var(--initial-gap) 0.25em 0;
   border-radius: var(--radius-sm);
 }
 
@@ -580,7 +584,7 @@
 
 /* Beside lines with a hanging indent there is room for it. */
 :is(#main, .book) .prayer-initial--hanging {
-  margin-right: 1.6em;
+  --initial-gap: 1.6em;
 }
 
 :is(#main, .book) .prayer-initial:focus-visible {

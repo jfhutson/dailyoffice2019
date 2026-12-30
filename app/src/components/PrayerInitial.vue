@@ -26,6 +26,7 @@
       'prayer-initial--tall': initial.size > 1.4,
       'prayer-initial--engraved': engraved,
     }"
+    :style="{ shapeOutside: shape }"
     :href="initial.link"
     :title="initial.about"
     target="_blank"
@@ -46,6 +47,7 @@ import { computed, ref, watch } from 'vue';
 import { displayState } from '@/helpers/displayPreferences';
 import { CROSS, opensWithCross } from '@/helpers/signOfTheCross';
 import { textInitial } from '@/helpers/initialPictures';
+import { initialShape } from '@/helpers/initialShapes';
 
 const props = defineProps({
   // The text's first line, with the picture's name as `initial`
@@ -60,6 +62,10 @@ watch([() => props.line.initial, engraved], () => {
 });
 
 const initial = computed(() => textInitial(props.line.initial, engraved.value));
+// The text comes in under a letter with a tail. The engravings are square.
+const shape = computed(() =>
+  engraved.value ? null : initialShape('prayers', props.line.initial)
+);
 const picture = computed(
   () => `${import.meta.env.BASE_URL}${initial.value.file}`
 );
