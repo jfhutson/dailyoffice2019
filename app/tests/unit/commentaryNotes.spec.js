@@ -15,6 +15,7 @@ import { createStore } from 'vuex';
 
 import Collect from '@/components/Collect.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
+import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import passages from '@/data/commentaryPassages';
 import { PASSAGES, WORKS } from '@/data/commentaryWorks';
 import {
@@ -233,6 +234,38 @@ describe('commentary notes', () => {
       if (id !== 'collect-ember-days') {
         expect(sections[0], id).toMatch(/-procter$/);
       }
+    }
+  });
+
+  it('names the Prayer Books that have the text', () => {
+    const books = (noteId) => {
+      const note = commentaryNotes.value.find(({ id }) => id === noteId);
+      const wrapper = mount(OfficeNoteSource, { props: { note } });
+      const line = wrapper.find('.note-books');
+      return line.exists() ? line.text() : null;
+    };
+    expect(books('collect-the-second-sunday-in-lent')).toBe('1662 Prayer Book');
+    expect(books('collect-christmas-eve')).toBe('1979 Prayer Book');
+    expect(books('collect-the-first-sunday-of-christmas')).toBe(
+      '1928 and 1979 Prayer Books'
+    );
+    expect(books('collect-of-the-day')).toBe(null);
+    for (const { id, texts } of commentaryNotes.value) {
+      for (const { label } of texts) {
+        expect(label, id).toMatch(/^(1662|1928|1979) text$/);
+      }
+    }
+  });
+
+  it('gives the Latin of the collects in English', () => {
+    const translated = commentaryNotes.value.filter(({ original, id }) =>
+      Boolean(original && id.startsWith('collect-the-'))
+    );
+    expect(translated.length).toBeGreaterThan(30);
+    for (const { id, source, translation } of translated) {
+      expect(source[0].text, id).toMatch(/^The Collect .*Sacr/);
+      expect(WORKS[translation.work], id).toBeDefined();
+      expect(translation.text, id).toMatch(/^[A-Z].*\.$/);
     }
   });
 

@@ -1,12 +1,22 @@
 <template>
-  <template v-if="!untitled">
-    <div class="note-title">{{ note.title }}</div>
-    <OfficeNoteSource :note="note" />
-  </template>
+  <div v-if="!untitled" class="note-title">{{ note.title }}</div>
+  <OfficeNoteSource :note="note" />
   <div v-for="quote in note.quotes" :key="quote.text" class="note-quote">
     “{{ quote.text }}”
     <OfficeNoteWork :work="quote.work" />
   </div>
+  <details v-if="note.translation" class="note-more" @toggle="$emit('resize')">
+    <summary>The Latin in English</summary>
+    <div class="note-body" tabindex="0">
+      <div class="note-words">
+        {{ note.translation.text }}
+        <OfficeNoteWork
+          :work="note.translation.work"
+          :leaf="note.translation.leaf"
+        />
+      </div>
+    </div>
+  </details>
   <template v-for="text in note.texts" :key="text.label">
     <details class="note-more" @toggle="$emit('resize')">
       <summary>{{ text.label }}</summary>
@@ -53,7 +63,7 @@ import { hasPhrases } from '@/helpers/commentaryNotes';
 defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
-  // When the title and the source stand elsewhere
+  // When the title stands elsewhere
   untitled: { type: Boolean, default: false },
 });
 defineEmits(['resize']);

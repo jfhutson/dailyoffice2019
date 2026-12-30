@@ -106,6 +106,19 @@ export const WORKS = {
     url: 'https://archive.org/details/bub_gb_I-0sAAAAYAAJ',
     author: 'Julian',
   },
+  daniel: {
+    name: 'Daniel, The Prayer-Book: Its History, Language and Contents',
+    url: 'https://archive.org/details/prayerbookitshis00danirich',
+    author: 'Daniel',
+  },
+  husenbeth: {
+    name: 'Husenbeth, The Missal for the Use of the Laity, 1853',
+    url: 'https://archive.org/details/missal_for_use_of_laity_1853-f_c_husenbeth',
+  },
+  missal1861: {
+    name: 'The Roman Missal, translated into the English Language for the Use of the Laity, 1861',
+    url: 'https://archive.org/details/romanmissaltran00churgoog',
+  },
 };
 
 /** The passages of commentary: their headings, and the pages they begin on. The

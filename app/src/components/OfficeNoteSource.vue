@@ -1,9 +1,10 @@
 <!--
-  Where the text of a commentary note comes from, in the words of the books,
-  with a link to the page that has it in its first language.
+  Where the text of a commentary note comes from: the Prayer Books that have it,
+  and what the commentaries say, with a link to the page that has it in its first language.
 -->
 <template>
-  <div v-if="note.source || note.original" class="note-source">
+  <div v-if="books || note.source || note.original" class="note-source">
+    <div v-if="books" class="note-books">{{ books }}</div>
     <div v-for="(source, index) in note.source" :key="index">
       “{{ source.text }}”
       <OfficeNoteWork :work="source.work" :leaf="source.leaf" />
@@ -25,6 +26,14 @@ const props = defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
 });
+// "1662 Prayer Book" or "1928 and 1979 Prayer Books"
+const books = computed(() => {
+  const years = props.note.texts.map(({ label }) => label.split(' ')[0]);
+  return (
+    years.length &&
+    `${years.join(' and ')} Prayer Book${years.length > 1 ? 's' : ''}`
+  );
+});
 const href = computed(() => {
   const { work, leaf } = props.note.original;
   return `${WORKS[work].url}/page/n${leaf}`;
@@ -38,6 +47,11 @@ const href = computed(() => {
 
 .note-source > div + div {
   margin-top: var(--space-1);
+}
+
+.note-books {
+  color: var(--ink);
+  font-style: italic;
 }
 
 .note-source a {
