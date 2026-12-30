@@ -27,13 +27,20 @@
           <fieldset class="collects-filters__types">
             <legend class="collects-filters__label">Show</legend>
             <div class="collects-filters__checks">
-              <UiCheckbox
-                v-for="collectType in collects"
-                :key="collectType.uuid"
-                v-model="selectedCollectTypes"
-                :value="collectType.uuid"
-                :label="collectType.name"
-              />
+              <template v-for="collectType in collects" :key="collectType.uuid">
+                <UiCheckbox
+                  v-model="selectedCollectTypes"
+                  :value="collectType.uuid"
+                  :label="collectType.name"
+                />
+                <AdditionalPrayersCheckbox
+                  v-if="
+                    collectType.key === 'occasional' &&
+                    selectedCollectTypes.includes(collectType.uuid)
+                  "
+                  v-model="additionalPrayers"
+                />
+              </template>
             </div>
           </fieldset>
 
@@ -112,12 +119,15 @@
 </template>
 
 <script>
+import AdditionalPrayersCheckbox from '@/components/AdditionalPrayersCheckbox.vue';
 import Loading from '@/components/Loading.vue';
 import CollectsSubcategory from '@/components/CollectsSubcategory.vue';
+import { withAdditionalPrayers } from '@/helpers/additionalPrayers';
 import { DynamicStorage } from '@/helpers/storage';
 
 export default {
   components: {
+    AdditionalPrayersCheckbox,
     Loading,
     CollectsSubcategory,
   },
@@ -127,6 +137,7 @@ export default {
       loading: true,
       error: false,
       traditional: false,
+      additionalPrayers: false,
       search: '',
       selectedCollectTypes: [],
       allCollects: [],
@@ -158,7 +169,11 @@ export default {
       return this.collects
         .filter((category) => this.selectedCollectTypes.includes(category.uuid))
         .map((category) => {
-          const subcategories = category.subcategories
+          const all =
+            this.additionalPrayers && category.key === 'occasional'
+              ? withAdditionalPrayers(category.subcategories)
+              : category.subcategories;
+          const subcategories = all
             .map((sub) => {
               const filteredCollects = sub.collects.filter((collect) => {
                 if (!searchQuery) return true;

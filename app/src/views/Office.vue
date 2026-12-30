@@ -183,7 +183,11 @@ import { fetchAudioTrack, isWithinAudioWindow } from '@/helpers/officeAudio';
 import { isLocalTrackUrl } from '@/helpers/audioTrack';
 import { donateActivity, takeAutoplayRequest } from '@/helpers/voice';
 import { saveNativeAudioRequests } from '@/helpers/nativeAudioRequests';
-import { officeUrl } from '@/offline/urls';
+import {
+  addPrayersToOffice,
+  showsAdditionalPrayers,
+} from '@/helpers/additionalPrayers';
+import { extraCollectsFor, officeUrl } from '@/offline/urls';
 import { network } from '@/offline';
 import { isNetworkFailure } from '@/offline/network';
 import OfflineMiss from '@/components/OfflineMiss.vue';
@@ -397,6 +401,11 @@ export default {
       extraCollects,
     });
     this.officeSettings = settings;
+    this.additionalPrayers = (await showsAdditionalPrayers())
+      ? extraCollectsFor(this.serviceType, this.office, extraCollects).split(
+          ','
+        )
+      : [];
     // CarPlay and Android Auto ask for audio with these same addresses.
     saveNativeAudioRequests(settings, { extraCollects });
     await this.loadOffice();
@@ -437,7 +446,12 @@ export default {
       this.offlineMiss = false;
       this.networkError = false;
       this.setDocumentTitle();
-      this.modules = data.data.modules;
+      this.modules = addPrayersToOffice(
+        data.data.modules,
+        this.office,
+        this.additionalPrayers,
+        settings.language_style
+      );
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);
       this.error = false;

@@ -34,6 +34,10 @@
           :options="LANGUAGE_OPTIONS"
           aria-label="Language"
         />
+        <AdditionalPrayersCheckbox
+          v-model="additional"
+          class="occasional-prayers__additional"
+        />
       </section>
 
       <p v-if="!shown.length" class="occasional-prayers__empty">
@@ -61,8 +65,10 @@ import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 import { useStore } from 'vuex';
 
+import AdditionalPrayersCheckbox from '@/components/AdditionalPrayersCheckbox.vue';
 import CollectsSubcategory from '@/components/CollectsSubcategory.vue';
 import Loading from '@/components/Loading.vue';
+import { withAdditionalPrayers } from '@/helpers/additionalPrayers';
 import {
   loadOccasionalPrayers,
   searchPrayers,
@@ -83,8 +89,15 @@ const search = ref('');
 const traditional = ref(false);
 // The prayers added to each office (see Collect.vue).
 const extraCollects = ref({});
+// The prayers from other books too (see AdditionalPrayersCheckbox.vue).
+const additional = ref(false);
 
-const shown = computed(() => searchPrayers(sections.value, search.value));
+const shown = computed(() =>
+  searchPrayers(
+    additional.value ? withAdditionalPrayers(sections.value) : sections.value,
+    search.value
+  )
+);
 
 async function loadExtraCollects() {
   extraCollects.value =
@@ -125,6 +138,16 @@ onMounted(async () => {
 .occasional-prayers__search {
   flex: 1 1 16rem;
   min-width: 0;
+}
+
+.occasional-prayers__additional {
+  flex: 1 0 100%;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.occasional-prayers__additional :deep(input) {
+  margin-top: 0;
 }
 
 .occasional-prayers__empty {
