@@ -291,3 +291,37 @@ export function describeAppointments(library, appointments, rotationKey) {
     return { label, when: [...new Set(parts)] };
   });
 }
+
+const ALWAYS_LABELS = {
+  invitatory: 'Morning Prayer, the invitatory',
+  evening_hymn: 'Evening Prayer, at the opening',
+  compline: 'Compline, the Song of Simeon',
+};
+
+/*
+  The same for the places a canticle is said whatever the rotation. The
+  invitatory has a setting of its own: with one given, only what that setting
+  appoints; otherwise a line for each setting.
+*/
+export function describeAlways(library, appointments, slug, invitatory) {
+  const settings = library.invitatory_rotations;
+  const chosen = invitatory
+    ? [settings.find((s) => s.key === invitatory) || settings[0]]
+    : settings;
+  return appointments
+    .filter((a) => !a.rotation)
+    .flatMap((a) => {
+      const label = ALWAYS_LABELS[a.slot] || a.slot;
+      if (a.slot !== 'invitatory') return [{ label, when: ['Every day'] }];
+      return chosen.map((setting) => ({
+        label: invitatory ? label : `${label} (${setting.name})`,
+        // "Other days" only makes sense beside the rest of the table.
+        when: setting.appointments
+          .filter(({ canticles }) => canticles.includes(slug))
+          .map(({ when }) =>
+            when.replace(/^(All other|Other) days/, 'Most days')
+          ),
+      }));
+    })
+    .filter((line) => line.when.length);
+}
