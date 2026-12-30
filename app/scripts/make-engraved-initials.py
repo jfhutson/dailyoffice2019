@@ -13,7 +13,8 @@ engraved-initials.json, beside this file, says where each one is. "leaf" is the
 page's number in the scan (n462 in its links), and "box" is top, left, bottom,
 right in the scan's pixels. A letter with the page's border or its text close by
 has an "outline" too, a list of x, y points around it, and "fade" names the edges
-where a border that runs on is let go softly.
+where a border that runs on is let go softly. An "oval" letter, an O, keeps only what
+is inside the oval that fills its box, without the leaves around it.
 
 The letters are ink alone, in one color, on clear paper. The app draws that ink
 light on its dark theme (.prayer-initial--engraved in src/styles/book.css).
@@ -93,6 +94,10 @@ def make(name, entry, page, folder):
         points = [((x - left) * scale, (y - top) * scale) for x, y in entry["outline"]]
         ImageDraw.Draw(inside).polygon(points, fill=255)
         letter = ImageChops.multiply(letter, inside)
+    if entry.get("oval"):
+        inside = Image.new("L", (size[0] * 4, size[1] * 4), 0)
+        ImageDraw.Draw(inside).ellipse((0, 0, *inside.size), fill=255)
+        letter = ImageChops.multiply(letter, inside.resize(size, Image.LANCZOS))
     if "fade" in entry:
         letter = ImageChops.multiply(letter, faded(size, entry["fade"]))
     picture = Image.new("RGB", size, INK)

@@ -45,6 +45,8 @@ export function textInitial(name, engraved) {
     height,
     file: `${engraved ? 'engraved-initials' : 'painted/prayers'}/${name}.webp`,
     size: height / SQUARE,
+    // How far down the picture its letter starts, as a part of the height
+    top: initial.top || 0,
     link,
     about: `${what}: ${scene}. ${source}`,
   };

@@ -73,7 +73,7 @@ for (const width of [390, 1100]) {
   });
 }
 
-test('an engraving starts level with the first line of its text', async ({
+test('an engraved letter starts level with the first line of its text', async ({
   page,
 }) => {
   await open(page, 1100, 844);
@@ -93,12 +93,15 @@ test('an engraving starts level with the first line of its text', async ({
           2 +
         capital.fontBoundingBoxAscent -
         capital.actualBoundingBoxAscent;
-      return (
-        (letter.firstElementChild.getBoundingClientRect().top - line) /
-        parseFloat(style.fontSize)
-      );
+      // Some letters start lower than their pictures, under a scene.
+      const drop = letter.parentElement.querySelector('.prayer-initial-drop');
+      const low = Number(drop?.style.getPropertyValue('--top') || 0);
+      const { top, height } = letter.firstElementChild.getBoundingClientRect();
+      return (top + low * height - line) / parseFloat(style.fontSize);
     });
   });
+  // Of Psalms 120, 126, 132 and 134
+  await expect(page.locator('.prayer-initial-drop')).toHaveCount(4);
   // In em: from a little above the first line's capitals to their tops.
   for (const offset of offsets) {
     expect(offset).toBeLessThanOrEqual(0);

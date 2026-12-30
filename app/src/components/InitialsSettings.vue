@@ -146,9 +146,9 @@ const STYLES = [
       { font: 'lombardic', text: 'G' },
     ],
     origin:
-      'Psalms, canticles and the best-known prayers open with scenes engraved ' +
-      'for these words in the Illustrated Book of Common Prayer (New York, ' +
-      '1843). All other texts have the woodcuts and capitals above, in black.',
+      'Psalms, canticles, collects and the best-known prayers open with scenes ' +
+      'from the Illustrated Book of Common Prayer (New York, 1843), most of ' +
+      'them engraved for the same words. All other texts have the woodcuts and capitals above, in black.',
     sources: [
       {
         name: 'the prayer book',
