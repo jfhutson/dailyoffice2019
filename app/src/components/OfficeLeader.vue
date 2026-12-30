@@ -20,6 +20,13 @@
         >&nbsp;<span class="verse-asterisk">*</span></template
       ></template
     >
+    <template v-else-if="segments"
+      ><template
+        v-for="(segment, index) in segments"
+        :key="`${index}-${segment.t}`"
+        ><em v-if="segment.em"><SignedText :text="segment.t" /></em
+        ><SignedText v-else :text="segment.t" /></template
+    ></template>
     <VerseText v-else :content="shown" />
   </p>
   <p
@@ -44,14 +51,15 @@
 // @ is an alias to /src
 import ChantText from '@/components/ChantText.vue';
 import PrayerInitial from '@/components/PrayerInitial.vue';
+import SignedText from '@/components/SignedText.vue';
 import VerseText from '@/components/VerseText.vue';
 import { displayState } from '@/helpers/displayPreferences';
 import { paintedLetter } from '@/helpers/paintedLetters';
-import { shownContent } from '@/helpers/signOfTheCross';
+import { CROSS, shownContent } from '@/helpers/signOfTheCross';
 
 export default {
   name: 'Office Leader',
-  components: { ChantText, PrayerInitial, VerseText },
+  components: { ChantText, PrayerInitial, SignedText, VerseText },
   // dropCap: this line opens a psalm, canticle, prayer… (see OfficeLines.vue);
   // woodcut: it opens a psalm, with a woodcut initial.
   props: ['line', 'dropCap', 'woodcut'],
@@ -69,6 +77,18 @@ export default {
     shown() {
       // Before a prayer's letter, PrayerInitial draws the ✠.
       return shownContent(this.line, { opening: !this.line.initial });
+    },
+    // A collect's words with its italics, and with the ✠ if it has one.
+    segments() {
+      const { segments, content } = this.line;
+      if (!segments || this.shown === content) return segments;
+      let at = this.shown.indexOf(CROSS);
+      return segments.map(({ t, em }) => {
+        const here = at >= 0 && at < t.length;
+        const text = here ? `${t.slice(0, at)}${CROSS} ${t.slice(at)}` : t;
+        at = here ? -1 : at - t.length;
+        return { t: text, em };
+      });
     },
     asterisk() {
       return this.line.content.includes('*');

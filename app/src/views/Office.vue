@@ -182,6 +182,7 @@ import { withEucharistOfDay } from '@/helpers/eucharistAtMorningPrayerFallback';
 import { withGloriaPatri } from '@/helpers/gloriaPatriFallback';
 import { withEucharistLessons } from '@/helpers/readingLengthFallback';
 import { withOtherIntercessions } from '@/helpers/otherIntercessionsFallback';
+import { withCollectItalics } from '@/helpers/collectItalicsFallback';
 // @ is an alias to /src
 import { defineAsyncComponent } from 'vue';
 import Loading from '@/components/Loading.vue';
@@ -685,6 +686,14 @@ export default {
               modules || data.data.modules,
               lectionaryContext
             )) || modules
+        )
+        // helpers/collectItalicsFallback.js
+        .then(
+          async (modules) =>
+            (await withCollectItalics(modules || data.data.modules, {
+              extraCollects: this.extraCollects,
+              get: (url) => this.$http.get(url),
+            })) || modules
         )
         .then((modules) => {
           if (!modules || !current()) return;

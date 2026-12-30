@@ -11,7 +11,8 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import Resolver404, resolve
 
 from office.management.commands.cleanup_full_audio_files import Command as CleanupFullAudioCommand
-from office.models import Scripture
+from office.api.line import emphasis_segments
+from office.models import Collect, Scripture
 from office.api.views.index import (
     Dismissal,
     EPAdditionalCollects,
@@ -23,6 +24,8 @@ from office.api.views.index import (
     FamilyCloseOfDayCollect,
     GreatLitanyAloneModule,
     Intercessions,
+    MiddayAdditonalCollects,
+    ComplinePrayers,
     MPAdditionalCollects,
     MPGreatLitany,
     MorningPrayer,
@@ -405,6 +408,51 @@ class EmbeddedGreatLitanyTests(SimpleTestCase):
                     self.assertEqual(texts[0], texts[1])
                     self.assertIn("A Prayer for Mission", texts[1])
                     self.assertIn("Extra", texts[1])
+
+
+class CollectEmphasisTests(SimpleTestCase):
+    HTML = "<p>Bless your servant<em>(s)</em> <em>N.</em>, and keep <em>him</em> safe. <strong>Amen.</strong></p>"
+    PLAIN = "Bless your servant(s) N., and keep him safe."
+
+    def test_segments_join_to_the_plain_text(self):
+        segments = emphasis_segments(self.HTML, self.PLAIN)
+        self.assertEqual("".join(segment["t"] for segment in segments), self.PLAIN)
+        self.assertEqual([segment["t"] for segment in segments if segment["em"]], ["(s)", "N.", "him"])
+
+    def test_no_segments_without_italics_or_for_a_translation(self):
+        self.assertIsNone(emphasis_segments("<p>Bless us. <strong>Amen.</strong></p>", "Bless us."))
+        self.assertIsNone(emphasis_segments(self.HTML, "Bendice a tu siervo."))
+        self.assertIsNone(emphasis_segments(None, self.PLAIN))
+
+    def test_extra_collects_keep_their_italics_in_every_office(self):
+        collect = Collect(title="For a Person", text=self.HTML, traditional_text=self.HTML.replace("your", "thy"))
+        plain = {"title": "Plain", "contemporary": "Plain text", "traditional": "Plain text"}
+        for style, content in (("contemporary", self.PLAIN), ("traditional", self.PLAIN.replace("your", "thy"))):
+            for rotation in ("weekly", "fixed"):
+                office = EmbeddedGreatLitanyTests().make_office(
+                    language_style=style, collects=rotation, extra_collects=[collect]
+                )
+                for module_class in (
+                    MPAdditionalCollects,
+                    EPAdditionalCollects,
+                    MiddayAdditonalCollects,
+                    ComplinePrayers,
+                ):
+                    with self.subTest(module=module_class.__name__, style=style, rotation=rotation):
+                        module = module_class(office)
+                        with (
+                            patch.object(MPAdditionalCollects, "pick_weekly_collect", return_value=dict(plain)),
+                            patch.object(EPAdditionalCollects, "pick_weekly_collect", return_value=dict(plain)),
+                            patch.object(MPAdditionalCollects, "pick_fixed_collects", return_value=(plain,)),
+                            patch.object(EPAdditionalCollects, "pick_fixed_collects", return_value=(plain,)),
+                            patch.object(module_class, "pick_mission_collect", return_value=plain),
+                        ):
+                            lines = module.get_formatted_lines()
+                        line = next(line for line in lines if line["content"] == content)
+                        self.assertEqual(
+                            [segment["t"] for segment in line["segments"] if segment["em"]], ["(s)", "N.", "him"]
+                        )
+                        self.assertEqual(sum("segments" in line for line in lines), 1)
 
 
 class DebugToolbarURLTests(SimpleTestCase):

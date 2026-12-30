@@ -8,7 +8,13 @@ from django.test import SimpleTestCase
 from office.api.views.index import ComplinePrayers, MiddayAdditonalCollects
 
 RUBRIC = "Silence may be kept, and other intercessions and thanksgivings may be offered."
-EXTRA = SimpleNamespace(title="For the Sick", text_no_tags="Extra collect", traditional_text_no_tags="Extra collect")
+EXTRA = SimpleNamespace(
+    title="For the Sick",
+    text_no_tags="Extra collect",
+    traditional_text_no_tags="Extra collect",
+    text="<p>Extra collect</p>",
+    traditional_text="<p>Extra collect</p>",
+)
 
 
 def office(extra_collects=(), language="english"):

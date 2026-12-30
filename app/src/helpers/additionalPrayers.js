@@ -58,6 +58,17 @@ export function withAdditionalPrayers(sections) {
   }));
 }
 
+// The officiant's line, with its italics beside the plain words, as the server
+// gives its own (collect_line in office/api/line.py).
+function leaderLine(text) {
+  const line = { line_type: 'leader', content: text.replace(/<\/?em>/g, '') };
+  const segments = text
+    .split(/<em>(.*?)<\/em>/s)
+    .map((t, index) => ({ t, em: index % 2 === 1 }))
+    .filter(({ t }) => t);
+  return segments.some(({ em }) => em) ? { ...line, segments } : line;
+}
+
 // Where the server puts the prayers a reader has added: with the collects
 // (Morning and Evening Prayer), or else at the end of the prayers.
 const PLACES = ['Additional Collects', 'Prayers'];
@@ -82,14 +93,10 @@ export function addPrayersToOffice(modules, office, uuids, languageStyle) {
           { line_type: 'spacer', content: '' },
           { line_type: 'subheading', content: prayer.title },
         ]),
-    // Without the italics, as the server gives its own.
     ...(
       (languageStyle !== 'traditional' && prayer.contemporary) ||
       prayer.paragraphs
-    ).map((text) => ({
-      line_type: 'leader',
-      content: text.replace(/<\/?em>/g, ''),
-    })),
+    ).map(leaderLine),
     { line_type: 'congregation', content: 'Amen.' },
   ]);
   const at = names.lastIndexOf(place);
