@@ -612,6 +612,192 @@ export default {
       '<b>The prayer of Saint Chrysostom, and 2 Cor. xiii. 14.</b> The Litany, as I have already observed, was formerly a distinct service by itself, and was used generally after morning prayer was over; and then these two final prayers belonged particularly to this service. But it being now used almost every where with the morning prayer, these latter collects being omitted there (after some occasional prayers, which shall be spoken of next) come in here; and how fit they are for this place may be seen by what is said of them already.',
     ],
   },
+  'opening-procter': {
+    paragraphs: [
+      'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England, and severally drawn up by Valerandus Pollanus and John à-Lasco.<sup>1</sup> But if the idea of placing a confession at the opening of the service was taken from the book of Pollanus, the peculiar doctrines of the French Reformers were carefully avoided.<sup>2</sup> This addition to the old service may be explained, however, without a distinct reference to these foreign forms. It was a time when sound exhortation was greatly needed, but when it was not wise to leave much to the uncertain care or discretion of individuals; and just as Homilies were provided to be read by those priests who were not allowed to preach, so addresses to the people were put into the Prayer Book, wherever an exhortation was felt to be required in the course of the services. This instruction, therefore, as to the necessity of a daily confession of sins to God, and of a comfortable trust in God’s promises of pardon to the penitent through faith in Jesus Christ,—the great subject of the teaching of the Reformers,—was naturally placed at the beginning of the daily prayers, and expressed in words suited to bring home religion, as a personal matter of continual obligation, to each man’s conscience. Further, in preparing the English prayers in 1549, the mediæval forms of mutual confession and absolution, which occurred in the latter part of the services of Prime and Compline, were entirely omitted, and nothing was put in their place. Hence it became necessary, in revising the services in 1552, that this defect should be supplied; and the present forms were accordingly composed and brought into a much more suitable position for the present purpose at the opening of the service, thereby agreeing with the second edition of Quignon’s Breviary and with similar arrangements in the services of foreign reformed congregations.<sup>3</sup>',
+      'The texts from the Old and New Testaments fitly represent the necessity of repentance and confession of sin under the Old and the New Dispensation.',
+      'It has been well observed<sup>4</sup> that some of them contain support for the fearful, and are designed to prevent that excessive dread of God’s wrath which hinders the exercise of devotion (3, 10, 7); some are designed to strengthen faith in God’s mercy, and thus to comfort the despairing (4, 6, 9); some to inform the ignorant, who think either that they have no sin, or that a slight repentance will procure pardon (11, 1); some to rouse the negligent to the duty of immediate repentance (2, 8); and one to reprove the merely formal worshipper (5).<sup>5</sup>',
+      'The Exhortation connects the Sentences with the Confession: it derives the necessity for this duty from the Word of God, shows that the present time is most suitable, teaches the manner in which it should be performed, and invites to its performance. Its expressions are adapted to instruct the ignorant, to admonish the negligent, to support the fearful, to comfort the doubtful, to caution the formal, and to check the presumptuous,—tempers which are found in every mixed congregation, and which ought to be prepared for the solemn work of confession of sin.',
+      'The form provided for this purpose is called a ‘General Confession.’ It is general, because it is expressed in general terms, referring to the failings of human life, which are common to all men, and which may and ought to be confessed by all, without descending to particular sins, of which perhaps some of the congregation may not be guilty. It consists of three parts, besides the introduction, or address to God: the first, a confession of our sins of omission and commission; the second, a supplication of pardon for the past, and the third, a prayer for grace for the future.',
+      'The manner in which the Confession should be said is distinctly marked, because it differs from the manner customary in the older services of Prime and Compline: there the Confession was said by the principal person present, and the prayer of absolution following his confession was said by all present: then <i>vice versa</i> the congregation said the Confession and he the absolution, adding as well a further prayer of the same sort. By the rubric of the Prayer Book the Confession is <i>to be said of the whole congregation after the minister</i>; i.e. the minister is to say each clause, and then the people to repeat that clause after him.<sup>6</sup> The manner of saying the Lord’s Prayer is different; that is to be said ‘<i>with</i> him,’ the people repeating the clauses simultaneously with the minister.',
+      'The Absolution also differs not only in form but also in scope from the form in the old offices: there it was in the form of a prayer suitable to be said by all alike in mutual interchange: but here it is declaratory and ministerial: the change is emphasized by the rubric. Until the Hampton Court Conference, it ran thus: <i>The Absolution, to be pronounced by the minister alone</i>: the explanatory words, <i>or Remission of sins</i>,<sup>7</sup> were added at the revision after that Conference, for the satisfaction of some who thought that the word ‘absolution’ was only popish. At the last revision, the word <i>priest</i> was substituted for <i>minister</i>, on which word the Puritans had sought to build an argument against the use of ‘priest’ at all: and a direction was adapted from the Scottish Book that he should stand while the people kneel.<sup>8</sup> This alteration shows the intention of the Church to be that deacons may read the prayers,<sup>9</sup> but that only one in priest’s orders may pronounce the absolution. When a deacon therefore is saying the prayers, and a priest is also present, and in his place in the choir, the most proper course appears to be, that the priest should stand, when the Confession is ended, and pronounce the Absolution, while the deacon continues kneeling, and ready to proceed in leading the people in the Lord’s Prayer and the petitions which follow it. But when no priest is present, the deacon should continue kneeling after the Confession, and proceed to the Lord’s Prayer.',
+      'The Absolution contains four particulars: (1) a general declaration of the mercy of God to returning sinners, and (2) of the authority committed to His ministers to pronounce pardon to the penitent; (3) the declaration of that pardon on condition of true faith and hearty repentance; and (4) an admonition to ask the help of His Holy Spirit to enable us to perform those conditions, that the pardon pronounced in His Church on earth may be effectual to our eternal salvation.',
+      'It will be observed that the word Amen is printed at the end of the Confession; but that the first rubric directing it to be said by the people at the end of all prayers occurs after the Absolution. According to a later custom, which has no authority in <i>The Book Annexed</i>, the Amen is printed in a different type at the end of the prayers. In these, the minister says the Prayer, or the Collect, and then stops, while the people answer their Amen. In other parts, as the Confession, Lord’s Prayer, Creeds, which are repeated by the minister and people, there is no such difference; and the minister goes on and says Amen himself, thus directing the people to do the same. In the alternating portions, as at the end of the <i>Gloria Patri</i>, the word is printed in the same character, thus directing it to be said by the same persons who have said the ‘Answer’ of the <i>Gloria</i>, as being a part of that ‘Answer.’',
+    ],
+    notes: [
+      [1, 'See above, pp. 86 and ff.'],
+      [
+        2,
+        'The followers of Calvin never lost an opportunity, especially in such a form as a confession, of tracing our <i>actual</i> sins to the <i>original</i> corruption of our nature; see the confession, above, p. 87. This notion is carefully avoided in our forms of prayer. Other expressions are introduced, which are contrary to the Calvinistic theory, such as the plea for mercy in our confession, by reason of the promises of God <i>declared unto mankind</i> by Jesus Christ, and the declaration of the Divine mercy in the Absolution,—<i>who desireth not the death of a sinner</i>. See Laurence, <i>Bampt. Lect.</i> Notes, pp. 268 and ff. and 374.',
+      ],
+      [
+        3,
+        'Cp. Hermann’s <i>Consultation</i>, fol. cc. ‘It is agreeable to religion that, as often as we appear before the Lord, before all things we should acknowledge and confess our sins, and pray for remission of the same.’',
+      ],
+      [4, 'Comber, <i>Companion to the Temple</i>, I. 1.'],
+      [
+        5,
+        'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      ],
+      [
+        6,
+        'This strict interpretation of the words here is justified by tradition: but elsewhere where the direction is equally explicit (<i>e.g.</i> at the Lord’s Prayer after Communion) it has not traditionally been so strictly interpreted; so it is doubtful how far such an interpretation is the true one, and how far the tradition in its favour is trustworthy.',
+      ],
+      [
+        7,
+        'In some Prayer Books it is, <i>The Declaration of Absolution</i>, or—<i>as to the Forgiveness of Sins</i>.',
+      ],
+      [
+        8,
+        'But not the direction, also given there, that he should turn to the people.',
+      ],
+      [
+        9,
+        'The present practice arose in Elizabeth’s time (1559), from the necessity of supplying some service to churches which had no parish priest, when not only deacons but even some laymen were licensed by the bishops to read the service. See the Articles, or promises subscribed by Readers, Strype, <i>Annals</i>, I. 151; Cardwell, <i>Doc. Ann.</i> I. p. 302, <i>note</i>. Lay-readers were gradually discontinued; but the public ministration of deacons became a general custom, and was recognised by the Act of Uniformity of Charles II., which ordered (§ 22) that, when any Sermon or Lecture is to be preached, the Common Prayers and Service appointed for that time of day shall be openly read by some priest or deacon.',
+      ],
+    ],
+  },
+  'old-introduction-procter': {
+    paragraphs: [
+      'We come now to the point at which the old Latin Service began. This is indicated in the original MS. of 1661 by two lines drawn across the page to make a clear division, but they are constantly omitted by modern printers.<sup>1</sup> In 1549, as little alteration was made in the form of the service as was consistent with reformation of doctrine. Hence the Mattins and Evensong continued to begin with the Lord’s Prayer: the <i>Ave Maria</i>, which had only been introduced into that position comparatively lately, was omitted, and the priest was directed to say the Lord’s Prayer with a loud voice, instead of, as before, repeating it inaudibly as part of the private preparation which each one said to himself before the service began. The first allusion to its use at the beginning of the Hours comes from S. Benedict of Aniane (810), who ordered his monks thrice a day to go round the altars and say at the first the Lord’s Prayer and Creed, <i>i.e.</i> before Mattins and Prime and after Compline.<sup>2</sup> In the Sarum Breviary it was preparatory to the service,<sup>3</sup> and after it the priest <i>began</i> the service with the versicles. The same method is now provided for by the rubric, which since 1661, has directed an ‘audible’ voice instead of a ‘loud’ voice; the intention clearly is that all the introductory part of the service up to the ℣. <i>O Lord, open Thou our lips</i> should be said audibly and congregationally, but quietly without monotone or singing.',
+      'The direction that the people should join in repeating the Lord’s Prayer in this place was added in 1661. Previously it had been said by the minister alone on its first occurrence in the Morning and Evening Prayer, and in the Communion Service; and (since 1552) by the minister, clerks, and people, when it occurred afterwards; unless indeed, as is very probable, the rubric of <i>The Book of Common Praier Noted</i> (1550) shews a contrary custom to have prevailed: it has here ‘<i>The Quere wyth the Priest.</i>’',
+      'In 1661 a further change was made, following the Eastern, in opposition to the Western use, by the addition of the Doxology<sup>4</sup> at the conclusion of the prayer in this and in some other parts of the services. This forms no true part of the text of the Gospels, but is found as early as the <i>Didache</i>. It has great liturgical value, and there is special reason for its insertion in this place, where the Lord’s Prayer immediately follows the Absolution, and the moment is one of praise.',
+      'The Versicles have certainly been used since the sixth century. The first is taken from Ps. li. 15, and under the old system was peculiar to Mattins, as being the first Hour of the series. It was not prefixed to Evensong till 1552, when both it and the following were put into the plural number, instead of the singular.<sup>5</sup> It was originally prescribed for use on first waking. Similarly, the second versicle with its response is drawn from the opening verse of the 70th Psalm, which was originally repeated entire on waking or on the way from the dormitory to the church, and then concluded with <i>Gloria Patri</i>.<sup>6</sup> Hence arose the use of the opening versicles. In 1549 this section was taken from the Sarum Breviary, but with two changes: (i) the <i>Gloria</i> was assigned to the Priest alone in the ordinary books, though not in the ‘Noted’ edition: in the Latin service it was sung by all together and it was not until 1661, when the traditional use was lost, that it became a ℣ and ℟: (ii) instead of <i>Alleluia</i>, to be said throughout the year except from Septuagesima to Easter, the following was ordered: ‘Praise ye the Lord. <i>And from Easter to Trinity Sunday</i>, Alleluia.’<sup>7</sup> The Answer, ‘The Lord’s name be praised,’ was first inserted in the Prayer Book for Scotland (1637), and was placed in the English Book at the last revision in 1661, when the words <i>Praise ye the Lord</i>, which before, in accordance with all precedent, were said by the people, were assigned to the Priest, through the same misunderstanding which altered the preceding <i>Gloria</i>.',
+    ],
+    notes: [
+      [
+        1,
+        'The division at this point is not the best structural division; the old service proper does not begin till the first versicle: there are now prefixed to it new English preparatory devotions as well as the older Latin private devotion of the Lord’s Prayer. The real line to be drawn is after the Lord’s Prayer, not before it, if it really is to help to define the structure. The Lord’s Prayer is not an integral part of the Office here; the Lord’s Prayer which really belongs to the service is the later one which follows the Lesser Litany. See below, p. 393. The old traditional musical use confirms this real structural division, but of late years a bad custom has arisen of beginning the singing and monotone before the versicle, ‘O Lord, open Thou our lips’: this not only obscures the structural division but is in itself ridiculously out of harmony with the general meaning of the words.',
+      ],
+      [2, 'Vita, cap. 8, in <i>Acta SS.</i> Feb. 12 (iv. 618).'],
+      [
+        3,
+        'This use was introduced into Quignon’s Breviary (1535), and into the Roman in 1568.',
+      ],
+      [
+        4,
+        'Some ancient English versions, from the thirteenth century to 1538, are printed in Maskell’s <i>Appendix to the Prymer, Mon. Rit.</i> II. 238 [III. 248]. All omit the Doxology, according to the constant use of the Latin Church. It was inserted in a quarto edition of the Prayer Book in 1630, and in the Prayer Book for Scotland (1637). The form used in the Greek Church is:— … <i>Horologion</i>, p. 1.',
+      ],
+      [5, 'It is used so in the Mozarabic rite.'],
+      [
+        6,
+        'Bäumer, pp. 259, 260. Cp. the <i>Regularis Concordia</i> of S. Ethelwold, cap. i. in Migne <i>P.L.</i> CXXXVII. 479 (attributed to S. Dunstan), or better in <i>Anglia</i>, XIII. 378. ed. Logeman.',
+      ],
+      [
+        7,
+        'In the Western Church Alleluia is laid aside in penitential seasons. The Greek Church uses it not only on days of gladness, but more constantly on occasions of mourning and fasting, and burials.',
+      ],
+    ],
+  },
+  'venite-procter': {
+    paragraphs: [
+      'The 95th Psalm has been sung in the Western Church from a very remote period, before the Psalms of the first nocturn.<sup>1</sup> It has been generally termed the Invitatory Psalm. It was very possibly a new introduction by S. Benet into the services of the West, and passed from thence to the Roman office, except for the last three days of Holy Week and one or two other occasions where it still is wanting. <i>The Invitatory</i> was a refrain sung before it, and repeated in part, or entirely, after each verse.<sup>2</sup> Therefore the rubric (1549) directed <i>Venite</i> to be ‘<i>said or sung without any Invitatory</i>,’<sup>3</sup> and the pointing of the psalm was assimilated to the rest of the Psalter, so that it could be sung to the ordinary Psalm tones instead of its own peculiar chants.<sup>4</sup>',
+    ],
+    notes: [
+      [
+        1,
+        'Strictly, perhaps, the portion to the end of the invitatories was regarded as introductory to the service. It is probable that the custom of prefixing one or two psalms to the Nocturnal Office was also connected with the desire to allow some little time for the clergy and people to collect, before the office began. S. Benedict (<i>Regula</i>, ix. xliii) appointed two psalms, the second being the <i>Venite</i>. Bäumer 173. At Rome it was at first sung only on Sundays when the laity attended. Grancolas <i>Comment. in Rom. Brev.</i> I. 27.',
+      ],
+      [
+        2,
+        'The <i>Venite</i> represents the old responsorial method of psalmody: the psalm was sung by solo voices, the choir only sang the Invitatory, repeating it in full after the odd verses but only the second part of it after the even verses. See <i>Sarum Brev.</i> I. 18: and for a specimen printed out in full, Dowden <i>Workmanship</i>, p. 61. And compare additional note on p. 345.',
+      ],
+      [
+        3,
+        'In the rubric preceding <i>Venite</i> there is an instance of confusion between the ecclesiastical terms, <i>reading</i>, <i>saying</i>, and <i>singing</i>, which is found in other rubrics, which belong partly to the earlier Prayer Books, and partly to the last revision. At that time the phrase ‘to <i>read</i> prayers’ was coming into use—probably to distinguish the settled prayers of the Church from the extemporaneous effusions of Dissenters. See the rubric before the <i>Prayer for the King’s Majesty</i> (Morning Prayer), which belongs to this period; ‘Then these five Prayers following are to be <i>read</i> here, except when the Litany is <i>read</i>, &amp;c.’ See also the rubric before the Apostles’ Creed; ‘Then shall be sung or said… except only such days as the Creed of S. Athanasius is appointed to be <i>read:</i>’ the latter part of this rubric was added in 1661. <i>To say</i>, however, does not necessarily mean <i>to intone</i>; a rubric of the Marriage Service, until the last revision, directed, ‘Then shall be <i>said</i> a sermon.’ The distinction intended by the rubrics is that which has been recognised since 1549, between ‘choirs and places where they sing,’—churches where there are choral establishments, and where the service is chanted,—and ordinary churches, ‘where there be no clerks,’ and where the service is read. But in each case the XIVth Canon (1603) directs that the Common Prayer be ‘<i>said</i> or <i>sung</i> distinctly and reverently.’ See Robertson, <i>How to Conform</i>, pp. 139 and ff. ‘<i>Cantare missam</i> priscorum phrasi illi dicebantur, qui sine cantu et privatim celebrabant’: Card. Bona, <i>Rerum Liturgicarum</i>, i. xi. 5.',
+      ],
+      [
+        4,
+        'For these see the Tonal in Frere, <i>Use of Sarum</i>, vol. II. Appendix. In the American Book the <i>Venite</i> consists of the first seven verses of Ps. xcv, with Ps. xcvi, 9 and 13.',
+      ],
+    ],
+  },
+  'suffrages-procter': {
+    paragraphs: [
+      'It has already been pointed out that the suffrages were in their origin a long and developed litany of intercession. The <i>capitella</i> were either triple, each consisting of a bidding, followed by a versicle and response, or else duple, each consisting of a bidding and a single response. In their fullest extant Western form they contain sixteen petitions of the first type. The first is',
+      'Let us pray for every condition in the Church.<br>Let thy priests be clothed with righteousness,<br>And thy saints sing with joyfulness.',
+      'Others follow in the same form ‘for our pastors, the King, his children, our Abbat, the whole Catholic people, our brothers and sisters, for peace, for travellers by land, by sea, persecutors and slanderers, quarrelsome, penitents, almsgivers, the sick, the faithful departed,’ (with a second versicle and response), followed by four clauses ‘for our sins and negligences,’ and three ‘for our absent brethren.’<sup>1</sup> Shorter collections of the same sort existed side by side with this, besides those for Prime and Compline which contained also the Apostles’ Creed. The Roman service at this period ended as it seems with <i>Kyrie</i><sup>2</sup> and Lord’s Prayer,<sup>3</sup> and when there were appended to it such Gallican collections of the two kinds of the <i>capitella</i> fused together, there developed a regular type of suffrages, consisting of (i) <i>Kyrie eleison</i> (ii) <i>Pater noster</i>, (iii) more or fewer versicles and responses (the biddings of the triple <i>capitella</i> for uniformity’s sake being usually dropped), and finally, as the climax, (iv) a collect. This scheme reappears constantly throughout the later mediæval services. In the Sarum Breviary two such forms were in use: (i) the schemes at Prime and Compline, which though differing in detail were alike in outline and use; (ii) the ferial suffrages used before the collect on ferias at all the other Day-Hours.<sup>4</sup>',
+      'In our present form, the mutual salutation of minister and people, which is of primitive if not Apostolic origin,<sup>5</sup> together with the invitation to prayer, instead of introducing the collect as in the old suffrages, introduces the suffrages themselves. In its present position it marks the transition to a new section of the service, and is a prayer that God will hear the joint petitions of minister and people in the Versicles, and of the minister as the voice of the people in the Collects that follow.',
+      'The Lesser Litany is the prelude to the <i>Prayer</i>, as the Doxology in its present connexion in our service may be said to be the prelude to the <i>Praise</i> of the service.<sup>6</sup> Being addressed to each person of the Holy Trinity, by its three clauses, it fixes the object of Christian worship. In the old Latin Offices the Greek words <i>Kyrie eleison</i> were retained here, as at Mass, and each clause was usually thrice repeated. The direction that the priest shall stand to say the Versicles and Collect is continued from the mediæval rubric.<sup>7</sup> The Versicles seem to have been taken not directly from the suffrages of the Breviary, either those said daily at Prime and Compline, or those said at Lauds, the Lesser Hours, and Evensong on ferias, but rather from the following similar selection which was used in the form of ‘Bidding the Bedes,’ and was probably better known to the people at large than either of the forms in the Breviary:<sup>8</sup>—',
+      'These Versicles except the fourth and the last of the series, form our present suffrages: some alterations have been introduced from the text of the Psalms, from which they were originally taken,<sup>9</sup> the second and third pair have been transposed, the fifth versicle is used in the shorter of the two forms in which it appears. The idea of the sixth is kept, but in view of the collect for peace which is to follow the old antiphon which was used with it in the ‘memorial for peace’ is substituted for the regular versicle.<sup>10</sup> Similarly, in view of the collect for grace which is to follow, a new versicle and response is made and put in place of the <i>Domine exaudi</i> which in the old series paved the way for the collect, and is still retained in that position in the suffrages of Confirmation, Marriage, the Visitation of the Sick, and the Churching of Women.',
+      'A further change has been made in the method of saying the Lord’s Prayer. In pre-Reformation times the Lesser Litany was said alternately by the choir, the Lord’s Prayer was said silently and the officiant only began at the penultimate clause, which he said as the first versicle, while the choir responded with the last clause. Some part of this method was retained in 1549: the recitation of the creed as well as the Lord’s Prayer was ordered, but in a loud voice: the repetition of the final clauses in the form of a versicle and response was prescribed in the case of the Lord’s Prayer though not (as formerly) in the case of the Creed as well. The whole plan was altered in 1552.',
+      'The Collects are not an ancient feature of the Hour Services: in early days each psalm was followed by private prayer, prostration, and a Collect summing up the private petitions: at a later date these disappeared and the element of prayer was represented only by the suffrages appended to the services other than Nocturns: then the Lord’s prayer was added to these and then the Collect was borrowed from the Mass to form their close.',
+      'The Collect for the day occupies in one sense the same position in which it occurred in the unreformed offices at the end of Lauds; but in another sense its position is different, for it there formed the close of the service proper, whether preceded or not by suffrages: the Salutation and another Versicle followed and so the service ended. But, as has been stated already, on many occasions ‘memorials’ were added varying from time to time. In place of these, two fixed Collects were adopted in 1549. The Collect for peace comes from the old Memorial for peace, said at the Lauds of the Blessed Virgin. The third Collect is the ancient ferial Collect for Prime.<sup>11</sup> The relation of these to the preceding Versicles has already been explained: both of them are drawn from old Roman sources.',
+    ],
+    notes: [
+      [
+        1,
+        'From a Rheims Psalter (882–885) at Corpus Christi Coll. Camb. MS. 272, printed with additions from other sources in Bäumer, p. 611.',
+      ],
+      [
+        2,
+        'This expression was in its origin heathen, Arrian in the second century (<i>Dissert. Epictet.</i> ii. 7) says, ‘invocantes deum precamur <i>Kyrie eleison</i>.’ Evidence for its Christian use does not appear till the IVth century and then at the Liturgy and in the East: <i>Apost. Const.</i> VIII. 6, <i>i.e.</i> the Ektene (see below, p. 407) and <i>Peregr. Silv.</i> xxiv. 5. It was spreading from Rome through the West in connexion with the Hours also early in the VIth century. See Council of Vaison, Canon III. (529), Bruns. ii. 184. The Gallican Rule of Aurelian (<i>c.</i> 550) (Migne, <i>P.L.</i>, LXVIII. 93) agreed with the Italian Rule of S. Benet in prescribing it, and made an advance upon previous regulations since it prescribed <i>Kyrie</i>, not only at Evensong, Mass, and Lauds, but at all the Hours. All this suggests that the <i>Kyrie</i> was somewhat of a novelty, and that its introduction to the West was probably not anterior to the middle of the Vth century. See <i>Kyrie eleison</i>, by Edm. Bishop (reprinted from the <i>Downside Review</i>, Dec., 1899, and March, 1900); also Bäumer, 128, 154.',
+      ],
+      [
+        3,
+        'Joh. Diaconus, <i>De Ecclesia Lateranensi</i>, vii. Migne <i>P.L.</i> CXCIV. The addition of the collect from the Mass was of later date. See below, p. 396.',
+      ],
+      [4, 'Bishop, <i>l.c.</i>, p. 15.'],
+      [
+        5,
+        'Cp. Ruth, ii. 4; John, xx. 19, 26. … See Chrysost. <i>Hom.</i> III. <i>in Coloss.</i> Migne, <i>P.G.</i> LXXII. 322.',
+      ],
+      [
+        6,
+        'Historically speaking, its rationale is something quite different. See above, p. 393.',
+      ],
+      [
+        7,
+        'The officiant stood up only for the latter part of the ferial suffrages and for the Collect: at other times, when the ferial suffrages were not used, every one remained standing till the end of the service and there was no kneeling. The words introduced into the rubric of 1661, <i>all kneeling</i>, refer not to the officiant but to the people: they are not inserted in the similar position at Evening Prayer. Such directions for the people were necessitated by the breach of tradition caused through the Great Rebellion and the suppression of the Prayer Book. Cp. p. 583.',
+      ],
+      [
+        8,
+        '<i>Sarum Processions</i> (Ed. Wordsworth), p. 23. Maskell, <i>Mon. Rit.</i> III. 342 [402].',
+      ],
+      [9, 'Ps. lxxxv. 7; xx. 9; cxxxii. 9; xxviii. 9; li. 10, 11.'],
+      [
+        10,
+        'Maskell’s Prymer (<i>circ.</i> 1400), <i>Mon. Rit.</i> II. p. 35 [III. 38]. King’s Primer (1545), p. 469, ed. Burton. The connexion between this petition and its response is not very obvious at first sight: the former evidently supposes a state of war (and war seldom ceased in the rude times in which this antiphon was framed); while the latter implies that God alone can give the victory which will secure peace as its result. The American Prayer Book formerly omitted all but the first and the last pairs, but the recent revision has replaced all these Versicles in the Evening Prayer, giving a new response to the petition for peace,—‘For it is Thou, Lord, only that makest us dwell in safety.’ The Commissioners of 1689 proposed to substitute for this response ‘an answer promissory of somewhat on the people’s part of keeping God’s laws or the like, the old response being grounded on the predestinating doctrine taken in too strict an acceptation.’ See above, p. 209, and Cardwell, <i>Conferences</i>, p. 431.',
+      ],
+      [
+        11,
+        'See the original of this, with the rest of the service above, p. 265.',
+      ],
+    ],
+  },
+  'close-procter': {
+    paragraphs: [
+      'The Latin Hour-Services ended with the Salutation and a versicle and response:—',
+      '‘Benedicamus domino.’ ‘Let us bless the Lord.’<br>‘Deo gratias.’ ‘Thanks be to God.’',
+      'To which was added in some uses a prayer for the repose of the faithful departed. These were not taken over in 1549, and the services ended abruptly: the ‘Grace’ was first added as a conclusion to service in ‘The Litany used in the Queen’s chapel’ of 1559:<sup>1</sup> thence it found its way as the fifth of the five prayers into the Elizabethan Prayer Book. It is found in Greek Liturgies in a very different connexion, viz., before the <i>Sursum Corda</i> from the fourth century onwards,<sup>2</sup> but there seems no reason to suppose that this had any connexion with its introduction into the Prayer Book here.',
+    ],
+    notes: [
+      [
+        1,
+        '<i>Liturg. Services of Elizabeth</i>, p. 17 (Parker Soc.). It is not printed in all the editions of the Prayer Book of that year. <i>Ibid.</i> pp. 75 and ff.',
+      ],
+      [2, 'Liturgy of Apost. Const., Brightman, <i>L. E. W.</i>, p. 14.'],
+    ],
+  },
+  'thanksgivings-procter': {
+    paragraphs: [
+      'Praise is an essential part of divine worship. Hence we retain, throughout the services, Doxologies, Psalms, and Canticles. But these do not include that particular thanksgiving for extraordinary deliverances, or indeed for daily mercies, which is due to the author and giver of all good things. Hence some particular thanksgivings<sup>1</sup> were annexed to the Litany, at the revision of the Prayer Book after the Hampton Court Conference, by order of James I., under the title of ‘<i>An enlargement of thanksgiving for diverse benefits, by way of explanation.</i>’<sup>2</sup> These were thanksgivings <i>for Rain, for Fair Weather, for Plenty, for Peace and Victory</i>, and <i>for Deliverance from the Plague</i> in two forms.<sup>3</sup> At the last revision, after the restoration of the Monarchy, another special form of thanksgiving was added <i>for Restoring Publick Peace at Home</i>.<sup>4</sup> Its language must have been felt to be strikingly appropriate, when read with the restored Common Prayer, after such a mournful period of civil discord. At the same time the Convocation accepted a form of <i>General Thanksgiving</i>, composed by Bishop Reynolds,<sup>5</sup> an addition which rendered the book more perfect by making the Thanksgivings correspond with the Prayers.<sup>6</sup>',
+    ],
+    notes: [
+      [
+        1,
+        '‘The English ritual, I believe, is the only one which contains special thanksgivings for the mercies of God, others having confined themselves to general expressions of gratitude on all such occasions. It has therefore, in the present case, improved on the ancient customs of the Christian Church, instead of being in any way inconsistent with them.’—Palmer, <i>Orig. Lit.</i> I. p. 307. See Hooker, <i>Eccl. Pol.</i> v. 43.',
+      ],
+      [2, 'See above, p. 142.'],
+      [3, 'Cardwell, <i>Conf.</i> pp. 222, 223.'],
+      [4, 'Based upon Wren’s suggestion, <i>Fragm. Ill.</i> p. 64.'],
+      [5, 'Cardwell, <i>Synodalia</i>, 658.'],
+      [
+        6,
+        'In the American Prayer Book the <i>Prayer for all Conditions of Men</i>, and the <i>General Thanksgiving</i> are inserted in their place in the Morning and Evening Prayer; and the <i>General Thanksgiving</i> is also inserted at the end of the Litany. The Prayer for Parliament becomes, with slight alteration, <i>A Prayer for Congress</i>; <i>A Prayer to be used at the Meetings of Convention</i> is taken in great part from a paragraph in the Homily for Whit-Sunday, changes of phrase being provided, adapting it for use in churches during the session of any General or Diocesan Convention. The Prayers, <i>For Rain, For Fair Weather, In Time of Dearth and Famine</i>, and <i>In Time of War and Tumults</i>, are taken with some changes of phrase, and omission of the references to the Old Testament; and the two forms <i>For those who are to be admitted into Holy Orders, to be used in the Weeks preceding the stated Times of Ordination</i>, are taken from the English Book, with only two minute improvements in the first Form, ‘who’ (for ‘which’), and ‘show forth’ (for ‘set forth’) thy glory, as ‘set forward’ immediately follows. The <i>Prayer in Time of great Sickness and Mortality</i>, was composed and placed in the Book of 1789; and additional Forms are provided <i>For the Unity of God’s People, For Missions, For Fruitful Seasons</i> (in two Forms), <i>to be used on Rogation Sunday and the Rogation-days</i>. Also, <i>For a Sick Person, For a Sick Child, For a Person or Persons going to Sea, For a Person under Affliction, For Malefactors after Condemnation</i> (all dating from 1789). Additional Thanksgivings (to be used after the General Thanksgiving) are, <i>For a Recovery from Sickness, For a Child’s Recovery from Sickness</i> (1892), and <i>For a Safe Return from Sea</i>. The Thanksgiving from the Churching Office is also placed among the Occasional Thanksgivings.',
+      ],
+    ],
+  },
   'litany-procter': {
     paragraphs: [
       'Some similar form was in universal use in England up to the Reformation. It formed an integral part of certain services, for example the Blessing of the Font on Easter Eve or the Ordination of Deacons and Priests: it was also said kneeling daily throughout Lent after Terce was ended. Further, the Litany was also used as an independent processional service, not only on the Rogation Days and the <i>Litania Maior</i> (S. Mark’s Day) but also on the Wednesdays and Fridays in Lent and on special occasions when there was a call to public prayer. The old features thus survived: the Litany was sometimes processional and sometimes not, and its use was in part regular and in part occasional.<sup>1</sup>',

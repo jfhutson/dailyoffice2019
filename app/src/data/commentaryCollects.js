@@ -3490,4 +3490,1234 @@ export const COLLECT_NOTES = [
       },
     ],
   },
+  {
+    id: 'collect-saint-stephens-day',
+    title: 'Saint Stephen’s Day',
+    opens: ['o glorious lord your servant', 'o glorious lord whose servant'],
+    adapted: true,
+    passages: ['christmastide-procter', 'collects', 'three-collects'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Grant, O Lord, that, in all our sufferings here upon earth for the testimony of thy truth,',
+            'Matt 24:9; John 15:20; Acts 5:41; Rev 6:9; Mark 10:29-30; John 16:33; 1 Pet 3:14',
+            ['sufferings here upon earth'],
+          ],
+          [
+            'we may stedfastly look up to heaven, and by faith behold the glory that shall be revealed;',
+            'Ps 5:3; Is 45:22; Acts 7:55-56; Rom 8:18; 2 Cor 4:17-18; 5:7; 1 Pet 4:13-14, 19; Heb 11:1',
+            [
+              'looking steadfastly to jesus christ',
+              'looking steadfastly unto jesus christ',
+            ],
+          ],
+          [
+            'and, being filled with the Holy Ghost, may learn to love and bless our persecutors by the example of thy first Martyr Saint Stephen, who prayed for his murderers to thee, O blessed Jesus, who standest at the right hand of God to succour all those that suffer for thee, our only Mediator and Advocate. Amen.',
+            'Prov 25:21; Matt 5:44; 28:18; Luke 23:34; Acts 7:57-60; Rom 12:14; Heb 2:18; 7:25; 1 Pet 3:21-22; Acts 9:17',
+            ['forgive our enemies'],
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 555,
+        text: 'The Collects in each case went through some amplification in the revision of 1661, but they are still based upon the Latin Collects',
+      },
+    ],
+  },
+  {
+    id: 'collect-ember-days',
+    title: 'In the Ember Weeks',
+    opens: ['almighty god the giver of'],
+    adapted: true,
+    passages: ['collects', 'three-collects'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        leaf: 48,
+        parts: [
+          [
+            'Almighty God, the giver of all good gifts,',
+            'Matt 7:11; 1 Cor 12:8-10; Eph 4:8-12; James 1:17; 1 Chron 29:14; Eph 2:8; Heb 2:4',
+            ['giver of all good gifts'],
+          ],
+          [
+            'who of thy divine providence hast appointed divers Orders in thy Church;',
+            'Ex 28:1, 41; Num 16; Luke 6:12-13; 10:1; Phil 1:1; 2 Tim 2:2; Tit 1:5; Heb 5:4-5',
+            ['orders in your church', 'orders in thy church'],
+          ],
+          [
+            'Give thy grace, we humbly beseech thee, to all those who are to be called to any office and administration in the same;',
+            'Deut 33:25; Matt 25:14-15; Luke 24:49; Acts 1:8; Eph 4:7; 1 Tim 1:18; 4:14; Ps 84:11',
+            [
+              'ministry for your people',
+              'ministry for thy people',
+              'ministry in the same',
+              'administration in the same',
+            ],
+          ],
+          [
+            'and so replenish them with the truth of thy doctrine, and endue them with innocency of life,',
+            'Deut 33:8; Mal 2:7; Luke 24:45; John 14:16-17, 26; 16:13; 17:17; 1 Tim 3:2, 8-10; 6:11-14; 2 Tim 3:16-17; Tit 2:7; James 1:5',
+            ['holiness of life', 'innocency of life'],
+          ],
+          [
+            'that they may faithfully serve before thee,',
+            'Acts 20:24; 1 Cor 4:1-2; Col 4:17; Luke 12:42-43; 2 Tim 2:15',
+            ['faithfully serve before you', 'faithfully serve before thee'],
+          ],
+          [
+            'to the glory of thy great Name,',
+            'Ps 145:10-12; John 15:8; 1 Cor 1:27-29; 2:3-5; 2 Cor 4:7; 9:11; 1 Pet 4:11; Gal 1:5; Eph 3:21',
+            ['great name'],
+          ],
+          [
+            'and the benefit of thy holy Church; through Jesus Christ our Lord. Amen.',
+            '1 Cor 14:12, 19, 26; Eph 4:12-16; 5:25-27; Rom 16:27; Eph 1:22-23; 3:21',
+            ['holy church'],
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 453,
+        text: 'The Prayers to be said every day in the Ember weeks were added at the last revision. They are peculiar to the English ritual',
+      },
+    ],
+  },
+];
+
+/** On the collects of the day that come from later Prayer Books */
+export const LATER_COLLECT_NOTES = [
+  {
+    id: 'collect-at-the-palm-procession',
+    title: 'At the Palm Procession',
+    opens: [
+      'assist us mercifully with your help',
+      'assist us mercifully with thy help … upon the contemplation',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'Assist us mercifully with thy help, O Lord God of our salvation; that we may enter with joy upon the meditation of those mighty acts, whereby thou hast given unto us life and immortality; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'sarum',
+        leaf: 257,
+        text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us. Through etc.',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-christmas-eve',
+    title: 'Christmas Eve',
+    opens: ['o god you have caused', 'o god who hast caused'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, you have caused this holy night to shine with the brightness of the true Light: Grant that we, who have known the mystery of that Light on earth, may also enjoy him perfectly in heaven; where with you and the Holy Spirit he lives and reigns, one God, in glory everlasting. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'sarum',
+        leaf: 122,
+        text: 'O God, who hast caused this most holy night to shine with the illumination of the true light; grant, we beseech thee, that as we have known the mysteries of this light on earth, we may also attain to the full enjoyment of it in heaven, Who with thee etc.',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-first-sunday-of-christmas',
+    title: 'The First Sunday of Christmas',
+    opens: ['almighty god you have poured', 'almighty god who hast poured'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'Almighty God, who hast poured upon us the new light of thine incarnate Word; Grant that the same light enkindled in our hearts may shine forth in our lives; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, you have poured upon us the new light of your incarnate Word: Grant that this light, enkindled in our hearts, may shine forth in our lives; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'sarum',
+        leaf: 126,
+        text: 'Grant, we beseech thee, Almighty God, unto us on whom is largely shed the new light of thy incarnate Word, that as by faith it enlightens the mind, so also it may shine forth in action. Through etc.',
+      },
+      {
+        work: 'bright',
+        leaf: 47,
+        text: 'Grant, we beseech Thee, Almighty God, that as we are bathed in the new light of Thine Incarnate Word, that which shines by faith in our minds may blaze out likewise in our actions; through the same Jesus Christ our Lord. … Gregorian.',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-second-sunday-of-christmas',
+    title: 'The Second Sunday of Christmas',
+    opens: ['o god who wonderfully created', 'o god who didst wonderfully'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, who wonderfully created, and yet more wonderfully restored, the dignity of human nature: Grant that we may share the divine life of him who humbled himself to share our humanity, your Son Jesus Christ; who lives and reigns with you, in the unity of the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-second-sunday-of-epiphany',
+    title: 'The Second Sunday of Epiphany',
+    opens: ['almighty god whose son our savior jesus christ is'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, whose Son our Savior Jesus Christ is the light of the world: Grant that your people, illumined by your Word and Sacraments, may shine with the radiance of Christ’s glory, that he may be known, worshiped, and obeyed to the ends of the earth; through Jesus Christ our Lord, who with you and the Holy Spirit lives and reigns, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-third-sunday-of-epiphany',
+    title: 'The Third Sunday of Epiphany',
+    opens: ['give us grace o lord'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Give us grace, O Lord, to answer readily the call of our Savior Jesus Christ and proclaim to all people the Good News of his salvation, that we and the whole world may perceive the glory of his marvelous works; who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-second-to-last-sunday-of-epiphany-world-mission-sunday',
+    title: 'The Second to Last Sunday of Epiphany: World Mission Sunday',
+    opens: [
+      'almighty god through the outpouring',
+      'almighty god who through the',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, on this day you opened the way of eternal life to every race and nation by the promised gift of your Holy Spirit: Shed abroad this gift throughout the world by the preaching of the Gospel, that it may reach to the ends of the earth; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-last-sunday-of-epiphany-transfiguration',
+    title: 'The Last Sunday of Epiphany: Transfiguration',
+    opens: ['o god who before the'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, who before the passion of your only-begotten Son revealed his glory upon the holy mountain: Grant to us that we, beholding by faith the light of his countenance, may be strengthened to bear our cross, and be changed into his likeness from glory to glory; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-first-sunday-in-lent',
+    title: 'The First Sunday in Lent',
+    opens: ['almighty god whose blessed son was'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, whose blessed Son was led by the Spirit to be tempted by Satan: Come quickly to help us who are assaulted by many temptations; and, as you know the weaknesses of each of us, let each one find you mighty to save; through Jesus Christ your Son our Lord, who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-fourth-sunday-in-lent-1979',
+    title: 'The Fourth Sunday in Lent',
+    opens: ['gracious father whose blessed son'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Gracious Father, whose blessed Son Jesus Christ came down from heaven to be the true bread which gives life to the world: Evermore give us this bread, that he may live in us, and we in him; who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-tuesday-of-holy-week',
+    title: 'Tuesday of Holy Week',
+    opens: ['o lord our god whose'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'O Lord God, whose blessed Son, our Saviour, gave his back to the smiters and hid not his face from shame; Grant us grace to take joyfully the sufferings of the present time, in full assurance of the glory that shall be revealed; through the same thy Son Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Lord God, whose blessed Son our Savior gave his body to be whipped and his face to be spit upon: Give us grace to accept joyfully the sufferings of the present time, confident of the glory that shall be revealed; through Jesus Christ your Son our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'chorley8',
+        text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-wednesday-of-holy-week',
+    title: 'Wednesday of Holy Week',
+    opens: [
+      'assist us mercifully with your grace',
+      'assist us mercifully with thy … upon the meditation',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'Assist us mercifully with thy help, O Lord God of our salvation; that we may enter with joy upon the meditation of those mighty acts, whereby thou hast given unto us life and immortality; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'sarum',
+        leaf: 257,
+        text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us. Through etc.',
+      },
+      {
+        work: 'chorley8',
+        text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-maundy-thursday',
+    title: 'Maundy Thursday',
+    opens: [
+      'almighty father whose most dear',
+      'almighty father whose dear son',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'Almighty Father, whose dear Son, on the night before he suffered, did institute the Sacrament of his Body and Blood; Mercifully grant that we may thankfully receive the same in remembrance of him, who in these holy mysteries giveth us a pledge of life eternal; the same thy Son Jesus Christ our Lord, who now liveth and reigneth with thee and the Holy Spirit ever, one God, world without end. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty Father, whose dear Son, on the night before he suffered, instituted the Sacrament of his Body and Blood: Mercifully grant that we may receive it thankfully in remembrance of Jesus Christ our Lord, who in these holy mysteries gives us a pledge of eternal life; and who now lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'chorley8',
+        text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-holy-saturday-i',
+    title: 'Holy Saturday (I)',
+    opens: ['o god creator of heaven'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, Creator of heaven and earth: Grant that, as the crucified body of your dear Son was laid in the tomb and rested on this holy Sabbath, so we may await with him the coming of the third day, and rise with him to newness of life; who now lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-easter-eve',
+    title: 'Easter Eve',
+    opens: ['o god you made this', 'o god who dost illumine'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, who made this most holy night to shine with the glory of the Lord’s resurrection: Stir up in your Church that Spirit of adoption which is given to us in Baptism, that we, being renewed both in body and mind, may worship you in sincerity and truth; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'sarum',
+        leaf: 312,
+        text: 'O God, who dost enlighten this most holy night with the glory of the Lord’s resurrection, preserve in the children of thy new family the spirit of adoption which thou hast given, that being renewed both in body and mind they may offer unto thee a pure service. Through etc.',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-easter-day-ii',
+    title: 'Easter Day (II)',
+    opens: ['o god who for our'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'O God, who for our redemption didst give thine only-begotten Son to the death of the Cross, and by his glorious resurrection hast delivered us from the power of our enemy; Grant us so to die daily from sin, that we may evermore live with him in the joy of his resurrection; through the same thy Son Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, who for our redemption gave your only-begotten Son to the death of the cross, and by his glorious resurrection delivered us from the power of our enemy: Grant us so to die daily to sin, that we may evermore live with him in the joy of his resurrection; through Jesus Christ your Son our Lord, who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'bright',
+        leaf: 65,
+        text: 'O God, Who for us hast willed Thy Son to endure the gibbet of the Cross, that Thou mightest drive away from us the power of the enemy; grant to us Thy servants to attain the grace of resurrection; through the same Jesus Christ our Lord. … Gregorian.',
+      },
+    ],
+    passages: ['easter-procter', 'collects', 'three-collects'],
+  },
+  {
+    id: 'collect-monday-of-easter-week',
+    title: 'Monday of Easter Week',
+    opens: [
+      'grant we pray almighty god',
+      'grant we beseech thee almighty god that we',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'Grant, we beseech thee, Almighty God, that we who celebrate with reverence the Paschal feast, may be found worthy to attain to everlasting joys; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Grant, we pray, Almighty God, that we who celebrate with awe the Paschal feast may be found worthy to attain to everlasting joys; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'sarum',
+        leaf: 335,
+        text: 'Grant, we beseech thee, almighty God, that we who have celebrated with reverence this Paschal feast, may through it be found worthy to arrive at everlasting joys. Through etc.',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-tuesday-of-easter-week',
+    title: 'Tuesday of Easter Week',
+    opens: ['o god who by the glorious'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, who by the glorious resurrection of your Son Jesus Christ destroyed death and brought life and immortality to light: Grant that we, who have been raised with him, may abide in his presence and rejoice in the hope of eternal glory; through Jesus Christ our Lord, to whom, with you and the Holy Spirit, be dominion and praise for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-wednesday-of-easter-week',
+    title: 'Wednesday of Easter Week',
+    opens: ['o god whose blessed son made', 'o god whose blessed son didst'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'O God, whose blessed Son did manifest himself to his disciples in the breaking of bread; Open, we pray thee, the eyes of our faith, that we may behold thee in all thy works; through the same thy Son Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, whose blessed Son made himself known to his disciples in the breaking of bread: Open the eyes of our faith, that we may behold him in all his redeeming work; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saturday-of-easter-week',
+    title: 'Saturday of Easter Week',
+    opens: [
+      'heavenly father you have delivered',
+      'o heavenly father who hast delivered',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'We thank you, heavenly Father, that you have delivered us from the dominion of sin and death and brought us into the kingdom of your Son; and we pray that, as by his death he has recalled us to life, so by his love he may raise us to eternal joys; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'bright',
+        leaf: 80,
+        text: 'We give Thee thanks, O God the Father, Who hast delivered us from the power of darkness, and translated us into the kingdom of Thy Son; grant therefore, we pray Thee, that as by His death He has recalled us to life, He may raise us up in His love to joys eternal. … Mozarabic.',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-second-sunday-of-easter',
+    title: 'The Second Sunday of Easter',
+    opens: ['almighty and everlasting god who in'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty and everlasting God, who in the Paschal mystery established the new covenant of reconciliation: Grant that all who have been reborn into the fellowship of Christ’s Body may show forth in their lives what they profess by their faith; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'sarum',
+        leaf: 333,
+        text: 'Almighty everlasting God, who hast given unto us the Paschal sacrament in the covenant of the reconciliation of mankind, grant that what we profess in our minds we may practise in our lives. Through etc.',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-fourth-sunday-of-easter',
+    title: 'The Fourth Sunday of Easter',
+    opens: ['o god whose son jesus'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, whose Son Jesus is the good shepherd of your people: Grant that when we hear his voice we may know him who calls us each by name, and follow where he leads; who, with you and the Holy Spirit, lives and reigns, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-day-of-pentecost-whitsunday-i',
+    title: 'Day of Pentecost: Whitsunday (I)',
+    opens: ['almighty god on this day', 'almighty god who on this'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, on this day you opened the way of eternal life to every race and nation by the promised gift of your Holy Spirit: Shed abroad this gift throughout the world by the preaching of the Gospel, that it may reach to the ends of the earth; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-proper-24',
+    title: 'Proper 24',
+    opens: ['set us free loving father', 'set us free o god'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Set us free, O God, from the bondage of our sins, and give us the liberty of that abundant life which you have made known to us in your Son our Savior Jesus Christ; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-proper-26',
+    title: 'Proper 26',
+    opens: ['grant us lord not to', 'grant us o lord not'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Grant us, Lord, not to be anxious about earthly things, but to love things heavenly; and even now, while we are placed among things that are passing away, to hold fast to those that shall endure; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'bright',
+        leaf: 101,
+        text: 'Grant us, O Lord, not to mind earthly things, but to love things heavenly; and even now, while we are placed among things that are passing away, to cleave to those that shall abide; through Jesus Christ our Lord. … Leonine.',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-proper-29-christ-the-king',
+    title: 'Proper 29: Christ the King',
+    opens: ['almighty and everlasting god whose'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty and everlasting God, whose will it is to restore all things in your well-beloved Son, the King of kings and Lord of lords: Mercifully grant that the peoples of the earth, divided and enslaved by sin, may be freed and brought together under his most gracious rule; who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-confession-of-saint-peter',
+    title: 'Confession of Saint Peter',
+    opens: [
+      'almighty father who inspired simon',
+      'almighty father who didst inspire',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty Father, who inspired Simon Peter, first among the apostles, to confess Jesus as Messiah and Son of the living God: Keep your Church steadfast upon the rock of this faith, so that in unity and peace we may proclaim the one truth and follow the one Lord, our Savior Jesus Christ; who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saint-joseph',
+    title: 'Saint Joseph',
+    opens: ['o god who from the'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, who from the family of your servant David raised up Joseph to be the guardian of your incarnate Son and the spouse of his virgin mother: Give us grace to imitate his uprightness of life and his obedience to your commands; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saint-philip-and-saint-james',
+    title: 'Saint Philip and Saint James',
+    opens: ['almighty god you gave to', 'almighty god who didst give to'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, who gave to your apostles Philip and James grace and strength to bear witness to the truth: Grant that we, being mindful of their victory of faith, may glorify in life and death the Name of our Lord Jesus Christ; who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saint-barnabas',
+    title: 'Saint Barnabas',
+    opens: ['grant o god that we'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Grant, O God, that we may follow the example of your faithful servant Barnabas, who, seeking not his own renown but the well-being of your Church, gave generously of his life and substance for the relief of the poor and the spread of the Gospel; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saint-peter-and-saint-paul',
+    title: 'Saint Peter and Saint Paul',
+    opens: ['almighty god whose blessed apostles'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, whose blessed apostles Peter and Paul glorified you by their martyrdom: Grant that your Church, instructed by their teaching and example, and knit together in unity by your Spirit, may ever stand firm upon the one foundation, which is Jesus Christ our Lord; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saint-mary-magdalene',
+    title: 'Saint Mary Magdalene',
+    opens: [
+      'almighty god whose blessed son restored',
+      'almighty god whose blessed son did restore',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, whose blessed Son restored Mary Magdalene to health of body and of mind, and called her to be a witness of his resurrection: Mercifully grant that by your grace we may be healed from all our infirmities and know you in the power of his unending life; who with you and the Holy Spirit lives and reigns, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saint-james',
+    title: 'Saint James',
+    opens: ['o gracious god your servant', 'o gracious god whose servant'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O gracious God, we remember before you today your servant and apostle James, first among the Twelve to suffer martyrdom for the Name of Jesus Christ; and we pray that you will pour out upon the leaders of your Church that spirit of self-denying service by which alone they may have true authority among your people; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-the-transfiguration',
+    title: 'The Transfiguration',
+    opens: ['o god who on the'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'O God, who on the mount didst reveal to chosen witnesses thine only-begotten Son wonderfully transfigured, in raiment white and glistering; Mercifully grant that we, being delivered from the disquietude of this world, may be permitted to behold the King in his beauty, who with thee, O Father, and thee, O Holy Ghost, liveth and reigneth, one God, world without end. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, who on the holy mount revealed to chosen witnesses your well-beloved Son, wonderfully transfigured, in raiment white and glistening: Mercifully grant that we, being delivered from the disquietude of this world, may by faith behold the King in his beauty; who with you, O Father, and you, O Holy Spirit, lives and reigns, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'chorley6',
+        text: 'One Feast was added to the Calendar: “The Feast of the Transfiguration of Christ,” the Collect for which read: O God, who on the mount didst reveal to chosen witnesses thine only-begotten Son',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saint-mary-the-virgin',
+    title: 'Saint Mary the Virgin',
+    opens: ['o god you have taken', 'o god who hast taken'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, you have taken to yourself the blessed Virgin Mary, mother of your incarnate Son: Grant that we, who have been redeemed by his blood, may share with her the glory of your eternal kingdom; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-holy-cross-day',
+    title: 'Holy Cross Day',
+    opens: ['almighty god whose son our savior jesus christ was'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, whose Son our Savior Jesus Christ was lifted high upon the cross that he might draw the whole world to himself: Mercifully grant that we, who glory in the mystery of our redemption, may have grace to take up our cross and follow him; who lives and reigns with you and the Holy Spirit, one God, in glory everlasting. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saint-james-of-jerusalem',
+    title: 'Saint James of Jerusalem',
+    opens: ['grant o god that following', 'grant we beseech thee o'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Grant, O God, that, following the example of your servant James the Just, brother of our Lord, your Church may give itself continually to prayer and to the reconciliation of all who are at variance and enmity; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-saint-simon-and-saint-jude',
+    title: 'Saint Simon and Saint Jude',
+    opens: ['grant o god that as'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, we thank you for the glorious company of the apostles, and especially on this day for Simon and Jude; and we pray that, as they were faithful and zealous in their mission, so we may with ardent devotion make known the love and mercy of our Lord and Savior Jesus Christ; who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-ember-day-ii',
+    title: 'Ember Day (II)',
+    opens: ['o god you led your holy', 'o god who didst lead thine holy'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, you led your holy apostles to ordain ministers in every place: Grant that your Church, under the guidance of the Holy Spirit, may choose suitable persons for the ministry of Word and Sacrament, and may uphold them in their work for the extension of your kingdom; through him who is the Shepherd and Bishop of our souls, Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-rogation-day-i',
+    title: 'Rogation Day (I)',
+    opens: ['almighty god lord of heaven'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, Lord of heaven and earth: We humbly pray that your gracious providence may give and preserve to our use the harvests of the land and of the seas, and may prosper all who labor to gather them, that we, who are constantly receiving good things from your hand, may always give you thanks; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-rogation-day-ii',
+    title: 'Rogation Day (II)',
+    opens: ['almighty god whose son jesus'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, whose Son Jesus Christ in his earthly life shared our toil and hallowed our labor: Be present with your people where they work; make those who carry on the industries and commerce of this land responsive to your will; and give to us all a pride in what we do, and a just return for our labor; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-independence-day',
+    title: 'Independence Day',
+    opens: ['lord god by your providence', 'o lord god by whose'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'O Eternal God, through whose mighty power our fathers won their liberties of old; Grant, we beseech thee, that we and all the people of this land may have grace to maintain these liberties in righteousness and peace; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Lord God Almighty, in whose Name the founders of this country won liberty for themselves and for us, and lit the torch of freedom for nations then unborn: Grant that we and all the people of this land may have grace to maintain our liberties in righteousness and peace; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'chorley8',
+        text: 'In the new Book there is provided a Collect, Epistle and Gospel for “Independence Day,” the Collect reading: O Eternal God, through whose mighty power our fathers won their liberties of old',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-a-martyr',
+    title: 'Of a Martyr',
+    opens: [
+      'almighty god you gave your servant … boldness to confess',
+      'almighty god who didst give thy servant … boldness to confess',
+      'o almighty god who didst give thy servant … boldness to confess',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, who gave to your servant N. boldness to confess the Name of our Savior Jesus Christ before the rulers of this world, and courage to die for this faith: Grant that we may always be ready to give a reason for the hope that is in us, and to suffer gladly for the sake of our Lord Jesus Christ; who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-a-missionary-or-evangelist',
+    title: 'Of a Missionary or Evangelist',
+    opens: [
+      'almighty and everlasting god you called your servant',
+      'almighty and everlasting god who didst call thy servant',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty and everlasting God, we thank you for your servant N., whom you called to preach the Gospel to the people of _________ (or to the __________ people). Raise up in this and every land evangelists and heralds of your kingdom, that your Church may proclaim the unsearchable riches of our Savior Jesus Christ; who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-a-pastor',
+    title: 'Of a Pastor',
+    opens: [
+      'o god our heavenly father you raised up your faithful servant',
+      'o god our heavenly father who didst raise up thy faithful servant',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, our heavenly Father, who raised up your faithful servant N., to be a [bishop and] pastor in your Church and to feed your flock: Give abundantly to all pastors the gifts of your Holy Spirit, that they may minister in your household as true servants of Christ and stewards of your divine mysteries; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-a-teacher-of-the-faith',
+    title: 'Of a Teacher of the Faith',
+    opens: [
+      'almighty god you gave your servant … special gifts of grace',
+      'almighty god who didst give to thy servant … special gifts of grace',
+      'almighty god who didst give thy servant … special gifts of grace',
+      'o almighty god who didst give to thy servant … special gifts of grace',
+      'o almighty god who didst give thy servant … special gifts of grace',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, you gave to your servant N. special gifts of grace to understand and teach the truth as it is in Christ Jesus: Grant that by this teaching we may know you, the one true God, and Jesus Christ whom you have sent; who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-a-monastic-or-religious',
+    title: 'Of a Monastic or Religious',
+    opens: ['o god your blessed son', 'o god whose blessed son became'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, whose blessed Son became poor that we through his poverty might be rich: Deliver us from an inordinate love of this world, that we, inspired by the devotion of your servant N., may serve you with singleness of heart, and attain to the riches of the age to come; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-an-ecumenist',
+    title: 'Of an Ecumenist',
+    opens: ['almighty god we give you thanks', 'almighty god we give thee'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, whose blessed apostles Peter and Paul glorified you by their martyrdom: Grant that your Church, instructed by their teaching and example, and knit together in unity by your Spirit, may ever stand firm upon the one foundation, which is Jesus Christ our Lord; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-a-reformer-of-the-church',
+    title: 'Of a Reformer of the Church',
+    opens: [
+      'o god by your grace your servant',
+      'o god by thy grace thy servant',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'O God, by whose grace your servant N., kindled with the flame of your love, became a burning and a shining light in your Church: Grant that we also may be aflame with the spirit of love and discipline, and walk before you as children of light; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-a-renewer-of-society',
+    title: 'Of a Renewer of Society',
+    opens: [
+      'almighty and everlasting god you kindled the flame of your love',
+      'almighty and everlasting god who didst enkindle the flame of thy love',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty and everlasting God, who kindled the flame of your love in the heart of your holy martyr N.: Grant to us, your humble servants, a like faith and power of love, that we who rejoice in her triumph may profit by her example; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-any-commemoration-i',
+    title: 'Of Any Commemoration (I)',
+    opens: [
+      'almighty god you have surrounded',
+      'o almighty god who hast compassed',
+    ],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928propers',
+        parts: [
+          [
+            'O Almighty God, who hast called us to faith in thee, and hast compassed us about with so great a cloud of witnesses; Grant that we, encouraged by the good examples of thy Saints, and especially of thy servant [Saint ——], may persevere in running the race that is set before us, until at length, through thy mercy, we, with them, attain to thine eternal joy; through him who is the author and finisher of our faith, thy Son Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, you have surrounded us with a great cloud of witnesses: Grant that we, encouraged by the good example of your servant N., may persevere in running the race that is set before us, until at last we may with him attain to your eternal joy; through Jesus Christ, the pioneer and perfecter of our faith, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    source: [
+      {
+        work: 'chorley8',
+        text: 'The last of the additions to the Collects, Epistles and Gospels is for “A Saint’s Day” which can be used for the commemoration of any Saint not named in the Calendar of Saint’s Days.',
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
+  {
+    id: 'collect-of-any-commemoration-ii',
+    title: 'Of Any Commemoration (II)',
+    opens: ['almighty god by your holy', 'o almighty god who by'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979collects',
+        parts: [
+          [
+            'Almighty God, by your Holy Spirit you have made us one with your saints in heaven and on earth: Grant that in our earthly pilgrimage we may always be supported by this fellowship of love and prayer, and know ourselves to be surrounded by their witness to your power and mercy. We ask this for the sake of Jesus Christ, in whom all our intercessions are acceptable through the Spirit, and who lives and reigns for ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+    passages: ['collects', 'three-collects'],
+  },
 ];

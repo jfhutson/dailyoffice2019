@@ -4,7 +4,8 @@
   commentaryCollects.js, in the same form.
 
   `opens` is how a text begins in contemporary and in traditional language,
-  in small letters without punctuation; `section` is the name of a section
+  in small letters without punctuation, with "…" for the name of a saint;
+  `section` is the name of a section
   whose text changes from day to day, and `citation`, in small letters, the
   one verse of that section which the note is for.
 
@@ -31,7 +32,7 @@ export const COMMENTARY_NOTES = [
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: 'matthew 3:2',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -41,13 +42,20 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-51-3',
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: 'psalm 51:3',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -60,13 +68,20 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-51-9',
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: 'psalm 51:9',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -79,13 +94,20 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+      },
+    ],
   },
   {
     id: 'sentence-daniel-9-9',
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: 'daniel 9:9',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -98,13 +120,20 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+      },
+    ],
   },
   {
     id: 'sentence-1-john-1-8-9',
     title: 'The sentences',
     section: 'Opening Sentence',
     citation: '1 john 1:8-9',
-    passages: ['sentences'],
+    passages: ['opening-procter', 'sentences'],
     texts: [
       {
         label: '1662 text',
@@ -115,6 +144,13 @@ export const COMMENTARY_NOTES = [
             '1 John 1:8-9',
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 395,
+        text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
       },
     ],
   },
@@ -163,6 +199,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-mark-8-34',
@@ -209,6 +253,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-luke-2-10-11',
@@ -235,6 +287,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -265,6 +325,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-hebrews-4-14-16',
@@ -281,6 +349,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -339,6 +415,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-colossians-3-1',
@@ -365,6 +449,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -395,6 +487,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-122-1',
@@ -421,6 +521,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -451,6 +559,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-habakkuk-2-20',
@@ -479,6 +595,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-43-3',
@@ -505,6 +629,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -561,6 +693,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -637,6 +777,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-revelation-21-3',
@@ -663,6 +811,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -711,6 +867,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-46-4',
@@ -727,6 +891,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -757,6 +929,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-isaiah-6-3',
@@ -773,6 +953,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -839,6 +1027,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-141-2',
@@ -865,6 +1061,14 @@ export const COMMENTARY_NOTES = [
             '',
           ],
         ],
+      },
+    ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
       },
     ],
   },
@@ -895,6 +1099,14 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    passages: ['opening-procter'],
+    source: [
+      {
+        work: 'procter',
+        leaf: 396,
+        text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-16-8-9',
@@ -921,7 +1133,7 @@ export const COMMENTARY_NOTES = [
       'dearly beloved the scriptures teach us',
       'dearly beloved the scripture teacheth us',
     ],
-    passages: ['exhortation'],
+    passages: ['opening-procter', 'exhortation'],
     texts: [
       {
         label: '1662 text',
@@ -1000,6 +1212,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'blunt',
+        leaf: 209,
+        text: 'it must be concluded that those who revised the Prayer Book in 1552 were entirely responsible for its composition',
+      },
+    ],
   },
   {
     id: 'bidding',
@@ -1012,12 +1231,18 @@ export const COMMENTARY_NOTES = [
       },
     ],
     texts: [],
+    source: [
+      {
+        work: 'bcp1892',
+        text: 'he may omit the Exhortation following, saying instead thereof, Let us humbly confess our sins unto Almighty God',
+      },
+    ],
   },
   {
     id: 'confession',
     title: 'A general confession',
     opens: ['almighty and most merciful father'],
-    passages: ['confession'],
+    passages: ['opening-procter', 'confession'],
     texts: [
       {
         label: '1662 text',
@@ -1096,6 +1321,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'blunt',
+        leaf: 209,
+        text: 'As far as present researches shew, the general Confession appears to be an original composition of some of the revisers of 1552',
+      },
+    ],
   },
   {
     id: 'absolution-lay',
@@ -1154,7 +1386,7 @@ export const COMMENTARY_NOTES = [
       'almighty god the father of our lord jesus christ desireth not',
       'almighty god the father of our lord jesus christ who desir',
     ],
-    passages: ['absolution', 'amen'],
+    passages: ['opening-procter', 'absolution', 'amen'],
     texts: [
       {
         label: '1662 text',
@@ -1213,6 +1445,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'blunt',
+        leaf: 210,
+        text: 'The Absolution was composed by the Revisers of 1552, evidently with the old form of Absolution, which was used in the Prime and Compline Services, before them.',
+      },
+    ],
   },
   {
     id: 'absolution-short',
@@ -1230,12 +1469,18 @@ export const COMMENTARY_NOTES = [
       leaf: 294,
       label: 'Latin text',
     },
+    source: [
+      {
+        work: 'chorley8',
+        text: 'A new and shorter alternative Absolution is added to Evening Prayer',
+      },
+    ],
   },
   {
     id: 'preces',
     title: 'The responses',
     opens: ['o lord open our lips', 'o lord open thou our lips'],
-    passages: ['responses'],
+    passages: ['old-introduction-procter', 'responses'],
     texts: [
       {
         label: '1662 text',
@@ -1275,12 +1520,24 @@ export const COMMENTARY_NOTES = [
         lines: true,
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 401,
+        text: 'The Versicles have certainly been used since the sixth century. The first is taken from Ps. li. 15',
+      },
+      {
+        work: 'procter',
+        leaf: 402,
+        text: 'the second versicle with its response is drawn from the opening verse of the 70th Psalm',
+      },
+    ],
   },
   {
     id: 'venite',
     title: 'Venite, exultemus Domino',
     opens: ['o come let us sing unto the lord'],
-    passages: ['venite'],
+    passages: ['venite-procter', 'venite'],
     texts: [
       {
         label: '1662 text',
@@ -1291,6 +1548,13 @@ export const COMMENTARY_NOTES = [
             'Ps 95:1-11',
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 403,
+        text: 'The 95th Psalm has been sung in the Western Church from a very remote period, before the Psalms of the first nocturn.',
       },
     ],
   },
@@ -1714,7 +1978,7 @@ export const COMMENTARY_NOTES = [
     id: 'salutation',
     title: 'The Lord be with you',
     opens: ['the lord be with you'],
-    passages: ['before-lords-prayer'],
+    passages: ['suffrages-procter', 'before-lords-prayer'],
     texts: [
       {
         label: '1662 text',
@@ -1734,12 +1998,19 @@ export const COMMENTARY_NOTES = [
         lines: true,
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 420,
+        text: 'the mutual salutation of minister and people, which is of primitive if not Apostolic origin',
+      },
+    ],
   },
   {
     id: 'kyrie',
     title: 'Lord, have mercy upon us',
     opens: ['lord have mercy upon us'],
-    passages: ['before-lords-prayer'],
+    passages: ['suffrages-procter', 'before-lords-prayer'],
     texts: [
       {
         label: '1662 text',
@@ -1753,12 +2024,23 @@ export const COMMENTARY_NOTES = [
         lines: true,
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 421,
+        text: 'In the old Latin Offices the Greek words Kyrie eleison were retained here, as at Mass, and each clause was usually thrice repeated.',
+      },
+    ],
   },
   {
     id: 'lords-prayer',
     title: 'The Lord’s Prayer',
     opens: ['our father who art in heaven', 'our father in heaven'],
-    passages: ['lords-prayer', 'lords-prayer-again'],
+    passages: [
+      'old-introduction-procter',
+      'lords-prayer',
+      'lords-prayer-again',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1771,12 +2053,19 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 400,
+        text: 'The first allusion to its use at the beginning of the Hours comes from S. Benedict of Aniane (810)',
+      },
+    ],
   },
   {
     id: 'suffrages',
     title: 'The versicles',
     opens: ['o lord show your mercy upon us', 'o lord show thy mercy upon us'],
-    passages: ['after-lords-prayer'],
+    passages: ['suffrages-procter', 'after-lords-prayer'],
     texts: [
       {
         label: '1662 text',
@@ -1836,13 +2125,32 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 421,
+        text: 'The Versicles seem to have been taken not directly from the suffrages of the Breviary … but rather from the following similar selection which was used in the form of ‘Bidding the Bedes’',
+      },
+    ],
+    original: {
+      work: 'procter',
+      leaf: 421,
+      label: 'Latin text',
+    },
   },
   {
     id: 'collect-of-the-day',
     title: 'The collects',
     section: 'Collect(s) of the Day',
-    passages: ['collects', 'three-collects'],
+    passages: ['suffrages-procter', 'collects', 'three-collects'],
     texts: [],
+    source: [
+      {
+        work: 'procter',
+        leaf: 423,
+        text: 'The Collects are not an ancient feature of the Hour Services: in early days each psalm was followed by private prayer, prostration, and a Collect summing up the private petitions: at a later date these disappeared and the element of prayer was represented only by the suffrages appended to the services other than Nocturns: then the Lord’s prayer was added to these and then the Collect was borrowed from the Mass to form their close.',
+      },
+    ],
   },
   {
     id: 'collect-sunday',
@@ -1865,6 +2173,15 @@ export const COMMENTARY_NOTES = [
     title: 'A Collect for the Renewal of Life',
     opens: ['o god the king eternal'],
     texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928family',
+        parts: [
+          [
+            'O God, the King eternal, who dividest the day from the darkness, and turnest the shadow of death into the morning; Drive far off from us all wrong desires, incline our hearts to keep thy law, and guide our feet into the way of peace; that having done thy will with cheerfulness while it was day, we may, when the night cometh, rejoice to give thee thanks; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
       {
         label: '1979 text',
         work: 'bcp1979',
@@ -2045,6 +2362,17 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'bcp1662',
+        leaf: 266,
+        text: 'he himself went not up to joy, but first he suffered pain; he entered not into his glory before he was crucified. So truly our way to eternal joy is to suffer here with Christ',
+      },
+      {
+        work: 'chorley8',
+        text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
+      },
+    ],
   },
   {
     id: 'collect-sabbath',
@@ -2130,6 +2458,15 @@ export const COMMENTARY_NOTES = [
     ],
     texts: [
       {
+        label: '1928 text',
+        work: 'bcp1928prayers',
+        parts: [
+          [
+            'O God, who hast made of one blood all nations of men for to dwell on the face of the whole earth, and didst send thy blessed Son to preach peace to them that are far off and to them that are nigh; Grant that all men everywhere may seek after thee and find thee. Bring the nations into thy fold, pour out thy Spirit upon all flesh, and hasten thy kingdom; through the same thy Son Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
         label: '1979 text',
         work: 'bcp1979',
         parts: [
@@ -2137,6 +2474,12 @@ export const COMMENTARY_NOTES = [
             'O God, you have made of one blood all the peoples of the earth, and sent your blessed Son to preach peace to those who are far off and to those who are near: Grant that people everywhere may seek after you and find you; bring the nations into your fold; pour out your Spirit upon all flesh; and hasten the coming of your kingdom; through Jesus Christ our Lord. Amen.',
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'chorley6',
+        text: 'The occasional prayers were enriched by the addition of three new ones: “For Unity”; “For Missions”',
       },
     ],
   },
@@ -2158,12 +2501,19 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'brent',
+        leaf: 46,
+        text: 'Lord Jesus, who didst stretch out Thine arms of love on the hard wood of the Cross that all men might come within the reach of Thy saving embrace, clothe us in Thy Spirit, that we, stretching forth our hands in loving labor for others, may bring those who know Thee not to the knowledge and love of Thee, who with the Father and the Holy Ghost livest and reignest God. Amen.',
+      },
+    ],
   },
   {
     id: 'general-thanksgiving',
     title: 'A General Thanksgiving',
     opens: ['almighty god father of all mercies'],
-    passages: ['thanksgivings', 'thanksgiving-blunt'],
+    passages: ['thanksgivings-procter', 'thanksgivings', 'thanksgiving-blunt'],
     texts: [
       {
         label: '1662 text',
@@ -2215,6 +2565,18 @@ export const COMMENTARY_NOTES = [
             ['throughout all ages', 'world without end'],
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 455,
+        text: 'the Convocation accepted a form of General Thanksgiving, composed by Bishop Reynolds',
+      },
+      {
+        work: 'blunt',
+        leaf: 266,
+        text: 'The first portion of it appears to be borrowed from the following opening of a Thanksgiving composed by Queen Elizabeth after one of her progresses',
       },
     ],
   },
@@ -2276,7 +2638,7 @@ export const COMMENTARY_NOTES = [
     id: 'the-grace',
     title: '2 Cor. 13',
     opens: ['the grace of our lord jesus christ and the love of god'],
-    passages: ['grace'],
+    passages: ['close-procter', 'grace'],
     texts: [
       {
         label: '1662 text',
@@ -2287,6 +2649,13 @@ export const COMMENTARY_NOTES = [
             '2 Cor 13:14',
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 428,
+        text: 'the ‘Grace’ was first added as a conclusion to service in ‘The Litany used in the Queen’s chapel’ of 1559: thence it found its way as the fifth of the five prayers into the Elizabethan Prayer Book.',
       },
     ],
   },

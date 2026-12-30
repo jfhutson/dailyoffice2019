@@ -83,13 +83,13 @@ describe('commentary notes', () => {
     expect(repent.texts[0].parts).toEqual([
       ['Repent ye; for the Kingdom of Heaven is at hand.', 'Matt 3:2'],
     ]);
-    expect(repent.passages).toEqual(['sentences']);
+    expect(repent.passages).toEqual(['opening-procter', 'sentences']);
 
     // Not in the book of 1662, so without its references and commentary
     const glad = opening('I was glad when they said', 'PSALM 122:1');
     expect(texts(glad)).toEqual(['1928 text', '1979 text']);
     expect(glad.texts.every(({ parts }) => parts.length === 1)).toBe(true);
-    expect(glad.passages).toBeUndefined();
+    expect(glad.passages).toEqual(['opening-procter']);
 
     expect(opening('O Lord, open my lips', 'Psalm 51:15')).toBeUndefined();
   });
@@ -193,7 +193,7 @@ describe('commentary notes', () => {
         }
       }
       for (const words of note.opens || []) {
-        expect(words).toMatch(/^[a-z ]+$/);
+        expect(words).toMatch(/^[a-z ]+( … [a-z ]+)?$/);
       }
       for (const key of sections) {
         expect(PASSAGES[key], `${note.id}: ${key}`).toBeTruthy();
@@ -238,15 +238,61 @@ describe('commentary notes', () => {
     const collects = commentaryNotes.value.filter(
       ({ id, adapted }) => adapted && id.startsWith('collect-')
     );
-    expect(collects.length).toBe(72);
+    expect(collects.length).toBe(74);
     for (const { id, source, texts, passages: sections } of collects) {
       expect(source.length, id).toBeGreaterThan(0);
       expect(
         texts.map((t) => t.label),
         id
       ).toEqual(['1662 text']);
-      expect(sections[0], id).toMatch(/-procter$/);
+      if (id !== 'collect-ember-days') {
+        expect(sections[0], id).toMatch(/-procter$/);
+      }
     }
+  });
+
+  it('gives a collect of a later Prayer Book its own note', () => {
+    const noteOn = (content) =>
+      notesForModules([
+        {
+          name: 'Collect(s) of the Day',
+          lines: [{ line_type: 'leader', content }],
+        },
+      ])[0][0];
+    const christmas = noteOn(
+      'Almighty God, you have poured upon us the new light of your incarnate Word: Grant that this light'
+    );
+    expect(christmas.id).toBe('collect-the-first-sunday-of-christmas');
+    expect(christmas.source.map(({ work }) => work)).toEqual([
+      'sarum',
+      'bright',
+    ]);
+    expect(christmas.texts.map(({ label }) => label)).toEqual([
+      '1928 text',
+      '1979 text',
+    ]);
+    // The collects of saints who have none of their own, with a name in them
+    expect(
+      noteOn(
+        'Almighty God, you gave your servant Thomas Aquinas special gifts of grace to understand'
+      ).id
+    ).toBe('collect-of-a-teacher-of-the-faith');
+    expect(
+      noteOn(
+        'Almighty God, you gave your servants the martyrs of Japan boldness to confess the Name'
+      ).id
+    ).toBe('collect-of-a-martyr');
+    // One whose source is not known
+    const general = noteOn('Eternal Father, at the baptism of Jesus');
+    expect(general.id).toBe('collect-of-the-day');
+    expect(general.source.length).toBe(1);
+  });
+
+  it('says where the texts of the offices come from', () => {
+    const without = commentaryNotes.value
+      .filter(({ id, source }) => !source && !/^(collect|sentence)-/.test(id))
+      .map(({ id }) => id);
+    expect(without).toEqual([]);
   });
 
   it('knows the book of every reference', () => {
