@@ -47,6 +47,13 @@ export const psalterSource = (cycle, dayOfMonth) =>
     ? 'BCP 2019 Psalter, 60-day cycle'
     : `BCP 2019 Psalter, 30-day cycle: day ${dayOfMonth}`;
 
+// The common that a saint's lessons are from: "Common of a Martyr III (Thomas
+// Becket)".
+export function commonSource(kind, number, saint) {
+  const text = ['Common of', kind, number].filter(Boolean).join(' ');
+  return saint ? `${text} (${saint})` : text;
+}
+
 // With its year, where the lessons are of the three-year cycle: on Sundays,
 // and the weekdays after them.
 export function eucharistSource(name, rank, yearLetter, commemoration) {

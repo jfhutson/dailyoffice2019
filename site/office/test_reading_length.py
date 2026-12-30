@@ -1,3 +1,4 @@
+import datetime
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -25,6 +26,7 @@ class ReadingLengthTests(SimpleTestCase):
             mass_reading(4, "Luke 2:1-20", "Luke 2:1-14"),
         ]
         date = SimpleNamespace(
+            date=datetime.date(2026, 12, 25),
             primary=SimpleNamespace(
                 name="Christmas Day", rank=SimpleNamespace(name="PRINCIPAL_FEAST", precedence_rank=1)
             ),

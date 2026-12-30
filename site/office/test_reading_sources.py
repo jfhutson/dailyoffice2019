@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from django.test import SimpleTestCase
 
-from office import historic_lectionaries, lectionary_1979, reading_sources
+from office import eucharistic_lectionaries, historic_lectionaries, lectionary_1979, reading_sources
 from office.api.views import index
 
 D = datetime.date
@@ -63,6 +63,22 @@ class ReadingSourcesTests(SimpleTestCase):
         self.assertEqual(reading_sources.eucharist(own, "SUNDAY", "B"), f"{own}, Year B")
         self.assertEqual(reading_sources.eucharist(own, "HOLY_DAY", "B", "Andrew"), f"{own}: Andrew")
         self.assertEqual(reading_sources.eucharist("1928 Prayer Book", "SUNDAY", "B"), "1928 Prayer Book")
+
+    def test_a_saint_names_the_common_and_its_set(self):
+        rank = SimpleNamespace(name="COMMEMORATION_ECUMENICAL", precedence_rank=8)
+        saint = SimpleNamespace(name="Thomas Becket", rank=rank, saint_type="MARTYR", month=12, day=29)
+        for year, number in ((2026, "III"), (2027, "I")):
+            date = D(year, 12, 29)
+            psalm, lessons = eucharistic_lectionaries.at_morning_prayer("1979-2", saint, date)
+            for reading in (psalm, *lessons):
+                self.assertEqual(
+                    eucharistic_lectionaries.source("1979-2", saint, date, reading, "B", name=saint.name),
+                    f"1979 Eucharistic Lectionary: Common of a Martyr {number} (Thomas Becket)",
+                )
+        own = reading_sources.EUCHARIST_2019
+        for common_id, expected in ((1, f"{own}: Common of a Martyr"), (None, own)):
+            reading = SimpleNamespace(common_id=common_id)
+            self.assertEqual(eucharistic_lectionaries.source(None, saint, date, reading, "B"), expected)
 
     def test_the_heading_takes_the_source_its_lesson_was_built_with(self):
         lesson = index.ReadingModule(SimpleNamespace(settings={"reading_audio": "off"}))

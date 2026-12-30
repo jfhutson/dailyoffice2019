@@ -370,6 +370,34 @@ function occasion(name, rank, is1979) {
   return false;
 }
 
+// "6-1" for the saint's own "June 1".
+function monthAndDay(dated) {
+  const [month, number] = (dated || '').split(' ');
+  return dated && `${MONTHS.indexOf(month) + 1}-${number}`;
+}
+
+const isSaint = (rank) => rank?.name?.startsWith('COMMEMORATION');
+
+// The common of a saint in the 1979 book ("a Martyr"), or null for other days
+// (eucharistic_lectionaries.py common).
+export function common1979({ name, rank, date_string: dated }) {
+  if (!isSaint(rank) || occasion(name, rank.name, true) !== false) return null;
+  return `a ${COMMONS[monthAndDay(dated)] || 'Saint'}`;
+}
+
+const COMMONS_2019 = {
+  Martyr: 'a Martyr',
+  Missionary: 'a Missionary or Evangelist',
+  Pastor: 'a Pastor',
+  'Theologian and Teacher': 'a Teacher of the Faith',
+  Monastic: 'a Monastic or Religious',
+};
+
+// The same in the BCP 2019, or null where the kind of saint isn't known here.
+export function common2019({ rank, date_string: dated }) {
+  return (isSaint(rank) && COMMONS_2019[COMMONS[monthAndDay(dated)]]) || null;
+}
+
 function entryOf(table, { name, rank, date_string: dated }, date) {
   const is1979 = table.startsWith('1979');
   if (rank.name.includes('FERIA')) {
@@ -384,8 +412,7 @@ function entryOf(table, { name, rank, date_string: dated }, date) {
   const tables = is1979 ? data1979 : data1928;
   const kept = name.startsWith('Eve of ') ? addDays(date, 1) : date;
   if (/All Saints['’] Sunday$/.test(name)) return tables.holy_days['11-1'];
-  const [month, number] = (dated || '').split(' ');
-  const own = dated && `${MONTHS.indexOf(month) + 1}-${number}`;
+  const own = monthAndDay(dated);
   if (rank.name.startsWith('COMMEMORATION'))
     return is1979
       ? data1979.commons[COMMONS[own] || 'Saint']

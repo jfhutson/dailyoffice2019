@@ -5,9 +5,10 @@
   answer arrives. The psalms and lessons that the other stand-ins build have
   their own. The live server has only the 2019 lectionaries.
 */
-import { yearLetter } from './eucharistFallback';
+import { common2019, yearLetter } from './eucharistFallback';
 import { hasEucharistLessons } from './principalLiturgyFallback';
 import {
+  commonSource,
   COMPLINE,
   EUCHARIST_2019,
   eucharistSource,
@@ -23,8 +24,18 @@ const utc = (date) =>
   new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
 
 // The source of the Eucharist's lessons for a commemoration of the calendar.
-export const liveEucharistSource = ({ name, rank }, date) =>
-  eucharistSource(EUCHARIST_2019, rank?.name, yearLetter(utc(date)), name);
+// With `named`, it has the commemoration's name.
+export function liveEucharistSource(commemoration, date, named = true) {
+  const { name, rank } = commemoration;
+  const saint = named ? name : '';
+  const common = common2019(commemoration);
+  return eucharistSource(
+    EUCHARIST_2019,
+    rank?.name,
+    yearLetter(utc(date)),
+    common ? commonSource(common, '', saint) : saint
+  );
+}
 
 function officeSources(data, { office, date, settings }) {
   if (office === 'midday_prayer') return { Psalms: MIDDAY, Scripture: MIDDAY };
@@ -81,7 +92,12 @@ export function withLiveReadingSources(data, date) {
   const sourceOf = (service, { cycle }) => {
     if (cycle) return psalterSource(cycle, date.getDate());
     if (service.type === 'daily_office') return OFFICE_2019;
-    return liveEucharistSource({ rank: { name: service.rank } }, date);
+    const { name = '', rank } = service;
+    const kept = [
+      ...(data.calendarDate?.commemorations || []),
+      ...(data.calendarDate?.evening_commemorations || []),
+    ].find((c) => name.trim() === c.name || name.startsWith(`${c.name} (`));
+    return liveEucharistSource({ ...kept, rank: { name: rank } }, date, false);
   };
   const labelled = (service, format) =>
     // One that names another lectionary isn't the 2019's.

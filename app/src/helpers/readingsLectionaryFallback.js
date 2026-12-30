@@ -21,6 +21,7 @@ import {
   psalms1979,
 } from './lectionary1979Fallback';
 import {
+  common1979,
   EUCHARIST_NAMES,
   eucharistReadings,
   yearLetter,
@@ -30,7 +31,7 @@ import {
   historicPsalms,
   SUBHEADINGS,
 } from './historicLectionariesFallback';
-import { eucharistSource, OFFICE_1979 } from './readingSources';
+import { commonSource, eucharistSource, OFFICE_1979 } from './readingSources';
 
 const OFFICES = { mp: 'Morning Prayer', ep: 'Evening Prayer' };
 const NUMBERS = ['First', 'Second', 'Third'];
@@ -190,11 +191,14 @@ async function eucharists(table, day, calendarDay, live, context) {
   ];
   const services = ordered.flatMap((commemoration) => {
     const { name, rank } = commemoration;
-    const source = eucharistSource(
-      EUCHARIST_NAMES[table],
-      rank.name,
-      yearLetter(day)
-    );
+    const common = table.startsWith('1979') && common1979(commemoration);
+    const sourceOf = (set) =>
+      eucharistSource(
+        EUCHARIST_NAMES[table],
+        rank.name,
+        yearLetter(day),
+        common && commonSource(common, set)
+      );
     const own = live.filter(
       (s) => s.name === name || s.name.startsWith(`${name} (`)
     );
@@ -211,7 +215,9 @@ async function eucharists(table, day, calendarDay, live, context) {
         lectionary: EUCHARIST_NAMES[table],
         imitated: true,
         readings: await Promise.all(
-          readings.map((reading) => eucharistReading(reading, source, context))
+          readings.map((reading) =>
+            eucharistReading(reading, sourceOf(title), context)
+          )
         ),
       };
     });

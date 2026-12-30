@@ -46,7 +46,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from churchcal.utils import advent, easter
-from office import historic_lectionaries, lectionary_1979
+from office import reading_sources, historic_lectionaries, lectionary_1979
 
 DATA = Path(__file__).parent / "data"
 TABLES = {
@@ -462,6 +462,31 @@ def _entry(table, commemoration, date):
         return tables["years"][year_letter(kept)].get(_key_1979(kept))
     entry = _seasonal_1928(kept)
     return entry if kept.weekday() == 6 else _weekday_set(entry)
+
+
+def common(lectionary, commemoration, date, reading):
+    """The common that a saint's ``reading`` is from (("a Martyr", "III"), a kind and its set), or None."""
+    saint_type = getattr(commemoration, "saint_type", None)
+    if not saint_type:
+        return None
+    if not lectionary:
+        kind = reading_sources.COMMONS_2019.get(saint_type) if getattr(reading, "common_id", None) else None
+        return (kind, "") if kind else None
+    table = TABLES[lectionary]
+    if table != "1979" or _occasion(commemoration, date, data(table), table) is not False:
+        return None
+    return f"a {COMMONS.get(saint_type, 'Saint')}", reading.service
+
+
+def source(lectionary, commemoration, date, reading, mass_year, name=""):
+    """Where a commemoration's ``reading`` comes from (see reading_sources.py), with its ``name``, if it is given."""
+    of = common(lectionary, commemoration, date, reading)
+    return reading_sources.eucharist(
+        NAMES[lectionary] if lectionary else reading_sources.EUCHARIST_2019,
+        commemoration.rank.name,
+        mass_year,
+        reading_sources.common(*of, name) if of else name,
+    )
 
 
 def _weekday_set(entry):
