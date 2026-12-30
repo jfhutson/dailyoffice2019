@@ -40,7 +40,7 @@ const SOURCES = [
     'sermons',
     'Sermons for the Day',
     'Sermons',
-    `At the end of an office, the sermon or other writing of one of the Church Fathers that was read at Matins on the Sunday, holy day or commemoration kept, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, where there is one`,
+    `After the lessons of an office, the sermon or other writing of one of the Church Fathers that was read at Matins on the Sunday, holy day or commemoration kept, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, where there is one`,
   ],
   [
     'keble',
@@ -116,6 +116,14 @@ const HYMNS_OPTIONS = [
 ];
 
 const LESSONS = ['First Reading', 'Second Reading', 'Third Reading'];
+// The sermon comes after the last of these: before the Creed, or at Midday
+// Prayer and Compline after the reading, with its rubric or hymn.
+const BEFORE_SERMON = [
+  ...LESSONS,
+  'Second Canticle',
+  'Homily on the Gospel',
+  'Scripture',
+];
 const END_OF_CHAPTER = 999;
 // The portion for February 24 in leap years; in other years it is read with
 // the one before it.
@@ -812,7 +820,20 @@ export async function withAdditionalReadings(
       const { default: common } =
         await import('../../../site/office/data/common_sermons.json');
       const sermon = forTheDay(sermons) || forTheDay(common, commonSermon);
-      if (sermon) result = [...result, sermonModule(sermon)];
+      if (sermon) {
+        // Not findLastIndex, which iPhones lack before iOS 15.4.
+        const place =
+          Math.max(
+            ...result.map(({ name }, index) =>
+              BEFORE_SERMON.includes(name) ? index + 1 : 0
+            )
+          ) || result.length;
+        result = [
+          ...result.slice(0, place),
+          sermonModule(sermon),
+          ...result.slice(place),
+        ];
+      }
     }
     if (wants('lives')) {
       const { default: lives } =
