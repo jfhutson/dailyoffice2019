@@ -1773,6 +1773,34 @@ describe('the Occasional Prayers in the e-book', () => {
     expect(links({})).toHaveLength(0);
   });
 
+  it('are linked from a rubric of its own before the Supplication’s ending', () => {
+    const ending = 'The Supplication may end here, or may conclude with';
+    const litany = {
+      ...FAMILY_MIDDAY,
+      modules: [
+        {
+          name: 'Great Litany',
+          lines: [
+            { line_type: 'heading', content: 'The Great Litany' },
+            { line_type: 'leader', content: 'Last collect' },
+            { line_type: 'rubric', content: ending },
+          ],
+        },
+      ],
+    };
+    const rubrics = (options) =>
+      [
+        ...parseXhtml(
+          officePage(monday, litany, 'en', options).xhtml
+        ).querySelectorAll('.rubric'),
+      ].map((node) => node.textContent);
+    expect(rubrics({ occasionalPrayers: true })).toEqual([
+      'The Officiant may add other prayers.',
+      ending,
+    ]);
+    expect(rubrics({})).toEqual([ending]);
+  });
+
   it('are set by section, with their numbers and authors', () => {
     const page = occasionalPrayersPage(sections);
     const doc = parseXhtml(page.xhtml);

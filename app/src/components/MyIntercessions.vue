@@ -1,4 +1,5 @@
 <template>
+  <OfficeRubric v-if="rubric" :line="rubric" />
   <section
     v-if="cycle"
     class="my-intercessions"
@@ -62,6 +63,7 @@
 */
 import { computed } from 'vue';
 
+import OfficeRubric from '@/components/OfficeRubric.vue';
 import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
 import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessions } from '@/helpers/intercessions';
@@ -74,6 +76,8 @@ const props = defineProps({
   date: { type: Date, default: null },
   // The office (a key from OFFICES): leaves out items chosen for other offices.
   office: { type: String, default: null },
+  // A rubric to set above them all (otherPrayersRubric).
+  rubric: { type: Object, default: null },
 });
 
 const day = computed(() => props.date || new Date());

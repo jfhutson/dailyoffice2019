@@ -188,6 +188,42 @@ describe('the link in the office', () => {
     expect(before + link + after).toBe(rubric);
   });
 
+  const litany = (...rubrics) => [
+    {
+      name: 'Great Litany',
+      lines: [
+        { line_type: 'heading', content: 'The Great Litany' },
+        { line_type: 'leader', content: 'Last collect' },
+        ...rubrics.map((content) => ({ line_type: 'rubric', content })),
+      ],
+    },
+  ];
+  const linkIn = (modules) => {
+    const wrapper = mountWith(OfficeLines, {
+      modules,
+      intercessionsDate: new Date(2026, 11, 21),
+    });
+    expect(links(wrapper).map((link) => link.text())).toHaveLength(1);
+    return wrapper.text();
+  };
+
+  it('has a rubric of its own when the Litany ends with the Supplication', () => {
+    const ending = 'The Supplication may end here, or may conclude with';
+    const text = linkIn(litany(ending));
+    const at = text.indexOf('The Officiant may add other prayers.');
+    expect(at).toBeGreaterThan(text.indexOf('Last collect'));
+    expect(at).toBeLessThan(text.indexOf(ending));
+    expect(linkIn(litany('La Súplica puede terminar aquí'))).toContain(
+      'El Oficiante puede agregar otras oraciones.'
+    );
+  });
+
+  it('has only the Litany’s own rubric at its other ending', () => {
+    const own =
+      'The Officiant may add other prayers, and may end the Litany, saying';
+    expect(linkIn(litany(own))).not.toContain('add other prayers.');
+  });
+
   it('is in no other rubric', () => {
     expect(linkedRubric('The Officiant and People pray together')).toBeNull();
     expect(

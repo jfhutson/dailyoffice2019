@@ -403,7 +403,7 @@ function headingOf(module) {
 const isIntercessions = (module) =>
   module?.name === INTERCESSIONS_MODULE ||
   INTERCESSION_HEADINGS.includes(headingOf(module));
-const isLitany = (module) =>
+export const isLitany = (module) =>
   module?.name === LITANY_MODULE || LITANY_HEADINGS.includes(headingOf(module));
 
 /**

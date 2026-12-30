@@ -55,7 +55,7 @@ import { readingFaceCss } from '@/helpers/ebookFonts';
 import { ACNA_CYCLE_PRAYER, acnaCycleFor } from '@/helpers/acnaCycle';
 import { dioceseCycleFor } from '@/helpers/dioceseCycles';
 import { dueOn, intercessionsPlace } from '@/helpers/intercessions';
-import { linkedRubric } from '@/helpers/occasionalPrayers';
+import { linkedRubric, otherPrayersRubric } from '@/helpers/occasionalPrayers';
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
 const XML_NS = 'http://www.w3.org/XML/1998/namespace';
@@ -950,10 +950,12 @@ export function appendLines(
   } = {}
 ) {
   const place =
-    cycles.length || myIntercessions.length
+    occasionalPrayers || cycles.length || myIntercessions.length
       ? intercessionsPlace(modules)
       : { module: -1, line: -1 };
   const appendIntercessions = () => {
+    const rubric = occasionalPrayers && otherPrayersRubric(modules, place);
+    if (rubric) body.append(rubricNode(doc, rubric.content, true));
     cycles.forEach((cycle) => appendCycle(doc, body, cycle));
     if (myIntercessions.length) {
       appendMyIntercessions(doc, body, myIntercessions);

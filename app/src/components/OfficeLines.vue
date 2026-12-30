@@ -11,6 +11,7 @@
           v-if="intercessionsFollow(moduleIndex, index)"
           :date="intercessionsDate"
           :office="intercessionsOffice"
+          :rubric="intercessionsRubric"
         />
         <OfficeHymn
           v-if="hymnFollows(moduleIndex, index)"
@@ -38,6 +39,7 @@
             v-if="intercessionsFollow(moduleIndex, index)"
             :date="intercessionsDate"
             :office="intercessionsOffice"
+            :rubric="intercessionsRubric"
           />
           <OfficeHymn
             v-if="hymnFollows(moduleIndex, index)"
@@ -49,6 +51,7 @@
           v-if="intercessionsFollow(moduleIndex, -1)"
           :date="intercessionsDate"
           :office="intercessionsOffice"
+          :rubric="intercessionsRubric"
         />
         <OfficeHymn
           v-if="hymnFollows(moduleIndex, -1)"
@@ -80,6 +83,7 @@ import { toast } from '@/ui/feedback';
 import { notifyOnce } from '@/helpers/errorReporting';
 import { displayState } from '@/helpers/displayPreferences';
 import { intercessionsPlace } from '@/helpers/intercessions';
+import { otherPrayersRubric } from '@/helpers/occasionalPrayers';
 import {
   keepRoomBesideInitials,
   officeDropCapLines,
@@ -152,6 +156,9 @@ const props = defineProps({
 const intercessionsWhere = computed(() => intercessionsPlace(props.modules));
 const intercessionsAt = computed(() => intercessionsWhere.value.module);
 const intercessionsLine = computed(() => intercessionsWhere.value.line);
+const intercessionsRubric = computed(() =>
+  otherPrayersRubric(props.modules, intercessionsWhere.value)
+);
 
 const moduleHeaded = (heading) =>
   props.modules.findIndex((module) => headingOf(module) === heading);

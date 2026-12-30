@@ -8,6 +8,7 @@
   few prayers more, In the Time of Pandemic, which are not in the Prayer Book:
   they have no number, and are left out here.
 */
+import { isLitany } from '@/helpers/intercessions';
 import { apiUrl } from '@/offline/urls';
 
 export const OCCASIONAL_PRAYERS_PATH = '/occasional-prayers';
@@ -46,6 +47,30 @@ export function linkedRubric(content) {
     }
   }
   return null;
+}
+
+/**
+ * The rubric to set at `place` (intercessionsPlace) among an office's modules
+ * when the Litany there ends with the Supplication, whose own rubrics say
+ * nothing of other prayers; otherwise null. Its words are from the Litany's
+ * other ending: "The Officiant may add other prayers, and may end the Litany".
+ */
+export function otherPrayersRubric(modules, place) {
+  const module = modules?.[place.module];
+  if (!module || !isLitany(module)) return null;
+  const lines = module.lines || [];
+  if (lines.some((l) => l.line_type === 'rubric' && linkedRubric(l.content))) {
+    return null;
+  }
+  const spanish = lines.some((l) =>
+    /^La (Súplica|Gran Letanía)/.test(String(l.content).trim())
+  );
+  return {
+    line_type: 'rubric',
+    content: spanish
+      ? 'El Oficiante puede agregar otras oraciones.'
+      : 'The Officiant may add other prayers.',
+  };
 }
 
 /** The sections of the Occasional Prayers, from the grouped collects. */
