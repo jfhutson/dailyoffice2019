@@ -1,4 +1,8 @@
-<!-- The words of a line, with the numbers of the notes on its phrases. -->
+<!--
+  The words of a line, with the numbers of the notes on its phrases. The
+  numbers are drawn by the style, to keep them out of the words that the audio
+  player follows.
+-->
 <template>
   <template v-for="piece in pieces" :key="piece.phrase?.id || 'end'"
     >{{ piece.words
@@ -10,12 +14,10 @@
         class="phrase-mark"
         :aria-label="`Note ${piece.phrase.number}: ${piece.phrase.words}`"
         :aria-expanded="open.has(piece.phrase.id) ? 'true' : 'false'"
+        :data-number="piece.phrase.number"
         @click="$emit('toggle', piece.phrase.id)"
-      >
-        {{ piece.phrase.number }}
-      </button></span
-    ></template
-  >
+      ></button></span
+  ></template>
 </template>
 
 <script setup>
@@ -62,6 +64,10 @@ const pieces = computed(() => {
   vertical-align: 0.6em;
   /* So that the number does not push the lines apart */
   margin-block: -0.5em;
+}
+
+.phrase-mark::after {
+  content: attr(data-number);
 }
 
 /* A larger target for touch around the small number */

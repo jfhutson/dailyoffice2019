@@ -181,7 +181,9 @@ describe('notes in the office', () => {
     });
     await nextTick();
     const number = wrapper.get('#note-confession-1');
-    expect(number.element.closest('p').textContent).toContain(
+    // The number is not among the words, which the audio player follows.
+    expect(number.attributes('data-number')).toBe('1');
+    expect(number.element.closest('p').textContent).toBe(
       'Almighty and most merciful Father,'
     );
     expect(wrapper.find('.phrase-note__body').exists()).toBe(false);
