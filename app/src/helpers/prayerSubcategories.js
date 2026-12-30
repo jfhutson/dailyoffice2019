@@ -201,15 +201,13 @@ const SUBCATEGORIES = {
       'For Those in Doubt',
       'For Those in Perplexity',
     ],
-    'The Desire for a Child': [
+    'Pregnancy and Childbirth': [
       'For a Woman Longing for a Child',
       'For the Gift of a Child',
       'For a Husband and Wife Who Desire Children',
       'That a Woman May Be a Mother',
       'When Hope of a Child Is Failing',
       'For a Child Beyond Hope',
-    ],
-    'Pregnancy and Childbirth': [
       'For a Woman with Child',
       'For a Woman in Childbirth',
       'After a Miscarriage',
@@ -250,11 +248,12 @@ const SUBCATEGORIES = {
       'For a Husband and Wife Who Must Live Apart',
       'For a Husband and Wife Who Are at Odds',
     ],
-    'The Desire for a Child': [
+    'Pregnancy and Childbirth': [
       'For a Couple Desiring Children',
       'When Longing for a Child',
       'To Be a Joyful Mother of Children',
       'A Prayer When Childless',
+      'A Woman’s Prayer When with Child',
     ],
     'Parents and Children': [
       66, // For the Care of Children
@@ -262,7 +261,6 @@ const SUBCATEGORIES = {
       68, // For a Child, or for a Birthday
       'For Fathers and Mothers',
       'For My Father and Mother',
-      'A Woman’s Prayer When with Child',
       'For a Newborn Child',
       'At the Adoption of a Child',
       'For a Child Leaving Home for School',
