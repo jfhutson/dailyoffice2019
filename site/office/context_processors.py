@@ -141,13 +141,13 @@ settings_dict = [
             },
         ],
     },
-    # The 1979 Daily Office Lectionary and other alternatives, office by office
-    # (office/migrations/0040_lectionary_1979.py; the app shows the last four
+    # The 1979 Daily Office Lectionary and other alternatives
+    # (office/migrations/0040_lectionary_1979.py to 0044_one_office_lectionary.py; the app shows the rest
     # only when Alternative Lectionaries is on).
     {
         "title": "Alternative Lectionaries",
         "name": "alternative_lectionaries",
-        "help_text": "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning, Midday and Evening Prayer, each on its own, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC).",
+        "help_text": "Use the lectionary of the 2019 Book of Common Prayer at every office, or choose another lectionary for Morning and Evening Prayer, such as the two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), and the readings and psalms for Midday Prayer.",
         "options": [
             {
                 "value": "off",
@@ -161,14 +161,14 @@ settings_dict = [
                 "hide": [],
                 "show": [],
                 "heading": "On",
-                "text": "Choose the lectionary for each office below",
+                "text": "Choose the lectionaries below",
             },
         ],
     },
     {
-        "title": "Morning Prayer Lectionary",
-        "name": "morning_prayer_lectionary",
-        "help_text": "The psalms and readings at Morning Prayer.",
+        "title": "Morning & Evening Prayer Lectionary",
+        "name": "morning_evening_prayer_lectionary",
+        "help_text": "The psalms and readings at Morning and Evening Prayer. Every lectionary but the 2019 brings its own psalms, in place of the Psalter Cycle above.",
         "options": [
             {
                 "value": "2019",
@@ -190,6 +190,27 @@ settings_dict = [
                 "show": [],
                 "heading": "1979 Lectionary, Three Readings",
                 "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
+            },
+            {
+                "value": "rec-2005",
+                "hide": [],
+                "show": [],
+                "heading": "Reformed Episcopal Church (2005)",
+                "text": "The psalms and lessons for the Christian Year of the Reformed Episcopal Church’s Book of Common Prayer (2005), each day of the church year",
+            },
+            {
+                "value": "1945",
+                "hide": [],
+                "show": [],
+                "heading": "1928 Prayer Book (TEC), 1945 Lectionary",
+                "text": "The psalms and lessons for the Christian Year authorized in 1943 for the 1928 Book of Common Prayer (TEC) and printed in it from 1945",
+            },
+            {
+                "value": "1928",
+                "hide": [],
+                "show": [],
+                "heading": "1928 Prayer Book (TEC), Original Table",
+                "text": "The original Table of Lessons of the 1928 Book of Common Prayer (TEC), used until 1944, with its Proper Psalms and Psalms for the Sundays, and the 30-day Psalter on other days",
             },
         ],
     },
@@ -206,60 +227,46 @@ settings_dict = [
                 "text": "One of the short passages of Scripture printed in Midday Prayer in the 2019 Book of Common Prayer",
             },
             {
+                "value": "aelfric-week",
+                "hide": [],
+                "show": [],
+                "heading": "Saint Aelfric Customary, by the Week",
+                "text": 'The three printed passages, divided across the week as in the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>',
+            },
+            {
+                "value": "aelfric-supplement",
+                "hide": [],
+                "show": [],
+                "heading": "Saint Aelfric Customary Supplemental Lectionary",
+                "text": 'A reading for each day from the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>, read beside the 2019 lectionary',
+            },
+            {
                 "value": "1979-supplement",
                 "hide": [],
                 "show": [],
                 "heading": "Midday Supplement to the 1979 Lectionary",
-                "text": "Readings, Monday to Saturday, of every part of the Bible and the Apocrypha that the 1979 Daily Office Lectionary leaves out, so that, read beside it at Morning and Evening Prayer, you read the entire Bible in two years. Sundays, and the few days without a supplementary reading, keep the usual passage.",
+                "text": '<a href="/midday-supplement-1979">Readings</a> that complete the Bible beside the 1979 lectionary',
             },
         ],
     },
     {
-        "title": "Evening Prayer Lectionary",
-        "name": "evening_prayer_lectionary",
-        "help_text": "The psalms and readings at Evening Prayer.",
+        "title": "Midday Prayer Psalms",
+        "name": "midday_prayer_psalms",
+        "help_text": "The psalms at Midday Prayer.",
         "options": [
             {
                 "value": "2019",
                 "hide": [],
                 "show": [],
-                "heading": "2019 Lectionary",
-                "text": "The psalms and readings of the 2019 Book of Common Prayer, by the Psalter Cycle and Reading Cycle above",
+                "heading": "2019 Prayer Book",
+                "text": "Psalms 119:105-112, 121, 124 and 126 every day, as printed in Midday Prayer",
             },
             {
-                "value": "1979-2",
+                "value": "aelfric",
                 "hide": [],
                 "show": [],
-                "heading": "1979 Lectionary, Two Readings",
-                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), with two of the day’s three readings, as its rubric directs when both Morning and Evening Prayer are said",
-            },
-            {
-                "value": "1979-3",
-                "hide": [],
-                "show": [],
-                "heading": "1979 Lectionary, Three Readings",
-                "text": "The two-year Daily Office Lectionary of the 1979 Book of Common Prayer (TEC), with all three of the day’s readings, for when only one of Morning and Evening Prayer is said",
-            },
-        ],
-    },
-    {
-        "title": "Psalms with the 1979 Lectionary",
-        "name": "lectionary_1979_psalms",
-        "help_text": "The psalms at an office that uses the 1979 lectionary.",
-        "options": [
-            {
-                "value": "1979",
-                "hide": [],
-                "show": [],
-                "heading": "1979 Psalms",
-                "text": "The psalms the 1979 lectionary appoints for the day",
-            },
-            {
-                "value": "cycle",
-                "hide": [],
-                "show": [],
-                "heading": "Psalter Cycle",
-                "text": "The psalms of the 60- or 30-day Psalter Cycle above",
+                "heading": "Saint Aelfric Customary",
+                "text": 'A two-week cycle by season, from the <a href="https://saint-aelfric-customary.org/customary-midday-prayer/" target="_blank" rel="noopener noreferrer">Saint Aelfric Customary</a>',
             },
         ],
     },

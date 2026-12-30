@@ -1,5 +1,9 @@
 <template>
-  <div class="setting-row" :class="{ 'is-open': open }">
+  <div
+    class="setting-row"
+    :class="{ 'is-open': open }"
+    @click="followInternalLink"
+  >
     <button
       :id="`${baseId}-toggle`"
       type="button"
@@ -116,6 +120,7 @@
 
 <script setup>
 import { computed, useId } from 'vue';
+import { useRouter } from 'vue-router';
 
 /*
   One setting on the Settings page. Closed, it shows the title and the
@@ -134,6 +139,20 @@ const props = defineProps({
 defineEmits(['update:open', 'change']);
 
 const baseId = `setting-${useId()}`;
+const router = useRouter();
+
+/*
+  A link in a description to a page of this app ("/midday-supplement-1979")
+  opens in the app, so it keeps the site's base path and the reader's place.
+*/
+function followInternalLink(event) {
+  const link = event.target.closest?.('a[href^="/"]');
+  if (!link || link.target === '_blank' || event.metaKey || event.ctrlKey) {
+    return;
+  }
+  event.preventDefault();
+  router.push(link.getAttribute('href'));
+}
 
 const currentLabel = computed(() => {
   const match = (props.setting.options || []).find(

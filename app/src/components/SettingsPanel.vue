@@ -17,7 +17,7 @@
           v-for="setting in group.settings"
           :key="setting.uuid || setting.name"
           :setting="setting"
-          :value="getActiveSettingValue(setting)"
+          :value="shownSettingValue(setting)"
           :open="isOpen(setting)"
           :saved="savedSettingName === setting.name"
           :offline="offlineEditing"
@@ -37,6 +37,8 @@ import {
   createNormalizedApiSetting,
   isSettingShown,
   matchesSettingSearch,
+  shownValue,
+  withShownOptions,
 } from '@/helpers/settingsUiMetadata';
 import { toast } from '@/ui/feedback';
 import { DynamicStorage } from '@/helpers/storage';
@@ -109,11 +111,13 @@ export default {
       );
     },
     filteredSettings() {
-      return this.normalizedSettings.filter(
-        (setting) =>
-          isSettingShown(setting, this.activeValues) &&
-          matchesSettingSearch(setting, this.searchQuery)
-      );
+      return this.normalizedSettings
+        .map((setting) => withShownOptions(setting, this.activeValues))
+        .filter(
+          (setting) =>
+            isSettingShown(setting, this.activeValues) &&
+            matchesSettingSearch(setting, this.searchQuery)
+        );
     },
     // Settings grouped by category, in the order the Settings page shows
     // them. Core (setting_type 1) settings lead within each group, then the
@@ -244,6 +248,13 @@ export default {
         return storeValue;
       }
       return setting.active;
+    },
+    shownSettingValue(setting) {
+      return shownValue(
+        setting,
+        this.getActiveSettingValue(setting),
+        this.activeValues
+      );
     },
     setActiveSettingValue(settingName, value) {
       this.localActiveSettingValues = {

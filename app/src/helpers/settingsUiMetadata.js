@@ -93,25 +93,36 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
       'whole bible',
     ],
   },
-  morning_prayer_lectionary: {
+  morning_evening_prayer_lectionary: {
     category: 'Readings',
     priority: 37,
-    keywords: ['lectionary', '1979', 'three readings', 'two readings'],
+    keywords: [
+      'lectionary',
+      '1979',
+      '1928',
+      '1945',
+      'reformed episcopal',
+      'psalms',
+      'three readings',
+      'two readings',
+    ],
   },
   midday_prayer_lectionary: {
     category: 'Readings',
     priority: 38,
     keywords: ['lectionary', '1979', 'noonday', 'supplement', 'whole bible'],
   },
-  evening_prayer_lectionary: {
+  midday_prayer_psalms: {
     category: 'Readings',
-    priority: 39,
-    keywords: ['lectionary', '1979', 'three readings', 'two readings'],
-  },
-  lectionary_1979_psalms: {
-    category: 'Readings',
-    priority: 40,
-    keywords: ['psalms', '1979', 'psalter'],
+    priority: 38.5,
+    keywords: [
+      'psalms',
+      'noonday',
+      'aelfric',
+      'customary',
+      'psalm 119',
+      'ascent',
+    ],
   },
   reading_audio: {
     category: 'Audio',
@@ -344,28 +355,56 @@ export function slugifyLabel(value) {
 }
 
 /*
-  Settings that only matter after another choice: the lectionary for each
-  office waits for Alternative Lectionaries, and the 1979 psalms for an office
-  that reads the 1979 lectionary. Given the reader's values, each says whether
-  it is shown.
+  Settings that only matter after another choice: the other lectionaries and
+  the Midday psalms wait for Alternative Lectionaries. Given the reader's
+  values, each says whether it is shown.
 */
-const usesLectionary1979 = (values) =>
-  ['morning_prayer_lectionary', 'evening_prayer_lectionary'].some((name) =>
-    String(values[name] || '').startsWith('1979')
-  );
+const usesAlternatives = (values) => values.alternative_lectionaries === 'on';
 
 const SETTING_CONDITIONS = {
-  morning_prayer_lectionary: (values) =>
-    values.alternative_lectionaries === 'on',
-  midday_prayer_lectionary: (values) =>
-    values.alternative_lectionaries === 'on',
-  evening_prayer_lectionary: (values) =>
-    values.alternative_lectionaries === 'on',
-  lectionary_1979_psalms: (values) =>
-    values.alternative_lectionaries === 'on' && usesLectionary1979(values),
+  morning_evening_prayer_lectionary: usesAlternatives,
+  midday_prayer_lectionary: usesAlternatives,
+  midday_prayer_psalms: usesAlternatives,
 };
 
 export function isSettingShown(setting, values = {}) {
   const condition = SETTING_CONDITIONS[setting.name];
   return !condition || condition(values || {});
+}
+
+/*
+  Choices that only matter beside another choice: each supplementary Midday
+  lectionary completes one Morning and Evening Prayer lectionary (the server
+  reads it only beside that one: office/midday_readings.py).
+*/
+const OPTION_CONDITIONS = {
+  midday_prayer_lectionary: {
+    'aelfric-supplement': (values) =>
+      (values.morning_evening_prayer_lectionary || '2019') === '2019',
+    '1979-supplement': (values) =>
+      ['1979-2', '1979-3'].includes(values.morning_evening_prayer_lectionary),
+  },
+};
+
+function isOptionShown(settingName, optionValue, values) {
+  const condition = OPTION_CONDITIONS[settingName]?.[optionValue];
+  return !condition || condition(values || {});
+}
+
+// The setting with only the choices that matter, given the reader's values.
+export function withShownOptions(setting, values = {}) {
+  if (!OPTION_CONDITIONS[setting.name]) return setting;
+  return {
+    ...setting,
+    options: (setting.options || []).filter((option) =>
+      isOptionShown(setting.name, option.value, values)
+    ),
+  };
+}
+
+// The choice in effect: the default while the one saved doesn't matter.
+export function shownValue(setting, value, values = {}) {
+  return isOptionShown(setting.name, value, values)
+    ? value
+    : setting.options?.[0]?.value;
 }
