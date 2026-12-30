@@ -38,6 +38,7 @@ This project is a full-stack application divided into a modern Vue frontend and 
    - **Liturgical text** (`src/styles/book.css`): wrap prayers, readings, and psalms in `.book`. It follows the 2019 BCP: small-caps titles and citations, semibold congregational text, smaller italic rubrics. Keep changes here minimal and faithful to the printed book.
    - **Component styles** go in `<style scoped>` using tokens. Typography is Adobe Caslon Pro throughout; labels use small caps (`font-variant-caps: all-small-caps`) rather than bold or uppercase.
    - **Display preferences** (theme, text size, reading typeface, audio) live in `src/helpers/displayPreferences.js`. App-wide sheets (menu, display, share, email, feedback) open via `openPanel()` from `src/helpers/panels.js`.
+   - **Initials** (the large letters that open psalms, canticles, readings and prayers): read "Initials" in `app/README.md` before changing them.
 3. **Responsiveness**: Design for 320px phones up to wide desktops. Check every change at phone, tablet, and desktop widths, and respect safe-area insets.
 4. **Offline**: API reads go through `src/offline/` (an axios adapter stores them for offline use; see `src/offline/index.js`). Build office and readings URLs with `src/offline/urls.js` so pages find what the sync engine downloaded, and handle `error.isOffline` with `OfflineMiss` or a clear message.
 5. **State Management**: Adhere to the existing Vuex store structure. Do not mutate state directly outside of actions/mutations.

@@ -10,9 +10,12 @@
         <h1 class="page-title">
           {{ psalm ? `Psalm ${psalm.number}` : 'Psalm' }}
         </h1>
-        <p v-if="psalm && psalm.latin_title" class="page-lede">
-          {{ psalm.latin_title }}
-        </p>
+        <PaintedTitle
+          v-if="psalm && psalm.latin_title && !besideInitial"
+          :picture="String(psalm.number)"
+          :title="psalm.latin_title"
+          title-class="page-lede"
+        />
       </div>
 
       <Loading v-if="loading" />
@@ -165,21 +168,40 @@
       </div>
 
       <!-- The psalm, set like the printed book -->
-      <div id="main" class="book psalm-text">
-        <div v-if="!traditional">
+      <div id="main" ref="psalmText" class="book psalm-text">
+        <!-- A painted initial opens the text, which stands beside it (except
+             when pointed for chant). -->
+        <div v-if="besideInitial" class="beside-initial">
+          <PaintedTitle
+            :picture="String(psalm.number)"
+            :title="psalm.latin_title"
+            title-class="page-lede"
+          />
+        </div>
+        <div v-if="!traditional" :class="{ 'beside-initial': besideInitial }">
           <span v-for="verse in psalm.verses" :key="verse.number">
-            <h4
+            <PsalmSection
               v-if="verse.section_heading && verse.first_half"
-              class="psalm-section"
-            >
-              {{ verse.section_heading }}
-            </h4>
+              :letter="verse.section_heading"
+              :section="sectionTitle(verse)"
+            />
             <span
               v-if="verse.first_half"
               :ref="(el) => setVerseRef(verse.number, el)"
             >
-              <p class="hangingIndent extra-space-before">
-                <sup v-if="!(showChant && verse.chant)">{{ verse.number }}</sup>
+              <PrayerInitial
+                v-if="openings[verse.number]?.initial"
+                :line="openings[verse.number]"
+              />
+              <p
+                class="hangingIndent extra-space-before"
+                v-bind="woodcut(verse)"
+              >
+                <sup
+                  v-if="!(showChant && verse.chant)"
+                  :class="{ 'drop-cap-number': openings[verse.number] }"
+                  >{{ verse.number }}</sup
+                >
                 <sup v-else
                   ><button
                     type="button"
@@ -208,17 +230,26 @@
             </span>
           </span>
         </div>
-        <div v-if="traditional">
+        <div v-if="traditional" :class="{ 'beside-initial': besideInitial }">
           <span v-for="verse in psalm.verses" :key="verse.number">
-            <h4
+            <PsalmSection
               v-if="verse.section_heading && verse.first_half_tle"
-              class="psalm-section"
-            >
-              {{ verse.section_heading }}
-            </h4>
+              :letter="verse.section_heading"
+              :section="sectionTitle(verse)"
+            />
             <span v-if="verse.first_half_tle">
-              <p class="hangingIndent extra-space-before">
-                <sup>{{ verse.number }}</sup> {{ verse.first_half_tle }} *
+              <PrayerInitial
+                v-if="openings[verse.number]?.initial"
+                :line="openings[verse.number]"
+              />
+              <p
+                class="hangingIndent extra-space-before"
+                v-bind="woodcut(verse)"
+              >
+                <sup :class="{ 'drop-cap-number': openings[verse.number] }">{{
+                  verse.number
+                }}</sup>
+                {{ verse.first_half_tle }} *
               </p>
               <p class="indent">
                 {{ verse.second_half_tle }}
@@ -266,12 +297,28 @@ import ChantPlayer from '@/components/ChantPlayer.vue';
 import ChantScore from '@/components/ChantScore.vue';
 import ChantText from '@/components/ChantText.vue';
 import Loading from '@/components/Loading.vue';
+import PaintedTitle from '@/components/PaintedTitle.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
+import PrayerInitial from '@/components/PrayerInitial.vue';
+import PsalmSection from '@/components/PsalmSection.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
+import { keepRoomBesideInitials } from '@/helpers/dropCap';
+import { paintedLetter } from '@/helpers/paintedLetters';
+import { engravedPsalm } from '@/helpers/engravedInitials';
+import { paintedInitial, psalmSection } from '@/helpers/paintedInitials';
 import { DynamicStorage } from '@/helpers/storage';
 
 export default {
-  components: { ChantPlayer, ChantScore, ChantText, Loading, PointingEditor },
+  components: {
+    ChantPlayer,
+    ChantScore,
+    ChantText,
+    Loading,
+    PaintedTitle,
+    PointingEditor,
+    PrayerInitial,
+    PsalmSection,
+  },
   data() {
     return {
       display: displayState,
@@ -321,11 +368,41 @@ export default {
     this.loading = false;
   },
   computed: {
+    painted() {
+      const { number, latin_title: title } = this.psalm || {};
+      return Boolean(paintedInitial(number, title));
+    },
+    besideInitial() {
+      return this.display.dropCaps && this.painted && !this.showChant;
+    },
     hasChant() {
       return Boolean(this.psalm?.verses?.some((verse) => verse.chant));
     },
     showChant() {
       return this.display.chantMode && this.hasChant && !this.traditional;
+    },
+    // With initials on, the psalm opens with one at its first verse, and so
+    // does each section of Psalm 119: an engraving, if it has one (`initial`),
+    // or a woodcut. A verse whose number is the chant player's "play from
+    // here" button has none.
+    openings() {
+      const openings = {};
+      // A painted initial is the psalm's only one.
+      if (!this.display.dropCaps || this.painted) return openings;
+      const { number, verses = [] } = this.psalm || {};
+      let first = true;
+      for (const verse of verses) {
+        const text = this.traditional ? verse.first_half_tle : verse.first_half;
+        const section = verse.section_heading;
+        if (!text || !(first || section)) continue;
+        first = false;
+        if (this.showChant && verse.chant) continue;
+        openings[verse.number] = {
+          initial: engravedPsalm({ number, section, text }),
+          indented: 'hangingIndent',
+        };
+      }
+      return openings;
     },
     chantVerseNumbers() {
       return (this.psalm?.verses || [])
@@ -345,8 +422,49 @@ export default {
       if (!shown) this.chantPosition = null;
     },
   },
+  // The verses beside the initial make room for it, as in the Offices
+  // (helpers/dropCap.js): when the first verse is shorter than the initial,
+  // the next one starts beside it. The psalm's text is drawn once it loads.
+  mounted() {
+    this.keepRoom();
+  },
+  updated() {
+    this.$nextTick(() => this.keepRoom());
+  },
+  beforeUnmount() {
+    this.initials?.stop();
+  },
   methods: {
     setChantMode,
+    keepRoom() {
+      const text = this.$refs.psalmText;
+      if (text && text === this.initialsFor) {
+        this.initials.arrange();
+        return;
+      }
+      this.initials?.stop();
+      this.initials = text ? keepRoomBesideInitials(text) : null;
+      this.initialsFor = text || null;
+    },
+    // The class and, in color, the painted letter of a verse that opens so.
+    woodcut(verse) {
+      const opening = this.openings[verse.number];
+      if (!opening || opening.initial) return null;
+      const letter = paintedLetter(
+        this.traditional ? verse.first_half_tle : verse.first_half
+      );
+      return {
+        class: ['drop-cap', 'drop-cap--woodcut', letter?.class],
+        style: letter?.style,
+      };
+    },
+    // The first section's title is the psalm's own, at the top of the page.
+    sectionTitle(verse) {
+      if (!this.display.dropCaps || !this.painted || verse.number === 1) {
+        return null;
+      }
+      return psalmSection(verse.section_heading);
+    },
     setVerseRef(number, el) {
       if (el) this.verseRefs[number] = el;
       else delete this.verseRefs[number];

@@ -1372,13 +1372,23 @@ async function onOpen() {
     resizeObserver = new window.ResizeObserver(queueRelayout);
     resizeObserver.observe(stage.value);
   }
-  // Content can change while open (e.g. a reading's length toggle).
+  // Content can change while open (e.g. a reading's length toggle), and lines
+  // move to make room for an initial, by their style (helpers/dropCap.js). The
+  // strip's own style changes with every page turned.
   if (typeof window.MutationObserver !== 'undefined' && flow.value) {
-    contentObserver = new window.MutationObserver(queueRelayout);
+    contentObserver = new window.MutationObserver((changes) => {
+      if (
+        changes.some((c) => c.type !== 'attributes' || c.target !== flow.value)
+      ) {
+        queueRelayout();
+      }
+    });
     contentObserver.observe(flow.value, {
       childList: true,
       subtree: true,
       characterData: true,
+      attributes: true,
+      attributeFilter: ['style'],
     });
   }
 }
@@ -1676,10 +1686,11 @@ onBeforeUnmount(() => {
 
 /* Office lines are each wrapped in a div, so keep the wrapper of a heading
    with the line that follows too. */
-.reader__flow :deep(div:has(> :is(h2, h3, h4):last-child)) {
+.reader__flow :deep(div:has(> :is(h2, h3, h4, .painted-title):last-child)) {
   break-after: avoid;
 }
 
+.reader__flow :deep(.painted-title),
 .reader__flow :deep(.row),
 .reader__flow :deep(h5),
 .reader__flow :deep(img),
@@ -2078,5 +2089,91 @@ onBeforeUnmount(() => {
 html.has-reader,
 html.has-reader body {
   overflow: hidden;
+}
+
+/* A prayer stays on one page with its letter's picture (PrayerInitial.vue) and
+   the heading and rubric above it, and so does a psalm in black and white.
+   Each of these lines begins with a block that takes no room but can't be
+   parted: when it doesn't fit at the foot of a page, they all start the next
+   one. It is as tall as the letter and what stands above that. */
+.reader__flow div:has(> .prayer-initial)::before,
+.reader__flow
+  div:has(> :is(h2, h3, h4, .rubric, .psalm-section-head)):has(
+    + div > .prayer-initial
+  )::before,
+.reader__flow
+  div:has(> :is(h2, h3, h4)):has(+ div + div > .prayer-initial)::before {
+  --room: calc(min(var(--letter), var(--most) + 0.7em) + var(--above));
+  content: '';
+  display: block;
+  height: min(var(--room), var(--page-h));
+  margin-bottom: calc(-1 * min(var(--room), var(--page-h)));
+  break-inside: avoid;
+  break-after: avoid;
+  contain: var(--contain);
+}
+
+.reader__flow {
+  /* Chrome would part the block all the same on a page too short for it, and
+     lose the letter. */
+  --contain: size;
+  --letter: min(10.2em, 48vw);
+  --tall-letter: min(18.4em, 87vw);
+  --above: 0em;
+  /* A letter leaves room on a short page for what stands above it. */
+  --most: max(2.8em, var(--page-h) - 11em);
+}
+
+.reader__flow .prayer-initial__picture {
+  max-height: var(--most);
+}
+
+.reader__flow div:has(> .prayer-initial--tall),
+.reader__flow div:has(+ div > .prayer-initial--tall),
+.reader__flow div:has(+ div + div > .prayer-initial--tall) {
+  --letter: var(--tall-letter);
+}
+
+.reader__flow div:has(> .rubric):has(+ div > .prayer-initial) {
+  --above: 3.2em;
+}
+
+.reader__flow div:has(> :is(h2, h3, h4)):has(+ div > .prayer-initial) {
+  --above: 5.4em;
+}
+
+.reader__flow div:has(> :is(h2, h3, h4)):has(+ div + div > .prayer-initial) {
+  --above: 10em;
+}
+
+/* In black and white the tallest letters are not as tall. A psalm's stands below
+   its number and its Latin title, and those below the name of the whole section:
+   on a small page, all of them only fit if they claim no more than they need. */
+:root[data-initials='black'] .reader__flow {
+  --letter: min(9.2em, 43vw);
+  --tall-letter: min(12.5em, 59vw);
+}
+
+.reader__flow
+  div:has(> :is(h4, .psalm-section-head)):has(
+    + div > .prayer-initial--engraved
+  ) {
+  --above: calc(1em + 2rem);
+}
+
+.reader__flow div:has(> h4):has(+ div + div > .prayer-initial--engraved) {
+  --above: 6em;
+}
+
+.reader__flow
+  div:has(> h2):has(+ div > h4):has(+ div + div > .prayer-initial--engraved) {
+  --above: 7em;
+}
+
+/* Firefox never parts the block, but would leave a contained one behind. */
+@supports (-moz-appearance: none) {
+  .reader__flow {
+    --contain: none;
+  }
 }
 </style>

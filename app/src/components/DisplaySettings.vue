@@ -104,6 +104,8 @@
       />
     </section>
 
+    <InitialsSettings />
+
     <section v-if="showAudio" class="display-row display-row--inline">
       <div class="display-row__copy">
         <h3 class="display-row__label">Audio player</h3>
@@ -123,6 +125,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import InitialsSettings from '@/components/InitialsSettings.vue';
 import TextSizeControl from '@/components/TextSizeControl.vue';
 import {
   DEFAULT_FONT_SIZE,
