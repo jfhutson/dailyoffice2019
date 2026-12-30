@@ -519,10 +519,10 @@
 }
 
 /* Beside a scene that rises above its letter, the text starts lower: the top of
-   the first line's capitals, 0.45em down that line, meets the letter's. */
+   the first line's capitals, 0.17em down that line, meets the letter's. */
 :is(#main, .book) .prayer-initial-drop {
   display: block;
-  height: calc(var(--top) * var(--size) * min(6.8em, 32vw) - 0.45em);
+  height: calc(var(--top) * var(--size) * min(6.8em, 32vw) - 0.17em);
 }
 
 /* Engravings are ink on clear paper: light ink, on a dark page. */
