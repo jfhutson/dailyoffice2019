@@ -12,6 +12,7 @@
         </h1>
         <p v-if="psalm && psalm.latin_title" class="page-lede">
           {{ psalm.latin_title }}
+          <PsalmArgumentum v-if="argumentum" :argumentum="argumentum" />
         </p>
       </div>
 
@@ -269,8 +270,10 @@ import ChantScore from '@/components/ChantScore.vue';
 import ChantText from '@/components/ChantText.vue';
 import Loading from '@/components/Loading.vue';
 import PointingEditor from '@/components/PointingEditor.vue';
+import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
 import PsalmCycles from '@/components/PsalmCycles.vue';
 import { displayState, setChantMode } from '@/helpers/displayPreferences';
+import { argumentumFor } from '@/helpers/psalmArgumenta';
 import { DynamicStorage } from '@/helpers/storage';
 
 export default {
@@ -280,6 +283,7 @@ export default {
     ChantText,
     Loading,
     PointingEditor,
+    PsalmArgumentum,
     PsalmCycles,
   },
   data() {
@@ -331,6 +335,9 @@ export default {
     this.loading = false;
   },
   computed: {
+    argumentum() {
+      return this.psalm ? argumentumFor(this.psalm.number) : null;
+    },
     hasChant() {
       return Boolean(this.psalm?.verses?.some((verse) => verse.chant));
     },

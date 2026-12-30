@@ -153,6 +153,7 @@
 import DisplaySettings from '@/components/DisplaySettings.vue';
 import Loading from '@/components/Loading.vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
+import { DEVICE_SETTINGS } from '@/helpers/deviceSettings';
 import { resetDisplayPreferences } from '@/helpers/displayPreferences';
 import { openPanel } from '@/helpers/panels';
 import {
@@ -258,7 +259,7 @@ export default {
     // While searching, the other tabs that also have matches.
     otherTabMatches() {
       const countFor = (site) =>
-        (this.availableSettings || [])
+        [...(this.availableSettings || []), ...DEVICE_SETTINGS]
           .filter((setting) => setting.site_name === site)
           .map((setting) => createNormalizedApiSetting(setting, () => {}))
           .filter((setting) => matchesSettingSearch(setting, this.searchQuery))
@@ -378,6 +379,11 @@ export default {
           }
         });
       await this.$store.dispatch('saveSettings', updated);
+      for (const setting of DEVICE_SETTINGS) {
+        if (setting.site_name === site) {
+          await setting.save(setting.options[0].value);
+        }
+      }
       this.panelVersion += 1;
       toast.success(`${site} settings restored to their defaults.`);
     },

@@ -82,6 +82,37 @@
   padding: 0.5rem 0;
 }
 
+/* A psalm's incipit with its argumentum: "Beatus vir | That Christ is..." */
+:is(#main, .book) .psalm-incipit {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0;
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+
+:is(#main, .book) .psalm-incipit h4.subheading {
+  display: inline;
+  font-size: 1em;
+}
+
+:is(#main, .book) .psalm-incipit .argumentum {
+  font-size: 0.86em;
+}
+
+/* The link to its source keeps the color of the text around it. */
+:is(#main, .book) .argumentum a,
+.argumentum a {
+  color: inherit;
+}
+
+/* Upright, like the rubrics, when those are red: in the offices, and beside
+   the title on a psalm's own page, which is outside the book text. */
+:root:is([data-rubrics='red'], [data-reading-font='blackletter'])
+  .argumentum
+  em {
+  font-style: normal;
+}
+
 /* The letters heading the sections of Psalm 119 (Aleph, Beth, ...) */
 :is(#main, .book) h4.psalm-section {
   margin: 1.4em 0 0;
