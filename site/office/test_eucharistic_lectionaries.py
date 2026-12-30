@@ -205,7 +205,13 @@ class MorningPrayerTests(SimpleTestCase):
             self.assertIn(len(lessons), (2, 3), date)
 
     def office(self, primary, *saints, **settings):
-        date = SimpleNamespace(date=D(2027, 6, 1), primary=primary, all=[primary, *saints], mass_readings=["2019"])
+        date = SimpleNamespace(
+            date=D(2027, 6, 1),
+            primary=primary,
+            all=[primary, *saints],
+            mass_readings=["2019"],
+            year=SimpleNamespace(mass_year="B"),
+        )
         settings = {**SETTINGS, "reading_length": "full", "reading_cycle": "1", "bible_translation": "esv", **settings}
         settings |= {"lectionary": "mass-readings", "psalter": "60"}
         return SimpleNamespace(settings=settings, date=date)
@@ -219,7 +225,7 @@ class MorningPrayerTests(SimpleTestCase):
         with (
             patch("office.api.views.index.get_psalms", side_effect=lambda psalms, **kwargs: [psalms]),
             patch.object(module, "heading", return_value=""),
-            patch.object(ReadingModule, "passage_lines", side_effect=lambda passage, scripture: passage),
+            patch.object(ReadingModule, "passage_lines", side_effect=lambda passage, scripture, source: passage),
             patch.object(eucharist, "with_scriptures", side_effect=lambda lessons: lessons),
         ):
             self.assertEqual(module.get_psalm_lines()[-1], "124")

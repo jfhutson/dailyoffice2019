@@ -19,7 +19,7 @@
       >
       <span v-else class="reading__source">({{ source.label }})</span>
     </h4>
-    <p v-if="from" class="reading__from">{{ from }}</p>
+    <p v-if="current.source" class="reading__from">{{ current.source }}</p>
     <div
       v-if="showAbbreviatedToggle || showPsalterCycleToggle"
       class="reading__options"
@@ -58,8 +58,6 @@ export default {
     'translation',
     'psalmsTranslation',
     'psalmStyle',
-    // Where the reading comes from (helpers/readingSources.js)
-    'from',
   ],
   data() {
     return {

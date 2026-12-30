@@ -179,7 +179,6 @@
             :id="readingName(index)"
             :key="index"
             :reading="reading"
-            :from="readingSources[index]"
             :psalm-cycle="psalmCycle"
             :length="reading.length"
             :translation="translation"
@@ -217,7 +216,6 @@
             v-for="(reading, index) in readingsToShow"
             :key="index"
             :reading="reading"
-            :from="readingSources[index]"
             :psalm-cycle="psalmCycle"
             :length="reading.length"
             :translation="translation"
@@ -263,7 +261,7 @@ import { isNetworkFailure } from '@/offline/network';
 import CalendarCard from '@/components/CalendarCard.vue';
 import FeastChoice from '@/components/FeastChoice.vue';
 import { getKept, keepFeast, keptAlternates } from '@/helpers/feastChoice';
-import { serviceSources } from '@/helpers/readingSources';
+import { withLiveReadingSources } from '@/helpers/liveSourcesFallback';
 import { withReadingsKept } from '@/helpers/feastChoiceFallback';
 import { withReadingsLectionary } from '@/helpers/readingsLectionaryFallback';
 import { withSaintAtMorningPrayer } from '@/helpers/saintAtMorningPrayerFallback';
@@ -543,14 +541,6 @@ export default {
     // The alternative lectionary these readings are from, if one is chosen.
     lectionary() {
       return this.services?.[this.service]?.lectionary || '';
-    },
-    // Where each of the readings comes from, in order.
-    readingSources() {
-      return serviceSources(this.services?.[this.service], {
-        date: this.calendarDate,
-        settings: this.$store.state.settings,
-        calendarDay: this.card,
-      });
     },
     versionsSummary() {
       const translation = this.translations.find(
@@ -918,20 +908,24 @@ export default {
             alternates,
           })
         ));
-        // TEST SITE ONLY (helpers/feastChoiceFallback.js).
+        // TEST SITE ONLY (helpers/liveSourcesFallback.js,
+        // helpers/feastChoiceFallback.js).
         data = {
-          data: await withReadingsKept(data.data, {
-            date: this.calendarDate,
-            get: (url) => this.$http.get(url),
-            readingsUrl: (date) =>
-              readingsUrl({
-                date,
-                translation: this.translation,
-                psalms: this.psalmsTranslation,
-                style: this.psalmStyle,
-                settings,
-              }),
-          }),
+          data: await withReadingsKept(
+            withLiveReadingSources(data.data, this.calendarDate),
+            {
+              date: this.calendarDate,
+              get: (url) => this.$http.get(url),
+              readingsUrl: (date) =>
+                readingsUrl({
+                  date,
+                  translation: this.translation,
+                  psalms: this.psalmsTranslation,
+                  style: this.psalmStyle,
+                  settings,
+                }),
+            }
+          ),
         };
         // TEST SITE ONLY (helpers/readingsLectionaryFallback.js).
         const live = data.data;

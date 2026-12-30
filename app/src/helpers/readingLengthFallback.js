@@ -7,6 +7,8 @@
   nothing to change and can go. The audio, made by the live server, keeps the
   lessons it had.
 */
+import { sourced } from './readingSources';
+
 const NAME = 'reading_length';
 const LESSON = /^(First|Second|Third) Reading$/;
 
@@ -49,10 +51,15 @@ export async function withEucharistLessons(
   }
   const isPsalm = (module) => /^Psalm/.test(citation(module) || '');
   const pick = (module) => {
-    const alternative =
+    const found =
       LESSON.test(module.name) &&
       other.find(({ name }) => name === module.name);
-    if (!alternative || isPsalm(alternative)) return module;
+    if (!found || isPsalm(found)) return module;
+    // The same Eucharist's, so of the same source.
+    const { source } = module.lines[0] || {};
+    const alternative = source
+      ? { ...found, lines: sourced(found.lines, source) }
+      : found;
     if (isPsalm(module)) return alternative;
     const better = shorter
       ? size(alternative) < size(module)

@@ -205,7 +205,7 @@ import { resolveColorFromCard, setSeasonAccent } from '@/helpers/seasonAccent';
 import { trackEvent } from '@/helpers/analytics';
 import { fetchAudioTrack, isWithinAudioWindow } from '@/helpers/officeAudio';
 import { isLocalTrackUrl } from '@/helpers/audioTrack';
-import { withReadingSources } from '@/helpers/readingSources';
+import { withLiveSources } from '@/helpers/liveSourcesFallback';
 import { chosenHymns } from '@/helpers/officeHymns';
 import { donateActivity, takeAutoplayRequest } from '@/helpers/voice';
 import { saveNativeAudioRequests } from '@/helpers/nativeAudioRequests';
@@ -568,7 +568,8 @@ export default {
         const kept = await getKept(this.$http, (alternates) =>
           this.officeUrlKeeping(alternates)
         );
-        // TEST SITE ONLY (helpers/feastChoiceFallback.js,
+        // TEST SITE ONLY (helpers/liveSourcesFallback.js,
+        // helpers/feastChoiceFallback.js,
         // helpers/readingLengthFallback.js,
         // helpers/eucharistAtMorningPrayerFallback.js).
         const context = {
@@ -590,7 +591,10 @@ export default {
         data = {
           data: await withEucharistOfDay(
             await withFeastChoice(
-              await withEucharistLessons(kept.response.data, context),
+              await withEucharistLessons(
+                withLiveSources(kept.response.data, context),
+                context
+              ),
               context
             ),
             context
@@ -682,14 +686,9 @@ export default {
               lectionaryContext
             )) || modules
         )
-        // Last, when the readings are those that will stay on the page.
         .then((modules) => {
-          if (!current()) return;
-          const sourced = withReadingSources(
-            modules || whole,
-            lectionaryContext
-          );
-          this.modules = show(withRubric(withExamen(sourced)));
+          if (!modules || !current()) return;
+          this.modules = show(withRubric(withExamen(modules)));
         });
       this.card = data.data.calendar_day;
       this.applySeasonAccentFromCard(this.card);

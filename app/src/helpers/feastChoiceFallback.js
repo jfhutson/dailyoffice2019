@@ -13,6 +13,12 @@
 import { readingsUrl } from '@/offline/urls';
 import { observedDay, plain } from './observanceFallback';
 import { passageLines, psalmLines, psalmList } from './lectionary1979Fallback';
+import {
+  liveEucharistSource,
+  withLiveReadingSources,
+  withLiveSources,
+} from './liveSourcesFallback';
+import { sourced } from './readingSources';
 
 const COLLECTS = 'Collect(s) of the Day';
 // The Eucharist's reading_number for each lesson; 2 is the psalm.
@@ -64,9 +70,11 @@ async function collectsFor(lines, before, after, sources, getOffice) {
 // The psalms and lessons of the Eucharist of this feast.
 export async function eucharistModules(
   modules,
-  name,
+  commemoration,
   { date, settings, apiUrl, get }
 ) {
+  const { name } = commemoration;
+  const source = liveEucharistSource(commemoration, date);
   const response = await get(
     readingsUrl({
       date,
@@ -110,10 +118,13 @@ export async function eucharistModules(
       if (lesson) {
         return {
           ...module,
-          lines: [
-            module.lines[0],
-            ...(await passageLines(lesson, settings, apiUrl)),
-          ],
+          lines: sourced(
+            [
+              module.lines[0],
+              ...(await passageLines(lesson, settings, apiUrl)),
+            ],
+            source
+          ),
         };
       }
       const psalms = citation(2)?.match(/^Psalms?\s+(\d.*)$/)?.[1];
@@ -126,17 +137,20 @@ export async function eucharistModules(
       );
       return {
         ...module,
-        lines: [
-          ...module.lines.slice(0, 2).map((l) => {
-            if (l.content === 'The Psalm Appointed')
-              return { ...l, content: 'The Psalms Appointed' };
-            return / Cycle$/.test(l.content || '')
-              ? { ...l, content: 'Sunday & Holy Day Psalms' }
-              : l;
-          }),
-          ...(await psalmLines(list, settings, apiUrl)),
-          ...(gloria > 0 ? module.lines.slice(gloria - 1) : []),
-        ],
+        lines: sourced(
+          [
+            ...module.lines.slice(0, 2).map((l) => {
+              if (l.content === 'The Psalm Appointed')
+                return { ...l, content: 'The Psalms Appointed' };
+              return / Cycle$/.test(l.content || '')
+                ? { ...l, content: 'Sunday & Holy Day Psalms' }
+                : l;
+            }),
+            ...(await psalmLines(list, settings, apiUrl)),
+            ...(gloria > 0 ? module.lines.slice(gloria - 1) : []),
+          ],
+          source
+        ),
       };
     })
   );
@@ -192,14 +206,17 @@ export async function withFeastChoice(data, context) {
     settings.lectionary === 'mass-readings'
   ) {
     if (isFeast(kept)) {
-      modules = await eucharistModules(modules, kept.name, {
+      modules = await eucharistModules(modules, kept, {
         ...context,
         date: sources.get(kept.name),
       });
     } else {
       // No feast after all: the lessons of the day in the daily lectionary.
-      const daily = await getOffice(date, {
-        lectionary: 'daily-office-readings',
+      const standard = { lectionary: 'daily-office-readings' };
+      const daily = withLiveSources(await getOffice(date, standard), {
+        office,
+        date,
+        settings: { ...settings, ...standard },
       });
       // A third lesson is only for a feast.
       modules = modules.flatMap((module) =>
@@ -281,9 +298,11 @@ export async function withReadingsKept(data, { date, get, readingsUrl: url }) {
   for (const { name, rank } of listed) {
     let found = of(data.services, name);
     if (!found.length && sources.has(name)) {
-      const own = await get(url(sources.get(name))).catch(() => null);
+      const on = sources.get(name);
+      const own = await get(url(on)).catch(() => null);
       const base = withoutEve(name);
-      found = of(own?.data.services || {}, base).map((service) => ({
+      const { services } = withLiveReadingSources(own?.data, on) || {};
+      found = of(services || {}, base).map((service) => ({
         ...service,
         name: service.name.replace(base, name),
       }));
