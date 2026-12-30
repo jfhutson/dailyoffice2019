@@ -7,6 +7,7 @@
     <p class="office-hymn__source">
       <span class="office-hymn__latin">{{ hymn.latin || hymn.title }}</span>
     </p>
+    <HymnTune v-if="tune" :key="`${tune.lines} ${tune.words}`" :tune="tune" />
     <!-- A hymn printed without verses: each line hangs, as in the book. -->
     <template v-if="hymn.verses.length === 1">
       <p
@@ -42,11 +43,14 @@
 <script setup>
 /*
   An office hymn from The English Hymnal (1906) or another book (hymn.book),
-  set as the hymn book sets it: numbered verses, a line to each line of the
-  hymn. See helpers/officeHymns.js for when it is shown.
+  set as the hymn book sets it: its chant or tune, as the reader chooses, then
+  numbered verses, a line to each line of the hymn. Only The English Hymnal's
+  have music. See helpers/officeHymns.js for when it is shown.
 */
 import { computed } from 'vue';
-import { hymnBookName, hymnPageUrl } from '@/helpers/officeHymns';
+import HymnTune from '@/components/HymnTune.vue';
+import { hymnChantFor, hymnTuneFor } from '@/helpers/hymnTunes';
+import { hymnBookName, hymnPageUrl, officeHymns } from '@/helpers/officeHymns';
 
 const props = defineProps({
   hymn: { type: Object, required: true },
@@ -58,6 +62,15 @@ const props = defineProps({
 const firstLine = computed(() =>
   String(props.hymn.verses?.[0]?.[0] || '').replace(/[,;:.!?]+$/, '')
 );
+
+const tune = computed(() => {
+  const { book, number, verseNumbers, feria } = props.hymn;
+  if (book) return null;
+  const verse = verseNumbers?.[0];
+  return officeHymns.music === 'tune'
+    ? hymnTuneFor(number, verse)
+    : hymnChantFor(number, { verse, feria });
+});
 
 const writers = computed(() => {
   const { author, translator } = props.hymn;

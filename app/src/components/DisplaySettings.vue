@@ -157,6 +157,17 @@
         Prayer keeps the hymn of the day.
       </p>
     </section>
+
+    <section v-if="officeHymns.show" class="display-row">
+      <h3 class="display-row__label">Hymn music</h3>
+      <UiSegmented
+        :model-value="officeHymns.music"
+        :options="HYMN_MUSIC"
+        block
+        aria-label="Hymn music"
+        @update:model-value="setHymnMusic"
+      />
+    </section>
   </div>
 </template>
 
@@ -166,9 +177,11 @@ import {
   HYMNER_URL,
   HYMN_BOOK_URL,
   HYMN_CHOICES,
+  HYMN_MUSIC,
   KEN_BOOK_URL,
   officeHymns,
   setHymnChoice,
+  setHymnMusic,
   setShowOfficeHymns,
 } from '@/helpers/officeHymns';
 import TextSizeControl from '@/components/TextSizeControl.vue';

@@ -43,7 +43,10 @@
   is its eve, is what the app's calendar says at the top of the office, so that
   the two agree when a feast is moved or gives way to a Sunday.
 
-  The setting is kept on this device (localStorage), like My intercessions.
+  A hymn has its plainsong with it or, if the reader prefers, its modern tune
+  ("Hymn music"); see helpers/hymnTunes.js.
+
+  The settings are kept on this device (localStorage), like My intercessions.
 */
 import { reactive } from 'vue';
 
@@ -54,6 +57,7 @@ import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 
 export const STORAGE_KEY = 'officeHymns';
 export const CHOICE_KEY = 'officeHymnChoice';
+export const MUSIC_KEY = 'officeHymnMusic';
 
 /** Which hymns a reader can have, the default first. */
 export const HYMN_CHOICES = [
@@ -61,8 +65,16 @@ export const HYMN_CHOICES = [
   { value: 'ken', label: 'Bishop Ken’s' },
 ];
 
-/** The hymn book, scanned at archive.org. */
+/** The music a reader can have with the hymns, the default first. */
+export const HYMN_MUSIC = [
+  { value: 'chant', label: 'Plainsong' },
+  { value: 'tune', label: 'Modern tune' },
+];
+
+/** The hymn book, scanned at archive.org: the words, and the edition with music. */
 export const HYMN_BOOK_URL = 'https://archive.org/details/englishhymnal00unse';
+export const TUNE_BOOK_URL =
+  'https://archive.org/details/theenglishhymnal00milfuoft';
 
 /** The other books: the hymns' own (hymn.book), and where they are scanned. */
 export const HYMNER_URL = 'https://archive.org/details/TheHymner';
@@ -89,7 +101,11 @@ export function hymnPageUrl(hymn) {
   return `${url}/page/n${hymn.leaf}/mode/1up`;
 }
 
-export const officeHymns = reactive({ show: false, choice: 'appointed' });
+export const officeHymns = reactive({
+  show: false,
+  choice: 'appointed',
+  music: 'chant',
+});
 
 function readShow() {
   try {
@@ -109,15 +125,33 @@ function readChoice() {
   }
 }
 
+function readMusic() {
+  try {
+    return window.localStorage.getItem(MUSIC_KEY) === 'tune' ? 'tune' : 'chant';
+  } catch {
+    return 'chant';
+  }
+}
+
 export function reloadOfficeHymns() {
   officeHymns.show = readShow();
   officeHymns.choice = readChoice();
+  officeHymns.music = readMusic();
 }
 
 export function setHymnChoice(choice) {
   officeHymns.choice = choice === 'ken' ? 'ken' : 'appointed';
   try {
     window.localStorage.setItem(CHOICE_KEY, officeHymns.choice);
+  } catch {
+    // As below, the choice lasts the visit.
+  }
+}
+
+export function setHymnMusic(music) {
+  officeHymns.music = music === 'tune' ? 'tune' : 'chant';
+  try {
+    window.localStorage.setItem(MUSIC_KEY, officeHymns.music);
   } catch {
     // As below, the choice lasts the visit.
   }
@@ -451,6 +485,19 @@ export function officeHymnNumber(office, date, feast) {
   return appointed?.number ?? appointed;
 }
 
+/**
+ * Whether a day is a feria, neither a Sunday nor a feast. The app's calendar
+ * names ferias, fasts, and Ember and Rogation days by their weekday ("Friday
+ * after the First Sunday of Christmas", "Ember Day (Spring Friday)"), and
+ * civil holidays by their country.
+ */
+export function isFeria(date, feast) {
+  if (!feast) return date.getDay() !== 0;
+  return /(Mon|Tues|Wednes|Thurs|Fri|Satur)day\b|\((Canada|United States)\)/.test(
+    feast
+  );
+}
+
 function onlyVerses(hymn, verseNumbers) {
   if (!verseNumbers) return hymn;
   return {
@@ -497,7 +544,8 @@ export function officeHymnFor(office, date, feast) {
   const number = appointed?.number ?? appointed;
   const words = number && OFFICE_HYMNS[number];
   if (!words) return null;
-  const hymn = { number, ...words };
+  // feria: some hymns have another chant then.
+  const hymn = { number, ...words, feria: isFeria(date, feast) };
   // The hymns of Terce, Sext and None change their doxology together.
   const doxology = number === SEXT && specialDoxology(date, feast);
   if (doxology) {
@@ -548,6 +596,8 @@ export function hymnPlace(office) {
 reloadOfficeHymns();
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (event) => {
-    if ([STORAGE_KEY, CHOICE_KEY].includes(event.key)) reloadOfficeHymns();
+    if ([STORAGE_KEY, CHOICE_KEY, MUSIC_KEY].includes(event.key)) {
+      reloadOfficeHymns();
+    }
   });
 }
