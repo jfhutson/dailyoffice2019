@@ -1439,9 +1439,33 @@ function displaced(date, feasts, once) {
   );
 }
 
+// The rubric over the made-up lessons (lectionary_1979.py made_up_note): their
+// day, and the holy day or eve that displaced them.
+export function madeUpNote(date, { feast, eveningFeast }) {
+  const named = (entry) =>
+    entry.title.replace(/The /g, 'the ').replace(/^Eve /, 'the Eve ');
+  const kept =
+    feast === 'thanksgiving'
+      ? data.holy_days.find((e) => e.title === 'Thanksgiving Day')
+      : feast && holyDayOn(feast);
+  const eve = eveningFeast && eveningFeast !== feast && eveOf1979(eveningFeast);
+  const name = date.toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+  const note = `Made up from ${name}, when the lessons read`;
+  if (kept && eve) {
+    return `${note} were those of ${named(kept)} and, at Evening Prayer, of ${named(eve)}.`;
+  }
+  if (eve) return `${note} at Evening Prayer were those of ${named(eve)}.`;
+  return `${note} were those of ${named(kept)}.`;
+}
+
 /*
   The displaced lessons to read at Midday Prayer on a day without a
-  supplementary reading, as [{ day, citation }], up to three
+  supplementary reading, as [{ day, feasts, citation }], up to three
   (office/lectionary_1979.py made_up).
 */
 export function madeUp(date, once = false) {
@@ -1458,24 +1482,16 @@ export function madeUp(date, once = false) {
   for (let on = advent(year - 1); on < date; on = addDays(on, 1)) {
     if (waiting.length && isFree(on)) waiting = waiting.slice(3);
     for (const citation of displaced(on, feastsOn(on), once))
-      waiting.push({ day: on, citation });
+      waiting.push({ day: on, feasts: feastsOn(on), citation });
   }
   return waiting.slice(0, 3);
 }
 
 async function madeUpLines(lessons, settings, apiUrl) {
   const lines = [line('The Reading', 'heading')];
-  for (const [i, { day: on, citation }] of lessons.entries()) {
+  for (const [i, { day: on, feasts, citation }] of lessons.entries()) {
     if (on !== lessons[i - 1]?.day) {
-      const name = on.toLocaleDateString('en-US', {
-        weekday: 'long',
-        month: 'long',
-        day: 'numeric',
-        timeZone: 'UTC',
-      });
-      lines.push(
-        line(`Appointed on ${name}, and displaced by a holy day.`, 'rubric')
-      );
+      lines.push(line(madeUpNote(on, feasts), 'rubric'));
     }
     lines.push(...(await readingLines(citation, settings, apiUrl)));
   }
