@@ -1,15 +1,17 @@
 /*
   Office hymns
   ============
-  A reader's option ("Office hymns" in the Display panel, off to start) to
-  print the words of the day's office hymn from The English Hymnal (1906) at
-  the place the 2019 Prayer Book allows a hymn:
+  A reader's option ("Office hymns", one of the choices in the Additional
+  Readings and Hymns setting) to print the words of a hymn at the place the
+  2019 Prayer Book allows one:
 
   - Morning and Evening Prayer: "A hymn or anthem may be sung" in
     Intercessions, Thanksgivings, and Praise. When the Great Litany takes
     the place of that section: after the collects, before the Litany.
   - Midday Prayer: "A suitable hymn may be sung" after the opening versicles.
   - Compline: "A suitable hymn may be sung" after the reading.
+  - The eight hours (helpers/hours.js): Matins after the Invitatory, where the
+    old office had it; the others where the offices they are made from do.
 
   One hymn for each office
   ------------------------
@@ -36,17 +38,26 @@
   Compline follows The Hymner; see complineHymn() below. There are "No Office
   Hymns from Maundy Thursday till Low Sunday".
 
-  A reader can choose Bishop Ken's three hymns instead (KEN below).
+  The eight hours
+  ---------------
+  Each hour has its own hymn, so nothing is taken in turn: Matins and Lauds
+  have the two the morning would choose between, Prime, Terce, Sext and None
+  theirs, and Vespers the hymn of Evening Prayer.
+
+  A reader can choose Bishop Ken's three hymns instead (KEN below), in the
+  office_hymns setting, which is shown once hymns are chosen.
 
   On a saint's day or other holy day Morning and Evening Prayer take its hymns
   (data/saintsDayHymns.js). Which feast is kept, and whether the evening before
   is its eve, is what the app's calendar says at the top of the office, so that
   the two agree when a feast is moved or gives way to a Sunday.
 
-  A hymn has its plainsong with it or, if the reader prefers, its modern tune
-  ("Hymn music"); see helpers/hymnTunes.js.
+  A hymn of The English Hymnal has its plainsong with it or, if the reader
+  prefers, its modern tune ("Hymn music", kept on this device); see
+  helpers/hymnTunes.js.
 
-  The settings are kept on this device (localStorage), like My intercessions.
+  The server only keeps these settings: its text is the same with and without
+  hymns, so they are left out of what the app asks it for (offline/urls.js).
 */
 import { reactive } from 'vue';
 
@@ -55,15 +66,14 @@ import { KEN_HYMNS } from '@/data/kenHymns';
 import { OFFICE_HYMNS } from '@/data/officeHymns';
 import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 
-export const STORAGE_KEY = 'officeHymns';
-export const CHOICE_KEY = 'officeHymnChoice';
-export const MUSIC_KEY = 'officeHymnMusic';
+/** Which hymns a reader has chosen in their settings, 'sarum' or 'ken', or null. */
+export function chosenHymns(settings) {
+  const chosen = String(settings?.additional_readings || '').split('-');
+  if (!chosen.includes('hymns')) return null;
+  return settings.office_hymns === 'ken' ? 'ken' : 'sarum';
+}
 
-/** Which hymns a reader can have, the default first. */
-export const HYMN_CHOICES = [
-  { value: 'appointed', label: 'Of the day' },
-  { value: 'ken', label: 'Bishop Ken’s' },
-];
+export const MUSIC_KEY = 'officeHymnMusic';
 
 /** The music a reader can have with the hymns, the default first. */
 export const HYMN_MUSIC = [
@@ -71,15 +81,16 @@ export const HYMN_MUSIC = [
   { value: 'tune', label: 'Modern tune' },
 ];
 
-/** The hymn book, scanned at archive.org: the words, and the edition with music. */
-export const HYMN_BOOK_URL = 'https://archive.org/details/englishhymnal00unse';
+/** The hymn book, scanned at archive.org. */
+const HYMN_BOOK_URL = 'https://archive.org/details/englishhymnal00unse';
+
+/** Its edition with music. */
 export const TUNE_BOOK_URL =
   'https://archive.org/details/theenglishhymnal00milfuoft';
 
 /** The other books: the hymns' own (hymn.book), and where they are scanned. */
-export const HYMNER_URL = 'https://archive.org/details/TheHymner';
-export const KEN_BOOK_URL =
-  'https://archive.org/details/amanualprayersf03kengoog';
+const HYMNER_URL = 'https://archive.org/details/TheHymner';
+const KEN_BOOK_URL = 'https://archive.org/details/amanualprayersf03kengoog';
 
 const BOOKS = {
   hymner: { name: 'The Hymner (1905)', url: HYMNER_URL },
@@ -101,29 +112,7 @@ export function hymnPageUrl(hymn) {
   return `${url}/page/n${hymn.leaf}/mode/1up`;
 }
 
-export const officeHymns = reactive({
-  show: false,
-  choice: 'appointed',
-  music: 'chant',
-});
-
-function readShow() {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'true';
-  } catch {
-    return false;
-  }
-}
-
-function readChoice() {
-  try {
-    return window.localStorage.getItem(CHOICE_KEY) === 'ken'
-      ? 'ken'
-      : 'appointed';
-  } catch {
-    return 'appointed';
-  }
-}
+export const officeHymns = reactive({ music: 'chant' });
 
 function readMusic() {
   try {
@@ -134,36 +123,13 @@ function readMusic() {
 }
 
 export function reloadOfficeHymns() {
-  officeHymns.show = readShow();
-  officeHymns.choice = readChoice();
   officeHymns.music = readMusic();
-}
-
-export function setHymnChoice(choice) {
-  officeHymns.choice = choice === 'ken' ? 'ken' : 'appointed';
-  try {
-    window.localStorage.setItem(CHOICE_KEY, officeHymns.choice);
-  } catch {
-    // As below, the choice lasts the visit.
-  }
 }
 
 export function setHymnMusic(music) {
   officeHymns.music = music === 'tune' ? 'tune' : 'chant';
   try {
     window.localStorage.setItem(MUSIC_KEY, officeHymns.music);
-  } catch {
-    // As below, the choice lasts the visit.
-  }
-}
-
-export function setShowOfficeHymns(show) {
-  officeHymns.show = Boolean(show);
-  try {
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      officeHymns.show ? 'true' : 'false'
-    );
   } catch {
     // Storage may be unavailable (private browsing); the choice lasts the visit.
   }
@@ -278,11 +244,19 @@ const NONE = hymner(105);
   array'd" to "And make my very dreams devout"; the first half is for one who
   has just woken. He wrote nothing for the day, so Midday Prayer keeps the hymn
   it would have.
+
+  In the eight hours Matins, the night office, has the first half, and Lauds and
+  Prime share the Morning Hymn, Prime's half beginning "All praise to thee, who
+  safe hast kept". Each half ends with the hymn's doxology.
 */
 const KEN = {
   morning_prayer: { hymn: 'morning' },
   evening_prayer: { hymn: 'evening' },
   compline: { hymn: 'midnight', verses: [7, 8, 9, 10, 11, 12, 13] },
+  matins: { hymn: 'midnight', verses: [1, 2, 3, 4, 5, 6, 13] },
+  lauds: { hymn: 'morning', verses: [1, 2, 3, 4, 5, 6, 7, 8, 14] },
+  prime: { hymn: 'morning', verses: [9, 10, 11, 12, 13, 14] },
+  vespers: { hymn: 'evening' },
 };
 
 /** The book's season for its office hymns on a given day. */
@@ -323,7 +297,10 @@ function readFeast(feast) {
   return { eve: Boolean(eve), name };
 }
 
-/** The hymn of a saint's day at Morning or Evening Prayer, or undefined. */
+/**
+ * The hymn of a saint's day at Morning or Evening Prayer, Matins or Lauds, or
+ * undefined.
+ */
 function saintsDayHymn(office, season, feast) {
   const { eve, name } = readFeast(feast);
   const hymns = SAINTS_DAY_HYMNS.find(({ day }) => name.startsWith(day));
@@ -332,6 +309,8 @@ function saintsDayHymn(office, season, feast) {
   const { morning, evening, ...rest } =
     (inEastertide && hymns.eastertide) || hymns;
   if (office === 'morning_prayer') return morning;
+  if (office === 'matins') return rest.matins || morning;
+  if (office === 'lauds') return rest.lauds || evening;
   return eve ? rest.eve : evening;
 }
 
@@ -437,12 +416,29 @@ function morningHymn(season, date) {
   );
 }
 
+// "On Whitsun-day, and three days after."
+const terceHymn = (season, date) =>
+  season === 'whitsun' && daysFromEaster(date) <= 52 ? TERCE_AT_WHITSUN : TERCE;
+
 function middayHymn(season, date) {
   if (season === 'triduum') return null;
-  if (season === 'whitsun' && daysFromEaster(date) <= 52) {
-    return TERCE_AT_WHITSUN;
-  }
-  return inTurn([TERCE, SEXT, NONE], date);
+  const ofTerce = terceHymn(season, date);
+  if (ofTerce === TERCE_AT_WHITSUN) return ofTerce;
+  return inTurn([ofTerce, SEXT, NONE], date);
+}
+
+/** The hymn of one of the eight hours, or undefined for an office. */
+function hourHymn(hour, season, date) {
+  const hymns = {
+    matins: () => forWeekday(SEASONS[season].mattins, date),
+    lauds: () => forWeekday(SEASONS[season].lauds, date),
+    prime: () => PRIME,
+    terce: () => terceHymn(season, date),
+    sext: () => SEXT,
+    none: () => NONE,
+  };
+  if (!hymns[hour]) return undefined;
+  return season === 'triduum' ? null : hymns[hour]();
 }
 
 /*
@@ -451,16 +447,29 @@ function middayHymn(season, date) {
   is the name of the day (or, in the evening, of the evening) in the app's
   calendar.
 */
+const HAS_SAINTS_HYMNS = [
+  'morning_prayer',
+  'evening_prayer',
+  'matins',
+  'lauds',
+];
+
 function appointedHymn(office, date, feast) {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) return null;
   if (office === 'compline') return complineHymn(date, feast);
+  if (office === 'vespers') return appointedHymn('evening_prayer', date, feast);
 
   const season = hymnSeason(date);
   if (office === 'midday_prayer') return middayHymn(season, date);
-  if (office !== 'morning_prayer' && office !== 'evening_prayer') return null;
+  if (!HAS_SAINTS_HYMNS.includes(office)) {
+    return hourHymn(office, season, date) ?? null;
+  }
 
   const ofSaint = season !== 'triduum' && saintsDayHymn(office, season, feast);
   if (ofSaint) return ofSaint;
+  if (office === 'matins' || office === 'lauds') {
+    return hourHymn(office, season, date);
+  }
   if (office === 'morning_prayer') return morningHymn(season, date);
 
   // The evening before a season or feast with a first Evensong.
@@ -475,8 +484,8 @@ function appointedHymn(office, date, feast) {
 /**
  * Which hymn is appointed for an office on a day: its number in The English
  * Hymnal, as "H" and its number for one in The Hymner, or null where there is
- * none. office is 'morning_prayer', 'midday_prayer', 'evening_prayer' or
- * 'compline'; feast is the name the app's calendar gives the day, or the
+ * none. office is 'morning_prayer', 'midday_prayer', 'evening_prayer',
+ * 'compline' or one of the eight hours; feast is the name the app's calendar gives the day, or the
  * evening ("Eve of Andrew the Apostle").
  */
 export function officeHymnNumber(office, date, feast) {
@@ -527,7 +536,7 @@ function kenHymn(office) {
 
 /**
  * The hymn for an office on a day, or null where there is none: Bishop Ken's,
- * if the reader has chosen them, or the one appointed.
+ * if hymns is 'ken', or the one appointed.
  *
  * One of The English Hymnal has number, its number there; one of another book
  * has book, and numberInBook if it is numbered. Where only some of its verses
@@ -535,8 +544,8 @@ function kenHymn(office) {
  * part the book's name for them. doxologyFrom names the book its last verse is
  * from, when that is another one.
  */
-export function officeHymnFor(office, date, feast) {
-  if (officeHymns.choice === 'ken' && KEN[office]) return kenHymn(office);
+export function officeHymnFor(office, date, feast, hymns = 'sarum') {
+  if (hymns === 'ken' && KEN[office]) return kenHymn(office);
   const appointed = appointedHymn(office, date, feast);
   if (appointed?.book === 'hymner') {
     return hymnFromHymner(appointed, date, feast);
@@ -563,30 +572,37 @@ export function officeHymnFor(office, date, feast) {
 // there, where the office text has the Prayer Book's rubric (afterRubric);
 // or, where the text lacks it, the rubric to print with the hymn at the end
 // of the section (rubric). without says where it goes, with its rubric, when
-// that section is not in the office.
+// that section is not in the office. inModule is for a section whose heading
+// changes: its name in the office text instead.
 const BEFORE_LITANY = {
   before: 'The Great Litany',
   rubric: 'A hymn or anthem may be sung.',
 };
 
+const AT_INTERCESSIONS = {
+  after: 'Intercessions, Thanksgivings, and Praise',
+  afterRubric: 'A hymn or anthem may be sung',
+  rubric: null,
+  without: BEFORE_LITANY,
+};
+const AT_MIDDAY = {
+  after: 'Invitatory',
+  rubric: 'A suitable hymn may be sung.',
+};
+
 const PLACES = {
-  morning_prayer: {
-    after: 'Intercessions, Thanksgivings, and Praise',
-    afterRubric: 'A hymn or anthem may be sung',
-    rubric: null,
-    without: BEFORE_LITANY,
-  },
-  evening_prayer: {
-    after: 'Intercessions, Thanksgivings, and Praise',
-    afterRubric: 'A hymn or anthem may be sung',
-    rubric: null,
-    without: BEFORE_LITANY,
-  },
-  midday_prayer: {
-    after: 'Invitatory',
-    rubric: 'A suitable hymn may be sung.',
-  },
+  morning_prayer: AT_INTERCESSIONS,
+  evening_prayer: AT_INTERCESSIONS,
+  midday_prayer: AT_MIDDAY,
   compline: { after: 'The Reading', rubric: 'A suitable hymn may be sung.' },
+  // Its heading is the canticle's: Venite, or Pascha nostrum.
+  matins: { inModule: 'Invitatory', rubric: 'A suitable hymn may be sung.' },
+  lauds: AT_INTERCESSIONS,
+  prime: AT_MIDDAY,
+  terce: AT_MIDDAY,
+  sext: AT_MIDDAY,
+  none: AT_MIDDAY,
+  vespers: AT_INTERCESSIONS,
 };
 
 export function hymnPlace(office) {
@@ -596,8 +612,6 @@ export function hymnPlace(office) {
 reloadOfficeHymns();
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (event) => {
-    if ([STORAGE_KEY, CHOICE_KEY, MUSIC_KEY].includes(event.key)) {
-      reloadOfficeHymns();
-    }
+    if (event.key === MUSIC_KEY) reloadOfficeHymns();
   });
 }

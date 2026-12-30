@@ -173,6 +173,7 @@ import { resolveColorFromCard, setSeasonAccent } from '@/helpers/seasonAccent';
 import { trackEvent } from '@/helpers/analytics';
 import { fetchAudioTrack, isWithinAudioWindow } from '@/helpers/officeAudio';
 import { isLocalTrackUrl } from '@/helpers/audioTrack';
+import { chosenHymns } from '@/helpers/officeHymns';
 import { donateActivity, takeAutoplayRequest } from '@/helpers/voice';
 import { saveNativeAudioRequests } from '@/helpers/nativeAudioRequests';
 import { apiUrl, officeUrl } from '@/offline/urls';
@@ -248,14 +249,17 @@ export default {
     };
   },
   computed: {
-    // The office hymn (Display → Office hymns), for the Daily Office in
-    // English; see helpers/officeHymns.js.
+    // For the office hymn (Settings, Additional Readings and Hymns), in the
+    // Daily Office in English; see helpers/officeHymns.js.
     hymnFor() {
-      if (this.serviceType !== 'office' || !this.isEnglish) return null;
-      const feast = ['evening_prayer', 'compline'].includes(this.office)
+      const hymns = chosenHymns(this.$store.state.settings);
+      if (!hymns || this.serviceType !== 'office' || !this.isEnglish) {
+        return null;
+      }
+      const feast = isEveningOffice(this.office)
         ? this.card?.primary_evening_feast
         : this.card?.primary_feast;
-      return { office: this.office, date: this.calendarDate, feast };
+      return { office: this.office, date: this.calendarDate, feast, hymns };
     },
     audioEnabled() {
       return displayState.audioEnabled;

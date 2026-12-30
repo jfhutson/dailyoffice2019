@@ -19,7 +19,7 @@ function panel(values, searchQuery = '') {
       availableSettings: [
         setting(
           'additional_readings',
-          'Additional Readings',
+          'Additional Readings and Hymns',
           [
             'off',
             'homilies',
@@ -28,6 +28,7 @@ function panel(values, searchQuery = '') {
             'rule',
             'homilies-rule',
             'lives',
+            'hymns',
           ],
           1
         ),
@@ -35,6 +36,7 @@ function panel(values, searchQuery = '') {
         setting('christian_year_office', 'Poems office', OFFICES, 3),
         setting('rule_of_benedict_office', 'Rule office', OFFICES, 4),
         setting('saints_lives_office', 'Lives office', OFFICES, 5),
+        setting('office_hymns', 'Which hymns', ['sarum', 'ken'], 6),
       ],
       site: 'Daily Office',
       values,
@@ -76,6 +78,19 @@ describe('the office for each of the Additional Readings', () => {
       'rule',
       'Rule office',
       'lives',
+      'hymns',
+    ]);
+  });
+
+  it('shows which hymns once hymns are chosen', async () => {
+    const wrapper = panel({ additional_readings: 'hymns' });
+    await wrapper.find('.setting-row__summary').trigger('click');
+    expect(nested(wrapper)).toEqual(['Which hymns']);
+    const hymns = wrapper.findAll('.is-nested input');
+    expect(hymns.map((each) => each.element.checked)).toEqual([true, false]);
+    await hymns[1].trigger('change');
+    expect(wrapper.emitted('update:values')).toEqual([
+      [{ additional_readings: 'hymns', office_hymns: 'ken' }],
     ]);
   });
 
@@ -102,7 +117,7 @@ describe('the office for each of the Additional Readings', () => {
   it('is found by a search, by way of Additional Readings', () => {
     const wrapper = panel({}, 'poems office');
     expect(wrapper.find('.setting-row__title').text()).toContain(
-      'Additional Readings'
+      'Additional Readings and Hymns'
     );
   });
 });

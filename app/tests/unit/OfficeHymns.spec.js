@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
 
 import { mount } from '@vue/test-utils';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { nextTick } from 'vue';
 
-import DisplaySettings from '@/components/DisplaySettings.vue';
 import OfficeContents from '@/components/OfficeContents.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import { HYMNER_HYMNS } from '@/data/hymnerHymns';
@@ -12,20 +11,15 @@ import { KEN_HYMNS } from '@/data/kenHymns';
 import { OFFICE_HYMNS } from '@/data/officeHymns';
 import { SAINTS_DAY_HYMNS } from '@/data/saintsDayHymns';
 import {
-  CHOICE_KEY,
-  STORAGE_KEY,
   adventSunday,
+  chosenHymns,
   easterDay,
   hymnPageUrl,
   hymnSeason,
   officeHymnFor,
   officeHymnNumber,
-  officeHymns,
-  reloadOfficeHymns,
-  setHymnChoice,
-  setShowOfficeHymns,
 } from '@/helpers/officeHymns';
-import ui from '@/ui';
+import { settingsQuery } from '@/offline/urls';
 
 const d = (iso) => {
   const [y, m, day] = iso.split('-').map(Number);
@@ -33,11 +27,6 @@ const d = (iso) => {
 };
 const mp = (iso) => officeHymnNumber('morning_prayer', d(iso));
 const ep = (iso) => officeHymnNumber('evening_prayer', d(iso));
-
-beforeEach(() => {
-  window.localStorage.clear();
-  reloadOfficeHymns();
-});
 
 describe('the calendar', () => {
   it('finds Easter and Advent Sunday', () => {
@@ -474,12 +463,11 @@ describe('the hymns at Compline', () => {
   });
 
   it('name and link their own book', () => {
-    setShowOfficeHymns(true);
     const show = (date) =>
       mount(OfficeLines, {
         props: {
           modules: MODULES.compline,
-          hymnFor: { office: 'compline', date: d(date) },
+          hymnFor: { office: 'compline', date: d(date), hymns: 'sarum' },
         },
       });
     const lent = show('2027-02-14');
@@ -534,13 +522,100 @@ describe('the doxology of the day hours', () => {
   });
 });
 
+describe('the hymns of the eight hours', () => {
+  const HOURS = [
+    'matins',
+    'lauds',
+    'prime',
+    'terce',
+    'sext',
+    'none',
+    'vespers',
+    'compline',
+  ];
+  const day = (iso, feast) =>
+    HOURS.map((hour) => officeHymnNumber(hour, d(iso), feast));
+
+  it.each([
+    ['2026-12-17', [2, 'H3', 'H101', 'H102', 261, 'H105', 1, 264]],
+    ['2026-12-25', [17, 18, 'H101', 'H102', 261, 'H105', 18, 'H107']],
+    ['2027-01-18', ['H14', 52, 'H101', 'H102', 261, 'H105', 58, 264]],
+    ['2027-02-14', ['H32', 66, 'H101', 'H102', 261, 'H105', 65, 'H108']],
+    ['2027-03-26', Array(8).fill(null)], // Good Friday
+    ['2027-05-16', [150, 'H47', 'H101', 'H103', 261, 'H105', 151, 'H112']],
+    ['2027-06-06', [165, 'H56', 'H101', 'H102', 261, 'H105', 51, 264]],
+  ])('%s', (iso, hymns) => {
+    expect(day(iso)).toEqual(hymns);
+  });
+
+  it.each([
+    ['2026-11-30', 'Andrew the Apostle', 175, 176],
+    ['2027-05-01', 'Philip and James, Apostles', 123, 124],
+    ['2027-06-24', 'The Nativity of John the Baptist', 224, 'H81'],
+    ['2027-06-29', 'Peter and Paul, Apostles', 175, 176],
+    ['2027-07-22', 'Mary Magdalene', 'H86', 231],
+    ['2027-08-06', 'The Transfiguration of Our Lord', 'H91', 234],
+    ['2027-08-15', 'The Virgin Mary, Mother of our Lord', 214, 'H73'],
+    ['2027-09-29', 'Holy Michael and All Angels', 241, 242],
+    ['2026-12-26', 'Stephen, Deacon and Martyr', 180, 31],
+  ])('%s: %s has its own at Matins and Lauds', (iso, feast, matins, lauds) => {
+    expect(day(iso, feast).slice(0, 3)).toEqual([matins, lauds, 'H101']);
+    for (const hour of ['matins', 'lauds']) {
+      expect(officeHymnFor(hour, d(iso), feast).verses.length).toBeGreaterThan(
+        1
+      );
+    }
+  });
+
+  it("divide Bishop Ken's between them", () => {
+    const starts = HOURS.map(
+      (hour) =>
+        officeHymnFor(hour, d('2026-12-17'), undefined, 'ken').verses[0][0]
+    );
+    expect(starts).toEqual([
+      'My God, now I from sleep awake,',
+      'Awake, my soul, and with the sun',
+      'All praise to thee, who safe hast kept,',
+      'Come, holy Ghost, with God the Son,',
+      'O God of truth, O Lord of might,',
+      "O God, Creation's secret force,",
+      'All praise to thee, my God, this night,',
+      "All praise to thee, in light array'd,",
+    ]);
+  });
+
+  it('come after the Invitatory at Matins, whatever its canticle', () => {
+    const text = mount(OfficeLines, {
+      props: {
+        modules: [
+          {
+            name: 'Invitatory',
+            lines: [{ content: 'Venite', line_type: 'heading' }],
+          },
+          {
+            name: 'Psalms',
+            lines: [{ content: 'The Psalm Appointed', line_type: 'heading' }],
+          },
+        ],
+        hymnFor: { office: 'matins', date: d('2026-12-17'), hymns: 'sarum' },
+      },
+    }).text();
+    const places = [
+      'Venite',
+      'A suitable hymn may be sung.',
+      'High Word of God',
+      'The Psalm Appointed',
+    ].map((words) => text.indexOf(words));
+    expect(places).not.toContain(-1);
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+  });
+});
+
 describe("Bishop Ken's hymns", () => {
   const hymn = (office, iso = '2026-12-17', feast) =>
-    officeHymnFor(office, d(iso), feast);
+    officeHymnFor(office, d(iso), feast, 'ken');
   const firstLine = (office, iso, feast) =>
     hymn(office, iso, feast).verses[0][0];
-
-  beforeEach(() => setHymnChoice('ken'));
 
   it('take the place of the appointed ones, the same every day', () => {
     for (const [iso, feast] of [
@@ -576,11 +651,10 @@ describe("Bishop Ken's hymns", () => {
   });
 
   it('name him and his book', () => {
-    setShowOfficeHymns(true);
     const page = mount(OfficeLines, {
       props: {
         modules: MODULES.compline,
-        hymnFor: { office: 'compline', date: d('2026-12-17') },
+        hymnFor: { office: 'compline', date: d('2026-12-17'), hymns: 'ken' },
       },
     });
     expect(page.get('.office-hymn__latin').text()).toBe('A Midnight Hymn');
@@ -593,27 +667,31 @@ describe("Bishop Ken's hymns", () => {
       'https://archive.org/details/amanualprayersf03kengoog/page/n138/mode/1up'
     );
   });
-
-  it('are remembered on this device, the appointed ones being the default', () => {
-    expect(window.localStorage.getItem(CHOICE_KEY)).toBe('ken');
-    officeHymns.choice = 'appointed';
-    reloadOfficeHymns();
-    expect(officeHymns.choice).toBe('ken');
-    window.localStorage.setItem(CHOICE_KEY, 'other');
-    reloadOfficeHymns();
-    expect(officeHymns.choice).toBe('appointed');
-  });
 });
 
-describe('the choice of hymns in the Display panel', () => {
-  it('is offered while hymns are on', async () => {
-    const panel = mount(DisplaySettings, { global: { plugins: [ui] } });
-    const choice = () => panel.find('[aria-label="Which hymns"]');
-    expect(choice().exists()).toBe(false);
-    setShowOfficeHymns(true);
-    await nextTick();
-    await choice().findAll('button')[1].trigger('click');
-    expect(officeHymns.choice).toBe('ken');
+describe('the choice in the settings', () => {
+  it('is off unless hymns are chosen, and Sarum unless Ken is', () => {
+    expect(chosenHymns(false)).toBeNull();
+    expect(chosenHymns({ additional_readings: 'off' })).toBeNull();
+    expect(chosenHymns({ additional_readings: 'homilies-rule' })).toBeNull();
+    expect(chosenHymns({ additional_readings: 'hymns' })).toBe('sarum');
+    expect(
+      chosenHymns({ additional_readings: 'keble-hymns', office_hymns: 'ken' })
+    ).toBe('ken');
+    expect(
+      chosenHymns({ additional_readings: 'keble', office_hymns: 'ken' })
+    ).toBeNull();
+  });
+
+  it('is left out of what the server is asked for', () => {
+    const asked = (settings) => settingsQuery(settings);
+    expect(asked({ additional_readings: 'hymns', office_hymns: 'ken' })).toBe(
+      'additional_readings=off'
+    );
+    expect(
+      asked({ psalter: '60', additional_readings: 'homilies-rule-hymns' })
+    ).toBe('psalter=60&additional_readings=homilies-rule');
+    expect(asked({ psalter: '60' })).toBe('psalter=60');
   });
 });
 
@@ -671,19 +749,23 @@ const MODULES = {
 
 function officeText(office, date) {
   return mount(OfficeLines, {
-    props: { modules: MODULES[office], hymnFor: { office, date: d(date) } },
+    props: {
+      modules: MODULES[office],
+      hymnFor: { office, date: d(date), hymns: 'sarum' },
+    },
   }).text();
 }
 
 describe('in the office', () => {
-  it('is left out until the reader turns hymns on', () => {
-    expect(officeText('morning_prayer', '2026-12-17')).not.toContain(
-      'High Word of God'
-    );
+  it('is left out unless the reader has chosen hymns', () => {
+    const text = mount(OfficeLines, {
+      props: { modules: MODULES.morning_prayer, hymnFor: null },
+    }).text();
+    expect(text).toContain('Let us pause');
+    expect(text).not.toContain('High Word of God');
   });
 
   it('follows the rubric for a hymn in Morning Prayer, with its credit', () => {
-    setShowOfficeHymns(true);
     const text = officeText('morning_prayer', '2026-12-17');
     expect(text.indexOf('A hymn or anthem may be sung.')).toBeLessThan(
       text.indexOf('High Word of God')
@@ -699,7 +781,6 @@ describe('in the office', () => {
   it.each(['morning_prayer', 'evening_prayer'])(
     'comes between the collects and the Great Litany at %s',
     (office) => {
-      setShowOfficeHymns(true);
       const module = (name, heading) => ({
         name,
         lines: [
@@ -713,7 +794,7 @@ describe('in the office', () => {
             module('Additional Collects', 'A Collect for Grace'),
             module('Great Litany', 'The Great Litany'),
           ],
-          hymnFor: { office, date: d('2026-12-23') },
+          hymnFor: { office, date: d('2026-12-23'), hymns: 'sarum' },
         },
       }).text();
       const places = [
@@ -728,7 +809,6 @@ describe('in the office', () => {
   );
 
   it('adds the Prayer Book rubric at Midday Prayer and Compline', () => {
-    setShowOfficeHymns(true);
     const midday = officeText('midday_prayer', '2026-12-17');
     expect(midday.indexOf('O God, make speed')).toBeLessThan(
       midday.indexOf('A suitable hymn may be sung.')
@@ -746,17 +826,8 @@ describe('in the office', () => {
   });
 
   it('prints nothing on days without an office hymn', () => {
-    setShowOfficeHymns(true);
     const text = officeText('morning_prayer', '2027-03-26');
     expect(text).not.toContain('The English Hymnal');
-  });
-
-  it('remembers the choice on this device', () => {
-    setShowOfficeHymns(true);
-    expect(window.localStorage.getItem(STORAGE_KEY)).toBe('true');
-    officeHymns.show = false;
-    reloadOfficeHymns();
-    expect(officeHymns.show).toBe(true);
   });
 });
 
@@ -768,11 +839,14 @@ describe('the source of a hymn', () => {
   });
 
   it('is linked from its credit', () => {
-    setShowOfficeHymns(true);
     const link = mount(OfficeLines, {
       props: {
         modules: MODULES.morning_prayer,
-        hymnFor: { office: 'morning_prayer', date: d('2026-12-17') },
+        hymnFor: {
+          office: 'morning_prayer',
+          date: d('2026-12-17'),
+          hymns: 'sarum',
+        },
       },
     }).get('.office-hymn__credit a');
     expect(link.text()).toBe('The English Hymnal (1906), no. 2');
@@ -783,11 +857,10 @@ describe('the source of a hymn', () => {
 
 describe('a hymn used in part', () => {
   const show = (office, date, feast) => {
-    setShowOfficeHymns(true);
     return mount(OfficeLines, {
       props: {
         modules: MODULES.morning_prayer,
-        hymnFor: { office, date: d(date), feast },
+        hymnFor: { office, date: d(date), feast, hymns: 'sarum' },
       },
     });
   };
@@ -821,7 +894,7 @@ describe('the contents in the margin', () => {
   const entries = () =>
     page.findAll('.office-contents__link').map((link) => link.text());
 
-  it('lists the hymn in its place while hymns are on', async () => {
+  it('lists the hymn in its place', async () => {
     const heading = (content) => ({ content, line_type: 'heading' });
     const modules = [
       { name: 'collects', lines: [heading('The Collects')] },
@@ -836,7 +909,11 @@ describe('the contents in the margin', () => {
         components: { OfficeContents, OfficeLines },
         setup: () => ({
           modules,
-          hymnFor: { office: 'morning_prayer', date: d('2026-12-17') },
+          hymnFor: {
+            office: 'morning_prayer',
+            date: d('2026-12-17'),
+            hymns: 'sarum',
+          },
         }),
         template: `<div>
           <OfficeContents :source="modules" />
@@ -845,12 +922,6 @@ describe('the contents in the margin', () => {
       },
       { attachTo: document.body }
     );
-    await nextTick();
-    await nextTick();
-    expect(entries()).toHaveLength(3);
-
-    setShowOfficeHymns(true);
-    await nextTick();
     await nextTick();
     await nextTick();
     expect(entries()).toEqual([

@@ -119,46 +119,7 @@
       />
     </section>
 
-    <section class="display-row display-row--inline">
-      <div class="display-row__copy">
-        <h3 class="display-row__label">Office hymns</h3>
-        <p class="display-row__hint">
-          Include a hymn at each office where the Prayer Book allows one, from
-          <a :href="HYMN_BOOK_URL" target="_blank" rel="noopener noreferrer"
-            >The English Hymnal (1906)</a
-          >
-          and
-          <a :href="HYMNER_URL" target="_blank" rel="noopener noreferrer"
-            >The Hymner (1905)</a
-          >.
-        </p>
-      </div>
-      <UiSwitch
-        :model-value="officeHymns.show"
-        label="Show office hymns"
-        @update:model-value="setShowOfficeHymns"
-      />
-    </section>
-
-    <section v-if="officeHymns.show" class="display-row">
-      <h3 class="display-row__label">Which hymns</h3>
-      <UiSegmented
-        :model-value="officeHymns.choice"
-        block
-        aria-label="Which hymns"
-        :options="HYMN_CHOICES"
-        @update:model-value="setHymnChoice"
-      />
-      <p class="display-row__hint">
-        The hymn of the day changes with the season and the feast.
-        <a :href="KEN_BOOK_URL" target="_blank" rel="noopener noreferrer"
-          >Bishop Ken’s three</a
-        >, for morning, evening and midnight, are the same every day; Midday
-        Prayer keeps the hymn of the day.
-      </p>
-    </section>
-
-    <section v-if="officeHymns.show" class="display-row">
+    <section v-if="hymnsChosen" class="display-row">
       <h3 class="display-row__label">Hymn music</h3>
       <UiSegmented
         :model-value="officeHymns.music"
@@ -173,16 +134,12 @@
 
 <script setup>
 import { computed } from 'vue';
+import { useStore } from 'vuex';
 import {
-  HYMNER_URL,
-  HYMN_BOOK_URL,
-  HYMN_CHOICES,
   HYMN_MUSIC,
-  KEN_BOOK_URL,
+  chosenHymns,
   officeHymns,
-  setHymnChoice,
   setHymnMusic,
-  setShowOfficeHymns,
 } from '@/helpers/officeHymns';
 import TextSizeControl from '@/components/TextSizeControl.vue';
 import {
@@ -205,6 +162,10 @@ defineProps({
   showAudio: { type: Boolean, default: true },
   compact: { type: Boolean, default: false },
 });
+
+// The hymns themselves are chosen in the settings.
+const store = useStore();
+const hymnsChosen = computed(() => Boolean(chosenHymns(store?.state.settings)));
 
 const themes = THEMES;
 const fonts = READING_FONTS;

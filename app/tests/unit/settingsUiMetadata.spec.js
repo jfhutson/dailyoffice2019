@@ -105,7 +105,7 @@ it.each(['church fathers', 'homily', 'sermon', 'saints', 'keble', 'oblate'])(
       {
         name: 'additional_readings',
         setting_type: 2,
-        title: 'Additional Readings',
+        title: 'Additional Readings and Hymns',
         options: [],
       },
       () => Promise.resolve()

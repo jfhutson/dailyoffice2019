@@ -34,6 +34,7 @@ export const NESTED_SETTINGS = {
   christian_year_office: { within: 'additional_readings', when: 'keble' },
   rule_of_benedict_office: { within: 'additional_readings', when: 'rule' },
   saints_lives_office: { within: 'additional_readings', when: 'lives' },
+  office_hymns: { within: 'additional_readings', when: 'hymns' },
 };
 
 export const SETTINGS_UI_FALLBACK_METADATA = {
@@ -136,6 +137,11 @@ export const SETTINGS_UI_FALLBACK_METADATA = {
     category: 'Readings',
     priority: 229,
     keywords: ['saints', 'lives', 'legends', 'biography', 'matins', 'breviary'],
+  },
+  office_hymns: {
+    category: 'Readings',
+    priority: 230,
+    keywords: ['hymnal', 'sing', 'sarum', 'ken', 'breviary'],
   },
   reading_audio: {
     category: 'Audio',
@@ -405,6 +411,7 @@ const MULTI_CHOICE_SETTINGS = {
     'keble',
     'rule',
     'lives',
+    'hymns',
   ]),
 };
 

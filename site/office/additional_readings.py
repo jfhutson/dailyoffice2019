@@ -84,7 +84,10 @@ def gospel_spans(passage):
 
 
 def chosen_readings(settings):
-    """The sources chosen in the additional_readings setting: "off", or their names joined by hyphens."""
+    """The sources chosen in the additional_readings setting: "off", or their names joined by hyphens.
+
+    It can also have "hymns", which the app adds itself.
+    """
     chosen = (settings.get("additional_readings") or "off").split("-")
     return [source for source in SOURCES if source in chosen]
 

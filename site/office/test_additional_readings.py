@@ -521,13 +521,38 @@ class SettingTests(TestCase):
 
     def test_it_is_off_by_default_with_an_option_for_every_choice(self):
         values = [option.value for option in self.options]
-        self.assertEqual([value for value in values if "-" not in value], ["off", *readings.SOURCES])
+        self.assertEqual([value for value in values if "-" not in value], ["off", *readings.SOURCES, "hymns"])
         # Share links made before the lives were added keep their meaning.
         self.assertFalse([value for value in values[:16] if "lives" in value])
-        self.assertEqual(len(set(values)), 32)
-        self.assertEqual(len({option.abbreviation for option in self.options}), 32)
+        self.assertEqual(len(set(values)), 64)
+        self.assertEqual(len({option.abbreviation for option in self.options}), 64)
         for value in values[1:]:
-            self.assertEqual("-".join(readings.chosen_readings({"additional_readings": value})), value)
+            chosen = readings.chosen_readings({"additional_readings": value})
+            self.assertIn(value, ("-".join(chosen), "-".join(chosen + ["hymns"])))
+
+    def test_hymns_are_a_choice_with_and_without_the_readings(self):
+        self.assertEqual(self.setting.title, "Additional Readings and Hymns")
+        hymns = [option for option in self.options if "hymns" in option.value.split("-")]
+        self.assertEqual(hymns[0].value, "hymns")
+        self.assertEqual(len(hymns), 32)
+        # Share links already made keep their letters.
+        self.assertEqual("".join(option.abbreviation for option in hymns[:16]), "abcdefghijklmnop")
+        self.assertFalse([option.value for option in hymns[:16] if "lives" in option.value])
+        self.assertEqual("".join(option.abbreviation for option in self.options[:16]), "ABCDEFGHIJKLMNOP")
+
+    def test_which_hymns_follows_the_offices(self):
+        hymns = Setting.objects.get(name="office_hymns")
+        last = Setting.objects.get(name="saints_lives_office")
+        self.assertEqual(hymns.order, last.order + 1)
+        self.assertGreater(hymns.setting_string_order, last.setting_string_order)
+        values = list(hymns.settingoption_set.order_by("order").values_list("value", "abbreviation"))
+        self.assertEqual(values, [("sarum", "A"), ("ken", "B")])
+        for setting in Setting.objects.filter(site=hymns.site, setting_type=hymns.setting_type).exclude(pk=hymns.pk):
+            self.assertNotEqual(setting.order, hymns.order, setting.name)
+        # Its place in share links is its own.
+        self.assertEqual(
+            Setting.objects.filter(site=hymns.site, setting_string_order=hymns.setting_string_order).count(), 1
+        )
 
     def test_each_source_is_linked(self):
         for option in self.options:

@@ -5039,6 +5039,11 @@ SETTING_UI_METADATA = {
         "ui_priority": 229,
         "ui_keywords": ["saints", "lives", "legends", "biography", "matins", "breviary"],
     },
+    "office_hymns": {
+        "ui_category": "Readings",
+        "ui_priority": 230,
+        "ui_keywords": ["hymnal", "sing", "sarum", "ken", "breviary"],
+    },
     "reading_audio": {
         "ui_category": "Audio",
         "ui_priority": 40,
