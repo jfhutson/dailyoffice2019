@@ -1,3 +1,4 @@
+from churchcal.calculations import is_pentecost
 from office.api.views import Module, Line
 
 
@@ -65,10 +66,7 @@ class EPOpeningSentence(Module):
                 "citation": "ISAIAH 60:3",
             }
 
-        if (
-            self.office.date.primary_evening.name == "The Day of Pentecost"
-            or self.office.date.primary_evening.name == "Eve of The Day of Pentecost"
-        ):
+        if is_pentecost(self.office.date.primary_evening):
             if self.office.date.date.year % 2 == 0:
                 return {
                     "sentence": "The Spirit and the Bride say, “Come.” And let the one who hears say, “Come.” And let the one who is thirsty come; let the one who desires take the water of life without price.",
