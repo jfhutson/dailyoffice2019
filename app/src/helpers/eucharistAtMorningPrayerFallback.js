@@ -7,7 +7,11 @@
   the live server, would read others, so the office is marked like one whose
   feast is imitated, which has none.
 */
-import { eucharistReadings } from './eucharistFallback';
+import {
+  EUCHARIST_NAMES,
+  eucharistReadings,
+  yearLetter,
+} from './eucharistFallback';
 import { eucharistModules } from './feastChoiceFallback';
 import {
   chosen,
@@ -16,6 +20,7 @@ import {
   psalmLines,
   serverHasLectionary,
 } from './lectionary1979Fallback';
+import { eucharistSource } from './readingSources';
 
 const LESSONS = [
   ['First Reading', 'The First Lesson'],
@@ -67,16 +72,23 @@ export function appointed1979(commemoration, date, psalter) {
       / Lesson$| Gospel$/.test(name) &&
       readings.findIndex((other) => other.number === number) === index
   );
-  return { psalm: readings.find(({ psalm }) => psalm)?.psalm, lessons };
+  const source = eucharistSource(
+    EUCHARIST_NAMES['1979-2'],
+    commemoration.rank.name,
+    yearLetter(utc),
+    commemoration.name
+  );
+  return { psalm: readings.find(({ psalm }) => psalm)?.psalm, lessons, source };
 }
 
-async function modules1979(modules, { psalm, lessons }, { settings, apiUrl }) {
+async function modules1979(modules, day, { settings, apiUrl }) {
+  const { psalm, lessons, source } = day;
   const abbreviated = settings.reading_length === 'abbreviated';
   const read = await Promise.all(
     LESSONS.slice(0, lessons.length).map(async ([name, heading], index) => ({
       name,
       lines: [
-        line(heading, 'heading'),
+        line(heading, 'heading', { source }),
         ...(await passageLines(
           lessons[index][abbreviated ? 'short' : 'full'],
           settings,
@@ -96,7 +108,7 @@ async function modules1979(modules, { psalm, lessons }, { settings, apiUrl }) {
       result.push({
         ...module,
         lines: [
-          line('The Psalm Appointed', 'heading'),
+          line('The Psalm Appointed', 'heading', { source }),
           line('Sunday & Holy Day Psalms', 'subheading'),
           ...(await psalmLines([psalm], settings, apiUrl)),
           ...(gloria > 0 ? module.lines.slice(gloria - 1) : []),
@@ -156,10 +168,7 @@ export async function withEucharistOfDay(data, context) {
     }
     // The server has a third lesson only at the Eucharist.
     if (saint && !hasThirdLesson(data.modules))
-      return marked(
-        data,
-        await eucharistModules(data.modules, saint.name, context)
-      );
+      return marked(data, await eucharistModules(data.modules, saint, context));
   } catch {
     // Not reachable, or not in the live server's calendar: the day's own.
   }

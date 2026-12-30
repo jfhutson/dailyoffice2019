@@ -20,14 +20,18 @@ import {
   psalm,
   psalms1979,
 } from './lectionary1979Fallback';
-import { EUCHARIST_NAMES, eucharistReadings } from './eucharistFallback';
+import {
+  EUCHARIST_NAMES,
+  eucharistReadings,
+  yearLetter,
+} from './eucharistFallback';
 import {
   appointed as appointedHistoric,
   historicPsalms,
   SUBHEADINGS,
 } from './historicLectionariesFallback';
+import { eucharistSource, OFFICE_1979 } from './readingSources';
 
-const NAME_1979 = '1979 Daily Office Lectionary';
 const OFFICES = { mp: 'Morning Prayer', ep: 'Evening Prayer' };
 const NUMBERS = ['First', 'Second', 'Third'];
 
@@ -71,7 +75,7 @@ function psalmHtml(portion, data, { psalms, style }) {
   return `<div class='psalm'><h3>${citationOf(portion)}</h3>${lines.join('')}</div>`;
 }
 
-async function psalmReading(portions, context) {
+async function psalmReading(portions, source, context) {
   const plural = portions.length > 1 ? 's' : '';
   const texts = await Promise.all(
     portions.map(async (portion) =>
@@ -85,11 +89,12 @@ async function psalmReading(portions, context) {
     testament: 'OT',
     cycle: null,
     reading_number: 0,
+    source,
   };
   return { full: format, abbreviated: format };
 }
 
-async function lessonFormat(passages, index, { translation, apiUrl }) {
+async function lessonFormat(passages, index, source, { translation, apiUrl }) {
   const texts = await Promise.all(
     passages.map((text) =>
       bibleText(text, { bible_translation: translation }, apiUrl).catch(() =>
@@ -105,15 +110,18 @@ async function lessonFormat(passages, index, { translation, apiUrl }) {
     testament: APOCRYPHA.has(book) ? 'DC' : null,
     cycle: null,
     reading_number: index + 1,
+    source,
   };
 }
 
-async function lessonReading({ full, abbreviated }, index, context) {
-  const whole = await lessonFormat(full, index, context);
+async function lessonReading({ full, abbreviated, source }, index, context) {
+  const whole = await lessonFormat(full, index, source, context);
   const same = full.join() === abbreviated.join();
   return {
     full: whole,
-    abbreviated: same ? whole : await lessonFormat(abbreviated, index, context),
+    abbreviated: same
+      ? whole
+      : await lessonFormat(abbreviated, index, source, context),
   };
 }
 
@@ -123,8 +131,10 @@ function appointedFor(table, day, office, feasts, psalms) {
     const entry = appointed1979(day, office, table === '1979-3', feasts);
     return {
       occasion: entry.occasion,
+      source: entry.source,
       portions: psalms1979(entry.psalms, psalms),
-      lessons: entry.lessons.map((citation) => ({
+      lessons: entry.lessons.map((citation, index) => ({
+        source: entry.lessonSources[index],
         full: [passage(citation)],
         abbreviated: [passage(citation, true)],
       })),
@@ -133,8 +143,10 @@ function appointedFor(table, day, office, feasts, psalms) {
   const entry = appointedHistoric(table, day, office, feasts);
   return {
     occasion: entry.occasion,
+    source: entry.source,
     portions: entry.psalms && historicPsalms(entry.psalms.split(','), psalms),
     lessons: entry.lessons.map((passages) => ({
+      source: entry.lessonsSource,
       full: passages,
       abbreviated: passages,
     })),
@@ -142,14 +154,14 @@ function appointedFor(table, day, office, feasts, psalms) {
 }
 
 // One reading of eucharistReadings, as mass_readings on the server.
-async function eucharistReading(reading, context) {
+async function eucharistReading(reading, source, context) {
   const { name, number, psalm: portion, shortPsalm, full, short } = reading;
   const format = async (text, verses) => {
     if (verses) {
-      const { full: psalms } = await psalmReading([verses], context);
+      const { full: psalms } = await psalmReading([verses], source, context);
       return { ...psalms, name, reading_number: number };
     }
-    const lesson = await lessonFormat([text], number - 1, context);
+    const lesson = await lessonFormat([text], number - 1, source, context);
     const testament = reading.testament || lesson.testament;
     return { ...lesson, name, testament };
   };
@@ -178,6 +190,11 @@ async function eucharists(table, day, calendarDay, live, context) {
   ];
   const services = ordered.flatMap((commemoration) => {
     const { name, rank } = commemoration;
+    const source = eucharistSource(
+      EUCHARIST_NAMES[table],
+      rank.name,
+      yearLetter(day)
+    );
     const own = live.filter(
       (s) => s.name === name || s.name.startsWith(`${name} (`)
     );
@@ -194,7 +211,7 @@ async function eucharists(table, day, calendarDay, live, context) {
         lectionary: EUCHARIST_NAMES[table],
         imitated: true,
         readings: await Promise.all(
-          readings.map((reading) => eucharistReading(reading, context))
+          readings.map((reading) => eucharistReading(reading, source, context))
         ),
       };
     });
@@ -210,7 +227,9 @@ async function eucharists(table, day, calendarDay, live, context) {
 export async function withReadingsLectionary(data, context) {
   const { date, settings, psalms } = context;
   const table = chosen(settings || {}, 'mp');
-  const lectionary = table.startsWith('1979') ? NAME_1979 : SUBHEADINGS[table];
+  const lectionary = table.startsWith('1979')
+    ? OFFICE_1979
+    : SUBHEADINGS[table];
   const services = Object.values(data?.services || {});
   const daily = services.filter(({ type }) => type === 'daily_office');
   const masses = services.filter(({ type }) => type === 'mass');
@@ -231,7 +250,7 @@ export async function withReadingsLectionary(data, context) {
       const alone = (format) => ({ ...format, cycle: null });
       const readings = await Promise.all([
         entry.portions || !monthly
-          ? psalmReading(entry.portions || [], context)
+          ? psalmReading(entry.portions || [], entry.source, context)
           : { full: alone(monthly.full), abbreviated: alone(monthly.full) },
         ...entry.lessons.map((lesson, index) =>
           lessonReading(lesson, index, context)

@@ -18,6 +18,15 @@ import middayData from '../../../site/office/data/midday_1979.json';
 import { middayPsalms } from './middayPsalmsFallback';
 import { hasEucharistLessons } from './principalLiturgyFallback';
 import {
+  CUSTOMARY,
+  MIDDAY as MIDDAY_2019,
+  OFFICE_1979,
+  rowName,
+  sourced,
+  withDay,
+  yearName,
+} from './readingSources';
+import {
   aelfricPassage,
   aelfricSupplement,
   SHORT_PASSAGES,
@@ -408,27 +417,46 @@ function threeReadings(number, lessons, other, office, once) {
   return [otherFirst, last].filter(Boolean);
 }
 
-function fromEntry(number, entry, other, office, once) {
+// Where an entry's psalms and lessons come from (lectionary_1979.py _source).
+function sourceOf(number, entry, occasion) {
+  const table = occasion ? 'Holy Days' : yearName(number);
+  return withDay(
+    `${OFFICE_1979}, ${table}`,
+    entry.title || rowName(entry.week, entry.day)
+  );
+}
+
+function fromEntry(number, entry, other, office, once, occasion = '') {
   const when = office === 'mp' ? 'morning' : 'evening';
   const [morning, evening] = split(entry.lessons);
   let explicit = office === 'mp' ? morning : evening;
   if (!morning && !evening && !entry.psalms.morning) explicit = entry.lessons;
   let lessons;
+  let borrows = true;
   if (explicit && office === 'mp' && explicit.second && explicit.gospel) {
     lessons = threeReadings(number, explicit, other, office, once);
   } else if (explicit) {
     lessons = ['first', 'second', 'gospel']
       .map((k) => explicit[k])
       .filter(Boolean);
+    borrows = false;
   } else if (morning || evening) {
     lessons = threeReadings(number, morning || evening, other, office, once);
   } else {
     lessons = threeReadings(number, entry.lessons, other, office, once);
   }
+  const source = sourceOf(number, entry, occasion);
+  const lessonSources = lessons.map(() => source);
+  // At Evening Prayer the first lesson is the other year's (threeReadings).
+  if (borrows && other && office === 'ep' && !once)
+    lessonSources[0] = `${sourceOf(3 - number, other)} (at Evening Prayer the first lesson is the other year’s)`;
   return {
     title: entry.title || '',
     psalms: entry.psalms[when] || [],
     lessons,
+    source,
+    lessonSources,
+    ...(occasion && { occasion }),
   };
 }
 
@@ -451,19 +479,14 @@ export function appointed(
     eveningFeast !== 'thanksgiving'
   ) {
     const eve = eveOf(eveningFeast);
-    if (eve)
-      return { ...fromEntry(number, eve, null, office, once), occasion: 'eve' };
+    if (eve) return fromEntry(number, eve, null, office, once, 'eve');
   }
   if (feast) {
     const entry =
       feast === 'thanksgiving'
         ? data.holy_days.find((e) => e.title === 'Thanksgiving Day')
         : holyDayOn(feast);
-    if (entry)
-      return {
-        ...fromEntry(number, entry, null, office, once),
-        occasion: 'feast',
-      };
+    if (entry) return fromEntry(number, entry, null, office, once, 'feast');
   }
   const [morningKey, eveningKey] = temporalKeys(date);
   if (office === 'ep' && eveningKey) {
@@ -1457,7 +1480,7 @@ async function madeUpLines(lessons, settings, apiUrl) {
     lines.push(...(await readingLines(citation, settings, apiUrl)));
   }
   lines.push(line('A meditation, silent or spoken, may follow.', 'rubric'));
-  return lines;
+  return sourced(lines, OFFICE_1979);
 }
 
 /*
@@ -1489,7 +1512,13 @@ async function withMidday1979(modules, date, settings, apiUrl) {
   for (const text of passages)
     lines.push(...(await passageLines(text, settings, apiUrl)));
   lines.push(line('A meditation, silent or spoken, may follow.', 'rubric'));
-  return modules.map((m) => (m === module ? { ...m, lines } : m));
+  const source =
+    choice === 'aelfric-supplement'
+      ? `${CUSTOMARY}, Supplemental Lectionary`
+      : `Supplementary readings for the ${OFFICE_1979}, ${yearName(yearNumber(day))}`;
+  return modules.map((m) =>
+    m === module ? { ...m, lines: sourced(lines, source) } : m
+  );
 }
 
 // The server's short passage swapped for the one the Customary appoints.
@@ -1508,7 +1537,10 @@ function withShortPassage(modules, module, day, settings) {
       return { ...l, content: passage.citation, audio_id: null };
     return l;
   });
-  return modules.map((m) => (m === module ? { ...m, lines } : m));
+  const source = `${MIDDAY_2019}, by the ${CUSTOMARY}`;
+  return modules.map((m) =>
+    m === module ? { ...m, lines: sourced(lines, source) } : m
+  );
 }
 
 // The Midday Prayer Psalms setting (middayPsalmsFallback.js).
@@ -1525,7 +1557,9 @@ async function withMiddayPsalms(modules, date, settings, apiUrl, calendarDay) {
     ...(await psalmLines(psalmList(psalms.split(',')), settings, apiUrl)),
     ...tail,
   ];
-  return modules.map((m) => (m === module ? { ...m, lines } : m));
+  return modules.map((m) =>
+    m === module ? { ...m, lines: sourced(lines, CUSTOMARY) } : m
+  );
 }
 
 const psalmCache = new Map();
@@ -1635,18 +1669,21 @@ export async function withLectionary1979(
     if (!module) continue;
     const citation = appointedDay.lessons[index];
     if (!citation) continue;
-    module.lines = [
-      module.lines[0],
-      ...(await readingLines(citation, settings, apiUrl)),
-    ];
+    module.lines = sourced(
+      [module.lines[0], ...(await readingLines(citation, settings, apiUrl))],
+      appointedDay.lessonSources[index]
+    );
   }
   // With three readings, the third.
   const third = appointedDay.lessons[2];
   if (third) {
-    const lines = [
-      line('The Third Lesson', 'heading'),
-      ...(await readingLines(third, settings, apiUrl)),
-    ];
+    const lines = sourced(
+      [
+        line('The Third Lesson', 'heading'),
+        ...(await readingLines(third, settings, apiUrl)),
+      ],
+      appointedDay.lessonSources[2]
+    );
     const existing = replaced.find((m) => m.name === 'Third Reading');
     if (existing) {
       existing.lines = lines;
@@ -1667,9 +1704,10 @@ export async function withLectionary1979(
     psalms.lines = [
       line(
         list.length > 1 ? 'The Psalms Appointed' : 'The Psalm Appointed',
-        'heading'
+        'heading',
+        { source: appointedDay.source }
       ),
-      line('1979 Daily Office Lectionary', 'subheading'),
+      line(OFFICE_1979, 'subheading'),
       ...(await psalmLines(list, settings, apiUrl)),
       ...tail,
     ];

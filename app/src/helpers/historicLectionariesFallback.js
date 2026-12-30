@@ -25,6 +25,7 @@ import {
   psalmList,
 } from './lectionary1979Fallback';
 import { hasEucharistLessons } from './principalLiturgyFallback';
+import { psalterSource, rowName, sourced, withDay } from './readingSources';
 
 const DATA = {
   'rec-2005': rec2005,
@@ -310,6 +311,14 @@ export function appointed(table, date, office, { feast, eveningFeast } = {}) {
         ? 'Psalms for the Sundays'
         : '';
   }
+  // An ordinary weekday's title is only "Tuesday".
+  const name = title && title !== weekday ? title : rowName(week, weekday);
+  result.lessonsSource = withDay(SUBHEADINGS[table], name);
+  // Without psalms, the monthly Psalter is read.
+  const psalmsFrom = [...new Set([SUBHEADINGS[table], result.psalmsFrom])];
+  result.source = result.psalms
+    ? withDay(psalmsFrom.filter(Boolean).join(', '), name)
+    : psalterSource('30', date.getUTCDate());
   return result;
 }
 
@@ -428,7 +437,7 @@ export async function withHistoricLectionaries(
     const lines = [module.lines[0]];
     for (const text of passages)
       lines.push(...(await passageLines(text, settings, apiUrl)));
-    module.lines = lines;
+    module.lines = sourced(lines, appointedDay.lessonsSource);
   }
   const module = replaced.find((m) => m.name === 'Psalms');
   if (module) {
@@ -451,7 +460,8 @@ export async function withHistoricLectionaries(
     module.lines = [
       line(
         list.length > 1 ? 'The Psalms Appointed' : 'The Psalm Appointed',
-        'heading'
+        'heading',
+        { source: appointedDay.source }
       ),
       line(
         thirtyDays ? 'Thirty Day Cycle' : appointedDay.psalmsFrom,

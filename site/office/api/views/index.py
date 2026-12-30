@@ -51,6 +51,7 @@ from office import (
     gloria_patri,
     historic_lectionaries,
     lectionary_1979,
+    reading_sources,
     midday_psalms,
     midday_readings,
     response_cache,
@@ -1078,6 +1079,19 @@ class EPInvitatory(Module):
         return drop_cap(self._ftl(file))
 
 
+def sourced(line, source):
+    """The line, naming where its psalms or its lesson come from (see reading_sources.py)."""
+    if source:
+        line["source"] = source
+    return line
+
+
+def titled(title, lines):
+    """A lesson under its heading, which takes the source that the lesson was built with."""
+    source = lines[0].pop("source", None) if lines else None
+    return [sourced(Line(title, "heading"), source)] + lines
+
+
 class ReadingModule(Module):
     def remove_headings_if_needed(self, text):
         # The citation above the reading already names the chapter.
@@ -1146,9 +1160,15 @@ class ReadingModule(Module):
         if number > len(lessons):
             return []
         lesson = lessons[number - 1]
+        source = self.eucharist_source(eucharistic_lectionaries.NAMES["1979-2"])
         if abbreviated and lesson.short_citation:
-            return self.passage_lines(lesson.short_citation, lesson.short_scripture)
-        return self.passage_lines(lesson.long_citation, lesson.long_scripture)
+            return self.passage_lines(lesson.short_citation, lesson.short_scripture, source)
+        return self.passage_lines(lesson.long_citation, lesson.long_scripture, source)
+
+    def eucharist_source(self, name=reading_sources.EUCHARIST_2019):
+        date = self.office.date
+        kept = self.lesser_saint or date.primary
+        return reading_sources.eucharist(name, kept.rank.name, date.year.mass_year, kept.name)
 
     def uses_mass_readings(self, office):
         """
@@ -1172,7 +1192,7 @@ class ReadingModule(Module):
         text = GenericDailyOfficeSerializer.handle_html(text, html=True, no_generate=True, voice=voice)
 
         lines = [
-            Line(citation, "subheading"),
+            sourced(Line(citation, "subheading"), self.eucharist_source()),
             Line(self.audio(citation, reading.testament), "html"),
             Line(passage_to_citation(citation, language=self.language), "reader"),
             Line("", "spacer"),
@@ -1186,7 +1206,7 @@ class ReadingModule(Module):
                 line["audio_voice"] = voice
         return [line for line in lines if line and (line["content"] or line["line_type"] == "spacer")]
 
-    def get_reading(self, field, abbreviated=False, translation="esv", text_only=False, selection=None):
+    def get_reading(self, field, abbreviated=False, translation="esv", text_only=False, selection=None, source=None):
         if selection:
             passage = selection.passage
             text = selection.text
@@ -1220,7 +1240,7 @@ class ReadingModule(Module):
             return text
 
         lines = [
-            Line(subheading, "subheading"),
+            sourced(Line(subheading, "subheading"), source),
             Line(self.audio(passage, testament) if not selection or actual_translation == "esv" else None, "html"),
             Line(citation, "reader"),
             Line("", "spacer"),
@@ -1274,28 +1294,32 @@ class ReadingModule(Module):
                 translation,
                 abbreviated,
             )
+        source = reading_sources.office_2019(self.office.office_readings, self.office.date)
         if int(reading_cycle) == 2:
             office = "ep" if self.office.date.date.year % 2 == 0 else "mp"
+            source += f", {'Evening' if office == 'ep' else 'Morning'} Prayer (two-year cycle)"
+        if selection:
+            source += ", in place of a lesson from the Apocrypha"
 
         reading_field = "{}_reading_{}".format(office, number)
-        return self.get_reading(reading_field, abbreviated, translation, selection=selection)
+        return self.get_reading(reading_field, abbreviated, translation, selection=selection, source=source)
 
     def get_1979_reading(self, office, number):
         lessons = self.office.appointed_1979(office).lessons
         if number > len(lessons):
             return [] if number < 3 else None
         passage = lessons[number - 1].passage(self.office.settings["reading_length"] == "abbreviated")
-        return self.passage_lines(passage, self.office.readings_1979.get(passage))
+        return self.passage_lines(passage, self.office.readings_1979.get(passage), lessons[number - 1].source)
 
-    def passage_lines(self, passage, scripture):
+    def passage_lines(self, passage, scripture, source=None):
         testament = lectionary_1979.testament(passage)
         text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
         if text:
             selection = ReadingSelection(scripture, testament, text, translation)
-            return self.get_reading(None, translation=self.bible_translation, selection=selection)
+            return self.get_reading(None, translation=self.bible_translation, selection=selection, source=source)
         # The text has not been imported yet (see the import_scripture command).
         return [
-            Line(passage, "subheading"),
+            sourced(Line(passage, "subheading"), source),
             Line(passage_to_citation(passage, language=self.language), "reader"),
             Line("The text of this reading is not yet available here.", "rubric"),
         ]
@@ -1306,21 +1330,12 @@ class ReadingModule(Module):
             return None
         if number > len(lessons):
             return []
+        lesson = lessons[number - 1]
         lines = []
-        for passage in lessons[number - 1].passages:
-            testament = lectionary_1979.testament(passage)
-            scripture = self.office.readings_historic.get(passage)
-            text, translation = scripture_translation(scripture, self.bible_translation) if scripture else (None, None)
-            if text:
-                selection = ReadingSelection(scripture, testament, text, translation)
-                lines += self.get_reading(None, translation=self.bible_translation, selection=selection)
-            else:
-                # The text has not been imported yet (see the import_scripture command).
-                lines += [
-                    Line(passage, "subheading"),
-                    Line(passage_to_citation(passage, language=self.language), "reader"),
-                    Line("The text of this reading is not yet available here.", "rubric"),
-                ]
+        for index, passage in enumerate(lesson.passages):
+            # The heading above names the source once.
+            source = lesson.source if index == 0 else None
+            lines += self.passage_lines(passage, self.office.readings_historic.get(passage), source)
         return lines
 
 
@@ -1328,16 +1343,14 @@ class MPFirstReading(ReadingModule):
     name = "First Reading"
 
     def get_lines(self):
-        reading_heading = [Line("The First Lesson", line_type="heading")]
-        return reading_heading + self.get_lines_for_reading("mp", 1)
+        return titled("The First Lesson", self.get_lines_for_reading("mp", 1))
 
 
 class EPFirstReading(ReadingModule):
     name = "First Reading"
 
     def get_lines(self):
-        reading_heading = [Line("The First Lesson", line_type="heading")]
-        return reading_heading + self.get_lines_for_reading("ep", 1)
+        return titled("The First Lesson", self.get_lines_for_reading("ep", 1))
 
 
 class CanticleModule(Module):
@@ -1505,7 +1518,8 @@ class MPPsalms(CanticleModule, ReadingModule):
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
 
-        return [Line(heading, "heading"), Line("Thirty Day Cycle", "subheading")] + psalms
+        source = reading_sources.psalter("30", self.office.date.date)
+        return [sourced(Line(heading, "heading"), source), Line("Thirty Day Cycle", "subheading")] + psalms
 
     def sixty_days(self):
         psalms = getattr(self.office.office_readings, self.attribute)
@@ -1527,7 +1541,8 @@ class MPPsalms(CanticleModule, ReadingModule):
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
 
-        return [Line(heading, "heading"), Line("Sixty Day Cycle", "subheading")] + psalms
+        source = reading_sources.psalter("60", self.office.date.date)
+        return [sourced(Line(heading, "heading"), source), Line("Sixty Day Cycle", "subheading")] + psalms
 
     def mass_psalms(self):
         psalm_1979 = self.eucharist_1979[0]
@@ -1551,7 +1566,10 @@ class MPPsalms(CanticleModule, ReadingModule):
         psalms = get_psalms(
             mass_psalm, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
-        return [Line(heading, "heading"), Line("Sunday & Holy Day Psalms", "subheading")] + psalms
+        source = (
+            self.eucharist_source(eucharistic_lectionaries.NAMES["1979-2"]) if psalm_1979 else self.eucharist_source()
+        )
+        return [sourced(Line(heading, "heading"), source), Line("Sunday & Holy Day Psalms", "subheading")] + psalms
 
     def get_psalm_lines(self):
         setting = self.office.settings["psalter"]
@@ -1584,8 +1602,11 @@ class MPPsalms(CanticleModule, ReadingModule):
         psalms = get_psalms(
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
-        subheading = self.office.appointed_historic(office).psalms_from
-        return [Line(heading, "heading"), Line(subheading, "subheading")] + psalms
+        appointed = self.office.appointed_historic(office)
+        return [
+            sourced(Line(heading, "heading"), appointed.source),
+            Line(appointed.psalms_from, "subheading"),
+        ] + psalms
 
     def lectionary_1979_psalms(self):
         office = self.attribute[:2]
@@ -1600,7 +1621,8 @@ class MPPsalms(CanticleModule, ReadingModule):
         psalms = get_psalms(
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
-        return [Line(heading, "heading"), Line(lectionary_1979.NAME, "subheading")] + psalms
+        source = self.office.appointed_1979(office).source
+        return [sourced(Line(heading, "heading"), source), Line(lectionary_1979.NAME, "subheading")] + psalms
 
     def gloria_patri(self):
         language_style = self.office.settings["language_style"]
@@ -1683,16 +1705,14 @@ class MPSecondReading(ReadingModule):
     name = "Second Reading"
 
     def get_lines(self):
-        reading_heading = [Line("The Second Lesson", line_type="heading")]
-        return reading_heading + self.get_lines_for_reading("mp", 2)
+        return titled("The Second Lesson", self.get_lines_for_reading("mp", 2))
 
 
 class EPSecondReading(ReadingModule):
     name = "Second Reading"
 
     def get_lines(self):
-        reading_heading = [Line("The Second Lesson", line_type="heading")]
-        return reading_heading + self.get_lines_for_reading("ep", 2)
+        return titled("The Second Lesson", self.get_lines_for_reading("ep", 2))
 
 
 class MPThirdReading(ReadingModule):
@@ -1702,10 +1722,9 @@ class MPThirdReading(ReadingModule):
         if not self.has_mass_reading and not lectionary_1979.uses(self.office.settings, "mp"):
             return None
 
-        reading_heading = [Line("The Third Lesson", line_type="heading")]
         lines = self.get_lines_for_reading("mp", 3)
         if lines:
-            return reading_heading + lines
+            return titled("The Third Lesson", lines)
         return None
 
 
@@ -1716,10 +1735,9 @@ class EPThirdReading(ReadingModule):
         if not self.has_mass_reading and not lectionary_1979.uses(self.office.settings, "ep"):
             return None
 
-        reading_heading = [Line("The Third Lesson", line_type="heading")]
         lines = self.get_lines_for_reading("ep", 3)
         if lines:
-            return reading_heading + lines
+            return titled("The Third Lesson", lines)
         return None
 
 
@@ -3125,7 +3143,11 @@ class MiddayPsalms(Module):
             psalms, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
 
-        return gloria_patri.with_gloria(self.office.settings, [Line("The Psalms", "heading")] + psalms, gloria)
+        aelfric = midday_psalms.chosen(self.office.settings) == midday_psalms.AELFRIC
+        heading = sourced(
+            Line("The Psalms", "heading"), reading_sources.CUSTOMARY if aelfric else reading_sources.MIDDAY
+        )
+        return gloria_patri.with_gloria(self.office.settings, [heading] + psalms, gloria)
 
 
 class MiddayScripture(ReadingModule):
@@ -3141,11 +3163,11 @@ class MiddayScripture(ReadingModule):
         for date, lessons in midday_readings.made_up(self.office.settings, self.office.date.date):
             notes[lessons[0]] = f"Appointed on {date:%A, %B} {date.day}, and displaced by a holy day."
             passages += lessons
-        return self.supplementary_lines(passages, notes) if passages else []
+        return self.supplementary_lines(passages, lectionary_1979.NAME, notes) if passages else []
 
-    def supplementary_lines(self, passages, notes=None):
+    def supplementary_lines(self, passages, source, notes=None):
         texts = {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=passages)}
-        lines = [Line("The Reading", "heading")]
+        lines = [sourced(Line("The Reading", "heading"), source)]
         for passage in passages:
             if notes and passage in notes:
                 lines.append(Line(notes[passage], "rubric"))
@@ -3191,15 +3213,19 @@ class MiddayScripture(ReadingModule):
     def get_lines(self):
         passages = self.supplementary()
         if passages:
-            return self.supplementary_lines(passages)
+            settings, date = self.office.settings, self.office.date.date
+            return self.supplementary_lines(passages, midday_readings.supplementary_source(settings, date))
         made_up = self.made_up_lines()
         if made_up:
             return made_up
         scripture = self.get_scripture()
         language_style = self.office.settings["language_style"]
         field = "traditional" if language_style == "traditional" else "sentence"
+        source = reading_sources.MIDDAY
+        if midday_readings.chosen(self.office.settings) != midday_readings.PRAYER_BOOK:
+            source += f", by the {reading_sources.CUSTOMARY}"
         return [
-            Line("The Reading", "heading"),
+            sourced(Line("The Reading", "heading"), source),
             Line(scripture[field], "leader", drop_cap=True),
             Line(scripture["citation"], "citation"),
             Line("The Word of the Lord", "leader_dialogue"),
@@ -3497,10 +3523,11 @@ class ComplinePsalms(Module):
         )
 
     def get_lines(self):
-        citations = COMPLINE_PSALMS
+        citations, source = COMPLINE_PSALMS, reading_sources.COMPLINE
         if aelfric_customary.follows(self.office.settings, "compline_psalms"):
             citations = aelfric_customary.compline_psalms(self.office.date.date)
-        lines = [Line("The Psalms", "heading")] + self.get_psalms(citations)
+            source = reading_sources.CUSTOMARY
+        lines = [sourced(Line("The Psalms", "heading"), source)] + self.get_psalms(citations)
         return gloria_patri.with_gloria(self.office.settings, lines, self.gloria_patri())
 
 
@@ -3562,15 +3589,19 @@ class ComplineScripture(Module):
 
     def get_lines(self):
         scripture = self.get_scripture()
+        aelfric = aelfric_customary.follows(self.office.settings, "compline_reading")
+        heading = sourced(
+            Line("The Reading", "heading"), reading_sources.CUSTOMARY if aelfric else reading_sources.COMPLINE
+        )
         if not scripture["sentence"]:
             # The text has not been imported yet (see the import_scripture command).
             return [
-                Line("The Reading", "heading"),
+                heading,
                 Line(scripture["citation"], "citation"),
                 Line("The text of this reading is not yet available here.", "rubric"),
             ]
         return [
-            Line("The Reading", "heading"),
+            heading,
             Line(scripture["sentence"], "leader", drop_cap=True),
             Line(scripture["citation"], "citation"),
             Line("The Word of the Lord", "leader_dialogue"),
@@ -4879,7 +4910,7 @@ class OfficeAudioSerializer(GenericDailyOfficeSerializer):
     audio = serializers.SerializerMethodField()
 
 
-def reading_format(name, citation, text, testament, cycle=None, reading_number=None):
+def reading_format(name, citation, text, testament, cycle=None, reading_number=None, source=None):
     return {
         "name": name,
         "citation": citation.replace(",", ", "),
@@ -4887,6 +4918,8 @@ def reading_format(name, citation, text, testament, cycle=None, reading_number=N
         "testament": testament,
         "cycle": cycle,
         "reading_number": reading_number,
+        # Where it comes from (see reading_sources.py), or None.
+        "source": source,
     }
 
 
@@ -4910,6 +4943,7 @@ def morning_prayer_30_day_psalms(obj):
         testament="OT",
         cycle="30",
         reading_number=0,
+        source=reading_sources.psalter("30", obj.date.date),
     )
     abbreviated = full
     return {
@@ -4938,6 +4972,7 @@ def evening_prayer_30_day_psalms(obj):
         testament="OT",
         cycle="30",
         reading_number=0,
+        source=reading_sources.psalter("30", obj.date.date),
     )
     abbreviated = full
     return {
@@ -4962,6 +4997,7 @@ def standard_morning_prayer_60_day_psalms(obj):
         testament="OT",
         cycle="60",
         reading_number=0,
+        source=reading_sources.psalter("60", obj.date.date),
     )
     abbreviated = full
     return {
@@ -4986,6 +5022,7 @@ def standard_evening_prayer_60_day_psalms(obj):
         testament="OT",
         cycle="60",
         reading_number=0,
+        source=reading_sources.psalter("60", obj.date.date),
     )
     abbreviated = full
     return {
@@ -5010,6 +5047,7 @@ def holy_day_morning_prayer_60_day_psalms(obj):
         testament="OT",
         cycle="60",
         reading_number=0,
+        source=reading_sources.psalter("60", obj.date.date),
     )
     abbreviated = full
     return {
@@ -5034,6 +5072,7 @@ def holy_day_evening_prayer_60_day_psalms(obj):
         testament="OT",
         cycle="60",
         reading_number=0,
+        source=reading_sources.psalter("60", obj.date.date),
     )
     abbreviated = full
     return {
@@ -5064,6 +5103,8 @@ def office_lesson_formats(obj, day, office, number):
             text=selection.text if selection else day.passage_to_text(selected_field, obj.translation),
             testament=selection.testament if selection else getattr(day, field + "_testament"),
             reading_number=number,
+            source=reading_sources.office_2019(day, obj.date)
+            + (", in place of a lesson from the Apocrypha" if selection else ""),
         )
     return result
 
@@ -5137,6 +5178,7 @@ def alternative_lectionary_service(obj, office):
         ),
         testament="OT",
         reading_number=0,
+        source=appointed.source,
     )
     readings = [{"full": psalm_format, "abbreviated": psalm_format}]
     for number, lengths in enumerate(lessons, start=1):
@@ -5147,6 +5189,7 @@ def alternative_lectionary_service(obj, office):
                 text="".join(scripture_or_notice(scriptures.get(passage), obj.translation) for passage in passages),
                 testament=lectionary_1979.testament(passages[0]),
                 reading_number=number,
+                source=appointed.lessons[number - 1].source,
             )
             for passages in lengths
         ]
@@ -5282,6 +5325,12 @@ def mass_readings(
             return scripture_or_notice(scripture, translation)
         return getattr(scripture, translation)
 
+    source = reading_sources.eucharist(
+        eucharistic_lectionaries.NAMES[alternative] if alternative else reading_sources.EUCHARIST_2019,
+        commemoration.rank.name,
+        mass_year,
+    )
+
     def shown(citation):
         return citation.replace(", ", ",") if alternative else citation  # reading_format puts the spaces back
 
@@ -5295,6 +5344,7 @@ def mass_readings(
             text=passage_text(reading.long_citation, reading.long_scripture, getattr(reading, "long_psalms", None)),
             testament=reading.testament,
             reading_number=reading.reading_number,
+            source=source,
         )
         abbreviated = full
         if reading.short_citation:
@@ -5305,6 +5355,7 @@ def mass_readings(
                     reading.short_citation, reading.short_scripture, getattr(reading, "short_psalms", None)
                 ),
                 testament=reading.testament,
+                source=source,
             )
         if service_name not in final_readings.keys():
             final_readings[service_name] = []

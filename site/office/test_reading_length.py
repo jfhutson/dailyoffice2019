@@ -25,7 +25,11 @@ class ReadingLengthTests(SimpleTestCase):
             mass_reading(4, "Luke 2:1-20", "Luke 2:1-14"),
         ]
         date = SimpleNamespace(
-            primary=SimpleNamespace(rank=SimpleNamespace(precedence_rank=1)), mass_readings=readings
+            primary=SimpleNamespace(
+                name="Christmas Day", rank=SimpleNamespace(name="PRINCIPAL_FEAST", precedence_rank=1)
+            ),
+            mass_readings=readings,
+            year=SimpleNamespace(mass_year="B"),
         )
         settings = {"reading_length": choice, "reading_cycle": "1", "lectionary": "mass-readings"}
         module = ReadingModule(SimpleNamespace(date=date, settings={**settings, "reading_audio": "off"}))

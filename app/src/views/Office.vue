@@ -87,6 +87,7 @@
             :intercessions-date="hasPrayers ? calendarDate : null"
             :hymn-for="hymnFor"
             :intercessions-office="intercessionsOffice"
+            reading-sources
           />
         </div>
         <div class="office-body__margin" aria-hidden="true" />
@@ -204,6 +205,7 @@ import { resolveColorFromCard, setSeasonAccent } from '@/helpers/seasonAccent';
 import { trackEvent } from '@/helpers/analytics';
 import { fetchAudioTrack, isWithinAudioWindow } from '@/helpers/officeAudio';
 import { isLocalTrackUrl } from '@/helpers/audioTrack';
+import { withLiveSources } from '@/helpers/liveSourcesFallback';
 import { chosenHymns } from '@/helpers/officeHymns';
 import { donateActivity, takeAutoplayRequest } from '@/helpers/voice';
 import { saveNativeAudioRequests } from '@/helpers/nativeAudioRequests';
@@ -566,7 +568,8 @@ export default {
         const kept = await getKept(this.$http, (alternates) =>
           this.officeUrlKeeping(alternates)
         );
-        // TEST SITE ONLY (helpers/feastChoiceFallback.js,
+        // TEST SITE ONLY (helpers/liveSourcesFallback.js,
+        // helpers/feastChoiceFallback.js,
         // helpers/readingLengthFallback.js,
         // helpers/eucharistAtMorningPrayerFallback.js).
         const context = {
@@ -588,7 +591,10 @@ export default {
         data = {
           data: await withEucharistOfDay(
             await withFeastChoice(
-              await withEucharistLessons(kept.response.data, context),
+              await withEucharistLessons(
+                withLiveSources(kept.response.data, context),
+                context
+              ),
               context
             ),
             context

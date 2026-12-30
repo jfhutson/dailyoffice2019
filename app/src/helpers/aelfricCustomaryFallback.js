@@ -29,6 +29,7 @@
 import data from './aelfricCustomaryData.json';
 import { dayUrl, officeUrl } from '@/offline/urls';
 import { bibleSources, easter, line } from './lectionary1979Fallback';
+import { CUSTOMARY, sourced } from './readingSources';
 
 const CHOICE = 'aelfric';
 const linkTo = (page) =>
@@ -1127,13 +1128,16 @@ export async function withAelfricCustomary(modules, ctx) {
         module.name === 'Psalms' &&
         chose('compline_psalms')
       ) {
-        lines = complinePsalmLines(lines, cal);
+        lines = sourced(complinePsalmLines(lines, cal), CUSTOMARY);
       } else if (
         office === 'compline' &&
         module.name === 'Scripture' &&
         chose('compline_reading')
       ) {
-        lines = await complineScriptureLines(lines, cal, settings, apiUrl);
+        lines = sourced(
+          await complineScriptureLines(lines, cal, settings, apiUrl),
+          CUSTOMARY
+        );
       } else if (
         office === 'compline' &&
         module.name === 'Prayers' &&
