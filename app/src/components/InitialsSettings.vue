@@ -87,9 +87,9 @@ import {
 
 const base = import.meta.env.BASE_URL;
 
-const SHAW = {
-  name: 'Shaw’s book',
-  url: 'https://archive.org/details/alphabetsnumeral00shaw',
+const JUNICODE = {
+  name: 'Junicode',
+  url: 'https://github.com/psb1558/Junicode-font',
 };
 
 const STYLES = [
@@ -133,28 +133,32 @@ const STYLES = [
       'capitals in the Lombardic style of medieval scribes, from the typeface ' +
       'Junicode.',
     sources: [
-      SHAW,
-      { name: 'Junicode', url: 'https://github.com/psb1558/Junicode-font' },
+      {
+        name: 'Shaw’s book',
+        url: 'https://archive.org/details/alphabetsnumeral00shaw',
+      },
+      JUNICODE,
     ],
   },
   {
     value: 'black',
-    label: 'Black and white',
+    label: 'Engraved',
     letters: [
       { picture: 'engraved-initials/our-father.webp' },
-      { font: 'woodcut', text: 'A' },
+      { picture: 'engraved-initials/thanksgiving.webp' },
       { font: 'lombardic', text: 'G' },
     ],
     origin:
-      'Psalms, canticles, collects and the best-known prayers open with scenes ' +
-      'from the Illustrated Book of Common Prayer (New York, 1843), most of ' +
-      'them engraved for the same words. All other texts have the woodcuts and capitals above, in black.',
+      'Psalms, canticles, prayers and opening sentences open with scenes from ' +
+      'the Illustrated Book of Common Prayer (New York, 1843), many of them ' +
+      'engraved for the same words. All other texts have plain black capitals ' +
+      'in the Lombardic style of medieval scribes, from the typeface Junicode.',
     sources: [
       {
         name: 'the prayer book',
         url: 'https://archive.org/details/illustratedbooko00prot',
       },
-      SHAW,
+      JUNICODE,
     ],
   },
 ];

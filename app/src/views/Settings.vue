@@ -244,6 +244,8 @@ const DISPLAY_TERMS = [
   'initials',
   'painted',
   'woodcuts',
+  'engraved',
+  'engravings',
   'black and white',
   'color',
 ];

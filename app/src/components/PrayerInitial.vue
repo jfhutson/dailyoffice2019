@@ -1,7 +1,7 @@
 <!--
   A letter from an old book, with a scene that suits the text beside it, and
   with a link to its page. In color, it opens a prayer and is painted, like
-  the letters of the psalms (helpers/prayerInitials.js); in black and white,
+  the letters of the psalms (helpers/prayerInitials.js); in the engraved style,
   it opens a psalm, canticle or prayer, as it does in the Illustrated Book of
   Common Prayer (New York: H. W. Hewet, 1843; helpers/engravedInitials.js).
   It stands right before the text's paragraph, whose own first letter is then

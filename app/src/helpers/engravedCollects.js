@@ -1,5 +1,5 @@
 /*
-  Which engraving opens which collect, in black and white. Most of the
+  Which engraving opens which collect, in the engraved style. Most of the
   collects of the year come down from those of the Illustrated Book of Common
   Prayer (New York, 1843), often on another day, and have the letter that opens
   them there. The rest have one from an Epistle, a Gospel or another prayer,

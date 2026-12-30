@@ -4,7 +4,7 @@
   canticles after the psalms. Others replace those of its letters that show God
   the Father as a man: no picture here may do that. A title without a picture
   has a letter among flowers (paintedLetters.js). Only the painted style has
-  these: for black and white see engravedInitials.js.
+  these: for the engraved style see engravedInitials.js.
 */
 import initials from '@/data/psalmInitials.json';
 import { displayState } from '@/helpers/displayPreferences';
