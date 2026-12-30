@@ -47,26 +47,29 @@ class ChangesSinceTests(TestCase):
         self.assertEqual(summary["dates"], [])
 
     def test_dated_changes_are_merged(self):
-        first = offline_content.record_change(start_date=datetime.date(2026, 12, 1))
+        synced = offline_content.record_change()
+        offline_content.record_change(start_date=datetime.date(2026, 12, 1))
         offline_content.record_change(start_date=datetime.date(2026, 12, 2), end_date=datetime.date(2026, 12, 4))
         offline_content.record_change(start_date=datetime.date(2026, 12, 9))
-        summary = offline_content.changes_since(first.id - 1)
+        summary = offline_content.changes_since(synced.id)
         self.assertFalse(summary["all"])
         self.assertEqual(summary["dates"], [["2026-12-01", "2026-12-04"], ["2026-12-09", "2026-12-09"]])
 
     def test_an_undated_change_covers_everything(self):
-        first = offline_content.record_change(start_date=datetime.date(2026, 12, 1))
+        synced = offline_content.record_change()
+        offline_content.record_change(start_date=datetime.date(2026, 12, 1))
         offline_content.record_change(urgent=True)
-        summary = offline_content.changes_since(first.id - 1)
+        summary = offline_content.changes_since(synced.id)
         self.assertTrue(summary["all"])
         self.assertTrue(summary["urgent"])
         # The dated change is still named, so devices refresh it at once.
         self.assertEqual(summary["dates"], [["2026-12-01", "2026-12-01"]])
 
     def test_a_dated_urgent_change_does_not_make_everything_urgent(self):
-        first = offline_content.record_change(start_date=datetime.date(2026, 12, 1), urgent=True)
+        synced = offline_content.record_change()
+        offline_content.record_change(start_date=datetime.date(2026, 12, 1), urgent=True)
         offline_content.record_change()
-        summary = offline_content.changes_since(first.id - 1)
+        summary = offline_content.changes_since(synced.id)
         self.assertTrue(summary["all"])
         self.assertFalse(summary["urgent"])
         self.assertEqual(summary["dates"], [["2026-12-01", "2026-12-01"]])
@@ -91,10 +94,11 @@ class ChangesSinceTests(TestCase):
         self.assertTrue(summary["urgent"])
 
     def test_many_soft_edits_stay_soft_and_keep_their_dates(self):
-        first = offline_content.record_change(start_date=datetime.date(2026, 12, 1))
+        synced = offline_content.record_change()
+        offline_content.record_change(start_date=datetime.date(2026, 12, 1))
         for _ in range(250):
             offline_content.record_change()
-        summary = offline_content.changes_since(first.id - 1)
+        summary = offline_content.changes_since(synced.id)
         self.assertEqual((summary["all"], summary["urgent"]), (True, False))
         self.assertEqual(summary["dates"], [["2026-12-01", "2026-12-01"]])
 
