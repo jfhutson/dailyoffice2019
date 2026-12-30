@@ -3,14 +3,41 @@
   ================
   Quotations from the old commentaries on the Prayer Book, with the text that
   each prayer comes from and its Scripture references. The notes are in
-  src/data/commentaryNotes.js.
+  src/data/commentaryNotes.js, commentaryCollects.js and commentaryLitany.js,
+  and load when the reader turns them on.
 
   A note is found by the opening words of its text, in contemporary or
   traditional language, or by the name of its section where the text changes
-  from day to day; an opening sentence, by its citation. It stands before the first line of that text. The phrases
-  of the text have notes of their own, numbered as in the 1839 book.
+  from day to day; an opening sentence, by its citation. It stands before the
+  first line of that text. The phrases of the text have notes of their own,
+  numbered as in the 1839 book, or in the order of an adapted text.
 */
-import { COMMENTARY_NOTES } from '@/data/commentaryNotes';
+import { shallowRef } from 'vue';
+
+/** The notes that have loaded, for notesForModules */
+export const commentaryNotes = shallowRef([]);
+
+let loading = null;
+
+/** Loads the notes; offline without them, the texts go without. */
+export function loadCommentaryNotes() {
+  loading ||= Promise.all([
+    import('@/data/commentaryNotes'),
+    import('@/data/commentaryCollects'),
+    import('@/data/commentaryLitany'),
+  ])
+    .then(([office, collects, litany]) => {
+      commentaryNotes.value = [
+        ...office.COMMENTARY_NOTES,
+        ...collects.COLLECT_NOTES,
+        ...litany.LITANY_NOTES,
+      ];
+    })
+    .catch(() => {
+      loading = null;
+    });
+  return loading;
+}
 
 const SPOKEN = [
   'leader',
@@ -49,7 +76,7 @@ export function notesForModules(modules) {
       const text = plain(line.content);
       add(
         index,
-        COMMENTARY_NOTES.find(({ opens = [] }) =>
+        commentaryNotes.value.find(({ opens = [] }) =>
           opens.some((words) => text.startsWith(words))
         )
       );
@@ -61,7 +88,7 @@ export function notesForModules(modules) {
         .map(({ content }) => String(content).toLowerCase());
       add(
         first,
-        COMMENTARY_NOTES.find(
+        commentaryNotes.value.find(
           ({ section, citation }) =>
             section &&
             section === name &&
@@ -77,7 +104,7 @@ export function notesForModules(modules) {
 function endOf(words, content, from) {
   const pattern = words
     .split(' ')
-    .map((word) => [...word].join("[’']?"))
+    .map((word) => [...word].join("[’'-]?"))
     .join('[^a-z]+');
   const match = new RegExp(`\\b${pattern}(?![a-z])[,.;:]*`, 'i').exec(
     content.slice(from)
@@ -88,9 +115,10 @@ function endOf(words, content, from) {
 /**
  * The notes on phrases in a module, given its notes on whole texts:
  * { index of a line: [{ id, number, label, work, words, verses, at }] }, where `at`
- * is the place in the line after which the number goes.
+ * is the place in the line after which the number goes. The ids are for one
+ * showing of the text; `prefix` tells the showings on a page apart.
  */
-export function phrasesOf(lines, notes) {
+export function phrasesOf(lines, notes, prefix = '') {
   const starts = Object.keys(notes).map(Number);
   const found = {};
   for (const start of starts) {
@@ -98,27 +126,43 @@ export function phrasesOf(lines, notes) {
     const { label, work, parts } = note.texts.find(hasPhrases) || {
       parts: [],
     };
+    const { adapted } = note;
     const end = Math.min(...starts.filter((s) => s > start), lines.length);
-    let place = { index: start, at: 0 };
-    parts.forEach(([words, verses, where], position) => {
-      let next = null;
-      for (let index = place.index; index < end && !next; index++) {
+    const search = (where, { index: first, at: after }) => {
+      for (let index = first; index < end; index++) {
         if (!SPOKEN.includes(lines[index].line_type)) continue;
-        const from = index === place.index ? place.at : 0;
+        const from = index === first ? after : 0;
         const at = where
           .map((text) => endOf(text, lines[index].content, from))
           .find((position) => position >= 0);
-        if (at !== undefined) next = { index, at };
+        if (at !== undefined) return { index, at };
+      }
+      return null;
+    };
+    const beginning = { index: start, at: 0 };
+    let place = beginning;
+    let placed = [];
+    parts.forEach(([words, verses, where]) => {
+      let next = where ? search(where, place) : null;
+      if (adapted) {
+        next ||= where ? search(where, beginning) : null;
+        if (!next) return;
       }
       place = next || place;
-      (found[place.index] ||= []).push({
-        id: `note-${note.id}-${position + 1}`,
+      placed.push({ ...place, words, verses });
+    });
+    if (adapted) {
+      placed = placed.sort((a, b) => a.index - b.index || a.at - b.at);
+    }
+    placed.forEach(({ index, at, words, verses }, position) => {
+      (found[index] ||= []).push({
+        id: `${prefix}note-${note.id}-${position + 1}`,
         number: position + 1,
         label,
         work,
         words,
         verses,
-        at: place.at,
+        at,
       });
     });
   }

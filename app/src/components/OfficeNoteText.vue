@@ -9,8 +9,11 @@
       <summary>{{ text.label }}</summary>
       <div class="note-body" tabindex="0">
         <div class="note-words">
-          {{ words(text) }} <OfficeNoteWork :work="text.work" />
+          {{ words(text) }}
+          <OfficeNoteWork :work="text.work" :leaf="text.leaf" />
         </div>
+        <!-- What the book says of the signs in its text -->
+        <div v-if="text.key" class="note-key">{{ text.key.join('\n') }}</div>
       </div>
     </details>
     <details
@@ -72,6 +75,11 @@ const references = ({ parts }) => parts.filter(([, verses]) => verses);
 }
 
 .note-words {
+  white-space: pre-line;
+}
+
+.note-key {
+  font-size: var(--text-xs);
   white-space: pre-line;
 }
 

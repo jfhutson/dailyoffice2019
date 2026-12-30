@@ -38,7 +38,7 @@
 <script setup>
 import { nextTick, ref, shallowRef } from 'vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
-import { PASSAGES, WORKS } from '@/data/commentaryNotes';
+import { PASSAGES, WORKS } from '@/data/commentaryWorks';
 
 const props = defineProps({
   // A key of PASSAGES

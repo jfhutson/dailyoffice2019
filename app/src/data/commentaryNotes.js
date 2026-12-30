@@ -1,202 +1,27 @@
 /*
-  Commentary notes on the office (see helpers/commentaryNotes.js).
+  Commentary notes on the office (see helpers/commentaryNotes.js). Those on the
+  Litany and the collects of the day are in commentaryLitany.js and
+  commentaryCollects.js, in the same form.
 
   `opens` is how a text begins in contemporary and in traditional language,
   in small letters without punctuation; `section` is the name of a section
   whose text changes from day to day, and `citation`, in small letters, the
   one verse of that section which the note is for.
 
-  Everything a note says is quoted from a book in WORKS, whole; add no words
-  or references of your own. `passages` are the sections of the commentaries
-  on the text, listed in PASSAGES. `texts` are the prayer in the books that it
-  comes from: each part is [words, references, where], and `lines` gives each
-  part its own line. `where` is the words of the office, spelled as in
-  `opens`, after which the part's own note goes; if it is empty, or the office
-  lacks them, the note goes with the one before. The references are all those
-  printed beside the words in the 1839 book, checked against its scanned
-  pages, with numbers written as "Ps 51:15".
+  Everything a note says is quoted from a book in WORKS (commentaryWorks.js),
+  whole; add no words or references of your own. `passages` are the sections of
+  the commentaries on the text, listed in PASSAGES. `texts` are the prayer in
+  the books that it comes from: each part is [words, references, where], and
+  `lines` gives each part its own line. `where` is the words of the office,
+  spelled as in `opens`, after which the part's own note goes; if it is empty,
+  or the office lacks them, the note goes with the one before. The references
+  are all those printed beside the words in the 1839 book, checked against its
+  scanned pages, with numbers written as "Ps 51:15".
+
+  With `adapted`, the office has the parts in another order or leaves some out:
+  a part that it lacks has no note, and stands only in the whole text. `leaf` is
+  the page of the book's scan, and `key` what the book says of its signs.
 */
-export const WORKS = {
-  bcp1662: {
-    name: 'The Book of Common Prayer, 1662',
-    url: 'https://archive.org/details/thebookofcommonp00churiala',
-  },
-  references: {
-    name: 'The Book of Common Prayer: with marginal references to texts in the Holy Scriptures, 1839',
-    url: 'https://archive.org/details/thebookofcommonp00churiala',
-  },
-  wheatly: {
-    name: 'Wheatly, A Rational Illustration of the Book of Common Prayer',
-    url: 'https://archive.org/details/rationalillustra00whearich',
-    author: 'Wheatly',
-  },
-  blunt: {
-    name: 'Blunt, The Annotated Book of Common Prayer',
-    url: 'https://archive.org/details/annotatedbookofc00blun',
-    author: 'Blunt',
-  },
-  procter: {
-    name: 'Procter and Frere, A New History of the Book of Common Prayer',
-    url: 'https://archive.org/details/newhistoryofbook00proc_0',
-    author: 'Procter and Frere',
-  },
-  bcp1928: {
-    name: 'The Book of Common Prayer, 1928',
-    url: 'http://justus.anglican.org/resources/bcp/1928/MP.htm',
-  },
-  bcp1928evening: {
-    name: 'The Book of Common Prayer, 1928',
-    url: 'http://justus.anglican.org/resources/bcp/1928/EP.htm',
-  },
-  bcp1979: {
-    name: 'The Book of Common Prayer, 1979',
-    url: 'http://justus.anglican.org/resources/bcp/mp2.pdf',
-  },
-  bcp1979evening: {
-    name: 'The Book of Common Prayer, 1979',
-    url: 'http://justus.anglican.org/resources/bcp/ep2.pdf',
-  },
-  bcp1979prayers: {
-    name: 'The Book of Common Prayer, 1979',
-    url: 'http://justus.anglican.org/resources/bcp/pray&tnx.pdf',
-  },
-};
-
-/** The passages of commentary: their headings, and the pages they begin on. The
-    text is in commentaryPassages.js, which loads when a reader opens one. */
-export const PASSAGES = {
-  sentences: {
-    work: 'wheatly',
-    title: 'Of the Sentences',
-    leaf: 133,
-  },
-  exhortation: {
-    work: 'wheatly',
-    title: 'Of the Exhortation',
-    leaf: 134,
-  },
-  confession: {
-    work: 'wheatly',
-    title: 'Of the Confession',
-    leaf: 134,
-  },
-  absolution: {
-    work: 'wheatly',
-    title: 'Of the Absolution',
-    leaf: 135,
-  },
-  amen: {
-    work: 'wheatly',
-    title: 'Of the Rubric after the Absolution',
-    leaf: 143,
-  },
-  'lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Lord’s Prayer',
-    leaf: 144,
-  },
-  responses: {
-    work: 'wheatly',
-    title: 'Of the Responses',
-    leaf: 145,
-  },
-  venite: {
-    work: 'wheatly',
-    title: 'Of the Ninety-fifth Psalm',
-    leaf: 147,
-  },
-  hymns: {
-    work: 'wheatly',
-    title: 'Of the Hymns in general',
-    leaf: 163,
-  },
-  'te-deum': {
-    work: 'wheatly',
-    title: 'Of the Hymns after the first Lessons',
-    leaf: 164,
-  },
-  benedictus: {
-    work: 'wheatly',
-    title: 'Of the Hymns after the second Lessons',
-    leaf: 165,
-  },
-  creed: {
-    work: 'wheatly',
-    title: 'Of the Apostles’ Creed',
-    leaf: 167,
-  },
-  'before-lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Versicles before the Lord’s Prayer',
-    leaf: 172,
-  },
-  'lords-prayer-again': {
-    work: 'wheatly',
-    title: 'Of the Lord’s Prayer',
-    leaf: 175,
-  },
-  'after-lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Versicles after the Lord’s Prayer',
-    leaf: 175,
-  },
-  collects: {
-    work: 'wheatly',
-    title: 'Of the Collects and Prayers in general',
-    leaf: 176,
-  },
-  'three-collects': {
-    work: 'wheatly',
-    title: 'Of the three Collects at Morning and Evening Prayer',
-    leaf: 178,
-  },
-  'clergy-and-people': {
-    work: 'wheatly',
-    title: 'Of the Prayer for the Clergy and People',
-    leaf: 181,
-  },
-  chrysostom: {
-    work: 'wheatly',
-    title: 'Of the Prayer of St. Chrysostom',
-    leaf: 182,
-  },
-  grace: {
-    work: 'wheatly',
-    title: 'Of 2 Cor. xiii. 14.',
-    leaf: 183,
-  },
-  thanksgivings: {
-    work: 'wheatly',
-    title: 'Of the Thanksgivings',
-    leaf: 204,
-  },
-  'te-deum-procter': {
-    work: 'procter',
-    title: 'Te Deum laudamus',
-    leaf: 407,
-  },
-  'creed-procter': {
-    work: 'procter',
-    title: 'The Creed',
-    leaf: 413,
-  },
-  'clergy-procter': {
-    work: 'procter',
-    title: 'Prayer for the Clergy and People',
-    leaf: 427,
-  },
-  'chrysostom-procter': {
-    work: 'procter',
-    title: 'A Prayer of S. Chrysostom',
-    leaf: 427,
-  },
-  'thanksgiving-blunt': {
-    work: 'blunt',
-    title: 'The General Thanksgiving',
-    leaf: 266,
-  },
-};
-
 export const COMMENTARY_NOTES = [
   {
     id: 'sentence-matthew-3-2',
@@ -1289,7 +1114,7 @@ export const COMMENTARY_NOTES = [
           [
             'that they may be cleansed from all their sins,',
             'Zech 13:1; Heb 9:13-14; 1 John 1:7; 1 Cor 6:11; Rev 7:14',
-            ['all our sins'],
+            ['all our sins', 'from all their sins'],
           ],
           [
             'and serve thee with a quiet mind; through Jesus Christ our Lord. Amen.',
@@ -1818,48 +1643,6 @@ export const COMMENTARY_NOTES = [
     ],
   },
   {
-    id: 'advent-4',
-    title: 'The fourth Sunday in Advent',
-    opens: ['stir up your power o lord', 'stir up thy power o lord'],
-    texts: [
-      {
-        label: '1662 text',
-        work: 'bcp1662',
-        parts: [
-          [
-            'O Lord, raise up (we pray thee) thy power, and come among us, and with great might succour us;',
-            'Ps 22:19; 80:2; Is 40:29; 51:9; 2 Cor 6:2; Eph 1:19; 6:10',
-            ['might succor us', 'come among us'],
-          ],
-          [
-            'that whereas, through our sins and wickedness, we are sore let and hindered in running the race that is set before us,',
-            'Ps 31:10; 119:32; Is 38:14; Rom 7:5, 22; Heb 12:1; Is 59:2',
-            ['set before us'],
-          ],
-          [
-            'thy bountiful grace and mercy may speedily help and deliver us;',
-            'Ps 31:2; 40:13, 17; 44:26; 70:1; 2 Cor 12:9; Ps 130:8',
-            ['help and deliver us'],
-          ],
-          [
-            'through the satisfaction of thy Son our Lord, to whom with thee and the Holy Ghost be honour and glory, world without end. Amen.',
-            'Is 53:4-6, 12; Rom 3:24-26; 1 John 2:1-2; James 5:11',
-            ['jesus christ our lord'],
-          ],
-        ],
-      },
-      {
-        label: 'Latin text',
-        work: 'blunt',
-        parts: [
-          [
-            'Excita, quaesumus, Domine, potentiam Tuam et veni, et magna nobis virtute succurre; ut per auxilium gratiae Tuae quod nostra peccata praepediunt, indulgentia Tuae propitiationis acceleret. Qui vivis et regnas cum Deo Patre.',
-          ],
-        ],
-      },
-    ],
-  },
-  {
     id: 'collect-of-the-day',
     title: 'The collects',
     section: 'Collect(s) of the Day',
@@ -2238,7 +2021,7 @@ export const COMMENTARY_NOTES = [
       'almighty god you have given us grace at this time',
       'almighty god who hast given us grace at this time',
     ],
-    passages: ['chrysostom', 'chrysostom-procter'],
+    passages: ['chrysostom', 'chrysostom-procter', 'chrysostom-litany'],
     texts: [
       {
         label: '1662 text',

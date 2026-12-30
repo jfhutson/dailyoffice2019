@@ -68,7 +68,7 @@
 </template>
 
 <script setup>
-import { computed, reactive } from 'vue';
+import { computed, reactive, useId, watchEffect } from 'vue';
 import OfficeCitation from '@/components/OfficeCitation.vue';
 import OfficeCongregation from '@/components/OfficeCongregation.vue';
 import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
@@ -82,7 +82,11 @@ import OfficePhraseNote from '@/components/OfficePhraseNote.vue';
 import OfficeRubric from '@/components/OfficeRubric.vue';
 import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
-import { notesForModules, phrasesOf } from '@/helpers/commentaryNotes';
+import {
+  loadCommentaryNotes,
+  notesForModules,
+  phrasesOf,
+} from '@/helpers/commentaryNotes';
 import { displayState } from '@/helpers/displayPreferences';
 
 /*
@@ -104,14 +108,19 @@ const shownModules = computed(() =>
   }))
 );
 
-const notes = computed(() =>
-  props.commentary && displayState.commentaryNotes
-    ? notesForModules(shownModules.value)
-    : []
+const annotated = computed(
+  () => props.commentary && displayState.commentaryNotes
 );
+watchEffect(() => {
+  if (annotated.value) loadCommentaryNotes();
+});
+const notes = computed(() =>
+  annotated.value ? notesForModules(shownModules.value) : []
+);
+const uid = useId();
 const phrases = computed(() =>
   notes.value.map((found, index) =>
-    phrasesOf(shownModules.value[index].lines, found)
+    phrasesOf(shownModules.value[index].lines, found, `${uid}-`)
   )
 );
 

@@ -17,7 +17,8 @@
     <!-- Rendered only while open: hundreds of collects stay light. -->
     <template v-if="isOpen">
       <div class="book collect__text">
-        <div v-html="traditional ? collect.traditional_text : collect.text" />
+        <OfficeLines v-if="annotated" :modules="modules" commentary />
+        <div v-else v-html="html" />
         <h5 v-if="collect.attribution">{{ collect.attribution }}</h5>
       </div>
 
@@ -41,7 +42,13 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, watchEffect } from 'vue';
+import OfficeLines from '@/components/OfficeLines.vue';
+import {
+  loadCommentaryNotes,
+  notesForModules,
+} from '@/helpers/commentaryNotes';
+import { displayState } from '@/helpers/displayPreferences';
 import { DynamicStorage } from '@/helpers/storage';
 import { toast } from '@/ui/feedback';
 import { requestSync } from '@/offline';
@@ -86,6 +93,32 @@ function onToggle(value) {
   isOpen.value = value;
   emit('update:open', value);
 }
+
+const html = computed(() =>
+  props.traditional ? props.collect.traditional_text : props.collect.text
+);
+
+// With commentary notes on, a collect that has one is drawn as in the office.
+const modules = computed(() => {
+  const { body } = new window.DOMParser().parseFromString(
+    html.value,
+    'text/html'
+  );
+  const text = body.textContent.replace(/\s+/g, ' ').trim();
+  const [, prayer, amen] = /^(.*?)\s*(Amen\.)?$/.exec(text);
+  const lines = [{ line_type: 'leader', content: prayer }];
+  if (amen) lines.push({ line_type: 'congregation', content: amen });
+  return [{ name: 'Collect', lines }];
+});
+watchEffect(() => {
+  if (isOpen.value && displayState.commentaryNotes) loadCommentaryNotes();
+});
+const annotated = computed(
+  () =>
+    isOpen.value &&
+    displayState.commentaryNotes &&
+    Object.keys(notesForModules(modules.value)[0]).length > 0
+);
 
 const checkList = ref(officesFor(props.extraCollects));
 

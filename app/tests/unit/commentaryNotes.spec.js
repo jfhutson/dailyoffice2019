@@ -1,14 +1,28 @@
 // @vitest-environment jsdom
 
 import { flushPromises, mount } from '@vue/test-utils';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import { nextTick } from 'vue';
 import { createStore } from 'vuex';
 
+import Collect from '@/components/Collect.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
-import { COMMENTARY_NOTES, PASSAGES, WORKS } from '@/data/commentaryNotes';
 import passages from '@/data/commentaryPassages';
-import { notesForModules, phrasesOf } from '@/helpers/commentaryNotes';
+import { PASSAGES, WORKS } from '@/data/commentaryWorks';
+import {
+  commentaryNotes,
+  loadCommentaryNotes,
+  notesForModules,
+  phrasesOf,
+} from '@/helpers/commentaryNotes';
 import { displayState } from '@/helpers/displayPreferences';
 import { noteOffsets, noteWidth } from '@/helpers/noteMargin';
 import { passageUrl, splitReferences } from '@/helpers/scriptureLinks';
@@ -19,6 +33,8 @@ const ids = (modules) =>
   notesForModules(modules).map((notes) =>
     Object.fromEntries(Object.entries(notes).map(([i, n]) => [i, n.id]))
   );
+
+beforeAll(loadCommentaryNotes);
 
 describe('commentary notes', () => {
   it('finds a text in contemporary and in traditional language', () => {
@@ -40,11 +56,11 @@ describe('commentary notes', () => {
         line(words, 'leader')
       ),
     ];
-    expect(ids(day('Almighty God, give us grace'))).toEqual([
+    expect(ids(day('Almighty God, draw our hearts to you'))).toEqual([
       { 1: 'collect-of-the-day' },
     ]);
     expect(ids(day('Stir up your power, O Lord, and come'))).toEqual([
-      { 1: 'advent-4' },
+      { 1: 'collect-the-fourth-sunday-in-advent' },
     ]);
   });
 
@@ -115,11 +131,44 @@ describe('commentary notes', () => {
     expect(places[5][1]).toBe(prayer);
   });
 
+  it('places the phrases of an adapted text by the words that it keeps', () => {
+    const [notes] = notesForModules([
+      module(
+        'Collect(s) of the Day',
+        line(
+          'Shed upon your Church, O Lord, the brightness of your light; that we, being illumined by the teaching of your apostle and evangelist John, may so walk in the light of your truth, that at length we may attain to the fullness of eternal life; through Jesus Christ our Lord.',
+          'leader'
+        )
+      ),
+    ]);
+    expect(notes[0].id).toBe('collect-saint-john-the-evangelists-day');
+    const numbered = phrasesOf([line('One two. Three four.')], {
+      0: {
+        id: 'x',
+        adapted: true,
+        texts: [
+          {
+            parts: [
+              ['Third', '', ['three']],
+              ['Lacking', '', ['five']],
+              ['Leading', ''],
+              ['First', '', ['one']],
+            ],
+          },
+        ],
+      },
+    });
+    expect(numbered[0].map(({ number, words }) => [number, words])).toEqual([
+      [1, 'First'],
+      [2, 'Third'],
+    ]);
+  });
+
   it('has complete notes', () => {
-    expect(new Set(COMMENTARY_NOTES.map((n) => n.id)).size).toBe(
-      COMMENTARY_NOTES.length
+    expect(new Set(commentaryNotes.value.map((n) => n.id)).size).toBe(
+      commentaryNotes.value.length
     );
-    for (const note of COMMENTARY_NOTES) {
+    for (const note of commentaryNotes.value) {
       expect(note.title, note.id).toBeTruthy();
       const { quotes = [], passages: sections = [], texts } = note;
       const quoted = [...quotes, ...texts];
@@ -149,7 +198,7 @@ describe('commentary notes', () => {
   });
 
   it('knows the book of every reference', () => {
-    for (const note of COMMENTARY_NOTES) {
+    for (const note of commentaryNotes.value) {
       for (const [, verses] of note.texts.flatMap((t) => t.parts)) {
         if (!verses) continue;
         for (const { text, citation } of splitReferences(verses)) {
@@ -184,7 +233,7 @@ describe('commentary notes', () => {
       expect(text, key).not.toMatch(/…|\[/);
       const numbers = [...text.matchAll(/<sup>(\d+)<\/sup>/g)];
       expect(
-        numbers.map(([, number]) => Number(number)),
+        [...new Set(numbers.map(([, number]) => Number(number)))],
         key
       ).toEqual(notes.map(([number]) => number));
       const markup = [...paragraphs, ...notes.map(([, words]) => words)]
@@ -288,7 +337,7 @@ describe('notes in the office', () => {
       commentary: true,
     });
     await nextTick();
-    const number = wrapper.get('#note-confession-1');
+    const number = wrapper.get('[id$="note-confession-1"]');
     // The number is not among the words, which the audio player follows.
     expect(number.attributes('data-number')).toBe('1');
     expect(number.element.closest('p').textContent).toBe(
@@ -323,5 +372,30 @@ describe('notes in the office', () => {
     displayState.commentaryNotes = false;
     await nextTick();
     expect(wrapper.find('.office-note').exists()).toBe(false);
+  });
+
+  it('shows them on a collect in the library that has one', async () => {
+    const collect = (text) => ({
+      uuid: '1',
+      title: 'A Collect',
+      text: `<p>${text} <strong>Amen.</strong></p>`,
+    });
+    wrapper = mount(Collect, {
+      props: {
+        open: true,
+        collect: collect('Shed upon your Church, O Lord, your light.'),
+      },
+      global: { plugins: [store] },
+    });
+    await flushPromises();
+    expect(wrapper.get('.office-note button').attributes('aria-label')).toBe(
+      'Note: Saint John the Evangelist’s Day'
+    );
+    expect(wrapper.get('.collect__text').text()).toMatch(
+      /your light\.\s*Amen\.$/
+    );
+    await wrapper.setProps({ collect: collect('A prayer without a note.') });
+    expect(wrapper.find('.office-note').exists()).toBe(false);
+    expect(wrapper.get('.collect__text strong').text()).toBe('Amen.');
   });
 });

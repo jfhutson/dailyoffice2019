@@ -10,7 +10,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { WORKS } from '@/data/commentaryNotes';
+import { WORKS } from '@/data/commentaryWorks';
 
 const props = defineProps({
   // A key of WORKS
