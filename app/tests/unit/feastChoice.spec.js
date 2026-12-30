@@ -55,6 +55,34 @@ describe('choosing between two feasts', () => {
     expect(await keptAlternates()).toEqual([]);
   });
 
+  it('remembers a weekday kept instead of its commemoration', async () => {
+    const tuesday = new Date(2026, 11, 29);
+    await keepFeast(date, 'alternate');
+    await keepFeast(tuesday, '0');
+    expect(await keptAlternates()).toEqual(['2026-12-28', '2026-12-29~0']);
+    await keepFeast(tuesday, '2');
+    expect(await keptAlternates()).toEqual(['2026-12-28', '2026-12-29~2']);
+    // Sunday's holy day takes the place of either.
+    await keepFeast(tuesday, 'alternate');
+    expect(await keptAlternates()).toEqual(['2026-12-28', '2026-12-29']);
+    await keepFeast(tuesday, '0');
+    await keepFeast(tuesday, 'primary');
+    expect(await keptAlternates()).toEqual(['2026-12-28']);
+  });
+
+  it('sends a choice of a weekday only with that day', () => {
+    const alternates = ['2026-12-29~0'];
+    const sent = (url) => url.includes('alternates=2026-12-29~0');
+    expect(
+      [28, 29, 30].map((d) => sent(dayUrl(new Date(2026, 11, d), alternates)))
+    ).toEqual([false, true, false]);
+    expect([12, 11].map((m) => sent(monthUrl(2026, m, alternates)))).toEqual([
+      true,
+      false,
+    ]);
+    expect(sent(monthUrl(2027, 1, alternates))).toBe(false);
+  });
+
   it('sends the choices with the days they bear on, and no others', () => {
     const alternates = ['2026-10-18', '2026-12-27', '2026-12-28'];
     const query = (url) => url.split('alternates=')[1] || null;
@@ -115,6 +143,28 @@ describe('choosing between two feasts', () => {
     expect(radios.map((radio) => radio.element.checked)).toEqual([true, false]);
     await wrapper.setProps({ choices: [] });
     expect(wrapper.find('fieldset').exists()).toBe(false);
+  });
+
+  it('says which are holy days, and which optional commemorations', () => {
+    const labels = [
+      ['PRINCIPAL_FEAST', 'A Day (principal feast)'],
+      ['HOLY_DAY', 'A Day (holy day)'],
+      ['COMMEMORATION_ANGLICAN', 'A Day (optional commemoration, Anglican)'],
+      [
+        'COMMEMORATION_ECUMENICAL',
+        'A Day (optional commemoration, Ecumenical)',
+      ],
+      ['SUNDAY', 'A Day'],
+      ['FERIA', 'A Day'],
+    ];
+    const wrapper = mount(FeastChoice, {
+      props: {
+        choices: labels.map(([rank]) => ({ value: rank, name: 'A Day', rank })),
+      },
+    });
+    expect(wrapper.findAll('label').map((label) => label.text())).toEqual(
+      labels.map(([, label]) => label)
+    );
   });
 
   it('says that a feast is transferred, once', async () => {
