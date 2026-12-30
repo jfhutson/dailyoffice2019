@@ -1,0 +1,20 @@
+/* A folded part of a commentary note */
+.note-more summary {
+  padding: var(--space-1) 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.note-more summary:focus-visible,
+.note-body:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--focus-ring);
+}
+
+/* A comfortable touch target where notes open in the text */
+@media (pointer: coarse) {
+  .note-more summary {
+    padding: var(--space-3) 0;
+  }
+}

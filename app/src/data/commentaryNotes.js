@@ -3,41 +3,42 @@
 
   `opens` is how a text begins in contemporary and in traditional language,
   in small letters without punctuation; `section` is the name of a section
-  whose text changes from day to day.
+  whose text changes from day to day, and `citation`, in small letters, the
+  one verse of that section which the note is for.
 
-  Everything a note says is quoted from a book in WORKS; add no words or
-  references of your own. `texts` are the prayer in the books that it comes
-  from: each part is [words, references, where], and `lines` gives each part
-  its own line. `where` is the words of the office, spelled as in `opens`,
-  after which the part's own note goes; if it is empty, or the office lacks
-  them, the note goes with the one before. The references are all those
+  Everything a note says is quoted from a book in WORKS, whole; add no words
+  or references of your own. `passages` are the sections of the commentaries
+  on the text, listed in PASSAGES. `texts` are the prayer in the books that it
+  comes from: each part is [words, references, where], and `lines` gives each
+  part its own line. `where` is the words of the office, spelled as in
+  `opens`, after which the part's own note goes; if it is empty, or the office
+  lacks them, the note goes with the one before. The references are all those
   printed beside the words in the 1839 book, checked against its scanned
   pages, with numbers written as "Ps 51:15".
 */
 export const WORKS = {
   bcp1662: {
+    name: 'The Book of Common Prayer, 1662',
+    url: 'https://archive.org/details/thebookofcommonp00churiala',
+  },
+  references: {
     name: 'The Book of Common Prayer: with marginal references to texts in the Holy Scriptures, 1839',
     url: 'https://archive.org/details/thebookofcommonp00churiala',
   },
   wheatly: {
     name: 'Wheatly, A Rational Illustration of the Book of Common Prayer',
-    url: 'https://www.scripturalbcp.com/prayer_books/1662_cofe/morning_prayer',
-  },
-  wheatlyThanks: {
-    name: 'Wheatly, A Rational Illustration of the Book of Common Prayer',
-    url: 'https://www.scripturalbcp.com/prayer_books/1662_cofe/prayers_and_thanksgivings',
-  },
-  wheatlyScan: {
-    name: 'Wheatly, A Rational Illustration of the Book of Common Prayer',
     url: 'https://archive.org/details/rationalillustra00whearich',
+    author: 'Wheatly',
   },
   blunt: {
     name: 'Blunt, The Annotated Book of Common Prayer',
     url: 'https://archive.org/details/annotatedbookofc00blun',
+    author: 'Blunt',
   },
   procter: {
     name: 'Procter and Frere, A New History of the Book of Common Prayer',
     url: 'https://archive.org/details/newhistoryofbook00proc_0',
+    author: 'Procter and Frere',
   },
   bcp1928: {
     name: 'The Book of Common Prayer, 1928',
@@ -49,73 +50,1039 @@ export const WORKS = {
   },
   bcp1979: {
     name: 'The Book of Common Prayer, 1979',
-    url: 'https://www.bcponline.org/DailyOffice/mp2.html',
+    url: 'http://justus.anglican.org/resources/bcp/mp2.pdf',
+  },
+  bcp1979evening: {
+    name: 'The Book of Common Prayer, 1979',
+    url: 'http://justus.anglican.org/resources/bcp/ep2.pdf',
   },
   bcp1979prayers: {
     name: 'The Book of Common Prayer, 1979',
-    url: 'https://www.bcponline.org/Misc/Prayers.html',
+    url: 'http://justus.anglican.org/resources/bcp/pray&tnx.pdf',
+  },
+};
+
+/** The passages of commentary: their headings, and the pages they begin on. The
+    text is in commentaryPassages.js, which loads when a reader opens one. */
+export const PASSAGES = {
+  sentences: {
+    work: 'wheatly',
+    title: 'Of the Sentences',
+    leaf: 133,
+  },
+  exhortation: {
+    work: 'wheatly',
+    title: 'Of the Exhortation',
+    leaf: 134,
+  },
+  confession: {
+    work: 'wheatly',
+    title: 'Of the Confession',
+    leaf: 134,
+  },
+  absolution: {
+    work: 'wheatly',
+    title: 'Of the Absolution',
+    leaf: 135,
+  },
+  amen: {
+    work: 'wheatly',
+    title: 'Of the Rubric after the Absolution',
+    leaf: 143,
+  },
+  'lords-prayer': {
+    work: 'wheatly',
+    title: 'Of the Lord’s Prayer',
+    leaf: 144,
+  },
+  responses: {
+    work: 'wheatly',
+    title: 'Of the Responses',
+    leaf: 145,
+  },
+  venite: {
+    work: 'wheatly',
+    title: 'Of the Ninety-fifth Psalm',
+    leaf: 147,
+  },
+  hymns: {
+    work: 'wheatly',
+    title: 'Of the Hymns in general',
+    leaf: 163,
+  },
+  'te-deum': {
+    work: 'wheatly',
+    title: 'Of the Hymns after the first Lessons',
+    leaf: 164,
+  },
+  benedictus: {
+    work: 'wheatly',
+    title: 'Of the Hymns after the second Lessons',
+    leaf: 165,
+  },
+  creed: {
+    work: 'wheatly',
+    title: 'Of the Apostles’ Creed',
+    leaf: 167,
+  },
+  'before-lords-prayer': {
+    work: 'wheatly',
+    title: 'Of the Versicles before the Lord’s Prayer',
+    leaf: 172,
+  },
+  'lords-prayer-again': {
+    work: 'wheatly',
+    title: 'Of the Lord’s Prayer',
+    leaf: 175,
+  },
+  'after-lords-prayer': {
+    work: 'wheatly',
+    title: 'Of the Versicles after the Lord’s Prayer',
+    leaf: 175,
+  },
+  collects: {
+    work: 'wheatly',
+    title: 'Of the Collects and Prayers in general',
+    leaf: 176,
+  },
+  'three-collects': {
+    work: 'wheatly',
+    title: 'Of the three Collects at Morning and Evening Prayer',
+    leaf: 178,
+  },
+  'clergy-and-people': {
+    work: 'wheatly',
+    title: 'Of the Prayer for the Clergy and People',
+    leaf: 181,
+  },
+  chrysostom: {
+    work: 'wheatly',
+    title: 'Of the Prayer of St. Chrysostom',
+    leaf: 182,
+  },
+  grace: {
+    work: 'wheatly',
+    title: 'Of 2 Cor. xiii. 14.',
+    leaf: 183,
+  },
+  thanksgivings: {
+    work: 'wheatly',
+    title: 'Of the Thanksgivings',
+    leaf: 204,
+  },
+  'te-deum-procter': {
+    work: 'procter',
+    title: 'Te Deum laudamus',
+    leaf: 407,
+  },
+  'creed-procter': {
+    work: 'procter',
+    title: 'The Creed',
+    leaf: 413,
+  },
+  'clergy-procter': {
+    work: 'procter',
+    title: 'Prayer for the Clergy and People',
+    leaf: 427,
+  },
+  'chrysostom-procter': {
+    work: 'procter',
+    title: 'A Prayer of S. Chrysostom',
+    leaf: 427,
+  },
+  'thanksgiving-blunt': {
+    work: 'blunt',
+    title: 'The General Thanksgiving',
+    leaf: 266,
   },
 };
 
 export const COMMENTARY_NOTES = [
   {
-    id: 'opening-sentence',
+    id: 'sentence-matthew-3-2',
     title: 'The sentences',
     section: 'Opening Sentence',
-    quotes: [
+    citation: 'matthew 3:2',
+    passages: ['sentences'],
+    texts: [
       {
-        work: 'wheatly',
-        text: 'The sentences are gathered out of Scripture, that so we may not dare to disobey them; since they come from the mouth of that God whom we address ourselves to in our prayers, and who may justly reject our petitions, if we hearken not to his word.',
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          ['Repent ye; for the Kingdom of Heaven is at hand.', 'Matt 3:2'],
+        ],
       },
     ],
+  },
+  {
+    id: 'sentence-psalm-51-3',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 51:3',
+    passages: ['sentences'],
     texts: [
       {
         label: '1662 text',
         work: 'bcp1662',
         parts: [
           [
-            'When the wicked man turneth away from his wickedness that he hath committed, and doeth that which is lawful and right, he shall save his soul alive.',
-            'Ezek 18:27',
-          ],
-          [
             'I acknowledge my transgressions, and my sin is ever before me.',
             'Ps 51:3',
           ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-psalm-51-9',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 51:9',
+    passages: ['sentences'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
           [
             'Hide thy face from my sins, and blot out all mine iniquities.',
             'Ps 51:9',
           ],
-          [
-            'The sacrifices of God are a broken spirit: a broken and a contrite heart, O God, thou wilt not despise.',
-            'Ps 51:17',
-          ],
-          [
-            'Rend your heart, and not your garments, and turn unto the Lord your God: for he is gracious and merciful, slow to anger, and of great kindness, and repenteth him of the evil.',
-            'Joel 2:13',
-          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-daniel-9-9',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'daniel 9:9',
+    passages: ['sentences'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
           [
             'To the Lord our God belong mercies and forgivenesses, though we have rebelled against him; neither have we obeyed the voice of the Lord our God, to walk in his laws which he set before us.',
             'Dan 9:9-10',
           ],
-          [
-            'O Lord, correct me, but with judgement; not in thine anger, lest thou bring me to nothing.',
-            'Jer 10:24; Ps 6:1',
-          ],
-          ['Repent ye; for the Kingdom of Heaven is at hand.', 'Matt 3:2'],
-          [
-            'I will arise and go to my father, and will say unto him, Father, I have sinned against heaven, and before thee, and am no more worthy to be called thy son.',
-            'Luke 15:18-19',
-          ],
-          [
-            'Enter not into judgement with thy servant, O Lord; for in thy sight shall no man living be justified.',
-            'Ps 143:2',
-          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-1-john-1-8-9',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: '1 john 1:8-9',
+    passages: ['sentences'],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
           [
             'If we say that we have no sin, we deceive ourselves, and the truth is not in us; but if we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.',
             '1 John 1:8-9',
           ],
         ],
-        lines: true,
+      },
+    ],
+  },
+  {
+    id: 'sentence-proverbs-3-9-10',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'proverbs 3:9-10',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Honour the LORD with thy substance, and with the first-fruits of all thine increase: so shall thy barns be filled with plenty, and thy presses shall burst out with new wine.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-lamentations-1-12',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'lamentations 1:12',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Is it nothing to you, all ye that pass by? behold, and see if there be any sorrow like unto my sorrow which is done unto me, wherewith the LORD hath afflicted me.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Is it nothing to you, all you who pass by? Look and see if there is any sorrow like my sorrow which was brought upon me, whom the Lord has afflicted.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-mark-8-34',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'mark 8:34',
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Jesus said, “If anyone would come after me, let him deny himself and take up his cross and follow me.”',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-isaiah-40-3',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'isaiah 40:3',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Prepare ye the way of the LORD, make straight in the desert a highway for our God.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'In the wilderness prepare the way of the Lord, make straight in the desert a highway for our God.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-luke-2-10-11',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'luke 2:10-11',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Behold, I bring you good news of a great joy which will come to all the people; for to you is born this day in the city of David, a Savior, who is Christ the Lord.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-malachi-1-11',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'malachi 1:11',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'From the rising of the sun even unto the going down of the same my Name shall be great among the Gentiles; and in every place incense shall be offered unto my Name, and a pure offering: for my Name shall be great among the heathen, saith the LORD of hosts.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'From the rising of the sun to its setting my Name shall be great among the nations, and in every place incense shall be offered to my Name, and a pure offering: for my Name shall be great among the nations, says the Lord of hosts.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-hebrews-4-14-16',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'hebrews 4:14, 16',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Seeing that we have a great High Priest, that is passed into the heavens, Jesus the Son of God, let us come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-acts-1-8',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'acts 1:8',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judæa, and in Samaria, and unto the uttermost part of the earth.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'You shall receive power when the Holy Spirit has come upon you; and you shall be my witnesses in Jerusalem, and in all Judea, and Samaria, and to the ends of the earth.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-revelation-4-8',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'revelation 4:8',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Holy, holy, holy, Lord God Almighty, which was, and is, and is to come.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Holy, holy, holy is the Lord God Almighty, who was, and is, and is to come.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-colossians-3-1',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'colossians 3:1',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'If ye then be risen with Christ, seek those things which are above, where Christ sitteth on the right hand of God.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'If then you have been raised with Christ, seek the things that are above, where Christ is, seated at the right hand of God.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-philippians-1-2',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'philippians 1:2',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Grace be unto you, and peace, from God our Father, and from the Lord Jesus Christ.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Grace to you and peace from God our Father and from the Lord Jesus Christ.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-psalm-122-1',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 122:1',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'I was glad when they said unto me, We will go into the house of the LORD.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'I was glad when they said to me, “Let us go to the house of the Lord.”',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-psalm-19-14',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 19:14',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Let the words of my mouth, and the meditation of my heart, be alway acceptable in thy sight, O LORD, my strength and my redeemer.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Let the words of my mouth and the meditation of my heart be acceptable in your sight, O Lord, my strength and my redeemer.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-habakkuk-2-20',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'habakkuk 2:20',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'The LORD is in his holy temple: let all the earth keep silence before him.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'The Lord is in his holy temple; let all the earth keep silence before him.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-psalm-43-3',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 43:3',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'O send out thy light and thy truth, that they may lead me, and bring me unto thy holy hill, and to thy dwelling.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Send out your light and your truth, that they may lead me, and bring me to your holy hill and to your dwelling.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-isaiah-57-15',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'isaiah 57:15',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'Thus saith the high and lofty One that inhabiteth eternity, whose name is Holy; I dwell in the high and holy place, with him also that is of a contrite and humble spirit, to revive the spirit of the humble, and to revive the heart of the contrite ones.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Thus says the high and lofty One who inhabits eternity, whose name is Holy, “I dwell in the high and holy place and also with the one who has a contrite and humble spirit, to revive the spirit of the humble and to revive the heart of the contrite.”',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-john-4-23',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'john 4:23',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'The hour cometh, and now is, when the true worshippers shall worship the Father in spirit and in truth: for the Father seeketh such to worship him.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'The hour is coming, and now is, when the true worshipers will worship the Father in spirit and truth, for such the Father seeks to worship him.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-proverbs-3-19-20',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'proverbs 3:19-20',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928',
+        parts: [
+          [
+            'The LORD by wisdom hath founded the earth; by understanding hath he established the heavens. By his knowledge the depths are broken up, and the clouds drop down the dew.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-isaiah-53-6',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'isaiah 53:6',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'All we like sheep have gone astray; we have turned every one to his own way; and the LORD hath laid on him the iniquity of us all.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'All we like sheep have gone astray; we have turned every one to his own way; and the Lord has laid on him the iniquity of us all.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-mark-13-35-36',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'mark 13:35-36',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'Watch ye, for ye know not when the master of the house cometh, at even, or at midnight, or at the cock-crowing, or in the morning: lest coming suddenly he find you sleeping.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Watch, for you do not know when the master of the house will come, in the evening, or at midnight, or at cockcrow, or in the morning, lest he come suddenly and find you asleep.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-revelation-21-3',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'revelation 21:3',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people, and God himself shall be with them, and be their God.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Behold, the dwelling of God is with mankind. He will dwell with them, and they shall be his people, and God himself will be with them, and be their God.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-isaiah-60-3',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'isaiah 60:3',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'And the Gentiles shall come to thy light, and kings to the brightness of thy rising.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Nations shall come to your light, and kings to the brightness of your rising.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-revelation-22-17',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'revelation 22:17',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'The Spirit and the bride say, Come. And let him that heareth say, Come. And let him that is athirst come. And whosoever will, let him take the water of life freely.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-psalm-46-4',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 46:4',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'There is a river, the streams whereof shall make glad the city of God, the holy place of the tabernacles of the Most High.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-hebrews-9-24',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'hebrews 9:24',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'Christ is not entered into the holy places made with hands, which are the figures of the true; but into heaven itself, now to appear in the presence of God for us.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Christ has entered, not into a sanctuary made with hands, a copy of the true one, but into heaven itself, now to appear in the presence of God on our behalf.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-isaiah-6-3',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'isaiah 6:3',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'Holy, holy, holy, is the LORD of hosts: the whole earth is full of his glory.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-1-corinthians-15-57',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: '1 corinthians 15:57',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'Thanks be to God, which giveth us the victory through our Lord Jesus Christ.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979',
+        parts: [
+          [
+            'Thanks be to God, who gives us the victory through our Lord Jesus Christ.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-john-8-12',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'john 8:12',
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'Jesus said, “I am the light of the world; whoever follows me will not walk in darkness, but will have the light of life.”',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-psalm-26-8',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 26:8',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'LORD, I have loved the habitation of thy house, and the place where thine honour dwelleth.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-psalm-141-2',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 141:2',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'Let my prayer be set forth in thy sight as the incense; and let the lifting up of my hands be an evening sacrifice.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'Let my prayer be set forth in your sight as incense, the lifting up of my hands as the evening sacrifice.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-psalm-96-9',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 96:9',
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928evening',
+        parts: [
+          [
+            'O worship the LORD in the beauty of holiness; let the whole earth stand in awe of him.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'Worship the Lord in the beauty of holiness; let the whole earth tremble before him.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sentence-psalm-16-8-9',
+    title: 'The sentences',
+    section: 'Opening Sentence',
+    citation: 'psalm 16:8-9',
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979evening',
+        parts: [
+          [
+            'I will bless the Lord who gives me counsel; my heart teaches me, night after night. I have set the Lord always before me; because he is at my right hand, I shall not fall.',
+            '',
+          ],
+        ],
       },
     ],
   },
@@ -126,12 +1093,7 @@ export const COMMENTARY_NOTES = [
       'dearly beloved the scriptures teach us',
       'dearly beloved the scripture teacheth us',
     ],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'The design of the exhortation is to apply and set home the preceding sentences, and to direct us how to perform the following confession. It collects the necessity of it from the word of God; and when it hath convinced us of that, it instructeth us in the right manner, and then invites us to that necessary duty, for which it hath so well prepared us.',
-      },
-    ],
+    passages: ['exhortation'],
     texts: [
       {
         label: '1662 text',
@@ -227,12 +1189,7 @@ export const COMMENTARY_NOTES = [
     id: 'confession',
     title: 'A general confession',
     opens: ['almighty and most merciful father'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'It begins with an acknowledgment of our original corruption in the wicked devices and desires of our hearts, and then descends to actual guilt, which it divides into sins of omission and commission, under which two heads all sins whatever must necessarily be reduced.',
-      },
-    ],
+    passages: ['confession'],
     texts: [
       {
         label: '1662 text',
@@ -319,7 +1276,6 @@ export const COMMENTARY_NOTES = [
       'grant to your faithful people merciful lord',
       'grant we beseech thee merciful lord to thy faithful people',
     ],
-    quotes: [],
     texts: [
       {
         label: '1662 text',
@@ -361,12 +1317,7 @@ export const COMMENTARY_NOTES = [
       'almighty god the father of our lord jesus christ desireth not',
       'almighty god the father of our lord jesus christ who desir',
     ],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'The congregation being now humbled by the preceding confession, may justly be supposed to stand in need of consolation. And therefore since God has committed to his ambassadors the ministry of reconciliation, they can never more seasonably exercise it than now.',
-      },
-    ],
+    passages: ['absolution', 'amen'],
     texts: [
       {
         label: '1662 text',
@@ -433,7 +1384,7 @@ export const COMMENTARY_NOTES = [
     quotes: [
       {
         work: 'bcp1928evening',
-        text: 'The Almighty and Merciful God grant you Absolution and Remission of all your sins, true repentance, amendment of life, and the grace and consolation of the Holy Spirit.',
+        text: 'The Almighty and Merciful God grant you Absolution and Remission of all your sins, true repentance, amendment of life, and the grace and consolation of the Holy Spirit. Amen.',
       },
     ],
     texts: [
@@ -452,12 +1403,7 @@ export const COMMENTARY_NOTES = [
     id: 'preces',
     title: 'The responses',
     opens: ['o lord open our lips', 'o lord open thou our lips'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'And if we were as sensible of our guilt as we ought to be, it will be needful for us to beg such evidences of our pardon, as may free us from the terrors which seal up our lips, and then we shall be fit to praise God heartily in the following psalms.',
-      },
-    ],
+    passages: ['responses'],
     texts: [
       {
         label: '1662 text',
@@ -502,12 +1448,7 @@ export const COMMENTARY_NOTES = [
     id: 'venite',
     title: 'Venite, exultemus Domino',
     opens: ['o come let us sing unto the lord'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'For it exhorts us, first, to praise God, shewing us in what manner and for what reasons we ought to do it; secondly, it exhorts us to pray to him, shewing us also the manner and reasons. Lastly, it exhorts us to hear God’s word speedily and willingly …',
-      },
-    ],
+    passages: ['venite'],
     texts: [
       {
         label: '1662 text',
@@ -525,16 +1466,7 @@ export const COMMENTARY_NOTES = [
     id: 'te-deum',
     title: 'Te Deum laudamus',
     opens: ['we praise you o god', 'we praise thee o god'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'The hymn itself is rational and majestic, and in all particulars worthy of the spouse of Christ; being above all the composures of men uninspired, fittest for the tongues of men and angels.',
-      },
-      {
-        work: 'procter',
-        text: 'Recent researches have discovered the real author in Niceta, missionary Bishop of Remesiana in Dacia at the end of the fourth century.',
-      },
-    ],
+    passages: ['hymns', 'te-deum', 'te-deum-procter'],
     texts: [
       {
         label: '1662 text',
@@ -652,12 +1584,7 @@ export const COMMENTARY_NOTES = [
       'blessed be the lord the god of israel',
       'blessed be the lord god of israel',
     ],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: '… the hymn that was composed by good old Zacharias, at the circumcision of his son, St. John the Baptist, and containing a thanksgiving to God for the incarnation of our Saviour, and for those unspeakable mercies which (though they were not then fully completed) were quickly afterwards the subject of the whole Church’s praises.',
-      },
-    ],
+    passages: ['benedictus'],
     texts: [
       {
         label: '1662 text',
@@ -675,16 +1602,7 @@ export const COMMENTARY_NOTES = [
     id: 'apostles-creed',
     title: 'The Creed',
     opens: ['i believe in god the father almighty'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'Though the Scriptures be a perfect revelation of all divine truths necessary to salvation; yet the fundamental articles of our faith are so dispersed there, that it was thought necessary to collect out of those sacred writings one plain and short summary of fundamental doctrines, which might easily be understood and remembered by all Christians.',
-      },
-      {
-        work: 'procter',
-        text: 'What is called the Apostles’ Creed is the old Roman baptismal creed; it is first definitely cited by Marcellus of Ancyra in 341 in an early form …',
-      },
-    ],
+    passages: ['creed', 'creed-procter'],
     texts: [
       {
         label: '1662 text',
@@ -776,12 +1694,7 @@ export const COMMENTARY_NOTES = [
     id: 'salutation',
     title: 'The Lord be with you',
     opens: ['the lord be with you'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: '… the minister first blesses them with The Lord be with you; which, it must be observed too, is a very proper salutation in this place, viz. after a public and solemn profession of their faith.',
-      },
-    ],
+    passages: ['before-lords-prayer'],
     texts: [
       {
         label: '1662 text',
@@ -806,12 +1719,7 @@ export const COMMENTARY_NOTES = [
     id: 'kyrie',
     title: 'Lord, have mercy upon us',
     opens: ['lord have mercy upon us'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'But being unclean, like the lepers recorded by St. Luke, before we come to address ourselves to God, we begin to cry, Lord have mercy on us …',
-      },
-    ],
+    passages: ['before-lords-prayer'],
     texts: [
       {
         label: '1662 text',
@@ -830,12 +1738,7 @@ export const COMMENTARY_NOTES = [
     id: 'lords-prayer',
     title: 'The Lord’s Prayer',
     opens: ['our father who art in heaven', 'our father in heaven'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: '… its being drawn up by our glorious Advocate, who knew both his Father’s sufficiency and our wants, may assure us, that it contains every thing fit for us to ask, or his Father to grant.',
-      },
-    ],
+    passages: ['lords-prayer', 'lords-prayer-again'],
     texts: [
       {
         label: '1662 text',
@@ -853,12 +1756,7 @@ export const COMMENTARY_NOTES = [
     id: 'suffrages',
     title: 'The versicles',
     opens: ['o lord show your mercy upon us', 'o lord show thy mercy upon us'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'Before the minister begins to pray alone for the people, they are to join with him (according to the primitive way of praying) in some short versicles and responsals taken chiefly out of the Psalms, and containing the sum of all the following collects.',
-      },
-    ],
+    passages: ['after-lords-prayer'],
     texts: [
       {
         label: '1662 text',
@@ -923,7 +1821,6 @@ export const COMMENTARY_NOTES = [
     id: 'advent-4',
     title: 'The fourth Sunday in Advent',
     opens: ['stir up your power o lord', 'stir up thy power o lord'],
-    quotes: [],
     texts: [
       {
         label: '1662 text',
@@ -966,19 +1863,13 @@ export const COMMENTARY_NOTES = [
     id: 'collect-of-the-day',
     title: 'The collects',
     section: 'Collect(s) of the Day',
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'For every one of them beginning with some of the attributes or perfections of God, and so suggesting to us right apprehensions of him at first, it is easy to preserve them in our minds during the space of a short prayer, which in a long one would be too apt to scatter and vanish away.',
-      },
-    ],
+    passages: ['collects', 'three-collects'],
     texts: [],
   },
   {
     id: 'collect-sunday',
     title: 'On Sunday',
     opens: ['o god our king by the resurrection of'],
-    quotes: [],
     texts: [
       {
         label: '1979 text',
@@ -995,7 +1886,6 @@ export const COMMENTARY_NOTES = [
     id: 'collect-renewal',
     title: 'A Collect for the Renewal of Life',
     opens: ['o god the king eternal'],
-    quotes: [],
     texts: [
       {
         label: '1979 text',
@@ -1015,12 +1905,7 @@ export const COMMENTARY_NOTES = [
       'o god the author of peace and lover of concord',
       'o god who art the author of peace and lover of concord',
     ],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'The second collect, for peace, both for the morning and evening service, are, word for word, translated out of the Sacramentary of St. Gregory; each of them being suited to the office it is assigned to.',
-      },
-    ],
+    passages: ['three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1078,12 +1963,7 @@ export const COMMENTARY_NOTES = [
     id: 'collect-grace',
     title: 'The third collect, for grace',
     opens: ['o lord our heavenly father almighty and everlasting god'],
-    quotes: [
-      {
-        work: 'wheatlyScan',
-        text: 'That in the morning service, for grace, is very proper to be used in the beginning of the day, when we are probably going to be exposed to various dangers and temptations.',
-      },
-    ],
+    passages: ['three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1154,7 +2034,6 @@ export const COMMENTARY_NOTES = [
       'heavenly father in you we live',
       'heavenly father in whom we live',
     ],
-    quotes: [],
     texts: [
       {
         label: '1979 text',
@@ -1171,14 +2050,13 @@ export const COMMENTARY_NOTES = [
     id: 'collect-endurance',
     title: 'A Collect for Fridays',
     opens: ['almighty god whose most dear son went not up to joy'],
-    quotes: [],
     texts: [
       {
         label: '1979 text',
         work: 'bcp1979',
         parts: [
           [
-            'Almighty God, whose most dear Son went not up to joy but first he suffered pain, and entered not into glory before he was crucified: Mercifully grant that we, walking in the way of the cross, may find it none other than the way of life and peace; through Jesus Christ our Lord. Amen.',
+            'Almighty God, whose most dear Son went not up to joy but first he suffered pain, and entered not into glory before he was crucified: Mercifully grant that we, walking in the way of the cross, may find it none other than the way of life and peace; through Jesus Christ your Son our Lord. Amen.',
           ],
         ],
       },
@@ -1188,7 +2066,6 @@ export const COMMENTARY_NOTES = [
     id: 'collect-sabbath',
     title: 'A Collect for Saturdays',
     opens: ['almighty god who after the creation of the world'],
-    quotes: [],
     texts: [
       {
         label: '1979 text',
@@ -1208,16 +2085,7 @@ export const COMMENTARY_NOTES = [
       'almighty and everlasting god who alone works great marvels',
       'almighty and everlasting god who alone workest great marvels',
     ],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'And because to gather a Church at first out of infidels, and then to protect it continually from its enemies, is an act of as great power, and a greater miracle of love than to create the world …',
-      },
-      {
-        work: 'procter',
-        text: '… it is found as early as the old Roman Sacramentary called Gelasian.',
-      },
-    ],
+    passages: ['clergy-and-people', 'clergy-procter'],
     texts: [
       {
         label: '1662 text',
@@ -1273,7 +2141,6 @@ export const COMMENTARY_NOTES = [
       'o god you have made of one blood',
       'o god who hast made of one blood',
     ],
-    quotes: [],
     texts: [
       {
         label: '1979 text',
@@ -1293,7 +2160,6 @@ export const COMMENTARY_NOTES = [
       'lord jesus christ you stretched out your arms of love',
       'lord jesus christ who didst stretch out thine arms of love',
     ],
-    quotes: [],
     texts: [
       {
         label: '1979 text',
@@ -1310,16 +2176,7 @@ export const COMMENTARY_NOTES = [
     id: 'general-thanksgiving',
     title: 'A General Thanksgiving',
     opens: ['almighty god father of all mercies'],
-    quotes: [
-      {
-        work: 'blunt',
-        text: 'It was composed or compiled by Reynolds, Bishop of Norwich, for the revision of 1661.',
-      },
-      {
-        work: 'wheatlyThanks',
-        text: '… drawn up (as it is said) by Bishop Sanderson, and so admirably composed, that it is fit to be said by all men who would give God thanks for common blessings …',
-      },
-    ],
+    passages: ['thanksgivings', 'thanksgiving-blunt'],
     texts: [
       {
         label: '1662 text',
@@ -1381,16 +2238,7 @@ export const COMMENTARY_NOTES = [
       'almighty god you have given us grace at this time',
       'almighty god who hast given us grace at this time',
     ],
-    quotes: [
-      {
-        work: 'procter',
-        text: 'The Prayer of St. Chrysostom is found in the Liturgies of S. Basil and S. Chrysostom; the composition of it cannot be ascribed to either of those fathers, but the prayer forms part of the Byzantine Liturgy from at least the ninth century onward …',
-      },
-      {
-        work: 'wheatly',
-        text: '… we do not peremptorily desire that he would give us all we have prayed for, but submit our prayers to his heavenly will …',
-      },
-    ],
+    passages: ['chrysostom', 'chrysostom-procter'],
     texts: [
       {
         label: '1662 text',
@@ -1434,12 +2282,7 @@ export const COMMENTARY_NOTES = [
     id: 'the-grace',
     title: '2 Cor. 13',
     opens: ['the grace of our lord jesus christ and the love of god'],
-    quotes: [
-      {
-        work: 'wheatly',
-        text: 'The whole service being thus finished, the minister closes it with that benedictory prayer of St. Paul, with which he concludes most of his Epistles …',
-      },
-    ],
+    passages: ['grace'],
     texts: [
       {
         label: '1662 text',

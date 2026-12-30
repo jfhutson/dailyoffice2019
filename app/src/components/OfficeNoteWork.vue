@@ -1,25 +1,32 @@
-<!-- The book that a commentary note quotes, with a link to it. -->
+<!-- The source of a quotation, in parentheses, with a link to it. -->
 <template>
-  <div class="note-work">
-    <a :href="WORKS[work].url" target="_blank" rel="noopener noreferrer">{{
+  <span class="note-work"
+    >(<a :href="url" target="_blank" rel="noopener noreferrer">{{
       WORKS[work].name
-    }}</a>
-  </div>
+    }}</a
+    >)
+  </span>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { WORKS } from '@/data/commentaryNotes';
 
-defineProps({
+const props = defineProps({
   // A key of WORKS
   work: { type: String, required: true },
+  // The page of its scan, as the Internet Archive counts them
+  leaf: { type: Number, default: null },
 });
+const url = computed(
+  () => WORKS[props.work].url + (props.leaf ? `/page/n${props.leaf}` : '')
+);
 </script>
 
 <style scoped>
 .note-work {
-  margin-top: var(--space-1);
   font-size: var(--text-xs);
+  font-style: normal;
 }
 
 .note-work a {
