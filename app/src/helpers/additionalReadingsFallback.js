@@ -314,6 +314,11 @@ export function gospelSpans(passage) {
   let chapter = null;
   for (const part of match[2].replaceAll(' ', '').split(/[,;()]+/)) {
     if (!part) continue;
+    if (part.endsWith(':')) {
+      // The chapter of verses in parentheses: "John 14:(1-7)8-17".
+      chapter = Number(part.slice(0, -1));
+      continue;
+    }
     const span = /^(?:(\d+):)?(\d+)[a-z]?(?:-(?:(\d+):)?(\d+)[a-z]?)?$/.exec(
       part
     );
@@ -349,7 +354,11 @@ export function ruleSourceUrl(title) {
 const breviaryUrl = ({ volume, page }) =>
   `https://archive.org/details/romanbreviaryref0${volume}cathuoft/page/n${page}`;
 
-// As homily_on_lesson in office/additional_readings.py.
+// As tractate_url in office/additional_readings.py.
+const tractateUrl = ({ page }) =>
+  `https://www.ccel.org/ccel/schaff/npnf107.${page}.html`;
+
+// As homily_on_lesson in office/additional_readings.py, for one of its files.
 export function homilyOnLesson(homilies, passage, year) {
   const lesson = gospelSpans(passage);
   if (!lesson) return null;
@@ -380,7 +389,10 @@ export function homilyOnLesson(homilies, passage, year) {
   return {
     ...homily,
     citation: `${homily.book} ${homily.passage}`,
-    source_url: breviaryUrl(homily),
+    source: homily.tractate
+      ? `from Tractate ${homily.tractate} on John`
+      : 'from the Breviary',
+    source_url: homily.tractate ? tractateUrl(homily) : breviaryUrl(homily),
   };
 }
 
@@ -635,7 +647,7 @@ export function homilyModule(homily) {
     [`A Homily of ${homily.father}`, 'subheading'],
     [`A homily of ${homily.father}.`, 'speaker'],
     ...paragraphLines(homily.paragraphs),
-    [`On ${homily.citation}, from the Breviary`, 'citation', homily.source_url],
+    [`On ${homily.citation}, ${homily.source}`, 'citation', homily.source_url],
   ]);
 }
 
@@ -764,12 +776,16 @@ export async function withAdditionalReadings(
     if (wants('homilies')) {
       const { default: homilies } =
         await import('../../../site/office/data/matins_homilies.json');
+      const { default: augustine } =
+        await import('../../../site/office/data/augustine_on_john.json');
       result = result.flatMap((lesson) => {
         if (!LESSONS.includes(lesson?.name)) return [lesson];
         const passage = lesson.lines?.find(
           (line) => line.line_type === 'subheading'
         )?.content;
-        const homily = homilyOnLesson(homilies, passage, date.getFullYear());
+        const homily =
+          homilyOnLesson(homilies, passage, date.getFullYear()) ||
+          homilyOnLesson(augustine, passage, date.getFullYear());
         return homily ? [lesson, homilyModule(homily)] : [lesson];
       });
     }
