@@ -121,9 +121,25 @@ import {
   seasonDates,
 } from '@/helpers/ebook';
 import { coverImage } from '@/helpers/ebookCover';
+import { pictureLoader } from '@/helpers/ebookPictures';
 import { monthUrl } from '@/offline/urls';
 import { saveFile } from '@/helpers/saveFile';
 import { DynamicStorage } from '@/helpers/storage';
+import { displayState } from '@/helpers/displayPreferences';
+
+// With the Initials setting on, the book embeds the Lombardic capitals and the
+// woodcut initials the app uses, as TrueType, the one format Kindle takes.
+async function loadFont(file) {
+  try {
+    const response = await window.fetch(
+      `${import.meta.env.BASE_URL}assets/fonts/${file}`
+    );
+    if (!response.ok) return null;
+    return new Uint8Array(await response.arrayBuffer());
+  } catch {
+    return null;
+  }
+}
 
 const store = useStore();
 
@@ -218,6 +234,9 @@ async function build() {
   busy.value = true;
   controller = new window.AbortController();
   const chosenSeason = season.value;
+  // The Initials setting, one for the whole book
+  const { dropCaps } = displayState;
+  const blackInitials = displayState.initialStyle === 'black';
   try {
     await store.dispatch('initializeSettings');
     const settings = { ...(store.state.settings || {}) };
@@ -226,12 +245,18 @@ async function build() {
     progress.done = 0;
     progress.total = plan.length;
     progress.stage = 'download';
+    const loadPicture = pictureLoader();
     const pages = await downloadOffices({
       plan,
       http: axios,
       settings,
       extraCollects: await extraCollects(),
-      render: (item, data) => officePage(item, data),
+      initials: dropCaps
+        ? (file) => loadPicture(`${import.meta.env.BASE_URL}${file}`)
+        : null,
+      blackInitials,
+      render: (item, data) =>
+        officePage(item, data, undefined, { dropCaps, blackInitials }),
       onProgress: (done) => {
         progress.done = done;
       },
@@ -252,6 +277,12 @@ async function build() {
       title: 'Daily Office',
       season: chosenSeason.title,
     }).catch(() => null);
+    const [initialsFont, woodcutFont] = dropCaps
+      ? await Promise.all([
+          loadFont('JunicodeLombardic.ttf'),
+          loadFont('ShawWoodcut.ttf'),
+        ])
+      : [null, null];
     const bytes = buildEpub({
       title: `The Daily Office: ${chosenSeason.title}`,
       subtitle: `${seasonDates(chosenSeason)}. From the Book of Common Prayer (2019)`,
@@ -260,6 +291,9 @@ async function build() {
       pages,
       language,
       cover,
+      initialsFont,
+      woodcutFont,
+      blackInitials,
     });
     book.value = {
       bytes,

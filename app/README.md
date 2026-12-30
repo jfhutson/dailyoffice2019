@@ -115,6 +115,7 @@ for whoever works on it next.
 - With woodcuts, no text has a picture.
 - The painted alphabet has A to Z. A text in another script, or one that opens with an
   accented letter, keeps the woodcut or Lombardic initial.
+- E-books follow the setting too, with the same pictures as the offices' pages.
 
 ### Pictures and fonts
 
@@ -201,6 +202,9 @@ file, an `outline` in pixels of the full-size page, and in `src/data/` its own `
 | `src/views/Psalm.vue` | Does the same for a psalm's own page, in `openings` |
 | `src/components/PaintedTitle.vue` | Draws a Latin title with its painted letter |
 | `src/components/PrayerInitial.vue` | Draws a prayer's painted letter, or an engraving, beside its text |
+| `src/helpers/initialPictures.js` | Gives a prayer's painted letter or an engraving its file, size, source and tooltip, for the pages and the e-books |
+| `src/helpers/ebook.js` | Chooses and sets the initials of an e-book, in `markInitials` and `appendLines` |
+| `src/helpers/ebookPictures.js` | Loads a picture for an e-book |
 | `src/styles/book.css` | Sets all the initials |
 | `src/components/BookReader.vue` | Keeps a picture on one page with its text in the book view (the last rules of its styles) |
 
@@ -217,7 +221,45 @@ In `OfficeLines.vue`, `shownModules` goes through these steps:
 
 A further style needs its value in `INITIAL_STYLES`, a choice in
 `InitialsSettings.vue`, a helper like `engravedInitials.js` in `markPictures` of
-`OfficeLines.vue`, and its folder and book in `PrayerInitial.vue`.
+`OfficeLines.vue`, and its folder and book in `initialPictures.js`.
+
+### In e-books
+
+`Ebook.vue` reads the setting once for the whole book. `downloadOffices` loads the
+pictures that the offices need, and `buildEpub` puts each in the book once. A picture
+that can't be loaded gives way to a letter from the typefaces.
+
+- The pictures are JPEG on white, because Kindle has no transparency.
+- The letters of the painted alphabet are small pictures too, not characters
+  (`setInitial`). Each stands before its paragraph, not in it, as Kindle has no
+  `::first-line` in a paragraph with a picture. The page's `letters` have the file of each, and the book embeds those
+  that it uses.
+- `PICTURE_EM` is the height of a square picture, and `TALLEST_EM` that of the tallest
+  ones, which are smaller than on the pages. `BLACK_INITIALS` makes the typefaces'
+  letters black.
+- An initial, the headings above it and the lines beside it are in a block that doesn't
+  break (`openingBlock`). Otherwise an e-reader moves the letter to the next page and
+  leaves its words behind. Safari's engine does so all the same with a picture taller
+  than about half a page, so don't raise `TALLEST_EM`. The taller the block, too, the
+  more of a page it can leave empty above it. On a very small screen with
+  large type it still can, where a prayer's first paragraph nearly fills the page.
+- The `<img>` itself floats, with its width on it, never a box around it. The Kindle app
+  on Android sets a floated box with a picture in it alone, centered, with the text
+  below, though Kindle Previewer shows the text beside it.
+  Kindle turns the em width of such a picture into a share of the page, so it doesn't
+  grow with the size of the type.
+- Kindle moves a float that has a top margin, however small, down a whole line: give it
+  padding instead. A floated letter becomes Kindle's own drop cap, three lines deep.
+- Kindle sets a versicle as two boxes, the speaker's and the words', and lines up their
+  tops when the words wrap. `levelSpeaker` keeps "Officiant" level with a raised initial,
+  by a blank as tall in the speaker's box. If you change the size of raised initials,
+  change that of `span.level`, and look at versicles of one line and of two.
+- Kindle has no `all-small-caps` and no old-style figures. Titles and citations are small
+  capitals in lower case (`text-transform`), with smaller figures (`FIGURES`).
+- To check a change, make a book in each style, validate it with EPUBCheck and look at
+  it in an e-reader. Kindle Previewer shows what a Kindle does (`kindlepreviewer4
+  book.epub --showpreview`). It was checked there and in the engines of Chrome and
+  Safari, not in Apple Books.
 
 ### What to look out for
 
@@ -270,7 +312,7 @@ A further style needs its value in `INITIAL_STYLES`, a choice in
 From `app/`, and from `site/` for the server's flags:
 
 ```bash
-npx vitest run DropCap PaintedTitle PsalmSections PrayerInitial EngravedInitials displayPreferences
+npx vitest run DropCap PaintedTitle PsalmSections PrayerInitial EngravedInitials displayPreferences Ebook
 python manage.py test office.test_drop_caps
 ```
 

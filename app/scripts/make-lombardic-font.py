@@ -12,13 +12,39 @@ A-Z and a-z both map to the Lombardic capitals (Junicode's ss11 alternates),
 so the font works as an initial without OpenType features. It also keeps
 Junicode's cross (U+2720, the sign of the cross), which the Kindle's own fonts
 lack. A .woff and a .ttf copy are written beside the .woff2; the e-book embeds
-the .ttf, the only one of the three that Kindle accepts.
+the .ttf, the only one of the three that Kindle accepts. The .ttf also gets a
+blank for U+00A0 (levelSpeaker in src/helpers/ebook.js). To add it to a .ttf that
+has none, without Junicode at hand:
+    python3 scripts/make-lombardic-font.py --blank \
+        public/assets/fonts/JunicodeLombardic.ttf
 """
 import string
 import sys
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._g_l_y_f import Glyph
+
+
+def add_blank(font):
+    glyph = "uni00A0"
+    order = font.getGlyphOrder() + [glyph]
+    font.setGlyphOrder(order)
+    font["glyf"].glyphs[glyph] = Glyph()
+    font["glyf"].glyphOrder = order
+    font["hmtx"][glyph] = (250, 0)
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            table.cmap[0xA0] = glyph
+
+
+if sys.argv[1] == "--blank":
+    font = TTFont(sys.argv[2])
+    if 0xA0 in font.getBestCmap():
+        raise SystemExit("it has the blank already")
+    add_blank(font)
+    font.save(sys.argv[2])
+    raise SystemExit(0)
 
 source, output = sys.argv[1], sys.argv[2]
 font = TTFont(source)
@@ -66,5 +92,6 @@ font.save(output)
 font.flavor = "woff"
 font.save(output[: -len(".woff2")] + ".woff")
 font.flavor = None
+add_blank(font)
 font.save(output[: -len(".woff2")] + ".ttf")
 print(output)

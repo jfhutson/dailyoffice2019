@@ -38,9 +38,11 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { displayState } from '@/helpers/displayPreferences';
-import { paintedInitial } from '@/helpers/paintedInitials';
-
-const SCANS = 'https://openn.library.upenn.edu/Data/0023/html/lewis_e_185.html';
+import {
+  initialPlace,
+  initialSize,
+  paintedInitial,
+} from '@/helpers/paintedInitials';
 
 const props = defineProps({
   // The picture's name in psalmInitials.json: "130", "te-deum"
@@ -64,13 +66,7 @@ const initial = computed(() =>
     ? paintedInitial(props.picture, props.title)
     : null
 );
-// The page that the letter comes from: of the Lewis Psalter, or of the
-// manuscript that it names itself.
-const place = computed(() => {
-  const { folio, source, link } = initial.value;
-  if (source) return { source, link };
-  return { source: `Lewis Psalter, fol. ${folio}`, link: `${SCANS}#a${folio}` };
-});
+const place = computed(() => initialPlace(initial.value));
 // The tooltip, and what screen readers call the link: the library's name for
 // the letter (the scribe's J is an I), what it shows, and where it is.
 const about = computed(() => {
@@ -79,12 +75,7 @@ const about = computed(() => {
   const name = `Historiated initial ${letter === 'J' ? 'I' : letter}`;
   return `${name}: ${scene}. ${place.value.source}`;
 });
-// How much taller than a square initial: a letter with a long stem or tail
-// has its own size, and the letter I is a strip beside several lines.
-const size = computed(() => {
-  const { size: own, width, height } = initial.value;
-  return own || (height > 2 * width ? 1.62 : 1);
-});
+const size = computed(() => initialSize(initial.value));
 const address = computed(
   () =>
     import.meta.env.BASE_URL +

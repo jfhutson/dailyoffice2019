@@ -27,6 +27,18 @@ function askForFiles() {
   }
 }
 
+/** The files of the whole alphabet, each letter in its own, for e-books. */
+export const paintedLetterFiles = () =>
+  displayState.initialStyle === 'color'
+    ? ['flowers', 'gold'].flatMap((style) =>
+        [...ALPHABET].map((letter) => letterFile(letter, style === 'flowers'))
+      )
+    : [];
+
+/** A letter's own file in public/: among flowers, or a small gold one. */
+export const letterFile = (letter, flowers) =>
+  `${FOLDER}/${flowers ? 'flowers' : 'gold'}/${letter}.webp`;
+
 /**
  * What a paragraph needs for its first letter to be a painted one: a class
  * and a style, to bind to it. Null in the other styles, and for a letter that
@@ -59,7 +71,7 @@ export function flowerLetter(title) {
   const { folio, flowers } = letters[own];
   return {
     letter,
-    file: `${FOLDER}/flowers/${letter}.webp`,
+    file: letterFile(letter, true),
     about: `Painted initial ${own}, with ${flowers}`,
     source: `Alphabet Book, 16th century, Walters Art Museum W.200, fol. ${folio}`,
     link: 'https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W200/description.html',
