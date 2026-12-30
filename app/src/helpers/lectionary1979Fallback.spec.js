@@ -14,6 +14,7 @@ import {
   keptFeasts,
   longerPassage,
   madeUp,
+  madeUpNote,
   middayPassages,
   migratedLectionarySettings,
   passage,
@@ -421,6 +422,29 @@ describe('1979 lectionary stand-in', () => {
     expect(lessons(date(2027, 3, 28))).toEqual([]); // Easter Day
   });
 
+  it('names what displaced the lessons it makes up', () => {
+    const [first] = madeUp(date(2026, 12, 30));
+    expect(madeUpNote(first.day, first.feasts)).toBe(
+      'Made up from Tuesday, December 29, when the lessons read were those of the Holy Innocents.'
+    );
+    expect(madeUpNote(date(2027, 11, 25), { feast: 'thanksgiving' })).toBe(
+      'Made up from Thursday, November 25, when the lessons read were those of Thanksgiving Day.'
+    );
+    expect(
+      madeUpNote(date(2027, 9, 13), { feast: 'Sep 21', eveningFeast: 'Sep 14' })
+    ).toBe(
+      'Made up from Monday, September 13, when the lessons read were those of Saint Matthew, Apostle and Evangelist and, at Evening Prayer, of the Eve of Holy Cross.'
+    );
+    for (let on = date(2026, 11, 29); on < date(2030, 12, 1);) {
+      for (const lesson of madeUp(on)) {
+        expect(madeUpNote(lesson.day, lesson.feasts)).toMatch(
+          /those of (?!Eve )(?!.*The )\S.*\.$/
+        );
+      }
+      on = new Date(on.getTime() + 86400000);
+    }
+  });
+
   it('announces the Apocrypha read at Midday', () => {
     expect(announcement('Tobit 1')).toBe(
       'A reading from the Book of Tobit, beginning with the first chapter, the first verse'
@@ -571,12 +595,12 @@ describe('1979 lectionary stand-in', () => {
     const madeUpLines = sunday[1].lines.map((l) => l.content);
     expect(madeUpLines.slice(0, 3)).toEqual([
       'The Reading',
-      'Appointed on Monday, February 1, and displaced by a holy day.',
+      'Made up from Monday, February 1, when the lessons read at Evening Prayer were those of the Eve of the Presentation.',
       'Mark 7:24-37',
     ]);
-    expect(madeUpLines.filter((l) => l?.startsWith('Appointed on'))).toEqual([
-      'Appointed on Monday, February 1, and displaced by a holy day.',
-      'Appointed on Tuesday, February 2, and displaced by a holy day.',
+    expect(madeUpLines.filter((l) => l?.startsWith('Made up from'))).toEqual([
+      'Made up from Monday, February 1, when the lessons read at Evening Prayer were those of the Eve of the Presentation.',
+      'Made up from Tuesday, February 2, when the lessons read were those of the Presentation of Our Lord Jesus Christ in the Temple.',
     ]);
     vi.unstubAllGlobals();
     expect(
