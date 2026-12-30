@@ -19,11 +19,12 @@
       }"
     >
       <!-- Folded where the notes on its phrases need the room -->
-      <details v-if="note.texts.some(hasPhrases)" @toggle="arrange">
+      <details v-if="folded" @toggle="arrange">
         <summary class="office-note__title">{{ note.title }}</summary>
         <OfficeNoteText :note="note" untitled @resize="arrange" />
       </details>
       <OfficeNoteText v-else :note="note" @resize="arrange" />
+      <OfficeNoteSource v-if="folded" :note="note" />
     </aside>
     <template v-else>
       <button
@@ -49,16 +50,18 @@
 </template>
 
 <script setup>
-import { ref, useId } from 'vue';
+import { computed, ref, useId } from 'vue';
+import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
 import { hasPhrases } from '@/helpers/commentaryNotes';
 import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 
-defineProps({
+const props = defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
 });
 
+const folded = computed(() => props.note.texts.some(hasPhrases));
 const id = useId();
 const open = ref(false);
 const { anchor, place, gap } = useNoteMargin();

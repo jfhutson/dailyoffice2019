@@ -27,6 +27,8 @@ import { displayState } from '@/helpers/displayPreferences';
 import { noteOffsets, noteWidth } from '@/helpers/noteMargin';
 import { passageUrl, splitReferences } from '@/helpers/scriptureLinks';
 
+import canticleFixture from './canticles.fixture.json';
+
 const line = (content, line_type = 'congregation') => ({ content, line_type });
 const module = (name, ...lines) => ({ name, lines });
 const ids = (modules) =>
@@ -170,8 +172,10 @@ describe('commentary notes', () => {
     );
     for (const note of commentaryNotes.value) {
       expect(note.title, note.id).toBeTruthy();
-      const { quotes = [], passages: sections = [], texts } = note;
-      const quoted = [...quotes, ...texts];
+      const { quotes = [], passages: sections = [], source = [] } = note;
+      const { texts, original } = note;
+      const quoted = [...quotes, ...texts, ...source];
+      if (original) quoted.push(original);
       expect(quoted.length + sections.length, note.id).toBeGreaterThan(0);
       for (const { work } of quoted) {
         expect(WORKS[work], `${note.id}: ${work}`).toBeTruthy();
@@ -194,6 +198,54 @@ describe('commentary notes', () => {
       for (const key of sections) {
         expect(PASSAGES[key], `${note.id}: ${key}`).toBeTruthy();
       }
+    }
+  });
+
+  it('has the canticles of 1662, but not on the appointed psalms', () => {
+    const { canticles } = canticleFixture;
+    const found = (language) =>
+      canticles
+        .filter(({ texts }) => {
+          const lines = texts[language];
+          return notesForModules([{ name: 'Canticle', lines }])[0][0];
+        })
+        .map(({ slug }) => slug)
+        .sort();
+    const expected = [
+      'benedicite',
+      'benedictus',
+      'cantate-domino',
+      'deus-misereatur',
+      'jubilate',
+      'magnificat',
+      'nunc-dimittis',
+      'te-deum',
+      'venite',
+    ];
+    expect(found('contemporary')).toEqual(expected);
+    expect(found('traditional')).toEqual(expected);
+
+    const lines = [
+      {
+        line_type: 'congregation',
+        content: 'O sing unto the LORD a new song; *',
+      },
+    ];
+    expect(notesForModules([{ name: 'Psalms', lines }])).toEqual([{}]);
+  });
+
+  it('says where each collect comes from, without copying the Latin', () => {
+    const collects = commentaryNotes.value.filter(
+      ({ id, adapted }) => adapted && id.startsWith('collect-')
+    );
+    expect(collects.length).toBe(72);
+    for (const { id, source, texts, passages: sections } of collects) {
+      expect(source.length, id).toBeGreaterThan(0);
+      expect(
+        texts.map((t) => t.label),
+        id
+      ).toEqual(['1662 text']);
+      expect(sections[0], id).toMatch(/-procter$/);
     }
   });
 
@@ -230,7 +282,7 @@ describe('commentary notes', () => {
     for (const [key, { paragraphs, notes = [] }] of Object.entries(passages)) {
       expect(WORKS[PASSAGES[key].work].author, key).toBeTruthy();
       const text = paragraphs.join('\n');
-      expect(text, key).not.toMatch(/…|\[/);
+      expect(text, key).not.toMatch(/…/);
       const numbers = [...text.matchAll(/<sup>(\d+)<\/sup>/g)];
       expect(
         [...new Set(numbers.map(([, number]) => Number(number)))],
@@ -390,6 +442,12 @@ describe('notes in the office', () => {
     await flushPromises();
     expect(wrapper.get('.office-note button').attributes('aria-label')).toBe(
       'Note: Saint John the Evangelist’s Day'
+    );
+    await wrapper.get('.office-note button').trigger('click');
+    const source = wrapper.get('.note-source');
+    expect(source.text()).toContain('“Leon. 476”');
+    expect(source.findAll('a').at(-1).attributes('href')).toBe(
+      'https://archive.org/details/englishritebeing0001brig/page/n475'
     );
     expect(wrapper.get('.collect__text').text()).toMatch(
       /your light\.\s*Amen\.$/

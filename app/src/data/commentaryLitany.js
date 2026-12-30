@@ -5,7 +5,13 @@ export const LITANY_NOTES = [
     title: 'The Litany',
     opens: ['o god the father creator of heaven and earth'],
     adapted: true,
-    passages: ['litany', 'invocation', 'deprecations', 'intercessions'],
+    passages: [
+      'litany-procter',
+      'litany',
+      'invocation',
+      'deprecations',
+      'intercessions',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -198,88 +204,26 @@ export const LITANY_NOTES = [
           ],
         ],
       },
+    ],
+    source: [
       {
-        label: 'Latin and Greek text',
-        work: 'brightman1',
-        leaf: 419,
-        parts: [
-          ['S  Pater de celis deus. Miserere nobis.'],
-          ['Fili redemptor mundi deus. Miserere nobis.'],
-          ['Spiritus sancte deus. Miserere nobis.'],
-          ['Sancta trinitas vnus deus. Miserere nobis.'],
-          [
-            'S  Ne reminiscaris domine delicta nostra vel parentum nostrorum neque vindictam sumas de peccatis nostris [Tob. iii 3]: parce domine parce populo tuo [Joel ii 17] quem redemisti precioso sanguine tuo, ne in eternum irascaris ei [4 Esdr. viii 45]. (Ordo ad visitandum infirmum).',
-          ],
-          [
-            'SL  Ab omni malo . . ab omni peccato . . Ab insidijs dyaboli . . (Ab ira tua De extr. unct.) A damnatione perpetua. Libera nos domine.',
-          ],
-          [
-            'A cecitate cordis . . (A peste superbie Y) . . Ab appetitu inanis glorie . . Ab ira & odio & omni mala voluntate. Libera.',
-          ],
-          ['A spiritu fornicationis.'],
-          [
-            'SL  A fulgure & tempestate . . (A peste fame et bello R) a peste et fame . . A bello et cede . . A subitanea & improuisa morte. Libera.',
-          ],
-          ['A seditione et simultate.'],
-          [
-            'Per mysterium sancte incarnationis tue . . Per sanctam natiuitatem tuam . . Per circumcisionem tuam . . Per baptismum tuum . . Per ieiunium tuum et tentationes tuas. Libera.',
-          ],
-          [
-            'Per agoniam et sudorem tuum sanguineum . . Per crucem & passionem tuam . . Per preciosam mortem tuam et sepulturam tuam . . Per gloriosam resurrectionem tuam . . Per admirabilem ascensionem tuam . . Per aduentum spiritus sancti paraclyti. Libera.',
-          ],
-          [
-            'In omni tempore tribulationis nostre . . In omni tempore felicitatis nostre . . In hora mortis . . In die iudicii. Libera.',
-          ],
-          [
-            'Peccatores. Te rogamus audi nos . . Vt ecclesiam tuam sanctam catholicam regere et gubernare digneris. Te rogamus audi nos.',
-          ],
-          [
-            'L  Vt cunctos episcopos pastores et ministros ecclesie in sano verbo et sancta vita seruare digneris. Te rogamus.',
-          ],
-          [
-            'S  Vt cunctum populum christianum precioso sanguine tuo redemptum conseruare digneris.',
-          ],
-          [
-            'Vt regibus et principibus nostris pacem & veram concordiam atque victoriam donare digneris.',
-          ],
-          [
-            'L  Vt incrementum verbi et fructum spiritus cunctis audientibus donare digneris: te rogamus.',
-          ],
-          ['Vt errantes et seductos reducere in viam veritatis.'],
-          [
-            'Vt lapsos erigere et stantes confortare digneris . . Vt pusillanimos et tentatos consolari et adiuuare digneris . . Vt satanam sub pedibus nostris conterere digneris [Rom. xvi 20].',
-          ],
-          [
-            'Vt afflictos et periclitantes respicere et saluare digneris. Ὑπὲρ τοῦ ῥυσθῆναι ἡμᾶς ἀπὸ πάσης θλίψεως ὀργῆς κινδύνου καὶ ἀνάγκης.',
-          ],
-          [
-            'Ὑπὲρ πλεόντων ὁδοιπορούντων νοσούντων καμνόντων αἰχμαλώτων καὶ τῆς σωτηρίας αὐτῶν (Lit. Byz. init.). Vt pregnantibus et lactentibus felicem partum et incrementum largire digneris . . Vt infantes et egros fouere et custodire digneris . . Vt captiuos liberare digneris.',
-          ],
-          ['L  Vt pupillos et viduas protegere et prouidere digneris.'],
-          ['Vt cunctis hominibus misereri digneris.'],
-          [
-            'Vt hostibus persecutoribus et calumniatoribus nostris ignoscere et eos conuertere digneris.',
-          ],
-          ['S  Vt fructus terre dare et conseruare digneris.'],
-          ['Fili dei. Te rogamus audi nos. . .'],
-          ['Agnus dei qui tollis peccata mundi. Parce nobis domine.'],
-          ['Agnus dei qui tollis peccata mundi. Miserere nobis.'],
-          ['R  Christe audi nos. Christe exaudi nos.'],
-        ],
-        lines: true,
-        key: [
-          'The particular sources are indicated by gothic letters in the margin, where … R = Roman. S = Sarum (see pp. 4, 6 below). … Y = York (see p. xvi below).',
-          'L = Luther (pp. xxx sqq.).',
-        ],
+        work: 'procter',
+        leaf: 440,
+        text: 'he had before him not merely the current Latin Litany as used through Lent or on the Rogation Days with the different form prescribed for the dying, but also the form of Litany put out by Luther in 1529 … There are also signs that he turned to Eastern sources and used the Deacon’s Litany in the Liturgy of S. Chrysostom.',
       },
     ],
+    original: {
+      work: 'brightman1',
+      leaf: 419,
+      label: 'Latin and Greek text',
+    },
   },
   {
     id: 'supplication',
     title: 'The Supplications',
     opens: ['o lord arise and help us', 'o lord arise help us'],
     adapted: true,
-    passages: ['supplications'],
+    passages: ['litany-procter', 'supplications'],
     texts: [
       {
         label: '1662 text',
@@ -356,26 +300,18 @@ export const LITANY_NOTES = [
           ],
         ],
       },
+    ],
+    source: [
       {
-        label: 'Latin text',
-        work: 'brightman1',
-        leaf: 427,
-        parts: [
-          [
-            'S  Hec sequens Antiphona cantatur a toto choro in stallis. Exurge domine adiuua nos et libera nos propter nomen tuum alleluya. Ps. Deus auribus nostris audiuimus patres nostri annunciauerunt nobis. Non dicatur nisi primus versus. sed statim sequatur Gloria patri. Deinde repetatur Exurge. (Processionale feria iiª in Rog.).',
-          ],
-          [
-            'S  Tempore belli. V. Ab inimicis nostris defende nos christe. Chorus idem. Clerici Afflictionem nostram benignus vide. . . . Dolorem cordis nostri respice clemens. . . . Peccata populi tui pius indulge. . . . Orationes nostras pius exaudi. . . . Fili dei viui miserere nobis. . . . Hic et in perpetuum nos custodire digneris christe. . . . Exaudi nos xp̄e, exaudi exaudi nos xp̄e. (ib.)',
-          ],
-          [
-            'S  Oratio. Infirmitatem nostram quesumus domine propitius respice: et mala omnia que iuste meremur, omnium sanctorum tuorum intercessionibus auerte. Per christum dominum nostrum. Amen. (ib.)',
-          ],
-        ],
-        lines: true,
-        key: [
-          'The particular sources are indicated by gothic letters in the margin, where … R = Roman. S = Sarum (see pp. 4, 6 below). … Y = York (see p. xvi below).',
-        ],
+        work: 'procter',
+        leaf: 445,
+        text: 'This new section is one which was a special intercession in time of war.',
       },
     ],
+    original: {
+      work: 'brightman1',
+      leaf: 427,
+      label: 'Latin text',
+    },
   },
 ];

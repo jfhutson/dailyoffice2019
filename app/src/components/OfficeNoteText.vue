@@ -1,5 +1,8 @@
 <template>
-  <div v-if="!untitled" class="note-title">{{ note.title }}</div>
+  <template v-if="!untitled">
+    <div class="note-title">{{ note.title }}</div>
+    <OfficeNoteSource :note="note" />
+  </template>
   <div v-for="quote in note.quotes" :key="quote.text" class="note-quote">
     “{{ quote.text }}”
     <OfficeNoteWork :work="quote.work" />
@@ -12,8 +15,6 @@
           {{ words(text) }}
           <OfficeNoteWork :work="text.work" :leaf="text.leaf" />
         </div>
-        <!-- What the book says of the signs in its text -->
-        <div v-if="text.key" class="note-key">{{ text.key.join('\n') }}</div>
       </div>
     </details>
     <details
@@ -44,6 +45,7 @@
 
 <script setup>
 import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
+import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { hasPhrases } from '@/helpers/commentaryNotes';
@@ -51,7 +53,7 @@ import { hasPhrases } from '@/helpers/commentaryNotes';
 defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
-  // When the title stands elsewhere
+  // When the title and the source stand elsewhere
   untitled: { type: Boolean, default: false },
 });
 defineEmits(['resize']);
@@ -75,11 +77,6 @@ const references = ({ parts }) => parts.filter(([, verses]) => verses);
 }
 
 .note-words {
-  white-space: pre-line;
-}
-
-.note-key {
-  font-size: var(--text-xs);
   white-space: pre-line;
 }
 

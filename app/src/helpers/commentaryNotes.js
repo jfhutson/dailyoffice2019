@@ -67,6 +67,8 @@ export function notesForModules(modules) {
       used.add(note.id);
       found[index] = note;
     };
+    // The appointed psalms may open as a canticle or a prayer does.
+    if (name === 'Psalms' || name === 'Psalm') return found;
     const spoken = lines
       .map((line, index) => ({ line, index }))
       .filter(

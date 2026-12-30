@@ -46,10 +46,12 @@ export const WORKS = {
   brightman1: {
     name: 'Brightman, The English Rite, vol. 1',
     url: 'https://archive.org/details/englishritebeing0001brig',
+    author: 'Brightman',
   },
   brightman2: {
     name: 'Brightman, The English Rite, vol. 2',
     url: 'https://archive.org/details/englishrite0002febr',
+    author: 'Brightman',
   },
 };
 
@@ -215,5 +217,140 @@ export const PASSAGES = {
     work: 'wheatly',
     title: 'Of the Prayer of St. Chrysostom, and 2 Cor. xiii. 14',
     leaf: 200,
+  },
+  'litany-procter': {
+    work: 'procter',
+    title: 'The Litany: Mediaeval Use; The English Litany',
+    leaf: 440,
+  },
+  'advent-procter': {
+    work: 'procter',
+    title: 'The Collects at Mass; Advent',
+    leaf: 552,
+  },
+  'christmas-procter': {
+    work: 'procter',
+    title: 'Christmas Day',
+    leaf: 553,
+  },
+  'christmastide-procter': {
+    work: 'procter',
+    title: 'Christmas-tide',
+    leaf: 555,
+  },
+  'epiphany-procter': {
+    work: 'procter',
+    title: 'The Epiphany',
+    leaf: 557,
+  },
+  'before-lent-procter': {
+    work: 'procter',
+    title: 'The Sundays before Lent; Ash-Wednesday',
+    leaf: 559,
+  },
+  'lent-procter': {
+    work: 'procter',
+    title: 'Lent',
+    leaf: 561,
+  },
+  'good-friday-procter': {
+    work: 'procter',
+    title: 'Good Friday',
+    leaf: 563,
+  },
+  'easter-even-procter': {
+    work: 'procter',
+    title: 'Easter-Even',
+    leaf: 566,
+  },
+  'easter-procter': {
+    work: 'procter',
+    title: 'Easter: The Early Procession',
+    leaf: 567,
+  },
+  'eastertide-procter': {
+    work: 'procter',
+    title: 'Easter-tide',
+    leaf: 571,
+  },
+  'ascension-procter': {
+    work: 'procter',
+    title: 'The Ascension; Sunday after Ascension Day',
+    leaf: 572,
+  },
+  'whitsun-procter': {
+    work: 'procter',
+    title: 'Whitsunday, or Pentecost',
+    leaf: 573,
+  },
+  'trinity-procter': {
+    work: 'procter',
+    title: 'Trinity Sunday',
+    leaf: 575,
+  },
+  'after-trinity-procter': {
+    work: 'procter',
+    title: 'Sundays after Trinity',
+    leaf: 577,
+  },
+  'saints-procter': {
+    work: 'procter',
+    title: 'The Saints’ Days',
+    leaf: 577,
+  },
+  gregorian: {
+    work: 'brightman1',
+    title: 'The Gregorian Sacramentary',
+    leaf: 23,
+  },
+  gelasian: {
+    work: 'brightman1',
+    title: 'The Gelasian Sacramentary',
+    leaf: 24,
+  },
+  leonine: {
+    work: 'brightman1',
+    title: 'The Leonine Sacramentary',
+    leaf: 25,
+  },
+  'peace-blunt': {
+    work: 'blunt',
+    title: 'The Second Collect, for Peace',
+    leaf: 228,
+  },
+  'grace-blunt': {
+    work: 'blunt',
+    title: 'The Third Collect, for Grace',
+    leaf: 228,
+  },
+  benedicite: {
+    work: 'wheatly',
+    title: 'Of the Benedicite',
+    leaf: 164,
+  },
+  jubilate: {
+    work: 'wheatly',
+    title: 'Of the hundredth Psalm',
+    leaf: 167,
+  },
+  magnificat: {
+    work: 'wheatly',
+    title: 'Of the Magnificat',
+    leaf: 165,
+  },
+  'cantate-domino': {
+    work: 'wheatly',
+    title: 'Of the ninety-eighth Psalm',
+    leaf: 166,
+  },
+  'nunc-dimittis': {
+    work: 'wheatly',
+    title: 'Of the Nunc Dimittis',
+    leaf: 167,
+  },
+  'deus-misereatur': {
+    work: 'wheatly',
+    title: 'Of the sixty-seventh Psalm',
+    leaf: 167,
   },
 };

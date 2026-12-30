@@ -1,6 +1,6 @@
 /**
  * Commentary notes on the collects of the day that come from the Prayer Book of
- * 1662; see commentaryNotes.js for the form. The Latin is as Brightman prints it.
+ * 1662; see commentaryNotes.js for the form.
  */
 export const COLLECT_NOTES = [
   {
@@ -8,7 +8,7 @@ export const COLLECT_NOTES = [
     title: 'The First Sunday of Advent',
     opens: ['almighty god give us grace'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['advent-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -42,13 +42,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 552,
+        text: 'Those for the first two Sundays in Advent were composed in 1549, and it is noticeable that they were formed from the Epistles of the Sundays',
+      },
+    ],
   },
   {
     id: 'collect-the-second-sunday-in-advent',
     title: 'The Second Sunday in Advent',
     opens: ['blessed lord who caused all', 'blessed lord who hast caused'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['advent-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -92,13 +99,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 552,
+        text: 'Those for the first two Sundays in Advent were composed in 1549, and it is noticeable that they were formed from the Epistles of the Sundays',
+      },
+    ],
   },
   {
     id: 'collect-the-third-sunday-in-advent',
     title: 'The Third Sunday in Advent',
     opens: ['o lord jesus christ you sent', 'o lord jesus christ who at'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['advent-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -127,13 +141,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 552,
+        text: 'a new Collect was written in 1661 to supplant the translation of the meagre Latin Collect which had till then occupied the position.',
+      },
+    ],
   },
   {
     id: 'collect-the-fourth-sunday-in-advent',
     title: 'The Fourth Sunday in Advent',
     opens: ['stir up your power o', 'stir up thy power o'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['advent-procter', 'gelasian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -161,18 +182,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 457,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 457,
-        parts: [
-          [
-            'Excita quesumus domine potentiam tuam et veni, & magna nobis virtute succurre: vt per auxilium gratie tue quod nostra peccata prepediunt: indulgentia tue propitiationis acceleret. Qui vi. (Gel. ii 80)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. ii 80',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -184,7 +209,7 @@ export const COLLECT_NOTES = [
       'almighty god who hast given us thine',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['christmas-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -218,13 +243,25 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 554,
+        text: 'thus only the Epistle and Gospel of the High Mass, with a newly composed Collect, which were used at the second or principal Communion, are retained in the present service.',
+      },
+    ],
   },
   {
     id: 'collect-saint-john-the-evangelists-day',
     title: 'Saint John the Evangelist’s Day',
     opens: ['shed upon your church o', 'shed upon thy church we'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'christmastide-procter',
+      'leonine',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -247,18 +284,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 475,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 475,
-        parts: [
-          [
-            'Ecclesiam tuam quesumus domine benignus illustra: vt beati iohannis apostoli tui et euangeliste illuminata doctrinis: ad dona perueniat sempiterna. Per. (Leon. 476)',
-          ],
-        ],
-        key: [
-          'Leon. = Sacramentarium Leonianum (referred to by columns of Muratori ii).',
-        ],
+        text: 'Leon. 476',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
       },
     ],
   },
@@ -267,7 +308,12 @@ export const COLLECT_NOTES = [
     title: 'The Innocents’ Day',
     opens: ['almighty god out of the', 'almighty god who out of'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'christmastide-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -304,18 +350,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 479,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 479,
-        parts: [
-          [
-            'Deus cuius hodierna die preconium innocentes martyres non loquendo sed moriendo confessi sunt: omnia in nobis vitiorum mala mortifica: vt fidem tuam quam lingua nostra loquitur, etiam moribus vita fateatur. Qui cum deo patre et spiritu sancto vi. et reg. Per. (Gel. i 8)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. i 8',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -324,7 +374,7 @@ export const COLLECT_NOTES = [
     title: 'The Epiphany',
     opens: ['o god by the leading', 'o god who by the leading'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['epiphany-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -347,18 +397,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 493,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 493,
-        parts: [
-          [
-            'Deus qui hodierna die vnigenitum tuum gentibus stella duce reuelasti: concede propitius vt qui iam te ex fide cognouimus, vsque ad contemplandam speciem tue celsitudinis perducamur. Per eundem. (Greg. 16)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 16',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -370,7 +424,7 @@ export const COLLECT_NOTES = [
       'almighty and everlasting god who dost govern all things in heaven and earth mercifully hear the',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['epiphany-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -393,18 +447,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 501,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 501,
-        parts: [
-          [
-            'Omnipotens sempiterne deus qui celestia simul et terrena moderaris, supplicationes populi tui clementer exaudi: & pacem tuam nostris concede temporibus. Per. (Greg. 159)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 159',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -413,7 +471,7 @@ export const COLLECT_NOTES = [
     title: 'The Fourth Sunday after the Epiphany',
     opens: ['o god you know that', 'o god who knowest us'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['epiphany-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -436,18 +494,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 509,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 509,
-        parts: [
-          [
-            'Deus qui nos in tantis periculis constitutos pro humana scis fragilitate non posse subsistere, da nobis salutem mentis et corporis: vt ea que pro peccatis nostris patimur, te adiuuante vincamus. Per. (Greg. 33)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 33',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -456,7 +518,7 @@ export const COLLECT_NOTES = [
     title: 'The Fifth Sunday after the Epiphany',
     opens: ['o lord our heavenly father keep', 'o lord our heavenly father we'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['epiphany-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -479,18 +541,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 515,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 515,
-        parts: [
-          [
-            'Familiam tuam quesumus domine continua pietate custodi: vt que in sola spe gratie celestis innititur: tua semper protectione muniatur. per. (Greg. 39)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 39',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -502,7 +568,7 @@ export const COLLECT_NOTES = [
       'o god whose blessed son was manifested',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['epiphany-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -541,13 +607,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 559,
+        text: 'Our present Collect, Epistle, and Gospel were appointed in 1661. They do not follow the old lines but are entirely new',
+      },
+    ],
   },
   {
     id: 'collect-the-sunday-called-quinquagesima',
     title: 'The Sunday called Quinquagesima',
     opens: ['o lord you have taught', 'o lord who hast taught'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['before-lent-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -581,6 +654,13 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 560,
+        text: 'the collect for Quinquagesima is a new composition based upon the Epistle and dating from 1549.',
+      },
+    ],
   },
   {
     id: 'collect-the-first-day-of-lent',
@@ -590,7 +670,7 @@ export const COLLECT_NOTES = [
       'almighty and everlasting god who hatest',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['before-lent-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -629,13 +709,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 560,
+        text: 'a new Collect was provided in 1549, based to some extent upon the old prayer for blessing the ashes.',
+      },
+    ],
   },
   {
     id: 'collect-the-second-sunday-in-lent',
     title: 'The Second Sunday in Lent',
     opens: ['almighty god you know that', 'almighty god who seest that'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['lent-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -658,18 +745,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 543,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 543,
-        parts: [
-          [
-            'Deus qui conspicis omni nos virtute destitui, interius exteriusque custodi: vt ab omnibus aduersitatibus muniamur in corpore: & a prauis cogitationibus mundemur in mente. Per. (Greg. 35)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 35',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -678,7 +769,7 @@ export const COLLECT_NOTES = [
     title: 'The Fourth Sunday in Lent',
     opens: ['almighty god you have not', 'almighty god who hast not'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['lent-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -696,18 +787,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 551,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 551,
-        parts: [
-          [
-            'Concede quesumus, omnipotens deus: vt qui ex merito nostre actionis affligimur: tue gratie consolatione respiremus. Per do. (Greg. 43)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 43',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -716,7 +811,7 @@ export const COLLECT_NOTES = [
     title: 'The Fifth Sunday in Lent',
     opens: ['almighty god look mercifully upon'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['lent-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -734,18 +829,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 555,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 555,
-        parts: [
-          [
-            'Qvesumus omnipotens deus familiam tuam propitius respice, vt, te largiente, regatur in corpore: et te seruante custodiatur in mente. Per dominum. (Greg. 47)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 47',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -757,7 +856,7 @@ export const COLLECT_NOTES = [
       'almighty and everlasting god who of thy tender',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['lent-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -790,18 +889,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 559,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 559,
-        parts: [
-          [
-            'Omnipotens sempiterne deus qui humano generi ad imitandum humilitatis exemplum saluatorem nostrum carnem sumere, et crucem subire fecisti: concede propitius vt & patientie ipsius habere documenta, et resurrectionis consortia mereamur. Per eundem do. (Greg. 51)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 51',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -810,7 +913,12 @@ export const COLLECT_NOTES = [
     title: 'Good Friday',
     opens: ['almighty god we beseech you', 'almighty god we beseech thee'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'good-friday-procter',
+      'gregorian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -833,18 +941,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 613,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 613,
-        parts: [
-          [
-            'Respice quesumus domine super hanc familiam tuam, pro qua dominus noster iesus xp̄s non dubitauit manibus tradi nocentium: et crucis subire tormentum. (Greg. 54)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 54',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -856,7 +968,7 @@ export const COLLECT_NOTES = [
       'let us pray likewise for all bishops',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['good-friday-procter', 'gelasian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -874,18 +986,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 617,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 617,
-        parts: [
-          [
-            'Omnipotens sempiterne deus: cuius spiritu totum corpus ecclesie sanctificatur et regitur: exaudi nos pro vniuersis ordinibus supplicantes: vt gratie tue munere ab omnibus tibi gradibus fideliter seruiatur. Per dominum. in vnitate eiusdem. (Gel. i 41)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. i 41',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -894,7 +1010,7 @@ export const COLLECT_NOTES = [
     title: 'Good Friday',
     opens: ['merciful god you desire not', 'merciful god who desireth not'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['good-friday-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -928,13 +1044,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 564,
+        text: 'The third collect is allied to the following collects with their respective biddings …, which occur among the solemn prayers of the primitive service',
+      },
+    ],
   },
   {
     id: 'collect-easter-even',
     title: 'Easter-Even',
     opens: ['grant lord that we who', 'grant o lord that as'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['easter-even-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -958,13 +1081,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 566,
+        text: 'The Collect first appeared in the Scottish Book, and after much alteration was inserted here in 1661.',
+      },
+    ],
   },
   {
     id: 'collect-easter-day',
     title: 'Easter-Day',
     opens: ['almighty god who through your', 'almighty god who through thine'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['easter-procter', 'gelasian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -985,18 +1115,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 641,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 641,
-        parts: [
-          [
-            'Deus qui hodierna die per vnigenitum tuum eternitatis nobis aditum deuicta morte reserasti: vota nostra que preueniendo aspiras, etiam adiuuando prosequere. Per eundem. (Gel. i 46)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. i 46',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -1005,7 +1139,7 @@ export const COLLECT_NOTES = [
     title: 'The First Sunday after Easter',
     opens: ['almighty father who gave your', 'almighty father who hast given'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['eastertide-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1024,6 +1158,13 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 571,
+        text: 'The only deviations from the Latin services are in the Collects of the first and second Sundays, which come from 1549.',
+      },
+    ],
   },
   {
     id: 'collect-the-second-sunday-after-easter',
@@ -1033,7 +1174,7 @@ export const COLLECT_NOTES = [
       'almighty god who hast given thine',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['eastertide-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1062,6 +1203,13 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 571,
+        text: 'The only deviations from the Latin services are in the Collects of the first and second Sundays, which come from 1549.',
+      },
+    ],
   },
   {
     id: 'collect-the-third-sunday-after-easter',
@@ -1071,7 +1219,7 @@ export const COLLECT_NOTES = [
       'almighty and everlasting god who dost reveal',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['eastertide-procter', 'leonine', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1094,18 +1242,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 667,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 667,
-        parts: [
-          [
-            'Deus, qui errantibus vt in viam possint redire iustitie, veritatis tue lumen ostendis: da cunctis qui xp̄iana professione censentur: et illa respuere que huic inimica sunt nomini et ea que sunt apta sectari. Per dominum. (Leon. 301)',
-          ],
-        ],
-        key: [
-          'Leon. = Sacramentarium Leonianum (referred to by columns of Muratori ii).',
-        ],
+        text: 'Leon. 301',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
       },
     ],
   },
@@ -1114,7 +1266,7 @@ export const COLLECT_NOTES = [
     title: 'The Fourth Sunday after Easter',
     opens: ['almighty god you alone can', 'almighty god who alone canst'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['eastertide-procter', 'gelasian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1137,18 +1289,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 671,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 671,
-        parts: [
-          [
-            'Deus qui fidelium mentes vnius efficis voluntatis: da populis tuis id amare quod precipis, id desiderare quod promittis vt inter mundanas varietates, ibi nostra fixa sint corda vbi vera sunt gaudia. Per dominum. (Gel. i 59)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. i 59',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -1157,7 +1313,7 @@ export const COLLECT_NOTES = [
     title: 'The Fifth Sunday after Easter',
     opens: ['o lord from whom all'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['eastertide-procter', 'gelasian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1180,18 +1336,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 675,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 675,
-        parts: [
-          [
-            'Deus a quo cuncta bona procedunt, largire supplicibus tuis vt cogitemus te inspirante que recta sunt: et te gubernante eadem faciamus. Per. (Gel. i 60)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. i 60',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -1203,7 +1363,7 @@ export const COLLECT_NOTES = [
       'grant we beseech thee almighty god that like',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['ascension-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1221,18 +1381,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 679,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 679,
-        parts: [
-          [
-            'Concede quesumus omnipotens deus: vt qui hodierna die vnigenitum tuum redemptorem nostrum ad celos ascendisse credimus ipsi quoque mente in celestibus habitemus. Per eundem [dominum nostrum iesum christum filium tuum qui tecum viuit et regnat in vnitate spiritus sancti deus per omnia secula seculorum.] (Greg. 85)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 85',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -1241,7 +1405,7 @@ export const COLLECT_NOTES = [
     title: 'Sunday after Ascension-Day',
     opens: ['o god the king of glory'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['ascension-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1265,13 +1429,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 573,
+        text: 'A new Collect was composed in 1549 for the Sunday after Ascension Day, taken from an Anthem which had been sung at Evensong on Ascension Day',
+      },
+    ],
   },
   {
     id: 'collect-whit-sunday',
     title: 'Whit-Sunday',
     opens: ['o god who on this', 'o god who as at'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['whitsun-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1294,18 +1465,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman1',
+      leaf: 687,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman1',
         leaf: 687,
-        parts: [
-          [
-            'Deus qui hodierna die corda fidelium sancti spiritus illustratione docuisti: da nobis in eodem spiritu recta sapere, et de eius semper consolatione gaudere. Per [dominum nostrum iesum christum filium tuum qui tecum viuit et regnat] in vnitate [eiusdem spiritus sancti deus per omnia secula seculorum.] (Greg. 90)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 90',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -1317,7 +1492,7 @@ export const COLLECT_NOTES = [
       'almighty and everlasting god who hast',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['trinity-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1350,18 +1525,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 9,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 9,
-        parts: [
-          [
-            'Omnipotens sempiterne deus: qui dedisti famulis tuis in confessione vere fidei eterne trinitatis gloriam agnoscere: et in potentia maiestatis adorare vnitatem: quesumus vt eiusdem fidei firmitate, ab omnibus semper muniamur aduersis. Qui vi. (Greg. 381).',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 381',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -1370,7 +1549,12 @@ export const COLLECT_NOTES = [
     title: 'The First Sunday after Trinity',
     opens: ['o god the strength of all'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1398,18 +1582,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 15,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 15,
-        parts: [
-          [
-            'Deus in te sperantium fortitudo, adesto propitius inuocationibus nostris: & quia sine te nichil potest mortalis infirmitas: presta auxilium gratie tue: vt in exequendis mandatis tuis, & voluntate tibi & actione placeamus. Per. (Gel. i 62)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. i 62',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -1418,7 +1606,12 @@ export const COLLECT_NOTES = [
     title: 'The Second Sunday after Trinity',
     opens: ['o lord you never fail', 'o lord who never failest'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1441,18 +1634,27 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 19,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 19,
-        parts: [
-          [
-            'Sancti nominis tui domine timorem pariter et amorem fac nos habere perpetuum: quia nunquam tua gubernatione destituis, quos in soliditate tue dilectionis instituis. Per. (Gel. i 65)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. i 65',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+      },
+      {
+        work: 'procter',
+        leaf: 580,
+        text: 'The second Collect dates from 1661.',
       },
     ],
   },
@@ -1461,7 +1663,12 @@ export const COLLECT_NOTES = [
     title: 'The Third Sunday after Trinity',
     opens: ['o lord we entreat you', 'o lord we beseech thee mercifully'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gregorian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1484,18 +1691,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 23,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 23,
-        parts: [
-          [
-            'Deprecationem nostram quesumus domine benignus exaudi: et quibus supplicandi prestas affectum, tribue defensionis auxilium. Per do. (Greg. 44)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 44',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -1504,7 +1715,7 @@ export const COLLECT_NOTES = [
     title: 'The Fourth Sunday after Trinity',
     opens: ['o god the protector of'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['after-trinity-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -1537,15 +1748,17 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 27,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
-        work: 'brightman2',
-        leaf: 27,
-        parts: [
-          [
-            'Protector in te sperantium deus sine quo nichil est validum: nichil sanctum: multiplica super nos misericordiam tuam: vt te rectore te duce sic transeamus per bona temporalia, vt non amittamus eterna. per.',
-          ],
-        ],
+        work: 'procter',
+        leaf: 577,
+        text: 'The Collects, Epistles, and Gospels for the Sundays after Trinity are taken in the order in which they stood in the Sarum Missal.',
       },
     ],
   },
@@ -1554,7 +1767,12 @@ export const COLLECT_NOTES = [
     title: 'The Fifth Sunday after Trinity',
     opens: ['grant o lord that the', 'grant o lord we beseech'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'leonine',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1572,18 +1790,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 29,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 29,
-        parts: [
-          [
-            'Da nobis quesumus domine vt et mundi cursus pacifice nobis tuo ordine dirigatur, et ecclesia tua tranquilla deuotione letetur. Per dominum. (Leon. xviii 38)',
-          ],
-        ],
-        key: [
-          'Leon. = Sacramentarium Leonianum (referred to by columns of Muratori ii).',
-        ],
+        text: 'Leon. xviii 38',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
       },
     ],
   },
@@ -1592,7 +1814,12 @@ export const COLLECT_NOTES = [
     title: 'The Seventh Sunday after Trinity',
     opens: ['lord of all power and might'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1630,18 +1857,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 37,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 37,
-        parts: [
-          [
-            'Deus virtutum cuius est totum quod est optimum, insere pectoribus nostris amorem tui nominis: et presta in nobis religionis augmentum: vt que sunt bona nutrias: ac pietatis studio que sunt nutrita custodias. Per dominum. (Gel. iii 2)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 2',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -1653,7 +1884,12 @@ export const COLLECT_NOTES = [
       'o god whose neverfailing providence',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1676,18 +1912,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 41,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 41,
-        parts: [
-          [
-            'Deus cuius prouidentia in sui dispositione non fallitur: te supplices exoramus: vt noxia cuncta submoueas: & omnia nobis profutura concedas. Per dominum (Gel. iii 3)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 3',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -1696,7 +1936,13 @@ export const COLLECT_NOTES = [
     title: 'The Ninth Sunday after Trinity',
     opens: ['grant us o lord we', 'grant to us lord we'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'leonine',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1719,19 +1965,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 43,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 43,
-        parts: [
-          [
-            'Largire nobis quesumus domine semper spiritum cogitandi que recta sunt propitius et agendi: vt qui sine te esse non possumus, secundum te viuere valeamus. per. (Leon.: Gel. ii 4)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-          'Leon. = Sacramentarium Leonianum (referred to by columns of Muratori ii).',
-        ],
+        text: 'Leon.: Gel. ii 4',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum; Leon. = Sacramentarium Leonianum',
       },
     ],
   },
@@ -1740,7 +1989,12 @@ export const COLLECT_NOTES = [
     title: 'The Tenth Sunday after Trinity',
     opens: ['let your merciful ears o', 'let thy merciful ears o'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1758,18 +2012,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 47,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 47,
-        parts: [
-          [
-            'Pateant aures misericordie tue domine precibus supplicantium: & vt petentibus desiderata concedas: fac eos que tibi placita sunt postulare. Per dominum nostrum. (Gel. iii 5)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 5',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -1778,7 +2036,12 @@ export const COLLECT_NOTES = [
     title: 'The Eleventh Sunday after Trinity',
     opens: ['o god you declare your', 'o god who declarest thine'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1801,18 +2064,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 51,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 51,
-        parts: [
-          [
-            'Deus qui omnipotentiam tuam parcendo maxime & miserando manifestas, multiplica super nos gratiam tuam: vt ad tua promissa currentes: celestium bonorum facias esse consortes. Per dominum. (Gel. iii 6)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 6',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -1824,7 +2091,12 @@ export const COLLECT_NOTES = [
       'almighty and everlasting god who art',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1857,18 +2129,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 55,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 55,
-        parts: [
-          [
-            'Omnipotens sempiterne deus: qui abundantia pietatis tue et merita supplicum excedis et vota, effunde super nos misericordiam tuam: vt dimittas que conscientia metuit: et adijcias quod oratio non presumit. Per. (Gel. iii. 7)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 7',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -1877,7 +2153,13 @@ export const COLLECT_NOTES = [
     title: 'The Thirteenth Sunday after Trinity',
     opens: ['almighty and merciful god it', 'almighty and merciful god of'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'leonine',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1895,19 +2177,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 57,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 57,
-        parts: [
-          [
-            'Omnipotens et misericors deus, de cuius munere venit vt tibi a fidelibus tuis digne & laudabiliter seruiatur: tribue nobis quesumus, vt ad promissiones tuas sine offensione curramus. Per dominum. (Leon. xviii 29: Gel. iii 8)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-          'Leon. = Sacramentarium Leonianum (referred to by columns of Muratori ii).',
-        ],
+        text: 'Leon. xviii 29: Gel. iii 8',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum; Leon. = Sacramentarium Leonianum',
       },
     ],
   },
@@ -1916,7 +2201,13 @@ export const COLLECT_NOTES = [
     title: 'The Fourteenth Sunday after Trinity',
     opens: ['almighty god give us the', 'almighty and everlasting god give'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'leonine',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1934,19 +2225,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 63,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 63,
-        parts: [
-          [
-            'Omnipotens sempiterne deus, da nobis fidei spei & charitatis augmentum: et vt mereamur assequi quod promittis: fac nos amare quod precipis. Per dominum. (Leon. xviii 33: Gel. iii 9)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-          'Leon. = Sacramentarium Leonianum (referred to by columns of Muratori ii).',
-        ],
+        text: 'Leon. xviii 33: Gel. iii 9',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum; Leon. = Sacramentarium Leonianum',
       },
     ],
   },
@@ -1955,7 +2249,12 @@ export const COLLECT_NOTES = [
     title: 'The Fifteenth Sunday after Trinity',
     opens: ['keep your church o lord', 'keep we beseech thee o'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -1983,18 +2282,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 65,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 65,
-        parts: [
-          [
-            'Cvstodi quesumus domine ecclesiam tuam propitiatione perpetua: et quia sine te labitur humana mortalitas, tuis semper auxilijs & abstrahatur a noxijs, et ad salutaria dirigatur. Per dominum. (Gel. iii. 10)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 10',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -2003,7 +2306,12 @@ export const COLLECT_NOTES = [
     title: 'The Sixteenth Sunday after Trinity',
     opens: ['let your continual mercy o', 'let thy continual pity o'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2026,18 +2334,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 69,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 69,
-        parts: [
-          [
-            'Ecclesiam tuam quesumus domine, miseratio continuata mundet et muniat: & quia sine te non potest salua consistere, tuo semper munere gubernetur. Per dominum. (Gel. iii 11)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 11',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -2046,7 +2358,12 @@ export const COLLECT_NOTES = [
     title: 'The Seventeenth Sunday after Trinity',
     opens: ['o lord we pray that', 'o lord we pray thee'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gregorian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2064,18 +2381,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 73,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 73,
-        parts: [
-          [
-            'Tua nos domine quesumus gratia semper preueniat & sequatur: ac bonis operibus iugiter prestet esse intentos. Per dominum nostrum. (Greg. 172)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 172',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -2084,7 +2405,12 @@ export const COLLECT_NOTES = [
     title: 'The Eighteenth Sunday after Trinity',
     opens: ['o lord god grant your', 'o lord we beseech thee grant'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2102,18 +2428,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 77,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 77,
-        parts: [
-          [
-            'Da quesumus domine populo tuo diabolica vitare contagia: & te solum deum pura mente sectari. Per dominum. (Gel. iii 13)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 13',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -2122,7 +2452,12 @@ export const COLLECT_NOTES = [
     title: 'The Nineteenth Sunday after Trinity',
     opens: ['o god because without you', 'o god forasmuch as without'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2140,18 +2475,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 79,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 79,
-        parts: [
-          [
-            'Dirigat corda nostra quesumus domine tue miserationis operatio: quia tibi sine te placere non possumus. Per dominum. (Gel. iii 14)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 14',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -2160,7 +2499,12 @@ export const COLLECT_NOTES = [
     title: 'The Twenty-second Sunday after Trinity',
     opens: ['keep o lord your household', 'o lord we beseech thee to'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gregorian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2183,18 +2527,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 91,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 91,
-        parts: [
-          [
-            'Familiam tuam quesumus domine continua pietate custodi: vt a cunctis aduersitatibus te protegente sit libera: et in bonis actibus tuo nomini sit deuota. Per dominum. (Greg. 175)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 175',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -2203,7 +2551,12 @@ export const COLLECT_NOTES = [
     title: 'The Twenty-third Sunday after Trinity',
     opens: ['o god our refuge and'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gregorian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2236,18 +2589,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 95,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 95,
-        parts: [
-          [
-            'Deus refugium nostrum & virtus: adesto pijs ecclesie tue precibus auctor ipse pietatis: & persta vt quod fideliter petimus, efficaciter consequamur. Per dominum. (Greg. 175)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 175',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -2256,7 +2613,12 @@ export const COLLECT_NOTES = [
     title: 'The Twenty-fifth Sunday after Trinity',
     opens: ['stir up o lord the', 'stir up we beseech thee'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gregorian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2279,18 +2641,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 101,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 101,
-        parts: [
-          [
-            'Excita quesumus domine tuorum fidelium voluntates: vt diuini operis fructum propensius exequentes, pietatis tue remedia maiora percipiant. Per dominum. (Greg. 176)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 176',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -2299,7 +2665,12 @@ export const COLLECT_NOTES = [
     title: 'The Sixth Sunday after Trinity',
     opens: ['o god you have prepared', 'o god who hast prepared'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2327,18 +2698,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 33,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 33,
-        parts: [
-          [
-            'Deus qui diligentibus te bona inuisibilia preparasti, infunde cordibus nostris tui amoris affectum, vt te in omnibus et super omnia diligentes, promissiones tuas que omne desiderium superant consequamur. Per. (Gel. iii 1)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 1',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -2347,7 +2722,12 @@ export const COLLECT_NOTES = [
     title: 'The Twentieth Sunday after Trinity',
     opens: ['almighty and merciful god in', 'almighty and most merciful god'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2370,18 +2750,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 83,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 83,
-        parts: [
-          [
-            'Omnipotens et misericors deus vniuersa nobis aduersantia propitiatus exclude: vt mente et corpore pariter expediti, que tua sunt liberis mentibus exequamur. per. (Gel. iii 15)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 15',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -2394,7 +2778,12 @@ export const COLLECT_NOTES = [
       'grant to thy faithful people',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: [
+      'after-trinity-procter',
+      'gelasian',
+      'collects',
+      'three-collects',
+    ],
     texts: [
       {
         label: '1662 text',
@@ -2417,18 +2806,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 87,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 87,
-        parts: [
-          [
-            'Largire quesumus domine fidelibus tuis indulgentiam placatus & pacem: vt pariter ab omnibus mundentur offensis: et secura tibi mente deseruiant. Per dominum. (Gel. iii 16)',
-          ],
-        ],
-        key: [
-          'Gel. = Sacramentarium Gelasianum (referred to by book and section).',
-        ],
+        text: 'Gel. iii 16',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
       },
     ],
   },
@@ -2437,7 +2830,7 @@ export const COLLECT_NOTES = [
     title: 'Saint Andrew’s Day',
     opens: ['almighty god you gave such', 'almighty god who didst give such'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2460,6 +2853,13 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 578,
+        text: 'The Collect for S. Andrew’s Day, composed in 1549, referred to the sufferings of his death: this was changed in 1552 for an entirely new Collect, making mention of his ready obedience to the calling of Christ.',
+      },
+    ],
   },
   {
     id: 'collect-saint-thomas-the-apostle',
@@ -2469,7 +2869,7 @@ export const COLLECT_NOTES = [
       'everliving god who didst strengthen',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2492,13 +2892,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 578,
+        text: 'The Collect for S. Thomas’ Day dates from 1549',
+      },
+    ],
   },
   {
     id: 'collect-the-conversion-of-saint-paul',
     title: 'The Conversion of Saint Paul',
     opens: ['o god by the preaching', 'o god who by the preaching'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2521,18 +2928,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 113,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 113,
-        parts: [
-          [
-            'Deus qui vniuersum mundum beati pauli apostoli tui predicatione docuisti: da nobis quesumus vt qui eius hodie conuersionem colimus, per eius ad te exempla gradiamur. Per. (Men. 22)',
-          ],
-        ],
-        key: [
-          'Men. = the 10th cent. Gregorianum in Ménard D. Gregorii Liber Sacramentorum, Paris 1642 (referred to by its pages).',
-        ],
+        text: 'Men. 22',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Men. = the 10th cent. Gregorianum in Ménard D. Gregorii Liber Sacramentorum, Paris 1642',
       },
     ],
   },
@@ -2541,7 +2952,7 @@ export const COLLECT_NOTES = [
     title: 'The Presentation of Christ in the Temple',
     opens: ['almighty and everliving god we humbly'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2559,18 +2970,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 119,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 119,
-        parts: [
-          [
-            'Omnipotens sempiterne deus, maiestatem tuam supplices exoramus. vt sicut vnigenitus filius tuus hodierna die cum nostre carnis substantia in templo est presentatus: ita nos facias purificatis tibi mentibus presentari. Per eundem. (Greg. 23)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 23',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -2579,7 +2994,7 @@ export const COLLECT_NOTES = [
     title: 'Saint Matthias’ Day',
     opens: ['almighty god who in the', 'almighty god who into the'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2602,18 +3017,12 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    source: [
       {
-        label: 'Latin text',
-        work: 'brightman2',
-        leaf: 125,
-        parts: [
-          [
-            'Deus qui beatum mathiam apostolorum tuorum collegio sociasti: tribue [quesumus: vt eius interuentione tue circa nos pietatis semper viscera sentiamus.] Per dominum. (Men. 29)',
-          ],
-        ],
-        key: [
-          'Men. = the 10th cent. Gregorianum in Ménard D. Gregorii Liber Sacramentorum, Paris 1642 (referred to by its pages).',
-        ],
+        work: 'procter',
+        leaf: 578,
+        text: 'the Collect of S. Matthias’ Day which was written in 1549',
       },
     ],
   },
@@ -2625,7 +3034,7 @@ export const COLLECT_NOTES = [
       'we beseech thee o lord pour thy grace into our hearts that as we have known the incarnation of thy son jesus christ by',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2648,18 +3057,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 127,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 127,
-        parts: [
-          [
-            'Gratiam tuam quesumus domine mentibus nostris infunde: vt qui angelo nuntiante xp̄i filij tui incarnationem cognouimus, per passionem eius & crucem ad resurrectionis gloriam perducamur. Per eundem. (Greg. 26)',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 26',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -2668,7 +3081,7 @@ export const COLLECT_NOTES = [
     title: 'Saint Mark’s Day',
     opens: ['almighty god by the hand', 'almighty god who by the hand'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2687,13 +3100,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 578,
+        text: 'that of the Conversion of S. Paul is derived from the Latin: and then follow a series with a similar origin comprising those for the Purification, Annunciation, and S. Mark’s Day',
+      },
+    ],
   },
   {
     id: 'collect-saint-philip-and-saint-jamess-day',
     title: 'Saint Philip and Saint James’s Day',
     opens: ['almighty god whom truly to', 'o almighty god whom truly'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2721,13 +3141,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 578,
+        text: 'a series of Reformation Collects for the festivals of SS. Philip and James …, of S. Barnabas …, of S. John Baptist …, of S. Peter and of S. James',
+      },
+    ],
   },
   {
     id: 'collect-saint-john-baptists-day',
     title: 'Saint John Baptist’s Day',
     opens: ['almighty god by whose providence'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2770,13 +3197,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 578,
+        text: 'a series of Reformation Collects for the festivals of SS. Philip and James …, of S. Barnabas …, of S. John Baptist …, of S. Peter and of S. James',
+      },
+    ],
   },
   {
     id: 'collect-saint-peters-day',
     title: 'Saint Peter’s Day',
     opens: ['almighty god who by your', 'almighty god who by thy son'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2810,6 +3244,13 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 578,
+        text: 'a series of Reformation Collects for the festivals of SS. Philip and James …, of S. Barnabas …, of S. John Baptist …, of S. Peter and of S. James',
+      },
+    ],
   },
   {
     id: 'collect-saint-bartholomew-the-apostle',
@@ -2819,7 +3260,7 @@ export const COLLECT_NOTES = [
       'almighty and everlasting god who didst give',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'leonine', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2837,18 +3278,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 167,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 167,
-        parts: [
-          [
-            'Omnipotens sempiterne deus, qui huius diei venerandam sanctamque letitiam in beati bartholomei apostoli tui festiuitate tribuisti: da ecclesie tue (quesumus) & amare quod credidit: & predicare quod docuit. per dom. (Leon. 474)',
-          ],
-        ],
-        key: [
-          'Leon. = Sacramentarium Leonianum (referred to by columns of Muratori ii).',
-        ],
+        text: 'Leon. 474',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
       },
     ],
   },
@@ -2857,7 +3302,7 @@ export const COLLECT_NOTES = [
     title: 'Saint Matthew the Apostle',
     opens: ['lord jesus you called matthew', 'lord jesus who didst call'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2881,13 +3326,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 579,
+        text: 'the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle',
+      },
+    ],
   },
   {
     id: 'collect-saint-michael-and-all-angels',
     title: 'Saint Michael and all Angels',
     opens: ['everlasting god you have ordained', 'o everlasting god who hast'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'gregorian', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2905,18 +3357,22 @@ export const COLLECT_NOTES = [
           ],
         ],
       },
+    ],
+    original: {
+      work: 'brightman2',
+      leaf: 173,
+      label: 'Latin text',
+    },
+    source: [
       {
-        label: 'Latin text',
         work: 'brightman2',
         leaf: 173,
-        parts: [
-          [
-            'Deus qui miro ordine angelorum ministeria hominumque dispensas: concede propitius vt a quibus tibi ministrantibus in celo semper assistitur: ab his in terra vita nostra muniatur. Per dominum (Greg. 125).',
-          ],
-        ],
-        key: [
-          'Greg. = Sacramentarium Gregorianum (referred to by columns of Muratori Lit. Rom. vet. i).',
-        ],
+        text: 'Greg. 125',
+      },
+      {
+        work: 'brightman1',
+        leaf: 16,
+        text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
       },
     ],
   },
@@ -2928,7 +3384,7 @@ export const COLLECT_NOTES = [
       'almighty god who didst call',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2947,13 +3403,20 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 579,
+        text: 'the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle',
+      },
+    ],
   },
   {
     id: 'collect-saint-simon-and-saint-jude-apostles',
     title: 'Saint Simon and Saint Jude, Apostles',
     opens: ['almighty god you have built', 'o almighty god who hast built'],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -2977,6 +3440,13 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 579,
+        text: 'the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle',
+      },
+    ],
   },
   {
     id: 'collect-all-saints-day',
@@ -2988,7 +3458,7 @@ export const COLLECT_NOTES = [
       'almighty god who hast knit',
     ],
     adapted: true,
-    passages: ['collects', 'three-collects'],
+    passages: ['saints-procter', 'collects', 'three-collects'],
     texts: [
       {
         label: '1662 text',
@@ -3010,6 +3480,13 @@ export const COLLECT_NOTES = [
             ['in glory everlasting'],
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'procter',
+        leaf: 579,
+        text: 'All Saints’ Day has a new Collect.',
       },
     ],
   },
