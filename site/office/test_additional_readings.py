@@ -1,6 +1,7 @@
 import datetime
 import re
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from django.test import SimpleTestCase, TestCase
 
@@ -135,6 +136,23 @@ class OfficeTests(SimpleTestCase):
                 ]
                 with self.subTest(source=source, chosen=chosen):
                     self.assertEqual(found, [chosen or "morning_prayer"])
+
+    def test_the_sermon_follows_the_lessons(self):
+        for cls, before, after in (
+            (index.MorningPrayer, index.MatinsHomily, index.Creed),
+            (index.MiddayPrayer, index.MiddayScripture, index.MiddayPrayers),
+            (index.EveningPrayer, index.MatinsHomily, index.Creed),
+            (index.Compline, index.ComplineScripture, index.ComplinePrayers),
+        ):
+            name = cls.name.lower().replace(" ", "_")
+            instance = office(cls, additional_readings="homilies-sermons-rule", matins_sermons_office=name)
+            instance.settings["rule_of_benedict_office"] = name
+            with patch.object(index.GreatLitany, "show_great_litany", False):
+                modules = [type(module) for module in instance.get_modules()]
+            place = modules.index(index.MatinsSermon)
+            with self.subTest(office=cls.__name__):
+                self.assertEqual((modules[place - 1], modules[place + 1]), (before, after))
+                self.assertEqual(modules[-1], index.RuleOfBenedict)
 
     def test_there_is_a_poem_on_sundays_and_holy_days_only(self):
         instance = office(date=datetime.date(2026, 12, 22), additional_readings="keble")

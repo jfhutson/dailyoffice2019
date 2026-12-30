@@ -25,8 +25,8 @@ SOURCES = [
         "sermons",
         "Sermons for the Day",
         "Sermons",
-        "At the end of an office, the sermon or other writing of one of the Church Fathers that was read at Matins on the "
-        "Sunday, holy day or commemoration kept, from the "
+        "After the lessons of an office, the sermon or other writing of one of the Church Fathers that was read at Matins "
+        "on the Sunday, holy day or commemoration kept, from the "
         + LINK.format("https://archive.org/details/romanbreviaryref01cathuoft", "Roman Breviary")
         + ", where there is one",
     ),
