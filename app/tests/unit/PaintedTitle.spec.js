@@ -314,7 +314,7 @@ describe('the painted initials', () => {
     const scenes = [initials, prayerInitials, engravedInitials]
       .flatMap((list) => Object.values(list))
       .map(({ scene }) => scene);
-    // These two scenes show only the people who pray.
+    // These scenes show only Christ, a soldier, or people who pray.
     const signs = /hand of God|dove of the Holy Spirit/g;
     const named = scenes.filter((scene) =>
       /God|Father|Holy Spirit|Trinity|Creator/.test(scene.replace(signs, ''))
@@ -322,6 +322,11 @@ describe('the painted initials', () => {
     expect(named).toEqual([
       'An old man praising God upon the harp (verse 20)',
       'Zacharias blessing God',
+      'Prayer for the family of God',
+      'The whole armor of God',
+      'Jesus giving thanks to his Father',
+      'St. James, a servant of God',
+      'The Father’s house of many mansions',
     ]);
   });
 

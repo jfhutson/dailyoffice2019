@@ -99,7 +99,8 @@ for whoever works on it next.
 | --- | --- | --- | --- |
 | A psalm, or a section of Psalm 119 | Scene, or a letter among flowers if it has none, at the Latin title | Red woodcut, at the first verse | Engraving, at the first verse |
 | A canticle | The same, at the Latin name | Red woodcut, at the first verse | Engraving, at the first verse |
-| 19 fixed prayers, such as the Creed and the Lord's Prayer | Scene, beside the first words | Red woodcut | Engraving, for 14 of them |
+| 19 fixed prayers, such as the Creed and the Lord's Prayer | Scene, beside the first words | Red woodcut | Engraving, for most of them |
+| A collect of the day or the week, or a prayer of Midday or Compline | Letter among flowers | Red woodcut | Engraving, for most of them |
 | A reading, another prayer, or any of the above without a picture | Letter among flowers, three lines tall | Red woodcut, three lines tall | Black woodcut |
 | The Gloria Patri, versicles, opening sentences, absolutions without a picture, dismissals, later paragraphs of a reading | Gold letter, two lines tall | Red Lombardic capital, two lines tall | Black Lombardic capital |
 
@@ -123,7 +124,7 @@ for whoever works on it next.
 | `painted/psalms/`, 170 painted letters | Lewis Psalter, Paris, about 1220 to 1245, 120; Bute Psalter, about 1285, 44; Ruskin Hours, about 1300, 4; two Bibles from Bologna, 1250 to 1290, 2 | `make-psalm-initials.py` |
 | `painted/prayers/`, 19 painted letters | Lewis Psalter, 7; French and Flemish manuscripts of about 1270 to 1325, 10; Flemish, 1450s, 1; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
 | `painted/letters/`, two painted alphabets: `flowers` and `gold` | Alphabet Book, 16th century, perhaps Paris, Walters Art Museum W.200 | `make-painted-letters.py` |
-| `engraved-initials/`, 195 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
+| `engraved-initials/`, 313 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
 | `assets/fonts/PaintedLetters.*` | Made for this: a square for each letter | `make-painted-letters-font.py` |
 | `assets/fonts/ShawWoodcut.*` | Henry Shaw's Alphabets, 1843 | `make-woodcut-font.py` |
 | `assets/fonts/JunicodeLombardic.*` | Junicode (SIL Open Font License) | `make-lombardic-font.py` |
@@ -144,18 +145,24 @@ To add or change an engraving:
 2. On the full-size leaf, `https://archive.org/download/illustratedbooko00prot/page/n474.jpg`,
    measure its box in pixels: top, left, bottom, right. Enter the leaf and the box in
    `scripts/engraved-initials.json`. Where a border or text comes close, `fade` or an
-   `outline` keeps it out; the script explains both.
+   `outline` keeps it out, and `oval` cuts along a round O; the script explains them.
 3. From `app/`, run `python scripts/make-engraved-initials.py public/engraved-initials NAME`
    (needs `pip install pillow`). It prints the size. It keeps files that are there
    already, so delete a picture to make it again.
 4. Describe it in `src/data/engravedInitials.json`: the letter, what it opens in the old
    book, the scene, the page and leaf that it links to, and the size. The tooltip, which
-   screen readers read too, is made from these.
+   screen readers read too, is made from these. If the scene rises above the letter, `top`
+   says how far down the picture the letter starts, from 0 to 1 (0.565 for the
+   Magnificat's M). Leave it out below about 0.1.
 5. Say which text it opens. A psalm's picture is named by the psalm's number, and that
    of a section of Psalm 119 by the Hebrew letter (`119-beth`; Aleph has the psalm's
    own, `119`). The canticles are listed in `src/helpers/engravedInitials.js`, and the
    prayers in `src/helpers/prayerInitials.js`, by their first words and not by the day.
-   That list serves both styles: a prayer in it that has no painted letter has one of
+   `src/helpers/engravedCollects.js` does the same for the collects, in this style only.
+   A psalm that opens with another letter than in 1843 has another text's engraving,
+   listed in `OTHER_PSALMS`. A picture that is not a psalm's own needs a name that is not
+   a number and doesn't begin with `119-`, since a test counts those.
+   The list in `prayerInitials.js` serves both styles: a prayer in it that has no painted letter has one of
    the painted alphabet in that style.
 6. Run the tests below, which compare the lists with the pictures.
 
@@ -197,6 +204,7 @@ file, an `outline` in pixels of the full-size page, and in `src/data/` its own `
 | `src/helpers/paintedInitials.js` | Chooses the painted letters for the Latin titles |
 | `src/helpers/prayerInitials.js` | Knows the prayers by their first words, and gives them painted letters |
 | `src/helpers/engravedInitials.js` | Chooses the engravings for psalms, canticles and prayers |
+| `src/helpers/engravedCollects.js` | Knows the collects by their first words, and names the engravings that suit them |
 | `src/components/OfficeLines.vue` | Brings these together for the offices, a canticle's page and the Great Litany's book view |
 | `src/views/Psalm.vue` | Does the same for a psalm's own page, in `openings` |
 | `src/components/PaintedTitle.vue` | Draws a Latin title with its painted letter |
@@ -235,7 +243,9 @@ A further style needs its value in `INITIAL_STYLES`, a choice in
   change the elements around a line, change these rules too.
 - **The top of an engraving.** It stands a little above the first line's capitals, because
   most engravings are faint at their upper edge. On a psalm's own page the first verse has
-  a margin above it, which `book.css` repeats for the engraving: change both together.
+  a margin above it, which `book.css` repeats for the engraving: change both together. Where the scene
+  rises above the letter (`top`), the text starts lower instead, level with the letter:
+  `PrayerInitial.vue` puts a `.prayer-initial-drop` of that height above it.
 - **One paragraph to a line.** Each line of a psalm, canticle or creed is a paragraph.
   The browser keeps the ones below clear of a font's initial (`initial-letter`), but
   their hanging indent pulls the first words back over it. `makeRoomBesideInitials`
@@ -287,24 +297,16 @@ Worth a look each time:
 
 ### Not done yet
 
-- The Collect of the Day and the readings have no pictures, in either style. The book of
-  1843 has a letter with a scene for the Collects, Epistles and Gospels of the year, which
-  could open those that begin with the same letter.
+- The readings have no pictures, in either style, and the collects none in the painted
+  one. The book of 1843 has letters for more Epistles and Gospels than are cut so far.
+- In black and white, a few collects of the year still have a woodcut (the Easter Vigil's,
+  the sixth and eighth Sundays of Epiphany), and so do the national days and most of the
+  occasional prayers.
 - The Great Litany's own page has no initials, though its book view has: `Litany.vue`
   draws the page's lines without `OfficeLines.vue`.
-- In contemporary English 25 psalms begin with another letter than in 1843, and so have
-  a woodcut in black and white: 5, 20, 29, 35, 38, 42, 49, 58, 62, 65, 66, 67, 81, 84,
-  87, 105, 111, 112, 118, 127, 131, 147, 148, 149 and 150. So do the sections Beth,
-  Heth, Yodh, Nun and Pe of Psalm 119, and in traditional English Psalms 29 and 116. A
-  letter from another page of that book could open them, as it does some canticles, or
-  one already cut for another psalm. The code gives a psalm only one name now, in
-  `engravedPsalm` and in `markEngravedInitials`. A picture that is not a psalm's own
-  needs a name that is not a number and doesn't begin with `119-`, since a test counts
-  those.
 - Without a scene, and so with a letter among flowers, are Psalms 10, 100 and 115, which have none in the
   manuscript, the seven left out, and Pascha nostrum, Phos hilaron and Gloria in
-  excelsis. "Lighten our darkness" and Compline's confession ("Almighty God
-  and Father, we confess to you") have no engraving.
+  excelsis.
 - The Lewis Psalter's letters are cut as boxes for the psalms, and most keep slivers of
   parchment at their edges, which show on the dark theme. Outlines, as the prayers' letters have,
   would remove them.
@@ -313,7 +315,7 @@ Worth a look each time:
   rubric and letter together, so the heading can stand on the page before.
 - On the web, offices saved for offline use don't bring their pictures: the service
   worker keeps only the last 80 files that it fetched. The iOS and Android apps carry
-  all the pictures, 12 MB.
+  all the pictures, 17 MB.
 - Some of the server's texts have `hangingIdent` for `hangingIndent` (the Benedictus,
   the evening hymn, the Supplication, the traditional Venite, a line of the traditional
   Te Deum), so their long lines don't hang, with initials or without.

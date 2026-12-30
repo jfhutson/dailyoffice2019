@@ -494,7 +494,11 @@
   margin-top: 0;
 }
 
-:is(#main, .book) .prayer-initial--engraved:has(+ .extra-space-before) {
+:is(#main, .book)
+  .prayer-initial--engraved:has(
+    + .extra-space-before,
+    + .prayer-initial-drop + .extra-space-before
+  ) {
   margin-top: 0.7em;
 }
 
@@ -514,6 +518,13 @@
   height: calc(var(--size) * min(6.8em, 32vw));
 }
 
+/* Beside a scene that rises above its letter, the text starts lower: the top of
+   the first line's capitals, 0.45em down that line, meets the letter's. */
+:is(#main, .book) .prayer-initial-drop {
+  display: block;
+  height: calc(var(--top) * var(--size) * min(6.8em, 32vw) - 0.45em);
+}
+
 /* Engravings are ink on clear paper: light ink, on a dark page. */
 @media screen {
   :root.dark .prayer-initial--engraved .prayer-initial__picture {
@@ -524,13 +535,17 @@
 /* The paragraph has its first letter still, but the picture stands for it.
    (With a size of 0, Safari fills the book view with blank pages.) */
 :is(#main, .book) .prayer-initial + p::first-letter,
-:is(#main, .book) .prayer-initial + span + p::first-letter {
+:is(#main, .book) .prayer-initial + span + p::first-letter,
+:is(#main, .book) .prayer-initial-drop + p::first-letter,
+:is(#main, .book) .prayer-initial-drop + span + p::first-letter {
   font-size: 0.1px;
   color: transparent;
 }
 
 :is(#main, .book) .prayer-initial + p::first-line,
-:is(#main, .book) .prayer-initial + span + p::first-line {
+:is(#main, .book) .prayer-initial + span + p::first-line,
+:is(#main, .book) .prayer-initial-drop + p::first-line,
+:is(#main, .book) .prayer-initial-drop + span + p::first-line {
   font-variant-caps: small-caps;
   letter-spacing: 0.04em;
 }

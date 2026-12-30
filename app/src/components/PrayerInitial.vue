@@ -7,6 +7,8 @@
   It stands right before the text's paragraph, whose own first letter is then
   not drawn (book.css). The paragraph keeps that letter, for screen readers
   and the audio, and shows it when the picture can't be loaded.
+  In some engravings the scene rises above the letter. The text then starts
+  lower, so that its first line is level with the top of the letter.
 -->
 <template>
   <a
@@ -31,6 +33,11 @@
       :alt="about"
       @error="failed = true"
   /></a>
+  <span
+    v-if="!failed && drop"
+    class="prayer-initial-drop"
+    :style="{ '--size': size, '--top': drop }"
+  ></span>
 </template>
 
 <script setup>
@@ -81,6 +88,8 @@ const about = computed(() => {
   return `${name}: ${scene}. ${place.value.source}`;
 });
 const size = computed(() => initial.value.height / SQUARE);
+// How far down the picture the letter starts, as a part of its height
+const drop = computed(() => (engraved.value && initial.value.top) || 0);
 const picture = computed(() => {
   const folder = engraved.value ? 'engraved-initials' : 'painted/prayers';
   return `${import.meta.env.BASE_URL}${folder}/${props.line.initial}.webp`;
