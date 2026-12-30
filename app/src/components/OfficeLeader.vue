@@ -7,6 +7,12 @@
         >&nbsp;*</template
       ></template
     >
+    <template v-else-if="line.segments"
+      ><template v-for="(segment, index) in line.segments" :key="index"
+        ><em v-if="segment.em">{{ segment.t }}</em
+        ><template v-else>{{ segment.t }}</template></template
+      ></template
+    >
     <template v-else>{{
       line.content.replace(' *', '*').replace('*', '&nbsp;*')
     }}</template>

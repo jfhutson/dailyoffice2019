@@ -6,6 +6,9 @@ Extracted to break circular imports between office.api.views, office.api.views.i
 import csv
 import os
 from distutils.util import strtobool
+from itertools import groupby
+
+from bs4 import BeautifulSoup
 
 from office.api.translations import get_csv_suffix, is_chinese
 
@@ -39,6 +42,49 @@ class Line(dict):
             *args,
             **kwargs,
         )
+
+
+def emphasis_segments(html, text):
+    """Split a collect's plain text into [{"t": text, "em": bool}] from its HTML.
+
+    Returns None when nothing is italic, or when the text is not the HTML's own
+    words (a translation, say), so that the plain text is shown instead.
+    """
+    if not html or not text:
+        return None
+    characters = [
+        (character, string.find_parent(["em", "i"]) is not None)
+        for string in BeautifulSoup(html, "lxml").strings
+        for character in string
+    ]
+    # The people's Amen is a line of its own (see Collect.text_no_tags).
+    amen = " Amen."
+    plain = "".join(character for character, _ in characters)
+    while (index := plain.rfind(amen)) != -1:
+        del characters[index : index + len(amen)]
+        plain = plain[:index]
+    plain = "".join(character for character, _ in characters)
+    text = text.strip()
+    start = plain.find(text)
+    if start == -1:
+        return None
+    characters = characters[start : start + len(text)]
+    if not any(em for _, em in characters):
+        return None
+    return [
+        {"t": "".join(character for character, _ in group), "em": em}
+        for em, group in groupby(characters, key=lambda item: item[1])
+    ]
+
+
+def collect_line(text, html=None):
+    """The officiant's line of a collect.
+
+    "content" stays plain because the audio is made from it and identified by
+    it; "segments" carries the italics (names and pronouns to be supplied).
+    """
+    segments = emphasis_segments(html, text)
+    return Line(text, "leader", **({"segments": segments} if segments else {}))
 
 
 def file_to_lines(filename, language="english"):

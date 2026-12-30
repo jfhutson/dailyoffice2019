@@ -43,7 +43,7 @@ from office.audio_builds import AudioNotReady, ensure_generation_allowed, genera
 from office.audio_spend import paid_before, record_generation, report_regeneration, submitted_characters
 from office.audio_ceremony import INTERCESSION_INVITATION, INTERCESSION_MODULE, frame_tracks
 from office.combined_track import ensure_combined_track
-from office.api.line import Line
+from office.api.line import Line, collect_line
 from office.api.serializers import UpdateNoticeSerializer, SiteMessageSerializer
 from office.api.translations import get_csv_suffix, is_chinese
 from office.api.views import Module
@@ -1458,13 +1458,13 @@ class AdditionalCollects(Module):
         collects = (weekly_collect,) + self.get_mission_collects() + self.get_extra_collects()
         language_style = self.office.settings["language_style"]
         for collect in collects:
-            text = collect["traditional"] if language_style == "traditional" else collect["contemporary"]
-            text = self.t(text)
+            style = "traditional" if language_style == "traditional" else "contemporary"
+            text = self.t(collect[style])
             title = self.t(collect["title"])
             lines.append(Line(title, "heading"))
             if "weekly" in collect.keys() and collect["weekly"]:
                 lines.append(Line(self.office.date.date.strftime("%A"), "subheading"))
-            lines.append(Line(text, "leader"))
+            lines.append(collect_line(text, collect.get(f"{style}_html")))
             lines.append(Line("Amen.", "congregation"))
         return lines
 
@@ -1473,11 +1473,11 @@ class AdditionalCollects(Module):
         language_style = self.office.settings["language_style"]
 
         for collect in self.pick_fixed_collects() + self.get_mission_collects() + self.get_extra_collects():
-            text = collect["traditional"] if language_style == "traditional" else collect["contemporary"]
-            text = self.t(text)
+            style = "traditional" if language_style == "traditional" else "contemporary"
+            text = self.t(collect[style])
             title = self.t(collect["title"])
             lines.append(Line(title, "heading"))
-            lines.append(Line(text, "leader"))
+            lines.append(collect_line(text, collect.get(f"{style}_html")))
             lines.append(Line("Amen.", "congregation"))
 
         return lines
@@ -1499,6 +1499,8 @@ class AdditionalCollects(Module):
                 "title": collect.title,
                 "contemporary": collect.text_no_tags,
                 "traditional": collect.traditional_text_no_tags,
+                "contemporary_html": collect.text,
+                "traditional_html": collect.traditional_text,
                 "created": collect.created,
             }
             if collect["title"] == "A Prayer for Mission":
@@ -1535,6 +1537,8 @@ class AdditionalCollects(Module):
                     "title": extra_collect.title,
                     "contemporary": extra_collect.text_no_tags,
                     "traditional": extra_collect.traditional_text_no_tags,
+                    "contemporary_html": extra_collect.text,
+                    "traditional_html": extra_collect.traditional_text,
                 }
                 for extra_collect in extra_collects
             )
@@ -2656,10 +2660,16 @@ class MiddayAdditonalCollects(AdditionalCollects):
         lines = []
         style = self.office.settings["language_style"]
         for collect in collects:
-            leader_part = collect[2] if style == "traditional" else collect[1]
+            title, contemporary, traditional, *html = collect
+            contemporary_html, traditional_html = html or (None, None)
+            leader_line = (
+                collect_line(traditional, traditional_html)
+                if style == "traditional"
+                else collect_line(contemporary, contemporary_html)
+            )
             lines.append(Line("", "spacer"))
-            lines.append(Line(collect[0], "subheading"))
-            lines.append(Line(leader_part, "leader"))
+            lines.append(Line(title, "subheading"))
+            lines.append(leader_line)
             lines.append(Line("Amen.", "congregation"))
         return lines
 
@@ -2927,10 +2937,16 @@ class ComplinePrayers(AdditionalCollects):
         lines = []
         style = self.office.settings["language_style"]
         for collect in collects:
-            leader_part = collect[2] if style == "traditional" else collect[1]
+            title, contemporary, traditional, *html = collect
+            contemporary_html, traditional_html = html or (None, None)
+            leader_line = (
+                collect_line(traditional, traditional_html)
+                if style == "traditional"
+                else collect_line(contemporary, contemporary_html)
+            )
             lines.append(Line("", "spacer"))
-            lines.append(Line(collect[0], "subheading"))
-            lines.append(Line(leader_part, "leader"))
+            lines.append(Line(title, "subheading"))
+            lines.append(leader_line)
             lines.append(Line("Amen.", "congregation"))
         return lines
 
