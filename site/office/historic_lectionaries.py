@@ -36,7 +36,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from churchcal.utils import advent, easter
-from office import lectionary_1979
+from office import lectionary_1979, reading_sources
 
 DATA = Path(__file__).parent / "data"
 TABLES = {
@@ -191,6 +191,7 @@ def _omitted_epiphany_sunday(date, week):
 @dataclass
 class Lesson:
     passages: tuple
+    source: str = field(default="", compare=False)  # see reading_sources.py
 
     def passage(self, abbreviated=False):
         """The first (usually only) passage: a lesson that runs into the next book has two."""
@@ -203,10 +204,11 @@ class Appointed:
     psalms: str = None  # "21:1-14,110" in the style of the psalter tables, or None (read the Psalter Cycle)
     lessons: list = field(default_factory=list)
     psalms_from: str = ""  # the table, or what of it, the psalms come from
+    source: str = ""  # of the psalms; each lesson has its own
 
 
-def _lessons(texts):
-    return [Lesson(tuple(lesson) if isinstance(lesson, list) else (lesson,)) for lesson in texts]
+def _lessons(texts, source=""):
+    return [Lesson(tuple(lesson) if isinstance(lesson, list) else (lesson,), source) for lesson in texts]
 
 
 def _applies(condition, date):
@@ -284,8 +286,13 @@ def appointed(table, date, office, feast=None, evening_feast=None):
     for condition, others in first.get("when", {}).items():
         if _applies(condition, date):
             texts = others
+    # An ordinary weekday's title is only "Tuesday".
+    name = title if title and title != day else reading_sources.row_name(week, day)
     result = Appointed(
-        title=title, lessons=_lessons(texts), psalms=first.get("psalms"), psalms_from=SUBHEADINGS[table]
+        title=title,
+        lessons=_lessons(texts, reading_sources.with_day(SUBHEADINGS[table], name)),
+        psalms=first.get("psalms"),
+        psalms_from=SUBHEADINGS[table],
     )
     if table == "1928":
         proper = None if source == "eve" else _proper_psalms_1928(date, week, day, feast)
@@ -293,6 +300,11 @@ def appointed(table, date, office, feast=None, evening_feast=None):
         chosen_psalms = proper or sunday
         result.psalms = chosen_psalms[office] if chosen_psalms else None
         result.psalms_from = "Proper Psalms" if proper else "Psalms for the Sundays" if sunday else ""
+    # Without psalms, the monthly Psalter is read.
+    psalms_from = ", ".join(dict.fromkeys(part for part in (SUBHEADINGS[table], result.psalms_from) if part))
+    result.source = (
+        reading_sources.with_day(psalms_from, name) if result.psalms else reading_sources.psalter("30", date)
+    )
     return result
 
 

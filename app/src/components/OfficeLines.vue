@@ -6,7 +6,10 @@
       )"
       :key="`${index}-${line.content}`"
     >
-      <OfficeHeading v-if="line.line_type === 'heading'" :line="line" />
+      <OfficeHeading
+        v-if="line.line_type === 'heading'"
+        :line="readingSources ? line : { ...line, source: null }"
+      />
       <OfficeSubheading v-if="line.line_type === 'subheading'" :line="line" />
       <OfficeCitation v-if="line.line_type === 'citation'" :line="line" />
       <OfficeHTML
@@ -53,5 +56,8 @@ import OfficeSubheading from '@/components/OfficeSubheading.vue';
 */
 defineProps({
   modules: { type: Array, default: () => [] },
+  // Whether the readings' headings tell where they come from, on hover or a
+  // tap. Not in the book view, where a tap turns the page.
+  readingSources: { type: Boolean, default: false },
 });
 </script>

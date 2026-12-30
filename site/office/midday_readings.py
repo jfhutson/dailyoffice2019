@@ -26,7 +26,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from churchcal.utils import easter
-from office import lectionary_1979
+from office import lectionary_1979, reading_sources
 
 PRAYER_BOOK = "2019"
 AELFRIC_WEEK = "aelfric-week"
@@ -116,6 +116,14 @@ def supplementary(settings, date):
     if choice == AELFRIC_SUPPLEMENT:
         return aelfric_supplement(date)
     return []
+
+
+def supplementary_source(settings, date):
+    """Where the passages of ``supplementary`` come from."""
+    if chosen(settings) == AELFRIC_SUPPLEMENT:
+        return f"{reading_sources.CUSTOMARY}, Supplemental Lectionary"
+    year = "Year One" if lectionary_1979.year_number(date) == 1 else "Year Two"
+    return f"Supplementary readings for the {lectionary_1979.NAME}, {year}"
 
 
 def all_aelfric_passages():
