@@ -212,6 +212,19 @@ describe('Gospel lessons', () => {
       ],
     ],
     [
+      'John 14:(1-7)8-17',
+      [
+        [
+          [14, 1],
+          [14, 7],
+        ],
+        [
+          [14, 8],
+          [14, 17],
+        ],
+      ],
+    ],
+    [
       'Mark 1:1-3, 9-11',
       [
         [
@@ -513,6 +526,25 @@ describe('the office', () => {
       );
       expect(names(epistle)).toEqual(names(office('Romans 8')));
     }
+  });
+
+  it('has St. Augustine on John only where the Breviary has no homily', async () => {
+    const credit = async (passage) => {
+      const modules = await withAdditionalReadings(
+        office(passage),
+        context({ additional_readings: 'homilies' })
+      );
+      return modules
+        .find(({ name }) => name === 'Homily on the Gospel')
+        .lines.at(-1);
+    };
+    expect(await credit('John 7:37-52')).toMatchObject({
+      content: 'On John 7:37-39, from Tractate 32 on John',
+      source_url: 'https://www.ccel.org/ccel/schaff/npnf107.iii.xxxiii.html',
+    });
+    expect((await credit('John 14:(1-7)8-17')).content).toMatch(
+      /from the Breviary$/
+    );
   });
 
   it('has the poem for the feast the reader keeps', async () => {
