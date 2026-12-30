@@ -2,7 +2,9 @@
 // office/test_additional_readings.py.
 import { describe, expect, it } from 'vitest';
 import portions from '../../../site/office/data/rule_of_benedict.json';
-import homilies from '../../../site/office/data/matins_homilies.json';
+import parallels from '../../../site/office/data/gospel_parallels.json';
+import fathers from '../../../site/office/data/homilies_of_the_fathers.json';
+import breviary from '../../../site/office/data/matins_homilies.json';
 import sermons from '../../../site/office/data/matins_sermons.json';
 import common from '../../../site/office/data/common_sermons.json';
 import lives from '../../../site/office/data/saints_lives.json';
@@ -52,6 +54,7 @@ const context = (settings, extra = {}) => ({
   available: withAdditionalReadingsSettings(available),
   ...extra,
 });
+const homilies = { breviary, fathers, parallels };
 const names = (modules) => modules.map((m) => m.name);
 
 describe('settings', () => {
@@ -273,10 +276,28 @@ describe('homilies and poems', () => {
     expect(homilyOnLesson(homilies, 'Luke 21:20-28', 2026)).toMatchObject({
       citation: 'Luke 21:25-33',
       father: 'St. Gregory the Great',
-      source_url:
-        'https://archive.org/details/romanbreviaryref01cathuoft/page/n299',
+      source: 'the Breviary',
+      url: 'https://archive.org/details/romanbreviaryref01cathuoft/page/n299',
     });
-    expect(homilyOnLesson(homilies, 'Luke 21:26-38', 2026)).toBeNull();
+    expect(homilyOnLesson(homilies, 'Mark 8:22-26', 2026)).toBeNull();
+  });
+
+  // As HomilyTests in office/test_additional_readings.py.
+  it.each([
+    ['Matthew 3:13-17', 'Matthew 3:13-15', 'Homily 12 on Matthew'],
+    ['Luke 22:1-6', 'Luke 22:3-6', 'Sermon 140 on Luke'],
+    ['John 7:37-52', 'John 7:37-39', 'Tractate 32 on John'],
+    [
+      'Mark 1:9-11',
+      'the parallel passage, Matthew 3:13-15',
+      'Homily 12 on Matthew',
+    ],
+    ['Mark 2:1-12', 'the parallel passage, Matthew 9:1-8', 'the Breviary'],
+  ])('for %s has the homily on %s', (passage, citation, source) => {
+    expect(homilyOnLesson(homilies, passage, 2026)).toMatchObject({
+      citation,
+      source,
+    });
   });
 
   it.each([
@@ -635,7 +656,7 @@ describe('the office', () => {
 
 describe('the paragraphs of long readings', () => {
   it.each([
-    ['homily', homilyModule(homilies[0])],
+    ['homily', homilyModule({ ...fathers[0], citation: 'Matthew 3:1-2' })],
     ['sermon', sermonModule(sermons[0])],
     ['Rule', ruleModule(rulePortions(portions, new Date(2026, 1, 23)))],
   ])('have a space between them: %s', (_, { lines }) => {

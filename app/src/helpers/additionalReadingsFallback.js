@@ -34,7 +34,7 @@ const SOURCES = [
     'homilies',
     'Homilies on the Gospel',
     'Homilies',
-    `After a Gospel lesson at any office, the homily by one of the Church Fathers that was read with it at Matins, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, where there is one`,
+    `After a Gospel lesson at any office, a homily by one of the Church Fathers: the one that was read with it at Matins, from the ${link('https://archive.org/details/romanbreviaryref01cathuoft', 'Roman Breviary')}, or else an excerpt from St. John Chrysostom on Matthew, St. Cyril of Alexandria on Luke or St. Augustine on John. After a lesson from Mark, it is often a homily on the same story in another Gospel`,
   ],
   [
     'sermons',
@@ -354,12 +354,8 @@ export function ruleSourceUrl(title) {
 const breviaryUrl = ({ volume, page }) =>
   `https://archive.org/details/romanbreviaryref0${volume}cathuoft/page/n${page}`;
 
-// As tractate_url in office/additional_readings.py.
-const tractateUrl = ({ page }) =>
-  `https://www.ccel.org/ccel/schaff/npnf107.${page}.html`;
-
-// As homily_on_lesson in office/additional_readings.py, for one of its files.
-export function homilyOnLesson(homilies, passage, year) {
+// As _homily_starting_in in office/additional_readings.py.
+function homilyStartingIn(passage, year, homilies) {
   const lesson = gospelSpans(passage);
   if (!lesson) return null;
   const within = [];
@@ -386,13 +382,32 @@ export function homilyOnLesson(homilies, passage, year) {
   const found = within.length ? within : starting;
   if (!found.length) return null;
   const homily = found[year % found.length];
-  return {
+  return { ...homily, citation: `${homily.book} ${homily.passage}` };
+}
+
+// As homily_on_lesson in office/additional_readings.py, from its three files.
+export function homilyOnLesson(
+  { breviary, fathers, parallels },
+  passage,
+  year
+) {
+  const matins = breviary.map((homily) => ({
     ...homily,
-    citation: `${homily.book} ${homily.passage}`,
-    source: homily.tractate
-      ? `from Tractate ${homily.tractate} on John`
-      : 'from the Breviary',
-    source_url: homily.tractate ? tractateUrl(homily) : breviaryUrl(homily),
+    source: 'the Breviary',
+    url: breviaryUrl(homily),
+  }));
+  const homily =
+    homilyStartingIn(passage, year, matins) ||
+    homilyStartingIn(passage, year, fathers);
+  if (homily) return homily;
+  const match = homilyStartingIn(passage, year, parallels);
+  if (!match) return null;
+  const found = [...matins, ...fathers].filter(
+    (each) => `${each.book} ${each.passage}` === match.parallel
+  );
+  return {
+    ...found[year % found.length],
+    citation: `the parallel passage, ${match.parallel}`,
   };
 }
 
@@ -647,7 +662,7 @@ export function homilyModule(homily) {
     [`A Homily of ${homily.father}`, 'subheading'],
     [`A homily of ${homily.father}.`, 'speaker'],
     ...paragraphLines(homily.paragraphs),
-    [`On ${homily.citation}, ${homily.source}`, 'citation', homily.source_url],
+    [`On ${homily.citation}, from ${homily.source}`, 'citation', homily.url],
   ]);
 }
 
@@ -774,18 +789,20 @@ export async function withAdditionalReadings(
   try {
     let result = modules;
     if (wants('homilies')) {
-      const { default: homilies } =
-        await import('../../../site/office/data/matins_homilies.json');
-      const { default: augustine } =
-        await import('../../../site/office/data/augustine_on_john.json');
+      const [breviary, fathers, parallels] = (
+        await Promise.all([
+          import('../../../site/office/data/matins_homilies.json'),
+          import('../../../site/office/data/homilies_of_the_fathers.json'),
+          import('../../../site/office/data/gospel_parallels.json'),
+        ])
+      ).map((file) => file.default);
+      const homilies = { breviary, fathers, parallels };
       result = result.flatMap((lesson) => {
         if (!LESSONS.includes(lesson?.name)) return [lesson];
         const passage = lesson.lines?.find(
           (line) => line.line_type === 'subheading'
         )?.content;
-        const homily =
-          homilyOnLesson(homilies, passage, date.getFullYear()) ||
-          homilyOnLesson(augustine, passage, date.getFullYear());
+        const homily = homilyOnLesson(homilies, passage, date.getFullYear());
         return homily ? [lesson, homilyModule(homily)] : [lesson];
       });
     }
