@@ -1160,15 +1160,18 @@ class ReadingModule(Module):
         if number > len(lessons):
             return []
         lesson = lessons[number - 1]
-        source = self.eucharist_source(eucharistic_lectionaries.NAMES["1979-2"])
+        source = self.eucharist_source(lesson)
         if abbreviated and lesson.short_citation:
             return self.passage_lines(lesson.short_citation, lesson.short_scripture, source)
         return self.passage_lines(lesson.long_citation, lesson.long_scripture, source)
 
-    def eucharist_source(self, name=reading_sources.EUCHARIST_2019):
+    def eucharist_source(self, reading):
         date = self.office.date
         kept = self.lesser_saint or date.primary
-        return reading_sources.eucharist(name, kept.rank.name, date.year.mass_year, kept.name)
+        lectionary = eucharistic_lectionaries.chosen(self.office.settings) if self.eucharist_1979[1] else None
+        return eucharistic_lectionaries.source(
+            lectionary, kept, date.date, reading, date.year.mass_year, name=kept.name
+        )
 
     def uses_mass_readings(self, office):
         """
@@ -1192,7 +1195,7 @@ class ReadingModule(Module):
         text = GenericDailyOfficeSerializer.handle_html(text, html=True, no_generate=True, voice=voice)
 
         lines = [
-            sourced(Line(citation, "subheading"), self.eucharist_source()),
+            sourced(Line(citation, "subheading"), self.eucharist_source(reading)),
             Line(self.audio(citation, reading.testament), "html"),
             Line(passage_to_citation(citation, language=self.language), "reader"),
             Line("", "spacer"),
@@ -1546,7 +1549,7 @@ class MPPsalms(CanticleModule, ReadingModule):
 
     def mass_psalms(self):
         psalm_1979 = self.eucharist_1979[0]
-        mass_psalm = psalm_1979.long_psalms if psalm_1979 else None
+        mass_psalm, reading = psalm_1979.long_psalms if psalm_1979 else None, psalm_1979
         for reading in [] if psalm_1979 else self.mass_readings:
             if reading.reading_type == "psalm":
                 if reading.long_citation == "ISAIAH 12:2-6":
@@ -1566,9 +1569,7 @@ class MPPsalms(CanticleModule, ReadingModule):
         psalms = get_psalms(
             mass_psalm, api=True, language_style=language_style, headings=psalm_style, display_language=self.language
         )
-        source = (
-            self.eucharist_source(eucharistic_lectionaries.NAMES["1979-2"]) if psalm_1979 else self.eucharist_source()
-        )
+        source = self.eucharist_source(reading)
         return [sourced(Line(heading, "heading"), source), Line("Sunday & Holy Day Psalms", "subheading")] + psalms
 
     def get_psalm_lines(self):
@@ -5325,18 +5326,13 @@ def mass_readings(
             return scripture_or_notice(scripture, translation)
         return getattr(scripture, translation)
 
-    source = reading_sources.eucharist(
-        eucharistic_lectionaries.NAMES[alternative] if alternative else reading_sources.EUCHARIST_2019,
-        commemoration.rank.name,
-        mass_year,
-    )
-
     def shown(citation):
         return citation.replace(", ", ",") if alternative else citation  # reading_format puts the spaces back
 
     final_readings = {}
     for reading in readings:
         service_name = reading.service or "-"
+        source = eucharistic_lectionaries.source(alternative, commemoration, calendar_date.date, reading, mass_year)
         name = get_reading_name_from_reading_number(reading)
         full = reading_format(
             name=name,

@@ -133,6 +133,50 @@ describe('a lesson built by a stand-in has its source', () => {
     ).toMatch(/^1979 Daily Office Lectionary, Holy Days: .*Andrew/);
   });
 
+  const BECKET = {
+    name: 'Thomas Becket, Archbishop of Canterbury and Martyr',
+    rank: { name: 'COMMEMORATION_ECUMENICAL', precedence: 8 },
+    date_string: 'December 29',
+  };
+
+  it('from the common of a saint, with the set of the year', () => {
+    const { source } = appointed1979(BECKET, DEC_29);
+    expect(source).toBe(
+      `1979 Eucharistic Lectionary: Common of a Martyr III (${BECKET.name})`
+    );
+    expect(appointed1979(BECKET, new Date(2027, 11, 29)).source).toContain(
+      'Common of a Martyr I ('
+    );
+  });
+
+  it('from the common, on the Readings page', async () => {
+    const day = { commemorations: [BECKET] };
+    const context = { date: DEC_29, settings: using('1979-2'), apiUrl: '' };
+    const format = { name: 'The Gospel', reading_number: 4 };
+    const live = withLiveReadingSources(
+      {
+        calendarDate: day,
+        services: {
+          [BECKET.name]: {
+            type: 'mass',
+            name: BECKET.name,
+            rank: BECKET.rank.name,
+            readings: [{ full: format, abbreviated: format }],
+          },
+        },
+      },
+      DEC_29
+    );
+    const [mass] = Object.values(live.services);
+    expect(serviceSource(mass, '30').day).toBe('Common of a Martyr');
+    const { services } = await withReadingsLectionary(live, context);
+    const third = services[`${BECKET.name} (III) `];
+    expect(serviceSource(third, '30')).toMatchObject({
+      lectionary: '1979 Eucharistic Lectionary',
+      day: 'Common of a Martyr III',
+    });
+  });
+
   it('from the 1979 Eucharist', () => {
     const [sunday] = calendar(
       'The First Sunday of Christmas',

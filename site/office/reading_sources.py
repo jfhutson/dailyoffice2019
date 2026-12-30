@@ -12,6 +12,19 @@ EUCHARIST_2019 = "BCP 2019 Sunday, Holy Day, and Commemoration Lectionary"
 MIDDAY = "BCP 2019, Midday Prayer"
 COMPLINE = "BCP 2019, Compline"
 CUSTOMARY = "Saint Aelfric Customary"
+# The 2019 commons, by a commemoration's saint_type.
+COMMONS_2019 = {
+    "MARTYR": "a Martyr",
+    "MISSIONARY": "a Missionary or Evangelist",
+    "PASTOR": "a Pastor",
+    "TEACHER": "a Teacher of the Faith",
+    "MONASTIC": "a Monastic or Religious",
+    "RENEWER": "a Renewer of Society",
+    "REFORMER": "a Reformer of the Church",
+    "ECUMENIST": "an Ecumenist",
+    "SAINT_1": "Any Commemoration",
+    "SAINT_2": "Any Commemoration",
+}
 MONTHS = "January February March April May June July August September October November December".split()
 _MONTH_NAMES = {month[:3]: month for month in MONTHS}
 
@@ -41,6 +54,12 @@ def office_2019(readings, calendar_date):
         return with_day(OFFICE_2019, calendar_date.primary.name)
     month, day = getattr(readings, "month", None), getattr(readings, "day", None)
     return with_day(OFFICE_2019, f"{MONTHS[int(month) - 1]} {day}" if month and day else "")
+
+
+def common(kind, number="", saint=""):
+    """The common that a saint's lessons are from: "Common of a Martyr III (Thomas Becket)"."""
+    text = " ".join(part for part in ("Common of", kind, number) if part)
+    return f"{text} ({saint})" if saint else text
 
 
 def eucharist(name, rank, mass_year, commemoration=""):

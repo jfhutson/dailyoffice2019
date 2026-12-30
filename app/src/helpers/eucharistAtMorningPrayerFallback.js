@@ -8,6 +8,7 @@
   feast is imitated, which has none.
 */
 import {
+  common1979,
   EUCHARIST_NAMES,
   eucharistReadings,
   yearLetter,
@@ -20,7 +21,7 @@ import {
   psalmLines,
   serverHasLectionary,
 } from './lectionary1979Fallback';
-import { eucharistSource } from './readingSources';
+import { commonSource, eucharistSource } from './readingSources';
 
 const LESSONS = [
   ['First Reading', 'The First Lesson'],
@@ -41,18 +42,21 @@ function turn(date) {
   );
 }
 
-// Of the day's services, the principal one; the sets of a common take turns
+// Of the day's services, the name of the principal one; the sets of a common take turns
 // (eucharistic_lectionaries.py _principal).
-export function principal(commemoration, services, date) {
+function principalName(commemoration, services, date) {
   const { name } = commemoration;
-  const sets = Object.values(services);
+  const sets = Object.keys(services);
   if (isLesserSaint(commemoration) && sets.length)
     return sets[turn(date) % sets.length];
   for (const service of ['Principal Service', 'Liturgy of the Word'])
-    if (services[service]) return services[service];
-  if (name.includes('Christmas Day') && services.II) return services.II;
-  return sets[0] || [];
+    if (services[service]) return service;
+  if (name.includes('Christmas Day') && services.II) return 'II';
+  return sets[0];
 }
+
+export const principal = (commemoration, services, date) =>
+  services[principalName(commemoration, services, date)] || [];
 
 /*
   The psalm and the lessons of the 1979 Eucharist: of alternatives, the first
@@ -62,21 +66,21 @@ export function appointed1979(commemoration, date, psalter) {
   const utc = new Date(
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
   );
-  const readings = principal(
-    commemoration,
-    eucharistReadings('1979-2', commemoration, utc, psalter),
-    utc
-  );
+  const services = eucharistReadings('1979-2', commemoration, utc, psalter);
+  const set = principalName(commemoration, services, utc);
+  const readings = services[set] || [];
   const lessons = readings.filter(
     ({ name, number }, index) =>
       / Lesson$| Gospel$/.test(name) &&
       readings.findIndex((other) => other.number === number) === index
   );
+  const { name } = commemoration;
+  const common = common1979(commemoration);
   const source = eucharistSource(
     EUCHARIST_NAMES['1979-2'],
     commemoration.rank.name,
     yearLetter(utc),
-    commemoration.name
+    common ? commonSource(common, set, name) : name
   );
   return { psalm: readings.find(({ psalm }) => psalm)?.psalm, lessons, source };
 }
