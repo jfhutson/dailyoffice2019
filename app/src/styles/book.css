@@ -304,9 +304,10 @@
 
 /* A paragraph shorter than its initial (a line of dialogue) grows to hold
    it, so the initial doesn't hang into the next paragraph and run into that
-   one's own. So does the opening paragraph when an initial follows it. */
+   one's own. So does the opening paragraph when an initial follows it. (In
+   the Offices an empty span for the audio player stands between the two.) */
 :is(#main, .book) p.drop-cap--lombardic,
-:is(#main, .book) p.drop-cap:has(+ p.drop-cap--lombardic) {
+:is(#main, .book) :is(p, .poetry).drop-cap:has(~ p.drop-cap--lombardic) {
   display: flow-root;
 }
 

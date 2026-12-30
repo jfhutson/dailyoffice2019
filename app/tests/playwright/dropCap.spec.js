@@ -27,6 +27,30 @@ test('a short paragraph holds its initial clear of the next one', async ({
   expect(heights[2]).toBeGreaterThan(1.4 * lineHeight);
 });
 
+test('a short opening verse holds its woodcut before an audio marker', async ({
+  page,
+}) => {
+  await mockApi(page);
+  await page.goto('/office/morning_prayer/2026/12/1');
+  await expect(page.getByText('Grace to you and peace.')).toBeVisible();
+  const { lineHeight, height } = await page.evaluate(() => {
+    const reading = document.createElement('div');
+    reading.className = 'officeHTML';
+    // As the server sends the King James Version, a paragraph to each verse.
+    reading.innerHTML =
+      '<p class="drop-cap drop-cap--woodcut">In the last day.</p>' +
+      '<span data-line-id="secondreading_1"></span> ' +
+      '<p class="drop-cap drop-cap--lombardic">He that believeth on me.</p>';
+    document.querySelector('.book, #main').append(reading);
+    const opening = reading.firstChild;
+    return {
+      lineHeight: parseFloat(getComputedStyle(opening).lineHeight),
+      height: opening.getBoundingClientRect().height,
+    };
+  });
+  expect(height).toBeGreaterThan(2 * lineHeight);
+});
+
 test('the second line clears an initial that follows a cross', async ({
   page,
 }) => {
