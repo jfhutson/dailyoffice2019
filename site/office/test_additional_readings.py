@@ -46,6 +46,8 @@ class GospelSpanTests(SimpleTestCase):
             "Luke 14:25-15:10": [((14, 25), (15, 10))],
             "John 1:18": [((1, 18), (1, 18))],
             "Luke 2:1-14(15-20)": [((2, 1), (2, 14)), ((2, 15), (2, 20))],
+            "John 14:(1-7)8-17": [((14, 1), (14, 7)), ((14, 8), (14, 17))],
+            "John 16:(5-11)12-15": [((16, 5), (16, 11)), ((16, 12), (16, 15))],
             "Mark 1:1-3, 9-11": [((1, 1), (1, 3)), ((1, 9), (1, 11))],
         }
         for passage, spans in cases.items():
@@ -273,17 +275,54 @@ class HomilyTests(SimpleTestCase):
             with self.subTest(passage=passage):
                 self.assertIsNone(readings.homily_on_lesson(passage, 2026))
 
+    def test_a_lesson_with_optional_verses_first_has_a_homily(self):
+        for passage in ("John 1:(29-34)35-42", "John 14:(1-7)8-17"):
+            with self.subTest(passage=passage):
+                self.assertEqual(readings.homily_on_lesson(passage, 2026)["source"], "from the Breviary")
+
+    def test_augustine_is_read_only_where_the_breviary_has_no_homily(self):
+        homily = readings.homily_on_lesson("John 7:37-52", 2026)
+        self.assertEqual((homily["father"], homily["citation"]), ("St. Augustine", "John 7:37-39"))
+        # The Breviary's homily on John 7:32-39 starts in this lesson.
+        self.assertEqual(readings.homily_on_lesson("John 7:25-52", 2026)["source"], "from the Breviary")
+
+    def test_every_lesson_from_john_without_a_homily_at_matins_has_one_by_augustine(self):
+        for passage in (
+            "John 1:1-18, John 1:43-51, John 3:16-21, John 3:22-36, John 4:19-26, John 4:27-42, John 5:2-18, "
+            "John 5:19-29, John 5:30-47, John 6:16-27, John 6:27-40, John 6:60-71, John 7:37-52, John 8:31-36, "
+            "John 8:47-59, John 9:18-41, John 10:1-10, John 10:31-42, John 11:17-29, John 11:30-44, John 12:12-19, "
+            "John 12:36b-43, John 12:44-50, John 13:1-20, John 13:21-30, John 13:31-38, John 14:6-14, John 17:9-19, "
+            "John 17:20-26, John 18:1-14, John 18:28-38, John 19:38-42"
+        ).split(", "):
+            with self.subTest(passage=passage):
+                self.assertIn("on John", readings.homily_on_lesson(passage, 2026)["source"])
+
+    def test_a_homily_by_augustine_names_its_tractate_and_links_to_it(self):
+        instance = office()
+        for passage, citation, page in (
+            ("John 7:37-52", "On John 7:37-39, abridged from Tractate 32 on John", "iii.xxxiii"),
+            ("John 8:31-36", "On John 8:34-36, from Tractate 41 on John", "iii.xlii"),
+        ):
+            with self.subTest(passage=passage):
+                lines = index.MatinsHomily(instance, Lesson(instance, passage)).json["lines"]
+                self.assertEqual(lines[0]["content"], "A Homily of St. Augustine")
+                self.assertEqual(lines[-1]["content"], citation)
+                self.assertEqual(lines[-1]["source_url"], f"https://www.ccel.org/ccel/schaff/npnf107.{page}.html")
+
     def test_every_homily_has_a_gospel_passage(self):
-        for homily in readings._load("matins_homilies.json"):
+        for homily in readings._load("matins_homilies.json") + readings._load("augustine_on_john.json"):
             with self.subTest(passage=homily["passage"], father=homily["father"]):
                 self.assertTrue(readings.gospel_spans(f"{homily['book']} {homily['passage']}")[1])
 
     def test_every_homily_sermon_and_life_is_complete_and_clean(self):
         names = ("matins_homilies.json", "matins_sermons.json", "saints_lives.json")
         common = readings._load("common_sermons.json")["sermons"]
-        for reading in [reading for name in names for reading in readings._load(name)] + common:
+        breviary = [reading for name in names for reading in readings._load(name)] + common
+        for reading in breviary:
             with self.subTest(volume=reading["volume"], page=reading["page"]):
                 self.assertIn(reading["volume"], (1, 2, 3, 4))
+        for reading in breviary + readings._load("augustine_on_john.json"):
+            with self.subTest(source=reading.get("volume") or reading["tractate"], page=reading["page"]):
                 for paragraph in reading["paragraphs"]:
                     self.assertRegex(paragraph, r"^[A-Z“(].*[.?!”)]$")
                     self.assertNotRegex(paragraph, r"[\[\]<>{}@&~_\ufffd]|  ")
