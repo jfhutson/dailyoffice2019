@@ -1,7 +1,10 @@
 /*
   Some painted letters have a tail or stem that drops below the rest, like the A
   of the confession. The lines under the letter come in to the left, beside the
-  tail. Where each picture narrows was found by scripts/make-initial-shapes.py.
+  tail. What stands to the left of the letter itself, such as that tail, hangs
+  in the margin, so that the letter lines up with the text. Where each picture
+  narrows, and where its letter starts, was found by
+  scripts/make-initial-shapes.py.
 */
 import shapes from '@/data/initialShapes.json';
 
@@ -11,11 +14,14 @@ import shapes from '@/data/initialShapes.json';
  * "psalms". The space between picture and text is --initial-gap (book.css).
  */
 export function initialShape(folder, name) {
-  const steps = shapes[folder]?.[name];
+  const { edge = 0, steps } = shapes[folder]?.[name] || {};
   if (!steps) return null;
   const points = [];
   let right = 100;
-  const at = (y) => points.push(`calc(${right}% + var(--initial-gap)) ${y}%`);
+  // Half the space beside a tail that hangs in the margin: with all of it, the
+  // lines there would start a little to the right of the margin.
+  const gap = () => `var(--initial-gap)${right < edge ? ' / 2' : ''}`;
+  const at = (y) => points.push(`calc(${right}% + ${gap()}) ${y}%`);
   at(0);
   steps.forEach(([y, x]) => {
     at(y);
@@ -24,4 +30,14 @@ export function initialShape(folder, name) {
   });
   at(100);
   return `polygon(0% 0%, ${points.join(', ')}, 0% 100%) border-box`;
+}
+
+/**
+ * How far into a picture its letter starts, as a part of the picture's height;
+ * 0 for a picture with nothing much before the letter. book.css moves the
+ * picture so far into the margin (--edge).
+ */
+export function initialEdge(folder, name, { width, height }) {
+  const edge = shapes[folder]?.[name]?.edge || 0;
+  return (edge / 100) * (width / height);
 }

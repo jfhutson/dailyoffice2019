@@ -295,6 +295,13 @@ that can't be loaded gives way to a letter from the typefaces.
   Where the scene rises above the letter (`top`), the text starts lower instead, level
   with the letter: `PrayerInitial.vue` puts a `.prayer-initial-drop` of that height
   above it. In an e-book `lowerText` does the same.
+- **Tails in the margin.** What stands to the left of a painted letter itself, such as
+  the tail of the confession's A, hangs in the margin, so that the letter lines up with
+  the text. `scripts/make-initial-shapes.py` finds where each letter starts (`edge` in
+  `src/data/initialShapes.json`), and has those set by eye in `EDGES`: run it after
+  adding or changing a picture. `--hang-room` in `book.css` is how far a tail may hang:
+  on a phone the margin is narrow, so a long tail still moves its letter in. In e-books
+  nothing hangs.
 - **Text under a painted letter.** Beside the scene at a Latin title the text goes on
   below the picture, as beside a prayer's. Don't make the lines blocks that keep to
   their column (`flow-root`): on a phone a long verse then leaves a blank under the

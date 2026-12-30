@@ -2127,6 +2127,11 @@ html.has-reader body {
   --most: max(2.8em, var(--page-h) - 11em);
 }
 
+/* A letter's tail may hang in the page's margin, which is all that shows. */
+.reader__flow.book {
+  --hang-room: calc(var(--bleed) - 0.25rem);
+}
+
 .reader__flow .prayer-initial__picture {
   max-height: var(--most);
 }

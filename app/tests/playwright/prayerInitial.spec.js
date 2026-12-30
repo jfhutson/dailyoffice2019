@@ -96,3 +96,36 @@ test('the book view keeps each letter with its heading and its prayer', async ({
   // Not all on one page, which would show nothing.
   expect(pages.at(-1).words).toBeGreaterThan(3);
 });
+
+test('a letter lines up with the text, and its tail hangs in the margin', async ({
+  page,
+}) => {
+  const content = `Almighty and most merciful Father, ${REST.repeat(9)}`;
+  const lines = [{ line_type: 'leader', content, drop_cap: true }];
+  await page.route(/api\.test\/.*\/office\//, (route) =>
+    route.fulfill({
+      json: { ...OFFICE, modules: [{ name: 'Confession', lines }] },
+      headers: { 'access-control-allow-origin': '*' },
+    })
+  );
+  // Wide enough for the whole tail; and a phone, where it stays on the screen
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    // Another day: the first one's office is kept for offline use.
+    await page.goto('/office/morning_prayer/2026/12/2');
+    await expect(page.locator('.prayer-initial')).toHaveCount(1);
+    const { tail, letter, text } = await page.evaluate(() => {
+      const link = document.querySelector('.prayer-initial');
+      const box = link.getBoundingClientRect();
+      const edge = Number(link.style.getPropertyValue('--edge'));
+      return {
+        tail: box.left,
+        letter: box.left + edge * box.height,
+        text: link.closest('div').getBoundingClientRect().left,
+      };
+    });
+    expect(tail).toBeGreaterThanOrEqual(0);
+    expect(tail).toBeLessThan(text - 5);
+    if (width > 1000) expect(Math.abs(letter - text)).toBeLessThan(1);
+  }
+});

@@ -176,7 +176,7 @@ describe('PrayerInitial', () => {
   const classes = (initial, more) =>
     mountInitial(initial, more).get('a').classes();
   const size = (wrapper) =>
-    Number(wrapper.get('img').element.style.getPropertyValue('--size'));
+    Number(wrapper.get('a').element.style.getPropertyValue('--size'));
 
   it('sets the Creed’s I, a tall strip, taller than the others', () => {
     expect(size(mountInitial('pardon'))).toBe(1);

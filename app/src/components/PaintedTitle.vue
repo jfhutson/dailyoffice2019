@@ -16,7 +16,7 @@
   >
     <a
       class="painted-title__link"
-      :style="{ shapeOutside: shape }"
+      :style="{ shapeOutside: shape, '--edge': edge }"
       :href="place.link"
       :title="about"
       target="_blank"
@@ -53,7 +53,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { displayState } from '@/helpers/displayPreferences';
-import { initialShape } from '@/helpers/initialShapes';
+import { initialEdge, initialShape } from '@/helpers/initialShapes';
 import {
   initialPlace,
   initialSize,
@@ -99,6 +99,10 @@ const size = computed(() => initialSize(initial.value));
 // tail. (A letter among flowers has its own file, and is square.)
 const shape = computed(() =>
   initial.value.file ? null : initialShape('psalms', props.picture)
+);
+// And there, what stands before the letter hangs in the margin.
+const edge = computed(() =>
+  initial.value.file ? 0 : initialEdge('psalms', props.picture, initial.value)
 );
 const address = computed(
   () =>

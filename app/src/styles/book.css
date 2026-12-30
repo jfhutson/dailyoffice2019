@@ -30,6 +30,12 @@
   /* Long unbroken words ("President/Sovereign/Prime Minister") wrap
      rather than push the page sideways at large text sizes. */
   overflow-wrap: break-word;
+  /* How far a painted letter's tail may hang to the left of the text: nearly
+     to the edge of the screen. The book view has its own (BookReader.vue). */
+  --hang-room: calc(
+    max(0px, (100vw - var(--measure)) / 2) + var(--main-content-gutter) -
+      0.25rem
+  );
 }
 
 :is(#main, .book) :is(p, h2, h3, li) {
@@ -164,7 +170,8 @@
 :is(#main, .book) .beside-initial .painted-title__link {
   float: left;
   --initial-gap: calc(var(--space-4) + 1em);
-  margin: 0.35rem var(--initial-gap) 0.4rem 0;
+  margin: 0.35rem var(--initial-gap) 0.4rem
+    calc(-1 * min(var(--edge) * var(--initial-height), var(--hang-room)));
 }
 
 /* All the lines of the title and the argumentum start there. */
@@ -564,11 +571,14 @@
    one is as tall as five lines of text, from the top of the first line's
    letters to the foot of the fifth's; on a phone, a little less. Under a letter
    with a tail the text comes in beside it (helpers/initialShapes.js), as far
-   from it as from the rest: --initial-gap. */
+   from it as from the rest: --initial-gap. What stands before the letter itself
+   (--edge) hangs in the margin, as far as there is room. */
 :is(#main, .book) .prayer-initial {
   float: left;
   --initial-gap: 0.6em;
-  margin: 0.4em var(--initial-gap) 0.25em 0;
+  --picture-height: min(var(--size) * min(6.8em, 32vw), var(--most, 100em));
+  margin: 0.4em var(--initial-gap) 0.25em
+    calc(-1 * min(var(--edge) * var(--picture-height), var(--hang-room)));
   border-radius: var(--radius-sm);
 }
 
@@ -601,6 +611,11 @@
   display: block;
   width: auto;
   height: calc(var(--size) * min(6.8em, 32vw));
+}
+
+/* Not over a sign of the cross that stands before it */
+:is(#main, .book) .prayer-initial-cross + .prayer-initial {
+  margin-left: 0;
 }
 
 /* Beside a scene that rises above its letter, the text starts lower: the top of

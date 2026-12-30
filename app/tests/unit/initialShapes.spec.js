@@ -6,7 +6,7 @@ import shapes from '../../src/data/initialShapes.json';
 import prayers from '../../src/data/prayerInitials.json';
 import psalms from '../../src/data/psalmInitials.json';
 import { displayState } from '../../src/helpers/displayPreferences';
-import { initialShape } from '../../src/helpers/initialShapes';
+import { initialEdge, initialShape } from '../../src/helpers/initialShapes';
 
 const shapeOf = (wrapper) => wrapper.get('a').element.style.shapeOutside || '';
 const prayer = (initial) =>
@@ -26,7 +26,7 @@ afterEach(() => {
 
 describe('the text beside a painted letter', () => {
   it('comes in under a letter with a tail', () => {
-    const [[y, x]] = shapes.prayers.confession;
+    const [[y, x]] = shapes.prayers.confession.steps;
     const shape = initialShape('prayers', 'confession');
     expect(shape).toContain(
       `calc(100% + var(--initial-gap)) ${y}%, ` +
@@ -50,10 +50,28 @@ describe('the text beside a painted letter', () => {
     expect(shapeOf(title('79', 'Beatus vir'))).toBe('');
   });
 
+  it('lines up with the letter, whose tail hangs in the margin', () => {
+    const edgeOf = (wrapper) =>
+      Number(wrapper.get('a').element.style.getPropertyValue('--edge'));
+    const { width, height } = prayers.confession;
+    const { edge } = shapes.prayers.confession;
+    expect(edge).toBeGreaterThan(30);
+    expect(initialEdge('prayers', 'confession', { width, height })).toBeCloseTo(
+      ((edge / 100) * width) / height
+    );
+    expect(edgeOf(prayer('confession'))).toBeGreaterThan(0.25);
+    expect(edgeOf(title('135', psalms['135'].letter))).toBeGreaterThan(0.1);
+    // Not a square letter, nor one among flowers in a picture's place
+    expect(edgeOf(prayer('our-father'))).toBe(0);
+    expect(edgeOf(title('135', 'Beatus vir'))).toBe(0);
+    displayState.initialStyle = 'black';
+    expect(edgeOf(prayer('confession'))).toBe(0);
+  });
+
   it('only moves left going down', () => {
     const known = { prayers, psalms };
     Object.entries(shapes).forEach(([folder, pictures]) => {
-      Object.entries(pictures).forEach(([name, steps]) => {
+      Object.entries(pictures).forEach(([name, { steps = [] }]) => {
         expect(known[folder], `${folder}/${name}`).toHaveProperty(name);
         steps.reduce(
           ([lastY, lastX], [y, x]) => {

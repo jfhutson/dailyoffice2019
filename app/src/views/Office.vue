@@ -974,6 +974,13 @@ export default {
     display: block;
     align-self: stretch;
     padding-left: var(--gutter);
+    /* With the contents' own 1rem, as much as a painted letter's tail may
+       hang there (book.css), so that it never reaches the contents. */
+    padding-right: 1.5rem;
+  }
+
+  .office-body #main {
+    --hang-room: calc(var(--main-content-gutter) + 2.5rem);
   }
 }
 
