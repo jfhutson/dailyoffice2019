@@ -41,6 +41,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-3-for-the-unity-of-the-church',
     title: 'For the Unity of the Church',
     opens: ['lord jesus christ you said', 'o lord jesus christ who saidst'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The original form of the prayer is in late medieval missals, including some of the books of the Sarum rite, as a private devotion by the priest at the time of the peace.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -140,6 +146,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-6-for-a-province-or-diocese',
     title: 'For a Province or Diocese',
     opens: ['o god by your grace you have', 'o god who by thy'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This new prayer was written by the Standing Liturgical Commission. Some phrases were suggested by prayers for the diocese in The Prayer Manual.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -192,6 +204,12 @@ export const PRAYER_NOTES = [
       'gracious and everliving father you',
       'gracious and everliving father who',
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This collect makes use of phrases from prayers for similar occasions in the South African, Indian, and Canadian Prayer Books.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -209,6 +227,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-9-for-vestry-and-church-meetings',
     title: 'For Vestry and Church Meetings',
     opens: ['almighty and everliving god source'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This prayer, composed by the Standing Liturgical Commission for the 1979 Book',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -246,6 +270,12 @@ export const PRAYER_NOTES = [
       'almighty and everlasting god you govern all things in',
       'almighty and everlasting god who dost govern all things in heaven and earth mercifully hear our',
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The prayer “For the Congregation and District of a Charge” in the Scottish revision of 1929 is the basis for this prayer.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -263,6 +293,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-14-for-church-musicians-and-artists',
     title: 'For Church Musicians and Artists',
     opens: ['o god whom saints and'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is the prayer of the Royal School of Church Music, revised to include in the petition mention of other artists as well as musicians.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -283,6 +319,12 @@ export const PRAYER_NOTES = [
       'o lord jesus christ you became',
       'o lord jesus christ who didst become',
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Bonnell Spencer, O.H.C., composed this prayer which is new to the 1979 Book. The address alludes to 2 Corinthians 8:9.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -300,6 +342,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-21-for-joy-in-gods-creation',
     title: 'For Joy in God’s Creation',
     opens: ['o heavenly father you have', 'o heavenly father who hast filled'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This prayer by the Rev. Dr. John W. Suter, Jr., first appeared in A Book of Collects, edited by him and his father in 1919, and was added to the Prayer Book in 1928.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -490,6 +538,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-27-for-the-peace-of-the-world',
     title: 'For the Peace of the World',
     opens: ['eternal god in whose perfect'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This prayer, from Occasional Prayers Reconsidered (S.P.C.K., 1930), is new to this revision.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -531,6 +585,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-29-for-courts-of-justice',
     title: 'For Courts of Justice',
     opens: ['almighty god you sit on', 'almighty god who sittest in'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This prayer was first included in the 1928 Book. Mr. George Zabriskie was responsible for the final form of the collect, which was the work of the revision commission. Its allusions are to Psalm 9:4, Isaiah 11:1–5, and the Te Deum laudamus.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -558,6 +618,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-30-for-civil-authorities',
     title: 'For Civil Authorities',
     opens: ['almighty god our heavenly father send'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This prayer, new to this Book, is a revised form of a prayer in the Canadian Prayer Book of 1959.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -575,6 +641,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-32-for-those-in-the-armed-forces',
     title: 'For Those in the Armed Forces',
     opens: ['almighty god we commend to'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This new prayer is a slightly revised form of one which had been included in the Armed Forces Prayer Book (pp. 54–55) and in A Prayer Book for the Armed Forces (pp. 102–103). Its source was the Forward Movement publication, Prayers for All Occasions (edited by Francis J. Moore).',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -592,6 +664,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-33-for-our-enemies',
     title: 'For Our Enemies',
     opens: ['o god the creator of'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a revised form of a prayer from an anonymous correspondent, printed in The Living Church (September 8, 1968).',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -680,6 +758,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-37-for-the-president-and-all-in-civil-authority',
     title: 'For the President and All in Civil Authority',
     opens: ['o lord our governor whose'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'It has been attributed to Mr. George Zabriskie of the revision commission’s Committee on Morning Prayer. It contains allusions to Psalm 8:1 and Isaiah 11:2.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -707,6 +791,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-38-for-congress-or-a-state-legislature',
     title: 'For Congress or a State Legislature',
     opens: ['o god the fountain of'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'Mr. George Zabriskie is considered to have been largely responsible for the final form of this prayer',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -734,6 +824,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-39-for-our-nation',
     title: 'For Our Nation',
     opens: ['almighty god who hast given us this'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'Though this prayer has sometimes been attributed to George Washington, it was written in 1882 by the Rev. George Lyman Locke during a visit at the home of William Reed Huntington',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -836,6 +932,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-41-for-cities-towns-and-other-communities',
     title: 'For Cities, Towns, and Other Communities',
     opens: ['heavenly father you sent your', 'o heavenly father who sent'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. J. Robert Zimmerman of the drafting committee on prayers and thanksgivings drafted this new prayer.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -853,6 +955,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-42-for-the-human-family',
     title: 'For the Human Family',
     opens: ['o god you made us', 'o god who hast made us'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This prayer, new to the 1979 Book, was drafted by the Rev. Dr. Charles P. Price, chair of the drafting committee for prayers and thanksgivings.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -940,6 +1048,12 @@ export const PRAYER_NOTES = [
       'heavenly father we remember before',
       'o heavenly father we remember',
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a revision of the prayer of the Industrial Christian Fellowship.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -957,6 +1071,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-48-for-agriculture-and-farming',
     title: 'For Agriculture and Farming',
     opens: ['almighty god we thank you for', 'almighty god we thank thee for'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The original form of this collect was composed by the English revisers of 1689 for the Sunday before the rogation days.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -974,6 +1094,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-49-for-schools-colleges-and-universities',
     title: 'For Schools, Colleges, and Universities',
     opens: ['almighty god by your gift', 'almighty god by thy gift'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The prayer had been included in the English proposals of 1920; it was a revision of a prayer by an unknown author, from the Scottish Book of 1912.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -994,6 +1120,12 @@ export const PRAYER_NOTES = [
       'almighty god your truth endures',
       'almighty god whose truth endureth',
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The 1979 Book added this prayer, in a slightly revised form, from The Pastor’s Prayer Book, which gives as its source E. Milner-White’s The Boys’ Prayer Book.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1011,6 +1143,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-52-for-those-we-love',
     title: 'For Those We Love',
     opens: ['almighty god we entrust all who are dear to us especially'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is an emended version of a prayer published by Charles Lewis Slattery, a member of the revision commission, in his Prayers for Private and Family Use (1922). It had been printed in The Churchman, January 19, 1918, as a revised form of a prayer which can be traced to Family Prayers and Bible Readings (1876), published in London.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -1038,6 +1176,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-53-for-those-who-travel',
     title: 'For Those Who Travel',
     opens: ['o god our heavenly father whose glory'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'New to the 1979 Book, this is a slightly revised form of a prayer in the Canadian Prayer Book of 1959.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1055,6 +1199,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-54-for-the-absent',
     title: 'For the Absent',
     opens: ['o god whose fatherly care'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This prayer, based upon Psalm 139:6–9, can be traced back to An Order of Family Prayer (1845) which was compiled by Jonathan M. Wainwright, provisional bishop of New York (1852–54).',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -1082,6 +1232,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-55-for-those-who-live-alone',
     title: 'For Those Who Live Alone',
     opens: ['almighty god whose son had'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a new collect drafted by the Rev. Dr. Paul E. Langpaap.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1099,6 +1255,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-56-for-the-elderly',
     title: 'For the Elderly',
     opens: ['look with mercy o god'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'Charles W. F. Smith and Ivy Watkins Smith composed this new prayer.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1142,6 +1304,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-58-for-a-person-in-trouble-or-bereavement',
     title: 'For a Person in Trouble or Bereavement',
     opens: ['o merciful father you have', 'o merciful father who hath'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is one of the occasional prayers introduced in the revision of 1789. Four, each of which was emended somewhat, are found in the same order in a manuscript of liturgical forms which Bishop Samuel Seabury had compiled',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -1169,6 +1337,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-59-for-the-discouraged-and-downcast',
     title: 'For the Discouraged and Downcast',
     opens: ['o god almighty and merciful'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'A prayer “For all Poor, Homeless, and Neglected Folk,” first published among the proposals for the revision of 1892 in The Book Annexed, was added to the 1928 Book. Frederick Dan Huntington or William Reed Huntington is thought to be the author.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -1203,6 +1377,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-63-for-those-in-bondage-to-addiction',
     title: 'For Those in Bondage to Addiction',
     opens: ['o blessed lord you ministered', 'o blessed lord who didst'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This new prayer was drafted by the Rev. Dr. Charles W. F. Smith.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1222,6 +1402,12 @@ export const PRAYER_NOTES = [
     opens: [
       'almighty god our heavenly father you',
       'almighty god our heavenly father who settest',
+    ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'Frederick Dan Huntington, bishop of Central New York (1869–1904), wrote this prayer. Although included in The Book Annexed (1883), it was not added to the 1892 revision.',
+      },
     ],
     texts: [
       {
@@ -1253,6 +1439,12 @@ export const PRAYER_NOTES = [
       'almighty god heavenly father you',
       'almighty god heavenly father who',
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. John W. Suter, Jr., wrote the original form of this prayer which first entered the Prayer Book in 1928. It was based upon a much longer prayer written by the Rev. William Austin Smith.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -1280,6 +1472,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-67-for-a-birthday',
     title: 'For a Birthday',
     opens: ['o god our times are'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This new prayer was written by the Rev. Dr. Charles P. Price.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1299,6 +1497,12 @@ export const PRAYER_NOTES = [
     opens: [
       'watch over your child n o lord as his days increase bless him and guide him and keep him unspotted from the world strengthen him when he stands comfort him when discouraged or sorrowful raise him up if he falls',
       'watch over thy child n o lord as his days increase bless him and guide him and keep him unspotted from the world strengthen him when he stands comfort him when discouraged or sorrowful raise him up if he fall',
+    ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is an abbreviated version of the Groton School Graduates’ Prayer, written by William Amory Gardner, one of the three original members of the faculty.',
+      },
     ],
     texts: [
       {
@@ -1327,6 +1531,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-73-a-prayer-of-self-dedication',
     title: 'A Prayer of Self-Dedication',
     opens: ['almighty and eternal god so'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'William Temple, Archbishop of Canterbury (1942–1944), wrote this prayer which is new to the 1979 Book.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1485,6 +1695,12 @@ export const PRAYER_NOTES = [
     opens: [
       'o god of peace who hast taught us that in returning and rest we shall be saved in quietness and in confidence shall be our strength by the might of thy spirit lift us we pray thee to thy presence',
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. John W. Suter, Jr., composed this prayer which was published in A Book of Collects (1919) and added to the 1928 Prayer Book. It incorporates phrases from Isaiah 30:15 and Psalm 46:11.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -1529,6 +1745,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-84-grace-at-meals',
     title: 'Grace at Meals',
     opens: ['blessed are you o lord', 'blessed art thou o lord'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The third of these four forms is adapted from the Jewish Authorized Daily Prayer Book.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1583,6 +1805,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-87-for-participation-in-the-peace-of-god',
     title: 'For Participation in the Peace of God',
     opens: ['lord make me an instrument'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This prayer, by an unknown author, cannot be traced back earlier than the present century.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1700,6 +1928,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-104-before-receiving-communion',
     title: 'Before Receiving Communion',
     opens: ['be present be present o'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Book of Common Worship of the Church of South India included this prayer which comes from the old Mozarabic liturgy.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1788,6 +2022,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-111-for-an-anniversary-of-one-departed',
     title: 'For an Anniversary of One Departed',
     opens: ['almighty god we remember this'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The whole collect is an adaptation of one written by Bishop Charles Lewis Slattery and printed in 1917 in the leaflet of Grace Church, New York, where he was then rector, under the caption “For Our Warriors.”',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -1815,6 +2055,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-113-the-communion-of-saints',
     title: 'The Communion of Saints',
     opens: ['o eternal lord god you', 'o eternal lord god who'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The prayer is a slightly revised form of one adapted by Bishop John Wordsworth of Salisbury from Words to Take with Us by W. E. Scudamore.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1832,6 +2078,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-116-a-litany-of-thanksgiving',
     title: 'A Litany of Thanksgiving',
     opens: ['let us give thanks to'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This new litany, drafted by the Rev. Dr. Massey H. Shepherd, Jr.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1849,6 +2101,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-117-a-thanksgiving-prayer',
     title: 'A Thanksgiving Prayer',
     opens: ['accept o lord our thanks'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a new prayer drafted by the Rev. Dr. Charles P. Price.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1866,6 +2124,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-118-for-the-mission-of-the-church',
     title: 'For the Mission of the Church',
     opens: ['almighty god you sent your', 'almighty god who didst send'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'Caroline Rose (Mrs. Lawrence) of the drafting committee on prayers and thanksgivings wrote this prayer.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1910,6 +2174,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-120-for-the-beauty-of-the-earth',
     title: 'For the Beauty of the Earth',
     opens: ['we give you thanks most', 'we give thee thanks most'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'A new prayer in the 1979 Book, this was written by Caroline Rose.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1927,6 +2197,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-121-for-the-diversity-of-races-and-cultures',
     title: 'For the Diversity of Races and Cultures',
     opens: ['o god who created all', 'o god who didst create all peoples'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'Caroline Rose drafted this new prayer.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1944,6 +2220,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-122-for-military-veterans',
     title: 'For Military Veterans',
     opens: ['o judge of the nations'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'A new prayer in the 1979 Prayer Book, this was composed by Caroline Rose.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -2002,6 +2284,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-124-for-the-restoration-of-health',
     title: 'For the Restoration of Health',
     opens: ['almighty god and heavenly father we'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'It was a variant of the thanksgiving in the rite for the Thanksgiving of Women after Child-birth in the 1789 Book',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -2029,6 +2317,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-125-for-the-saints-and-faithful-departed',
     title: 'For the Saints and Faithful Departed',
     opens: ['we give thanks to you', 'we give thanks to thee'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The source of this prayer was the 1968 liturgy of the Consultation on Church Union. It is a revised version of the commemoration of saints in the Eucharist of the Taizé community.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -2224,6 +2518,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-31-for-an-election',
     title: 'For an Election',
     opens: ['almighty god to whom we'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Forward Movement publication, Prayers New and Old (edited by Clement W. Welsh), contributed this new prayer.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -2269,6 +2569,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-46-for-commerce-and-industry',
     title: 'For Commerce and Industry',
     opens: ['o lord jesus christ in your', 'o lord jesus christ who in thy'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second collect, “For commerce and industry,” is modeled after the occasional prayer “For Industry” in the Canadian Prayer Book.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -2330,6 +2636,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-69-for-a-marriage-or-anniversary',
     title: 'For a Marriage or Anniversary',
     opens: ['o god you have so', 'o god who hast so'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second prayer is a slightly revised form of one which was first used in the 1928 Book. It was based in part on a prayer in the English Books which the 1789 American Book had omitted.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -2561,6 +2873,12 @@ export const PRAYER_NOTES = [
       'heavenly father you have promised',
       'o heavenly father who hast promised',
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The contemporary adaptation was made for An Order of Worship prepared and recommended for experimental use by the commission on worship and the executive committee of the Consultation on Church Union (1968).',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -2578,6 +2896,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-99-for-the-acceptance-of-prayer',
     title: 'For the Acceptance of Prayer',
     opens: ['o lord our god accept'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The fifth collect is the prayer of the celebrant associated with the litany form of the prayers of the people in the Eastern Orthodox liturgies of Saint Basil and Saint John Chrysostom.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -2679,6 +3003,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-112-the-communion-of-saints',
     title: 'The Communion of Saints',
     opens: ['o god of the spirits'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The seventh prayer (mid-page 489), new to this revision, was included in the Scottish Book of 1929 as one of a series of “Collects which may be said after the Collect of the Day, or before the Blessing.”',
+      },
+    ],
     texts: [
       {
         label: 'English 1928 text',
@@ -2757,6 +3087,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-115-for-the-coming-of-gods-kingdom',
     title: 'For the Coming of God’s Kingdom',
     opens: ['hasten o father the coming'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The seventh collect is a revised form of a collect printed after the prayers of the people in the Indian Liturgy (1960) and in the liturgy for Africa (1964).',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
