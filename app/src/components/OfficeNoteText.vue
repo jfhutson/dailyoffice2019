@@ -35,13 +35,12 @@
     >
       <summary>Scripture references</summary>
       <div class="note-body" tabindex="0">
-        <div v-for="[phrase, verses] in references(text)" :key="phrase">
+        <div v-for="[phrase, , part] in references(text)" :key="phrase">
           <template v-if="text.parts.length > 1">
             <i>{{ phrase }}</i
             >{{ ' ' }}</template
-          ><OfficeNoteVerses :references="verses" />
+          ><OfficeNoteReferences :references="referencesOf(note, text, part)" />
         </div>
-        <OfficeNoteWork :work="referencesFrom(text)" />
       </div>
     </details>
     <div v-else-if="references(text).length" class="note-credit">
@@ -49,29 +48,33 @@
       <OfficeNoteWork :work="referencesFrom(text)" />
     </div>
   </template>
-  <details v-if="note.more" class="note-more" open @toggle="$emit('resize')">
-    <summary>More Scripture references</summary>
+  <details
+    v-if="others.length"
+    class="note-more"
+    open
+    @toggle="$emit('resize')"
+  >
+    <summary>Scripture references</summary>
     <div class="note-body" tabindex="0">
-      <div v-for="(more, index) in note.more" :key="index">
-        <i>{{ more.words }}</i
-        >{{ ' ' }}<OfficeNoteVerses :references="more.verses" />{{ ' '
-        }}<OfficeNoteWork
-          v-for="credit in more.credits"
-          :key="credit.work"
-          v-bind="credit"
-          short
-        />
-      </div>
-      <div v-if="units.length" class="note-credit">
-        Found through Lex Orandi
-        <template v-for="{ book, url } in units" :key="url"
-          >(<a :href="url" target="_blank" rel="noopener noreferrer"
-            >{{ book }} text</a
-          >)
-        </template>
+      <div
+        v-for="({ words: phrase, references: list }, index) in others"
+        :key="index"
+      >
+        <template v-if="phrase">
+          <i>{{ phrase }}</i
+          >{{ ' ' }}</template
+        ><OfficeNoteReferences :references="list" />
       </div>
     </div>
   </details>
+  <div v-if="units.length" class="note-credit">
+    References found through Lex Orandi
+    <template v-for="{ book, url } in units" :key="url"
+      >(<a :href="url" target="_blank" rel="noopener noreferrer"
+        >{{ book }} text</a
+      >)
+    </template>
+  </div>
   <OfficeNotePassage
     v-for="passage in note.passages"
     :key="passage"
@@ -84,9 +87,15 @@
 import { computed } from 'vue';
 import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
-import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
+import OfficeNoteReferences from '@/components/OfficeNoteReferences.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
-import { hasPhrases, referencesFrom } from '@/helpers/commentaryNotes';
+import {
+  hasPhrases,
+  otherReferencesOf,
+  referencesFrom,
+  referencesOf,
+  unitUrl,
+} from '@/helpers/commentaryNotes';
 
 const props = defineProps({
   // From src/data/commentaryNotes.js
@@ -98,18 +107,20 @@ defineEmits(['resize']);
 
 const words = ({ parts, lines }) =>
   parts.map(([phrase]) => phrase).join(lines ? '\n' : ' ');
-const references = ({ parts }) => parts.filter(([, verses]) => verses);
+// Those parts of a text that have references: [words, verses, part]
+const references = ({ parts }) =>
+  parts
+    .map(([phrase, verses], part) => [phrase, verses, part])
+    .filter(([, verses]) => verses);
+const others = computed(() => otherReferencesOf(props.note));
 // The prayer's pages on Lex Orandi, named as "US1928.collect-advent-1"
 const units = computed(() =>
   [...new Set(props.note.more?.map(({ unit }) => unit))]
     .filter(Boolean)
-    .map((unit) => {
-      const [siglum] = unit.split('.');
-      return {
-        book: siglum.replace('US', ''),
-        url: `https://lexorandi.net/scripture/${siglum}?unit=${unit}`,
-      };
-    })
+    .map((unit) => ({
+      book: unit.split('.')[0].replace('US', ''),
+      url: unitUrl(unit),
+    }))
 );
 </script>
 

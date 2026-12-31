@@ -143,6 +143,11 @@ export const WORKS = {
     short: 'Bailey, vol. 2',
     url: 'https://archive.org/details/liturgycomparedw02bailuoft',
   },
+  lexorandi: {
+    name: 'Lex Orandi, whose references were drafted with AI and approved by sample',
+    short: 'Lex Orandi',
+    url: 'https://lexorandi.net/ai-use',
+  },
   blunt1871: {
     name: 'Blunt, The Annotated Book of Common Prayer, 1871 edition',
     short: 'Blunt, 1871',
@@ -576,3 +581,7 @@ export const PASSAGES = {
     leaf: 167,
   },
 };
+
+/** The address of a work, at a page of its scan */
+export const workUrl = (work, leaf) =>
+  WORKS[work].url + (leaf ? `/page/n${leaf}` : '');
