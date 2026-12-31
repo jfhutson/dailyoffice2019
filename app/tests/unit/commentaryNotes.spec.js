@@ -308,7 +308,7 @@ describe('commentary notes', () => {
       const [[before, phrase], ...more] = marked(prayer);
       expect(more).toEqual([]);
       expect(before).toBe(words);
-      expect(phrase.references[0].quoted).toBe('Phil 4:7');
+      expect(phrase.references[0].verses).toBe('Phil 4:7');
       expect(phrase.older).toBe(false);
     }
   });
@@ -356,8 +356,14 @@ describe('commentary notes', () => {
           parts: [['a', 'Is 6:5; 7:1; Ps 51:15; Jer 1:6']],
         },
       ],
-      more: [],
-      quotations: { 1: 'Ps 51:15' },
+      more: [
+        {
+          phrase: 1,
+          verses: 'Jer 1:6; Rom 1:1',
+          credits: [{ work: 'shepherd', place: 'p. 1' }],
+        },
+      ],
+      quotations: { 1: 'Ps 51:15; Rom 1:1' },
     };
     const text = (from) =>
       mount(OfficeNoteReferences, {
@@ -366,9 +372,11 @@ describe('commentary notes', () => {
       })
         .text()
         .replace(/\s+/g, ' ');
-    expect(text(note)).toBe('Ps 51:15; cf. Is 6:5; 7:1; Jer 1:6 (SPCK, 1839)');
+    expect(text(note)).toBe(
+      'Ps 51:15 (SPCK, 1839); Rom 1:1 (Shepherd, p. 1); cf. Is 6:5; 7:1 (SPCK, 1839); Jer 1:6 (SPCK, 1839; Shepherd, p. 1)'
+    );
     expect(text({ ...note, quotations: {} })).toBe(
-      'cf. Is 6:5; 7:1; Ps 51:15; Jer 1:6 (SPCK, 1839)'
+      'cf. Is 6:5; 7:1; Ps 51:15 (SPCK, 1839); Jer 1:6 (SPCK, 1839; Shepherd, p. 1); Rom 1:1 (Shepherd, p. 1)'
     );
   });
 
@@ -377,9 +385,8 @@ describe('commentary notes', () => {
       const note = commentaryNotes.value.find((one) => one.id === id);
       for (const [part, verses] of Object.entries(parts)) {
         const quoted = referencesOf(note, mainText(note), part - 1)
-          .map((group) => group.quoted)
-          .filter(Boolean)
-          .flatMap(passagesIn);
+          .filter((group) => group.quoted)
+          .flatMap((group) => passagesIn(group.verses));
         expect(quoted.sort(), `${id} ${part}`).toEqual(
           passagesIn(verses).sort()
         );
@@ -391,7 +398,7 @@ describe('commentary notes', () => {
     const [[, phrase]] = marked(
       'O God, our times are in your hand: Look with favor, we pray.'
     );
-    expect(phrase.references[0].quoted).toBe('Ps 31:15');
+    expect(phrase.references[0].verses).toBe('Ps 31:15');
     const note = commentaryNotes.value.find(
       ({ id }) => id === 'prayer-67-for-a-birthday'
     );
@@ -471,7 +478,7 @@ describe('commentary notes', () => {
       for (const text of note.texts) {
         text.parts.forEach(([, verses], part) => {
           const shown = referencesOf(note, text, part).flatMap((group) =>
-            [group.quoted, group.compared].filter(Boolean).flatMap(passagesIn)
+            passagesIn(group.verses)
           );
           expect(new Set(shown).size, note.id).toBe(shown.length);
           if (!verses) return;
@@ -498,19 +505,19 @@ describe('commentary notes', () => {
     ];
     expect(referencesOf({ texts: [text], more }, text, 0)).toEqual([
       {
-        quoted: '',
-        compared: 'Ps 4:1; Rom 13:12',
+        verses: 'Ps 4:1; Rom 13:12',
+        quoted: false,
         credits: [{ work: 'references' }],
       },
       {
-        quoted: '',
-        compared: 'Ps 51:15',
+        verses: 'Ps 51:15',
+        quoted: false,
         credits: [{ work: 'references' }, shepherd],
       },
-      { quoted: '', compared: 'Eph 6:13', credits: [shepherd] },
+      { verses: 'Eph 6:13', quoted: false, credits: [shepherd] },
       {
-        quoted: '',
-        compared: 'Luke 1:75',
+        verses: 'Luke 1:75',
+        quoted: false,
         credits: [
           {
             ...lexorandi,

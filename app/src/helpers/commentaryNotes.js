@@ -283,9 +283,9 @@ const creditsOf = ({ credits, unit }) =>
 
 /**
  * The references for a part of a note's text, by the works that have them:
- * [{ quoted, compared, credits: [{ work, place, leaf, url }] }], where `quoted`
- * are the passages whose words the text has, and `compared` the others. A
- * passage that more than one work names is there once, with all of them.
+ * [{ verses, quoted, credits: [{ work, place, leaf, url }] }]. First come those
+ * that are `quoted`, whose words the text has. A passage that more than one work
+ * names is there once, with all of them.
  */
 export function referencesOf(note, text, part) {
   const [, verses] = text.parts[part];
@@ -302,19 +302,21 @@ export function referencesOf(note, text, part) {
       ?.filter(({ phrase }) => phrase === part + 1)
       .forEach((entry) => add(entry.verses, creditsOf(entry)));
   }
-  const groups = new Map();
-  passages.forEach((credits, passage) => {
-    const key = JSON.stringify(credits);
-    if (!groups.has(key)) groups.set(key, { passages: [], credits });
-    groups.get(key).passages.push(passage);
-  });
   const quotations = text === mainText(note) && note.quotations?.[part + 1];
   const quoted = new Set(quotations ? inFull(quotations) : []);
-  return [...groups.values()].map(({ passages: list, credits }) => ({
-    quoted: inBrief(list.filter((passage) => quoted.has(passage))),
-    compared: inBrief(list.filter((passage) => !quoted.has(passage))),
-    credits,
-  }));
+  const groups = new Map();
+  passages.forEach((credits, passage) => {
+    const group = { quoted: quoted.has(passage), credits };
+    const key = JSON.stringify(group);
+    if (!groups.has(key)) groups.set(key, { ...group, passages: [] });
+    groups.get(key).passages.push(passage);
+  });
+  return [...groups.values()]
+    .sort((a, b) => b.quoted - a.quoted)
+    .map(({ passages: list, ...group }) => ({
+      ...group,
+      verses: inBrief(list),
+    }));
 }
 
 /**
@@ -333,8 +335,8 @@ const otherReferencesOf = ({ more = [], texts }) =>
         texts[0],
       references: [
         {
-          quoted: entry.quoted ? entry.verses : '',
-          compared: entry.quoted ? '' : entry.verses,
+          verses: entry.verses,
+          quoted: Boolean(entry.quoted),
           credits: creditsOf(entry),
         },
       ],
