@@ -15,6 +15,7 @@
             :href="url || workUrl(work, leaf)"
             target="_blank"
             rel="noopener noreferrer"
+            :class="{ 'note-credits__short': WORKS[work].short }"
             :title="WORKS[work].name"
             >{{ WORKS[work].short || WORKS[work].name }}</a
           >{{ place ? `, ${place}` : '' }}</template
@@ -44,5 +45,10 @@ defineProps({
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
+}
+
+/* A short name stays in one piece at the end of a list. */
+.note-credits .note-credits__short {
+  white-space: nowrap;
 }
 </style>
