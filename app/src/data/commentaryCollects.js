@@ -4054,12 +4054,11 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
-    passages: ['gregorian', 'collects', 'three-collects'],
+    passages: ['leonine', 'collects', 'three-collects'],
     source: [
       {
-        work: 'bright',
-        leaf: 239,
-        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
+        work: 'hatchett',
+        text: 'It dates to the Leonine sacramentary (no. 1239), the earliest of the sacramentaries, as the collect of the first Christmas Mass.',
       },
       {
         work: 'husenbeth',
@@ -4068,11 +4067,11 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: {
-      work: 'gregorian',
+      work: 'leonine',
+      leaf: 182,
       label: 'Latin text',
-      leaf: 70,
     },
-    from: 'the Gregorian Sacramentary',
+    from: 'the Leonine Sacramentary',
   },
   {
     id: 'collect-the-second-sunday-of-epiphany',
@@ -4090,6 +4089,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'New to this edition of the Prayer Book, this collect is based upon the collect for the twentieth Sunday after Pentecost in the Book of Common Worship of the Church of South India',
+      },
+    ],
+    from: 'the Church of South India',
   },
   {
     id: 'collect-the-third-sunday-of-epiphany',
@@ -4107,6 +4113,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. Massey H. Shepherd, Jr. drafted this collect which recalls phrases from the collect for the feast day of Saint Andrew',
+      },
+    ],
   },
   {
     id: 'collect-the-second-to-last-sunday-of-epiphany-world-mission-sunday',
@@ -4144,6 +4156,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The English revision of 1928 first included this modern collect for the feast of the Transfiguration',
+      },
+    ],
+    from: 'the English revision of 1928',
   },
   {
     id: 'collect-the-first-sunday-in-lent',
@@ -4328,6 +4347,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The new collect, drafted by Bishop Otis Charles, emphasizes the Sabbath theme of expectant waiting.',
+      },
+    ],
   },
   {
     id: 'collect-easter-eve',
@@ -4346,12 +4371,11 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'bright',
-        leaf: 239,
-        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
+        work: 'hatchett',
+        text: 'The second of the collects is from the Eucharist of the Easter Vigil in the Gelasian (no. 454) and Gregorian (no. 377) sacramentaries, the Bobbio missal (no. 258), and the Sarum missal.',
       },
     ],
-    passages: ['gregorian', 'collects', 'three-collects'],
+    passages: ['gelasian', 'gregorian', 'collects', 'three-collects'],
     translation: {
       work: 'sarum',
       leaf: 312,
@@ -4362,7 +4386,7 @@ export const LATER_COLLECT_NOTES = [
       label: 'Latin text',
       leaf: 115,
     },
-    from: 'the Gregorian Sacramentary',
+    from: 'the Gelasian and Gregorian Sacramentaries',
   },
   {
     id: 'collect-easter-day-ii',
@@ -4390,9 +4414,8 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'bright',
-        leaf: 239,
-        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
+        work: 'hatchett',
+        text: 'The Gregorian sacramentary is the source for the first collect; it is appointed there as the second collect for the Wednesday of Holy Week (no. 324).',
       },
     ],
     passages: ['gregorian', 'easter-procter', 'collects', 'three-collects'],
@@ -4437,9 +4460,8 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'bright',
-        leaf: 239,
-        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
+        work: 'hatchett',
+        text: 'This collect dates to the old Gallican books … A variant version is in the Gregorian sacramentary (no. 429) and in the Sarum missal for the Saturday in Easter Week.',
       },
     ],
     passages: ['gregorian', 'collects', 'three-collects'],
@@ -4453,7 +4475,7 @@ export const LATER_COLLECT_NOTES = [
       label: 'Latin text',
       leaf: 122,
     },
-    from: 'the Gregorian Sacramentary',
+    from: 'the old Gallican books',
   },
   {
     id: 'collect-tuesday-of-easter-week',
@@ -4611,11 +4633,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Set us free, O God, from the bondage of our sins, and give us the liberty of that abundant life which you have made known to us in your Son our Savior Jesus Christ; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            'Gal 4:3-5; Rom 8:15, 19-21; John 10:10; Luke 4:16-21',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This new collect was drafted by the Rev. Dr. Massey H. Shepherd, Jr. Scriptural allusions include Gal. 4:3–5; Rom. 8:15 and 8:19–21; Jn. 10:10; and Lk. 4:16–21.',
+      },
+    ],
   },
   {
     id: 'collect-proper-26',

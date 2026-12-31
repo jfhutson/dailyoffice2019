@@ -16,6 +16,7 @@ import { createStore } from 'vuex';
 import Collect from '@/components/Collect.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
+import OfficeNoteText from '@/components/OfficeNoteText.vue';
 import passages from '@/data/commentaryPassages';
 import { PASSAGES, WORKS } from '@/data/commentaryWorks';
 import {
@@ -237,6 +238,21 @@ describe('commentary notes', () => {
     }
   });
 
+  it('credits the references to the book that has them', () => {
+    const credit = (noteId) => {
+      const note = commentaryNotes.value.find(({ id }) => id === noteId);
+      const plugins = [createStore({ state: { settings: {} } })];
+      const wrapper = mount(OfficeNoteText, {
+        props: { note },
+        global: { plugins },
+      });
+      return wrapper.find('.note-more[open]').text();
+    };
+    expect(credit('venite')).toContain('1839');
+    expect(credit('god-of-hope')).toContain('1979');
+    expect(credit('collect-proper-24')).toContain('Hatchett');
+  });
+
   it('names the Prayer Books that have the text', () => {
     const books = (noteId) => {
       const note = commentaryNotes.value.find(({ id }) => id === noteId);
@@ -248,9 +264,7 @@ describe('commentary notes', () => {
     expect(books('collect-the-first-sunday-in-lent')).toBe(
       '1979 Prayer Book, from Bright’s Ancient Collects'
     );
-    expect(books('collect-the-third-sunday-of-epiphany')).toBe(
-      '1979 Prayer Book'
-    );
+    expect(books('collect-saint-barnabas')).toBe('1979 Prayer Book');
     expect(books('collect-the-first-sunday-of-christmas')).toBe(
       '1928 and 1979 Prayer Books, from the Gregorian Sacramentary'
     );

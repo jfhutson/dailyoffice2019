@@ -18,7 +18,7 @@
   or the office lacks them, the note goes with the one before. The references
   are all those printed beside the words in the 1839 book, checked against its
   scanned pages, with numbers written as "Ps 51:15". Texts from 1979 have
-  only the citation that book prints.
+  only the citation that book prints, or those of the work in `references`.
 
   With `adapted`, the office has the parts in another order or leaves some out:
   a part that it lacks has no note, and stands only in the whole text.
