@@ -179,7 +179,11 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1928', work: 'bcp1928' }],
     origin: [
       {
-        ai: 'The American Prayer Book added this sentence in 1928. It is for the morning of Thanksgiving Day, as a call to give God the first share of the harvest.',
+        ai: 'This sentence is older in the American Prayer Book than its place here. It opened the separate Thanksgiving Day service that the book had from 1789, and moved to Morning Prayer in 1928, when that service was dropped. It calls us to give God the first share of the harvest.',
+        credits: [
+          { work: 'hatchett', leaf: 114 },
+          { work: 'shepherd', leaf: 122 },
+        ],
       },
     ],
   },
@@ -214,6 +218,7 @@ export const COMMENTARY_NOTES = [
     origin: [
       {
         ai: 'The American Prayer Book added this sentence in 1979. This app uses it in Lent, and on the ember and rogation days of prayer and fasting. In it Jesus asks his followers to deny themselves.',
+        credits: [{ work: 'hatchett', leaf: 114 }],
       },
     ],
   },
@@ -313,7 +318,8 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        ai: 'The American Prayer Book added this sentence in 1928. It is for the morning of Pentecost. In it Jesus promises the Holy Spirit.',
+        ai: 'The American Prayer Book has used this sentence on the morning of Pentecost since 1928, when it took the place of Psalm 46:4. In it Jesus promises the Holy Spirit.',
+        credits: [{ work: 'hatchett', leaf: 114 }],
       },
     ],
   },
@@ -482,7 +488,11 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        ai: 'The American Prayer Book added this sentence in 1928. This app uses it on ordinary Friday mornings. It says that the high and holy God also lives with the humble and the sorry.',
+        ai: 'The American Prayer Book added this sentence in 1928, for any time of year. Massey Shepherd thought it fitting for seasons of repentance, and this app uses it on ordinary Friday mornings. It says that the high and holy God also lives with the humble and the sorry.',
+        credits: [
+          { work: 'hatchett', leaf: 114 },
+          { work: 'shepherd', leaf: 122 },
+        ],
       },
     ],
   },
@@ -516,7 +526,11 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1928', work: 'bcp1928' }],
     origin: [
       {
-        ai: 'The American Prayer Book added this sentence in 1928. It is for the evening of Thanksgiving Day. It praises God, whose wisdom made the earth and gives it water.',
+        ai: 'This was the second opening sentence of the separate Thanksgiving Day service that the American Prayer Book had from 1789. In 1928 it moved to Morning Prayer; this app uses it on the evening of the day. It praises God, whose wisdom made the earth and gives it water.',
+        credits: [
+          { work: 'hatchett', leaf: 114 },
+          { work: 'shepherd', leaf: 122 },
+        ],
       },
     ],
   },
@@ -697,6 +711,7 @@ export const COMMENTARY_NOTES = [
     origin: [
       {
         ai: 'The American Prayer Book added this sentence in 1979. This app uses it on ordinary Monday and Saturday evenings. It suits the time when the light fades.',
+        credits: [{ work: 'hatchett', leaf: 114 }],
       },
     ],
   },
@@ -772,6 +787,7 @@ export const COMMENTARY_NOTES = [
     origin: [
       {
         ai: 'The American Prayer Book added this sentence in 1979. This app uses it on ordinary Friday evenings. It speaks of trust in God through the night.',
+        credits: [{ work: 'hatchett', leaf: 114 }],
       },
     ],
   },
@@ -941,8 +957,12 @@ export const COMMENTARY_NOTES = [
     opens: ['let us humbly confess our sins'],
     origin: [
       {
-        ai: 'This one sentence is a short form of the exhortation. Since 1892 the American Prayer Book has allowed it in place of the longer one.',
-        credits: [{ work: 'bcp1892' }],
+        ai: 'This one sentence is a short form of the exhortation. The American Prayer Book first allowed it in place of the longer one in 1892, to spare people from hearing the same long text too often. In 1928 it was allowed more widely.',
+        credits: [
+          { work: 'bcp1892' },
+          { work: 'hatchett', leaf: 116 },
+          { work: 'shepherd', leaf: 160 },
+        ],
       },
     ],
   },
@@ -2312,7 +2332,8 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        ai: 'This is the song of Moses and the people of Israel after God brought them through the Red Sea. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is the song of Moses and the people of Israel after God brought them through the Red Sea. Christians have long sung it on the night before Easter, after the story of that crossing is read. It has been a canticle in the American Prayer Book since 1979, in a translation by Charles Guilbert.',
+        credits: [{ work: 'hatchett', leaf: 134 }],
       },
     ],
   },
@@ -2326,7 +2347,8 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        ai: 'This is a song of thanksgiving from the prophet Isaiah. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This song joins parts of two songs of thanksgiving in Isaiah 12, about coming home from exile. Monks and clergy of the Roman church sang it early on Mondays. It has been a canticle in the American Prayer Book since 1979, in a translation by Charles Guilbert.',
+        credits: [{ work: 'hatchett', leaf: 134 }],
       },
     ],
     units: ['US1979.rite-two.canticle-ecce-deus'],
@@ -2338,7 +2360,8 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        ai: 'This is the prophet Isaiah’s call to turn back to God. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is the prophet Isaiah’s call to turn back to God. The chapter it comes from is one of the old readings for the night before Easter. It has been a canticle in the American Prayer Book since 1979, in a translation by Charles Guilbert.',
+        credits: [{ work: 'hatchett', leaf: 134 }],
       },
     ],
   },
@@ -2353,7 +2376,8 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        ai: 'This is the prophet Isaiah’s vision of God’s light rising on Jerusalem. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'These verses from Isaiah 60 picture God’s light rising on a rebuilt Jerusalem. The vision of the heavenly city in Revelation 21 draws on the same chapter. The old church of Spain sang them at Epiphany, and the American Prayer Book has had them as a canticle since 1979.',
+        credits: [{ work: 'hatchett', leaf: 135 }],
       },
     ],
   },
@@ -2364,7 +2388,8 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        ai: 'This is from the Prayer of Manasseh, a book of the Apocrypha. It is a prayer of repentance in the name of Manasseh, a wicked king of Judah who turned to God (2 Chronicles 33). The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is from the Prayer of Manasseh, a book of the Apocrypha. It is a prayer of repentance in the name of Manasseh, a wicked king of Judah who turned to God (2 Chronicles 33). Eastern Christians say it at night in Lent, and in 1979 the American Prayer Book became the first Prayer Book with it as a canticle.',
+        credits: [{ work: 'hatchett', leaf: 135 }],
       },
     ],
     units: ['US1979.rite-two.canticle-kyrie-pantokrator'],
@@ -2379,7 +2404,11 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        ai: 'These are songs that Saint John heard around the throne of God, in the book of Revelation. The American Prayer Book of 1979 made them a canticle of the daily office.',
+        ai: 'These are songs that Saint John heard around the throne of God, in Revelation 4 and 5. Christians may already have been singing them when he wrote, much as crowds hailed a new king. They have been a canticle in the American Prayer Book since 1979.',
+        credits: [
+          { work: 'hatchett', leaf: 135 },
+          { work: 'hatchett', leaf: 136 },
+        ],
       },
     ],
   },
@@ -2390,7 +2419,8 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        ai: 'This is the song of those who have overcome the beast, in the book of Revelation. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is the song of those who have overcome the beast, in Revelation 15. It is made of phrases from the Old Testament, and recalls the song of Moses at the Red Sea. It may be an early Christian hymn. It has been a canticle in the American Prayer Book since 1979.',
+        credits: [{ work: 'hatchett', leaf: 136 }],
       },
     ],
   },
@@ -3005,7 +3035,8 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        ai: 'This prayer for Sundays was new to the American Prayer Book of 1979.',
+        ai: 'Charles Price, an American priest, wrote this prayer for Sundays for the Prayer Book of 1979.',
+        credits: [{ work: 'hatchett', leaf: 584 }],
       },
     ],
   },
@@ -4397,7 +4428,8 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        ai: 'This is Saint Paul’s prayer for the Christians of Rome. The American Prayer Book of 1979 added it as a closing sentence.',
+        ai: 'This is Saint Paul’s prayer for the Christians of Rome. The American Prayer Book of 1979 added it as another choice beside the Grace, which had long been the only ending.',
+        credits: [{ work: 'hatchett', leaf: 147 }],
       },
     ],
     units: ['US1979.rite-two.do-may-the-god-of-hope'],
@@ -4409,7 +4441,8 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        ai: 'This is Saint Paul’s song of praise in the middle of his letter to the Ephesians. The American Prayer Book of 1979 added it as a closing sentence.',
+        ai: 'This is Saint Paul’s song of praise in the middle of his letter to the Ephesians. The American Prayer Book of 1979 added it as another choice beside the Grace, which had long been the only ending.',
+        credits: [{ work: 'hatchett', leaf: 147 }],
       },
     ],
     units: ['US1979.rite-two.do-glory-to-god-whose-power'],

@@ -5151,7 +5151,11 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1928', work: 'bcp1928propers' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect goes back to the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass. In medieval England it was said on the Monday of Holy Week. The American Prayer Book took it up in 1928 for the Wednesday, and in 1979 moved it to the blessing of the palms.',
+        credits: [
+          { work: 'hatchett', leaf: 241 },
+          { work: 'shepherd', leaf: 444 },
+        ],
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 104 },
@@ -5189,7 +5193,8 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass. In Rome it was said at the midnight Mass of Christmas. Its picture of light in the night suits a feast kept in the darkest days of the year. No Prayer Book had it before the American one of 1979.',
+        credits: [{ work: 'hatchett', leaf: 183 }],
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 66 },
@@ -5212,7 +5217,11 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. There it belongs to the Mass at dawn on Christmas Day. The American Prayer Book added it in 1928, shortened from a translation that Atwell Baylay published in 1913.',
+        credits: [
+          { work: 'hatchett', leaf: 184 },
+          { work: 'shepherd', leaf: 362 },
+        ],
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 67 },
@@ -5821,8 +5830,8 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect comes from the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
-        credits: [{ work: 'leonine' }],
+        ai: 'This collect comes from the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s. It was a prayer for Ascension Day, from the unsettled years when foreign peoples were invading Italy. William Bright’s translation of 1862 came into the American Prayer Book in 1979.',
+        credits: [{ work: 'leonine' }, { work: 'hatchett', leaf: 207 }],
       },
     ],
     original: { work: 'leonine', leaf: 43, label: 'Latin text' },
