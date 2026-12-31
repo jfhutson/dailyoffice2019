@@ -58,6 +58,14 @@ export const WORKS = {
     name: 'The Book of Common Prayer, 1892',
     url: 'http://justus.anglican.org/resources/bcp/1892/MP_1892.htm',
   },
+  bcp1892changes: {
+    name: 'The Book of Common Prayer, 1892: Alterations and Additions',
+    url: 'http://justus.anglican.org/resources/bcp/1892/alterations_additions1.htm',
+  },
+  thanksgiving1789: {
+    name: 'A Form of Prayer and Thanksgiving, in The Book of Common Prayer, 1789',
+    url: 'http://justus.anglican.org/resources/bcp/1789/Prayer&Thanksgiving_1789.htm',
+  },
   bcp1928propers: {
     name: 'The Book of Common Prayer, 1928',
     url: 'http://justus.anglican.org/resources/bcp/1928/Propers.pdf',

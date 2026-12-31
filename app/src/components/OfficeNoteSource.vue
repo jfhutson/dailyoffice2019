@@ -22,15 +22,7 @@
       <template v-if="part.quote"
         >“{{ part.quote }}” <OfficeNoteWork :work="part.work" :leaf="part.leaf"
       /></template>
-      <template v-else>
-        <OfficeNoteAi :text="part.ai" :quotes="part.quotes" />
-        <OfficeNoteWork
-          v-for="({ work, leaf }, credit) in part.credits"
-          :key="credit"
-          :work="work"
-          :leaf="leaf"
-        />
-      </template>
+      <OfficeNoteAi v-else :text="part.ai" :quotes="part.quotes" />
     </div>
     <div v-if="note.original">
       <a

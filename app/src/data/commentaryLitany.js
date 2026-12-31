@@ -12,8 +12,13 @@ export const LITANY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'Thomas Cranmer made this in 1544, as the first service in English that was authorized for public use. He worked from the Latin litany that was used in Lent and in processions, from the litany that Martin Luther published in 1529, and from prayers of the Greek church.',
+        ai: 'Thomas Cranmer prepared this in 1544, for processions. He had before him the Latin litany used in Lent, on the Rogation Days and for the dying, and the litany that Luther published in 1529. He seems also to have used a litany of the Eastern church.',
         quotes: [
+          {
+            text: 'in preparing the Litany for the Processions in 1544 Cranmer was not content to produce a hasty or ill-considered piece of work.',
+            work: 'procter',
+            leaf: 440,
+          },
           {
             text: 'he had before him not merely the current Latin Litany as used through Lent or on the Rogation Days with the different form prescribed for the dying, but also the form of Litany put out by Luther in 1529 … There are also signs that he turned to Eastern sources and used the Deacon’s Litany in the Liturgy of S. Chrysostom.',
             work: 'procter',
