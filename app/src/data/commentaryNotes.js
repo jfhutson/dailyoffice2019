@@ -26,8 +26,8 @@
   `source` is what the books say of where the text comes from, and `original`
   the page that has it in its first language, which is linked, not copied.
   `translation` is that text in English, from an old book of its own. `from`
-  names the old book of prayers that a collect new to the later Prayer Books
-  was taken from.
+  names the old book, or the passage of Scripture, that a text new to the later
+  Prayer Books was taken from.
   `leaf` is the page of a book's scan.
 */
 export const COMMENTARY_NOTES = [
@@ -2288,6 +2288,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Exodus 15',
   },
   {
     id: 'ecce-deus',
@@ -2308,6 +2309,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Isaiah 12',
   },
   {
     id: 'quaerite-dominum',
@@ -2325,6 +2327,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Isaiah 55',
   },
   {
     id: 'surge-illuminare',
@@ -2346,6 +2349,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Isaiah 60',
   },
   {
     id: 'kyrie-pantokrator',
@@ -2363,6 +2367,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'the Prayer of Manasseh',
   },
   {
     id: 'dignus-es',
@@ -2383,6 +2388,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Revelation 4 and 5',
   },
   {
     id: 'magna-et-mirabilia',
@@ -2400,6 +2406,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Revelation 15',
   },
   {
     id: 'benedictus-es',
@@ -2820,6 +2827,10 @@ export const COMMENTARY_NOTES = [
         leaf: 421,
         text: 'The Versicles seem to have been taken not directly from the suffrages of the Breviary … but rather from the following similar selection which was used in the form of ‘Bidding the Bedes’',
       },
+      {
+        work: 'hatchett',
+        text: 'The ultimate source is Pss. 85:7; 20:9; 132:9; 28:11; 122:7 (as modified in the Primer of Henry VIII); and 51:11a and 12b.',
+      },
     ],
     original: {
       work: 'procter',
@@ -3078,13 +3089,13 @@ export const COMMENTARY_NOTES = [
     ],
     source: [
       {
+        work: 'hatchett',
+        text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis (1882) … The 1928 revision adopted it for use as the collect for Monday in Holy Week, which previously had no proper collect. … The preamble is from the exhortation contained in the office for the visitation of the sick in Prayer Books before the 1928 revision. The source of this portion was Hermann’s Consultation.',
+      },
+      {
         work: 'bcp1662',
         leaf: 266,
         text: 'he himself went not up to joy, but first he suffered pain; he entered not into his glory before he was crucified. So truly our way to eternal joy is to suffer here with Christ',
-      },
-      {
-        work: 'chorley8',
-        text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
       },
     ],
   },
@@ -3099,8 +3110,16 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Almighty God, who after the creation of the world rested from all your works and sanctified a day of rest for all your creatures: Grant that we, putting away all earthly anxieties, may be duly prepared for the service of your sanctuary, and that our rest here upon earth may be a preparation for the eternal rest promised to your people in heaven; through Jesus Christ our Lord. Amen.',
+            'Gen 2:2-3; Matt 6:24-34; Luke 12:22-32; Heb 4',
           ],
         ],
+        references: 'hatchett',
+      },
+    ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The author of this new collect was Edward Benson, archbishop of Canterbury (1882–1896). The word “rest” replaces “Sabbath” of the original. Scriptural allusions include Gen. 2:2–3; Mt. 6:24–34; Lk. 12:22–32; Heb. 4; and Rev. 14:23.',
       },
     ],
   },
@@ -3580,6 +3599,10 @@ export const COMMENTARY_NOTES = [
         leaf: 266,
         text: 'The first portion of it appears to be borrowed from the following opening of a Thanksgiving composed by Queen Elizabeth after one of her progresses',
       },
+      {
+        work: 'hatchett',
+        text: 'The benefits of His redemption are described as the means of grace and the hope of glory. Scriptural allusions include Col. 1:27, Ps. 51:15, and Lk. 1:75.',
+      },
     ],
   },
   {
@@ -3634,6 +3657,10 @@ export const COMMENTARY_NOTES = [
         leaf: 427,
         text: 'The Prayer of St. Chrysostom is found in the Liturgies of S. Basil and S. Chrysostom',
       },
+      {
+        work: 'hatchett',
+        text: 'This prayer is in the entrance rite of the late medieval manuscripts of the liturgies of Saint John Chrysostom and Saint Basil, but is not in the earliest manuscripts. The title was first given in the Prayer Book of 1662, following the lead of the Scottish Book of 1637.',
+      },
     ],
   },
   {
@@ -3645,6 +3672,12 @@ export const COMMENTARY_NOTES = [
         label: '1979 text',
         work: 'bcp1979evening',
         parts: [['Let us bless the Lord. Thanks be to God.', '']],
+      },
+    ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The use of Benedicamus Domino, “Let us bless the Lord,” with the response “Thanks be to God,” has been a customary way to conclude services for many centuries. It was probably the common form for dismissal in the Gallican rite, corresponding to “Ite, missa est” in the Roman rite.',
       },
     ],
   },
@@ -3689,6 +3722,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Romans 15',
   },
   {
     id: 'glory-to-god-whose-power',
@@ -3706,5 +3740,6 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Ephesians 3',
   },
 ];
