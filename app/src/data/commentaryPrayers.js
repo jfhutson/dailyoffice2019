@@ -2503,6 +2503,13 @@ export const PRAYER_NOTES = [
       'o god our heavenly father you manifested',
       'o god our heavenly father who didst manifest',
     ],
+    source: [
+      {
+        work: 'worcester',
+        leaf: 91,
+        text: 'The following Collect is authorized by the Upper House of Convocation, and may be used at any time before the Prayer for All Sorts and Conditions of Men.',
+      },
+    ],
     texts: [
       {
         label: 'English 1928 text',

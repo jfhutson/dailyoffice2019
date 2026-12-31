@@ -171,6 +171,11 @@ export const WORKS = {
     url: 'https://archive.org/details/canadianrevision00armiuoft',
     author: 'Armitage',
   },
+  worcester: {
+    name: 'Special Forms of Service Sanctioned for Use in the Diocese of Worcester, preface dated 1903',
+    url: 'https://archive.org/details/specialformsofse00unknuoft',
+    author: 'Diocese of Worcester',
+  },
   english1928: {
     name: 'The Book of Common Prayer with the Additions and Deviations Proposed in 1928',
     url: 'https://archive.org/details/bookofcommonpray00chur_20',
