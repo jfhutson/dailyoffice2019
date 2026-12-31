@@ -250,6 +250,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-10-for-the-selection-of-a-bishop-or-other-minister',
     title: 'For the Selection of a Bishop or Other Minister',
     opens: ['almighty god giver of every'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This prayer, new to the 1979 Book, is based upon one in the English revision of 1928.',
+      },
+    ],
     texts: [
       {
         label: '1979 text',
@@ -1360,6 +1366,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-60-for-prisoners',
     title: 'For Prisoners',
     opens: ['o god you forgive when', 'o god who sparest when'],
+    source: [
+      {
+        work: 'shepherd',
+        text: 'The American Prayer Book from 1789 to 1928 had ‘A Form of Prayer for the Visitation of Prisoners,’ from which this prayer derives.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -1728,6 +1740,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-83-in-the-morning',
     title: 'In the Morning',
     opens: ['almighty god you alone gave', 'almighty god who alone gavest'],
+    source: [
+      {
+        work: 'shepherd',
+        text: 'The second prayer (slightly revised) is by the Rev. Dr. Rowland Williams (1817–70), a distinguished theologian and Biblical scholar of the Church of England. It appeared in a collection of his devotions published by his widow two years after his death, and entitled Psalms and Litanies, Counsels and Collects, for Devout Persons. This prayer is an expanded paraphrase of the Collect for the Fourth Sunday after Trinity.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
@@ -2147,6 +2165,12 @@ export const PRAYER_NOTES = [
     id: 'prayer-119-for-the-harvest',
     title: 'For the Harvest',
     opens: ['most gracious god by whose'],
+    source: [
+      {
+        work: 'shepherd',
+        text: 'This prayer comes from ‘A Form of Prayer and Thanksgiving,’ which was printed as a separate Office in the American Book until the 1928 revision. Its content was shortened and revised in 1892.',
+      },
+    ],
     texts: [
       {
         label: '1928 text',
