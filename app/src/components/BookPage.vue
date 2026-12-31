@@ -1,5 +1,5 @@
 <template>
-  <div class="book-page">
+  <div :class="inline ? 'book-page-line' : 'book-page'">
     <a
       :href="bookPageUrl(page)"
       target="_blank"
@@ -15,11 +15,13 @@
 import { bookPageUrl } from '@/helpers/bookPages';
 
 /*
-  The page of the printed book where a heading's text stands, set small at the
-  right of the heading (.book-page in styles/book.css). It opens that page of the official PDF.
+  The page of the printed book where a text stands, set small: at the right of
+  its heading, or `inline` on a line of its own (styles/book.css). It opens that
+  page of the official PDF.
 */
 defineProps({
   page: { type: Number, required: true },
   heading: { type: String, required: true },
+  inline: { type: Boolean, default: false },
 });
 </script>

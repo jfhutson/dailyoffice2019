@@ -1,8 +1,13 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
+import Collect from '../../src/components/Collect.vue';
 import OfficeHeading from '../../src/components/OfficeHeading.vue';
 import OfficeLines from '../../src/components/OfficeLines.vue';
-import { bookPageUrl, withBookPages } from '../../src/helpers/bookPages';
+import {
+  bookPageUrl,
+  occasionalPrayerPage,
+  withBookPages,
+} from '../../src/helpers/bookPages';
 
 const line = (line_type, content) => ({ line_type, content });
 
@@ -109,9 +114,53 @@ describe('pages of the printed book', () => {
   });
 
   it('finds an occasional prayer the reader has added', () => {
+    const prayer = line(
+      'leader',
+      'O God of peace, who hast taught us that in returning and rest we shall be saved'
+    );
+    expect(page('morning_prayer', 'For Quiet Confidence', prayer)).toBe(670);
+    const [compline] = withBookPages(
+      [
+        {
+          name: 'Prayers',
+          lines: [
+            line('heading', 'The Prayers'),
+            line('subheading', 'For Quiet Confidence'),
+            prayer,
+            line('subheading', 'A Collect for Evening'),
+            prayer,
+          ],
+        },
+      ],
+      'compline'
+    );
+    expect(compline.lines.map((l) => l.book_page)).toEqual([
+      62,
+      670,
+      ...Array(3).fill(undefined),
+    ]);
+  });
+
+  it('tells apart occasional prayers with one title', () => {
+    const title = 'For the Mission of the Church';
+    const find = (text) => page('morning_prayer', title, line('leader', text));
+    expect(find('O God, you have made of one blood all the peoples')).toBe(650);
     expect(
-      page('morning_prayer', 'For the Unity of All Christian People')
-    ).toBe(646);
+      find('O God, our heavenly Father, you manifested your love by sending')
+    ).toBe(651);
+    // From another book
+    expect(find('Something else altogether is asked for here')).toBeUndefined();
+  });
+
+  it('keeps a collect of the day that is an occasional prayer too', () => {
+    const text =
+      'Blessed Lord, who caused all Holy Scriptures to be written for our learning';
+    expect(
+      page('morning_prayer', 'Collect of the Day', line('leader', text))
+    ).toBe(598);
+    expect(
+      occasionalPrayerPage('Before the Reading of Scripture', `<p>${text}</p>`)
+    ).toBe(676);
   });
 
   it('leaves a text that is not in the book without a page', () => {
@@ -151,11 +200,12 @@ describe('pages of the printed book', () => {
 describe('the link beside a heading', () => {
   it('opens the page of the PDF, which counts ten more', () => {
     expect(bookPageUrl(11)).toMatch(/\.pdf#page=21$/);
-    const modules = withBookPages(
-      [{ name: 'Invitatory', lines: [line('heading', 'Venite')] }],
-      'morning_prayer'
-    );
-    const link = mount(OfficeLines, { props: { modules } }).get('a');
+    const modules = [
+      { name: 'Invitatory', lines: [line('heading', 'Venite')] },
+    ];
+    const link = mount(OfficeLines, {
+      props: { modules, bookPagesOf: 'morning_prayer' },
+    }).get('a');
     expect(link.attributes('href')).toBe(bookPageUrl(14));
     expect(link.text()).toMatch(/^p\.\s14$/);
     expect(link.attributes('aria-label')).toBe(
@@ -168,6 +218,27 @@ describe('the link beside a heading', () => {
       props: { line: { ...line('heading', 'Venite'), book_page: 14 } },
     });
     expect(wrapper.get('h2').text()).toBe('Venite');
+  });
+
+  it('stands under an occasional prayer on the Collects page', () => {
+    const collect = {
+      uuid: '1',
+      number: 24,
+      title: 'For Rain',
+      text: '<p>O God, our heavenly Father, by your Son Jesus Christ you have promised</p>',
+    };
+    const links = (props) =>
+      mount(Collect, {
+        props: { collect: { ...collect, ...props }, open: true },
+        global: {
+          stubs: {
+            UiDisclosure: { template: '<div><slot /></div>' },
+            UiCheckbox: true,
+          },
+        },
+      }).findAll('.book-page-line a');
+    expect(links({})[0].attributes('href')).toBe(bookPageUrl(653));
+    expect(links({ text: '<p>From another book</p>' })).toHaveLength(0);
   });
 
   it('is absent without a page', () => {

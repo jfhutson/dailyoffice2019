@@ -75,7 +75,7 @@
         </aside>
         <!-- The office text, set like the printed book -->
         <div id="main" class="book">
-          <OfficeLines :modules="pagedModules || []" />
+          <OfficeLines :modules="modules || []" :book-pages-of="bookPagesOf" />
         </div>
         <div class="office-body__margin" aria-hidden="true" />
       </div>
@@ -101,7 +101,7 @@
     :subtitle="longDate"
     :feast="feastHtml"
   >
-    <OfficeLines :modules="pagedModules" />
+    <OfficeLines :modules="modules" :book-pages-of="bookPagesOf" />
   </BookReader>
 
   <AudioPlayer
@@ -163,7 +163,6 @@ import AudioPlayer from '@/components/AudioPlayer.vue';
 import AudioPlayerMessage from '@/components/AudoPlayerMessage.vue';
 import OfficeContinue from '@/components/OfficeContinue.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
-import { withBookPages } from '@/helpers/bookPages';
 import { discoveryState } from '@/helpers/discovery';
 import DisplayDiscoveryCard from '@/components/DisplayDiscoveryCard.vue';
 import OfficeContents from '@/components/OfficeContents.vue';
@@ -244,12 +243,11 @@ export default {
     audioEnabled() {
       return displayState.audioEnabled;
     },
-    // The text as it is shown, with the book's page beside each heading.
-    pagedModules() {
-      return withBookPages(
-        this.modules,
-        this.serviceType === 'family' ? `family_${this.office}` : this.office
-      );
+    // The office whose pages of the printed book are shown (OfficeLines.vue).
+    bookPagesOf() {
+      return this.serviceType === 'family'
+        ? `family_${this.office}`
+        : this.office;
     },
     officeTitle() {
       const daily = {

@@ -74,7 +74,11 @@
   break-after: avoid;
 }
 
-:is(#main, .book) .book-page a {
+:is(#main, .book) .book-page-line {
+  text-align: right;
+}
+
+:is(#main, .book) :is(.book-page, .book-page-line) a {
   position: relative;
   font-size: 0.8em;
   color: var(--ink-faint);
@@ -82,14 +86,14 @@
 }
 
 /* A larger target for a finger */
-:is(#main, .book) .book-page a::before {
+:is(#main, .book) :is(.book-page, .book-page-line) a::before {
   content: '';
   position: absolute;
   inset: -0.7em -0.4em;
 }
 
-:is(#main, .book) .book-page a:hover,
-:is(#main, .book) .book-page a:focus-visible {
+:is(#main, .book) :is(.book-page, .book-page-line) a:hover,
+:is(#main, .book) :is(.book-page, .book-page-line) a:focus-visible {
   color: var(--accent);
   text-decoration: underline;
 }
@@ -104,6 +108,30 @@
   :is(#main, .book) .book-page + h2 {
     padding-right: 2.6em;
     padding-left: 2.6em;
+  }
+
+  :is(#main, .book) .book-page:has(+ h4) {
+    top: 0.7rem;
+  }
+
+  /* On a wide screen it stands out in the margin, away from the text, as far
+     as there is room. (The book view has pages of its own.) */
+  #main .book-page {
+    right: calc(
+      -1 *
+        clamp(
+          0px,
+          (100vw - var(--measure)) / 2 + var(--main-content-gutter) - 1.5rem,
+          6.5rem
+        )
+    );
+  }
+}
+
+/* A subheading's stands closer to it. */
+@media (max-width: 639.98px) {
+  :is(#main, .book) .book-page:has(+ h4) {
+    top: -1.05em;
   }
 }
 

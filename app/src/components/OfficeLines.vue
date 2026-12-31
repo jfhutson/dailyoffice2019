@@ -1,5 +1,5 @@
 <template>
-  <div v-for="module in modules" :key="module.name">
+  <div v-for="module in shownModules" :key="module.name">
     <div
       v-for="(line, index) in module.lines.filter(
         (l) => l.line_type !== 'speaker'
@@ -36,6 +36,7 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import OfficeCitation from '@/components/OfficeCitation.vue';
 import OfficeCongregation from '@/components/OfficeCongregation.vue';
 import OfficeCongregationDialogue from '@/components/OfficeCongregationDialogue.vue';
@@ -46,12 +47,21 @@ import OfficeLeaderDialogue from '@/components/OfficeLeaderDialogue.vue';
 import OfficeRubric from '@/components/OfficeRubric.vue';
 import OfficeSpacer from '@/components/OfficeSpacer.vue';
 import OfficeSubheading from '@/components/OfficeSubheading.vue';
+import { withBookPages } from '@/helpers/bookPages';
 
 /*
   The lines of an office, drawn with the book styles. Used by the office
   page and by the book reader.
 */
-defineProps({
+const props = defineProps({
   modules: { type: Array, default: () => [] },
+  // The office, as withBookPages names it, to show the printed book's pages.
+  bookPagesOf: { type: String, default: null },
 });
+
+const shownModules = computed(() =>
+  props.bookPagesOf
+    ? withBookPages(props.modules, props.bookPagesOf)
+    : props.modules
+);
 </script>

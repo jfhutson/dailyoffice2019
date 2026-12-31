@@ -19,6 +19,12 @@
       <div class="book collect__text">
         <div v-html="traditional ? collect.traditional_text : collect.text" />
         <h5 v-if="collect.attribution">{{ collect.attribution }}</h5>
+        <BookPage
+          v-if="bookPage"
+          :page="bookPage"
+          :heading="collect.title"
+          inline
+        />
       </div>
 
       <fieldset class="collect__offices">
@@ -42,6 +48,8 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue';
+import BookPage from '@/components/BookPage.vue';
+import { occasionalPrayerPage } from '@/helpers/bookPages';
 import { DynamicStorage } from '@/helpers/storage';
 import { toast } from '@/ui/feedback';
 import { requestSync } from '@/offline';
@@ -86,6 +94,11 @@ function onToggle(value) {
   isOpen.value = value;
   emit('update:open', value);
 }
+
+// Where an occasional prayer stands in the printed Prayer Book
+const bookPage = computed(() =>
+  occasionalPrayerPage(props.collect.title, props.collect.text)
+);
 
 const checkList = ref(officesFor(props.extraCollects));
 
