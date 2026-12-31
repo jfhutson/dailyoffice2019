@@ -4614,11 +4614,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, whose Son Jesus is the good shepherd of your people: Grant that when we hear his voice we may know him who calls us each by name, and follow where he leads; who, with you and the Holy Spirit, lives and reigns, one God, for ever and ever. Amen.',
+            'John 10; Ezek 34',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., draws out several aspects of the theme which runs through many of the lections for this day, especially John 10 and Ezekiel 34.',
+      },
+    ],
   },
   {
     id: 'collect-day-of-pentecost-whitsunday-i',
@@ -4713,6 +4721,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a somewhat free translation by Capt. Howard E. Galley of the collect of the Feast of Christ the King in the Roman Missal. Christ is portrayed as the king who frees those who are bound and unites under His gracious rule all who are divided.',
+      },
+    ],
+    from: 'the Roman Missal',
   },
   {
     id: 'collect-confession-of-saint-peter',
@@ -5031,6 +5046,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second collect, “For the choice of fit persons for the ministry,” drafted by the Rev. Dr. H. Boone Porter, took as its inspiration a prayer from Bishop John Cosin’s Collection of Private Devotions (1627) which had been included in the 1662 Book as one of two prayers to be said daily during the ember weeks',
+      },
+    ],
   },
   {
     id: 'collect-rogation-day-i',
