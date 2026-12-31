@@ -266,6 +266,7 @@ import { withLiveReadingSources } from '@/helpers/liveSourcesFallback';
 import { serviceSource } from '@/helpers/readingSources';
 import { withReadingsKept } from '@/helpers/feastChoiceFallback';
 import { withReadingsLectionary } from '@/helpers/readingsLectionaryFallback';
+import { withMiddayService } from '@/helpers/middayServiceFallback';
 import { withSaintAtMorningPrayer } from '@/helpers/saintAtMorningPrayerFallback';
 import DayLine from '@/components/DayLine.vue';
 import PrayModeSwitch from '@/components/PrayModeSwitch.vue';
@@ -957,6 +958,15 @@ export default {
         data.data = withSaintAtMorningPrayer(data.data, live, {
           date: this.calendarDate,
           settings,
+        });
+        // TEST SITE ONLY (helpers/middayServiceFallback.js).
+        data.data = await withMiddayService(data.data, {
+          date: this.calendarDate,
+          settings,
+          translation: this.translation,
+          psalms: this.psalmsTranslation,
+          style: this.psalmStyle,
+          apiUrl: import.meta.env.VITE_API_URL,
         });
       } catch (error) {
         this.networkError = isNetworkFailure(error);

@@ -76,7 +76,7 @@ function psalmHtml(portion, data, { psalms, style }) {
   return `<div class='psalm'><h3>${citationOf(portion)}</h3>${lines.join('')}</div>`;
 }
 
-async function psalmReading(portions, source, context) {
+export async function psalmReading(portions, source, context) {
   const plural = portions.length > 1 ? 's' : '';
   const texts = await Promise.all(
     portions.map(async (portion) =>
@@ -115,7 +115,11 @@ async function lessonFormat(passages, index, source, { translation, apiUrl }) {
   };
 }
 
-async function lessonReading({ full, abbreviated, source }, index, context) {
+export async function lessonReading(
+  { full, abbreviated, source },
+  index,
+  context
+) {
   const whole = await lessonFormat(full, index, source, context);
   const same = full.join() === abbreviated.join();
   return {
