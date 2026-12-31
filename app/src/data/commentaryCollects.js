@@ -4488,11 +4488,20 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, who by the glorious resurrection of your Son Jesus Christ destroyed death and brought life and immortality to light: Grant that we, who have been raised with him, may abide in his presence and rejoice in the hope of eternal glory; through Jesus Christ our Lord, to whom, with you and the Holy Spirit, be dominion and praise for ever and ever. Amen.',
+            '2 Tim 1:10',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a revision of a collect included in Parish Prayers. The preamble is based on 2 Timothy 1:10',
+      },
+    ],
+    from: 'Parish Prayers',
   },
   {
     id: 'collect-wednesday-of-easter-week',
@@ -4514,11 +4523,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, whose blessed Son made himself known to his disciples in the breaking of bread: Open the eyes of our faith, that we may behold him in all his redeeming work; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            'Luke 24:35',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a revised version of the collect for the Monday in Easter Week of the 1928 Book, composed by the Rev. Dr. John W. Suter, Sr. It is associated with the story of our Lord’s appearance to the disciples at Emmaus after the resurrection, when He made Himself known “in the breaking of bread” (Lk. 24:35).',
+      },
+    ],
   },
   {
     id: 'collect-saturday-of-easter-week',
@@ -4540,18 +4557,17 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'bright',
-        leaf: 80,
-        text: 'We give Thee thanks, O God the Father, Who hast delivered us from the power of darkness, and translated us into the kingdom of Thy Son; grant therefore, we pray Thee, that as by His death He has recalled us to life, He may raise us up in His love to joys eternal. … Mozarabic.',
-      },
-      {
-        work: 'procter',
-        leaf: 35,
-        text: 'though it takes various shapes in various places, Gallican in France, Ambrosian in Italy, Mozarabic in Spain, Celtic in the British Isles, it is at bottom one and the same, and probably derives directly from the earliest Use of the Western Church apart from Rome.',
+        work: 'hatchett',
+        text: 'This new collect is a revision of a Mozarabic collect in William Bright’s Ancient Collects (page 58). In the Breviarium Gothicum it is appointed for Vespers on Friday and for Matins and Vespers on Saturday and Sunday in Easter Week.',
       },
     ],
     passages: ['collects', 'three-collects'],
     from: 'the Mozarabic books of Spain',
+    translation: {
+      work: 'bright',
+      leaf: 80,
+      text: 'We give Thee thanks, O God the Father, Who hast delivered us from the power of darkness, and translated us into the kingdom of Thy Son; grant therefore, we pray Thee, that as by His death He has recalled us to life, He may raise us up in His love to joys eternal.',
+    },
   },
   {
     id: 'collect-the-second-sunday-of-easter',
@@ -4570,16 +4586,15 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'bright',
-        leaf: 239,
-        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
+        work: 'hatchett',
+        text: 'It dates to the Gregorian sacramentary (no. 423). The translation is a revision of that by William Bright in Ancient Collects (pp. 56–57).',
       },
     ],
     passages: ['gregorian', 'collects', 'three-collects'],
     translation: {
-      work: 'sarum',
-      leaf: 333,
-      text: 'Almighty everlasting God, who hast given unto us the Paschal sacrament in the covenant of the reconciliation of mankind, grant that what we profess in our minds we may practise in our lives.',
+      work: 'bright',
+      leaf: 78,
+      text: 'Almighty and everlasting God, Who hast vouchsafed the Paschal mystery in the covenant of man’s reconciliation; grant unto our souls, that what we celebrate by our profession we may imitate in our practice.',
     },
     original: {
       work: 'gregorian',
@@ -4718,6 +4733,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Gospel of the day is the obvious inspiration for this new collect. It makes plain that the rock on which the church is built is not Peter himself but the faith which he confessed. The Rev. Dr. Massey H. Shepherd, Jr. drafted the collect.',
+      },
+    ],
   },
   {
     id: 'collect-saint-joseph',
@@ -4735,6 +4756,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The reference in the preamble to the “family of thy servant David” is taken from the Canadian Prayer Book. The Rev. Dr. Massey H. Shepherd, Jr. drafted the collect for the present Book.',
+      },
+    ],
   },
   {
     id: 'collect-saint-philip-and-saint-james',
@@ -4752,6 +4779,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'A new collect, appropriate for the commemoration of these saints, has been modeled on the second collect of the Common of a Bishop in the South African Prayer Book (1954).',
+      },
+    ],
   },
   {
     id: 'collect-saint-barnabas',
@@ -4764,11 +4797,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Grant, O God, that we may follow the example of your faithful servant Barnabas, who, seeking not his own renown but the well-being of your Church, gave generously of his life and substance for the relief of the poor and the spread of the Gospel; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            'Acts 4:32-37; 9:19-30; 13:1-3',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'A new collect with specific reference to events in the life of the apostle was drafted by the Rev. Dr. Massey H. Shepherd, Jr. Allusions to the Scriptures include Acts 4:32–37; 9:19–30; and 13:1–3.',
+      },
+    ],
   },
   {
     id: 'collect-saint-peter-and-saint-paul',
@@ -4781,11 +4822,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, whose blessed apostles Peter and Paul glorified you by their martyrdom: Grant that your Church, instructed by their teaching and example, and knit together in unity by your Spirit, may ever stand firm upon the one foundation, which is Jesus Christ our Lord; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            '1 Cor 3:11',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., commemorates the martyrdom of both Peter and Paul. … The petition alludes to 1 Cor. 3:11.',
+      },
+    ],
   },
   {
     id: 'collect-saint-mary-magdalene',
@@ -4806,6 +4855,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The present collect is based on that of the English revision of 1928',
+      },
+    ],
+    from: 'the English revision of 1928',
   },
   {
     id: 'collect-saint-james',
@@ -4818,11 +4874,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O gracious God, we remember before you today your servant and apostle James, first among the Twelve to suffer martyrdom for the Name of Jesus Christ; and we pray that you will pour out upon the leaders of your Church that spirit of self-denying service by which alone they may have true authority among your people; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+            'Acts 11:27-12:3; Matt 20:20-28',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. Charles M. Guilbert drafted this collect … on two other incidents in his life, narrated in the Epistle and Gospel for the day (Acts 11:27–12:3 and Mt. 20:20–28).',
+      },
+    ],
   },
   {
     id: 'collect-the-transfiguration',
@@ -4850,8 +4914,8 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'chorley6',
-        text: 'One Feast was added to the Calendar: “The Feast of the Transfiguration of Christ,” the Collect for which read: O God, who on the mount didst reveal to chosen witnesses thine only-begotten Son',
+        work: 'hatchett',
+        text: 'This is a slightly revised version of the collect the Rev. Dr. William Reed Huntington wrote for the day, based on the Lukan story of the transfiguration. It was first included in the 1892 Prayer Book.',
       },
     ],
     passages: ['collects', 'three-collects'],
@@ -4872,6 +4936,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This feast is new to the American Prayer Book and the collect is a revised form of that provided in the South African Prayer Book',
+      },
+    ],
+    from: 'the South African Prayer Book',
   },
   {
     id: 'collect-holy-cross-day',
@@ -4884,11 +4955,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, whose Son our Savior Jesus Christ was lifted high upon the cross that he might draw the whole world to himself: Mercifully grant that we, who glory in the mystery of our redemption, may have grace to take up our cross and follow him; who lives and reigns with you and the Holy Spirit, one God, in glory everlasting. Amen.',
+            'John 3:14-15; Gal 6:14; Matt 16:24',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. Massey H. Shepherd, Jr. drafted this new collect. Scriptural allusions include John 3:14–15, Galatians 6:14, and Matthew 16:24.',
+      },
+    ],
   },
   {
     id: 'collect-saint-james-of-jerusalem',
@@ -4906,6 +4985,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This feast day, new to this Prayer Book, has a collect drafted by the Rev. Dr. Massey H. Shepherd, Jr. The petition calls to our minds the ministry of reconciliation performed by James in his position as head of the church in Jerusalem as he labored to reconcile Jewish and Gentile Christians in one body.',
+      },
+    ],
   },
   {
     id: 'collect-saint-simon-and-saint-jude',
@@ -4923,6 +5008,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The characteristic of zeal associated with Simon provides the keynote for the collect drafted by the Rev. Dr. Massey H. Shepherd, Jr.',
+      },
+    ],
   },
   {
     id: 'collect-ember-day-ii',
@@ -4957,6 +5048,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The collect “For fruitful seasons” is a revised and amplified version of the collect for the rogation days included in the 1928 revision. It seems to have been influenced by a prayer “For the Fruits of the Earth” written by Bishop John Cosin and first printed in his Collection of Private Devotions (1627). The revision uses phrases from a prayer by E. W. Benson.',
+      },
+    ],
   },
   {
     id: 'collect-rogation-day-ii',
@@ -4974,6 +5071,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second collect, “For commerce and industry,” is modeled after the occasional prayer “For Industry” in the Canadian Prayer Book.',
+      },
+    ],
   },
   {
     id: 'collect-independence-day',
@@ -5001,8 +5104,8 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'chorley8',
-        text: 'In the new Book there is provided a Collect, Epistle and Gospel for “Independence Day,” the Collect reading: O Eternal God, through whose mighty power our fathers won their liberties of old',
+        work: 'hatchett',
+        text: 'This is a revised version of a collect, first included in the Prayer Book of 1928, composed by Bishop Edward Lambe Parsons.',
       },
     ],
     passages: ['collects', 'three-collects'],
@@ -5022,11 +5125,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, who gave to your servant N. boldness to confess the Name of our Savior Jesus Christ before the rulers of this world, and courage to die for this faith: Grant that we may always be ready to give a reason for the hope that is in us, and to suffer gladly for the sake of our Lord Jesus Christ; who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            '1 Pet 3:15; 4:16',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect was prepared for use on the feast of Saint Polycarp in Prayer Book Studies XII: The Propers for the Minor Holy Days. It is based on 1 Peter 3:15 and 4:16.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-missionary-or-evangelist',
@@ -5042,11 +5153,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty and everlasting God, we thank you for your servant N., whom you called to preach the Gospel to the people of _________ (or to the __________ people). Raise up in this and every land evangelists and heralds of your kingdom, that your Church may proclaim the unsearchable riches of our Savior Jesus Christ; who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+            'Eph 3:8; Col 2:19',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect is a slightly revised form of one from the Indian Prayer Book supplement; this prayer was new to the English Prayer Book of 1928. Scriptural references are Eph. 3:8 and Col. 2:19.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-pastor',
@@ -5062,11 +5181,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, our heavenly Father, who raised up your faithful servant N., to be a [bishop and] pastor in your Church and to feed your flock: Give abundantly to all pastors the gifts of your Holy Spirit, that they may minister in your household as true servants of Christ and stewards of your divine mysteries; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            '1 Cor 4:1',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second collect is a revision of the collect “Of a Bishop or Archbishop” in the Canadian Prayer Book (1959). Scriptural allusions include 1 Corinthians 4:1.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-teacher-of-the-faith',
@@ -5085,11 +5212,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, you gave to your servant N. special gifts of grace to understand and teach the truth as it is in Christ Jesus: Grant that by this teaching we may know you, the one true God, and Jesus Christ whom you have sent; who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            'Eph 4:21; John 17:3',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second collect is based on that for “Doctors of the Church” from the Book of Common Worship of the Church of South India. The added preamble contains an allusion to Ephesians 4:21. The petition has John 17:3 as its source.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-monastic-or-religious',
@@ -5102,11 +5237,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, whose blessed Son became poor that we through his poverty might be rich: Deliver us from an inordinate love of this world, that we, inspired by the devotion of your servant N., may serve you with singleness of heart, and attain to the riches of the age to come; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            '2 Cor 8:9; Eph 6:5',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect is a revised version of that “Of a Religious” from the Indian Prayer Book supplement. Scriptural allusions include 2 Corinthians 8:9 and Ephesians 6:5.',
+      },
+    ],
   },
   {
     id: 'collect-of-an-ecumenist',
@@ -5119,11 +5262,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, whose blessed apostles Peter and Paul glorified you by their martyrdom: Grant that your Church, instructed by their teaching and example, and knit together in unity by your Spirit, may ever stand firm upon the one foundation, which is Jesus Christ our Lord; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            '1 Cor 3:11',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., commemorates the martyrdom of both Peter and Paul. … The petition alludes to 1 Cor. 3:11.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-reformer-of-the-church',
@@ -5139,11 +5290,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, by whose grace your servant N., kindled with the flame of your love, became a burning and a shining light in your Church: Grant that we also may be aflame with the spirit of love and discipline, and walk before you as children of light; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            'Eph 5:8',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The collect “Of an Abbot or Abbess” in the Prayer Book of the Province of South Africa (1954) is the basis for the second collect. The petition stresses the need for discipline as well as love. Among the scriptural sources is Ephesians 5:8.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-renewer-of-society',
@@ -5164,6 +5323,18 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The third collect is in the Missale Gothicum, a Gallican sacramentary probably from the seventh century (no. 455), for use as the collect at the exchange of the peace at the commemoration of a martyr. William Bright’s translation from Ancient Collects (p. 69) was the first of the two collects provided in the single proper “For a Saint’s Day” in the 1928 Prayer Book.',
+      },
+    ],
+    from: 'the Missale Gothicum',
+    translation: {
+      work: 'bright',
+      leaf: 91,
+      text: 'Almighty and everlasting God, Who dost enkindle the flame of Thy love in the hearts of the Saints, grant to our minds the same faith and power of love; that as we rejoice in their triumphs, we may profit by their examples.',
+    },
   },
   {
     id: 'collect-of-any-commemoration-i',
@@ -5188,14 +5359,16 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, you have surrounded us with a great cloud of witnesses: Grant that we, encouraged by the good example of your servant N., may persevere in running the race that is set before us, until at last we may with him attain to your eternal joy; through Jesus Christ, the pioneer and perfecter of our faith, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            'Heb 12:1-2',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     source: [
       {
-        work: 'chorley8',
-        text: 'The last of the additions to the Collects, Epistles and Gospels is for “A Saint’s Day” which can be used for the commemoration of any Saint not named in the Calendar of Saint’s Days.',
+        work: 'hatchett',
+        text: 'This is a revised version of the second collect provided for “A Saint’s Day” in the 1928 Prayer Book. The commission drafted it, using as a basis Hebrews 12:1–2.',
       },
     ],
     passages: ['collects', 'three-collects'],
@@ -5216,5 +5389,11 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Roddey Reid wrote the third collect, a new one reminding us that saints support us in two ways: by their witness or example certainly, but also by surrounding us with their love and their prayers.',
+      },
+    ],
   },
 ];

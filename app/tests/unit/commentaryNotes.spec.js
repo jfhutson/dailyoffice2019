@@ -187,10 +187,11 @@ describe('commentary notes', () => {
         for (const text of where || []) {
           expect(text, note.id).toMatch(/^[a-z]+( [a-z]+)*$/);
         }
-        // "Ps 51:15; 63:5; 1 John 2:1-2", "Ps 32; 51", "Jude 24-25"
+        // "Ps 51:15; 63:5; 1 John 2:1-2", "Ps 32; 51", "Jude 24-25",
+        // "Acts 11:27-12:3"
         if (verses) {
           expect(verses, note.id).toMatch(
-            /^((^|; )([123] )?([A-Z][a-z]+ )?\d+(-\d+)?(:\d+(-\d+)?(, \d+(-\d+)?)*)?)+$/
+            /^((^|; )([123] )?([A-Z][a-z]+ )?\d+(-\d+)?(:\d+(-\d+(:\d+)?)?(, \d+(-\d+)?)*)?)+$/
           );
         }
       }
