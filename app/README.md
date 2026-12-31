@@ -320,6 +320,8 @@ that can't be loaded gives way to a letter from the typefaces.
   Where the scene rises above the letter (`top`), the text starts lower instead, level
   with the letter: `PrayerInitial.vue` puts a `.prayer-initial-drop` of that height
   above it. In an e-book `lowerText` does the same.
+  The stem of a painted K rises too (`top`, by eye, in `prayerInitials.json`): beside the
+  heading above, if there is one (`--rise` in `book.css`), or else the text starts lower.
 - **Tails in the margin.** What stands to the left of a painted letter itself, such as
   the tail of the confession's A, hangs in the margin, so that the letter lines up with
   the text. `scripts/make-initial-shapes.py` finds where each letter starts (`edge` in

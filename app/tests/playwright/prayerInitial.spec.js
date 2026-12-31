@@ -132,3 +132,45 @@ test('a letter lines up with the text, and its tail hangs in the margin', async 
     if (width > 1000) expect(Math.abs(letter - text)).toBeLessThan(1);
   }
 });
+
+test('the stem of a K rises beside a heading, and the text is level with the rest', async ({
+  page,
+}) => {
+  const lines = [
+    { line_type: 'subheading', content: 'A Collect for Mission' },
+    {
+      line_type: 'leader',
+      content: `Keep watch, dear Lord, ${REST.repeat(9)}`,
+      drop_cap: true,
+    },
+  ];
+  await page.route(/api\.test\/.*\/office\//, (route) =>
+    route.fulfill({
+      json: { ...OFFICE, modules: [{ name: 'Prayers', lines }] },
+      headers: { 'access-control-allow-origin': '*' },
+    })
+  );
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    // On this day the prayer has the K with a priest at the altar.
+    await page.goto('/office/compline/2026/12/2');
+    const picture = page.locator('.prayer-initial img[src$="/watch.webp"]');
+    await expect(picture).toHaveCount(1);
+    const { letter, text, stem, heading } = await page.evaluate(() => {
+      const link = document.querySelector('.prayer-initial');
+      const box = link.getBoundingClientRect();
+      const top = Number(link.style.getPropertyValue('--top'));
+      return {
+        letter: box.top + top * box.height,
+        stem: box.top,
+        text: link.parentElement.querySelector('p').getBoundingClientRect().top,
+        heading: document.querySelector('h4.subheading').getBoundingClientRect()
+          .bottom,
+      };
+    });
+    // The letter starts a little below the top of the first line, as others do.
+    expect(letter - text).toBeGreaterThan(0);
+    expect(letter - text).toBeLessThan(14);
+    expect(stem).toBeLessThan(heading);
+  }
+});

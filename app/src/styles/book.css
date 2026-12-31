@@ -668,9 +668,25 @@
   float: left;
   --initial-gap: 0.6em;
   --picture-height: min(var(--size) * min(6.8em, 32vw), var(--most, 100em));
-  margin: 0.4em var(--initial-gap) 0.25em
+  margin: calc(0.4em - var(--rise)) var(--initial-gap) 0.25em
     calc(-1 * min(var(--edge) * var(--picture-height), var(--hang-room)));
   border-radius: var(--radius-sm);
+}
+
+/* The stem of a painted K rises above the rest. Under a heading it rises beside
+   that, which is centered, so that the text need not start lower. */
+:is(#main, .book) :is(.prayer-initial, .prayer-initial-drop) {
+  --rise: min(
+    var(--top, 0) * var(--size) * min(6.8em, 32vw),
+    var(--stem-room, 0em)
+  );
+}
+
+:is(#main, .book)
+  div:has(> :is(h2, h3, h4))
+  + div
+  > :is(.prayer-initial, .prayer-initial-drop) {
+  --stem-room: 2.8em;
 }
 
 /* An engraving starts a little above the first line's capitals: most are faint
@@ -710,9 +726,13 @@
 }
 
 /* Beside a scene that rises above its letter, the text starts lower: the top of
-   the first line's capitals, 0.17em down that line, meets the letter's. */
+   the first line's capitals, 0.17em down that line, meets an engraving's. */
 :is(#main, .book) .prayer-initial-drop {
   display: block;
+  height: calc(var(--top) * var(--size) * min(6.8em, 32vw) - var(--rise));
+}
+
+:is(#main, .book) .prayer-initial--engraved + .prayer-initial-drop {
   height: calc(var(--top) * var(--size) * min(6.8em, 32vw) - 0.17em);
 }
 

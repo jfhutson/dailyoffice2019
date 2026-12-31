@@ -168,5 +168,5 @@
   "magnificat": {"letter": "M", "scene": "Mary and Elizabeth", "folio": "186r", "width": 353, "height": 320},
   "nunc-dimittis": {"letter": "N", "scene": "Mary presents the Christ Child to Simeon in the Temple", "folio": "186v", "width": 376, "height": 320},
   "quicumque": {"letter": "Q", "scene": "A bishop and monks teach the people", "source": "Bute Psalter, fol. 228v", "link": "https://www.getty.edu/art/collection/object/109CXX", "width": 445, "height": 320},
-  "kyrie": {"letter": "K", "scene": "A priest at the altar", "folio": "188v", "width": 208, "height": 320}
+  "kyrie": {"letter": "K", "scene": "A priest at the altar", "folio": "188v", "width": 300, "height": 388}
 }
