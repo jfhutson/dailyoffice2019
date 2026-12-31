@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { mockApi } from './api';
+import { mockApi, OFFICE } from './api';
 
 test('a short paragraph holds its initial clear of the next one', async ({
   page,
@@ -80,4 +80,39 @@ test('the second line clears an initial that follows a cross', async ({
     return { first: boxes[0].left, second: second.left };
   });
   expect(lefts.second).toBeGreaterThan(lefts.first - 2);
+});
+
+test('in the book view, text over several pages is not indented after a short opening', async ({
+  page,
+}) => {
+  const words = 'and the word of the Lord came to him again '.repeat(40);
+  const content = `<p>Then Job answered.</p><p>Truly ${words}</p>`;
+  await mockApi(page);
+  await page.route(/api\.test\/.*\/office\//, (route) =>
+    route.fulfill({
+      json: {
+        ...OFFICE,
+        modules: [
+          { name: 'First Reading', lines: [{ line_type: 'html', content }] },
+        ],
+      },
+      headers: { 'access-control-allow-origin': '*' },
+    })
+  );
+  await page.addInitScript(() => {
+    window.localStorage.setItem('CapacitorStorage.dropCaps', 'true');
+    window.localStorage.setItem('CapacitorStorage.initialStyle', 'color');
+  });
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto('/office/morning_prayer/2026/12/1');
+  await page.getByRole('button', { name: 'Book view' }).first().click();
+  const text = page.locator('.reader__flow .officeHTML p').nth(1);
+  await expect(text).toHaveClass(/drop-cap--painted/);
+  await page.waitForTimeout(1000);
+  const { pages, padding } = await text.evaluate((p) => ({
+    pages: p.getClientRects().length,
+    padding: getComputedStyle(p).paddingInlineStart,
+  }));
+  expect(pages).toBeGreaterThan(1);
+  expect(padding).toBe('0px');
 });
