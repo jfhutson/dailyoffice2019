@@ -28,16 +28,23 @@ export function loadCommentaryNotes() {
     import('@/data/commentaryLitany'),
     import('@/data/commentaryPrayers'),
     import('@/data/commentaryReferences'),
+    import('@/data/commentaryQuotations'),
   ])
-    .then(([office, collects, litany, prayers, { MORE_REFERENCES }]) => {
-      commentaryNotes.value = [
-        ...office.COMMENTARY_NOTES,
-        ...collects.COLLECT_NOTES,
-        ...collects.LATER_COLLECT_NOTES,
-        ...litany.LITANY_NOTES,
-        ...prayers.PRAYER_NOTES,
-      ].map((note) => ({ ...note, more: MORE_REFERENCES[note.id] || [] }));
-    })
+    .then(
+      ([office, collects, litany, prayers, { MORE_REFERENCES }, quoted]) => {
+        commentaryNotes.value = [
+          ...office.COMMENTARY_NOTES,
+          ...collects.COLLECT_NOTES,
+          ...collects.LATER_COLLECT_NOTES,
+          ...litany.LITANY_NOTES,
+          ...prayers.PRAYER_NOTES,
+        ].map((note) => ({
+          ...note,
+          more: MORE_REFERENCES[note.id] || [],
+          quotations: quoted.QUOTATIONS[note.id] || {},
+        }));
+      }
+    )
     .catch(() => {
       loading = null;
     });
@@ -276,8 +283,9 @@ const creditsOf = ({ credits, unit }) =>
 
 /**
  * The references for a part of a note's text, by the works that have them:
- * [{ verses, credits: [{ work, place, leaf, url }] }]. A passage that more than
- * one work names is there once, with all of them.
+ * [{ quoted, compared, credits: [{ work, place, leaf, url }] }], where `quoted`
+ * are the passages whose words the text has, and `compared` the others. A
+ * passage that more than one work names is there once, with all of them.
  */
 export function referencesOf(note, text, part) {
   const [, verses] = text.parts[part];
@@ -300,8 +308,11 @@ export function referencesOf(note, text, part) {
     if (!groups.has(key)) groups.set(key, { passages: [], credits });
     groups.get(key).passages.push(passage);
   });
+  const quotations = text === mainText(note) && note.quotations?.[part + 1];
+  const quoted = new Set(quotations ? inFull(quotations) : []);
   return [...groups.values()].map(({ passages: list, credits }) => ({
-    verses: inBrief(list),
+    quoted: inBrief(list.filter((passage) => quoted.has(passage))),
+    compared: inBrief(list.filter((passage) => !quoted.has(passage))),
     credits,
   }));
 }
@@ -320,11 +331,17 @@ const otherReferencesOf = ({ more = [], texts }) =>
       text:
         texts.find(({ label }) => label === `${yearOf(entry.unit)} text`) ||
         texts[0],
-      references: [{ verses: entry.verses, credits: creditsOf(entry) }],
+      references: [
+        {
+          quoted: entry.quoted ? entry.verses : '',
+          compared: entry.quoted ? '' : entry.verses,
+          credits: creditsOf(entry),
+        },
+      ],
     }));
 
 /** The text whose parts commentaryReferences.js counts. */
-const mainText = ({ texts }) =>
+export const mainText = ({ texts }) =>
   texts.find(hasPhrases) ||
   texts.find(({ parts }) => parts.some(([, verses]) => verses));
 

@@ -15,15 +15,18 @@ import { createStore } from 'vuex';
 
 import Collect from '@/components/Collect.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
+import OfficeNoteReferences from '@/components/OfficeNoteReferences.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
 import OfficePhraseNote from '@/components/OfficePhraseNote.vue';
 import passages from '@/data/commentaryPassages';
+import { QUOTATIONS } from '@/data/commentaryQuotations';
 import { MORE_REFERENCES } from '@/data/commentaryReferences';
 import { PASSAGES, WORKS } from '@/data/commentaryWorks';
 import {
   commentaryNotes,
   loadCommentaryNotes,
+  mainText,
   notesForModules,
   phrasesOf,
   referencesOf,
@@ -40,6 +43,9 @@ const ids = (modules) =>
   notesForModules(modules).map((notes) =>
     Object.fromEntries(Object.entries(notes).map(([i, n]) => [i, n.id]))
   );
+
+const passagesIn = (verses) =>
+  splitReferences(verses).map(({ text, citation }) => citation || text);
 
 beforeAll(loadCommentaryNotes);
 
@@ -122,7 +128,7 @@ describe('commentary notes', () => {
     const repent = opening('Repent, for the kingdom', 'MATTHEW 3:2');
     expect(texts(repent)).toEqual(['1662 text']);
     expect(repent.texts[0].parts).toEqual([
-      ['Repent ye; for the Kingdom of Heaven is at hand.', 'Matt 3:2'],
+      ['Repent ye; for the Kingdom of Heaven is at hand.'],
     ]);
     expect(repent.passages).toEqual(['opening-procter', 'sentences']);
 
@@ -302,24 +308,23 @@ describe('commentary notes', () => {
       const [[before, phrase], ...more] = marked(prayer);
       expect(more).toEqual([]);
       expect(before).toBe(words);
-      expect(phrase.references[0].verses).toBe('Phil 4:7');
+      expect(phrase.references[0].quoted).toBe('Phil 4:7');
       expect(phrase.older).toBe(false);
     }
   });
 
   it('numbers the references for a whole text at its end', () => {
     const lines = [
-      line('MAGNIFICAT', 'heading'),
-      line('My soul magnifies the Lord, *'),
-      line('to Abraham and his children for ever.'),
-      line('Glory be to the Father, and to the Son, *'),
-      line('world without end. Amen.'),
+      line('The Kyrie', 'heading'),
+      line('Lord, have mercy upon us.'),
+      line('Christ, have mercy upon us.'),
+      line('Lord, have mercy upon us.'),
     ];
-    const [notes] = notesForModules([module('First Canticle', ...lines)]);
+    const [notes] = notesForModules([module('The Prayers', ...lines)]);
     const found = phrasesOf(lines, notes);
-    expect(Object.keys(found)).toEqual(['2']);
-    const [phrase] = found[2];
-    expect(phrase.at).toBe(lines[2].content.length);
+    expect(Object.keys(found)).toEqual(['3']);
+    const [phrase] = found[3];
+    expect(phrase.at).toBe(lines[3].content.length);
     expect(phrase.words).toBeUndefined();
     expect(phrase.references[0].credits[0].work).toBe('references');
     const wrapper = mount(OfficePhraseNote, {
@@ -327,14 +332,66 @@ describe('commentary notes', () => {
       global: { plugins: [createStore({ state: { settings: {} } })] },
     });
     expect(wrapper.find('.phrase-note__toggle').exists()).toBe(false);
-    expect(wrapper.text()).toContain('Luke 1:46-55 (SPCK, 1839');
+    expect(wrapper.text()).toContain('(SPCK, 1839');
+  });
+
+  it('has no number where the office prints the citation', () => {
+    const lines = [
+      line('MAGNIFICAT', 'heading'),
+      line('My soul magnifies the Lord, *'),
+      line('to Abraham and his children for ever.'),
+      line('Luke 1:46-55', 'citation'),
+    ];
+    const [notes] = notesForModules([module('First Canticle', ...lines)]);
+    expect(notes[1].id).toBe('magnificat');
+    expect(phrasesOf(lines, notes)).toEqual({});
+  });
+
+  it('puts "cf." once before the passages that a text does not quote', () => {
+    const note = {
+      texts: [
+        {
+          label: '1662 text',
+          work: 'bcp1662',
+          parts: [['a', 'Is 6:5; 7:1; Ps 51:15; Jer 1:6']],
+        },
+      ],
+      more: [],
+      quotations: { 1: 'Ps 51:15' },
+    };
+    const text = (from) =>
+      mount(OfficeNoteReferences, {
+        props: { references: referencesOf(from, from.texts[0], 0) },
+        global: { plugins: [createStore({ state: { settings: {} } })] },
+      })
+        .text()
+        .replace(/\s+/g, ' ');
+    expect(text(note)).toBe('Ps 51:15; cf. Is 6:5; 7:1; Jer 1:6 (SPCK, 1839)');
+    expect(text({ ...note, quotations: {} })).toBe(
+      'cf. Is 6:5; 7:1; Ps 51:15; Jer 1:6 (SPCK, 1839)'
+    );
+  });
+
+  it('has every passage listed as a quotation among the references', () => {
+    for (const [id, parts] of Object.entries(QUOTATIONS)) {
+      const note = commentaryNotes.value.find((one) => one.id === id);
+      for (const [part, verses] of Object.entries(parts)) {
+        const quoted = referencesOf(note, mainText(note), part - 1)
+          .map((group) => group.quoted)
+          .filter(Boolean)
+          .flatMap(passagesIn);
+        expect(quoted.sort(), `${id} ${part}`).toEqual(
+          passagesIn(verses).sort()
+        );
+      }
+    }
   });
 
   it('says beside a text, not in its note, where Scripture is used', () => {
     const [[, phrase]] = marked(
       'O God, our times are in your hand: Look with favor, we pray.'
     );
-    expect(phrase.references[0].verses).toBe('Ps 31:15');
+    expect(phrase.references[0].quoted).toBe('Ps 31:15');
     const note = commentaryNotes.value.find(
       ({ id }) => id === 'prayer-67-for-a-birthday'
     );
@@ -410,18 +467,16 @@ describe('commentary notes', () => {
   });
 
   it('keeps every reference of a part, each passage once', () => {
-    const passages = (verses) =>
-      splitReferences(verses).map(({ text, citation }) => citation || text);
     for (const note of commentaryNotes.value) {
       for (const text of note.texts) {
         text.parts.forEach(([, verses], part) => {
           const shown = referencesOf(note, text, part).flatMap((group) =>
-            passages(group.verses)
+            [group.quoted, group.compared].filter(Boolean).flatMap(passagesIn)
           );
           expect(new Set(shown).size, note.id).toBe(shown.length);
           if (!verses) return;
           expect(shown, note.id).toEqual(
-            expect.arrayContaining(passages(verses))
+            expect.arrayContaining(passagesIn(verses))
           );
         });
       }
@@ -442,11 +497,20 @@ describe('commentary notes', () => {
       { phrase: 1, verses: 'Luke 1:75', credits: [lexorandi], unit },
     ];
     expect(referencesOf({ texts: [text], more }, text, 0)).toEqual([
-      { verses: 'Ps 4:1; Rom 13:12', credits: [{ work: 'references' }] },
-      { verses: 'Ps 51:15', credits: [{ work: 'references' }, shepherd] },
-      { verses: 'Eph 6:13', credits: [shepherd] },
       {
-        verses: 'Luke 1:75',
+        quoted: '',
+        compared: 'Ps 4:1; Rom 13:12',
+        credits: [{ work: 'references' }],
+      },
+      {
+        quoted: '',
+        compared: 'Ps 51:15',
+        credits: [{ work: 'references' }, shepherd],
+      },
+      { quoted: '', compared: 'Eph 6:13', credits: [shepherd] },
+      {
+        quoted: '',
+        compared: 'Luke 1:75',
         credits: [
           {
             ...lexorandi,

@@ -8,7 +8,8 @@
   it, and `where` the ends of it in the 2019 text, in contemporary and
   traditional language, after which its number goes. Without `where`, or if the
   prayer has none of those words, the number goes at the end of the prayer and
-  the note quotes the phrase. References with neither are for the whole text.
+  the note quotes the phrase. With `quoted` the phrase has the words of the
+  passage; for the parts of a text, commentaryQuotations.js says so.
   `credits` are the works that have the references, with the page (`place`)
   and, if its scan is open to all, the `leaf` of it. Shepherd numbers his pages
   as the Prayer Book of 1928 does.
@@ -219,6 +220,7 @@ export const MORE_REFERENCES = {
       words: 'who holdest all souls in life',
       where: ['all souls in life'],
       verses: 'Ps 66:9',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -228,6 +230,7 @@ export const MORE_REFERENCES = {
       words: 'enter with them into thine unending joy',
       where: ['your unending joy', 'thine unending joy'],
       verses: 'Matt 25:21',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -696,6 +699,7 @@ export const MORE_REFERENCES = {
       words: 'in raiment white and glistering',
       where: ['white and glistening', 'white and glistering'],
       verses: 'Luke 9:29',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -705,6 +709,7 @@ export const MORE_REFERENCES = {
       words: 'behold the King in his beauty',
       where: ['the king in his beauty'],
       verses: 'Is 33:17',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -989,6 +994,7 @@ export const MORE_REFERENCES = {
         'not his face from shame',
       ],
       verses: 'Is 50:6',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 177' }],
       unit: 'US1928.collect-tuesday-before-easter',
     },
@@ -997,6 +1003,7 @@ export const MORE_REFERENCES = {
         'the sufferings of the present time, in full assurance of the glory that shall be revealed',
       where: ['that shall be revealed'],
       verses: 'Rom 8:18',
+      quoted: true,
       credits: [
         { work: 'shepherd', place: 'on Prayer Book pp. 144-147' },
         { work: 'hatchett', place: 'p. 177' },
@@ -1045,12 +1052,14 @@ export const MORE_REFERENCES = {
     {
       words: 'Let your way be known upon earth',
       verses: 'Ps 67:2',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 124' }],
       unit: 'US1979.rite-two.mp-suffrages',
     },
     {
       words: 'Let not the needy, O Lord, be forgotten',
       verses: 'Ps 9:18',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 124' }],
       unit: 'US1979.rite-two.mp-suffrages',
     },
@@ -1096,6 +1105,7 @@ export const MORE_REFERENCES = {
       words: 'reacheth to the uttermost parts of the earth',
       where: ['ends of the earth', 'uttermost parts of the earth'],
       verses: 'Ps 139:7-10',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 566' }],
       unit: 'US1928.fam-absent',
     },
@@ -1105,6 +1115,7 @@ export const MORE_REFERENCES = {
       words: 'thy peace which passeth understanding',
       where: ['passes understanding', 'passeth understanding'],
       verses: 'Phil 4:7',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 566' }],
       unit: 'US1928.fam-birthday',
     },
@@ -1115,6 +1126,7 @@ export const MORE_REFERENCES = {
         'love whatsoever things are true and pure and lovely and of good report',
       where: ['of good report'],
       verses: 'Phil 4:8',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 565' }],
       unit: 'US1928.fam-children',
     },
@@ -1124,6 +1136,7 @@ export const MORE_REFERENCES = {
       words: 'who settest the solitary in families',
       where: ['solitary in families'],
       verses: 'Ps 68:6',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 565' }],
       unit: 'US1928.fam-families-of-the-land',
     },
@@ -1131,6 +1144,7 @@ export const MORE_REFERENCES = {
       words: 'every root of bitterness',
       where: ['root of bitterness'],
       verses: 'Heb 12:15',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 565' }],
       unit: 'US1928.fam-families-of-the-land',
     },
@@ -1138,6 +1152,7 @@ export const MORE_REFERENCES = {
       words: 'the desire of vain-glory',
       where: ['desire of vainglory'],
       verses: 'Gal 5:26',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 565' }],
       unit: 'US1928.fam-families-of-the-land',
     },
@@ -1146,6 +1161,7 @@ export const MORE_REFERENCES = {
         'Fill them with faith, virtue, knowledge, temperance, patience, godliness',
       where: ['patience and true godliness', 'patience and godliness'],
       verses: '2 Pet 1:5-6',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 565' }],
       unit: 'US1928.fam-families-of-the-land',
     },
@@ -1153,6 +1169,7 @@ export const MORE_REFERENCES = {
       words: 'have been made one flesh',
       where: ['made one flesh'],
       verses: 'Gen 2:24',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 565' }],
       unit: 'US1928.fam-families-of-the-land',
     },
@@ -1161,6 +1178,7 @@ export const MORE_REFERENCES = {
         'turn the heart of the fathers to the children, and the heart of the children to the',
       where: ['children to their parents', 'children to the fathers'],
       verses: 'Mal 4:6',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 565' }],
       unit: 'US1928.fam-families-of-the-land',
     },
@@ -1171,6 +1189,7 @@ export const MORE_REFERENCES = {
         'kindly affectioned with brotherly love',
       ],
       verses: 'Rom 12:10',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, matched by wording' },
       ],
@@ -1182,6 +1201,7 @@ export const MORE_REFERENCES = {
       words: 'by whom the meek are guided in judgment',
       where: ['guided in judgment'],
       verses: 'Ps 25:9',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 568' }],
       unit: 'US1928.fam-guidance',
     },
@@ -1189,6 +1209,7 @@ export const MORE_REFERENCES = {
       words: 'the Spirit of Wisdom',
       where: ['spirit of wisdom'],
       verses: 'Is 11:2',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 568' }],
       unit: 'US1928.fam-guidance',
     },
@@ -1196,6 +1217,7 @@ export const MORE_REFERENCES = {
       words: 'in thy light we may see light',
       where: ['we may see light'],
       verses: 'Ps 36:9',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 568' }],
       unit: 'US1928.fam-guidance',
     },
@@ -1203,6 +1225,7 @@ export const MORE_REFERENCES = {
       words: 'in thy straight path may not stumble',
       where: ['may not stumble'],
       verses: 'Jer 31:9',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 568' }],
       unit: 'US1928.fam-guidance',
     },
@@ -1210,6 +1233,7 @@ export const MORE_REFERENCES = {
       words: 'light riseth up in darkness for the godly',
       where: ['darkness for the godly'],
       verses: 'Ps 112:4',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -1231,6 +1255,7 @@ export const MORE_REFERENCES = {
         'in returning and rest we shall be saved, in quietness and in confidence shall be our strength',
       where: ['be our strength'],
       verses: 'Is 30:15',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 568' }],
       unit: 'US1928.fam-quiet-confidence',
     },
@@ -1238,6 +1263,7 @@ export const MORE_REFERENCES = {
       words: 'be still and know that thou art God',
       where: ['that thou art god'],
       verses: 'Ps 46:10',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 568' }],
       unit: 'US1928.fam-quiet-confidence',
     },
@@ -1247,6 +1273,7 @@ export const MORE_REFERENCES = {
       words: 'the spirit of grace and of supplication',
       where: ['and of supplication'],
       verses: 'Zech 12:10',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 569' }],
       unit: 'US1928.fam-spirit-of-prayer',
     },
@@ -1254,6 +1281,7 @@ export const MORE_REFERENCES = {
       words: 'worship thee in spirit and in truth',
       where: ['in spirit and in truth'],
       verses: 'John 4:23',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 569' }],
       unit: 'US1928.fam-spirit-of-prayer',
     },
@@ -1288,6 +1316,7 @@ export const MORE_REFERENCES = {
       words: 'send forth labourers into thy harvest',
       where: ['laborers into your harvest', 'laborers into thy harvest'],
       verses: 'Luke 10:2',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 55-57' }],
       unit: 'US1928.litany',
     },
@@ -1601,6 +1630,7 @@ export const MORE_REFERENCES = {
       words: 'O LORD our Governor, whose glory is in all the world',
       where: ['all the world'],
       verses: 'Ps 8:1',
+      quoted: true,
       credits: [
         { work: 'shepherd', place: 'on Prayer Book p. 18' },
         { work: 'hatchett', place: 'p. 560' },
@@ -1663,6 +1693,7 @@ export const MORE_REFERENCES = {
       words: 'laid down his life for us',
       where: ['his life for us'],
       verses: '1 John 3:16',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, matched by wording' },
       ],
@@ -1692,6 +1723,7 @@ export const MORE_REFERENCES = {
         'hast promised, through thy Son Jesus Christ, to be with thy Church to the end of the world',
       where: ['end of the world'],
       verses: 'Matt 28:19-20',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 36-37' }],
       unit: 'US1928.pt-convention',
     },
@@ -1699,6 +1731,7 @@ export const MORE_REFERENCES = {
       words: 'the whole of thy dispersed sheep, being gathered into one fold',
       where: ['into one fold'],
       verses: 'John 10:16',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 36-37' }],
       unit: 'US1928.pt-convention',
     },
@@ -1708,6 +1741,7 @@ export const MORE_REFERENCES = {
       words: 'who sittest in the throne judging right',
       where: ['giving righteous judgment', 'the throne judging right'],
       verses: 'Ps 9:4',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 35-36' }],
       unit: 'US1928.pt-courts-of-justice',
     },
@@ -1715,6 +1749,7 @@ export const MORE_REFERENCES = {
       words: 'the spirit of wisdom and understanding',
       where: ['wisdom and understanding'],
       verses: 'Is 11:2',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, matched by wording' },
       ],
@@ -1727,6 +1762,7 @@ export const MORE_REFERENCES = {
         'who openest thine hand and fillest all things living with plenteousness',
       where: ['living things with plenteousness', 'living with plenteousness'],
       verses: 'Ps 104:28; 145:16',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 39-40' }],
       unit: 'US1928.pt-fruitful-seasons-alt',
     },
@@ -1734,6 +1770,7 @@ export const MORE_REFERENCES = {
       words: 'Let thy breath go forth that it may renew the face of the earth',
       where: ['renew the face of the earth'],
       verses: 'Ps 104:30',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 39-40' }],
       unit: 'US1928.pt-fruitful-seasons-alt',
     },
@@ -1741,6 +1778,7 @@ export const MORE_REFERENCES = {
       words: 'Show thy loving-kindness, that our land may give her increase',
       where: ['yield its increase', 'bring forth her increase'],
       verses: 'Ps 85:12',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 39-40' }],
       unit: 'US1928.pt-fruitful-seasons-alt',
     },
@@ -1748,6 +1786,7 @@ export const MORE_REFERENCES = {
       words: 'that the poor and needy may give thanks unto thy Name',
       where: ['thanks to your name', 'thanks unto thy name'],
       verses: 'Ps 74:21',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 39-40' }],
       unit: 'US1928.pt-fruitful-seasons-alt',
     },
@@ -1757,6 +1796,7 @@ export const MORE_REFERENCES = {
       words: 'apply our hearts unto that heavenly wisdom',
       where: ['that heavenly wisdom'],
       verses: 'Ps 90:12',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 44-45' }],
       unit: 'US1928.pt-great-sickness',
     },
@@ -1798,6 +1838,7 @@ export const MORE_REFERENCES = {
       words: 'thou dost not willingly afflict or grieve the children of men',
       where: ['the children of men'],
       verses: 'Lam 3:33',
+      quoted: true,
       credits: [
         { work: 'shepherd', place: 'on Prayer Book pp. 44-45' },
         { work: 'hatchett', place: 'p. 567' },
@@ -1808,6 +1849,7 @@ export const MORE_REFERENCES = {
       words: 'lift up thy countenance upon him, and give him peace',
       where: ['give him peace'],
       verses: 'Num 6:26',
+      quoted: true,
       credits: [
         { work: 'shepherd', place: 'on Prayer Book pp. 44-45' },
         { work: 'hatchett', place: 'p. 567' },
@@ -1820,6 +1862,7 @@ export const MORE_REFERENCES = {
       words: 'who hast created man in thine own image',
       where: ['in your own image', 'in thine own image'],
       verses: 'Gen 1:27',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book p. 44' }],
       unit: 'US1928.pt-social-justice',
     },
@@ -1838,6 +1881,7 @@ export const MORE_REFERENCES = {
         'O GOD, the fountain of wisdom, whose statutes are good and gracious and whose law is truth',
       where: ['whose law is truth'],
       verses: 'Ps 119:142',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -1850,6 +1894,7 @@ export const MORE_REFERENCES = {
         'by whose knowledge the depths are broken up, and the clouds drop down the dew',
       where: ['drop down the dew'],
       verses: 'Prov 3:20',
+      quoted: true,
       credits: [
         { work: 'shepherd', place: 'on Prayer Book p. 50' },
         { work: 'hatchett', place: 'p. 571' },
@@ -1860,6 +1905,7 @@ export const MORE_REFERENCES = {
       words: 'the return of seed-time and harvest',
       where: ['seed time and harvest', 'seedtime and harvest'],
       verses: 'Gen 8:22',
+      quoted: true,
       credits: [
         { work: 'shepherd', place: 'on Prayer Book p. 50' },
         { work: 'hatchett', place: 'p. 571' },
@@ -1870,6 +1916,7 @@ export const MORE_REFERENCES = {
       words: 'the gathering in of the fruits thereof',
       where: ['gathering in of its fruits'],
       verses: 'Ex 23:10',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book p. 50' }],
       unit: 'US1928.pt-thanks-fruits-of-the-earth',
     },
@@ -1902,6 +1949,7 @@ export const MORE_REFERENCES = {
     {
       words: 'ever liveth to make intercession for us',
       verses: 'Heb 7:25',
+      quoted: true,
       credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 36-37' }],
       unit: 'US1928.pt-the-church',
     },
@@ -1911,6 +1959,7 @@ export const MORE_REFERENCES = {
       words: 'the Father of our Lord Jesus Christ',
       where: ['father of our lord jesus christ'],
       verses: 'Eph 1:3',
+      quoted: true,
       credits: [{ work: 'bailey2', place: 'p. 340', leaf: 351 }],
       unit: 'US1928.pt-unity',
     },
@@ -1918,6 +1967,7 @@ export const MORE_REFERENCES = {
       words: 'the Prince of Peace',
       where: ['prince of peace'],
       verses: 'Is 9:6',
+      quoted: true,
       credits: [{ work: 'bailey2', place: 'p. 340', leaf: 351 }],
       unit: 'US1928.pt-unity',
     },
@@ -1926,6 +1976,7 @@ export const MORE_REFERENCES = {
         'there is but one Body and one Spirit, and one hope of our calling, one Lord, one Faith, one Baptism, one God and Father of us all',
       where: ['god and father of us all'],
       verses: 'Eph 4:3-6',
+      quoted: true,
       credits: [
         { work: 'shepherd', place: 'on Prayer Book p. 37' },
         { work: 'hatchett', place: 'p. 559' },
@@ -1937,6 +1988,7 @@ export const MORE_REFERENCES = {
       words: 'of one heart and of one soul',
       where: ['of one heart and of one mind', 'of one heart and of one soul'],
       verses: 'Acts 4:32',
+      quoted: true,
       credits: [
         { work: 'shepherd', place: 'on Prayer Book p. 37' },
         { work: 'hatchett', place: 'p. 559' },
@@ -1954,6 +2006,7 @@ export const MORE_REFERENCES = {
       words: 'with one mind and one mouth glorify thee',
       where: ['one mouth glorify thee'],
       verses: 'Rom 15:6',
+      quoted: true,
       credits: [
         { work: 'shepherd', place: 'on Prayer Book p. 37' },
         { work: 'lexorandi', place: 'AI-generated, matched by wording' },
@@ -1987,17 +2040,6 @@ export const MORE_REFERENCES = {
       unit: 'US1928.te-deum',
     },
   ],
-  'the-grace': [
-    {
-      phrase: 1,
-      verses: '2 Cor 13:14',
-      credits: [
-        { work: 'hatchett', place: 'p. 148' },
-        { work: 'lexorandi', place: 'AI-generated, matched by wording' },
-      ],
-      unit: 'US1928.the-grace-8',
-    },
-  ],
   'evening-presence': [
     {
       phrase: 1,
@@ -2012,6 +2054,7 @@ export const MORE_REFERENCES = {
         'you became poor for our sake, that we might be made rich through your poverty',
       where: ['through your poverty', 'through thy poverty'],
       verses: '2 Cor 8:9',
+      quoted: true,
       credits: [{ work: 'hatchett', place: 'p. 560' }],
       unit: 'US1979.pt-monastic-orders',
     },
@@ -2106,27 +2149,12 @@ export const MORE_REFERENCES = {
       unit: 'US1979.rite-two.do-collect-for-saturdays',
     },
   ],
-  'glory-to-god-whose-power': [
-    {
-      phrase: 1,
-      verses: 'Eph 3:20-21',
-      credits: [{ work: 'hatchett', place: 'p. 132' }],
-      unit: 'US1979.rite-two.do-glory-to-god-whose-power',
-    },
-  ],
-  'god-of-hope': [
-    {
-      phrase: 1,
-      verses: 'Rom 15:13',
-      credits: [{ work: 'hatchett', place: 'p. 132' }],
-      unit: 'US1979.rite-two.do-may-the-god-of-hope',
-    },
-  ],
   'collect-maundy-thursday': [
     {
       words: 'in remembrance of him',
       where: ['remembrance of jesus christ', 'remembrance of him'],
       verses: 'Luke 22:19',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2149,6 +2177,7 @@ export const MORE_REFERENCES = {
       words: 'life and immortality',
       where: ['life and immortality'],
       verses: '2 Tim 1:10',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2160,6 +2189,7 @@ export const MORE_REFERENCES = {
       words: 'honour thee with our substance',
       where: ['have entrusted to us'],
       verses: 'Prov 3:9',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2181,6 +2211,7 @@ export const MORE_REFERENCES = {
         'having done thy will with cheerfulness while it was day, we may, when the night cometh',
       where: ['when night comes', 'when night cometh'],
       verses: 'John 9:4',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2190,6 +2221,7 @@ export const MORE_REFERENCES = {
       words: 'and turnest the shadow of death into the morning',
       where: ['death into the morning'],
       verses: 'Amos 5:8',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, matched by wording' },
       ],
@@ -2199,6 +2231,7 @@ export const MORE_REFERENCES = {
       words: 'guide our feet into the way of peace',
       where: ['into the way of peace'],
       verses: 'Luke 1:79',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, matched by wording' },
       ],
@@ -2208,6 +2241,7 @@ export const MORE_REFERENCES = {
       words: 'divides the day from the night and',
       where: ['the day from the night'],
       verses: 'Gen 1:14',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, matched by wording' },
       ],
@@ -2219,6 +2253,7 @@ export const MORE_REFERENCES = {
       words: 'who healest those that are broken in heart',
       where: ['heal the broken hearted', 'broken in heart'],
       verses: 'Ps 147:3',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2228,6 +2263,7 @@ export const MORE_REFERENCES = {
       words: 'Bless the congregation of thy poor',
       where: ['multitude of your poor', 'congregation of thy poor'],
       verses: 'Ps 74:19',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2238,6 +2274,7 @@ export const MORE_REFERENCES = {
         'though they be troubled on every side, suffer them not to be distressed; though they be perplexed, save them from despair',
       where: ['save them from despair'],
       verses: '2 Cor 4:8',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2247,6 +2284,7 @@ export const MORE_REFERENCES = {
       words: 'who for our sakes became poor',
       where: ['sakes became poor'],
       verses: '2 Cor 8:9',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2258,6 +2296,7 @@ export const MORE_REFERENCES = {
       words: 'from pride and arrogancy, and from every evil way',
       where: ['every evil way'],
       verses: 'Prov 8:13',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2267,6 +2306,7 @@ export const MORE_REFERENCES = {
       words: 'out of many kindreds and tongues',
       where: ['kindreds and tongues'],
       verses: 'Rev 7:9',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2278,6 +2318,7 @@ export const MORE_REFERENCES = {
       words: 'in thy wrath rememberest mercy',
       where: ['you remember mercy', 'rememberest mercy'],
       verses: 'Hab 3:2',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2289,6 +2330,7 @@ export const MORE_REFERENCES = {
       words: 'be known to us in the breaking of bread',
       where: ['the breaking of bread'],
       verses: 'Luke 24:35',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2300,6 +2342,7 @@ export const MORE_REFERENCES = {
       words: 'our times are in your hand',
       where: ['in your hand', 'in thy hand'],
       verses: 'Ps 31:15',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2312,6 +2355,7 @@ export const MORE_REFERENCES = {
         'that holy City to which the nations of the world bring their glory',
       where: ['the new jerusalem'],
       verses: 'Rev 21:24',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2323,6 +2367,7 @@ export const MORE_REFERENCES = {
       words: 'give thanks to you in all things',
       where: ['you in all things', 'thee in all things'],
       verses: '1 Thess 5:18',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2334,6 +2379,7 @@ export const MORE_REFERENCES = {
       words: 'made us in your own image',
       where: ['in your own image', 'in thine own image'],
       verses: 'Gen 1:27',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2345,6 +2391,7 @@ export const MORE_REFERENCES = {
       words: 'love our enemies',
       where: ['love our enemies'],
       verses: 'Matt 5:44',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2356,6 +2403,7 @@ export const MORE_REFERENCES = {
       words: 'Prince of Peace',
       where: ['prince of peace'],
       verses: 'Is 9:6',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2367,6 +2415,7 @@ export const MORE_REFERENCES = {
       words: 'love is made perfect in our love',
       where: ['perfect in our love'],
       verses: '1 John 4:12',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2378,6 +2427,7 @@ export const MORE_REFERENCES = {
       words: 'to reconcile the world to yourself',
       where: ['the world to yourself', 'the world to thyself'],
       verses: '2 Cor 5:19',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2387,6 +2437,7 @@ export const MORE_REFERENCES = {
       words: 'the kingdom and the power and the glory',
       where: ['the power and the glory'],
       verses: 'Matt 6:13',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, matched by wording' },
       ],
@@ -2398,6 +2449,7 @@ export const MORE_REFERENCES = {
       words: 'the first-born of many from the dead',
       where: ['many from the dead'],
       verses: 'Col 1:18',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2409,6 +2461,7 @@ export const MORE_REFERENCES = {
       words: 'had nowhere to lay his head',
       where: ['to lay his head'],
       verses: 'Matt 8:20',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2420,6 +2473,7 @@ export const MORE_REFERENCES = {
       words: 'brought us into the kingdom of thy Son',
       where: ['kingdom of your beloved son', 'kingdom of thy son'],
       verses: 'Col 1:13',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2431,6 +2485,7 @@ export const MORE_REFERENCES = {
       words: 'give itself continually to prayer',
       where: ['continually to prayer', 'continually unto prayer'],
       verses: 'Acts 6:4',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2442,6 +2497,7 @@ export const MORE_REFERENCES = {
       words: 'in the power of his endless life',
       where: ['his unending life', 'his endless life'],
       verses: 'Heb 7:16',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2453,6 +2509,7 @@ export const MORE_REFERENCES = {
       words: 'Shepherd and Bishop of our souls',
       where: ['bishop of our souls'],
       verses: '1 Pet 2:25',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2464,6 +2521,7 @@ export const MORE_REFERENCES = {
       words: 'give thine angels charge over those who sleep',
       where: ['over those who sleep'],
       verses: 'Ps 91:11',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2475,6 +2533,7 @@ export const MORE_REFERENCES = {
       words: 'in whom we live and move and have our being',
       where: ['have our being'],
       verses: 'Acts 17:28',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2486,6 +2545,7 @@ export const MORE_REFERENCES = {
       words: 'all tongues confess',
       where: ['all tongues confess'],
       verses: 'Phil 2:11',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2497,6 +2557,7 @@ export const MORE_REFERENCES = {
       words: 'newness of life',
       where: ['newness of life'],
       verses: 'Rom 6:4',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2508,6 +2569,7 @@ export const MORE_REFERENCES = {
       words: 'the earth is filled with the knowledge',
       where: ['filled with the knowledge'],
       verses: 'Hab 2:14',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
@@ -2519,54 +2581,11 @@ export const MORE_REFERENCES = {
       words: 'Spirit of adoption',
       where: ['spirit of adoption'],
       verses: 'Rom 8:15',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, editor’s judgment' },
       ],
       unit: 'US1979.rite-one.pl-vigil-collect-most-holy-night',
-    },
-  ],
-  benedicite: [
-    {
-      verses: 'Prayer of Azariah 1:35-65',
-      credits: [
-        { work: 'lexorandi', place: 'AI-generated, matched by wording' },
-      ],
-      unit: 'US1928.benedicite',
-    },
-  ],
-  'benedictus-es': [
-    {
-      verses: 'Prayer of Azariah 1:29-34',
-      credits: [
-        { work: 'lexorandi', place: 'AI-generated, matched by wording' },
-      ],
-      unit: 'US1928.benedictus-es',
-    },
-  ],
-  'pascha-nostrum': [
-    {
-      phrase: 1,
-      verses: '1 Cor 5:7',
-      credits: [
-        { work: 'lexorandi', place: 'AI-generated, matched by wording' },
-      ],
-      unit: 'US1928.pascha-nostrum',
-    },
-    {
-      phrase: 2,
-      verses: 'Rom 6:9; 6:10',
-      credits: [
-        { work: 'lexorandi', place: 'AI-generated, matched by wording' },
-      ],
-      unit: 'US1928.pascha-nostrum',
-    },
-    {
-      phrase: 3,
-      verses: '1 Cor 15:20; 15:21',
-      credits: [
-        { work: 'lexorandi', place: 'AI-generated, matched by wording' },
-      ],
-      unit: 'US1928.pascha-nostrum',
     },
   ],
   'prayer-112-the-communion-of-saints': [
@@ -2574,29 +2593,11 @@ export const MORE_REFERENCES = {
       words: 'be partakers of the inheritance of the saints in light',
       where: ['the saints in light'],
       verses: 'Col 1:12',
+      quoted: true,
       credits: [
         { work: 'lexorandi', place: 'AI-generated, matched by wording' },
       ],
       unit: 'US1979.rite-two.bur-o-god-king-of-saints',
-    },
-  ],
-  'ecce-deus': [
-    {
-      phrase: 1,
-      verses: 'Is 12:2-6',
-      credits: [
-        { work: 'lexorandi', place: 'AI-generated, matched by wording' },
-      ],
-      unit: 'US1979.rite-two.canticle-ecce-deus',
-    },
-  ],
-  'kyrie-pantokrator': [
-    {
-      verses: 'Prayer of Manasseh 1:1-2; 1:4; 1:6-7; 1:11-15',
-      credits: [
-        { work: 'lexorandi', place: 'AI-generated, matched by wording' },
-      ],
-      unit: 'US1979.rite-two.canticle-kyrie-pantokrator',
     },
   ],
 };

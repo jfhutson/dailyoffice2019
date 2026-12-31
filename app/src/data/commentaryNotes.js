@@ -17,7 +17,8 @@
   spelled as in `opens`, after which the part's own note goes; if it is empty,
   or the office lacks them, the note goes with the one before. The references
   are all those printed beside the words in the 1839 book, checked against its
-  scanned pages, with numbers written as "Ps 51:15". Texts from 1979 have
+  scanned pages, with numbers written as "Ps 51:15". A text that is itself a
+  passage has none, since the office prints its citation. Texts from 1979 have
   only the citation that book prints, or those of the work in `references`.
   References from other commentaries are in commentaryReferences.js.
 
@@ -42,9 +43,7 @@ export const COMMENTARY_NOTES = [
       {
         label: '1662 text',
         work: 'bcp1662',
-        parts: [
-          ['Repent ye; for the Kingdom of Heaven is at hand.', 'Matt 3:2'],
-        ],
+        parts: [['Repent ye; for the Kingdom of Heaven is at hand.']],
       },
     ],
     source: [
@@ -66,10 +65,7 @@ export const COMMENTARY_NOTES = [
         label: '1662 text',
         work: 'bcp1662',
         parts: [
-          [
-            'I acknowledge my transgressions, and my sin is ever before me.',
-            'Ps 51:3',
-          ],
+          ['I acknowledge my transgressions, and my sin is ever before me.'],
         ],
       },
     ],
@@ -92,10 +88,7 @@ export const COMMENTARY_NOTES = [
         label: '1662 text',
         work: 'bcp1662',
         parts: [
-          [
-            'Hide thy face from my sins, and blot out all mine iniquities.',
-            'Ps 51:9',
-          ],
+          ['Hide thy face from my sins, and blot out all mine iniquities.'],
         ],
       },
     ],
@@ -120,7 +113,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'To the Lord our God belong mercies and forgivenesses, though we have rebelled against him; neither have we obeyed the voice of the Lord our God, to walk in his laws which he set before us.',
-            'Dan 9:9-10',
           ],
         ],
       },
@@ -146,7 +138,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'If we say that we have no sin, we deceive ourselves, and the truth is not in us; but if we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.',
-            '1 John 1:8-9',
           ],
         ],
       },
@@ -1940,7 +1931,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'O come, let us sing unto the Lord: let us heartily rejoice in the strength of our salvation.\nLet us come before his presence with thanksgiving: and shew ourselves glad in him with Psalms.\nFor the Lord is a great God: and a great King above all gods.\nIn his hand are all the corners of the earth: and the strength of the hills is his also.\nThe sea is his, and he made it: and his hands prepared the dry land.\nO come, let us worship and fall down: and kneel before the Lord our Maker.\nFor he is the Lord our God: and we are the people of his pasture, and the sheep of his hand.\nTo day if ye will hear his voice, harden not your hearts: as in the provocation, and as in the day of temptation in the wilderness;\nWhen your fathers tempted me: proved me, and saw my works.\nForty years long was I grieved with this generation, and said: It is a people that do err in their hearts, for they have not known my ways.\nUnto whom I sware in my wrath: that they should not enter into my rest.',
-            'Ps 95:1-11',
           ],
         ],
       },
@@ -2095,7 +2085,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Blessed be the Lord God of Israel: for he hath visited and redeemed his people;\nAnd hath raised up a mighty salvation for us: in the house of his servant David;\nAs he spake by the mouth of his holy Prophets: which have been since the world began;\nThat we should be saved from our enemies: and from the hands of all that hate us.\nTo perform the mercy promised to our forefathers: and to remember his holy Covenant;\nTo perform the oath which he sware to our forefather Abraham: that he would give us;\nThat we being delivered out of the hand of our enemies: might serve him without fear;\nIn holiness and righteousness before him: all the days of our life.\nAnd thou, Child, shalt be called the Prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways;\nTo give knowledge of salvation unto his people: for the remission of their sins,\nThrough the tender mercy of our God: whereby the day-spring from on high hath visited us;\nTo give light to them that sit in darkness, and in the shadow of death: and to guide our feet into the way of peace.',
-            'Luke 1:68-79',
           ],
         ],
       },
@@ -2151,7 +2140,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'O be joyful in the Lord, all ye lands: serve the Lord with gladness, and come before his presence with a song.\nBe ye sure that the Lord he is God; it is he that hath made us, and not we ourselves: we are his people, and the sheep of his pasture.\nO go your way into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and speak good of his Name.\nFor the Lord is gracious, his mercy is everlasting: and his truth endureth from generation to generation.',
-            'Ps 100',
           ],
         ],
       },
@@ -2176,7 +2164,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'My soul doth magnify the Lord: and my spirit hath rejoiced in God my Saviour.\nFor he hath regarded: the lowliness of his hand-maiden.\nFor behold, from henceforth: all generations shall call me blessed.\nFor he that is mighty hath magnified me: and holy is his Name.\nAnd his mercy is on them that fear him: throughout all generations.\nHe hath shewed strength with his arm: he hath scattered the proud in the imagination of their hearts.\nHe hath put down the mighty from their seat: and hath exalted the humble and meek.\nHe hath filled the hungry with good things: and the rich he hath sent empty away.\nHe remembering his mercy hath holpen his servant Israel: as he promised to our forefathers, Abraham and his seed, for ever.',
-            'Luke 1:46-55',
           ],
         ],
       },
@@ -2201,7 +2188,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'O sing unto the Lord a new song: for he hath done marvellous things.\nWith his own right hand, and with his holy arm: hath he gotten himself the victory.\nThe Lord declared his salvation: his righteousness hath he openly shewed in the sight of the heathen.\nHe hath remembered his mercy and truth toward the house of Israel: and all the ends of the world have seen the salvation of our God.\nShew yourselves joyful unto the Lord, all ye lands: sing, rejoice, and give thanks.\nPraise the Lord upon the harp: sing to the harp with a psalm of thanksgiving.\nWith trumpets also and shawms: O shew yourselves joyful before the Lord the King.\nLet the sea make a noise, and all that therein is: the round world, and they that dwell therein.\nLet the floods clap their hands, and let the hills be joyful together before the Lord: for he cometh to judge the earth.\nWith righteousness shall he judge the world: and the people with equity.',
-            'Ps 98',
           ],
         ],
       },
@@ -2229,7 +2215,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Lord, now lettest thou thy servant depart in peace: according to thy word.\nFor mine eyes have seen: thy salvation, Which thou hast prepared: before the face of all people;\nTo be a light to lighten the Gentiles: and to be the glory of thy people Israel.',
-            'Luke 2:29-32',
           ],
         ],
       },
@@ -2257,7 +2242,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'God be merciful unto us, and bless us: and shew us the light of his countenance, and be merciful unto us;\nThat thy way may be known upon earth: thy saving health among all nations.\nLet the people praise thee, O God: yea, let all the people praise thee.\nO let the nations rejoice and be glad: for thou shalt judge the folk righteously, and govern the nations upon earth.\nLet the people praise thee, O God: yea, let all the people praise thee.\nThen shall the earth bring forth her increase: and God, even our own God, shall give us his blessing.\nGod shall bless us: and all the ends of the world shall fear him.',
-            'Ps 67',
           ],
         ],
       },
@@ -2284,7 +2268,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'I will sing to the Lord, for he is lofty and uplifted; the horse and its rider has he hurled into the sea.\nThe Lord is my strength and my refuge; the Lord has become my Savior.\nThis is my God and I will praise him, the God of my people and I will exalt him.\nThe Lord is a mighty warrior; Yahweh is his Name.\nThe chariots of Pharaoh and his army has he hurled into the sea; the finest of those who bear armor have been drowned in the Red Sea.\nThe fathomless deep has overwhelmed them; they sank into the depths like a stone.\nYour right hand, O Lord, is glorious in might; your right hand, O Lord, has overthrown the enemy.\nWho can be compared with you, O Lord, among the gods? who is like you, glorious in holiness, awesome in renown, and worker of wonders?\nYou stretched forth your right hand; the earth swallowed them up.\nWith your constant love you led the people you redeemed; with your might you brought them in safety to your holy dwelling.\nYou will bring them in and plant them on the mount of your possession,\nThe resting-place you have made for yourself, O Lord, the sanctuary, O Lord, that your hand has established.\nThe Lord shall reign for ever and for ever.',
-            'Ex 15:1-6, 11-13, 17-18',
           ],
         ],
       },
@@ -2305,7 +2288,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Surely, it is God who saves me; I will trust in him and not be afraid.\nFor the Lord is my stronghold and my sure defense, and he will be my Savior.\nTherefore you shall draw water with rejoicing from the springs of salvation.\nAnd on that day you shall say, Give thanks to the Lord and call upon his Name;\nMake his deeds known among the peoples; see that they remember that his Name is exalted.\nSing the praises of the Lord, for he has done great things, and this is known in all the world.\nCry aloud, inhabitants of Zion, ring out your joy, for the great one in the midst of you is the Holy One of Israel.',
-            'Is 12:2-6',
           ],
         ],
       },
@@ -2323,7 +2305,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Seek the Lord while he wills to be found; call upon him when he draws near.\nLet the wicked forsake their ways and the evil ones their thoughts;\nAnd let them turn to the Lord, and he will have compassion, and to our God, for he will richly pardon.\nFor my thoughts are not your thoughts, nor your ways my ways, says the Lord.\nFor as the heavens are higher than the earth, so are my ways higher than your ways, and my thoughts than your thoughts.\nFor as rain and snow fall from the heavens and return not again, but water the earth,\nBringing forth life and giving growth, seed for sowing and bread for eating,\nSo is my word that goes forth from my mouth; it will not return to me empty;\nBut it will accomplish that which I have purposed, and prosper in that for which I sent it.',
-            'Is 55:6-11',
           ],
         ],
       },
@@ -2345,7 +2326,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Arise, shine, for your light has come, and the glory of the Lord has dawned upon you.\nFor behold, darkness covers the land; deep gloom enshrouds the peoples.\nBut over you the Lord will rise, and his glory will appear upon you.\nNations will stream to your light, and kings to the brightness of your dawning.\nYour gates will always be open; by day or night they will never be shut.\nThey will call you, The City of the Lord, The Zion of the Holy One of Israel.\nViolence will no more be heard in your land, ruin or destruction within your borders.\nYou will call your walls, Salvation, and all your portals, Praise.\nThe sun will no more be your light by day; by night you will not need the brightness of the moon.\nThe Lord will be your everlasting light, and your God will be your glory.',
-            'Is 60:1-3, 11, 14, 18-19',
           ],
         ],
       },
@@ -2384,7 +2364,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Splendor and honor and kingly power are yours by right, O Lord our God,\nFor you created everything that is, and by your will they were created and have their being;\nAnd yours by right, O Lamb that was slain, for with your blood you have redeemed for God,\nFrom every family, language, people, and nation, a kingdom of priests to serve our God.\nAnd so, to him who sits upon the throne, and to Christ the Lamb,\nBe worship and praise, dominion and splendor, for ever and for evermore.',
-            'Rev 4:11; 5:9-10, 13',
           ],
         ],
       },
@@ -2402,7 +2381,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'O ruler of the universe, Lord God, great deeds are they that you have done, surpassing human understanding.\nYour ways are ways of righteousness and truth, O King of all the ages.\nWho can fail to do you homage, Lord, and sing the praises of your Name? for you only are the Holy One.\nAll nations will draw near and fall down before you, because your just and holy works have been revealed.',
-            'Rev 15:3-4',
           ],
         ],
       },
@@ -2513,18 +2491,12 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Christ our passover is sacrificed for us: therefore let us keep the feast;\nNot with the old leaven, nor with the leaven of malice and wickedness: but with the unleavened bread of sincerity and truth.',
-            '1 Cor 5:7',
-            ['sincerity and truth'],
           ],
           [
             'Christ being raised from the dead dieth no more: death hath no more dominion over him.\nFor in that he died, he died unto sin once: but in that he liveth, he liveth unto God.\nLikewise reckon ye also yourselves to be dead indeed unto sin: but alive unto God through Jesus Christ our Lord.',
-            'Rom 6:9',
-            ['jesus christ our lord'],
           ],
           [
             'Christ is risen from the dead: and become the first-fruits of them that slept.\nFor since by man came death: by man came also the resurrection of the dead.\nFor as in Adam all die: even so in Christ shall all be made alive.',
-            '1 Cor 15:20',
-            ['shall all be made alive'],
           ],
         ],
       },
@@ -3776,7 +3748,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'The grace of our Lord Jesus Christ, and the love of God, and the fellowship of the Holy Ghost, be with us all evermore. Amen.',
-            '2 Cor 13:14',
           ],
         ],
       },
@@ -3800,7 +3771,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'May the God of hope fill us with all joy and peace in believing through the power of the Holy Spirit. Amen.',
-            'Rom 15:13',
           ],
         ],
       },
@@ -3818,7 +3788,6 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Glory to God whose power, working in us, can do infinitely more than we can ask or imagine: Glory to him from generation to generation in the Church, and in Christ Jesus for ever and ever. Amen.',
-            'Eph 3:20-21',
           ],
         ],
       },
