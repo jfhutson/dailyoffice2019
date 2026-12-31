@@ -1,19 +1,15 @@
 <!--
   Scripture references, each list followed by the works that have it, in
-  parentheses: "Rom 13:12; cf. Is 9:2 (SPCK, 1839; Shepherd, p. 91)". After
-  "cf." come the passages that the text does not quote.
+  parentheses: "Rom 13:12 (SPCK, 1839; Shepherd, p. 91); cf. Is 9:2 (SPCK, 1839)".
+  After "cf." come all the passages that the text does not quote.
 -->
 <template>
   <span class="note-references"
-    ><template
-      v-for="({ quoted, compared, credits }, index) in references"
-      :key="index"
+    ><template v-for="({ verses, credits }, index) in references" :key="index"
       >{{ index ? '; ' : ''
-      }}<OfficeNoteVerses v-if="quoted" :references="quoted" /><template
-        v-if="compared"
-        >{{ quoted ? '; ' : '' }}<abbr title="compare">cf.</abbr>{{ ' '
-        }}<OfficeNoteVerses :references="compared" /></template
-      >{{ ' '
+      }}<template v-if="index === firstCompared"
+        ><abbr title="compare">cf.</abbr>{{ ' ' }}</template
+      ><OfficeNoteVerses :references="verses" />{{ ' '
       }}<span class="note-credits"
         >(<template
           v-for="({ work, place, leaf, url }, position) in credits"
@@ -34,13 +30,19 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
+
 import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
 import { WORKS, workUrl } from '@/data/commentaryWorks';
 
-defineProps({
+const props = defineProps({
   // From referencesOf in helpers/commentaryNotes.js
   references: { type: Array, required: true },
 });
+
+const firstCompared = computed(() =>
+  props.references.findIndex(({ quoted }) => !quoted)
+);
 </script>
 
 <style scoped>
