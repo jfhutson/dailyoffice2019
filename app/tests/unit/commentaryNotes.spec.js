@@ -702,6 +702,38 @@ describe('notes in the office', () => {
     );
   });
 
+  it('folds the commentary in the margin under its own label', async () => {
+    const width = vi
+      .spyOn(document.documentElement, 'clientWidth', 'get')
+      .mockReturnValue(1200);
+    try {
+      wrapper = mountOffice({
+        modules: [
+          module(
+            'Confession',
+            line('Almighty and most merciful Father,'),
+            line('we have erred and strayed from your ways like lost sheep.')
+          ),
+        ],
+        commentary: true,
+      });
+      await flushPromises();
+      const note = wrapper.get('aside');
+      const fold = note.get('details');
+      expect(fold.get('summary').text()).toBe('Commentary');
+      expect(fold.element.open).toBe(false);
+      // The title and the source show without opening it, and only once.
+      expect(note.get('.office-note__title').element.closest('details')).toBe(
+        null
+      );
+      expect(note.findAll('.note-source')).toHaveLength(1);
+      expect(fold.find('.note-source').exists()).toBe(false);
+      expect(fold.text()).toContain('1662 text');
+    } finally {
+      width.mockRestore();
+    }
+  });
+
   it('shows none in the book view, or when they are off', async () => {
     wrapper = mountOffice({ modules });
     expect(wrapper.find('.office-note').exists()).toBe(false);

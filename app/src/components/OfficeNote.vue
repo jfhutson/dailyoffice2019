@@ -19,12 +19,15 @@
       }"
     >
       <!-- Folded where the notes on its phrases need the room -->
-      <details v-if="folded" @toggle="toggle">
-        <summary class="office-note__title">{{ note.title }}</summary>
-        <OfficeNoteText :note="note" untitled @resize="arrange" />
-      </details>
+      <template v-if="folded">
+        <div class="office-note__title">{{ note.title }}</div>
+        <OfficeNoteSource :note="note" />
+        <details class="note-more" @toggle="arrange">
+          <summary>Commentary</summary>
+          <OfficeNoteText :note="note" headless @resize="arrange" />
+        </details>
+      </template>
       <OfficeNoteText v-else :note="note" @resize="arrange" />
-      <OfficeNoteSource v-if="folded && !unfolded" :note="note" />
     </aside>
     <template v-else>
       <button
@@ -50,7 +53,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, ref, useId } from 'vue';
+import { computed, ref, useId } from 'vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
 import { hasPhrases } from '@/helpers/commentaryNotes';
@@ -62,13 +65,6 @@ const props = defineProps({
 });
 
 const folded = computed(() => props.note.texts.some(hasPhrases));
-const unfolded = ref(false);
-// The source stands under the title, whether the rest is folded or not.
-const toggle = async ({ target }) => {
-  unfolded.value = target.open;
-  await nextTick();
-  arrange();
-};
 const id = useId();
 const open = ref(false);
 const { anchor, place, gap } = useNoteMargin();
@@ -103,13 +99,6 @@ const { anchor, place, gap } = useNoteMargin();
   font-size: var(--text-md);
   font-variant-caps: all-small-caps;
   letter-spacing: var(--tracking-caps);
-  cursor: pointer;
-}
-
-.office-note__title:focus-visible {
-  outline: none;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--focus-ring);
 }
 
 /* A long text or list scrolls, so that the notes below stay by their texts. */
@@ -164,3 +153,5 @@ const { anchor, place, gap } = useNoteMargin();
   }
 }
 </style>
+
+<style src="./officeNoteMore.css" scoped></style>
