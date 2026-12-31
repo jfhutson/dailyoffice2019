@@ -278,19 +278,83 @@ describe('commentary notes', () => {
     }
   });
 
-  it('credits the references to the book that has them', () => {
-    const credit = (noteId) => {
-      const note = commentaryNotes.value.find(({ id }) => id === noteId);
-      const plugins = [createStore({ state: { settings: {} } })];
-      const wrapper = mount(OfficeNoteText, {
-        props: { note },
-        global: { plugins },
-      });
-      return wrapper.find('.note-more[open]').text();
-    };
-    expect(credit('venite')).toContain('1839');
-    expect(credit('god-of-hope')).toContain('1979');
-    expect(credit('collect-proper-24')).toContain('Hatchett');
+  /** The notes on the phrases of a collect, as [words before it, note] */
+  const marked = (content) => {
+    const lines = [line(content, 'leader'), line('Amen.')];
+    const [notes] = notesForModules([module('Collect', ...lines)]);
+    return (phrasesOf(lines, notes)[0] || []).map((phrase) => [
+      content.slice(0, phrase.at).split(' ').slice(-2).join(' '),
+      phrase,
+    ]);
+  };
+
+  it('numbers a reference for a phrase after the words of the prayer', () => {
+    for (const [prayer, words] of [
+      [
+        'Watch over thy child, N., O Lord, as his days increase; bless him and guide him, and keep him unspotted from the world. Strengthen him when he stands; comfort him when discouraged or sorrowful; raise him up if he fall; and in his heart may thy peace which passeth understanding abide all the days of his life; through Jesus Christ our Lord.',
+        'passeth understanding',
+      ],
+      [
+        'Watch over your child, N., O Lord, as his days increase; bless him and guide him, and keep him unspotted from the world. Strengthen him when he stands; comfort him when discouraged or sorrowful; raise him up if he falls; and in his heart may your peace which passes understanding abide all the days of his life; through Jesus Christ our Lord.',
+        'passes understanding',
+      ],
+    ]) {
+      const [[before, phrase], ...more] = marked(prayer);
+      expect(more).toEqual([]);
+      expect(before).toBe(words);
+      expect(phrase.references[0].verses).toBe('Phil 4:7');
+      expect(phrase.older).toBe(false);
+    }
+  });
+
+  it('numbers the references for a whole text at its end', () => {
+    const lines = [
+      line('MAGNIFICAT', 'heading'),
+      line('My soul magnifies the Lord, *'),
+      line('to Abraham and his children for ever.'),
+      line('Glory be to the Father, and to the Son, *'),
+      line('world without end. Amen.'),
+    ];
+    const [notes] = notesForModules([module('First Canticle', ...lines)]);
+    const found = phrasesOf(lines, notes);
+    expect(Object.keys(found)).toEqual(['2']);
+    const [phrase] = found[2];
+    expect(phrase.at).toBe(lines[2].content.length);
+    expect(phrase.words).toBeUndefined();
+    expect(phrase.references[0].credits[0].work).toBe('references');
+    const wrapper = mount(OfficePhraseNote, {
+      props: { phrase, open: true },
+      global: { plugins: [createStore({ state: { settings: {} } })] },
+    });
+    expect(wrapper.find('.phrase-note__toggle').exists()).toBe(false);
+    expect(wrapper.text()).toContain('Luke 1:46-55 (SPCK, 1839');
+  });
+
+  it('says beside a text, not in its note, where Scripture is used', () => {
+    const [[, phrase]] = marked(
+      'O God, our times are in your hand: Look with favor, we pray.'
+    );
+    expect(phrase.references[0].verses).toBe('Ps 31:15');
+    const note = commentaryNotes.value.find(
+      ({ id }) => id === 'prayer-67-for-a-birthday'
+    );
+    const wrapper = mount(OfficeNoteText, { props: { note } });
+    expect(wrapper.text()).not.toContain('Ps 31:15');
+    expect(wrapper.text()).toContain('found through Lex Orandi');
+  });
+
+  it('quotes the older words that a prayer no longer has, at its end', () => {
+    const [[before, phrase]] = marked(
+      'Gracious Father, we pray for your holy Catholic Church. Fill it with all truth; for the sake of Jesus Christ your Son our Savior.'
+    );
+    expect(before).toBe('our Savior.');
+    expect(phrase.older).toBe(true);
+    const wrapper = mount(OfficePhraseNote, {
+      props: { phrase, open: true },
+      global: { plugins: [createStore({ state: { settings: {} } })] },
+    });
+    expect(wrapper.text()).toContain('ever liveth to make intercession for us');
+    expect(wrapper.text()).toContain('Heb 7:25');
   });
 
   it('credits the references beside the phrases to the book of 1839', () => {
@@ -394,17 +458,16 @@ describe('commentary notes', () => {
   });
 
   it('marks the references of Lex Orandi itself as AI-generated', () => {
-    const note = commentaryNotes.value.find(
-      ({ id }) => id === 'prayer-33-for-our-enemies'
+    const [[, phrase]] = marked(
+      'O God, the Creator of all, whose Son commanded us to love our enemies: Lead them and us from prejudice to truth.'
     );
-    const wrapper = mount(OfficeNoteText, {
-      props: { note },
+    const wrapper = mount(OfficePhraseNote, {
+      props: { phrase, open: true },
       global: { plugins: [createStore({ state: { settings: {} } })] },
     });
     expect(wrapper.text()).toContain(
       'Matt 5:44 (Lex Orandi, AI-generated, editor’s judgment)'
     );
-    expect(wrapper.text()).not.toContain('More Scripture references');
     expect(wrapper.find('.note-credits a').attributes('href')).toMatch(
       /^https:\/\/lexorandi\.net\/scripture\/US1979\?unit=US1979\./
     );

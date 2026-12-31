@@ -128,20 +128,24 @@ function endOf(words, content, from) {
   return match ? from + match.index + match[0].length : -1;
 }
 
+// Where the words of a text end, other than at the next one's note
+const AFTER = ['heading', 'citation'];
+const GLORIA = /^glory (be )?to the father/;
+
 /**
  * The notes on phrases in a module, given its notes on whole texts:
- * { index of a line: [{ id, number, label, work, words, references, at }] },
+ * { index of a line: [{ id, number, label, work, words, older, references, at }] },
  * where `at` is the place in the line after which the number goes and
- * `references` are as in referencesOf. The ids are for one showing of the text;
- * `prefix` tells the showings on a page apart.
+ * `references` are as in referencesOf. References for a whole text have no
+ * `words`, and go at its end; so do those for a phrase that this text lacks,
+ * which are `older`. The ids are for one showing of the text; `prefix` tells
+ * the showings on a page apart.
  */
 export function phrasesOf(lines, notes, prefix = '') {
   const starts = Object.keys(notes).map(Number);
   const found = {};
   for (const start of starts) {
     const note = notes[start];
-    const text = note.texts.find(hasPhrases) || { parts: [] };
-    const { label, work, parts } = text;
     const { adapted } = note;
     const end = Math.min(...starts.filter((s) => s > start), lines.length);
     const search = (where, { index: first, at: after }) => {
@@ -156,37 +160,81 @@ export function phrasesOf(lines, notes, prefix = '') {
       return null;
     };
     const beginning = { index: start, at: 0 };
-    let place = beginning;
-    let placed = [];
-    parts.forEach(([words, , where], part) => {
-      let next = where ? search(where, place) : null;
-      if (adapted) {
-        next ||= where ? search(where, beginning) : null;
-        if (!next) return;
-      }
-      place = next || place;
-      placed.push({
-        ...place,
-        words,
-        references: referencesOf(note, text, part),
+    const text = mainText(note);
+    const placed = [];
+    if (text && hasPhrases(text)) {
+      let place = beginning;
+      text.parts.forEach(([words, , where], part) => {
+        let next = where ? search(where, place) : null;
+        if (adapted) {
+          next ||= where ? search(where, beginning) : null;
+          if (!next) return;
+        }
+        place = next || place;
+        const references = referencesOf(note, text, part);
+        placed.push({ ...place, text, words, references });
       });
-    });
-    if (adapted) {
-      placed = placed.sort((a, b) => a.index - b.index || a.at - b.at);
+    } else if (text) {
+      const references = referencesOf(note, text, 0);
+      placed.push({ ...lastWords(lines, start, end), text, references });
     }
-    placed.forEach(({ index, at, words, references }, position) => {
+    for (const { words, where, text: from, references } of otherReferencesOf(
+      note
+    )) {
+      const place = where && search(where, beginning);
+      const same =
+        place &&
+        placed.find(
+          (other) =>
+            other.words === words &&
+            other.index === place.index &&
+            other.at === place.at
+        );
+      if (same) same.references = [...same.references, ...references];
+      else {
+        placed.push({
+          ...(place || lastWords(lines, start, end)),
+          text: from,
+          words,
+          older: !place && !!words,
+          references,
+        });
+      }
+    }
+    // The parts of a text that is not adapted are in its order already.
+    placed.sort((a, b) => a.index - b.index || a.at - b.at);
+    placed.forEach(({ index, text: from, ...phrase }, position) => {
       (found[index] ||= []).push({
         id: `${prefix}note-${note.id}-${position + 1}`,
         number: position + 1,
-        label,
-        work,
-        words,
-        references,
-        at,
+        label: from.label,
+        work: from.work,
+        ...phrase,
       });
     });
   }
   return found;
+}
+
+/** The end of the text that starts at a line, before its Amen or Gloria. */
+function lastWords(lines, start, end) {
+  let last = start;
+  for (let index = start; index < end; index++) {
+    const { line_type, content } = lines[index];
+    const words = plain(content);
+    if (
+      index > start &&
+      (AFTER.includes(line_type) || words === 'amen' || GLORIA.test(words))
+    ) {
+      break;
+    }
+    if (SPOKEN.includes(line_type) && words) last = index;
+    if (last === index && words.endsWith(' amen')) break;
+  }
+  return {
+    index: last,
+    at: lines[last].content.replace(/\s*(Amen\.?)?\s*$/, '').length,
+  };
 }
 
 /** Whether the phrases of a note's text have notes of their own. */
@@ -258,12 +306,20 @@ export function referencesOf(note, text, part) {
   }));
 }
 
-/** The references for phrases that none of a note's texts has a part for. */
-export const otherReferencesOf = ({ more = [] }) =>
+/**
+ * The references for phrases that none of a note's texts has a part for:
+ * [{ words, where, text, references }], where `text` is the one, of the year
+ * of the Prayer Book that they were found under, that has the words.
+ */
+const otherReferencesOf = ({ more = [], texts }) =>
   more
     .filter(({ phrase }) => !phrase)
     .map((entry) => ({
       words: entry.words,
+      where: entry.where,
+      text:
+        texts.find(({ label }) => label === `${yearOf(entry.unit)} text`) ||
+        texts[0],
       references: [{ verses: entry.verses, credits: creditsOf(entry) }],
     }));
 
@@ -275,3 +331,6 @@ const mainText = ({ texts }) =>
 /** The page of a prayer on Lex Orandi, named as "US1928.collect-advent-1" */
 export const unitUrl = (unit) =>
   `https://lexorandi.net/scripture/${unit.split('.')[0]}?unit=${unit}`;
+
+/** The year of the Prayer Book that it is under there */
+export const yearOf = (unit) => unit?.split('.')[0].replace('US', '');

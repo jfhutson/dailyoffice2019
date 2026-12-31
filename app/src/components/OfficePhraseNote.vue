@@ -22,7 +22,9 @@
           : null
       "
     >
+      <span v-if="!folds" class="phrase-note__number">{{ phrase.number }}</span>
       <button
+        v-else
         type="button"
         class="phrase-note__toggle"
         :aria-label="`Note ${phrase.number}: ${label}`"
@@ -32,7 +34,7 @@
       >
         {{ phrase.number }}
       </button>
-      <span v-if="wordsShown" class="phrase-note__words"
+      <span v-if="wordsShown || phrase.older" class="phrase-note__words"
         >{{ phrase.words }} <OfficeNoteWork :work="phrase.work" />{{
           ' '
         }}</span
@@ -68,7 +70,11 @@ const { anchor, place, gap } = useNoteMargin({
 
 const label = computed(() => props.phrase.label);
 const words = ref(false);
-const wordsShown = computed(() => (place.width ? props.open : words.value));
+// Words that the text above lacks always show; for a whole text, none do.
+const folds = computed(() => props.phrase.words && !props.phrase.older);
+const wordsShown = computed(
+  () => folds.value && (place.width ? props.open : words.value)
+);
 function toggleWords() {
   if (place.width) emit('toggle');
   else words.value = !words.value;
@@ -121,6 +127,14 @@ watch(wordsShown, async () => {
 .phrase-note__words {
   font-style: italic;
   white-space: pre-line;
+}
+
+.phrase-note__number {
+  margin-right: 0.35em;
+  color: var(--accent);
+  font-size: 0.8em;
+  line-height: 1;
+  vertical-align: 0.35em;
 }
 
 .phrase-note__toggle {
