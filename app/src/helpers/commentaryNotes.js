@@ -4,7 +4,8 @@
   Quotations from the old commentaries on the Prayer Book, with the text that
   each prayer comes from and its Scripture references. The notes are in
   src/data/commentaryNotes.js, commentaryCollects.js, commentaryLitany.js and
-  commentaryPrayers.js, and load when the reader turns them on.
+  commentaryPrayers.js, with more references in commentaryReferences.js, and
+  load when the reader turns them on.
 
   A note is found by the opening words of its text, in contemporary or
   traditional language, or by the name of its section where the text changes
@@ -26,15 +27,16 @@ export function loadCommentaryNotes() {
     import('@/data/commentaryCollects'),
     import('@/data/commentaryLitany'),
     import('@/data/commentaryPrayers'),
+    import('@/data/commentaryReferences'),
   ])
-    .then(([office, collects, litany, prayers]) => {
+    .then(([office, collects, litany, prayers, { MORE_REFERENCES }]) => {
       commentaryNotes.value = [
         ...office.COMMENTARY_NOTES,
         ...collects.COLLECT_NOTES,
         ...collects.LATER_COLLECT_NOTES,
         ...litany.LITANY_NOTES,
         ...prayers.PRAYER_NOTES,
-      ];
+      ].map((note) => ({ ...note, more: MORE_REFERENCES[note.id] }));
     })
     .catch(() => {
       loading = null;
@@ -128,8 +130,9 @@ function endOf(words, content, from) {
 
 /**
  * The notes on phrases in a module, given its notes on whole texts:
- * { index of a line: [{ id, number, label, work, words, verses, at }] }, where `at`
- * is the place in the line after which the number goes. The ids are for one
+ * { index of a line: [{ id, number, label, work, credit, words, verses, at }] },
+ * where `at` is the place in the line after which the number goes and `credit`
+ * the work that has the references. The ids are for one
  * showing of the text; `prefix` tells the showings on a page apart.
  */
 export function phrasesOf(lines, notes, prefix = '') {
@@ -137,9 +140,8 @@ export function phrasesOf(lines, notes, prefix = '') {
   const found = {};
   for (const start of starts) {
     const note = notes[start];
-    const { label, work, parts } = note.texts.find(hasPhrases) || {
-      parts: [],
-    };
+    const text = note.texts.find(hasPhrases) || { parts: [] };
+    const { label, work, parts } = text;
     const { adapted } = note;
     const end = Math.min(...starts.filter((s) => s > start), lines.length);
     const search = (where, { index: first, at: after }) => {
@@ -174,6 +176,7 @@ export function phrasesOf(lines, notes, prefix = '') {
         number: position + 1,
         label,
         work,
+        credit: referencesFrom(text),
         words,
         verses,
         at,
@@ -185,3 +188,10 @@ export function phrasesOf(lines, notes, prefix = '') {
 
 /** Whether the phrases of a note's text have notes of their own. */
 export const hasPhrases = ({ parts }) => parts.some(([, , where]) => where);
+
+/**
+ * The work that a text's references come from, a key of WORKS. The book of
+ * 1839 has them for the texts of 1662; others have their own.
+ */
+export const referencesFrom = ({ label, work, references }) =>
+  references || (label === '1662 text' ? 'references' : work);

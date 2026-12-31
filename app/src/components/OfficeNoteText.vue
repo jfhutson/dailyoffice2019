@@ -44,7 +44,34 @@
         <OfficeNoteWork :work="referencesFrom(text)" />
       </div>
     </details>
+    <div v-else-if="references(text).length" class="note-credit">
+      Scripture references beside the text
+      <OfficeNoteWork :work="referencesFrom(text)" />
+    </div>
   </template>
+  <details v-if="note.more" class="note-more" open @toggle="$emit('resize')">
+    <summary>More Scripture references</summary>
+    <div class="note-body" tabindex="0">
+      <div v-for="(more, index) in note.more" :key="index">
+        <i>{{ more.words }}</i
+        >{{ ' ' }}<OfficeNoteVerses :references="more.verses" />{{ ' '
+        }}<OfficeNoteWork
+          v-for="credit in more.credits"
+          :key="credit.work"
+          v-bind="credit"
+          short
+        />
+      </div>
+      <div v-if="units.length" class="note-credit">
+        Found through Lex Orandi
+        <template v-for="{ book, url } in units" :key="url"
+          >(<a :href="url" target="_blank" rel="noopener noreferrer"
+            >{{ book }} text</a
+          >)
+        </template>
+      </div>
+    </div>
+  </details>
   <OfficeNotePassage
     v-for="passage in note.passages"
     :key="passage"
@@ -54,13 +81,14 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
-import { hasPhrases } from '@/helpers/commentaryNotes';
+import { hasPhrases, referencesFrom } from '@/helpers/commentaryNotes';
 
-defineProps({
+const props = defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
   // When the title stands elsewhere
@@ -71,9 +99,18 @@ defineEmits(['resize']);
 const words = ({ parts, lines }) =>
   parts.map(([phrase]) => phrase).join(lines ? '\n' : ' ');
 const references = ({ parts }) => parts.filter(([, verses]) => verses);
-// The 1839 book has them for the texts of 1662; others have their own
-const referencesFrom = ({ label, work, references: from }) =>
-  from || (label === '1662 text' ? 'references' : work);
+// The prayer's pages on Lex Orandi, named as "US1928.collect-advent-1"
+const units = computed(() =>
+  [...new Set(props.note.more?.map(({ unit }) => unit))]
+    .filter(Boolean)
+    .map((unit) => {
+      const [siglum] = unit.split('.');
+      return {
+        book: siglum.replace('US', ''),
+        url: `https://lexorandi.net/scripture/${siglum}?unit=${unit}`,
+      };
+    })
+);
 </script>
 
 <style scoped>
@@ -87,6 +124,15 @@ const referencesFrom = ({ label, work, references: from }) =>
 
 .note-quote + .note-quote {
   margin-top: var(--space-2);
+}
+
+.note-credit {
+  font-size: var(--text-xs);
+}
+
+.note-credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .note-words {

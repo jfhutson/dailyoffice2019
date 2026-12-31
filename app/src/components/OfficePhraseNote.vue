@@ -1,7 +1,7 @@
 <!--
-  The note on a phrase: its Scripture references and, folded, its words in the
-  book it comes from. In the margin the references always show; elsewhere the
-  note opens under the line, from the number in the text.
+  The note on a phrase: its Scripture references with their source and, folded,
+  its words in the book it comes from. In the margin the references always show;
+  elsewhere the note opens under the line, from the number in the text.
 -->
 <template>
   <div
@@ -42,6 +42,9 @@
         class="phrase-note__verses"
         :references="phrase.verses"
       />
+      <template v-if="phrase.verses">
+        {{ ' ' }}<OfficeNoteWork :work="phrase.credit" short />
+      </template>
     </div>
   </div>
 </template>
