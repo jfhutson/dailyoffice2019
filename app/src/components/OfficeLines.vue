@@ -178,8 +178,11 @@ const props = defineProps({
   // The office, as a key from OFFICES in helpers/intercessions.js, so each
   // item shows only in the offices chosen for it.
   intercessionsOffice: { type: String, default: null },
+  // Whether the readings' headings tell where they come from, on hover or a
+  // tap. Not in the book view, where a tap turns the page.
+  readingSources: { type: Boolean, default: false },
   // Whether commentary notes may show, when the reader has turned them on.
-  // Not in the book view, where a tap turns the page, nor beside chant.
+  // Not in the book view, for the same reason, nor beside chant.
   commentary: { type: Boolean, default: false },
 });
 
@@ -243,7 +246,11 @@ const shownModules = computed(() => {
   const shown = arranged.value.modules.map((module) => {
     const spoken = markIncipits(
       markCrossLines(
-        module.lines.filter((l) => l.line_type !== 'speaker'),
+        module.lines
+          .filter((l) => l.line_type !== 'speaker')
+          .map((l) =>
+            l.source && !props.readingSources ? { ...l, source: null } : l
+          ),
         module.name
       )
     );

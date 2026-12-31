@@ -154,7 +154,7 @@
             class="readings-service"
             v-html="serviceTitle.subtitle"
           />
-          <ReadingsSource v-bind="readingsSource" />
+          <ReadingsSource v-bind="readingsSource" tooltips />
           <CitationGroup
             v-for="(readings, number) in groupedReadings"
             :key="number"

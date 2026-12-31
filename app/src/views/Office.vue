@@ -87,6 +87,7 @@
             :intercessions-date="hasPrayers ? calendarDate : null"
             :hymn-for="hymnFor"
             :intercessions-office="intercessionsOffice"
+            reading-sources
             commentary
           />
         </div>

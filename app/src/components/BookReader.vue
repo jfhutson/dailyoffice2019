@@ -70,7 +70,6 @@
                 ref="flow"
                 class="reader__flow book"
                 :style="{ transform: `translateX(${flowOffset}px)` }"
-                @focus.capture="onTextFocus"
               >
                 <header v-if="showTitle" class="reader-title">
                   <p v-if="subtitle" class="reader-title__eyebrow">
@@ -229,15 +228,7 @@ let lastPlace = null;
 </script>
 
 <script setup>
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  provide,
-  reactive,
-  ref,
-  watch,
-} from 'vue';
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue';
 import { pauseOfficeAudio } from '@/helpers/audioTrack';
 import { displayState } from '@/helpers/displayPreferences';
 import { markBookViewSeen } from '@/helpers/discovery';
@@ -420,13 +411,6 @@ function sectionTitle(page) {
   if (page === 0) return '';
   return sectionOn(page)?.title || plainTitle.value;
 }
-
-// For the tooltips of the text (ReadingSource.vue): the pages clip what stands
-// in them, so a tooltip goes over them, and closes when the text moves.
-provide('bookReader', {
-  root,
-  moved: () => [view.value, turning.value, layout.step, layout.pageH],
-});
 
 /* ── Layout ─────────────────────────────────────────── */
 
@@ -737,15 +721,6 @@ function canGo(direction) {
 function goToView(target) {
   interrupt();
   view.value = Math.max(0, Math.min(viewCount.value - 1, target));
-}
-
-// Tab can reach a link or heading on another page: go to its page.
-function onTextFocus(event) {
-  const offset =
-    event.target.getBoundingClientRect().left -
-    flow.value.getBoundingClientRect().left;
-  const target = viewOfPage(pageOfOffset(offset, layout), layout);
-  if (!turning.value && target !== view.value) goToView(target);
 }
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -1659,8 +1634,6 @@ onBeforeUnmount(() => {
   height: var(--page-h);
   padding-left: var(--bleed);
   overflow: hidden;
-  /* Nor may the browser scroll it, to show what has the keyboard's focus. */
-  overflow: clip;
 }
 
 .reader__window {

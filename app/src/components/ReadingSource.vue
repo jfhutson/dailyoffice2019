@@ -2,13 +2,10 @@
   A heading that tells where its reading comes from (or a line at the head of
   the Readings page that tells the rule for it): on hover, on keyboard
   focus, and on a tap (see helpers/readingSources.js). Goes inside the heading.
-  In the book view the tooltip stands over the pages, not in the heading: they
-  would clip it, and the running heads are read from the headings' text.
 -->
 <template>
   <span ref="root" class="reading-source">
     <button
-      ref="button"
       type="button"
       class="reading-source__title"
       :aria-describedby="open ? id : null"
@@ -19,26 +16,18 @@
       @focus="onFocus"
       @blur="open = false"
       @keydown="pointer = ''"
-      @keydown.esc="onEscape"
+      @keydown.esc="open = false"
       @click="open = pointer === 'mouse' || !open"
       v-html="title"
     />
-    <Teleport v-if="open" :to="book?.root.value" :disabled="!book">
-      <span
-        :id="id"
-        ref="tip"
-        role="tooltip"
-        class="reading-source__tip"
-        :class="{ 'reading-source__tip--book': book }"
-        :style="place"
-        >{{ source }}</span
-      >
-    </Teleport>
+    <span v-if="open" :id="id" role="tooltip" class="reading-source__tip">{{
+      source
+    }}</span>
   </span>
 </template>
 
 <script setup>
-import { inject, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
+import { onBeforeUnmount, ref, useId, watch } from 'vue';
 
 defineProps({
   // The heading's own content, which can have italics
@@ -48,8 +37,6 @@ defineProps({
 
 const id = useId();
 const root = ref(null);
-const button = ref(null);
-const tip = ref(null);
 const open = ref(false);
 // What was last used on the title: a mouse has the tooltip open already.
 const pointer = ref('');
@@ -60,42 +47,6 @@ function onHover(event, over) {
 
 function onFocus(event) {
   if (event.target.matches(':focus-visible')) open.value = true;
-}
-
-// Closes the tooltip only, and not also the book.
-function onEscape(event) {
-  if (!open.value) return;
-  open.value = false;
-  event.stopPropagation();
-}
-
-// Given by BookReader.vue, in the book view
-const book = inject('bookReader', null);
-const place = ref(null);
-const GAP = 6;
-const EDGE = 8;
-
-// Under the title, or over it at the foot of the page, and all on the screen.
-async function placeInBook() {
-  place.value = null;
-  await nextTick();
-  if (!tip.value || !button.value) return;
-  const title = button.value.getBoundingClientRect();
-  const { offsetWidth: width, offsetHeight: height } = tip.value;
-  const { clientWidth, clientHeight } = book.root.value;
-  const left = title.left + (title.width - width) / 2;
-  const below = title.bottom + GAP;
-  const top =
-    below + height + EDGE > clientHeight ? title.top - GAP - height : below;
-  place.value = {
-    left: `${Math.max(EDGE, Math.min(left, clientWidth - width - EDGE))}px`,
-    top: `${Math.max(EDGE, top)}px`,
-  };
-}
-if (book) {
-  watch(open, (isOpen) => isOpen && placeInBook());
-  // At once, as the focus that turned to this page is about to open it.
-  watch(book.moved, () => (open.value = false), { flush: 'sync' });
 }
 
 // A tap elsewhere closes it: on iOS a tapped button has no focus to lose.
@@ -159,12 +110,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
   white-space: pre-line;
   transform: translateX(-50%);
   pointer-events: none;
-}
-
-.reading-source__tip--book {
-  top: 0;
-  left: 0;
-  transform: none;
 }
 
 @media print {
