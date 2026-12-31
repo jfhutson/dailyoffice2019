@@ -12,7 +12,6 @@
   >
     {{ text }}
     <button
-      v-if="quotes.length"
       type="button"
       class="note-ai__mark note-ai__mark--button"
       :aria-expanded="shown ? 'true' : 'false'"
@@ -20,8 +19,8 @@
       @pointerenter="enter"
       @click="press"
     >
-      AI-generated<span class="note-ai__hint">: show the source</span></button
-    ><span v-else class="note-ai__mark">AI-generated</span>
+      AI-generated<span class="note-ai__hint">: show the source</span>
+    </button>
     <div v-if="shown" :id="id" class="note-ai__tip">
       <div class="note-ai__box">
         <div v-for="quote in quotes" :key="quote.text">
@@ -40,7 +39,7 @@ import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 defineProps({
   text: { type: String, required: true },
   // [{ text, work, leaf }]
-  quotes: { type: Array, default: () => [] },
+  quotes: { type: Array, required: true },
 });
 
 const id = useId();

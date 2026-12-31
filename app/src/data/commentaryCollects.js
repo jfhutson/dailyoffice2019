@@ -206,7 +206,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written in 1661, to replace a translation of a very short Latin one.',
+        ai: 'This collect was written in 1661, to take the place of a translation of a Latin one.',
         quotes: [
           {
             text: 'a new Collect was written in 1661 to supplant the translation of the meagre Latin Collect which had till then occupied the position.',
@@ -280,12 +280,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is expanded from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect is expanded from one in the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is an expansion of one in the Sacr. of Gelasius',
             work: 'daniel',
             leaf: 215,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -374,7 +384,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written for the Prayer Book of 1549.',
+        ai: 'This collect was newly composed for the Prayer Book. The Epistle and Gospel that go with it come from the old Mass of the day.',
         quotes: [
           {
             text: 'thus only the Epistle and Gospel of the High Mass, with a newly composed Collect, which were used at the second or principal Communion, are retained in the present service.',
@@ -464,12 +474,23 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is expanded from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        ai: 'The earliest book in which the Latin of this collect is found is the Leonine Sacramentary, the earliest Roman book of the priest’s prayers, known from one damaged copy of the seventh century.',
         quotes: [
+          { text: 'Leon. 476', work: 'brightman1', leaf: 475 },
           {
-            text: 'The Collect is an expansion of one in the Sacr. of Gregory.',
-            work: 'daniel',
-            leaf: 221,
+            text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
+            work: 'brightman1',
+            leaf: 16,
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages: the earliest is that of the ‘Leonine Sacramentary,’ contained in a unique and mutilated MS. of the seventh century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -522,12 +543,23 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is based on one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'The earliest book in which the Latin of this collect is found is the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
+          { text: 'Gel. i 8', work: 'brightman1', leaf: 479 },
           {
-            text: 'The Collect is based on one in the Sacr. of Gregory.',
-            work: 'daniel',
-            leaf: 222,
+            text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+            work: 'brightman1',
+            leaf: 16,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -614,12 +646,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is taken from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 225,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -696,12 +738,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. It seems to be based on the Gospel read on this day.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century. It is evidently based on the Gospel for the day.',
         quotes: [
           {
             text: 'The Collect is taken from the Sacramentary of Gregory, and is evidently based on the Gospel.',
             work: 'daniel',
             leaf: 226,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -759,12 +811,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is expanded from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect is expanded from one in the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is an expansion of one in the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 227,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -818,12 +880,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is taken from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 228,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -880,7 +952,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written in 1661. The day had no collect of its own before.',
+        ai: 'This collect was appointed in 1661, and is entirely new.',
         quotes: [
           {
             text: 'Our present Collect, Epistle, and Gospel were appointed in 1661. They do not follow the old lines but are entirely new',
@@ -981,7 +1053,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written for the Prayer Book of 1549. It is based on the Epistle read on this day, Saint Paul’s chapter on love (1 Corinthians 13).',
+        ai: 'This collect was newly written in 1549. It is based on the Epistle for the day.',
         quotes: [
           {
             text: 'the collect for Quinquagesima is a new composition based upon the Epistle and dating from 1549.',
@@ -1146,12 +1218,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. The words “in ourselves” and “which may assault and hurt the soul” were added in English.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century. The phrases “in ourselves” and “which may assault and hurt the soul” are not from there.',
         quotes: [
           {
             text: 'The Collect is taken, with the exception of two clauses (‘in ourselves’ and ‘which may assault and hurt the soul’), from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 237,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -1210,12 +1292,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect is in the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is found in the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 238,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -1259,12 +1351,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is taken from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 239,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -1316,12 +1418,23 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'The earliest book in which the Latin of this collect is found is the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
+          { text: 'Greg. 51', work: 'brightman1', leaf: 559 },
           {
-            text: 'The Collect is taken from the Sacramentary of Gelasius.',
-            work: 'daniel',
-            leaf: 240,
+            text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+            work: 'brightman1',
+            leaf: 16,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -1399,12 +1512,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'There are three Collects for Good Friday. The first is from the Sacramentary of Gregory',
             work: 'daniel',
             leaf: 245,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -1468,12 +1591,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'There are three Collects for Good Friday. The first is from the Sacramentary of Gregory; the second is from that of Gelasius',
             work: 'daniel',
             leaf: 245,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -1517,7 +1650,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written for the Prayer Book. It is close to the solemn prayers for all sorts of people that the ancient church said on Good Friday.',
+        ai: 'This collect is related to the solemn prayers of the early church’s service for the day.',
         quotes: [
           {
             text: 'The third collect is allied to the following collects with their respective biddings …, which occur among the solemn prayers of the primitive service',
@@ -1664,12 +1797,17 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is expanded from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect is expanded from one in the old Sacramentaries, books of the priest’s prayers.',
         quotes: [
           {
             text: 'The Collect is an expansion of one contained in the old Sacramentaries.',
             work: 'daniel',
             leaf: 253,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -1704,7 +1842,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written for the Prayer Book of 1549.',
+        ai: 'This collect dates from 1549, and does not come from the Latin services.',
         quotes: [
           {
             text: 'The only deviations from the Latin services are in the Collects of the first and second Sundays, which come from 1549.',
@@ -1767,7 +1905,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written for the Prayer Book of 1549.',
+        ai: 'This collect dates from 1549, and does not come from the Latin services.',
         quotes: [
           {
             text: 'The only deviations from the Latin services are in the Collects of the first and second Sundays, which come from 1549.',
@@ -1834,12 +1972,23 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        ai: 'The earliest book in which the Latin of this collect is found is the Leonine Sacramentary, the earliest Roman book of the priest’s prayers, known from one damaged copy of the seventh century.',
         quotes: [
+          { text: 'Leon. 301', work: 'brightman1', leaf: 667 },
           {
-            text: 'The Collect is from the Sacramentary of Gelasius.',
-            work: 'daniel',
-            leaf: 256,
+            text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
+            work: 'brightman1',
+            leaf: 16,
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages: the earliest is that of the ‘Leonine Sacramentary,’ contained in a unique and mutilated MS. of the seventh century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -1893,12 +2042,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 256,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -1957,12 +2116,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 257,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2024,12 +2193,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect is in the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is found in the Sacramentary of Gregory',
             work: 'daniel',
             leaf: 259,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2078,7 +2257,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written for the Prayer Book of 1549. It was made from an anthem that had been sung on the evening of Ascension Day.',
+        ai: 'This collect was composed in 1549. It was taken from an anthem that had been sung at Evensong on Ascension Day.',
         quotes: [
           {
             text: 'A new Collect was composed in 1549 for the Sunday after Ascension Day, taken from an Anthem which had been sung at Evensong on Ascension Day',
@@ -2137,12 +2316,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gregory',
             work: 'daniel',
             leaf: 263,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2212,12 +2401,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gregory',
             work: 'daniel',
             leaf: 266,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2295,12 +2494,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 267,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2378,12 +2587,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is adapted from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. The present wording replaced a closer translation in 1661.',
+        ai: 'This collect is adapted from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century. It took the place of a more literal translation in 1661.',
         quotes: [
           {
             text: 'The Collect is adapted from the Sacramentary of Gelasius, and was substituted for the more literal translation which had preceded it in 1661.',
             work: 'daniel',
             leaf: 268,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2446,12 +2665,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is expanded from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect is expanded from one in the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is an expansion of one in the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 269,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2509,12 +2738,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 270,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2588,12 +2827,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        ai: 'This collect is in the Leonine Sacramentary, the earliest Roman book of the priest’s prayers, known from one damaged copy of the seventh century.',
         quotes: [
           {
             text: 'The Collect is found in the Sacramentaries of Leo and Gregory.',
             work: 'daniel',
             leaf: 270,
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages: the earliest is that of the ‘Leonine Sacramentary,’ contained in a unique and mutilated MS. of the seventh century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2637,12 +2886,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius',
             work: 'daniel',
             leaf: 272,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2764,12 +3023,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 272,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2823,12 +3092,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        ai: 'This collect comes from the Leonine Sacramentary, the earliest Roman book of the priest’s prayers, known from one damaged copy of the seventh century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Leo.',
             work: 'daniel',
             leaf: 273,
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages: the earliest is that of the ‘Leonine Sacramentary,’ contained in a unique and mutilated MS. of the seventh century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2890,12 +3169,23 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'The earliest book in which the Latin of this collect is found is the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
+          { text: 'Gel. iii 5', work: 'brightman2', leaf: 47 },
           {
-            text: 'The Collect is from the Sacramentary of Leo.',
-            work: 'daniel',
-            leaf: 274,
+            text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+            work: 'brightman1',
+            leaf: 16,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -2957,12 +3247,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 274,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3036,12 +3336,23 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'The earliest book in which the Latin of this collect is found is the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
+          { text: 'Gel. iii 7', work: 'brightman2', leaf: 55 },
           {
-            text: 'The Collect is from the Sacramentary of Leo.',
-            work: 'daniel',
-            leaf: 275,
+            text: 'a reference to the earliest document where they occur: thus … Gel. = Sacramentarium Gelasianum',
+            work: 'brightman1',
+            leaf: 16,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3120,12 +3431,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        ai: 'This collect comes from the Leonine Sacramentary, the earliest Roman book of the priest’s prayers, known from one damaged copy of the seventh century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Leo.',
             work: 'daniel',
             leaf: 275,
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages: the earliest is that of the ‘Leonine Sacramentary,’ contained in a unique and mutilated MS. of the seventh century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3174,12 +3495,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        ai: 'This collect comes from the Leonine Sacramentary, the earliest Roman book of the priest’s prayers, known from one damaged copy of the seventh century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Leo',
             work: 'daniel',
             leaf: 277,
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages: the earliest is that of the ‘Leonine Sacramentary,’ contained in a unique and mutilated MS. of the seventh century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3229,12 +3560,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 278,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3303,12 +3644,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 278,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3367,12 +3718,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 279,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3421,12 +3782,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is adapted from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect is adapted from one in the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is adapted from one in the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 279,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3488,12 +3859,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 280,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3542,12 +3923,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 283,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3601,12 +3992,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 284,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3686,12 +4087,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 285,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3753,12 +4164,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. It is based on the Epistle read on this day.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century. It is based on the Epistle for the day.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius, and is based upon the Epistle.',
             work: 'daniel',
             leaf: 271,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3842,12 +4263,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is expanded from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect is expanded from one in the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is expanded from one in the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 281,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -3905,12 +4336,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        ai: 'This collect comes from the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gelasius.',
             work: 'daniel',
             leaf: 282,
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -4054,12 +4495,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is expanded from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect is expanded from one in the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is expanded from one in the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 291,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -4122,12 +4573,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 291,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -4253,12 +4714,23 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'The earliest book in which the Latin of this collect is found is the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
+          { text: 'Greg. 26', work: 'brightman2', leaf: 127 },
           {
-            text: 'The Collect is from the Sacramentary of Gelasius',
-            work: 'daniel',
-            leaf: 294,
+            text: 'a reference to the earliest document where they occur: thus … Greg. = Sacramentarium Gregorianum',
+            work: 'brightman1',
+            leaf: 16,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -4317,7 +4789,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is drawn from an older Latin one.',
+        ai: 'This collect is derived from the Latin.',
         quotes: [
           {
             text: 'that of the Conversion of S. Paul is derived from the Latin: and then follow a series with a similar origin comprising those for the Purification, Annunciation, and S. Mark’s Day',
@@ -4362,7 +4834,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written for the first English Prayer Books. Many old collects for saints’ days asked for the saint’s prayers, and new ones took their place.',
+        ai: 'This is one of a series of collects for saints’ days that were written at the Reformation.',
         quotes: [
           {
             text: 'a series of Reformation Collects for the festivals of SS. Philip and James …, of S. Barnabas …, of S. John Baptist …, of S. Peter and of S. James',
@@ -4429,7 +4901,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written for the first English Prayer Books. Many old collects for saints’ days asked for the saint’s prayers, and new ones took their place.',
+        ai: 'This is one of a series of collects for saints’ days that were written at the Reformation.',
         quotes: [
           {
             text: 'a series of Reformation Collects for the festivals of SS. Philip and James …, of S. Barnabas …, of S. John Baptist …, of S. Peter and of S. James',
@@ -4521,7 +4993,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was written for the first English Prayer Books. Many old collects for saints’ days asked for the saint’s prayers, and new ones took their place.',
+        ai: 'This is one of a series of collects for saints’ days that were written at the Reformation.',
         quotes: [
           {
             text: 'a series of Reformation Collects for the festivals of SS. Philip and James …, of S. Barnabas …, of S. John Baptist …, of S. Peter and of S. James',
@@ -4603,12 +5075,23 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is adapted from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        ai: 'The earliest book in which the Latin of this collect is found is the Leonine Sacramentary, the earliest Roman book of the priest’s prayers, known from one damaged copy of the seventh century.',
         quotes: [
+          { text: 'Leon. 474', work: 'brightman2', leaf: 167 },
           {
-            text: 'The Collect is adapted from one in the Sacramentary of Gregory.',
-            work: 'daniel',
-            leaf: 301,
+            text: 'a reference to the earliest document where they occur: thus … Leon. = Sacramentarium Leonianum',
+            work: 'brightman1',
+            leaf: 16,
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages: the earliest is that of the ‘Leonine Sacramentary,’ contained in a unique and mutilated MS. of the seventh century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -4656,7 +5139,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
+        ai: 'The Prayer Book gave this day a new collect.',
         quotes: [
           {
             text: 'the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle',
@@ -4711,12 +5194,22 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'The Collect is from the Sacramentary of Gregory.',
             work: 'daniel',
             leaf: 303,
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -4763,7 +5256,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
+        ai: 'The Prayer Book gave this day a new collect.',
         quotes: [
           {
             text: 'the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle',
@@ -4803,7 +5296,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
+        ai: 'The Prayer Book gave this day a new collect.',
         quotes: [
           {
             text: 'the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle',
@@ -4903,7 +5396,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
+        ai: 'The Prayer Book gave this day a new collect.',
         quotes: [
           {
             text: 'All Saints’ Day has a new Collect.',
@@ -4970,7 +5463,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        ai: 'This collect is based on the old Latin one for the day, and was made longer in 1661.',
+        ai: 'This collect is based on the Latin one, and was made longer in 1661.',
         quotes: [
           {
             text: 'The Collects in each case went through some amplification in the revision of 1661, but they are still based upon the Latin Collects',
@@ -5044,7 +5537,7 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662', leaf: 48 }],
     origin: [
       {
-        ai: 'This prayer was added in the last revision of the English Prayer Book, in 1661. Ember days are set aside four times a year to pray for those who are to be ordained. The Latin services had no prayer like it.',
+        ai: 'This prayer was added at the last revision of the English Prayer Book, to be said every day in the ember weeks. Only the English services have it.',
         quotes: [
           {
             text: 'The Prayers to be said every day in the Ember weeks were added at the last revision. They are peculiar to the English ritual',
@@ -5151,10 +5644,18 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1928', work: 'bcp1928propers' }],
     origin: [
       {
-        ai: 'This collect goes back to the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass. In medieval England it was said on the Monday of Holy Week. The American Prayer Book took it up in 1928 for the Wednesday, and in 1979 moved it to the blessing of the palms.',
-        credits: [
-          { work: 'hatchett', leaf: 241 },
-          { work: 'shepherd', leaf: 444 },
+        ai: 'An earlier form of this collect was said in the Sarum Missal on the Monday in Holy Week. The American Prayer Book of 1928 has it on the Wednesday before Easter.',
+        quotes: [
+          { text: 'Monday in Holy Week', work: 'sarum', leaf: 256 },
+          {
+            text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us.',
+            work: 'sarum',
+            leaf: 257,
+          },
+          {
+            text: 'Wednesday before Easter. The Collect. ASSIST us mercifully with thy help, O Lord God of our salvation; that we may enter with joy upon the meditation of those mighty acts',
+            work: 'bcp1928propers',
+          },
         ],
       },
     ],
@@ -5193,8 +5694,19 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect comes from the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass. In Rome it was said at the midnight Mass of Christmas. Its picture of light in the night suits a feast kept in the darkest days of the year. No Prayer Book had it before the American one of 1979.',
-        credits: [{ work: 'hatchett', leaf: 183 }],
+        ai: 'This collect was said in the Sarum Missal at the Mass at cock-crow on Christmas Day.',
+        quotes: [
+          {
+            text: 'CHRISTMAS DAY. At the Mass at Cock-crow.',
+            work: 'sarum',
+            leaf: 121,
+          },
+          {
+            text: 'O God, who hast caused this most holy night to shine with the illumination of the true light',
+            work: 'sarum',
+            leaf: 122,
+          },
+        ],
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 66 },
@@ -5217,10 +5729,13 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. There it belongs to the Mass at dawn on Christmas Day. The American Prayer Book added it in 1928, shortened from a translation that Atwell Baylay published in 1913.',
-        credits: [
-          { work: 'hatchett', leaf: 184 },
-          { work: 'shepherd', leaf: 362 },
+        ai: 'This collect was said in the Sarum Missal at the Mass at daybreak on Christmas Day.',
+        quotes: [
+          {
+            text: 'Mass at Daybreak. … Grant, we beseech thee, Almighty God, unto us on whom is largely shed the new light of thy incarnate Word, that as by faith it enlightens the mind, so also it may shine forth in action.',
+            work: 'sarum',
+            leaf: 126,
+          },
         ],
       },
     ],
@@ -5241,11 +5756,26 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect comes from the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s. There it is the collect of the first Mass of Christmas. The Roman Mass also uses it when water is poured into the wine.',
+        ai: 'This collect dates to the Leonine Sacramentary, the earliest Roman book of the priest’s prayers, known from one damaged copy of the seventh century. There it is the collect of the first Mass of Christmas. The priest at Mass also says a form of it when he puts wine and water into the chalice.',
         quotes: [
           {
             text: 'It dates to the Leonine sacramentary (no. 1239), the earliest of the sacramentaries, as the collect of the first Christmas Mass.',
             work: 'hatchett',
+          },
+          {
+            text: 'Putting wine and water into the chalice, he says, O God who didst wonderfully constitute the dignity of human nature, and still more wonderfully reform it',
+            work: 'husenbeth',
+            leaf: 37,
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages: the earliest is that of the ‘Leonine Sacramentary,’ contained in a unique and mutilated MS. of the seventh century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -5267,7 +5797,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect is based on one in the Book of Common Worship of the Church of South India (1963).',
+        ai: 'This collect is based on one in the Book of Common Worship of the Church of South India (1963). It was new to the Prayer Book in the American book of 1979.',
         quotes: [
           {
             text: 'New to this edition of the Prayer Book, this collect is based upon the collect for the twentieth Sunday after Pentecost in the Book of Common Worship of the Church of South India [1963]',
@@ -5300,11 +5830,21 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect was written for the American Prayer Book of 1979, as a collect for Pentecost. It is based on one for the same feast in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750, and recalls the day when the Holy Spirit came (Acts 2).',
+        ai: 'This collect was new in the American Prayer Book of 1979, as a collect for Pentecost, and alludes to Acts 2. It is based on one from the Mass for Pentecost in the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The first collect of Pentecost, which alludes to the Pentecost event recorded in Acts 2, is new to this revision. It stresses the universality and missionary implications of the Gospel. Basic to the collect is the second of the collects of the Mass for Pentecost in the Gelasian sacramentary (no. 638)',
             work: 'hatchett',
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -5344,7 +5884,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'William Bright, an English priest and scholar, wrote this collect for his “Ancient Collects” (1862).',
+        ai: 'This is a revised version of a collect that William Bright wrote for his “Ancient Collects” (1862).',
         quotes: [
           {
             text: 'The new collect provided in the present edition is a revised version of one of the original collects in William Bright’s Ancient Collects [1862]',
@@ -5369,7 +5909,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'F. B. McNutt wrote this collect. It appeared in “The Prayer Manual” (1952).',
+        ai: 'This is a revised version of a collect written by F. B. McNutt.',
         quotes: [
           {
             text: 'It is replaced by a revised version of a collect written by F. B. McNutt.',
@@ -5429,11 +5969,17 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1928', work: 'bcp1928propers' }],
     origin: [
       {
-        ai: 'This collect comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. It entered the American Prayer Book in 1928.',
+        ai: 'An earlier form of this collect was said in the Sarum Missal on the Monday in Holy Week. It was new to the American Prayer Book in 1928.',
         quotes: [
           {
             text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
             work: 'chorley8',
+          },
+          { text: 'Monday in Holy Week', work: 'sarum', leaf: 256 },
+          {
+            text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us.',
+            work: 'sarum',
+            leaf: 257,
           },
         ],
       },
@@ -5523,11 +6069,21 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This is a prayer of the Easter Vigil in the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass.',
+        ai: 'This collect is from the Eucharist of the Easter Vigil in the Gelasian and Gregorian Sacramentaries, two old Roman books of the priest’s prayers.',
         quotes: [
           {
             text: 'The second of the collects is from the Eucharist of the Easter Vigil in the Gelasian (no. 454) and Gregorian (no. 377) sacramentaries, the Bobbio missal (no. 258), and the Sarum missal.',
             work: 'hatchett',
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -5570,11 +6126,21 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        ai: 'This collect comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. There it is for Wednesday of Holy Week. In 1549 the Prayer Book used it on Easter morning, before Morning Prayer.',
+        ai: 'This collect comes from the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century. There it is for Wednesday of Holy Week.',
         quotes: [
           {
             text: 'The Gregorian sacramentary is the source for the first collect; it is appointed there as the second collect for the Wednesday of Holy Week (no. 324).',
             work: 'hatchett',
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -5602,11 +6168,21 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        ai: 'This collect comes from the old service books of Gaul (now France). Another form of it is in the Gregorian Sacramentary, an old Roman book of prayers for the Mass.',
+        ai: 'This collect dates to the old service books of Gaul (now France). A different version of it is in the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century.',
         quotes: [
           {
             text: 'This collect dates to the old Gallican books … A variant version is in the Gregorian sacramentary (no. 429) and in the Sarum missal for the Saturday in Easter Week.',
             work: 'hatchett',
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -5628,7 +6204,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This is a revision of a prayer in “Parish Prayers” (1967). Its opening is based on 2 Timothy 1:10.',
+        ai: 'This is a revision of a collect in “Parish Prayers” (1967). Its opening is based on 2 Timothy 1:10.',
         quotes: [
           {
             text: 'This is a revision of a collect included in Parish Prayers [1967]. The preamble is based on 2 Timothy 1:10',
@@ -5678,7 +6254,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect comes from the old service books of Spain, called Mozarabic. William Bright translated it in 1862.',
+        ai: 'This is a revision of a Mozarabic collect in William Bright’s “Ancient Collects” (1862).',
         quotes: [
           {
             text: 'This new collect is a revision of a Mozarabic collect in William Bright’s Ancient Collects [1862] (page 58). In the Breviarium Gothicum it is appointed for Vespers on Friday and for Matins and Vespers on Saturday and Sunday in Easter Week.',
@@ -5721,11 +6297,21 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. The English follows William Bright’s translation of 1862.',
+        ai: 'This collect dates to the Gregorian Sacramentary, a book of the priest’s prayers that, in its original form, Pope Hadrian sent from Rome to Charlemagne at the end of the eighth century. The English is a revision of William Bright’s translation of 1862.',
         quotes: [
           {
             text: 'It dates to the Gregorian sacramentary (no. 423). The translation is a revision of that by William Bright in Ancient Collects [1862] (pp. 56–57).',
             work: 'hatchett',
+          },
+          {
+            text: 'The third stage is that of the ‘Gregorian Sacramentary’: in its original form it represents the sacramentary sent from Rome by Pope Hadrian to Charlemagne at the end of the eighth century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -5768,11 +6354,21 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect was written for the American Prayer Book of 1979. It is based on one for the same feast in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750, and recalls the day when the Holy Spirit came (Acts 2).',
+        ai: 'This collect was new in the American Prayer Book of 1979, and alludes to the story of Pentecost in Acts 2. It is based on one from the Mass for Pentecost in the Gelasian Sacramentary, a book of the priest’s prayers that shows the Roman services as they were used in Gaul (now France) at the beginning of the eighth century.',
         quotes: [
           {
             text: 'The first collect of Pentecost, which alludes to the Pentecost event recorded in Acts 2, is new to this revision. It stresses the universality and missionary implications of the Gospel. Basic to the collect is the second of the collects of the Mass for Pentecost in the Gelasian sacramentary (no. 638)',
             work: 'hatchett',
+          },
+          {
+            text: 'The second stage is that of the ‘Gelasian Sacramentary’ … it represents the Roman Liturgy as current in Gaul, and modified by Gallican influence at the beginning of the eighth century.',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
           },
         ],
       },
@@ -5830,8 +6426,29 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect comes from the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s. It was a prayer for Ascension Day, from the unsettled years when foreign peoples were invading Italy. William Bright’s translation of 1862 came into the American Prayer Book in 1979.',
-        credits: [{ work: 'leonine' }, { work: 'hatchett', leaf: 207 }],
+        ai: 'This collect comes from the Leonine Sacramentary, the earliest Roman book of the priest’s prayers, known from one damaged copy of the seventh century. There it is among the prayers for the Ascension.',
+        quotes: [
+          {
+            text: 'Preces in Ascensa Dni. … Da nobis Dne non terrena sapere sed amare caelestia',
+            work: 'leonine',
+            leaf: 43,
+          },
+          {
+            text: 'Grant us, O Lord, not to mind earthly things, but to love things heavenly',
+            work: 'bright',
+            leaf: 101,
+          },
+          {
+            text: 'The Roman Sacramentary is extant in three principal stages: the earliest is that of the ‘Leonine Sacramentary,’ contained in a unique and mutilated MS. of the seventh century',
+            work: 'procter',
+            leaf: 494,
+          },
+          {
+            text: 'a ‘Sacramentary,’ viz. a collection of the prayers said by the celebrant in the administration of Sacraments and Sacramental Rites',
+            work: 'procter',
+            leaf: 32,
+          },
+        ],
       },
     ],
     original: { work: 'leonine', leaf: 43, label: 'Latin text' },
@@ -5863,7 +6480,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This is a free translation of the collect for the feast of Christ the King in the Roman Missal, by Howard Galley. It shows Christ as the king who frees those who are bound and brings together those who are divided.',
+        ai: 'This is a rather free translation, by Howard E. Galley, of the collect for the feast of Christ the King in the Roman Missal. It shows Christ as the king who frees those who are bound and unites those who are divided.',
         quotes: [
           {
             text: 'This is a somewhat free translation by Capt. Howard E. Galley of the collect of the Feast of Christ the King in the Roman Missal. Christ is portrayed as the king who frees those who are bound and unites under His gracious rule all who are divided.',
@@ -5896,7 +6513,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. The words about the family of David come from the Canadian Prayer Book.',
+        ai: 'Massey H. Shepherd, Jr., drafted this collect for the American Prayer Book of 1979. The words about the family of David come from the Canadian Prayer Book.',
         quotes: [
           {
             text: 'The reference in the preamble to the “family of thy servant David” is taken from the Canadian Prayer Book. The Rev. Dr. Massey H. Shepherd, Jr. drafted the collect for the present Book.',
@@ -5913,7 +6530,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect was new in the American Prayer Book of 1979. It is modeled on one for bishops in the South African Prayer Book of 1954.',
+        ai: 'This collect was new in the American Prayer Book of 1979. It is modeled on one for a bishop in the South African Prayer Book of 1954.',
         quotes: [
           {
             text: 'A new collect, appropriate for the commemoration of these saints, has been modeled on the second collect of the Common of a Bishop in the South African Prayer Book (1954).',
@@ -5987,7 +6604,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect is based on one in the Prayer Book proposed in England in 1928.',
+        ai: 'This collect is based on that of the English revision of 1928.',
         quotes: [
           {
             text: 'The present collect is based on that of the English revision of 1928',
@@ -6022,7 +6639,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'Charles Guilbert, an American priest, wrote this collect for the Prayer Book of 1979. It recalls two events in the life of James: his request for a place of honor beside Jesus (Matthew 20), and his death under Herod (Acts 12).',
+        ai: 'Charles M. Guilbert drafted this collect. It is about two events in the life of James, told in Acts 11:27–12:3 and Matthew 20:20–28.',
         quotes: [
           {
             text: 'The Rev. Dr. Charles M. Guilbert drafted this collect … on two other incidents in his life, narrated in the Epistle and Gospel for the day (Acts 11:27–12:3 and Mt. 20:20–28).',
@@ -6056,7 +6673,7 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        ai: 'William Reed Huntington, an American priest, wrote this collect. It follows Luke’s account of the Transfiguration. It has been in the American Prayer Book since 1892.',
+        ai: 'William Reed Huntington wrote this collect, based on Luke’s story of the Transfiguration. It was first included in the Prayer Book of 1892.',
         quotes: [
           {
             text: 'This is a slightly revised version of the collect the Rev. Dr. William Reed Huntington wrote for the day, based on the Lukan story of the transfiguration. It was first included in the 1892 Prayer Book.',
@@ -6112,7 +6729,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect is based on one in the South African Prayer Book of 1954.',
+        ai: 'This is a revised form of the collect in the South African Prayer Book of 1954.',
         quotes: [
           {
             text: 'This feast is new to the American Prayer Book and the collect is a revised form of that provided in the South African Prayer Book [1954]',
@@ -6160,7 +6777,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. James led the church in Jerusalem, and worked to bring Jewish and Gentile Christians together.',
+        ai: 'Massey H. Shepherd, Jr., drafted this collect. It calls to mind how James, as head of the church in Jerusalem, worked to reconcile Jewish and Gentile Christians.',
         quotes: [
           {
             text: 'This feast day, new to this Prayer Book, has a collect drafted by the Rev. Dr. Massey H. Shepherd, Jr. The petition calls to our minds the ministry of reconciliation performed by James in his position as head of the church in Jerusalem as he labored to reconcile Jewish and Gentile Christians in one body.',
@@ -6211,7 +6828,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'H. Boone Porter, an American priest and scholar, wrote this collect for the Prayer Book of 1979. He took the idea from a prayer that Bishop John Cosin published in 1627, which the 1662 Prayer Book has for ember weeks.',
+        ai: 'H. Boone Porter drafted this collect. He took the idea from a prayer in Bishop John Cosin’s “Collection of Private Devotions” (1627), which the 1662 Prayer Book has for the ember weeks.',
         quotes: [
           {
             text: 'The second collect, “For the choice of fit persons for the ministry,” drafted by the Rev. Dr. H. Boone Porter, took as its inspiration a prayer from Bishop John Cosin’s Collection of Private Devotions (1627) which had been included in the 1662 Book as one of two prayers to be said daily during the ember weeks',
@@ -6246,7 +6863,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect is made from one in the American Prayer Book of 1928, with phrases of a prayer by Edward Benson, Archbishop of Canterbury. It may owe something to a prayer that Bishop John Cosin published in 1627.',
+        ai: 'This is a longer version of a collect in the American Prayer Book of 1928, with phrases from a prayer by E. W. Benson. It seems to have been influenced by a prayer of Bishop John Cosin, printed in 1627.',
         quotes: [
           {
             text: 'The collect “For fruitful seasons” is a revised and amplified version of the collect for the rogation days included in the 1928 revision. It seems to have been influenced by a prayer “For the Fruits of the Earth” written by Bishop John Cosin and first printed in his Collection of Private Devotions (1627). The revision uses phrases from a prayer by E. W. Benson.',
@@ -6300,7 +6917,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect was first written for the feast of Saint Polycarp. It is based on 1 Peter 3:15 and 4:16.',
+        ai: 'This collect was prepared for the feast of Saint Polycarp. It is based on 1 Peter 3:15 and 4:16.',
         quotes: [
           {
             text: 'The first collect was prepared for use on the feast of Saint Polycarp in Prayer Book Studies XII: The Propers for the Minor Holy Days. It is based on 1 Peter 3:15 and 4:16.',
@@ -6333,7 +6950,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect comes from the Prayer Book proposed in England in 1928, by way of the Indian Prayer Book.',
+        ai: 'This is a slightly revised form of a prayer from a supplement to the Indian Prayer Book. It was new in the English Prayer Book of 1928.',
         quotes: [
           {
             text: 'The first collect is a slightly revised form of one from the Indian Prayer Book supplement; this prayer was new to the English Prayer Book of 1928. Scriptural references are Eph. 3:8 and Col. 2:19.',
@@ -6389,7 +7006,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect is based on one for the great teachers of the church, in the Book of Common Worship of the Church of South India (1963).',
+        ai: 'This collect is based on one for “Doctors of the Church” in the Book of Common Worship of the Church of South India (1963).',
         quotes: [
           {
             text: 'The second collect is based on that for “Doctors of the Church” from the Book of Common Worship of the Church of South India [1963]. The added preamble contains an allusion to Ephesians 4:21. The petition has John 17:3 as its source.',
@@ -6416,7 +7033,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This is a revision of a collect in the Indian Prayer Book.',
+        ai: 'This is a revised version of a collect in a supplement to the Indian Prayer Book.',
         quotes: [
           {
             text: 'The first collect is a revised version of that “Of a Religious” from the Indian Prayer Book supplement. Scriptural allusions include 2 Corinthians 8:9 and Ephesians 6:5.',
@@ -6444,11 +7061,15 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect is made from the one for Saint Peter and Saint Paul, which Massey Shepherd, an American priest and scholar, wrote for the Prayer Book of 1979.',
+        ai: 'This prayer shares the words “the one foundation” with the collect that Massey Shepherd drafted for Saint Peter and Saint Paul. They allude to 1 Corinthians 3:11.',
         quotes: [
           {
             text: 'The new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., commemorates the martyrdom of both Peter and Paul. … The petition alludes to 1 Cor. 3:11.',
             work: 'hatchett',
+          },
+          {
+            text: 'Saint Peter and Saint Paul June 29 Almighty God, whose blessed apostles Peter and Paul glorified you by their martyrdom: Grant that your Church, instructed by their teaching and example, and knit together in unity by your Spirit, may ever stand firm upon the one foundation, which is Jesus Christ our Lord',
+            work: 'bcp1979collects',
           },
         ],
       },
@@ -6496,7 +7117,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'This collect is in the Missale Gothicum, a service book of Gaul (now France) that is probably from the seventh century. It was said at the exchange of the peace on a martyr’s day. William Bright translated it in 1862.',
+        ai: 'This collect is in the Missale Gothicum, a service book of Gaul (now France) that is probably from the seventh century. There it is said at the exchange of the peace, when a martyr is remembered.',
         quotes: [
           {
             text: 'The third collect is in the Missale Gothicum, a Gallican sacramentary probably from the seventh century (no. 455), for use as the collect at the exchange of the peace at the commemoration of a martyr. William Bright’s translation from Ancient Collects [1862] (p. 69) was the first of the two collects provided in the single proper “For a Saint’s Day” in the 1928 Prayer Book.',
@@ -6527,7 +7148,7 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        ai: 'This collect was written for the American Prayer Book of 1928. It is based on Hebrews 12:1–2.',
+        ai: 'This is a revised version of a collect for a saint’s day in the American Prayer Book of 1928. The commission that drafted it based it on Hebrews 12:1–2.',
         quotes: [
           {
             text: 'This is a revised version of the second collect provided for “A Saint’s Day” in the 1928 Prayer Book. The commission drafted it, using as a basis Hebrews 12:1–2.',
@@ -6555,7 +7176,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        ai: 'Roddey Reid, an American priest, wrote this collect for the Prayer Book of 1979. It reminds us that the saints support us by their example, and also by their love and prayers.',
+        ai: 'Roddey Reid wrote this collect. It reminds us that the saints support us by their example, and also by their love and their prayers.',
         quotes: [
           {
             text: 'The Rev. Roddey Reid wrote the third collect, a new one reminding us that saints support us in two ways: by their witness or example certainly, but also by surrounding us with their love and their prayers.',
