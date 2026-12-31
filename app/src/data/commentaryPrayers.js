@@ -2111,4 +2111,680 @@ export const PRAYER_NOTES = [
       },
     ],
   },
+  {
+    id: 'prayer-1-for-the-universal-church',
+    title: 'For the Universal Church',
+    opens: [
+      'o god of unchangeable power and eternal light look favorably on your whole church that wonderful and sacred mystery by the effectual working of your providence carry out in tranquility the plan of salvation let the whole world see and',
+      'o god of unchangeable power and eternal light look favorably upon thy whole church that wonderful and sacred mystery and by the tranquil operation of thy providence carry out the work of mans salvation let the whole world see and',
+    ],
+    from: 'the Gelasian Sacramentary',
+    source: [
+      {
+        work: 'chain',
+        text: 'Gelasian Sacramentary, A.D. 494.',
+        leaf: 45,
+      },
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979book',
+        parts: [
+          [
+            'O God of unchangeable power and eternal light: Look favorably on your whole Church, that wonderful and sacred mystery; by the effectual working of your providence, carry out in tranquillity the plan of salvation; let the whole world see and know that things which were cast down are being raised up, and things which had grown old are being made new, and that all things are being brought to their perfection by him through whom all things were made, your Son Jesus Christ our Lord; who lives and reigns with you, in the unity of the Holy Spirit, one God, for ever and ever. Amen.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: 'The Latin in English',
+        work: 'chain',
+        leaf: 45,
+        parts: [
+          [
+            'O God of unchangeable power and eternal light, look favourably on Thy whole Church, that wonderful and sacred mystery; and by the tranquil operation of Thy perpetual providence, carry out the work of man’s salvation; let the whole world feel and see that things which were cast down are being raised up, that those which had grown old are being made new, and that all things are returning to perfection; through Him from Whom they took their origin, even Jesus Christ Thy Son our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-11-for-the-local-congregation',
+    title: 'For the Local Congregation',
+    opens: ['o god the holy spirit', 'o god the holy ghost'],
+    texts: [
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 119,
+        parts: [
+          [
+            'O God the Holy Ghost, Sanctifier of the faithful, sanctify this Parish by thine abiding presence. Bless those who minister in holy things. Enlighten the minds of thy people more and more with the light of the everlasting Gospel. Bring erring souls to the knowledge of God our Saviour; and those who are walking in the way of life, keep stedfast unto the end. Give patience to the sick and afflicted, and make their sufferings a blessing to them. Guard from forgetfulness of thee, those who are strong and prosperous; and make us all to be fruitful in good works; O blessed Spirit, whom with the Father and the Son together we worship and glorify, one God, world without end. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-17-for-the-mission-of-the-church',
+    title: 'For the Mission of the Church',
+    opens: [
+      'o god our heavenly father you manifested',
+      'o god our heavenly father who didst manifest',
+    ],
+    texts: [
+      {
+        label: 'English 1928 text',
+        work: 'english1928',
+        leaf: 137,
+        parts: [
+          [
+            'O God, our heavenly Father, who didst manifest thy love by sending thine only-begotten Son into the world that all might live through him: Pour thy Spirit upon thy Church that it may fulfil his command to preach the Gospel to every creature; send forth, we beseech thee, labourers into thy harvest; defend them in all dangers and temptations; and hasten the time when the fulness of the Gentiles shall be gathered in, and all Israel shall be saved; through the same thy Son Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-18-for-missionary-societies',
+    title: 'For Missionary Societies',
+    opens: ['lord jesus you commanded us', 'lord jesus who didst command'],
+    texts: [
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 758,
+        parts: [
+          [
+            'Almighty Saviour, who, being exalted by the right hand of God, didst receive gifts for men: Send down the grace of thy Holy Spirit upon thy people, and grant that they may give cheerfully of their substance, for the evangelizing of the world. Bless all those who are banded together for the spread of the Gospel [especially]; make them faithful and true witnesses in proclaiming thy glorious Name; and prosper the work of their hands upon them, that the light of thy truth may shine into the darkest corners of the earth. Hear us, O Merciful Saviour, who, with the Father and the Holy Spirit, livest and reignest, ever one God, world without end. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-19-for-all-missionaries',
+    title: 'For All Missionaries',
+    opens: ['o god you desire that', 'o god who desirest that'],
+    texts: [
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 117,
+        parts: [
+          [
+            'O God, who willest that all men should be saved and come to the knowledge of the truth: Prosper, we pray thee, our brethren who labour in distant lands [especially those for whom our prayers are desired]. Protect them in all perils by land and sea; support them in loneliness and in the hour of trial; give them grace to bear faithful witness unto thee; and endue them with burning zeal and love, that they may turn many to righteousness, and finally obtain a crown of glory; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-31-for-an-election',
+    title: 'For an Election',
+    opens: ['almighty god to whom we'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979prayers',
+        parts: [
+          [
+            'Almighty God, to whom we must account for all our powers and privileges: Guide the people of the United States (or of this community) in the election of officials and representatives; that, by faithful administration and wise laws, the rights of all may be protected and our nation be enabled to fulfill your purposes; through Jesus Christ our Lord. Amen.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 122,
+        parts: [
+          [
+            'Almighty God, the fountain of all wisdom: Guide and direct, we humbly beseech thee, the minds of all those who are called at this time to make choice of fit persons to serve in the ——. Grant that in the exercise of their choice they may promote thy glory, and the welfare of this Dominion [or Province or Municipality]. And this we beg for the sake of our Lord and Saviour Jesus Christ. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-36-for-the-prime-minister-of-canada-lieutenant-governors-and-the-premiers-of-the-provinces',
+    title:
+      'For the Prime Minister of Canada, Lieutenant Governors and the Premiers of the Provinces',
+    opens: ['lord of all power and mercy'],
+    texts: [
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 83,
+        parts: [
+          [
+            'Lord of all power and mercy, we beseech thee to assist with thy favour the Governor-General of this Dominion, and the Lieutenant-Governor of this Province. Cause them, we pray thee, to walk before thee in truth and righteousness, and to use their power to thy glory and the public good; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-46-for-commerce-and-industry',
+    title: 'For Commerce and Industry',
+    opens: ['o lord jesus christ in your', 'o lord jesus christ who in thy'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979book',
+        parts: [
+          [
+            'Almighty God, whose Son Jesus Christ in his earthly life shared our toil and hallowed our labor: Be present with your people where they work; make those who carry on the industries and commerce of this land responsive to your will; and give to us all a pride in what we do, and a just return for our labor; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-50-for-the-medical-professions',
+    title: 'For the Medical Professions',
+    opens: ['almighty god whose blessed son jesus'],
+    texts: [
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 125,
+        parts: [
+          [
+            'Almighty God, whose blessed Son Jesus Christ went about doing good, and healing all manner of sickness and disease among the people: Continue, we beseech thee, in our hospitals his gracious work; console and heal the sufferers; grant to the physicians and surgeons wisdom and skill, and to the nurses diligence and patience; prosper their work, O Lord, and vouchsafe thy blessing to all who give of their substance for its maintenance; through the same Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
+        label: 'English 1928 text',
+        work: 'english1928',
+        leaf: 146,
+        parts: [
+          [
+            'Almighty God, whose blessed Son Jesus Christ went about doing good, and healing all manner of sickness and all manner of disease among the people: Continue, we beseech thee, this his gracious work among us, especially in the Hospitals and Infirmaries of our land; cheer, heal, and sanctify the sick; grant to the physicians, surgeons, and nurses wisdom and skill, sympathy and patience; and send down thy blessing on all who labour to prevent suffering and to forward thy purposes of love; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-61-for-the-recovery-of-a-sick-person',
+    title: 'For the Recovery of a Sick Person',
+    opens: ['almighty and immortal god giver', 'almighty and immortal god the'],
+    texts: [
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 126,
+        parts: [
+          [
+            'Almighty and immortal God, giver of life and health: We beseech thee to hear our prayers for thy servant N., for whom we implore thy mercy, that by thy blessing upon him and upon those who minister to him of thy healing gifts, he may be restored, if it be thy gracious will, to health of body and mind, and give thanks to thee in thy holy Church; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-69-for-a-marriage-or-anniversary',
+    title: 'For a Marriage or Anniversary',
+    opens: ['o god you have so', 'o god who hast so'],
+    texts: [
+      {
+        label: '1928 text',
+        work: 'bcp1928marriage',
+        parts: [
+          [
+            'O God, who hast so consecrated the state of Matrimony that in it is represented the spiritual marriage and unity betwixt Christ and his Church; Look mercifully upon these thy servants, that they may love, honour, and cherish each other, and so live together in faithfulness and patience, in wisdom and true godliness, that their home may be a haven of blessing and of peace; through the same Jesus Christ our Lord, who liveth and reigneth with thee and the Holy Spirit ever, one God, world without end. Amen.',
+            '',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979book',
+        parts: [
+          [
+            'O God, you have so consecrated the covenant of marriage that in it is represented the spiritual unity between Christ and his Church: Send therefore your blessing upon these your servants, that they may so love, honor, and cherish each other in faithfulness and patience, in wisdom and true godliness, that their home may be a haven of blessing and peace; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-70-for-inner-renewal-through-the-word',
+    title: 'For Inner Renewal Through the Word',
+    opens: ['gracious god and most merciful'],
+    from: 'an English Bible of 1575',
+    source: [
+      {
+        work: 'julian',
+        leaf: 1539,
+        text: 'The lines are printed on the page facing the Titlepage of an Edition of the Bible pub. by C. Barker, in London, in 1575',
+      },
+      {
+        work: 'julian',
+        leaf: 1539,
+        text: 'We have seen these lines, including the prayer, attributed to Beza. … Not having any reliable evidence either for Beza or for any other writer, we must therefore give these lines and the prayer as Anon.',
+      },
+    ],
+    texts: [
+      {
+        label: 'The prayer in the old Bible',
+        work: 'julian',
+        leaf: 1539,
+        parts: [
+          [
+            'O Gracious God and most mercifull Father, which hast vouchsafed us the rich and precious jewell of thy holy word, assist us with thy Spirit, that it may be written in our hearts to our everlasting comfort, to reform us, to renew us according to thine owne Image, to build us up, and edifie us into the perfect building of thy Christ, Sanctifying and encreasing in us all heavenly vertues. Graunt this, O heavenly Father, for Jesus Christ’s sake. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-72-for-knowing-and-loving-god',
+    title: 'For Knowing and Loving God',
+    opens: ['o god the light of', 'o god who art the light'],
+    source: [
+      {
+        work: 'chain',
+        text: 'Gelasian Sacramentary, A.D. 494.',
+        leaf: 71,
+      },
+    ],
+    texts: [
+      {
+        label: 'The Latin in English',
+        work: 'chain',
+        leaf: 71,
+        parts: [
+          [
+            'O Thou, Who art the Light of the minds that know Thee, the Life of the souls that love Thee, and the Strength of the thoughts that seek Thee; help us so to know Thee, that we may truly love Thee, so to love Thee that we may fully serve Thee, Whose service is perfect freedom; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-78-to-please-god-rather-than-men',
+    title: 'To Please God Rather Than Men',
+    opens: ['our god in whom we'],
+    from: 'The Imitation of Christ',
+    texts: [
+      {
+        label: 'Kempis’s text',
+        work: 'kempis',
+        leaf: 124,
+        parts: [
+          [
+            'Regard not much who is with thee, nor who is against thee, but be this thy greatest study, that God may be with thee. In everything that thou dost have a good conscience, and He shall well defend thee.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-81-for-help-to-bear-bereavement',
+    title: 'For Help to Bear Bereavement',
+    opens: ['heavenly father help us to', 'o heavenly father help us'],
+    texts: [
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 129,
+        parts: [
+          [
+            'O heavenly Father, help us to trust our loved ones to thy care. When sorrow darkens our lives, help us to look up to thee, remembering the cloud of witnesses by which we are compassed about. And grant that we on earth, rejoicing ever in thy presence, may share with them the rest and peace which thy presence gives; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-89-for-seeking-god',
+    title: 'For Seeking God',
+    opens: ['teach me to seek you', 'teach me to seek thee'],
+    from: 'Anselm’s Meditations',
+    texts: [
+      {
+        label: 'Anselm’s text',
+        work: 'anselm',
+        leaf: 302,
+        parts: [
+          [
+            'Teach me to seek Thee; and when I seek, show Thyself; for I can neither seek Thee unless Thou teach me, nor find Thee unless Thou show Thyself to me. Let me seek Thee by desiring, and desire Thee in seeking; let me find Thee by loving, and love Thee in finding.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-92-for-satisfaction-in-christ',
+    title: 'For Satisfaction in Christ',
+    opens: ['o god of your goodness', 'o god of thy goodness'],
+    from: 'Julian’s Revelations of Divine Love',
+    texts: [
+      {
+        label: 'Julian’s text',
+        work: 'norwich',
+        leaf: 99,
+        parts: [
+          [
+            'God, of Thy Goodness, give me Thyself: for Thou art enough to me, and I may nothing ask that is less that may be full worship to Thee; and if I ask anything that is less, ever me wanteth,—but only in Thee I have all.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-93-a-covenant-prayer',
+    title: 'A Covenant Prayer',
+    opens: ['i am no longer my'],
+    from: 'Wesley’s Directions for Renewing Our Covenant with God (1784)',
+    texts: [
+      {
+        label: 'Wesley’s text',
+        work: 'wesley',
+        leaf: 15,
+        parts: [
+          [
+            'I put myself wholly into thy hands: put me to what thou wilt, rank me with whom thou wilt; put me to doing, put me to suffering, let me be employed for thee, or laid aside for thee, exalted for thee, or trodden under foot for thee; let me be full, let me be empty, let me have all things, let me have nothing, I freely and heartily resign all to thy pleasure and disposal.',
+          ],
+        ],
+      },
+      {
+        label: 'Wesley’s text, at the end',
+        work: 'wesley',
+        leaf: 24,
+        parts: [
+          [
+            'O dreadful Jehovah, the Lord God Omnipotent, Father, Son, and Holy Ghost, Thou art now become my Covenant-Friend, and I through thy infinite grace, am become thy Covenant-Servant. Amen. So be it. And the Covenant which I have made on earth, let it be ratified in heaven.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-94-for-a-virtuous-heart',
+    title: 'For a Virtuous Heart',
+    opens: ['give me o lord a'],
+    source: [
+      {
+        work: 'tileston',
+        leaf: 65,
+        text: 'St. Thomas Aquinas (1225–1274).',
+      },
+    ],
+    texts: [
+      {
+        label: 'The prayer in English',
+        work: 'tileston',
+        leaf: 65,
+        parts: [
+          [
+            'Give me, O Lord, a steadfast heart, which no unworthy affection may drag downwards; give me an unconquered heart, which no tribulation can wear out; give me an upright heart, which no unworthy purpose may tempt aside. Bestow upon me also, O Lord my God, understanding to know Thee, diligence to seek Thee, wisdom to find Thee, and a faithfulness that may finally embrace Thee.—Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-96-for-union-with-christ-anima-christi',
+    title: 'For Union With Christ (Anima Christi)',
+    opens: ['soul of christ sanctify me'],
+    source: [
+      {
+        work: 'andrewes',
+        leaf: 390,
+        text: 'The Anima Christi is at least of the xivth century. Harl. MS. 1260 f. 158, of about 1370, and later books note that an indulgence was attached to the saying of it at the Elevation, by John XXII who died in 1334.',
+      },
+    ],
+    texts: [
+      {
+        label: 'An earlier English text',
+        work: 'treasury',
+        leaf: 21,
+        parts: [
+          [
+            'Soul of Christ, sanctify me! Body of Christ, save me! Blood of Christ, inebriate me! Water from the Side of Christ, wash me! Passion of Christ, strengthen me! O Good Jesu, hear me! Within Thy Wounds hide me! Suffer me not to be separated from Thee! From the malicious enemy defend me! In the hour of my death, call me, And bid me come to Thee; That with Thy Saints I may praise Thee For ever and ever. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-98-for-the-acceptance-of-prayer',
+    title: 'For the Acceptance of Prayer',
+    opens: [
+      'heavenly father you have promised',
+      'o heavenly father who hast promised',
+    ],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979book',
+        parts: [
+          [
+            'Heavenly Father, you have promised to hear what we ask in the Name of your Son: Accept and fulfill our petitions, we pray, not as we ask in our ignorance, nor as we deserve in our sinfulness, but as you know and love us in your Son Jesus Christ our Lord. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-99-for-the-acceptance-of-prayer',
+    title: 'For the Acceptance of Prayer',
+    opens: ['o lord our god accept'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979book',
+        parts: [
+          [
+            'O Lord our God, accept the fervent prayers of your people; in the multitude of your mercies, look with compassion upon us and all who turn to you for help; for you are gracious, O lover of souls, and to you we give glory, Father, Son, and Holy Spirit, now and for ever. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-106-for-spiritual-communion',
+    title: 'For Spiritual Communion',
+    opens: ['dear jesus i believe that'],
+    from: 'an act of spiritual communion by Alphonsus Liguori',
+    texts: [
+      {
+        label: 'Liguori’s text',
+        work: 'liguori',
+        leaf: 34,
+        parts: [
+          [
+            'My Jesus, I believe that Thou art present in the most holy Sacrament. I love Thee above all things, and I long to possess Thee within my soul. As I cannot now receive Thee sacramentally, come at least in spirit into my heart. I unite myself to Thee, as already there; never let me separate myself from Thee.',
+          ],
+        ],
+      },
+      {
+        label: 'The Treasury of Devotion',
+        work: 'treasury',
+        leaf: 119,
+        parts: [
+          [
+            'In union, O Dear Lord, with the faithful at every Altar of Thy Church, where Thy blessed Body and Blood are being offered to the Father, I desire to offer Thee praise and thanksgiving. I present to Thee my soul and body, with the earnest wish that I may be always united to Thee. And since I cannot now receive Thee sacramentally, I beseech Thee to come spiritually into my heart. I unite myself to Thee, and embrace Thee with all the affections of my soul. O let nothing ever separate Thee from me. Let me live and die in Thy love. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-107-after-communion',
+    title: 'After Communion',
+    opens: ['finished and perfected is the'],
+    from: 'the Liturgy of St. Basil',
+    texts: [
+      {
+        label: 'Andrewes, from the Liturgy of St. Basil',
+        work: 'andrewes',
+        leaf: 183,
+        parts: [
+          [
+            'Finished and perfected, so far forth as is in our power, O Christ our God, is the mystery of thy dispensation. For we have held the remembrance of thy death, we have seen the figure of thy resurrection, we have been filled with thine unending life, we have had fruition of thine inexhaustible delight: whereof in the world to come withal be Thou pleased that we all be accounted worthy.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-109-for-watchfulness',
+    title: 'For Watchfulness',
+    opens: ['thou who with thine own'],
+    from: 'Andrewes’s Preces Privatae',
+    texts: [
+      {
+        label: 'Andrewes’s text',
+        work: 'andrewes',
+        leaf: 80,
+        parts: [
+          [
+            'Thou who with thine own mouth hast avouched that at midnight the Bridegroom shall come: grant that the cry The Bridegroom cometh may sound evermore in our ears, that so we be never unprepared to meet Him, and save us.',
+            'Matt 25:6; Amos 4:12',
+          ],
+        ],
+        references: 'andrewes',
+      },
+    ],
+  },
+  {
+    id: 'prayer-110-for-joy-at-the-end-of-life',
+    title: 'For Joy at the End of Life',
+    opens: ['lord jesus be mindful of', 'o jesus be mindful of'],
+    from: 'Coverdale’s Fruitful Lessons',
+    texts: [
+      {
+        label: 'Coverdale’s text',
+        work: 'coverdale',
+        leaf: 317,
+        parts: [
+          [
+            'O Jesu, be mindful of thy promise; think upon us thy servants; and when we shall depart hence, speak unto our soul these loving words: “To day shalt thou be with me in joy.” O Lord Jesu Christ, remember us thy servants that trust in thee, when our tongue cannot speak, when the sight of our eyes faileth, and when our ears are stopped.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-112-the-communion-of-saints',
+    title: 'The Communion of Saints',
+    opens: ['o god of the spirits'],
+    texts: [
+      {
+        label: 'English 1928 text',
+        work: 'english1928',
+        leaf: 147,
+        parts: [
+          [
+            'O God of the spirits of all flesh, we praise and magnify thy holy name for all thy servants who have finished their course in thy faith and fear, for the Blessed Virgin Mary, for the holy Patriarchs, Prophets, Apostles, and Martyrs, and for all other thy righteous servants, known to us or unknown; and we beseech thee that, encouraged by their examples, and strengthened by their fellowship, we also may be found meet to be partakers of the inheritance of the Saints in light; through the merits of thy Son Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+      {
+        label: '1979 text',
+        work: 'bcp1979book',
+        parts: [
+          [
+            'O God, the King of saints, we praise and magnify thy holy Name for all thy servants who have finished their course in thy faith and fear; for the blessed Virgin Mary; for the holy patriarchs, prophets, apostles, and martyrs; and for all other thy righteous servants, known to us and unknown; and we beseech thee that, encouraged by their examples, aided by their prayers, and strengthened by their fellowship, we also may be partakers of the inheritance of the saints in light; through the merits of thy Son Jesus Christ our Lord. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-114-for-all-faithful-departed',
+    title: 'For All Faithful Departed',
+    opens: [
+      'almighty god with whom the',
+      'almighty god with whom do live the spirits of those who depart hence in the lord and with whom the souls of the faithful are in joy and felicity we praise and magnify thy holy name for all thy',
+    ],
+    adapted: true,
+    source: [
+      {
+        work: 'daniel',
+        leaf: 428,
+        text: 'The opening of this prayer is based upon a prayer for the departed in the Sarum office, beginning, “O God, with whom do live the spirits of the dead, and in whom the souls of the elect, after they have laid down the burden of the flesh, rejoice in full felicity,” &c.',
+      },
+    ],
+    texts: [
+      {
+        label: '1662 text',
+        work: 'bcp1662',
+        parts: [
+          [
+            'Almighty God, with whom do live the spirits of them that depart hence in the Lord, and with whom the souls of the faithful, after they are delivered from the burden of the flesh, are in joy and felicity;',
+            'Ex 3:6; Ps 16:11; 17:15; 73:24; Eccles 12:7; Luke 16:22; 20:38; 23:43; 2 Cor 5:4; Phil 1:23; Rev 14:13',
+            ['joy and felicity'],
+          ],
+          [
+            'We give thee hearty thanks, for that it hath pleased thee to deliver this our brother out of the miseries of this sinful world;',
+            '1 Sam 3:18; 2 Sam 12:19-23; 2 Kings 22:20; Job 1:21; 5:7; Ps 104:29; Is 57:1-2; John 16:33; 1 John 5:19',
+          ],
+          [
+            'beseeching thee, that it may please thee, of thy gracious goodness, shortly to accomplish the number of thine elect, and to hasten thy kingdom;',
+            'Is 2:2-4; 53:11; 60:22; Dan 2:44; Matt 6:10; 13:41-42, 49-50; 24:31; Rom 9:28; Rev 6:9-11; 22:20',
+          ],
+          [
+            'that we, with all those that are departed in the true faith of thy holy Name, may have our perfect consummation and bliss, both in body and soul, in thy eternal and everlasting glory; through Jesus Christ our Lord. Amen.',
+            'Dan 7:13-14; John 17:24; Phil 3:20-21; 1 Thess 4:17; 2 Tim 4:8; Heb 11:13, 39-40; 1 John 3:2; Rev 7:14-17; 11:15',
+          ],
+        ],
+      },
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 129,
+        parts: [
+          [
+            'Almighty God, with whom do live the spirits of them that depart hence in the Lord, and with whom the souls of the faithful, after they are delivered from the burden of the flesh, are in joy and felicity: We praise and magnify thy holy Name for all thy servants who have finished their course in thy faith and fear; and we most humbly beseech thee that at the day of the general resurrection, we, and all they who are of the mystical body of thy Son, may be set on his right hand, and hear that his most joyful voice, Come ye blessed of my Father, inherit the kingdom prepared for you from the foundation of the world. Grant this, O merciful Father, for the sake of Jesus Christ, our only Mediator and Advocate. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'prayer-115-for-the-coming-of-gods-kingdom',
+    title: 'For the Coming of God’s Kingdom',
+    opens: ['hasten o father the coming'],
+    texts: [
+      {
+        label: '1979 text',
+        work: 'bcp1979book',
+        parts: [
+          [
+            'Hasten, O Father, the coming of thy kingdom; and grant that we thy servants, who now live by faith, may with joy behold thy Son at his coming in glorious majesty; even Jesus Christ, our only Mediator and Advocate. Amen.',
+            '',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'collect-thanksgiving-day',
+    title: 'Thanksgiving Day',
+    opens: ['most merciful father we humbly', 'o most merciful father we'],
+    texts: [
+      {
+        label: 'Canadian 1918 text',
+        work: 'canadian',
+        leaf: 802,
+        parts: [
+          [
+            'O most merciful Father, we humbly thank thee for all thy gifts so freely bestowed upon us. For life and health and safety, for power to work and leisure to rest, for all that is beautiful in creation and in the lives of men, we praise and magnify thy holy Name. But, above all, we thank thee for our spiritual mercies in Christ Jesus our Lord, for the means of grace, and for the hope of glory. Fill our hearts with all joy and peace in believing; through Jesus Christ our Lord. Amen.',
+          ],
+        ],
+      },
+    ],
+  },
 ];

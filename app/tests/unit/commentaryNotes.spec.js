@@ -83,6 +83,27 @@ describe('commentary notes', () => {
     }
   });
 
+  it('names the Prayer Book of another country, or the author', () => {
+    const source = (words) => {
+      const [{ 0: note }] = notesForModules([
+        module('Collect', line(words, 'leader')),
+      ]);
+      return mount(OfficeNoteSource, { props: { note } })
+        .find('.note-books')
+        .text();
+    };
+    expect(
+      source(
+        'Almighty God, to whom we must account for all our powers and privileges: Guide and direct, we humbly pray, the minds of all those who are called to elect fit persons to serve.'
+      )
+    ).toBe('1979 and Canadian 1918 Prayer Books');
+    expect(
+      source(
+        'Our God, in whom we trust: Strengthen us not to regard overmuch who is for us or who is against us, but to see to it that we be with you in everything we do. Amen.'
+      )
+    ).toBe('From The Imitation of Christ');
+  });
+
   it('gives an opening sentence only the source of that sentence', () => {
     const opening = (words, citation) =>
       notesForModules([
@@ -287,7 +308,10 @@ describe('commentary notes', () => {
     expect(books('collect-of-the-day')).toBe(null);
     for (const { id, texts } of commentaryNotes.value) {
       for (const { label } of texts) {
-        expect(label, id).toMatch(/^(Bright’s|1662|1928|1979) text$/);
+        // A year in a label is the year of a Prayer Book
+        expect(label, id).toMatch(
+          /^(\D+|1662 text|1928 text|1979 text|Canadian 1918 text|English 1928 text)$/
+        );
       }
     }
   });
