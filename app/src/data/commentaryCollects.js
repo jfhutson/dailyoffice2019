@@ -3942,12 +3942,23 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 257,
-        text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us. Through etc.',
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 257,
+      text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 104,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-christmas-eve',
@@ -3966,12 +3977,23 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 122,
-        text: 'O God, who hast caused this most holy night to shine with the illumination of the true light; grant, we beseech thee, that as we have known the mysteries of this light on earth, we may also attain to the full enjoyment of it in heaven, Who with thee etc.',
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 122,
+      text: 'O God, who hast caused this most holy night to shine with the illumination of the true light; grant, we beseech thee, that as we have known the mysteries of this light on earth, we may also attain to the full enjoyment of it in heaven.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 66,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-the-first-sunday-of-christmas',
@@ -3999,17 +4021,23 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 126,
-        text: 'Grant, we beseech thee, Almighty God, unto us on whom is largely shed the new light of thy incarnate Word, that as by faith it enlightens the mind, so also it may shine forth in action. Through etc.',
-      },
-      {
         work: 'bright',
-        leaf: 47,
-        text: 'Grant, we beseech Thee, Almighty God, that as we are bathed in the new light of Thine Incarnate Word, that which shines by faith in our minds may blaze out likewise in our actions; through the same Jesus Christ our Lord. … Gregorian.',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 126,
+      text: 'Grant, we beseech thee, Almighty God, unto us on whom is largely shed the new light of thy incarnate Word, that as by faith it enlightens the mind, so also it may shine forth in action.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 67,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-the-second-sunday-of-christmas',
@@ -4026,7 +4054,25 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    source: [
+      {
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
+      },
+      {
+        work: 'husenbeth',
+        leaf: 37,
+        text: 'Putting wine and water into the chalice, he says, O God who didst wonderfully constitute the dignity of human nature, and still more wonderfully reform it: grant that by the mystery of this water and wine we may be partakers of his divinity, who vouchsafed to become a partaker of our human nature, Jesus Christ, thy Son our Lord',
+      },
+    ],
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 70,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-the-second-sunday-of-epiphany',
@@ -4185,16 +4231,27 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 257,
-        text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us. Through etc.',
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
       {
         work: 'chorley8',
         text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 257,
+      text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 104,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-maundy-thursday',
@@ -4265,12 +4322,23 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 312,
-        text: 'O God, who dost enlighten this most holy night with the glory of the Lord’s resurrection, preserve in the children of thy new family the spirit of adoption which thou hast given, that being renewed both in body and mind they may offer unto thee a pure service. Through etc.',
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 312,
+      text: 'O God, who dost enlighten this most holy night with the glory of the Lord’s resurrection, preserve in the children of thy new family the spirit of adoption which thou hast given, that being renewed both in body and mind they may offer unto thee a pure service.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 115,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-easter-day-ii',
@@ -4299,11 +4367,22 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'bright',
-        leaf: 65,
-        text: 'O God, Who for us hast willed Thy Son to endure the gibbet of the Cross, that Thou mightest drive away from us the power of the enemy; grant to us Thy servants to attain the grace of resurrection; through the same Jesus Christ our Lord. … Gregorian.',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['easter-procter', 'collects', 'three-collects'],
+    passages: ['gregorian', 'easter-procter', 'collects', 'three-collects'],
+    translation: {
+      work: 'bright',
+      leaf: 65,
+      text: 'O God, Who for us hast willed Thy Son to endure the gibbet of the Cross, that Thou mightest drive away from us the power of the enemy; grant to us Thy servants to attain the grace of resurrection.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 104,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-monday-of-easter-week',
@@ -4334,12 +4413,23 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 335,
-        text: 'Grant, we beseech thee, almighty God, that we who have celebrated with reverence this Paschal feast, may through it be found worthy to arrive at everlasting joys. Through etc.',
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 335,
+      text: 'Grant, we beseech thee, almighty God, that we who have celebrated with reverence this Paschal feast, may through it be found worthy to arrive at everlasting joys.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 122,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-tuesday-of-easter-week',
@@ -4408,8 +4498,14 @@ export const LATER_COLLECT_NOTES = [
         leaf: 80,
         text: 'We give Thee thanks, O God the Father, Who hast delivered us from the power of darkness, and translated us into the kingdom of Thy Son; grant therefore, we pray Thee, that as by His death He has recalled us to life, He may raise us up in His love to joys eternal. … Mozarabic.',
       },
+      {
+        work: 'procter',
+        leaf: 35,
+        text: 'though it takes various shapes in various places, Gallican in France, Ambrosian in Italy, Mozarabic in Spain, Celtic in the British Isles, it is at bottom one and the same, and probably derives directly from the earliest Use of the Western Church apart from Rome.',
+      },
     ],
     passages: ['collects', 'three-collects'],
+    from: 'the Mozarabic books of Spain',
   },
   {
     id: 'collect-the-second-sunday-of-easter',
@@ -4428,12 +4524,23 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 333,
-        text: 'Almighty everlasting God, who hast given unto us the Paschal sacrament in the covenant of the reconciliation of mankind, grant that what we profess in our minds we may practise in our lives. Through etc.',
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 333,
+      text: 'Almighty everlasting God, who hast given unto us the Paschal sacrament in the covenant of the reconciliation of mankind, grant that what we profess in our minds we may practise in our lives.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 121,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-the-fourth-sunday-of-easter',
@@ -4504,11 +4611,22 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'bright',
-        leaf: 101,
-        text: 'Grant us, O Lord, not to mind earthly things, but to love things heavenly; and even now, while we are placed among things that are passing away, to cleave to those that shall abide; through Jesus Christ our Lord. … Leonine.',
+        leaf: 228,
+        text: 'And doubtless the Collect-form, as we have it, is Western in every feature … It has a truly illustrious Roman parentage; its inventor, Mr. Freeman says, was S. Leo, emphatically and justly named the Great, who held the first see of Christendom from 440 to 461.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['leonine', 'collects', 'three-collects'],
+    translation: {
+      work: 'bright',
+      leaf: 101,
+      text: 'Grant us, O Lord, not to mind earthly things, but to love things heavenly; and even now, while we are placed among things that are passing away, to cleave to those that shall abide.',
+    },
+    original: {
+      work: 'leonine',
+      leaf: 43,
+      label: 'Latin text',
+    },
+    from: 'the Leonine Sacramentary',
   },
   {
     id: 'collect-proper-29-christ-the-king',

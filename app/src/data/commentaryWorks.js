@@ -119,6 +119,14 @@ export const WORKS = {
     name: 'The Roman Missal, translated into the English Language for the Use of the Laity, 1861',
     url: 'https://archive.org/details/romanmissaltran00churgoog',
   },
+  gregorian: {
+    name: 'The Gregorian Sacramentary under Charles the Great, edited by H. A. Wilson, 1915',
+    url: 'https://archive.org/details/gregoriansacrame00cath',
+  },
+  leonine: {
+    name: 'Sacramentarium Leonianum, edited by C. L. Feltoe, 1896',
+    url: 'https://archive.org/details/SacramentariumLeonianum1896',
+  },
 };
 
 /** The passages of commentary: their headings, and the pages they begin on. The

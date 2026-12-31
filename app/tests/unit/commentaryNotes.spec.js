@@ -245,9 +245,9 @@ describe('commentary notes', () => {
       return line.exists() ? line.text() : null;
     };
     expect(books('collect-the-second-sunday-in-lent')).toBe('1662 Prayer Book');
-    expect(books('collect-christmas-eve')).toBe('1979 Prayer Book');
+    expect(books('collect-the-first-sunday-in-lent')).toBe('1979 Prayer Book');
     expect(books('collect-the-first-sunday-of-christmas')).toBe(
-      '1928 and 1979 Prayer Books'
+      '1928 and 1979 Prayer Books, from the Gregorian Sacramentary'
     );
     expect(books('collect-of-the-day')).toBe(null);
     for (const { id, texts } of commentaryNotes.value) {
@@ -258,8 +258,9 @@ describe('commentary notes', () => {
   });
 
   it('gives the Latin of the collects in English', () => {
-    const translated = commentaryNotes.value.filter(({ original, id }) =>
-      Boolean(original && id.startsWith('collect-the-'))
+    const translated = commentaryNotes.value.filter(
+      ({ original, adapted, id }) =>
+        original && adapted && id.startsWith('collect-the-')
     );
     expect(translated.length).toBeGreaterThan(30);
     for (const { id, source, translation } of translated) {
@@ -281,10 +282,9 @@ describe('commentary notes', () => {
       'Almighty God, you have poured upon us the new light of your incarnate Word: Grant that this light'
     );
     expect(christmas.id).toBe('collect-the-first-sunday-of-christmas');
-    expect(christmas.source.map(({ work }) => work)).toEqual([
-      'sarum',
-      'bright',
-    ]);
+    expect(christmas.source[0].text).toContain('Gregory the Great');
+    expect(christmas.original.work).toBe('gregorian');
+    expect(christmas.translation.text).toContain('new light of thy incarnate');
     expect(christmas.texts.map(({ label }) => label)).toEqual([
       '1928 text',
       '1979 text',

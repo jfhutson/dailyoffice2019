@@ -25,7 +25,9 @@
 
   `source` is what the books say of where the text comes from, and `original`
   the page that has it in its first language, which is linked, not copied.
-  `translation` is that text in English, from an old book of its own.
+  `translation` is that text in English, from an old book of its own. `from`
+  names the old book of prayers that a collect new to the later Prayer Books
+  was taken from.
   `leaf` is the page of a book's scan.
 */
 export const COMMENTARY_NOTES = [
