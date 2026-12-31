@@ -26,13 +26,15 @@ const props = defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
 });
-// "1662 Prayer Book" or "1928 and 1979 Prayer Books"
+// "1662 Prayer Book", or "1928 and 1979 Prayer Books, from the …"
 const books = computed(() => {
-  const years = props.note.texts.map(({ label }) => label.split(' ')[0]);
-  return (
-    years.length &&
-    `${years.join(' and ')} Prayer Book${years.length > 1 ? 's' : ''}`
-  );
+  const years = props.note.texts
+    .map(({ label }) => label.split(' ')[0])
+    .filter((year) => /^\d+$/.test(year));
+  if (!years.length) return '';
+  const name = years.length > 1 ? 'Prayer Books' : 'Prayer Book';
+  const from = props.note.from ? `, from ${props.note.from}` : '';
+  return `${years.join(' and ')} ${name}${from}`;
 });
 const href = computed(() => {
   const { work, leaf } = props.note.original;

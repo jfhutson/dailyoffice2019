@@ -3942,12 +3942,23 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 257,
-        text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us. Through etc.',
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 257,
+      text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 104,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-christmas-eve',
@@ -3966,12 +3977,23 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 122,
-        text: 'O God, who hast caused this most holy night to shine with the illumination of the true light; grant, we beseech thee, that as we have known the mysteries of this light on earth, we may also attain to the full enjoyment of it in heaven, Who with thee etc.',
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 122,
+      text: 'O God, who hast caused this most holy night to shine with the illumination of the true light; grant, we beseech thee, that as we have known the mysteries of this light on earth, we may also attain to the full enjoyment of it in heaven.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 66,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-the-first-sunday-of-christmas',
@@ -3999,17 +4021,23 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 126,
-        text: 'Grant, we beseech thee, Almighty God, unto us on whom is largely shed the new light of thy incarnate Word, that as by faith it enlightens the mind, so also it may shine forth in action. Through etc.',
-      },
-      {
         work: 'bright',
-        leaf: 47,
-        text: 'Grant, we beseech Thee, Almighty God, that as we are bathed in the new light of Thine Incarnate Word, that which shines by faith in our minds may blaze out likewise in our actions; through the same Jesus Christ our Lord. … Gregorian.',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 126,
+      text: 'Grant, we beseech thee, Almighty God, unto us on whom is largely shed the new light of thy incarnate Word, that as by faith it enlightens the mind, so also it may shine forth in action.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 67,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-the-second-sunday-of-christmas',
@@ -4026,7 +4054,24 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['leonine', 'collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'It dates to the Leonine sacramentary (no. 1239), the earliest of the sacramentaries, as the collect of the first Christmas Mass.',
+      },
+      {
+        work: 'husenbeth',
+        leaf: 37,
+        text: 'Putting wine and water into the chalice, he says, O God who didst wonderfully constitute the dignity of human nature, and still more wonderfully reform it: grant that by the mystery of this water and wine we may be partakers of his divinity, who vouchsafed to become a partaker of our human nature, Jesus Christ, thy Son our Lord',
+      },
+    ],
+    original: {
+      work: 'leonine',
+      leaf: 182,
+      label: 'Latin text',
+    },
+    from: 'the Leonine Sacramentary',
   },
   {
     id: 'collect-the-second-sunday-of-epiphany',
@@ -4044,6 +4089,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'New to this edition of the Prayer Book, this collect is based upon the collect for the twentieth Sunday after Pentecost in the Book of Common Worship of the Church of South India [1963]',
+      },
+    ],
+    from: 'the Church of South India (1963)',
   },
   {
     id: 'collect-the-third-sunday-of-epiphany',
@@ -4061,6 +4113,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. Massey H. Shepherd, Jr. drafted this collect which recalls phrases from the collect for the feast day of Saint Andrew',
+      },
+    ],
   },
   {
     id: 'collect-the-second-to-last-sunday-of-epiphany-world-mission-sunday',
@@ -4076,11 +4134,25 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, on this day you opened the way of eternal life to every race and nation by the promised gift of your Holy Spirit: Shed abroad this gift throughout the world by the preaching of the Gospel, that it may reach to the ends of the earth; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, for ever and ever. Amen.',
+            'Acts 2',
           ],
         ],
+        references: 'hatchett',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gelasian', 'collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect of Pentecost, which alludes to the Pentecost event recorded in Acts 2, is new to this revision. It stresses the universality and missionary implications of the Gospel. Basic to the collect is the second of the collects of the Mass for Pentecost in the Gelasian sacramentary (no. 638)',
+      },
+    ],
+    from: 'the Gelasian Sacramentary',
+    translation: {
+      work: 'bright',
+      leaf: 84,
+      text: 'O God, Who by the mystery of this day’s festival dost sanctify Thy universal Church in every race and nation, shed abroad throughout the whole world the gift of the Holy Spirit; that the work wrought by Divine goodness at the first preaching of the Gospel may now also be extended among believing hearts.',
+    },
   },
   {
     id: 'collect-the-last-sunday-of-epiphany-transfiguration',
@@ -4098,12 +4170,29 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The English revision of 1928 first included this modern collect for the feast of the Transfiguration',
+      },
+    ],
+    from: 'the English revision of 1928',
   },
   {
     id: 'collect-the-first-sunday-in-lent',
     title: 'The First Sunday in Lent',
     opens: ['almighty god whose blessed son was'],
     texts: [
+      {
+        label: 'Bright’s text',
+        work: 'bright',
+        leaf: 259,
+        parts: [
+          [
+            'For the Tempted. Merciful and faithful High Priest, Who didst deign for us to be tempted of Satan; make speed to aid Thy servants who are assaulted by manifold temptations; and as Thou knowest their several infirmities, let each one find Thee mighty to save, Who livest, &c.',
+          ],
+        ],
+      },
       {
         label: '1979 text',
         work: 'bcp1979collects',
@@ -4115,6 +4204,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    from: 'Bright’s Ancient Collects (1862)',
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The new collect provided in the present edition is a revised version of one of the original collects in William Bright’s Ancient Collects [1862]',
+      },
+    ],
   },
   {
     id: 'collect-the-fourth-sunday-in-lent-1979',
@@ -4132,6 +4228,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    from: 'The Prayer Manual (1952)',
+    source: [
+      {
+        work: 'hatchett',
+        text: 'It is replaced by a revised version of a collect written by F. B. McNutt.',
+      },
+    ],
   },
   {
     id: 'collect-tuesday-of-holy-week',
@@ -4185,16 +4288,27 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 257,
-        text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us. Through etc.',
+        work: 'bright',
+        leaf: 239,
+        text: 'About a hundred years after Gelasius, Gregory the Great sat on the throne of Rome, A.D. 590–604. His Sacramentary, so deeply reverenced and widely adopted in the West, and often bound in gold, silver, and ivory, was compiled on the principle of condensing and shortening the Gelasian work.',
       },
       {
         work: 'chorley8',
         text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 257,
+      text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 104,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-maundy-thursday',
@@ -4247,6 +4361,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The new collect, drafted by Bishop Otis Charles, emphasizes the Sabbath theme of expectant waiting.',
+      },
+    ],
   },
   {
     id: 'collect-easter-eve',
@@ -4265,12 +4385,22 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 312,
-        text: 'O God, who dost enlighten this most holy night with the glory of the Lord’s resurrection, preserve in the children of thy new family the spirit of adoption which thou hast given, that being renewed both in body and mind they may offer unto thee a pure service. Through etc.',
+        work: 'hatchett',
+        text: 'The second of the collects is from the Eucharist of the Easter Vigil in the Gelasian (no. 454) and Gregorian (no. 377) sacramentaries, the Bobbio missal (no. 258), and the Sarum missal.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gelasian', 'gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 312,
+      text: 'O God, who dost enlighten this most holy night with the glory of the Lord’s resurrection, preserve in the children of thy new family the spirit of adoption which thou hast given, that being renewed both in body and mind they may offer unto thee a pure service.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 115,
+    },
+    from: 'the Gelasian and Gregorian Sacramentaries',
   },
   {
     id: 'collect-easter-day-ii',
@@ -4298,12 +4428,22 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'bright',
-        leaf: 65,
-        text: 'O God, Who for us hast willed Thy Son to endure the gibbet of the Cross, that Thou mightest drive away from us the power of the enemy; grant to us Thy servants to attain the grace of resurrection; through the same Jesus Christ our Lord. … Gregorian.',
+        work: 'hatchett',
+        text: 'The Gregorian sacramentary is the source for the first collect; it is appointed there as the second collect for the Wednesday of Holy Week (no. 324).',
       },
     ],
-    passages: ['easter-procter', 'collects', 'three-collects'],
+    passages: ['gregorian', 'easter-procter', 'collects', 'three-collects'],
+    translation: {
+      work: 'bright',
+      leaf: 65,
+      text: 'O God, Who for us hast willed Thy Son to endure the gibbet of the Cross, that Thou mightest drive away from us the power of the enemy; grant to us Thy servants to attain the grace of resurrection.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 104,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-monday-of-easter-week',
@@ -4334,12 +4474,22 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 335,
-        text: 'Grant, we beseech thee, almighty God, that we who have celebrated with reverence this Paschal feast, may through it be found worthy to arrive at everlasting joys. Through etc.',
+        work: 'hatchett',
+        text: 'This collect dates to the old Gallican books … A variant version is in the Gregorian sacramentary (no. 429) and in the Sarum missal for the Saturday in Easter Week.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'sarum',
+      leaf: 335,
+      text: 'Grant, we beseech thee, almighty God, that we who have celebrated with reverence this Paschal feast, may through it be found worthy to arrive at everlasting joys.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 122,
+    },
+    from: 'the old Gallican books',
   },
   {
     id: 'collect-tuesday-of-easter-week',
@@ -4352,11 +4502,20 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, who by the glorious resurrection of your Son Jesus Christ destroyed death and brought life and immortality to light: Grant that we, who have been raised with him, may abide in his presence and rejoice in the hope of eternal glory; through Jesus Christ our Lord, to whom, with you and the Holy Spirit, be dominion and praise for ever and ever. Amen.',
+            '2 Tim 1:10',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a revision of a collect included in Parish Prayers [1967]. The preamble is based on 2 Timothy 1:10',
+      },
+    ],
+    from: 'Parish Prayers (1967)',
   },
   {
     id: 'collect-wednesday-of-easter-week',
@@ -4378,11 +4537,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, whose blessed Son made himself known to his disciples in the breaking of bread: Open the eyes of our faith, that we may behold him in all his redeeming work; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            'Luke 24:35',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a revised version of the collect for the Monday in Easter Week of the 1928 Book, composed by the Rev. Dr. John W. Suter, Sr. It is associated with the story of our Lord’s appearance to the disciples at Emmaus after the resurrection, when He made Himself known “in the breaking of bread” (Lk. 24:35).',
+      },
+    ],
   },
   {
     id: 'collect-saturday-of-easter-week',
@@ -4404,12 +4571,17 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'bright',
-        leaf: 80,
-        text: 'We give Thee thanks, O God the Father, Who hast delivered us from the power of darkness, and translated us into the kingdom of Thy Son; grant therefore, we pray Thee, that as by His death He has recalled us to life, He may raise us up in His love to joys eternal. … Mozarabic.',
+        work: 'hatchett',
+        text: 'This new collect is a revision of a Mozarabic collect in William Bright’s Ancient Collects [1862] (page 58). In the Breviarium Gothicum it is appointed for Vespers on Friday and for Matins and Vespers on Saturday and Sunday in Easter Week.',
       },
     ],
     passages: ['collects', 'three-collects'],
+    from: 'the Mozarabic books of Spain',
+    translation: {
+      work: 'bright',
+      leaf: 80,
+      text: 'We give Thee thanks, O God the Father, Who hast delivered us from the power of darkness, and translated us into the kingdom of Thy Son; grant therefore, we pray Thee, that as by His death He has recalled us to life, He may raise us up in His love to joys eternal.',
+    },
   },
   {
     id: 'collect-the-second-sunday-of-easter',
@@ -4428,12 +4600,22 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'sarum',
-        leaf: 333,
-        text: 'Almighty everlasting God, who hast given unto us the Paschal sacrament in the covenant of the reconciliation of mankind, grant that what we profess in our minds we may practise in our lives. Through etc.',
+        work: 'hatchett',
+        text: 'It dates to the Gregorian sacramentary (no. 423). The translation is a revision of that by William Bright in Ancient Collects [1862] (pp. 56–57).',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gregorian', 'collects', 'three-collects'],
+    translation: {
+      work: 'bright',
+      leaf: 78,
+      text: 'Almighty and everlasting God, Who hast vouchsafed the Paschal mystery in the covenant of man’s reconciliation; grant unto our souls, that what we celebrate by our profession we may imitate in our practice.',
+    },
+    original: {
+      work: 'gregorian',
+      label: 'Latin text',
+      leaf: 121,
+    },
+    from: 'the Gregorian Sacramentary',
   },
   {
     id: 'collect-the-fourth-sunday-of-easter',
@@ -4446,11 +4628,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, whose Son Jesus is the good shepherd of your people: Grant that when we hear his voice we may know him who calls us each by name, and follow where he leads; who, with you and the Holy Spirit, lives and reigns, one God, for ever and ever. Amen.',
+            'John 10; Ezek 34',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., draws out several aspects of the theme which runs through many of the lections for this day, especially John 10 and Ezekiel 34.',
+      },
+    ],
   },
   {
     id: 'collect-day-of-pentecost-whitsunday-i',
@@ -4463,11 +4653,25 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, on this day you opened the way of eternal life to every race and nation by the promised gift of your Holy Spirit: Shed abroad this gift throughout the world by the preaching of the Gospel, that it may reach to the ends of the earth; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, for ever and ever. Amen.',
+            'Acts 2',
           ],
         ],
+        references: 'hatchett',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gelasian', 'collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect of Pentecost, which alludes to the Pentecost event recorded in Acts 2, is new to this revision. It stresses the universality and missionary implications of the Gospel. Basic to the collect is the second of the collects of the Mass for Pentecost in the Gelasian sacramentary (no. 638)',
+      },
+    ],
+    from: 'the Gelasian Sacramentary',
+    translation: {
+      work: 'bright',
+      leaf: 84,
+      text: 'O God, Who by the mystery of this day’s festival dost sanctify Thy universal Church in every race and nation, shed abroad throughout the whole world the gift of the Holy Spirit; that the work wrought by Divine goodness at the first preaching of the Gospel may now also be extended among believing hearts.',
+    },
   },
   {
     id: 'collect-proper-24',
@@ -4480,11 +4684,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Set us free, O God, from the bondage of our sins, and give us the liberty of that abundant life which you have made known to us in your Son our Savior Jesus Christ; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            'Gal 4:3-5; Rom 8:15, 19-21; John 10:10; Luke 4:16-21',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This new collect was drafted by the Rev. Dr. Massey H. Shepherd, Jr. Scriptural allusions include Gal. 4:3–5; Rom. 8:15 and 8:19–21; Jn. 10:10; and Lk. 4:16–21.',
+      },
+    ],
   },
   {
     id: 'collect-proper-26',
@@ -4504,11 +4716,22 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'bright',
-        leaf: 101,
-        text: 'Grant us, O Lord, not to mind earthly things, but to love things heavenly; and even now, while we are placed among things that are passing away, to cleave to those that shall abide; through Jesus Christ our Lord. … Leonine.',
+        leaf: 228,
+        text: 'And doubtless the Collect-form, as we have it, is Western in every feature … It has a truly illustrious Roman parentage; its inventor, Mr. Freeman says, was S. Leo, emphatically and justly named the Great, who held the first see of Christendom from 440 to 461.',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['leonine', 'collects', 'three-collects'],
+    translation: {
+      work: 'bright',
+      leaf: 101,
+      text: 'Grant us, O Lord, not to mind earthly things, but to love things heavenly; and even now, while we are placed among things that are passing away, to cleave to those that shall abide.',
+    },
+    original: {
+      work: 'leonine',
+      leaf: 43,
+      label: 'Latin text',
+    },
+    from: 'the Leonine Sacramentary',
   },
   {
     id: 'collect-proper-29-christ-the-king',
@@ -4526,6 +4749,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This is a somewhat free translation by Capt. Howard E. Galley of the collect of the Feast of Christ the King in the Roman Missal. Christ is portrayed as the king who frees those who are bound and unites under His gracious rule all who are divided.',
+      },
+    ],
+    from: 'the Roman Missal',
   },
   {
     id: 'collect-confession-of-saint-peter',
@@ -4546,6 +4776,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Gospel of the day is the obvious inspiration for this new collect. It makes plain that the rock on which the church is built is not Peter himself but the faith which he confessed. The Rev. Dr. Massey H. Shepherd, Jr. drafted the collect.',
+      },
+    ],
   },
   {
     id: 'collect-saint-joseph',
@@ -4563,6 +4799,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The reference in the preamble to the “family of thy servant David” is taken from the Canadian Prayer Book. The Rev. Dr. Massey H. Shepherd, Jr. drafted the collect for the present Book.',
+      },
+    ],
   },
   {
     id: 'collect-saint-philip-and-saint-james',
@@ -4580,6 +4822,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'A new collect, appropriate for the commemoration of these saints, has been modeled on the second collect of the Common of a Bishop in the South African Prayer Book (1954).',
+      },
+    ],
   },
   {
     id: 'collect-saint-barnabas',
@@ -4592,11 +4840,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Grant, O God, that we may follow the example of your faithful servant Barnabas, who, seeking not his own renown but the well-being of your Church, gave generously of his life and substance for the relief of the poor and the spread of the Gospel; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            'Acts 4:32-37; 9:19-30; 13:1-3',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'A new collect with specific reference to events in the life of the apostle was drafted by the Rev. Dr. Massey H. Shepherd, Jr. Allusions to the Scriptures include Acts 4:32–37; 9:19–30; and 13:1–3.',
+      },
+    ],
   },
   {
     id: 'collect-saint-peter-and-saint-paul',
@@ -4609,11 +4865,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, whose blessed apostles Peter and Paul glorified you by their martyrdom: Grant that your Church, instructed by their teaching and example, and knit together in unity by your Spirit, may ever stand firm upon the one foundation, which is Jesus Christ our Lord; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            '1 Cor 3:11',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., commemorates the martyrdom of both Peter and Paul. … The petition alludes to 1 Cor. 3:11.',
+      },
+    ],
   },
   {
     id: 'collect-saint-mary-magdalene',
@@ -4634,6 +4898,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The present collect is based on that of the English revision of 1928',
+      },
+    ],
+    from: 'the English revision of 1928',
   },
   {
     id: 'collect-saint-james',
@@ -4646,11 +4917,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O gracious God, we remember before you today your servant and apostle James, first among the Twelve to suffer martyrdom for the Name of Jesus Christ; and we pray that you will pour out upon the leaders of your Church that spirit of self-denying service by which alone they may have true authority among your people; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+            'Acts 11:27-12:3; Matt 20:20-28',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. Charles M. Guilbert drafted this collect … on two other incidents in his life, narrated in the Epistle and Gospel for the day (Acts 11:27–12:3 and Mt. 20:20–28).',
+      },
+    ],
   },
   {
     id: 'collect-the-transfiguration',
@@ -4678,8 +4957,8 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'chorley6',
-        text: 'One Feast was added to the Calendar: “The Feast of the Transfiguration of Christ,” the Collect for which read: O God, who on the mount didst reveal to chosen witnesses thine only-begotten Son',
+        work: 'hatchett',
+        text: 'This is a slightly revised version of the collect the Rev. Dr. William Reed Huntington wrote for the day, based on the Lukan story of the transfiguration. It was first included in the 1892 Prayer Book.',
       },
     ],
     passages: ['collects', 'three-collects'],
@@ -4700,6 +4979,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This feast is new to the American Prayer Book and the collect is a revised form of that provided in the South African Prayer Book [1954]',
+      },
+    ],
+    from: 'the South African Prayer Book (1954)',
   },
   {
     id: 'collect-holy-cross-day',
@@ -4712,11 +4998,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, whose Son our Savior Jesus Christ was lifted high upon the cross that he might draw the whole world to himself: Mercifully grant that we, who glory in the mystery of our redemption, may have grace to take up our cross and follow him; who lives and reigns with you and the Holy Spirit, one God, in glory everlasting. Amen.',
+            'John 3:14-15; Gal 6:14; Matt 16:24',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. Massey H. Shepherd, Jr. drafted this new collect. Scriptural allusions include John 3:14–15, Galatians 6:14, and Matthew 16:24.',
+      },
+    ],
   },
   {
     id: 'collect-saint-james-of-jerusalem',
@@ -4734,6 +5028,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This feast day, new to this Prayer Book, has a collect drafted by the Rev. Dr. Massey H. Shepherd, Jr. The petition calls to our minds the ministry of reconciliation performed by James in his position as head of the church in Jerusalem as he labored to reconcile Jewish and Gentile Christians in one body.',
+      },
+    ],
   },
   {
     id: 'collect-saint-simon-and-saint-jude',
@@ -4751,6 +5051,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The characteristic of zeal associated with Simon provides the keynote for the collect drafted by the Rev. Dr. Massey H. Shepherd, Jr.',
+      },
+    ],
   },
   {
     id: 'collect-ember-day-ii',
@@ -4768,6 +5074,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second collect, “For the choice of fit persons for the ministry,” drafted by the Rev. Dr. H. Boone Porter, took as its inspiration a prayer from Bishop John Cosin’s Collection of Private Devotions (1627) which had been included in the 1662 Book as one of two prayers to be said daily during the ember weeks',
+      },
+    ],
   },
   {
     id: 'collect-rogation-day-i',
@@ -4785,6 +5097,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The collect “For fruitful seasons” is a revised and amplified version of the collect for the rogation days included in the 1928 revision. It seems to have been influenced by a prayer “For the Fruits of the Earth” written by Bishop John Cosin and first printed in his Collection of Private Devotions (1627). The revision uses phrases from a prayer by E. W. Benson.',
+      },
+    ],
   },
   {
     id: 'collect-rogation-day-ii',
@@ -4802,6 +5120,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second collect, “For commerce and industry,” is modeled after the occasional prayer “For Industry” in the Canadian Prayer Book.',
+      },
+    ],
   },
   {
     id: 'collect-independence-day',
@@ -4829,8 +5153,8 @@ export const LATER_COLLECT_NOTES = [
     ],
     source: [
       {
-        work: 'chorley8',
-        text: 'In the new Book there is provided a Collect, Epistle and Gospel for “Independence Day,” the Collect reading: O Eternal God, through whose mighty power our fathers won their liberties of old',
+        work: 'hatchett',
+        text: 'This is a revised version of a collect, first included in the Prayer Book of 1928, composed by Bishop Edward Lambe Parsons.',
       },
     ],
     passages: ['collects', 'three-collects'],
@@ -4850,11 +5174,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, who gave to your servant N. boldness to confess the Name of our Savior Jesus Christ before the rulers of this world, and courage to die for this faith: Grant that we may always be ready to give a reason for the hope that is in us, and to suffer gladly for the sake of our Lord Jesus Christ; who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            '1 Pet 3:15; 4:16',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect was prepared for use on the feast of Saint Polycarp in Prayer Book Studies XII: The Propers for the Minor Holy Days. It is based on 1 Peter 3:15 and 4:16.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-missionary-or-evangelist',
@@ -4870,11 +5202,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty and everlasting God, we thank you for your servant N., whom you called to preach the Gospel to the people of _________ (or to the __________ people). Raise up in this and every land evangelists and heralds of your kingdom, that your Church may proclaim the unsearchable riches of our Savior Jesus Christ; who lives and reigns with you and the Holy Spirit, one God, now and for ever. Amen.',
+            'Eph 3:8; Col 2:19',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect is a slightly revised form of one from the Indian Prayer Book supplement; this prayer was new to the English Prayer Book of 1928. Scriptural references are Eph. 3:8 and Col. 2:19.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-pastor',
@@ -4890,11 +5230,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, our heavenly Father, who raised up your faithful servant N., to be a [bishop and] pastor in your Church and to feed your flock: Give abundantly to all pastors the gifts of your Holy Spirit, that they may minister in your household as true servants of Christ and stewards of your divine mysteries; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            '1 Cor 4:1',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second collect is a revision of the collect “Of a Bishop or Archbishop” in the Canadian Prayer Book (1959). Scriptural allusions include 1 Corinthians 4:1.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-teacher-of-the-faith',
@@ -4913,11 +5261,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, you gave to your servant N. special gifts of grace to understand and teach the truth as it is in Christ Jesus: Grant that by this teaching we may know you, the one true God, and Jesus Christ whom you have sent; who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            'Eph 4:21; John 17:3',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The second collect is based on that for “Doctors of the Church” from the Book of Common Worship of the Church of South India [1963]. The added preamble contains an allusion to Ephesians 4:21. The petition has John 17:3 as its source.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-monastic-or-religious',
@@ -4930,11 +5286,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, whose blessed Son became poor that we through his poverty might be rich: Deliver us from an inordinate love of this world, that we, inspired by the devotion of your servant N., may serve you with singleness of heart, and attain to the riches of the age to come; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            '2 Cor 8:9; Eph 6:5',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect is a revised version of that “Of a Religious” from the Indian Prayer Book supplement. Scriptural allusions include 2 Corinthians 8:9 and Ephesians 6:5.',
+      },
+    ],
   },
   {
     id: 'collect-of-an-ecumenist',
@@ -4947,11 +5311,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, whose blessed apostles Peter and Paul glorified you by their martyrdom: Grant that your Church, instructed by their teaching and example, and knit together in unity by your Spirit, may ever stand firm upon the one foundation, which is Jesus Christ our Lord; who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            '1 Cor 3:11',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., commemorates the martyrdom of both Peter and Paul. … The petition alludes to 1 Cor. 3:11.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-reformer-of-the-church',
@@ -4967,11 +5339,19 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'O God, by whose grace your servant N., kindled with the flame of your love, became a burning and a shining light in your Church: Grant that we also may be aflame with the spirit of love and discipline, and walk before you as children of light; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, now and for ever. Amen.',
+            'Eph 5:8',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The collect “Of an Abbot or Abbess” in the Prayer Book of the Province of South Africa (1954) is the basis for the second collect. The petition stresses the need for discipline as well as love. Among the scriptural sources is Ephesians 5:8.',
+      },
+    ],
   },
   {
     id: 'collect-of-a-renewer-of-society',
@@ -4992,6 +5372,18 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The third collect is in the Missale Gothicum, a Gallican sacramentary probably from the seventh century (no. 455), for use as the collect at the exchange of the peace at the commemoration of a martyr. William Bright’s translation from Ancient Collects [1862] (p. 69) was the first of the two collects provided in the single proper “For a Saint’s Day” in the 1928 Prayer Book.',
+      },
+    ],
+    from: 'the Missale Gothicum',
+    translation: {
+      work: 'bright',
+      leaf: 91,
+      text: 'Almighty and everlasting God, Who dost enkindle the flame of Thy love in the hearts of the Saints, grant to our minds the same faith and power of love; that as we rejoice in their triumphs, we may profit by their examples.',
+    },
   },
   {
     id: 'collect-of-any-commemoration-i',
@@ -5016,14 +5408,16 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, you have surrounded us with a great cloud of witnesses: Grant that we, encouraged by the good example of your servant N., may persevere in running the race that is set before us, until at last we may with him attain to your eternal joy; through Jesus Christ, the pioneer and perfecter of our faith, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. Amen.',
+            'Heb 12:1-2',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     source: [
       {
-        work: 'chorley8',
-        text: 'The last of the additions to the Collects, Epistles and Gospels is for “A Saint’s Day” which can be used for the commemoration of any Saint not named in the Calendar of Saint’s Days.',
+        work: 'hatchett',
+        text: 'This is a revised version of the second collect provided for “A Saint’s Day” in the 1928 Prayer Book. The commission drafted it, using as a basis Hebrews 12:1–2.',
       },
     ],
     passages: ['collects', 'three-collects'],
@@ -5044,5 +5438,11 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Roddey Reid wrote the third collect, a new one reminding us that saints support us in two ways: by their witness or example certainly, but also by surrounding us with their love and their prayers.',
+      },
+    ],
   },
 ];

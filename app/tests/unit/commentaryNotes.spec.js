@@ -16,6 +16,7 @@ import { createStore } from 'vuex';
 import Collect from '@/components/Collect.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
+import OfficeNoteText from '@/components/OfficeNoteText.vue';
 import passages from '@/data/commentaryPassages';
 import { PASSAGES, WORKS } from '@/data/commentaryWorks';
 import {
@@ -186,10 +187,11 @@ describe('commentary notes', () => {
         for (const text of where || []) {
           expect(text, note.id).toMatch(/^[a-z]+( [a-z]+)*$/);
         }
-        // "Ps 51:15; 63:5; 1 John 2:1-2", "Ps 32; 51", "Jude 24-25"
+        // "Ps 51:15; 63:5; 1 John 2:1-2", "Ps 32; 51", "Jude 24-25",
+        // "Acts 11:27-12:3"
         if (verses) {
           expect(verses, note.id).toMatch(
-            /^((^|; )([123] )?([A-Z][a-z]+ )?\d+(-\d+)?(:\d+(-\d+)?(, \d+(-\d+)?)*)?)+$/
+            /^((^|; )([123] )?([A-Z][a-z]+ )?\d+(-\d+)?(:\d+(-\d+(:\d+)?)?(, \d+(-\d+)?)*)?)+$/
           );
         }
       }
@@ -237,6 +239,21 @@ describe('commentary notes', () => {
     }
   });
 
+  it('credits the references to the book that has them', () => {
+    const credit = (noteId) => {
+      const note = commentaryNotes.value.find(({ id }) => id === noteId);
+      const plugins = [createStore({ state: { settings: {} } })];
+      const wrapper = mount(OfficeNoteText, {
+        props: { note },
+        global: { plugins },
+      });
+      return wrapper.find('.note-more[open]').text();
+    };
+    expect(credit('venite')).toContain('1839');
+    expect(credit('god-of-hope')).toContain('1979');
+    expect(credit('collect-proper-24')).toContain('Hatchett');
+  });
+
   it('names the Prayer Books that have the text', () => {
     const books = (noteId) => {
       const note = commentaryNotes.value.find(({ id }) => id === noteId);
@@ -245,21 +262,25 @@ describe('commentary notes', () => {
       return line.exists() ? line.text() : null;
     };
     expect(books('collect-the-second-sunday-in-lent')).toBe('1662 Prayer Book');
-    expect(books('collect-christmas-eve')).toBe('1979 Prayer Book');
+    expect(books('collect-the-first-sunday-in-lent')).toBe(
+      '1979 Prayer Book, from Bright’s Ancient Collects (1862)'
+    );
+    expect(books('collect-saint-barnabas')).toBe('1979 Prayer Book');
     expect(books('collect-the-first-sunday-of-christmas')).toBe(
-      '1928 and 1979 Prayer Books'
+      '1928 and 1979 Prayer Books, from the Gregorian Sacramentary'
     );
     expect(books('collect-of-the-day')).toBe(null);
     for (const { id, texts } of commentaryNotes.value) {
       for (const { label } of texts) {
-        expect(label, id).toMatch(/^(1662|1928|1979) text$/);
+        expect(label, id).toMatch(/^(Bright’s|1662|1928|1979) text$/);
       }
     }
   });
 
   it('gives the Latin of the collects in English', () => {
-    const translated = commentaryNotes.value.filter(({ original, id }) =>
-      Boolean(original && id.startsWith('collect-the-'))
+    const translated = commentaryNotes.value.filter(
+      ({ original, adapted, id }) =>
+        original && adapted && id.startsWith('collect-the-')
     );
     expect(translated.length).toBeGreaterThan(30);
     for (const { id, source, translation } of translated) {
@@ -281,10 +302,9 @@ describe('commentary notes', () => {
       'Almighty God, you have poured upon us the new light of your incarnate Word: Grant that this light'
     );
     expect(christmas.id).toBe('collect-the-first-sunday-of-christmas');
-    expect(christmas.source.map(({ work }) => work)).toEqual([
-      'sarum',
-      'bright',
-    ]);
+    expect(christmas.source[0].text).toContain('Gregory the Great');
+    expect(christmas.original.work).toBe('gregorian');
+    expect(christmas.translation.text).toContain('new light of thy incarnate');
     expect(christmas.texts.map(({ label }) => label)).toEqual([
       '1928 text',
       '1979 text',

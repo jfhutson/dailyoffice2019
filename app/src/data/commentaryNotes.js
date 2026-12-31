@@ -18,14 +18,16 @@
   or the office lacks them, the note goes with the one before. The references
   are all those printed beside the words in the 1839 book, checked against its
   scanned pages, with numbers written as "Ps 51:15". Texts from 1979 have
-  only the citation that book prints.
+  only the citation that book prints, or those of the work in `references`.
 
   With `adapted`, the office has the parts in another order or leaves some out:
   a part that it lacks has no note, and stands only in the whole text.
 
   `source` is what the books say of where the text comes from, and `original`
   the page that has it in its first language, which is linked, not copied.
-  `translation` is that text in English, from an old book of its own.
+  `translation` is that text in English, from an old book of its own. `from`
+  names the old book, or the passage of Scripture, that a text new to the later
+  Prayer Books was taken from.
   `leaf` is the page of a book's scan.
 */
 export const COMMENTARY_NOTES = [
@@ -2286,6 +2288,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Exodus 15',
   },
   {
     id: 'ecce-deus',
@@ -2306,6 +2309,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Isaiah 12',
   },
   {
     id: 'quaerite-dominum',
@@ -2323,6 +2327,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Isaiah 55',
   },
   {
     id: 'surge-illuminare',
@@ -2344,6 +2349,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Isaiah 60',
   },
   {
     id: 'kyrie-pantokrator',
@@ -2361,6 +2367,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'the Prayer of Manasseh',
   },
   {
     id: 'dignus-es',
@@ -2381,6 +2388,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Revelation 4 and 5',
   },
   {
     id: 'magna-et-mirabilia',
@@ -2398,6 +2406,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Revelation 15',
   },
   {
     id: 'benedictus-es',
@@ -2818,6 +2827,10 @@ export const COMMENTARY_NOTES = [
         leaf: 421,
         text: 'The Versicles seem to have been taken not directly from the suffrages of the Breviary … but rather from the following similar selection which was used in the form of ‘Bidding the Bedes’',
       },
+      {
+        work: 'hatchett',
+        text: 'The ultimate source is Pss. 85:7; 20:9; 132:9; 28:11; 122:7 (as modified in the Primer of Henry VIII); and 51:11a and 12b.',
+      },
     ],
     original: {
       work: 'procter',
@@ -2879,6 +2892,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. William Reed Huntington called this collect, which first appeared in his Materia Ritualis [1882], a “cento of phrases” from the daily morning prayers of William Bright’s Ancient Collects [1862] (pp. 5–8). The collect clearly was inspired by the canticle Benedictus Dominus Deus of the daily office.',
+      },
+    ],
   },
   {
     id: 'collect-peace',
@@ -2936,6 +2955,10 @@ export const COMMENTARY_NOTES = [
         work: 'blunt',
         leaf: 228,
         text: 'This beautiful prayer is translated from one which was used at Lauds in the ancient services, and was also the Post-Communion of a special Eucharistic Office on the subject of peace. It appears in the Sacramentaries of Gelasius and Gregory the Great',
+      },
+      {
+        work: 'hatchett',
+        text: 'The close of the preamble, a phrase from a meditation of Saint Augustine of Hippo, might be translated more literally “Whom to know is to live, whom to serve is to reign.” … Scriptural allusions include Jn. 17:3; Jn. 8:31–36; and Ps. 27:1–4.',
       },
     ],
     original: {
@@ -3013,6 +3036,10 @@ export const COMMENTARY_NOTES = [
         leaf: 228,
         text: 'It is found in Menard’s edition of Gregory the Great’s Sacramentary',
       },
+      {
+        work: 'hatchett',
+        text: 'The Gelasian (no. 1576) and the Gregorian (no. 1491) sacramentaries, and the Gallican Bobbio missal (no. 569) contain among a series of prayers for use at Matins the prayer from which this collect developed',
+      },
     ],
     original: {
       work: 'blunt',
@@ -3038,6 +3065,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'In the Canadian Prayer Book of 1922 this is the first of the additional prayers for use at family prayer, under the title “For Remembrance of God’s Presence.” It came into that edition from the collection A Chain of Prayer Across the Ages [1913], where it is designated “From an Ancient Collect.”',
+      },
+    ],
   },
   {
     id: 'collect-endurance',
@@ -3056,13 +3089,13 @@ export const COMMENTARY_NOTES = [
     ],
     source: [
       {
+        work: 'hatchett',
+        text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis (1882) … The 1928 revision adopted it for use as the collect for Monday in Holy Week, which previously had no proper collect. … The preamble is from the exhortation contained in the office for the visitation of the sick in Prayer Books before the 1928 revision. The source of this portion was Hermann’s Consultation [1543].',
+      },
+      {
         work: 'bcp1662',
         leaf: 266,
         text: 'he himself went not up to joy, but first he suffered pain; he entered not into his glory before he was crucified. So truly our way to eternal joy is to suffer here with Christ',
-      },
-      {
-        work: 'chorley8',
-        text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
       },
     ],
   },
@@ -3077,8 +3110,16 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Almighty God, who after the creation of the world rested from all your works and sanctified a day of rest for all your creatures: Grant that we, putting away all earthly anxieties, may be duly prepared for the service of your sanctuary, and that our rest here upon earth may be a preparation for the eternal rest promised to your people in heaven; through Jesus Christ our Lord. Amen.',
+            'Gen 2:2-3; Matt 6:24-34; Luke 12:22-32; Heb 4',
           ],
         ],
+        references: 'hatchett',
+      },
+    ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The author of this new collect was Edward Benson, archbishop of Canterbury (1882–1896). The word “rest” replaces “Sabbath” of the original. Scriptural allusions include Gen. 2:2–3; Mt. 6:24–34; Lk. 12:22–32; Heb. 4; and Rev. 14:23.',
       },
     ],
   },
@@ -3088,16 +3129,34 @@ export const COMMENTARY_NOTES = [
     opens: ['lord god whose son our savior jesus christ'],
     texts: [
       {
+        label: 'Bright’s text',
+        work: 'bright',
+        leaf: 256,
+        parts: [
+          [
+            'Sunday Evening. O Lord, Who by triumphing over the powers of darkness, didst prepare our place in the New Jerusalem; grant us, who have this day given thanks for Thy Resurrection, to praise Thee in that City whereof Thou art the Light; where with the Father, &c.',
+          ],
+        ],
+      },
+      {
         label: '1979 text',
         work: 'bcp1979evening',
         parts: [
           [
             'Lord God, whose Son our Savior Jesus Christ triumphed over the powers of death and prepared for us our place in the new Jerusalem: Grant that we, who have this day given thanks for his resurrection, may praise you in that City of which he is the light, and where he lives and reigns for ever and ever. Amen.',
-            '',
+            'Rev 21',
           ],
         ],
+        references: 'hatchett',
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This collect, new to this revision, is based on Revelation 21. It stresses two themes associated with the Lord’s Day. Sunday is the day of the resurrection, and it is the foretaste or pledge of the eschaton. This is a revised version of one of the original prayers of William Bright printed in the appendix to his Ancient Collects [1862], page 234.',
+      },
+    ],
+    from: 'Bright’s Ancient Collects (1862)',
   },
   {
     id: 'evening-peace',
@@ -3161,6 +3220,10 @@ export const COMMENTARY_NOTES = [
         leaf: 430,
         text: 'The Second Collect, for Peace, is from the old Roman storehouse, and occurs in the Gelasian Sacramentary.',
       },
+      {
+        work: 'hatchett',
+        text: 'In the Gelasian (no. 1472) and Gregorian (no. 1343) sacramentaries and the Sarum missal, this is the initial collect of the Mass for peace.',
+      },
     ],
     original: {
       work: 'blunt',
@@ -3207,6 +3270,10 @@ export const COMMENTARY_NOTES = [
         leaf: 430,
         text: 'The Third Collect, for Aid against all Perils, which is also in the Gelasian Sacramentary, is the invariable Collect of Compline in the Sarum Breviary.',
       },
+      {
+        work: 'hatchett',
+        text: 'This collect is included among the prayers for Vespers in the Gelasian sacramentary (no. 1589) and the Gallican Bobbio missal (no. 565), and is also among the prayers for the daily office in the Gregorian sacramentary (no. 936), and in the Sarum office of Compline.',
+      },
     ],
     original: {
       work: 'blunt',
@@ -3238,11 +3305,19 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Lord Jesus Christ, by your death you took away the sting of death: Grant to us your servants so to follow in faith where you have led the way, that we may at length fall asleep peacefully in you and wake up in your likeness; for your tender mercies’ sake. Amen.',
-            '',
+            '1 Cor 15:54-57; John 14:6; 1 Cor 15:17-19; 1 Thess 4:14-15; Rom 6:5',
           ],
         ],
+        references: 'hatchett',
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The 1892 Book adapted this prayer from The Priest’s Prayer Book [seventh edition, 1890] as one of the three additional prayers printed at the end of the burial rite. … Scriptural allusions include: 1 Cor. 15:54–57; Jn. 14:6; 1 Cor. 15:17–19; 1 Thess. 4:14–15; and Rom. 6:5.',
+      },
+    ],
+    from: 'The Priest’s Prayer Book (seventh edition, 1890)',
   },
   {
     id: 'evening-saturdays',
@@ -3260,6 +3335,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The present edition takes this prayer from A Chain of Prayer Across the Ages [1913] which adapted it from the Sarum breviary. This collect is particularly appropriate for the eve of Sunday, the day of light and the foretaste of the eschaton.',
+      },
+    ],
+    from: 'the Sarum Breviary',
   },
   {
     id: 'evening-protection',
@@ -3287,6 +3369,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis [1882]. It first appeared in the 1928 Book, although it was proposed for the 1892 revision. It is a cento of phrases from William Bright’s translations, Ancient Collects [1862] (pp. 10–11). The preamble is taken from the Mozarabic breviary and the conclusion of the petition is from the Gelasian sacramentary (no. 1594).',
+      },
+    ],
   },
   {
     id: 'evening-presence',
@@ -3299,11 +3387,19 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Lord Jesus, stay with us, for evening is at hand and the day is past; be our companion in the way, kindle our hearts, and awaken hope, that we may know you as you are revealed in Scripture and the breaking of bread. Grant this for the sake of your love. Amen.',
-            '',
+            'Luke 24:13-35',
           ],
         ],
+        references: 'hatchett',
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This collect, based upon the story of the appearance to the disciples at Emmaus (Lk. 24:13–35), is from the Roman breviary of Paul VI, where it is appointed for use at Vespers on Monday of Week 4.',
+      },
+    ],
+    from: 'the Roman Breviary',
   },
   {
     id: 'clergy-and-people',
@@ -3392,14 +3488,16 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'O God, you have made of one blood all the peoples of the earth, and sent your blessed Son to preach peace to those who are far off and to those who are near: Grant that people everywhere may seek after you and find you; bring the nations into your fold; pour out your Spirit upon all flesh; and hasten the coming of your kingdom; through Jesus Christ our Lord. Amen.',
+            'Acts 17:26; Eph 2:17; Is 57:19; Joel 2:28; Acts 2:17',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     source: [
       {
-        work: 'chorley6',
-        text: 'The occasional prayers were enriched by the addition of three new ones: “For Unity”; “For Missions”',
+        work: 'hatchett',
+        text: 'The second of the prayers for mission was written by George Edward Lynch Cotton, missionary bishop of Calcutta, India (1850–1866). … It embodies a number of scriptural quotations: Acts 17:26; Eph. 2:17; Is. 57:19; Jl. 2:28; and Acts 2:17.',
       },
     ],
   },
@@ -3423,6 +3521,10 @@ export const COMMENTARY_NOTES = [
     ],
     source: [
       {
+        work: 'hatchett',
+        text: 'Charles Henry Brent, bishop of the Philippines (1901–1918) and of Western New York (1918–1929), wrote the third of the prayers for mission. It was published in his work With God in Prayer [1907].',
+      },
+      {
         work: 'brent',
         leaf: 46,
         text: 'Lord Jesus, who didst stretch out Thine arms of love on the hard wood of the Cross that all men might come within the reach of Thy saving embrace, clothe us in Thy Spirit, that we, stretching forth our hands in loving labor for others, may bring those who know Thee not to the knowledge and love of Thee, who with the Father and the Holy Ghost livest and reignest God. Amen.',
@@ -3445,6 +3547,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first prayer is from Memorials Upon Several Occasions, a volume published anonymously in 1933. … The author was the editor of the volume, Eric Milner-White.',
+      },
+    ],
   },
   {
     id: 'mission-watch',
@@ -3462,6 +3570,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'Saint Augustine of Hippo is the source for the second prayer which is also the first of the intercessions of Compline',
+      },
+    ],
+    from: 'St. Augustine of Hippo',
   },
   {
     id: 'mission-signs',
@@ -3482,6 +3597,19 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The third prayer is a revised version of one of William Bright’s translations in Ancient Collects [1862] (p. 175). The source is the Gelasian sacramentary, in which it is the second of two prayers for those coming into a house (no. 1555).',
+      },
+    ],
+    from: 'the Gelasian Sacramentary',
+    passages: ['gelasian'],
+    translation: {
+      work: 'bright',
+      leaf: 197,
+      text: 'O God, Who makest manifest to us in Thy servants the signs of Thine own Presence, send forth upon us the Spirit of love; that by the coming of our brethren and fellow-servants, Thy bountiful grace may be increased in ourselves.',
+    },
   },
   {
     id: 'general-thanksgiving',
@@ -3552,6 +3680,10 @@ export const COMMENTARY_NOTES = [
         leaf: 266,
         text: 'The first portion of it appears to be borrowed from the following opening of a Thanksgiving composed by Queen Elizabeth after one of her progresses',
       },
+      {
+        work: 'hatchett',
+        text: 'The benefits of His redemption are described as the means of grace and the hope of glory. Scriptural allusions include Col. 1:27, Ps. 51:15, and Lk. 1:75.',
+      },
     ],
   },
   {
@@ -3606,6 +3738,10 @@ export const COMMENTARY_NOTES = [
         leaf: 427,
         text: 'The Prayer of St. Chrysostom is found in the Liturgies of S. Basil and S. Chrysostom',
       },
+      {
+        work: 'hatchett',
+        text: 'This prayer is in the entrance rite of the late medieval manuscripts of the liturgies of Saint John Chrysostom and Saint Basil, but is not in the earliest manuscripts. The title was first given in the Prayer Book of 1662, following the lead of the Scottish Book of 1637.',
+      },
     ],
   },
   {
@@ -3617,6 +3753,12 @@ export const COMMENTARY_NOTES = [
         label: '1979 text',
         work: 'bcp1979evening',
         parts: [['Let us bless the Lord. Thanks be to God.', '']],
+      },
+    ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The use of Benedicamus Domino, “Let us bless the Lord,” with the response “Thanks be to God,” has been a customary way to conclude services for many centuries. It was probably the common form for dismissal in the Gallican rite, corresponding to “Ite, missa est” in the Roman rite.',
       },
     ],
   },
@@ -3661,6 +3803,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Romans 15',
   },
   {
     id: 'glory-to-god-whose-power',
@@ -3678,5 +3821,6 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    from: 'Ephesians 3',
   },
 ];

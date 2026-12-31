@@ -41,7 +41,7 @@
             >{{ ' ' }}</template
           ><OfficeNoteVerses :references="verses" />
         </div>
-        <OfficeNoteWork work="references" />
+        <OfficeNoteWork :work="referencesFrom(text)" />
       </div>
     </details>
   </template>
@@ -71,6 +71,9 @@ defineEmits(['resize']);
 const words = ({ parts, lines }) =>
   parts.map(([phrase]) => phrase).join(lines ? '\n' : ' ');
 const references = ({ parts }) => parts.filter(([, verses]) => verses);
+// The 1839 book has them for the texts of 1662; others have their own
+const referencesFrom = ({ label, work, references: from }) =>
+  from || (label === '1662 text' ? 'references' : work);
 </script>
 
 <style scoped>
