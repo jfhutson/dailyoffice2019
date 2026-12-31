@@ -127,6 +127,10 @@ export const WORKS = {
     name: 'Sacramentarium Leonianum, edited by C. L. Feltoe, 1896',
     url: 'https://archive.org/details/SacramentariumLeonianum1896',
   },
+  hatchett: {
+    name: 'Hatchett, Commentary on the American Prayer Book',
+    url: 'https://archive.org/details/commentaryonamer0000hatc',
+  },
 };
 
 /** The passages of commentary: their headings, and the pages they begin on. The

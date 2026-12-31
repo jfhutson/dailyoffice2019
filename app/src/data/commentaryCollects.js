@@ -4151,6 +4151,16 @@ export const LATER_COLLECT_NOTES = [
     opens: ['almighty god whose blessed son was'],
     texts: [
       {
+        label: 'Bright’s text',
+        work: 'bright',
+        leaf: 259,
+        parts: [
+          [
+            'For the Tempted. Merciful and faithful High Priest, Who didst deign for us to be tempted of Satan; make speed to aid Thy servants who are assaulted by manifold temptations; and as Thou knowest their several infirmities, let each one find Thee mighty to save, Who livest, &c.',
+          ],
+        ],
+      },
+      {
         label: '1979 text',
         work: 'bcp1979collects',
         parts: [
@@ -4161,6 +4171,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    from: 'Bright’s Ancient Collects',
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The new collect provided in the present edition is a revised version of one of the original collects in William Bright’s Ancient Collects',
+      },
+    ],
   },
   {
     id: 'collect-the-fourth-sunday-in-lent-1979',
@@ -4178,6 +4195,13 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
+    from: 'a collect by F. B. McNutt',
+    source: [
+      {
+        work: 'hatchett',
+        text: 'It is replaced by a revised version of a collect written by F. B. McNutt.',
+      },
+    ],
   },
   {
     id: 'collect-tuesday-of-holy-week',

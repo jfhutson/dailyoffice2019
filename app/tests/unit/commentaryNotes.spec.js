@@ -245,14 +245,19 @@ describe('commentary notes', () => {
       return line.exists() ? line.text() : null;
     };
     expect(books('collect-the-second-sunday-in-lent')).toBe('1662 Prayer Book');
-    expect(books('collect-the-first-sunday-in-lent')).toBe('1979 Prayer Book');
+    expect(books('collect-the-first-sunday-in-lent')).toBe(
+      '1979 Prayer Book, from Bright’s Ancient Collects'
+    );
+    expect(books('collect-the-third-sunday-of-epiphany')).toBe(
+      '1979 Prayer Book'
+    );
     expect(books('collect-the-first-sunday-of-christmas')).toBe(
       '1928 and 1979 Prayer Books, from the Gregorian Sacramentary'
     );
     expect(books('collect-of-the-day')).toBe(null);
     for (const { id, texts } of commentaryNotes.value) {
       for (const { label } of texts) {
-        expect(label, id).toMatch(/^(1662|1928|1979) text$/);
+        expect(label, id).toMatch(/^(Bright’s|1662|1928|1979) text$/);
       }
     }
   });
