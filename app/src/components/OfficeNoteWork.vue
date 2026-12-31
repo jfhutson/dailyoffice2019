@@ -1,6 +1,6 @@
 <!-- The source of a quotation, in parentheses, with a link to it. -->
 <template>
-  <span class="note-work"
+  <span class="note-work" :class="{ 'note-work--short': short }"
     >(<a
       :href="url"
       target="_blank"
@@ -34,6 +34,11 @@ const url = computed(
 .note-work {
   font-size: var(--text-xs);
   font-style: normal;
+}
+
+/* A short name stays in one piece at the end of a list. */
+.note-work--short a {
+  white-space: nowrap;
 }
 
 .note-work a {
