@@ -2881,6 +2881,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. William Reed Huntington called this collect, which first appeared in his Materia Ritualis, a “cento of phrases” from the daily morning prayers of William Bright’s Ancient Collects (pp. 5–8). The collect clearly was inspired by the canticle Benedictus Dominus Deus of the daily office.',
+      },
+    ],
   },
   {
     id: 'collect-peace',
@@ -2938,6 +2944,10 @@ export const COMMENTARY_NOTES = [
         work: 'blunt',
         leaf: 228,
         text: 'This beautiful prayer is translated from one which was used at Lauds in the ancient services, and was also the Post-Communion of a special Eucharistic Office on the subject of peace. It appears in the Sacramentaries of Gelasius and Gregory the Great',
+      },
+      {
+        work: 'hatchett',
+        text: 'The close of the preamble, a phrase from a meditation of Saint Augustine of Hippo, might be translated more literally “Whom to know is to live, whom to serve is to reign.” … Scriptural allusions include Jn. 17:3; Jn. 8:31–36; and Ps. 27:1–4.',
       },
     ],
     original: {
@@ -3015,6 +3025,10 @@ export const COMMENTARY_NOTES = [
         leaf: 228,
         text: 'It is found in Menard’s edition of Gregory the Great’s Sacramentary',
       },
+      {
+        work: 'hatchett',
+        text: 'The Gelasian (no. 1576) and the Gregorian (no. 1491) sacramentaries, and the Gallican Bobbio missal (no. 569) contain among a series of prayers for use at Matins the prayer from which this collect developed',
+      },
     ],
     original: {
       work: 'blunt',
@@ -3038,6 +3052,12 @@ export const COMMENTARY_NOTES = [
             'Heavenly Father, in you we live and move and have our being: We humbly pray you so to guide and govern us by your Holy Spirit, that in all the cares and occupations of our life we may not forget you, but may remember that we are ever walking in your sight; through Jesus Christ our Lord. Amen.',
           ],
         ],
+      },
+    ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'In the Canadian Prayer Book of 1922 this is the first of the additional prayers for use at family prayer, under the title “For Remembrance of God’s Presence.” It came into that edition from the collection A Chain of Prayer Across the Ages, where it is designated “From an Ancient Collect.”',
       },
     ],
   },
@@ -3394,14 +3414,16 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'O God, you have made of one blood all the peoples of the earth, and sent your blessed Son to preach peace to those who are far off and to those who are near: Grant that people everywhere may seek after you and find you; bring the nations into your fold; pour out your Spirit upon all flesh; and hasten the coming of your kingdom; through Jesus Christ our Lord. Amen.',
+            'Acts 17:26; Eph 2:17; Is 57:19; Joel 2:28; Acts 2:17',
           ],
         ],
+        references: 'hatchett',
       },
     ],
     source: [
       {
-        work: 'chorley6',
-        text: 'The occasional prayers were enriched by the addition of three new ones: “For Unity”; “For Missions”',
+        work: 'hatchett',
+        text: 'The second of the prayers for mission was written by George Edward Lynch Cotton, missionary bishop of Calcutta, India (1850–1866). … It embodies a number of scriptural quotations: Acts 17:26; Eph. 2:17; Is. 57:19; Jl. 2:28; and Acts 2:17.',
       },
     ],
   },
@@ -3424,6 +3446,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     source: [
+      {
+        work: 'hatchett',
+        text: 'Charles Henry Brent, bishop of the Philippines (1901–1918) and of Western New York (1918–1929), wrote the third of the prayers for mission. It was published in his work With God in Prayer.',
+      },
       {
         work: 'brent',
         leaf: 46,

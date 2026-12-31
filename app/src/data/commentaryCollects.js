@@ -4134,11 +4134,25 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, on this day you opened the way of eternal life to every race and nation by the promised gift of your Holy Spirit: Shed abroad this gift throughout the world by the preaching of the Gospel, that it may reach to the ends of the earth; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, for ever and ever. Amen.',
+            'Acts 2',
           ],
         ],
+        references: 'hatchett',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gelasian', 'collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect of Pentecost, which alludes to the Pentecost event recorded in Acts 2, is new to this revision. It stresses the universality and missionary implications of the Gospel. Basic to the collect is the second of the collects of the Mass for Pentecost in the Gelasian sacramentary (no. 638)',
+      },
+    ],
+    from: 'the Gelasian Sacramentary',
+    translation: {
+      work: 'bright',
+      leaf: 84,
+      text: 'O God, Who by the mystery of this day’s festival dost sanctify Thy universal Church in every race and nation, shed abroad throughout the whole world the gift of the Holy Spirit; that the work wrought by Divine goodness at the first preaching of the Gospel may now also be extended among believing hearts.',
+    },
   },
   {
     id: 'collect-the-last-sunday-of-epiphany-transfiguration',
@@ -4639,11 +4653,25 @@ export const LATER_COLLECT_NOTES = [
         parts: [
           [
             'Almighty God, on this day you opened the way of eternal life to every race and nation by the promised gift of your Holy Spirit: Shed abroad this gift throughout the world by the preaching of the Gospel, that it may reach to the ends of the earth; through Jesus Christ our Lord, who lives and reigns with you, in the unity of the Holy Spirit, one God, for ever and ever. Amen.',
+            'Acts 2',
           ],
         ],
+        references: 'hatchett',
       },
     ],
-    passages: ['collects', 'three-collects'],
+    passages: ['gelasian', 'collects', 'three-collects'],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first collect of Pentecost, which alludes to the Pentecost event recorded in Acts 2, is new to this revision. It stresses the universality and missionary implications of the Gospel. Basic to the collect is the second of the collects of the Mass for Pentecost in the Gelasian sacramentary (no. 638)',
+      },
+    ],
+    from: 'the Gelasian Sacramentary',
+    translation: {
+      work: 'bright',
+      leaf: 84,
+      text: 'O God, Who by the mystery of this day’s festival dost sanctify Thy universal Church in every race and nation, shed abroad throughout the whole world the gift of the Holy Spirit; that the work wrought by Divine goodness at the first preaching of the Gospel may now also be extended among believing hearts.',
+    },
   },
   {
     id: 'collect-proper-24',
