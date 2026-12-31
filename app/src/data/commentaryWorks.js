@@ -213,6 +213,18 @@ export const WORKS = {
     name: 'Wesley, Directions for Renewing Our Covenant with God, 1784',
     url: 'https://archive.org/details/bim_eighteenth-century_directions-for-renewing-_wesley-john_1784',
   },
+  wesleyjournal: {
+    name: 'Wesley, Journal, August 6 and 11, 1755, edited by Nehemiah Curnock, vol. 4',
+    url: 'https://archive.org/details/a613690404wesluoft',
+  },
+  harvard: {
+    name: 'The Imitation of Christ, introductory note, in The Harvard Classics, vol. 7, 1909',
+    url: 'https://archive.org/details/harvardclassics07elio',
+  },
+  proslogium: {
+    name: 'Saint Anselm, Proslogium, translated by Sidney Norton Deane, 1903',
+    url: 'https://archive.org/details/stanselmeproslog00anseuoft',
+  },
   liguori: {
     name: 'Liguori, Visits to the Most Holy Sacrament, 1849',
     url: 'https://archive.org/details/visits_to_the_most_holy_sacrament_1849-st_alphonsus_liguori',

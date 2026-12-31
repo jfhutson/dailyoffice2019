@@ -3029,8 +3029,10 @@ export const PRAYER_NOTES = [
     opens: ['our god in whom we'],
     origin: [
       {
-        ai: 'This comes from “The Imitation of Christ,” a book of devotion by Thomas à Kempis, a monk who died in 1471.',
-        credits: [{ work: 'kempis' }],
+        quote:
+          'The treatise ‘Of the Imitation of Christ’ appears to have been originally written in Latin early in the fifteenth century. … The most probable author … is Thomas Haemmerlein, known also as Thomas à Kempis, from his native town of Kempen, near the Rhine',
+        work: 'harvard',
+        leaf: 215,
       },
     ],
     texts: [
@@ -3066,8 +3068,10 @@ export const PRAYER_NOTES = [
     opens: ['teach me to seek you', 'teach me to seek thee'],
     origin: [
       {
-        ai: 'This comes from the prayers of Saint Anselm, Archbishop of Canterbury, who died in 1109.',
-        credits: [{ work: 'anselm' }],
+        quote:
+          'I have written the following treatise, in the person of one who strives to lift his mind to the contemplation of God, and seeks to understand what he believes.',
+        work: 'proslogium',
+        leaf: 43,
       },
     ],
     texts: [
@@ -3086,7 +3090,18 @@ export const PRAYER_NOTES = [
     origin: [
       {
         ai: 'This comes from “Revelations of Divine Love” by Julian of Norwich, an English woman who wrote down her visions of Christ in the late fourteenth century.',
-        credits: [{ work: 'norwich' }],
+        quotes: [
+          {
+            text: 'Very little is known of the outer life of the woman that nearly five hundred years ago left us this book.',
+            work: 'norwich',
+            leaf: 25,
+          },
+          {
+            text: 'on the 13th day of May, 1373, the Revelation of Love was shewed to her, “a simple creature, unlettered”',
+            work: 'norwich',
+            leaf: 26,
+          },
+        ],
       },
     ],
     texts: [
@@ -3104,8 +3119,10 @@ export const PRAYER_NOTES = [
     opens: ['i am no longer my'],
     origin: [
       {
-        ai: 'This comes from the service in which John Wesley’s Methodists renewed their promises to God. He printed it in 1784.',
-        credits: [{ work: 'wesley' }],
+        quote:
+          'I mentioned to the congregation another means of increasing serious religion, which had been frequently practised by our forefathers and attended with eminent blessing, namely, the joining in a covenant to serve God with all our heart and with all our soul. … After I had recited the tenor of the covenant proposed, in the words of that blessed man, Richard Alleine, all the people stood up, in testimony of assent, to the number of about eighteen hundred persons.',
+        work: 'wesleyjournal',
+        leaf: 141,
       },
     ],
     texts: [
@@ -3212,8 +3229,16 @@ export const PRAYER_NOTES = [
     opens: ['dear jesus i believe that'],
     origin: [
       {
-        ai: 'This is based on a prayer by Alphonsus Liguori, an Italian bishop of the eighteenth century. It is for those who wish to receive Communion but cannot.',
-        credits: [{ work: 'liguori' }],
+        quote:
+          'spiritual Communion consists in an ardent wish to receive Jesus in the blessed Sacrament, and in a loving address to Him, as if actually received.',
+        work: 'liguori',
+        leaf: 32,
+      },
+      {
+        quote:
+          'Those who wish to advance in the love of Jesus are therefore advised to make a spiritual Communion at least once in each visit to the most holy Sacrament, and at every mass which they hear',
+        work: 'liguori',
+        leaf: 33,
       },
     ],
     texts: [
@@ -3238,7 +3263,18 @@ export const PRAYER_NOTES = [
     origin: [
       {
         ai: 'This comes from the Communion service of the Greek church that is named after Saint Basil. Bishop Lancelot Andrewes, who died in 1626, copied it into his private prayers.',
-        credits: [{ work: 'andrewes' }],
+        quotes: [
+          {
+            text: 'The prayer in the sacristy at the end of Lit. S. Bas.',
+            work: 'andrewes',
+            leaf: 401,
+          },
+          {
+            text: 'The Preces Privatae of Lancelot Andrewes … was compiled for his own use and was not published till some years after his death.',
+            work: 'andrewes',
+            leaf: 12,
+          },
+        ],
       },
     ],
     texts: [
@@ -3256,8 +3292,10 @@ export const PRAYER_NOTES = [
     opens: ['thou who with thine own'],
     origin: [
       {
-        ai: 'This comes from the private prayers of Bishop Lancelot Andrewes, who died in 1626.',
-        credits: [{ work: 'andrewes' }],
+        quote:
+          'The Preces Privatae of Lancelot Andrewes … was compiled for his own use and was not published till some years after his death.',
+        work: 'andrewes',
+        leaf: 12,
       },
     ],
     texts: [
@@ -3288,7 +3326,18 @@ export const PRAYER_NOTES = [
     origin: [
       {
         ai: 'This comes from a book of devotion by Miles Coverdale, who made the first complete printed Bible in English (1535).',
-        credits: [{ work: 'coverdale' }],
+        quotes: [
+          {
+            text: 'Fruitful Lessons upon the Passion, Death, Resurrection, and Ascension of our Saviour, and the giving of the Holy Ghost. 1540—47.',
+            work: 'coverdale',
+            leaf: 13,
+          },
+          {
+            text: 'he completed the translation of the Bible, which was published October 4th, 1535',
+            work: 'coverdale',
+            leaf: 10,
+          },
+        ],
       },
     ],
     texts: [
