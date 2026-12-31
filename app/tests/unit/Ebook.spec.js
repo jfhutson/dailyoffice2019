@@ -2,6 +2,7 @@ import { displayState } from '../../src/helpers/displayPreferences';
 import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it, vi } from 'vitest';
 import { textInitial } from '../../src/helpers/initialPictures';
+import { pictureInTurn, prayerTurn } from '../../src/helpers/prayerInitials';
 import {
   buildEpub,
   downloadOffices,
@@ -1156,6 +1157,7 @@ describe('the saints at the head of each day', () => {
 
 describe('pictures for initials in the e-book', () => {
   const date = new Date(2026, 11, 21);
+  const CREED = pictureInTurn('creed', prayerTurn('morning_prayer', date));
   const heading = (content) => ({ content, line_type: 'heading' });
   const subheading = (content, more) => ({
     content,
@@ -1243,7 +1245,8 @@ describe('pictures for initials in the e-book', () => {
     'painted/psalms/lamedh.webp',
     'painted/psalms/mem.webp',
     'painted/psalms/magnificat.webp',
-    'painted/prayers/creed.webp',
+    // Its turn at Morning Prayer on this day
+    `painted/prayers/${CREED}.webp`,
     'painted/prayers/grace.webp',
   ];
   const ENGRAVED = [
@@ -1421,7 +1424,7 @@ describe('pictures for initials in the e-book', () => {
     const without = (...files) => ({
       load: async (file) => {
         if (files.includes(file)) return null;
-        if (file.includes('creed')) throw new Error('offline');
+        if ([PAINTED[4], ENGRAVED[4]].includes(file)) throw new Error('offline');
         if (file.includes('painted/letters')) return null;
         return image(file);
       },

@@ -53,7 +53,7 @@
 import { computed, ref, watch } from 'vue';
 import { displayState } from '@/helpers/displayPreferences';
 import { CROSS, opensWithCross } from '@/helpers/signOfTheCross';
-import { textInitial } from '@/helpers/initialPictures';
+import { initialFolder, textInitial } from '@/helpers/initialPictures';
 import { initialEdge, initialShape } from '@/helpers/initialShapes';
 
 const props = defineProps({
@@ -70,12 +70,15 @@ watch([() => props.line.initial, engraved], () => {
 
 const initial = computed(() => textInitial(props.line.initial, engraved.value));
 // The text comes in under a letter with a tail. The engravings are square.
+const folder = computed(() => initialFolder(props.line.initial));
 const shape = computed(() =>
-  engraved.value ? null : initialShape('prayers', props.line.initial)
+  engraved.value ? null : initialShape(folder.value, props.line.initial)
 );
 // What stands before the letter, such as its tail, hangs in the margin.
 const edge = computed(() =>
-  engraved.value ? 0 : initialEdge('prayers', props.line.initial, initial.value)
+  engraved.value
+    ? 0
+    : initialEdge(folder.value, props.line.initial, initial.value)
 );
 const picture = computed(
   () => `${import.meta.env.BASE_URL}${initial.value.file}`

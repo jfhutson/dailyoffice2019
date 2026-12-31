@@ -3,11 +3,15 @@ import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import OfficeLines from '../../src/components/OfficeLines.vue';
 import PrayerInitial from '../../src/components/PrayerInitial.vue';
+import lessons from '../../src/data/lessonInitials.json';
 import initials from '../../src/data/prayerInitials.json';
 import { displayState } from '../../src/helpers/displayPreferences';
 import {
   markPrayerInitials,
+  pictureInTurn,
   prayerPicture,
+  prayerPictures,
+  prayerTurn,
 } from '../../src/helpers/prayerInitials';
 import crops from '../../scripts/prayer-initials.json';
 import psalmCrops from '../../scripts/psalm-initials.json';
@@ -182,9 +186,17 @@ describe('PrayerInitial', () => {
     expect(size(mountInitial('pardon'))).toBe(1);
     expect(size(mountInitial('confession'))).toBe(1.4);
     expect(size(mountInitial('creed'))).toBe(2.6);
-    // Only for the Creed does the book view keep that much room.
+    // Only for these does the book view keep that much room.
     const tall = (name) => classes(name).includes('prayer-initial--tall');
-    expect(Object.keys(initials).filter(tall)).toEqual(['creed']);
+    expect(Object.keys(initials).filter(tall).sort()).toEqual([
+      'at-the-altar',
+      'creed',
+      'limbo',
+      'lion',
+      'risen-christ',
+      'teaching',
+      'trumpet-angel',
+    ]);
   });
 
   it('names a letter by its scene alone when its text is not known', () => {
@@ -212,11 +224,16 @@ describe('PrayerInitial', () => {
 
 describe('the letters of the prayers', () => {
   it('are found by the words that open the prayer, old or new', () => {
-    expect(Object.keys(OPENINGS)).toEqual(Object.keys(initials));
+    const listed = Object.keys(OPENINGS).flatMap(prayerPictures);
+    const prayers = listed.filter((name) => !lessons[name]);
+    expect([...new Set(prayers)].sort()).toEqual(Object.keys(initials).sort());
     for (const [name, openings] of Object.entries(OPENINGS)) {
       for (const words of openings) {
         expect(prayerPicture(words), words).toBe(name);
-        expect(words[0], words).toBe(initials[name].letter);
+        for (const picture of prayerPictures(name)) {
+          const { letter } = initials[picture] || lessons[picture];
+          expect(words[0], `${words}: ${picture}`).toBe(letter);
+        }
       }
     }
   });
@@ -257,5 +274,84 @@ describe('the letters of the prayers', () => {
       expect(pages.get(folio), name).toBe(page);
       expect(initials[name].source, name).toBe(`Lewis Psalter, fol. ${folio}`);
     }
+  });
+});
+
+describe('the pictures of a prayer said every day', () => {
+  const DAILY = Object.keys(OPENINGS).filter(
+    (name) => prayerPictures(name).length > 1
+  );
+  // The pictures at one office, for so many days from the end of a year
+  const run = (name, office, days) =>
+    Array.from({ length: days }, (_, day) =>
+      pictureInTurn(name, prayerTurn(office, new Date(2026, 11, 20 + day)))
+    );
+
+  it('are three or more, all different', () => {
+    expect(DAILY).toHaveLength(12);
+    for (const name of DAILY) {
+      const pictures = prayerPictures(name);
+      expect(pictures.length, name).toBeGreaterThan(2);
+      expect(new Set(pictures).size, name).toBe(pictures.length);
+    }
+  });
+
+  it.each(DAILY)('of %s all have their turn, in no fixed order', (name) => {
+    const count = prayerPictures(name).length;
+    const shown = run(name, 'compline', 400);
+    shown.slice(1).forEach((picture, day) => {
+      expect(picture, `day ${day + 1}`).not.toBe(shown[day]);
+    });
+    prayerPictures(name).forEach((picture) => {
+      const times = shown.filter((other) => other === picture).length;
+      expect(Math.abs(times - 400 / count), picture).toBeLessThan(3);
+    });
+    const orders = new Set();
+    for (let day = 0; day + count <= 400; day += count) {
+      orders.add(shown.slice(day, day + count).join());
+    }
+    expect(orders.size).toBeGreaterThan(count);
+  });
+
+  it('differ between the offices of a day', () => {
+    for (let day = 1; day <= 31; day += 1) {
+      const at = (office) =>
+        pictureInTurn('our-father', prayerTurn(office, new Date(2026, 4, day)));
+      const offices = [
+        'morning_prayer',
+        'midday_prayer',
+        'evening_prayer',
+        'compline',
+      ];
+      expect(new Set(offices.map(at)).size).toBe(4);
+    }
+  });
+
+  it('stay the same all day, and across a change of the clocks', () => {
+    const turn = (...time) => prayerTurn('compline', new Date(...time));
+    expect(turn(2026, 2, 8, 23, 59)).toEqual(turn(2026, 2, 8));
+    expect(turn(2026, 2, 9).day - turn(2026, 2, 8).day).toBe(1);
+    expect(prayerTurn('compline', null)).toBeNull();
+  });
+
+  it('are shown in the office, a lesson’s from its own folder', () => {
+    const shown = new Set();
+    for (let day = 1; day <= 8; day += 1) {
+      const wrapper = mount(OfficeLines, {
+        props: {
+          modules: [
+            { name: 'Prayers', lines: [opening(OPENINGS.presence[0])] },
+          ],
+          initialsTurn: prayerTurn('compline', new Date(2026, 4, day)),
+        },
+      });
+      pictures(wrapper).forEach((picture) => shown.add(picture));
+    }
+    expect([...shown].sort()).toEqual([
+      '/painted/lessons/emmaus.webp',
+      '/painted/lessons/the-way.webp',
+      '/painted/prayers/presence.webp',
+      '/painted/prayers/teaching.webp',
+    ]);
   });
 });

@@ -111,9 +111,12 @@ test('a letter lines up with the text, and its tail hangs in the margin', async 
   // Wide enough for the whole tail; and a phone, where it stays on the screen
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
-    // Another day: the first one's office is kept for offline use.
-    await page.goto('/office/morning_prayer/2026/12/2');
-    await expect(page.locator('.prayer-initial')).toHaveCount(1);
+    // Another day: the first one's office is kept for offline use. On this one
+    // the Confession has the letter with a tail (OTHERS in prayerInitials.js).
+    await page.goto('/office/morning_prayer/2026/12/3');
+    await expect(
+      page.locator('.prayer-initial img[src$="/confession.webp"]')
+    ).toHaveCount(1);
     const { tail, letter, text } = await page.evaluate(() => {
       const link = document.querySelector('.prayer-initial');
       const box = link.getBoundingClientRect();

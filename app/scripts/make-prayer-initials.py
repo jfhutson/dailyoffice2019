@@ -7,6 +7,8 @@ the same style, none of which is in copyright:
 - Lewis Psalter, Paris, about 1220-1245, Free Library of Philadelphia, Lewis E 185, and for the
   Collect for Peace a single letter, France, 1500-1525, Lewis E M 14:8 (Public Domain Mark 1.0):
   https://openn.library.upenn.edu/html/0023.html
+- the letters that take turns with these, from manuscripts and cuttings of the 13th to the 15th
+  century, J. Paul Getty Museum (CC0), each named in src/data/prayerInitials.json
 - Ruskin Hours, about 1300, Bute Psalter, about 1285, Marquette Bible, about 1270, a French
   breviary, about 1320-1325, and the Llangattock Hours, Flanders, 1450s, J. Paul Getty Museum,
   Ms. Ludwig IX 3, Ms. 46, Ms. Ludwig I 8, Ms. Ludwig IX 2 and Ms. Ludwig IX 7 ("No Copyright"

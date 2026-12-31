@@ -181,6 +181,9 @@ const props = defineProps({
   // The office, as a key from OFFICES in helpers/intercessions.js, so each
   // item shows only in the offices chosen for it.
   intercessionsOffice: { type: String, default: null },
+  // Which of a prayer's painted initials to show (prayerTurn in
+  // helpers/prayerInitials.js). Without it, each prayer has its first.
+  initialsTurn: { type: Object, default: null },
   // Whether the readings' headings tell where they come from, on hover or a
   // tap. Not in the book view, where a tap turns the page.
   readingSources: { type: Boolean, default: false },
@@ -286,7 +289,7 @@ const shownModules = computed(() => {
     }))
   );
   return shown.map((module, index) => ({
-    ...markPictures(module),
+    ...markPictures(module, props.initialsTurn),
     woodcuts:
       displayState.dropCaps && style !== 'black'
         ? woodcuts[index]

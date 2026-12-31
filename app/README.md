@@ -106,6 +106,12 @@ for whoever works on it next.
 | An opening sentence, a grace or a closing blessing | Gold letter, two lines tall; a scene for the Grace | Red Lombardic capital, two lines tall | Engraving, for most of them |
 | The Gloria Patri, versicles, absolutions without a picture, dismissals, later paragraphs of a reading | Gold letter, two lines tall | Red Lombardic capital, two lines tall | Black Lombardic capital |
 
+- In the painted style, 12 prayers that are said every day have three or four scenes, which
+  take turns: the Confession and the Absolution, the Creed, the Lord's Prayer, the General
+  Thanksgiving, the Prayer of St. John Chrysostom, the Grace, and those of Compline. The
+  order is random, but it follows from the date and the office, so the page, the book view
+  and the e-book show the same one, whenever they are opened. No scene comes two days
+  running at the same office, and Morning and Evening Prayer have different ones.
 - A picture stands for the first letter of the words beside it, so it is used only
   where it is that letter. The engravings come from an English book, and the painted
   letters from Latin ones: those of the psalms and canticles stand at their Latin titles.
@@ -128,7 +134,7 @@ for whoever works on it next.
 | In `public/` | From | Made by, in `scripts/` |
 | --- | --- | --- |
 | `painted/psalms/`, 170 painted letters | Lewis Psalter, Paris, about 1220 to 1245, 120; Bute Psalter, about 1285, 44; Ruskin Hours, about 1300, 4; two Bibles from Bologna, 1250 to 1290, 2 | `make-psalm-initials.py` |
-| `painted/prayers/`, 19 painted letters | Lewis Psalter, 7; French and Flemish manuscripts of about 1270 to 1325, 10; Flemish, 1450s, 1; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
+| `painted/prayers/`, 41 painted letters | Lewis Psalter, 7; manuscripts and cuttings of the 13th to the 15th century at the Getty Museum, 33 (10 of them from the Bute Psalter); French, 1500 to 1525, Free Library of Philadelphia, 1 | `make-prayer-initials.py` |
 | `painted/lessons/`, 53 painted letters | Manuscripts and cuttings of the 13th to the 16th century: Getty Museum, 42 (18 of them from the Abbey Bible, Bologna, about 1250 to 1262); Walters Art Museum, 7; Free Library of Philadelphia, 2; National Gallery of Art, Washington, 1; Art Institute of Chicago, 1 | `make-lesson-initials.py` |
 | `painted/letters/`, two painted alphabets: `flowers` and `gold` | Alphabet Book, 16th century, perhaps Paris, Walters Art Museum W.200 | `make-painted-letters.py` |
 | `engraved-initials/`, 330 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
@@ -178,7 +184,9 @@ To add or change an engraving:
 
 The painted letters work much the same way. Those of Psalm 119's sections are named by
 the Hebrew letter alone (`beth`), and those of the canticles are listed in
-`src/helpers/paintedInitials.js`. Those of the prayers come from several books, so
+`src/helpers/paintedInitials.js`. Those of the prayers are in
+`src/helpers/prayerInitials.js`: `PRAYERS` has each prayer's first, and `OTHERS` those that take
+turns with it, which may be a lesson's. They come from several books, so
 `src/data/prayerInitials.json` gives each its source and link. Each is cut along its
 paint, by an outline in `scripts/prayer-initials.json`. Those of the lessons are made in
 the same way, with `lesson-initials.json` and `lessonInitials.json`, and
@@ -395,7 +403,7 @@ Worth a look each time:
   rubric and letter together, so the heading can stand on the page before.
 - On the web, offices saved for offline use don't bring their pictures: the service
   worker keeps only the last 80 files that it fetched. The iOS and Android apps carry
-  all the pictures, 19 MB.
+  all the pictures, 20 MB.
 - Some of the server's texts have `hangingIdent` for `hangingIndent` (the Benedictus,
   the evening hymn, the Supplication, the traditional Venite, a line of the traditional
   Te Deum), so their long lines don't hang, with initials or without.
