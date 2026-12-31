@@ -26,15 +26,19 @@ const props = defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
 });
-// "1662 Prayer Book", or "1928 and 1979 Prayer Books, from the …"
+// "1662 Prayer Book", or "1979 and Canadian 1918 Prayer Books, from the …". A
+// prayer from another kind of book has only "From …".
 const books = computed(() => {
-  const years = props.note.texts
-    .map(({ label }) => label.split(' ')[0])
-    .filter((year) => /^\d+$/.test(year));
-  if (!years.length) return '';
-  const name = years.length > 1 ? 'Prayer Books' : 'Prayer Book';
-  const from = props.note.from ? `, from ${props.note.from}` : '';
-  return `${years.join(', ').replace(/, (\d+)$/, ' and $1')} ${name}${from}`;
+  const { from, texts } = props.note;
+  const names = texts
+    .map(({ label }) => label.match(/^((?:[A-Z][a-z]+ )?\d{4}) text$/)?.[1])
+    .filter(Boolean);
+  if (!names.length) return from ? `From ${from}` : '';
+  const last = names.pop();
+  const list = names.length
+    ? `${names.join(', ')} and ${last} Prayer Books`
+    : `${last} Prayer Book`;
+  return from ? `${list}, from ${from}` : list;
 });
 const href = computed(() => {
   const { work, leaf } = props.note.original;

@@ -131,6 +131,62 @@ export const WORKS = {
     name: 'Hatchett, Commentary on the American Prayer Book, 1995 edition',
     url: 'https://archive.org/details/commentaryonamer0000hatc',
   },
+  bcp1979book: {
+    name: 'The Book of Common Prayer, 1979',
+    url: 'http://justus.anglican.org/resources/bcp/bcp79.pdf',
+  },
+  bcp1928marriage: {
+    name: 'The Book of Common Prayer, 1928',
+    url: 'http://justus.anglican.org/resources/bcp/1928/Marriage.htm',
+  },
+  canadian: {
+    name: 'The Book of Common Prayer (Canada), 1918',
+    url: 'https://archive.org/details/bookofcommonpray0000vari_p2b8',
+  },
+  english1928: {
+    name: 'The Book of Common Prayer with the Additions and Deviations Proposed in 1928',
+    url: 'https://archive.org/details/bookofcommonpray00chur_20',
+  },
+  chain: {
+    name: 'Fox, A Chain of Prayer Across the Ages, 1913',
+    url: 'https://archive.org/details/chainofprayeracr00foxsuoft',
+  },
+  andrewes: {
+    name: 'Andrewes, The Preces Privatae, translated by F. E. Brightman, 1903',
+    url: 'https://archive.org/details/theprecesprivata00andruoft',
+  },
+  anselm: {
+    name: 'Saint Anselm’s Book of Meditations and Prayers, 1872',
+    url: 'https://archive.org/details/saintanselmsbook00anseuoft',
+  },
+  norwich: {
+    name: 'Julian of Norwich, Revelations of Divine Love, edited by Grace Warrack, 1901',
+    url: 'https://archive.org/details/RevelationsOfDivineLove',
+  },
+  tileston: {
+    name: 'Tileston, Prayers Ancient and Modern, 1914 edition',
+    url: 'https://archive.org/details/prayersancientmo00tile',
+  },
+  kempis: {
+    name: 'Thomas à Kempis, Of the Imitation of Christ',
+    url: 'https://archive.org/details/ofimitationofchr00thomuoft',
+  },
+  wesley: {
+    name: 'Wesley, Directions for Renewing Our Covenant with God, 1784',
+    url: 'https://archive.org/details/bim_eighteenth-century_directions-for-renewing-_wesley-john_1784',
+  },
+  liguori: {
+    name: 'Liguori, Visits to the Most Holy Sacrament, 1849',
+    url: 'https://archive.org/details/visits_to_the_most_holy_sacrament_1849-st_alphonsus_liguori',
+  },
+  treasury: {
+    name: 'The Treasury of Devotion, 1901 edition',
+    url: 'https://archive.org/details/treasuryofdevoti00hoskuoft',
+  },
+  coverdale: {
+    name: 'Coverdale, Fruitful Lessons, in his Writings and Translations, 1844',
+    url: 'https://archive.org/details/india.history.resource.52679',
+  },
 };
 
 /** The passages of commentary: their headings, and the pages they begin on. The
