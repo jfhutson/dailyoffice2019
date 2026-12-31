@@ -59,7 +59,6 @@
         :key="phrase.id"
         :phrase="phrase"
         :open="open.has(phrase.id)"
-        @toggle="toggle(phrase.id)"
       />
       <OfficeRubric v-if="line.line_type === 'rubric'" :line="line" />
       <OfficeSpacer v-if="line.line_type === 'spacer'" />

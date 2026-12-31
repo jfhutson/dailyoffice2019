@@ -1,18 +1,18 @@
 <!--
   Scripture references, each list followed by the works that have it, in
-  parentheses: "Rom 13:12 (SPCK, 1839; Shepherd, p. 91)".
+  parentheses: "Ps 51:15; cf. Rom 13:12 (SPCK, 1839; Shepherd, p. 91)".
 -->
 <template>
   <span class="note-references"
     ><template v-for="({ verses, credits }, index) in references" :key="index"
       >{{ index ? '; ' : '' }}<OfficeNoteVerses :references="verses" />{{ ' '
-      }}<span class="note-credits"
+      }}<span v-if="credits" class="note-credits"
         >(<template
-          v-for="({ work, place, leaf, url }, position) in credits"
+          v-for="({ work, place, leaf, unit }, position) in credits"
           :key="position"
           >{{ position ? '; ' : ''
           }}<a
-            :href="url || workUrl(work, leaf)"
+            :href="unit ? unitUrl(unit) : workUrl(work, leaf)"
             target="_blank"
             rel="noopener noreferrer"
             :class="{ 'note-credits__short': WORKS[work].short }"
@@ -28,9 +28,10 @@
 <script setup>
 import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
 import { WORKS, workUrl } from '@/data/commentaryWorks';
+import { unitUrl } from '@/helpers/commentaryNotes';
 
 defineProps({
-  // From referencesOf in helpers/commentaryNotes.js
+  // Lists of { verses, credits }, from src/data/commentaryNotes.js
   references: { type: Array, required: true },
 });
 </script>

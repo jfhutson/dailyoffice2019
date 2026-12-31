@@ -230,341 +230,37 @@ export const WORKS = {
 /** The passages of commentary: their headings, and the pages they begin on. The
     text is in commentaryPassages.js, which loads when a reader opens one. */
 export const PASSAGES = {
-  sentences: {
-    work: 'wheatly',
-    title: 'Of the Sentences',
-    leaf: 133,
-  },
-  exhortation: {
-    work: 'wheatly',
-    title: 'Of the Exhortation',
-    leaf: 134,
-  },
-  confession: {
-    work: 'wheatly',
-    title: 'Of the Confession',
-    leaf: 134,
-  },
-  absolution: {
-    work: 'wheatly',
-    title: 'Of the Absolution',
-    leaf: 135,
-  },
-  amen: {
-    work: 'wheatly',
-    title: 'Of the Rubric after the Absolution',
-    leaf: 143,
-  },
-  'lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Lord’s Prayer',
-    leaf: 144,
-  },
-  responses: {
-    work: 'wheatly',
-    title: 'Of the Responses',
-    leaf: 145,
-  },
-  venite: {
-    work: 'wheatly',
-    title: 'Of the Ninety-fifth Psalm',
-    leaf: 147,
-  },
-  hymns: {
-    work: 'wheatly',
-    title: 'Of the Hymns in general',
-    leaf: 163,
-  },
-  'te-deum': {
-    work: 'wheatly',
-    title: 'Of the Hymns after the first Lessons',
-    leaf: 164,
-  },
-  benedictus: {
-    work: 'wheatly',
-    title: 'Of the Hymns after the second Lessons',
-    leaf: 165,
-  },
-  creed: {
-    work: 'wheatly',
-    title: 'Of the Apostles’ Creed',
-    leaf: 167,
-  },
-  'before-lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Versicles before the Lord’s Prayer',
-    leaf: 172,
-  },
-  'lords-prayer-again': {
-    work: 'wheatly',
-    title: 'Of the Lord’s Prayer',
-    leaf: 175,
-  },
-  'after-lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Versicles after the Lord’s Prayer',
-    leaf: 175,
-  },
-  collects: {
-    work: 'wheatly',
-    title: 'Of the Collects and Prayers in general',
-    leaf: 176,
-  },
-  'three-collects': {
-    work: 'wheatly',
-    title: 'Of the three Collects at Morning and Evening Prayer',
-    leaf: 178,
-  },
-  'clergy-and-people': {
-    work: 'wheatly',
-    title: 'Of the Prayer for the Clergy and People',
-    leaf: 181,
-  },
-  chrysostom: {
-    work: 'wheatly',
-    title: 'Of the Prayer of St. Chrysostom',
-    leaf: 182,
-  },
-  grace: {
-    work: 'wheatly',
-    title: 'Of 2 Cor. xiii. 14.',
-    leaf: 183,
-  },
-  thanksgivings: {
-    work: 'wheatly',
-    title: 'Of the Thanksgivings',
-    leaf: 204,
-  },
-  'te-deum-procter': {
+  sentences: { work: 'wheatly', title: 'Of the Sentences', leaf: 133 },
+  exhortation: { work: 'wheatly', title: 'Of the Exhortation', leaf: 134 },
+  confession: { work: 'wheatly', title: 'Of the Confession', leaf: 134 },
+  'exhortation-procter': {
     work: 'procter',
-    title: 'Te Deum laudamus',
-    leaf: 407,
-  },
-  'creed-procter': {
-    work: 'procter',
-    title: 'The Creed',
-    leaf: 413,
-  },
-  'clergy-procter': {
-    work: 'procter',
-    title: 'Prayer for the Clergy and People',
-    leaf: 427,
-  },
-  'chrysostom-procter': {
-    work: 'procter',
-    title: 'A Prayer of S. Chrysostom',
-    leaf: 427,
-  },
-  'thanksgiving-blunt': {
-    work: 'blunt',
-    title: 'The General Thanksgiving',
-    leaf: 266,
-  },
-  litany: {
-    work: 'wheatly',
-    title: 'Of the Litany: The Introduction',
-    leaf: 184,
-  },
-  invocation: {
-    work: 'wheatly',
-    title: 'Of the Invocation',
-    leaf: 189,
-  },
-  deprecations: {
-    work: 'wheatly',
-    title: 'Of the Deprecations',
-    leaf: 189,
-  },
-  intercessions: {
-    work: 'wheatly',
-    title: 'Of the Intercessions',
-    leaf: 193,
-  },
-  supplications: {
-    work: 'wheatly',
-    title: 'Of the Supplications',
-    leaf: 197,
-  },
-  'chrysostom-litany': {
-    work: 'wheatly',
-    title: 'Of the Prayer of St. Chrysostom, and 2 Cor. xiii. 14',
-    leaf: 200,
-  },
-  'opening-procter': {
-    work: 'procter',
-    title: 'The Sentences, Exhortation, Confession, and Absolution',
+    title: 'The Exhortation',
     leaf: 395,
   },
-  'old-introduction-procter': {
+  'confession-procter': {
     work: 'procter',
-    title: 'The Old Introduction',
+    title: 'The General Confession',
+    leaf: 395,
+  },
+  absolution: { work: 'wheatly', title: 'Of the Absolution', leaf: 135 },
+  'absolution-procter': { work: 'procter', title: 'The Absolution', leaf: 395 },
+  'lords-prayer': { work: 'wheatly', title: 'Of the Lord’s Prayer', leaf: 144 },
+  'lords-prayer-procter': {
+    work: 'procter',
+    title: 'The Doxology of the Lord’s Prayer',
     leaf: 400,
   },
-  'venite-procter': {
-    work: 'procter',
-    title: 'Venite exultemus',
-    leaf: 403,
-  },
-  'suffrages-procter': {
-    work: 'procter',
-    title: 'The Suffrages; The Collects',
-    leaf: 419,
-  },
-  'close-procter': {
-    work: 'procter',
-    title: 'The close',
-    leaf: 428,
-  },
-  'thanksgivings-procter': {
-    work: 'procter',
-    title: 'Thanksgivings',
-    leaf: 455,
-  },
-  'litany-procter': {
-    work: 'procter',
-    title: 'The Litany: Mediaeval Use; The English Litany',
-    leaf: 440,
-  },
-  'advent-procter': {
-    work: 'procter',
-    title: 'The Collects at Mass; Advent',
-    leaf: 552,
-  },
-  'christmas-procter': {
-    work: 'procter',
-    title: 'Christmas Day',
-    leaf: 553,
-  },
-  'christmastide-procter': {
-    work: 'procter',
-    title: 'Christmas-tide',
-    leaf: 555,
-  },
-  'epiphany-procter': {
-    work: 'procter',
-    title: 'The Epiphany',
-    leaf: 557,
-  },
-  'before-lent-procter': {
-    work: 'procter',
-    title: 'The Sundays before Lent; Ash-Wednesday',
-    leaf: 559,
-  },
-  'lent-procter': {
-    work: 'procter',
-    title: 'Lent',
-    leaf: 561,
-  },
-  'good-friday-procter': {
-    work: 'procter',
-    title: 'Good Friday',
-    leaf: 563,
-  },
-  'easter-even-procter': {
-    work: 'procter',
-    title: 'Easter-Even',
-    leaf: 566,
-  },
-  'easter-procter': {
-    work: 'procter',
-    title: 'Easter: The Early Procession',
-    leaf: 567,
-  },
-  'eastertide-procter': {
-    work: 'procter',
-    title: 'Easter-tide',
-    leaf: 571,
-  },
-  'ascension-procter': {
-    work: 'procter',
-    title: 'The Ascension; Sunday after Ascension Day',
-    leaf: 572,
-  },
-  'whitsun-procter': {
-    work: 'procter',
-    title: 'Whitsunday, or Pentecost',
-    leaf: 573,
-  },
-  'trinity-procter': {
-    work: 'procter',
-    title: 'Trinity Sunday',
-    leaf: 575,
-  },
-  'after-trinity-procter': {
-    work: 'procter',
-    title: 'Sundays after Trinity',
-    leaf: 577,
-  },
-  'saints-procter': {
-    work: 'procter',
-    title: 'The Saints’ Days',
-    leaf: 577,
-  },
-  gregorian: {
-    work: 'brightman1',
-    title: 'The Gregorian Sacramentary',
-    leaf: 23,
-  },
-  gelasian: {
-    work: 'brightman1',
-    title: 'The Gelasian Sacramentary',
-    leaf: 24,
-  },
-  leonine: {
-    work: 'brightman1',
-    title: 'The Leonine Sacramentary',
-    leaf: 25,
-  },
-  'peace-blunt': {
-    work: 'blunt',
-    title: 'The Second Collect, for Peace',
-    leaf: 228,
-  },
-  'grace-blunt': {
-    work: 'blunt',
-    title: 'The Third Collect, for Grace',
-    leaf: 228,
-  },
-  'evening-procter': {
-    work: 'procter',
-    title: 'Evening Prayer',
-    leaf: 428,
-  },
-  'evening-peace-blunt': {
-    work: 'blunt',
-    title: 'The Second Collect at Evening Prayer',
-    leaf: 241,
-  },
-  'perils-blunt': {
-    work: 'blunt',
-    title: 'The Third Collect, for Aid against all Perils',
-    leaf: 241,
-  },
-  'easter-anthems': {
-    work: 'wheatly',
-    title: 'The anthems instead of the Venite Exultemus, why appointed',
-    leaf: 249,
-  },
-  'gloria-in-excelsis': {
-    work: 'wheatly',
-    title: 'Of the Gloria in Excelsis, or the Angelic Hymn',
-    leaf: 331,
-  },
-  benedicite: {
-    work: 'wheatly',
-    title: 'Of the Benedicite',
-    leaf: 164,
-  },
-  jubilate: {
-    work: 'wheatly',
-    title: 'Of the hundredth Psalm',
-    leaf: 167,
-  },
-  magnificat: {
-    work: 'wheatly',
-    title: 'Of the Magnificat',
-    leaf: 165,
-  },
+  responses: { work: 'wheatly', title: 'Of the Responses', leaf: 145 },
+  'preces-procter': { work: 'procter', title: 'The Versicles', leaf: 401 },
+  venite: { work: 'wheatly', title: 'Of the Ninety-fifth Psalm', leaf: 147 },
+  'venite-procter': { work: 'procter', title: 'Venite exultemus', leaf: 403 },
+  'te-deum': { work: 'wheatly', title: 'Of the Te Deum', leaf: 164 },
+  'te-deum-procter': { work: 'procter', title: 'Te Deum laudamus', leaf: 407 },
+  benedictus: { work: 'wheatly', title: 'Of the Benedictus', leaf: 165 },
+  benedicite: { work: 'wheatly', title: 'Of the Benedicite', leaf: 164 },
+  jubilate: { work: 'wheatly', title: 'Of the hundredth Psalm', leaf: 167 },
+  magnificat: { work: 'wheatly', title: 'Of the Magnificat', leaf: 165 },
   'cantate-domino': {
     work: 'wheatly',
     title: 'Of the ninety-eighth Psalm',
@@ -579,6 +275,88 @@ export const PASSAGES = {
     work: 'wheatly',
     title: 'Of the sixty-seventh Psalm',
     leaf: 167,
+  },
+  'gloria-in-excelsis': {
+    work: 'wheatly',
+    title: 'Of the Gloria in Excelsis, or the Angelic Hymn',
+    leaf: 331,
+  },
+  'easter-anthems': {
+    work: 'wheatly',
+    title: 'The anthems instead of the Venite Exultemus, why appointed',
+    leaf: 249,
+  },
+  'easter-procter': { work: 'procter', title: 'The Easter Anthems', leaf: 567 },
+  creed: { work: 'wheatly', title: 'Of the Apostles’ Creed', leaf: 167 },
+  'creed-procter': { work: 'procter', title: 'The Creed', leaf: 413 },
+  salutation: { work: 'wheatly', title: 'Of The Lord be with you', leaf: 172 },
+  'salutation-procter': { work: 'procter', title: 'The Salutation', leaf: 420 },
+  kyrie: { work: 'wheatly', title: 'Of Lord have mercy upon us', leaf: 172 },
+  'kyrie-procter': { work: 'procter', title: 'The Lesser Litany', leaf: 421 },
+  'after-lords-prayer': {
+    work: 'wheatly',
+    title: 'Of the Versicles after the Lord’s Prayer',
+    leaf: 175,
+  },
+  collects: { work: 'wheatly', title: 'Of the Collects', leaf: 176 },
+  'peace-blunt': {
+    work: 'blunt',
+    title: 'The Second Collect, for Peace',
+    leaf: 228,
+  },
+  'grace-blunt': {
+    work: 'blunt',
+    title: 'The Third Collect, for Grace',
+    leaf: 228,
+  },
+  'evening-peace-blunt': {
+    work: 'blunt',
+    title: 'The Second Collect at Evening Prayer',
+    leaf: 241,
+  },
+  'perils-blunt': {
+    work: 'blunt',
+    title: 'The Third Collect, for Aid against all Perils',
+    leaf: 241,
+  },
+  'clergy-and-people': {
+    work: 'wheatly',
+    title: 'Of the Prayer for the Clergy and People',
+    leaf: 181,
+  },
+  'clergy-procter': {
+    work: 'procter',
+    title: 'Prayer for the Clergy and People',
+    leaf: 427,
+  },
+  thanksgivings: { work: 'wheatly', title: 'Of the Thanksgivings', leaf: 204 },
+  'thanksgiving-blunt': {
+    work: 'blunt',
+    title: 'The General Thanksgiving',
+    leaf: 266,
+  },
+  chrysostom: {
+    work: 'wheatly',
+    title: 'Of the Prayer of St. Chrysostom',
+    leaf: 182,
+  },
+  'chrysostom-procter': {
+    work: 'procter',
+    title: 'A Prayer of S. Chrysostom',
+    leaf: 427,
+  },
+  grace: { work: 'wheatly', title: 'Of 2 Cor. xiii. 14.', leaf: 183 },
+  'grace-procter': { work: 'procter', title: 'The Grace', leaf: 428 },
+  litany: { work: 'wheatly', title: 'Of the Litany', leaf: 184 },
+  invocation: { work: 'wheatly', title: 'Of the Invocation', leaf: 189 },
+  deprecations: { work: 'wheatly', title: 'Of the Deprecations', leaf: 189 },
+  intercessions: { work: 'wheatly', title: 'Of the Intercessions', leaf: 193 },
+  supplications: { work: 'wheatly', title: 'Of the Supplications', leaf: 197 },
+  'litany-procter': { work: 'procter', title: 'The English Litany', leaf: 440 },
+  'supplication-procter': {
+    work: 'procter',
+    title: 'The Supplications in Time of War',
+    leaf: 445,
   },
 };
 
