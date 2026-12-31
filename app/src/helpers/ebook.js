@@ -41,7 +41,7 @@ import {
 } from '@/helpers/dropCapFallback';
 import { OPENING_MARKS } from '@/helpers/openingMarks';
 import { letterFile, paintedLetterFiles } from '@/helpers/paintedLetters';
-import { markPrayerInitials } from '@/helpers/prayerInitials';
+import { markPrayerInitials, prayerTurn } from '@/helpers/prayerInitials';
 import {
   argumentumFor,
   markIncipits,
@@ -436,7 +436,8 @@ export async function downloadOffices({
             initials: await officeInitials(
               data?.modules,
               initials,
-              blackInitials
+              blackInitials,
+              prayerTurn(item.office, item.date)
             ),
           };
         }
@@ -899,9 +900,9 @@ function withTextBeside(lines, openings) {
   a psalm's or canticle's Latin title or at a prayer's first words. In the
   engraved style (`black`) they are engravings, and stand at the first words of all of these.
   `has(file)` says whether the book has a picture; a text without its picture
-  opens with a letter.
+  opens with a letter. `turn` (prayerTurn) chooses among a prayer's pictures.
 */
-function markInitials(modules, black, has = () => true) {
+function markInitials(modules, black, turn, has = () => true) {
   const shown = (modules || []).map((module) => {
     const spoken = spokenLines(module);
     const lines = black ? spoken : withPaintedTitles(spoken, has);
@@ -916,8 +917,11 @@ function markInitials(modules, black, has = () => true) {
   const markPictures = black ? markEngravedInitials : markPrayerInitials;
   return shown.map(({ lines, openings }, at) => {
     const marked = withTextBeside(
-      markPictures({ lines, dropCaps: openings }).lines.map((line, index) =>
-        line.initial && has(linePicture(line, black).file) ? line : lines[index]
+      markPictures({ lines, dropCaps: openings }, turn).lines.map(
+        (line, index) =>
+          line.initial && has(linePicture(line, black).file)
+            ? line
+            : lines[index]
       ),
       openings
     );
@@ -940,9 +944,9 @@ function markInitials(modules, black, has = () => true) {
   Fetch the pictures that open an office's texts, with `load(file)`: a map from
   each one's file to what the book embeds, without those that fail.
 */
-async function officeInitials(modules, load, black) {
+async function officeInitials(modules, load, black, turn) {
   const files = new Set([
-    ...markInitials(modules, black)
+    ...markInitials(modules, black, turn)
       .flatMap(({ pictures }) => pictures)
       .filter(Boolean)
       .map(({ file }) => file),
@@ -974,6 +978,8 @@ export function appendLines(
     // were fetched (officeInitials).
     blackInitials = false,
     initials = new Map(),
+    // Which of a prayer's pictures to use (prayerTurn)
+    initialsTurn = null,
     verseNumbers = true,
     signOfTheCross = false,
     // Whether each psalm has its argumentum (the setting "Psalm Argumenta")
@@ -999,7 +1005,9 @@ export function appendLines(
     }
   };
   const shown = dropCaps
-    ? markInitials(place.modules, blackInitials, (file) => initials.has(file))
+    ? markInitials(place.modules, blackInitials, initialsTurn, (file) =>
+        initials.has(file)
+      )
     : place.modules.map((module) => ({ lines: spokenLines(module) }));
   const used = new Set();
   const letters = (letter, woodcut) => {
@@ -1454,6 +1462,7 @@ export function officePage(
     dropCaps,
     blackInitials,
     initials: data?.initials,
+    initialsTurn: prayerTurn(item.office, item.date),
     verseNumbers,
     signOfTheCross,
     argumenta,

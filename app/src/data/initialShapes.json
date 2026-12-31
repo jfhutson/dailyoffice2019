@@ -17,9 +17,16 @@
     "titus": {"edge": 14.3}
   },
   "prayers": {
+    "at-the-altar": {"edge": 25.9, "steps": [[71.5, 53.9], [81.9, 41.9]]},
     "confession": {"edge": 32.7, "steps": [[54.0, 40.6], [67.9, 28.5]]},
+    "limbo": {"edge": 32.9, "steps": [[23.9, 72.7], [30.7, 53.2]]},
+    "lion": {"edge": 47.8},
     "presence": {"edge": 16.2},
-    "rest": {"edge": 18.2}
+    "rest": {"edge": 18.2},
+    "risen-christ": {"edge": 78.8},
+    "teaching": {"edge": 18.1, "steps": [[89.0, 87.5]]},
+    "trumpet-angel": {"edge": 16.3, "steps": [[73.7, 38.4]]},
+    "two-angels": {"edge": 22.8}
   },
   "psalms": {
     "108": {"edge": 14.5, "steps": [[43.7, 34.3], [86.8, 21.7]]},

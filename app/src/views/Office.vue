@@ -88,6 +88,7 @@
             :intercessions-date="hasPrayers ? calendarDate : null"
             :hymn-for="hymnFor"
             :intercessions-office="intercessionsOffice"
+            :initials-turn="initialsTurn"
             reading-sources
             commentary
           />
@@ -122,6 +123,7 @@
       :intercessions-date="hasPrayers ? calendarDate : null"
       :hymn-for="hymnFor"
       :intercessions-office="intercessionsOffice"
+      :initials-turn="initialsTurn"
     />
   </BookReader>
 
@@ -219,6 +221,7 @@ import {
 } from '@/helpers/additionalPrayers';
 import { markSelectedPrayers } from '@/helpers/officeIntercessions';
 import { getKept, keepFeast } from '@/helpers/feastChoice';
+import { prayerTurn } from '@/helpers/prayerInitials';
 import { apiUrl, extraCollectsFor, officeUrl } from '@/offline/urls';
 import {
   COMPOSED_HOURS,
@@ -346,6 +349,10 @@ export default {
         (this.serviceType === 'family' ? family : daily)[this.office] ||
         hourTitle(this.office)
       );
+    },
+    // Which of the painted initials open the prayers of this office today.
+    initialsTurn() {
+      return prayerTurn(sourceOffice(this.office), this.calendarDate);
     },
     // Which office this is, for My intercessions (OFFICES in helpers/intercessions.js).
     intercessionsOffice() {
