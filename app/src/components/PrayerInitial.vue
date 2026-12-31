@@ -7,8 +7,10 @@
   It stands right before the text's paragraph, whose own first letter is then
   not drawn (book.css). The paragraph keeps that letter, for screen readers
   and the audio, and shows it when the picture can't be loaded.
-  In some engravings the scene rises above the letter. The text then starts
-  lower, so that its first line is level with the top of the letter.
+  In some engravings the scene rises above the letter, and so does the stem of a
+  painted K. The text then starts lower, so that its first line is level with the
+  top of the letter. A painted letter's stem rises beside a heading, if there is
+  one, and the text starts only as much lower as is left (book.css).
 -->
 <template>
   <!-- The sign of the cross before the prayer's first word -->
@@ -29,7 +31,12 @@
       'prayer-initial--tall': initial.size > 1.4,
       'prayer-initial--engraved': engraved,
     }"
-    :style="{ shapeOutside: shape, '--size': initial.size, '--edge': edge }"
+    :style="{
+      shapeOutside: shape,
+      '--size': initial.size,
+      '--edge': edge,
+      '--top': drop,
+    }"
     :href="initial.link"
     :title="initial.about"
     target="_blank"

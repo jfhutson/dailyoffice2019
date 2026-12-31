@@ -220,6 +220,18 @@ describe('PrayerInitial', () => {
     await wrapper.setProps({ line: { initial: 'peace' } });
     expect(wrapper.find('img').exists()).toBe(true);
   });
+
+  it('says where a letter with a tall stem starts, for the text beside it', () => {
+    const low = Object.keys(initials).filter((name) => initials[name].top);
+    expect(low.sort()).toEqual(['trumpet-angel', 'watch']);
+    const wrapper = mountInitial('watch');
+    const { style } = wrapper.get('.prayer-initial').element;
+    expect(style.getPropertyValue('--top')).toBe(String(initials.watch.top));
+    expect(wrapper.find('.prayer-initial-drop').exists()).toBe(true);
+    expect(mountInitial('pardon').find('.prayer-initial-drop').exists()).toBe(
+      false
+    );
+  });
 });
 
 describe('the letters of the prayers', () => {
