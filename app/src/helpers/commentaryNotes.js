@@ -14,6 +14,7 @@
   numbered as in the 1839 book, or in the order of an adapted text.
 */
 import { shallowRef } from 'vue';
+import { splitReferences } from '@/helpers/scriptureLinks';
 
 /** The notes that have loaded, for notesForModules */
 export const commentaryNotes = shallowRef([]);
@@ -317,6 +318,32 @@ export function referencesOf(note, text, part) {
       ...group,
       verses: inBrief(list),
     }));
+}
+
+/**
+ * The passages of `references`, which are as in referencesOf, one by one:
+ * [{ text, citation, quoted, credits, last }]. The book is in `text` where it
+ * changes, and in the first after the quotations; `last` is the end of a group
+ * with the same credits.
+ */
+export function listOf(references) {
+  const passages = references.flatMap(({ verses, ...group }) =>
+    inFull(verses).map((verse, index, { length }) => ({
+      ...group,
+      verse,
+      last: index === length - 1,
+    }))
+  );
+  return [true, false].flatMap((isQuoted) => {
+    const some = passages.filter(({ quoted }) => quoted === isQuoted);
+    if (!some.length) return [];
+    return splitReferences(inBrief(some.map(({ verse }) => verse))).map(
+      ({ text, citation }, index) => {
+        const { quoted, credits, last } = some[index];
+        return { text, citation, quoted, credits, last };
+      }
+    );
+  });
 }
 
 /**

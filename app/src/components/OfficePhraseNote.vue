@@ -43,6 +43,7 @@
         v-if="phrase.references.length"
         class="phrase-note__verses"
         :references="phrase.references"
+        @resize="arrange"
       />
     </div>
   </div>
@@ -92,6 +93,8 @@ watch(wordsShown, async () => {
 }
 
 .phrase-note__body {
+  /* For the tooltips of the references */
+  position: relative;
   color: var(--ink-soft);
   font-family: var(--font-book);
   font-size: var(--text-sm);
