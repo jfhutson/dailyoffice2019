@@ -113,6 +113,7 @@ import {
   notesForModules,
   phrasesOf,
 } from '@/helpers/commentaryNotes';
+import { withBookPages } from '@/helpers/bookPages';
 import { displayState } from '@/helpers/displayPreferences';
 import { arrangeIntercessions } from '@/helpers/officeIntercessions';
 import {
@@ -168,6 +169,8 @@ onErrorCaptured((error) => {
 */
 const props = defineProps({
   modules: { type: Array, default: () => [] },
+  // The office, as withBookPages names it, to show the printed book's pages.
+  bookPagesOf: { type: String, default: null },
   // The office's day. When given, the reader's own intercessions are shown
   // after the office's intercessions (see helpers/intercessions.js).
   intercessionsDate: { type: Date, default: null },
@@ -187,11 +190,15 @@ const props = defineProps({
 });
 
 // The office with its intercessions in order, and where the reader's go.
-const arranged = computed(() =>
-  props.intercessionsDate
+// The book's pages are given last, so that each follows from the one above it.
+const arranged = computed(() => {
+  const office = props.intercessionsDate
     ? arrangeIntercessions(props.modules)
-    : { modules: props.modules, module: -1 }
-);
+    : { modules: props.modules, module: -1 };
+  return props.bookPagesOf
+    ? { ...office, modules: withBookPages(office.modules, props.bookPagesOf) }
+    : office;
+});
 
 const moduleHeaded = (heading) =>
   arranged.value.modules.findIndex((module) => headingOf(module) === heading);

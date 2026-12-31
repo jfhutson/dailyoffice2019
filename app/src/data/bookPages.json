@@ -345,119 +345,432 @@
     "son jesus christ to reconcile": 681
   },
   "occasionalPrayers": {
-    "fortheunityofallchristianpeople": 646,
-    "fortheunityofthechurch": 646,
-    "fortheuniversalchurch": 646,
-    "foraprovinceordiocese": 647,
-    "forthespiritofprayer": 647,
-    "fortheselectionofabishoporotherminister": 648,
-    "forvestryandchurchmeetings": 648,
-    "forthelocalcongregation": 649,
-    "forchurchmusiciansandartists": 650,
-    "formonasticordersandvocations": 650,
-    "forvocationstoordainedministry": 650,
-    "formissionarysocieties": 651,
-    "forallmissionaries": 652,
-    "foraspiritofevangelism": 652,
-    "forjoyingodscreation": 652,
-    "forstewardshipofcreation": 652,
-    "forrain": 653,
-    "fortheharvestoflandsandwaters": 653,
-    "intimeofscarcityandfamine": 653,
-    "forcourtsofjustice": 654,
-    "forthepeaceoftheworld": 654,
-    "intimesofnaturaldisaster": 654,
-    "foranelection": 655,
-    "forcivilauthorities": 655,
-    "forourenemies": 655,
-    "forthoseinthearmedforces": 655,
-    "fortheprimeministerofcanadalieutenantgovernorsandthepremiersoftheprovinces": 656,
-    "fortheroyalfamily": 656,
-    "forthesovereign": 656,
-    "forcongressorastatelegislature": 657,
-    "forournation": 657,
-    "forthepresidentandallincivilauthority": 657,
-    "forallsortsandconditionsofmen": 658,
-    "forcitiestownsandothercommunities": 658,
-    "forsocialjustice": 659,
-    "forthehumanfamily": 659,
-    "intimesofsocialconflictordistress": 659,
-    "foragricultureandfarming": 660,
-    "forcommerceandindustry": 660,
-    "fortheunemployed": 660,
-    "forthosewhoserveothers": 660,
-    "forschoolscollegesanduniversities": 661,
-    "forthemedicalprofessions": 661,
-    "forthosewhoinformpublicopinion": 661,
-    "fortheabsent": 662,
-    "forthosewelove": 662,
-    "forthosewholivealone": 662,
-    "forthosewhotravel": 662,
-    "forapersonintroubleorbereavement": 663,
-    "forthediscouragedanddowncast": 663,
-    "fortheelderly": 663,
-    "forthosewithchronicdisease": 663,
-    "forprisoners": 664,
-    "fortherecoveryofasickperson": 664,
-    "fortheunrepentant": 665,
-    "forthoseafflictedwithmentalsuffering": 665,
-    "forthoseinbondagetoaddiction": 665,
-    "forabirthday": 666,
-    "forfamilies": 666,
-    "forthecareofchildren": 666,
-    "forachildorforabirthday": 667,
-    "foramarriageoranniversary": 667,
-    "forinnerrenewalthroughtheword": 667,
-    "aprayerofselfdedication": 668,
-    "forchristtobeformedinus": 668,
-    "fordesiringgod": 668,
-    "forholythought": 668,
-    "forknowingandlovinggod": 668,
-    "forguidance": 669,
-    "formercy": 669,
-    "topleasegodratherthanmen": 669,
-    "forhelptobearbereavement": 670,
-    "forquietconfidence": 670,
-    "fortrustfulnessintimesofworryandanxiety": 670,
-    "inthemorning": 670,
-    "forsleep": 671,
-    "graceatmeals": 671,
-    "intheevening": 671,
-    "fordailygrowth": 672,
-    "forgracetoseekgodineveryway": 672,
-    "forparticipationinthepeaceofgod": 672,
-    "forseekinggod": 672,
-    "acovenantprayer": 673,
-    "forsatisfactioninchrist": 673,
-    "forsubmissiontogodswill": 673,
-    "foravirtuousheart": 674,
-    "forunionwithchristanimachristi": 674,
-    "intimesofsufferingorweakness": 674,
-    "fortheacceptanceofprayer": 675,
-    "fortheansweringofprayer": 675,
-    "preparationforpersonalprayer": 675,
-    "afterreceivingcommunion": 676,
-    "beforereceivingcommunion": 676,
-    "beforethereadingofscripture": 676,
-    "onsundays": 676,
-    "preparationforpublicworship": 676,
-    "aftercommunion": 677,
-    "afterpublicworship": 677,
-    "forspiritualcommunion": 677,
-    "forananniversaryofonedeparted": 678,
-    "forjoyattheendoflife": 678,
-    "forwatchfulness": 678,
-    "forallfaithfuldeparted": 679,
-    "forthecomingofgodskingdom": 679,
-    "alitanyofthanksgiving": 680,
-    "athanksgivingprayer": 681,
-    "fortheharvest": 681,
-    "formilitaryveterans": 682,
-    "forthebeautyoftheearth": 682,
-    "forthediversityofracesandcultures": 682,
-    "fordeliverancefromperil": 683,
-    "fortherestorationofhealth": 683,
-    "forthesaintsandfaithfuldeparted": 683
+    "fortheuniversalchurch": {
+      "o god of unchangeable power and": 646,
+      "gracious father we pray for your": 646,
+      "o gracious father we humbly beseech": 646
+    },
+    "fortheunityofthechurch": {
+      "lord jesus christ you said to": 646,
+      "o lord jesus christ who saidst": 646
+    },
+    "fortheunityofallchristianpeople": {
+      "o god the father of our": 646
+    },
+    "forthespiritofprayer": {
+      "o almighty god you pour out": 647,
+      "o almighty god who pourest out": 647
+    },
+    "foraprovinceordiocese": {
+      "o god by your grace you": 647,
+      "o god who by thy grace": 647
+    },
+    "foraprovincialordiocesanconventionorsynod": {
+      "almighty and everlasting god by your": 647,
+      "almighty and everlasting god who by": 647,
+      "gracious and everliving father you have": 648,
+      "gracious and everliving father who hast": 648
+    },
+    "forvestryandchurchmeetings": {
+      "almighty and everliving god source of": 648
+    },
+    "fortheselectionofabishoporotherminister": {
+      "almighty god giver of every good": 648
+    },
+    "forthelocalcongregation": {
+      "o god the holy spirit sanctifier": 649,
+      "o god the holy ghost sanctifier": 649,
+      "almighty and everlasting god you govern": 649,
+      "almighty and everlasting god who dost": 649
+    },
+    "forvocationstoordainedministry": {
+      "lord jesus you are the good": 650,
+      "o lord jesus who art the": 650
+    },
+    "forchurchmusiciansandartists": {
+      "o god whom saints and angels": 650
+    },
+    "formonasticordersandvocations": {
+      "o lord jesus christ you became": 650,
+      "o lord jesus christ who didst": 650
+    },
+    "forthemissionofthechurch": {
+      "o god you have made of": 650,
+      "o god who hast made of": 650,
+      "o god our heavenly father you": 651,
+      "o god our heavenly father who": 651,
+      "almighty god you sent your son": 681,
+      "almighty god who didst send thy": 681
+    },
+    "formissionarysocieties": {
+      "lord jesus you commanded us to": 651,
+      "lord jesus who didst command us": 651
+    },
+    "forallmissionaries": {
+      "o god you desire that all": 652,
+      "o god who desirest that all": 652
+    },
+    "foraspiritofevangelism": {
+      "almighty god our savior you desire": 652,
+      "almighty god our savior who desirest": 652
+    },
+    "forjoyingodscreation": {
+      "o heavenly father you have filled": 652,
+      "o heavenly father who hast filled": 652
+    },
+    "forstewardshipofcreation": {
+      "o merciful creator your loving hand": 652,
+      "o merciful creator whose hand is": 652
+    },
+    "fortheharvestoflandsandwaters": {
+      "o gracious father you open your": 653,
+      "o gracious father who openest wide": 653
+    },
+    "forrain": {
+      "o god our heavenly father by your son": 653,
+      "o god heavenly father who by": 653
+    },
+    "intimeofscarcityandfamine": {
+      "o god our heavenly father whose": 653,
+      "o god our heavenly father who": 653
+    },
+    "intimesofnaturaldisaster": {
+      "almighty god by your word you": 654,
+      "almighty god who by thy word": 654
+    },
+    "forthepeaceoftheworld": {
+      "eternal god in whose perfect kingdom": 654,
+      "almighty god from whom all thoughts": 654
+    },
+    "forcourtsofjustice": {
+      "almighty god you sit on your": 654,
+      "almighty god who sittest in the": 654
+    },
+    "forcivilauthorities": {
+      "almighty god our heavenly father send": 655
+    },
+    "foranelection": {
+      "almighty god to whom we must": 655
+    },
+    "forthoseinthearmedforces": {
+      "almighty god we commend to your": 655,
+      "almighty god we commend to thy": 655
+    },
+    "forourenemies": {
+      "o god the creator of all": 655
+    },
+    "forthesovereign": {
+      "almighty and everlasting god we are": 656
+    },
+    "fortheroyalfamily": {
+      "almighty god the fountain of all": 656
+    },
+    "fortheprimeministerofcanadalieutenantgovernorsandthepremiersoftheprovinces": {
+      "lord of all power and mercy": 656
+    },
+    "forthepresidentandallincivilauthority": {
+      "o lord our governor whose glory": 657
+    },
+    "forcongressorastatelegislature": {
+      "o god the fountain of wisdom": 657
+    },
+    "forournation": {
+      "almighty god who hast given us": 657
+    },
+    "forallsortsandconditionsofmen": {
+      "o god the creator and preserver": 658
+    },
+    "forcitiestownsandothercommunities": {
+      "heavenly father you sent your son": 658,
+      "o heavenly father who sent thy": 658
+    },
+    "forthehumanfamily": {
+      "o god you made us in": 659,
+      "o god who hast made us": 659
+    },
+    "forsocialjustice": {
+      "almighty god you created us in": 659,
+      "almighty god who hast created man": 659
+    },
+    "intimesofsocialconflictordistress": {
+      "increase o god the spirit of": 659
+    },
+    "forthosewhoserveothers": {
+      "o lord our heavenly father whose": 660
+    },
+    "forcommerceandindustry": {
+      "o lord jesus christ in your": 660,
+      "o lord jesus christ who in": 660
+    },
+    "fortheunemployed": {
+      "heavenly father we remember before you": 660,
+      "o heavenly father we remember before": 660
+    },
+    "foragricultureandfarming": {
+      "almighty god we thank you for": 660,
+      "almighty god we thank thee for": 660
+    },
+    "forschoolscollegesanduniversities": {
+      "almighty god by your gift alone": 661,
+      "almighty god by thy gift alone": 661
+    },
+    "forthemedicalprofessions": {
+      "almighty god whose blessed son jesus": 661
+    },
+    "forthosewhoinformpublicopinion": {
+      "almighty god your truth endures from": 661,
+      "almighty god whose truth endureth from": 661
+    },
+    "forthosewelove": {
+      "almighty god we entrust all who": 662
+    },
+    "forthosewhotravel": {
+      "o god our heavenly father whose": 662
+    },
+    "fortheabsent": {
+      "o god whose fatherly care reaches": 662,
+      "o god whose fatherly care reacheth": 662
+    },
+    "forthosewholivealone": {
+      "almighty god whose son had nowhere": 662
+    },
+    "fortheelderly": {
+      "look with mercy o god our": 663
+    },
+    "forthosewithchronicdisease": {
+      "heavenly father sustainer of our life": 663,
+      "heavenly father who art the sustainer": 663
+    },
+    "forapersonintroubleorbereavement": {
+      "o merciful father you have taught": 663,
+      "o merciful father who hath taught": 663
+    },
+    "forthediscouragedanddowncast": {
+      "o god almighty and merciful you": 663,
+      "o god almighty and merciful who": 663
+    },
+    "forprisoners": {
+      "o god you forgive when we": 664,
+      "o god who sparest when we": 664
+    },
+    "fortherecoveryofasickperson": {
+      "almighty and immortal god giver of": 664,
+      "almighty and immortal god the giver": 664
+    },
+    "forthoseafflictedwithmentalsuffering": {
+      "almighty god whose son took upon": 665
+    },
+    "forthoseinbondagetoaddiction": {
+      "o blessed lord you ministered to": 665,
+      "o blessed lord who didst minister": 665
+    },
+    "fortheunrepentant": {
+      "merciful god you desire not the": 665,
+      "merciful god who desireth not the": 665
+    },
+    "forfamilies": {
+      "almighty god our heavenly father you": 666,
+      "almighty god our heavenly father who": 666
+    },
+    "forthecareofchildren": {
+      "almighty god heavenly father you have": 666,
+      "almighty god heavenly father who hast": 666
+    },
+    "forabirthday": {
+      "o god our times are in": 666
+    },
+    "forachildorforabirthday": {
+      "watch over your child n o": 667,
+      "watch over thy child n o": 667
+    },
+    "foramarriageoranniversary": {
+      "o god you have so consecrated": 667,
+      "o god who hast so consecrated": 667
+    },
+    "forinnerrenewalthroughtheword": {
+      "gracious god and most merciful father": 667
+    },
+    "forchristtobeformedinus": {
+      "lord jesus master carpenter of nazareth": 668
+    },
+    "forknowingandlovinggod": {
+      "o god the light of the": 668,
+      "o god who art the light": 668
+    },
+    "aprayerofselfdedication": {
+      "almighty and eternal god so draw": 668
+    },
+    "fordesiringgod": {
+      "o god grant that we may": 668
+    },
+    "forholythought": {
+      "o god without whose beauty and": 668
+    },
+    "forguidance": {
+      "go before us o lord in": 669,
+      "prevent us o lord in all": 669,
+      "o god by whom the meek": 669
+    },
+    "topleasegodratherthanmen": {
+      "our god in whom we trust": 669
+    },
+    "formercy": {
+      "almighty god you have not dealt": 669,
+      "almighty god who hast not dealt": 669
+    },
+    "fortrustfulnessintimesofworryandanxiety": {
+      "most loving father you will us": 670,
+      "and anxiety most loving father who": 670
+    },
+    "forhelptobearbereavement": {
+      "heavenly father help us to entrust": 670,
+      "o heavenly father help us to": 670
+    },
+    "forquietconfidence": {
+      "o god of peace who hast": 670
+    },
+    "inthemorning": {
+      "almighty god you alone gave us": 670,
+      "almighty god who alone gavest us": 670
+    },
+    "graceatmeals": {
+      "blessed are you o lord god": 671,
+      "blessed art thou o lord god": 671
+    },
+    "intheevening": {
+      "o lord support us all the": 671
+    },
+    "forsleep": {
+      "father in your mercy dispel the": 671,
+      "father in thy mercy dispel the": 671
+    },
+    "forparticipationinthepeaceofgod": {
+      "lord make me an instrument of": 672
+    },
+    "fordailygrowth": {
+      "thanks be to thee my lord": 672
+    },
+    "forseekinggod": {
+      "teach me to seek you and": 672,
+      "teach me to seek thee and": 672
+    },
+    "forgracetoseekgodineveryway": {
+      "gracious and holy father please give": 672,
+      "gracious and holy father vouchsafe unto": 672
+    },
+    "forsubmissiontogodswill": {
+      "o holy spirit beloved of my": 673
+    },
+    "forsatisfactioninchrist": {
+      "o god of your goodness give": 673,
+      "o god of thy goodness give": 673
+    },
+    "acovenantprayer": {
+      "i am no longer my own": 673
+    },
+    "foravirtuousheart": {
+      "give me o lord a steadfast": 674
+    },
+    "intimesofsufferingorweakness": {
+      "dear lord and savior jesus christ": 674
+    },
+    "forunionwithchristanimachristi": {
+      "soul of christ sanctify me body": 674
+    },
+    "preparationforpersonalprayer": {
+      "holy spirit breath of god and": 675
+    },
+    "fortheacceptanceofprayer": {
+      "heavenly father you have promised to": 675,
+      "o heavenly father who hast promised": 675,
+      "o lord our god accept the": 675
+    },
+    "fortheansweringofprayer": {
+      "almighty god you have promised to": 675,
+      "almighty god who hast promised to": 675
+    },
+    "beforethereadingofscripture": {
+      "blessed lord who caused all holy": 676,
+      "blessed lord who hast caused all": 676
+    },
+    "onsundays": {
+      "o god you make us glad": 676,
+      "o god who makest us glad": 676
+    },
+    "preparationforpublicworship": {
+      "guide and direct us o lord": 676
+    },
+    "beforereceivingcommunion": {
+      "be present be present o jesus": 676
+    },
+    "afterreceivingcommunion": {
+      "o lord jesus christ in this": 676,
+      "o lord jesus christ who in": 676
+    },
+    "forspiritualcommunion": {
+      "dear jesus i believe that you": 677,
+      "dear jesus i believe that thou": 677
+    },
+    "aftercommunion": {
+      "finished and perfected is the mystery": 677
+    },
+    "afterpublicworship": {
+      "grant almighty god that the words": 677,
+      "grant we beseech thee almighty god": 677
+    },
+    "forwatchfulness": {
+      "thou who with thine own mouth": 678
+    },
+    "forjoyattheendoflife": {
+      "lord jesus be mindful of your": 678,
+      "o jesus be mindful of thy": 678
+    },
+    "forananniversaryofonedeparted": {
+      "almighty god we remember this day": 678
+    },
+    "thecommunionofsaints": {
+      "o god of the spirits of": 678,
+      "o eternal lord god you hold": 679,
+      "o eternal lord god who dost": 679
+    },
+    "forallfaithfuldeparted": {
+      "almighty god with whom the souls": 679,
+      "almighty god with whom do live": 679
+    },
+    "forthecomingofgodskingdom": {
+      "hasten o father the coming of": 679
+    },
+    "alitanyofthanksgiving": {
+      "let us give thanks to god": 680
+    },
+    "athanksgivingprayer": {
+      "accept o lord our thanks and": 681
+    },
+    "fortheharvest": {
+      "most gracious god by whose knowledge": 681
+    },
+    "forthebeautyoftheearth": {
+      "we give you thanks most gracious": 682,
+      "we give thee thanks most gracious": 682
+    },
+    "forthediversityofracesandcultures": {
+      "o god who created all peoples": 682,
+      "o god who didst create all": 682
+    },
+    "formilitaryveterans": {
+      "o judge of the nations we": 682
+    },
+    "fordeliverancefromperil": {
+      "almighty god our strong tower of": 683,
+      "almighty god who art a strong": 683
+    },
+    "fortherestorationofhealth": {
+      "almighty god and heavenly father we": 683
+    },
+    "forthesaintsandfaithfuldeparted": {
+      "we give thanks to you o": 683,
+      "we give thanks to thee o": 683
+    }
   },
   "openingSentences": {
     "philippians12": 11,

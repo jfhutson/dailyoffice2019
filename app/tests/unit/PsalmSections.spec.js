@@ -109,6 +109,6 @@ describe('Psalm 119 sections', () => {
     const plain = mount(OfficeSubheading, {
       props: { line: { content: 'Thirty Day Cycle' } },
     });
-    expect(plain.classes()).not.toContain('psalm-section');
+    expect(plain.get('h4').classes()).not.toContain('psalm-section');
   });
 });

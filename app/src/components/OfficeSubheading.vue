@@ -1,4 +1,9 @@
 <template>
+  <BookPage
+    v-if="line.book_page"
+    :page="line.book_page"
+    :heading="line.content"
+  />
   <PaintedTitle
     v-if="line.picture || argumentum"
     :picture="line.picture"
@@ -21,6 +26,7 @@
 
 <script>
 // @ is an alias to /src
+import BookPage from '@/components/BookPage.vue';
 import PaintedTitle from '@/components/PaintedTitle.vue';
 import PsalmArgumentum from '@/components/PsalmArgumentum.vue';
 import PsalmSection from '@/components/PsalmSection.vue';
@@ -28,7 +34,7 @@ import { argumentumFor } from '@/helpers/psalmArgumenta';
 
 export default {
   name: 'Office SubHeading',
-  components: { PaintedTitle, PsalmArgumentum, PsalmSection },
+  components: { BookPage, PaintedTitle, PsalmArgumentum, PsalmSection },
   props: ['line'],
   computed: {
     // Only a psalm's incipit has a number (see markIncipits).

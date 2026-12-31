@@ -14,7 +14,10 @@ import pages from '@/data/bookPages.json';
     psalmPages         the first verse that begins on each page of the Psalter
     collects           words found in one collect only, in its contemporary
                        and traditional forms, to the page of that collect
-    occasionalPrayers  titles of the occasional prayers
+    occasionalPrayers  titles of the occasional prayers, each with its opening
+                       words, contemporary and traditional: a prayer from
+                       another book may have the same title, and a collect of
+                       the day the same words
     openingSentences   citations of the sentences that open the offices
   Texts that aren't in the book have no page, and so no link.
 */
@@ -195,7 +198,6 @@ const offices = Object.fromEntries(
   Object.entries(OFFICES).map(([office, table]) => [office, keyed(table)])
 );
 const anyOffice = keyed(ANY_OFFICE);
-const occasionalPrayers = new Map(Object.entries(pages.occasionalPrayers));
 const openingSentences = new Map(Object.entries(pages.openingSentences));
 
 const words = (text) =>
@@ -210,6 +212,22 @@ const collects = Object.entries(pages.collects).map(([phrase, page]) => [
   words(phrase),
   page,
 ]);
+
+const occasionalPrayers = new Map(
+  Object.entries(pages.occasionalPrayers).map(([title, openings]) => [
+    title,
+    Object.entries(openings).map(([opening, page]) => [words(opening), page]),
+  ])
+);
+
+// The page of an occasional prayer, from its title and its text (which may be
+// HTML).
+export function occasionalPrayerPage(title, text) {
+  const said = words(String(text ?? '').replace(/<[^>]*>/g, ' '));
+  return occasionalPrayers
+    .get(key(title))
+    ?.find(([opening]) => said.startsWith(opening))?.[1];
+}
 
 function collectPage(text) {
   const said = words(text);
@@ -261,13 +279,20 @@ function headingPage(heading, lines, office) {
     psalmPage(heading) ??
     anyOffice.get(title) ??
     offices[COLLECTS_FROM[office]]?.get(title) ??
-    occasionalPrayers.get(title) ??
+    occasionalPrayerPage(heading, opening?.content) ??
     collectPage(opening?.content)
   );
 }
 
-// The office's modules, with `book_page` on each heading that has a page,
-// unless the heading before it already gave the same one. `office` is a key of
+// What ends the text under each kind of title
+const ENDS = {
+  heading: ['heading'],
+  subheading: ['heading', 'subheading'],
+};
+
+// The office's modules, with `book_page` on each heading that has a page, and
+// on the subheadings over occasional prayers, unless the one before it already
+// gave the same page. `office` is a key of
 // OFFICES.
 export function withBookPages(modules, office) {
   if (!modules || !offices[office]) return modules;
@@ -277,14 +302,18 @@ export function withBookPages(modules, office) {
     return {
       ...module,
       lines: lines.map((line, index) => {
-        if (line.line_type !== 'heading') return line;
+        const ends = ENDS[line.line_type];
+        if (!ends) return line;
         const rest = lines.slice(index + 1);
-        const next = rest.findIndex((l) => l.line_type === 'heading');
-        const page = headingPage(
-          line.content,
-          next < 0 ? rest : rest.slice(0, next),
-          office
-        );
+        const next = rest.findIndex((l) => ends.includes(l.line_type));
+        const under = next < 0 ? rest : rest.slice(0, next);
+        const page =
+          line.line_type === 'heading'
+            ? headingPage(line.content, under, office)
+            : occasionalPrayerPage(
+                line.content,
+                under.find((l) => SPOKEN.includes(l.line_type))?.content
+              );
         if (!page || page === last) return line;
         last = page;
         return { ...line, book_page: page };

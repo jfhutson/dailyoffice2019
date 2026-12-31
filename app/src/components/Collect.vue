@@ -29,6 +29,12 @@
           >
           <template v-else>{{ collect.attribution }}</template>
         </h5>
+        <BookPage
+          v-if="bookPage"
+          :page="bookPage"
+          :heading="collect.title"
+          inline
+        />
       </div>
       <p v-if="collect.contemporary_note && !traditional" class="collect__note">
         {{ collect.contemporary_note }}
@@ -55,7 +61,9 @@
 
 <script setup>
 import { computed, ref, watch, watchEffect } from 'vue';
+import BookPage from '@/components/BookPage.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
+import { occasionalPrayerPage } from '@/helpers/bookPages';
 import {
   loadCommentaryNotes,
   notesForModules,
@@ -130,6 +138,11 @@ const annotated = computed(
     isOpen.value &&
     displayState.commentaryNotes &&
     Object.keys(notesForModules(modules.value)[0]).length > 0
+);
+
+// Where an occasional prayer stands in the printed Prayer Book
+const bookPage = computed(() =>
+  occasionalPrayerPage(props.collect.title, props.collect.text)
 );
 
 const checkList = ref(officesFor(props.extraCollects));
