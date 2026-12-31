@@ -77,11 +77,11 @@ describe('Psalm 119 sections', () => {
     const section = mount(OfficeSubheading, {
       props: { line: { content: 'Beth', psalm_section: true } },
     });
-    expect(section.classes()).toContain('psalm-section');
+    expect(section.get('h4').classes()).toContain('psalm-section');
     expect(section.text()).toBe('Beth');
     const plain = mount(OfficeSubheading, {
       props: { line: { content: 'Thirty Day Cycle' } },
     });
-    expect(plain.classes()).not.toContain('psalm-section');
+    expect(plain.get('h4').classes()).not.toContain('psalm-section');
   });
 });
