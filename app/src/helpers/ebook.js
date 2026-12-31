@@ -602,10 +602,17 @@ function appendHtml(
   doc,
   parent,
   html,
-  { dropCaps = false, woodcuts = true, verseNumbers = true, letters } = {}
+  {
+    dropCaps = false,
+    woodcuts = true,
+    verseNumbers = true,
+    letters,
+    // The lesson's picture by its name, if `parent` is the block that has it
+    picture = null,
+  } = {}
 ) {
   const clean = DOMPurify.sanitize(
-    String(dropCaps ? markDropCap(html, woodcuts) : html || ''),
+    String(dropCaps ? markDropCap(html, woodcuts, picture) : html || ''),
     {
       FORBID_TAGS: ['a', 'iframe', 'script', 'style', 'audio', 'video', 'form'],
       FORBID_ATTR: ['style', 'id'],
@@ -630,10 +637,36 @@ function appendHtml(
       .querySelectorAll(`${VERSE_MARKERS}, sup:not([class])`)
       .forEach((marker) => marker.remove());
   }
+  // The block has the picture already.
+  wrapper.querySelector('.prayer-initial__picture')?.remove();
   wrapper
-    .querySelectorAll('.drop-cap')
+    .querySelectorAll('.drop-cap, .drop-cap--pictured')
     .forEach((p) => setInitial(doc, p, letters));
-  parent.append(wrapper);
+  if (!picture) {
+    parent.append(wrapper);
+    return;
+  }
+  parent.append(...textOf(wrapper));
+  // The passage's heading goes above the picture.
+  const first = parent.querySelector('.drop-cap--pictured');
+  const headings = [...parent.querySelectorAll('h1, h2, h3, h4, h5, h6')];
+  parent.before(
+    ...headings.filter(
+      (heading) =>
+        first &&
+        heading.compareDocumentPosition(first) &
+          window.Node.DOCUMENT_POSITION_FOLLOWING
+    )
+  );
+}
+
+// What a reading's boxes hold: beside a picture, its paragraphs must be on their
+// own, to part them where the picture ends (keepPicturesWithText).
+function textOf(box) {
+  while (box.children.length === 1 && box.firstElementChild.matches('div')) {
+    box.firstElementChild.replaceWith(...box.firstElementChild.childNodes);
+  }
+  return box.childNodes;
 }
 
 // Verse and chapter numbers in reading markup (Bible Gateway, ESV, Oremus,
@@ -979,16 +1012,21 @@ export function appendLines(
   shown.forEach(({ lines, pictures, openings, woodcuts }, at) => {
     lines.forEach((line, index) => {
       const picture = pictures?.[index];
+      const type = String(line.line_type || 'congregation').trim();
       if (picture) {
         const image = initials.get(picture.file);
         used.add(image);
-        into = appendPictured(doc, body, picture, image, line);
+        let parent = body;
+        if (type === 'html') {
+          parent = el(doc, 'div', { className: 'html' });
+          body.append(parent);
+        }
+        into = appendPictured(doc, parent, picture, image, line);
       } else if (line.beside !== 'text') {
         into = body;
       }
       const titled = Boolean(picture?.title);
       const start = into.childNodes.length;
-      const type = String(line.line_type || 'congregation').trim();
       // The Display option "Sign of the cross" (helpers/signOfTheCross.js).
       const content = signOfTheCross
         ? (lineWithCross(line) ?? line.content)
@@ -1037,6 +1075,7 @@ export function appendLines(
             woodcuts: !blackInitials,
             verseNumbers,
             letters,
+            picture: picture && line.initial,
           });
           break;
         case 'leader_dialogue':
@@ -1082,7 +1121,9 @@ export function appendLines(
           into.append(p);
         }
       }
-      if (picture && !titled) {
+      if (picture && type === 'html') {
+        // appendHtml has marked it.
+      } else if (picture && !titled) {
         markOpening(doc, into, start, 'pictured');
         lowerText(into, picture);
       } else if (openings?.has(index)) {
@@ -1231,6 +1272,8 @@ function lowerText(block, picture) {
 */
 const LINE_EM = 1.55;
 const BESIDE_CHARS = 60;
+// About half a page
+const LONG_LESSON = 700;
 
 const ABOVE_OPENING =
   'h2, h3, p.argumentum, p.rubric, img.painted-letter, div.initial-cross';
@@ -1259,6 +1302,13 @@ function keepPicturesWithText(doc, root) {
     let room = Math.ceil(block.getAttribute('data-em') / LINE_EM);
     block.removeAttribute('data-em');
     const [, ...lines] = block.children;
+    // A long paragraph keeps its own first lines together instead.
+    const [first] = lines;
+    if (first?.matches('.html *') && first.textContent.length > LONG_LESSON) {
+      first.setAttribute('style', `orphans: ${room + 1}`);
+      block.replaceWith(...block.children);
+      return;
+    }
     const beside = lines.findIndex((node) => {
       room -= linesOf(node);
       return room <= 0;
@@ -1709,6 +1759,7 @@ p.edited { font-size: 0.8em; font-style: italic; margin: 0 0 0.6em; }
 /* Under the title and level with it, whose letters are larger. */
 .pictured p.argumentum { text-align: left; margin: 0 0 0.4em 1.41em; text-indent: -1.41em; }
 .pictured h2, .pictured h3 { text-align: left; margin: 0 0 0.2em 1.2em; text-indent: -1.2em; }
+.html .pictured h3 { text-align: center; margin: 1em 0 0.4em; text-indent: 0; }
 `;
 
 /*

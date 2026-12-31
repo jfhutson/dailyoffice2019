@@ -2146,6 +2146,11 @@ html.has-reader body {
   --above: 3.2em;
 }
 
+/* A lesson's own heading, in the same block as its letter */
+.reader__flow div:has(> :is(h3, h4) ~ .prayer-initial) {
+  --above: 5.4em;
+}
+
 .reader__flow div:has(> :is(h2, h3, h4)):has(+ div > .prayer-initial) {
   --above: 5.4em;
 }

@@ -101,7 +101,8 @@ for whoever works on it next.
 | A canticle | The same, at the Latin name | Red woodcut, at the first verse | Engraving, at the first verse |
 | 19 fixed prayers, such as the Creed and the Lord's Prayer | Scene, beside the first words | Red woodcut | Engraving, for most of them |
 | A collect of the day or the week, or a prayer of Midday or Compline | Letter among flowers | Red woodcut | Engraving, for most of them |
-| A reading, another prayer, or any of the above without a picture | Letter among flowers, three lines tall | Red woodcut, three lines tall | Black Lombardic capital, two lines tall |
+| 54 lessons, by the verse where they start, such as Romans 1 and John 13 | Scene, beside the first words | Red woodcut, three lines tall | Black Lombardic capital, two lines tall |
+| Another reading or prayer, or any of the above without a picture | Letter among flowers, three lines tall | Red woodcut, three lines tall | Black Lombardic capital, two lines tall |
 | An opening sentence, a grace or a closing blessing | Gold letter, two lines tall; a scene for the Grace | Red Lombardic capital, two lines tall | Engraving, for most of them |
 | The Gloria Patri, versicles, absolutions without a picture, dismissals, later paragraphs of a reading | Gold letter, two lines tall | Red Lombardic capital, two lines tall | Black Lombardic capital |
 
@@ -109,7 +110,9 @@ for whoever works on it next.
   where it is that letter. The engravings come from an English book, and the painted
   letters from Latin ones: those of the psalms and canticles stand at their Latin titles.
   Those of the prayers open other texts in the manuscripts. Each was chosen because it is
-  the English prayer's first letter and its scene suits the prayer.
+  the English prayer's first letter and its scene suits the prayer. So were those of the
+  lessons, and 21 of them opened the same book or passage in the manuscript. A translation
+  that starts a lesson with another letter has a letter among flowers.
 - Each text has one initial. The Gloria Patri after a psalm or canticle has its own.
 - Of prayers that follow one another only the first gets the larger letter. The others get
   the smaller one, or their picture.
@@ -126,6 +129,7 @@ for whoever works on it next.
 | --- | --- | --- |
 | `painted/psalms/`, 170 painted letters | Lewis Psalter, Paris, about 1220 to 1245, 120; Bute Psalter, about 1285, 44; Ruskin Hours, about 1300, 4; two Bibles from Bologna, 1250 to 1290, 2 | `make-psalm-initials.py` |
 | `painted/prayers/`, 19 painted letters | Lewis Psalter, 7; French and Flemish manuscripts of about 1270 to 1325, 10; Flemish, 1450s, 1; French, 1500 to 1525, 1 | `make-prayer-initials.py` |
+| `painted/lessons/`, 53 painted letters | Manuscripts and cuttings of the 13th to the 16th century: Getty Museum, 42 (18 of them from the Abbey Bible, Bologna, about 1250 to 1262); Walters Art Museum, 7; Free Library of Philadelphia, 2; National Gallery of Art, Washington, 1; Art Institute of Chicago, 1 | `make-lesson-initials.py` |
 | `painted/letters/`, two painted alphabets: `flowers` and `gold` | Alphabet Book, 16th century, perhaps Paris, Walters Art Museum W.200 | `make-painted-letters.py` |
 | `engraved-initials/`, 330 engravings | Illustrated Book of Common Prayer, 1843; for the Magnificat, Prayer Book of King Edward VII, 1903 | `make-engraved-initials.py` |
 | `assets/fonts/PaintedLetters.*` | Made for this: a square for each letter | `make-painted-letters-font.py` |
@@ -135,7 +139,8 @@ for whoever works on it next.
 Everything but Junicode is out of copyright. The scans of the Alphabet Book may have terms
 of their own: the museum's [older page for it](https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W200/description.html)
 says CC BY-SA 3.0. Its newer policy is said to be CC0, which nobody has checked on its own
-site, so keep the credit to the museum.
+site, so keep the credit to the museum. The same goes for the lessons' letters from the
+Walters: their tooltips name the museum and the license, and a test sees to it.
 
 Each script says at its top where the scans are and how to run it. For the pictures, a JSON file beside the script says
 where each letter is in the scan, and one in `src/data/` tells the app about it.
@@ -175,7 +180,10 @@ The painted letters work much the same way. Those of Psalm 119's sections are na
 the Hebrew letter alone (`beth`), and those of the canticles are listed in
 `src/helpers/paintedInitials.js`. Those of the prayers come from several books, so
 `src/data/prayerInitials.json` gives each its source and link. Each is cut along its
-paint, by an outline in `scripts/prayer-initials.json`.
+paint, by an outline in `scripts/prayer-initials.json`. Those of the lessons are made in
+the same way, with `lesson-initials.json` and `lessonInitials.json`, and
+`src/helpers/lessonInitials.js` lists them by the verse where the lesson starts. The lesson
+in John 20 has the letter of the Collect for Peace.
 
 Look at what a letter shows before using it.
 
@@ -208,6 +216,8 @@ file, an `outline` in pixels of the full-size page, and in `src/data/` its own `
 | `src/helpers/paintedLetters.js` | Gives a paragraph its letter from the painted alphabet, or a Latin title one among flowers |
 | `src/helpers/paintedInitials.js` | Chooses the painted letters for the Latin titles |
 | `src/helpers/prayerInitials.js` | Knows the prayers by their first words, and gives them painted letters |
+| `src/helpers/lessonInitials.js` | Knows the lessons by their citations, and gives them painted letters. `dropCap.js` sets them before the lesson's HTML |
+| `src/helpers/readingInitial.js` | Marks a reading's HTML for the components that draw it, with a letter if its picture can't be loaded |
 | `src/helpers/engravedInitials.js` | Chooses the engravings for psalms, canticles and prayers |
 | `src/helpers/engravedCollects.js` | Knows the collects by their first words, and names the engravings that suit them |
 | `src/helpers/engravedSentences.js` | Does the same for the opening sentences, graces and blessings |
@@ -231,7 +241,8 @@ In `OfficeLines.vue`, `shownModules` goes through these steps:
    one among flowers. The rest are Lombardic, or gold. In the engraved style all are
    Lombardic.
 4. `markPrayerInitials` (painted) or `markEngravedInitials` (engraved) gives a
-   line its picture instead, as `initial`.
+   line its picture instead, as `initial`. In the painted style a lesson's line of HTML gets
+   one too, by the subheading before it.
 
 A further style needs its value in `INITIAL_STYLES`, a choice in
 `InitialsSettings.vue`, a helper like `engravedInitials.js` in `markPictures` of
@@ -346,7 +357,7 @@ that can't be loaded gives way to a letter from the typefaces.
 From `app/`, and from `site/` for the server's flags:
 
 ```bash
-npx vitest run DropCap PaintedTitle PsalmSections PrayerInitial EngravedInitials displayPreferences Ebook
+npx vitest run DropCap PaintedTitle PsalmSections PrayerInitial LessonInitials EngravedInitials displayPreferences Ebook
 python manage.py test office.test_drop_caps
 ```
 
@@ -363,8 +374,9 @@ Worth a look each time:
 
 ### Not done yet
 
-- The readings have no pictures, in either style, and the collects none in the painted
-  one. The book of 1843 has letters for more Epistles and Gospels than are cut so far.
+- Most readings have no pictures, and none in the engraved style. In the painted one those
+  that begin "When" have none, as no fitting W was found. The collects have none in the painted
+  style. The book of 1843 has letters for more Epistles and Gospels than are cut so far.
 - In the engraved style, a few collects of the year still have a Lombardic capital (the Easter Vigil's,
   the sixth and eighth Sundays of Epiphany), and so do the national days and most of the
   occasional prayers. So do four opening sentences, as the book has no letter that suits
@@ -383,7 +395,7 @@ Worth a look each time:
   rubric and letter together, so the heading can stand on the page before.
 - On the web, offices saved for offline use don't bring their pictures: the service
   worker keeps only the last 80 files that it fetched. The iOS and Android apps carry
-  all the pictures, 17 MB.
+  all the pictures, 19 MB.
 - Some of the server's texts have `hangingIdent` for `hangingIndent` (the Benedictus,
   the evening hymn, the Supplication, the traditional Venite, a line of the traditional
   Te Deum), so their long lines don't hang, with initials or without.

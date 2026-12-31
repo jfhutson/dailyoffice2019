@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import PaintedTitle from '../../src/components/PaintedTitle.vue';
 import PrayerInitial from '../../src/components/PrayerInitial.vue';
 import shapes from '../../src/data/initialShapes.json';
+import lessons from '../../src/data/lessonInitials.json';
 import prayers from '../../src/data/prayerInitials.json';
 import psalms from '../../src/data/psalmInitials.json';
 import { displayState } from '../../src/helpers/displayPreferences';
@@ -69,7 +70,7 @@ describe('the text beside a painted letter', () => {
   });
 
   it('only moves left going down', () => {
-    const known = { prayers, psalms };
+    const known = { lessons, prayers, psalms };
     Object.entries(shapes).forEach(([folder, pictures]) => {
       Object.entries(pictures).forEach(([name, { steps = [] }]) => {
         expect(known[folder], `${folder}/${name}`).toHaveProperty(name);

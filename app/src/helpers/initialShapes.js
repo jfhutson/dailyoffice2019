@@ -10,8 +10,8 @@ import shapes from '@/data/initialShapes.json';
 
 /**
  * A picture's outline for the text beside it, as a CSS shape-outside; null for
- * a picture that is about as wide all the way down. `folder` is "prayers" or
- * "psalms". The space between picture and text is --initial-gap (book.css).
+ * a picture that is about as wide all the way down. `folder` is "lessons",
+ * "prayers" or "psalms". The space between picture and text is --initial-gap (book.css).
  */
 export function initialShape(folder, name) {
   const { edge = 0, steps } = shapes[folder]?.[name] || {};

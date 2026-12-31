@@ -39,13 +39,18 @@
         @change="setCycle"
       />
     </div>
-    <div class="readingText" v-html="readingText"></div>
+    <div
+      class="readingText"
+      @error.capture="initial.onError"
+      v-html="readingText"
+    ></div>
   </section>
 </template>
 
 <script>
-import { displayState } from '@/helpers/displayPreferences';
-import { keepRoomBesideInitials, markDropCap } from '@/helpers/dropCap';
+import { keepRoomBesideInitials } from '@/helpers/dropCap';
+import { lessonPicture } from '@/helpers/lessonInitials';
+import { useReadingInitial } from '@/helpers/readingInitial';
 
 export default {
   emits: ['cycle-30', 'cycle-60'],
@@ -58,6 +63,9 @@ export default {
     'psalmsTranslation',
     'psalmStyle',
   ],
+  setup() {
+    return { initial: useReadingInitial() };
+  },
   data() {
     return {
       abbreviated: false,
@@ -80,9 +88,8 @@ export default {
       return this.scriptureLink(this.abbreviated);
     },
     readingText() {
-      return displayState.dropCaps
-        ? markDropCap(this.current.text)
-        : this.current.text;
+      const { citation, text } = this.current;
+      return this.initial.mark(text, lessonPicture(citation, text));
     },
     isChinese() {
       return ['cuvs', 'cuv', 'znsigao', 'sigao'].includes(this.translation);

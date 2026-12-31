@@ -102,9 +102,9 @@ const STYLES = [
       { picture: 'painted/letters/gold/G.webp' },
     ],
     origin:
-      'Psalms, canticles and the best-known prayers open with small scenes ' +
-      'from manuscripts of the 13th to the 16th century, most of them from the ' +
-      'Lewis Psalter, painted in Paris in about 1220 to 1245. All other texts ' +
+      'Psalms, canticles, the best-known prayers and some lessons open with ' +
+      'small scenes from manuscripts of the 13th to the 16th century, most of ' +
+      'them from the Lewis Psalter, painted in Paris in about 1220 to 1245. All other texts ' +
       'have flowers or gold letters from an alphabet book of the 16th century, ' +
       'perhaps also from Paris, that may have been a painter’s model.',
     sources: [
