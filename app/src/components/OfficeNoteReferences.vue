@@ -1,11 +1,19 @@
 <!--
   Scripture references, each list followed by the works that have it, in
-  parentheses: "Rom 13:12 (SPCK, 1839; Shepherd, p. 91)".
+  parentheses: "Rom 13:12; cf. Is 9:2 (SPCK, 1839; Shepherd, p. 91)". After
+  "cf." come the passages that the text does not quote.
 -->
 <template>
   <span class="note-references"
-    ><template v-for="({ verses, credits }, index) in references" :key="index"
-      >{{ index ? '; ' : '' }}<OfficeNoteVerses :references="verses" />{{ ' '
+    ><template
+      v-for="({ quoted, compared, credits }, index) in references"
+      :key="index"
+      >{{ index ? '; ' : ''
+      }}<OfficeNoteVerses v-if="quoted" :references="quoted" /><template
+        v-if="compared"
+        >{{ quoted ? '; ' : '' }}<abbr title="compare">cf.</abbr>{{ ' '
+        }}<OfficeNoteVerses :references="compared" /></template
+      >{{ ' '
       }}<span class="note-credits"
         >(<template
           v-for="({ work, place, leaf, url }, position) in credits"
@@ -36,6 +44,11 @@ defineProps({
 </script>
 
 <style scoped>
+abbr {
+  font-style: italic;
+  text-decoration: none;
+}
+
 .note-credits {
   font-size: var(--text-xs);
   font-style: normal;
