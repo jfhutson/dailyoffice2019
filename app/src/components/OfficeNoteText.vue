@@ -68,7 +68,7 @@
     </div>
   </details>
   <div v-if="units.length" class="note-credit">
-    References found through Lex Orandi
+    Some references found through Lex Orandi
     <template v-for="{ book, url } in units" :key="url"
       >(<a :href="url" target="_blank" rel="noopener noreferrer"
         >{{ book }} text</a
