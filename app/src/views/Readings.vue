@@ -14,6 +14,7 @@
           <UiSegmented
             v-if="serviceGroups.length > 1"
             class="readings-tabs"
+            :class="{ 'readings-tabs--four': serviceGroups.length > 3 }"
             variant="underline"
             block
             :model-value="currentGroup"
@@ -306,6 +307,13 @@ const SERVICE_GROUPS = [
     short: 'Morning',
     icon: 'sunrise',
   },
+  // Only when the reader chooses a lectionary for it.
+  {
+    value: 'midday_prayer',
+    label: 'Midday Prayer',
+    short: 'Midday',
+    icon: 'sun',
+  },
   {
     value: 'evening_prayer',
     label: 'Evening Prayer',
@@ -354,6 +362,7 @@ export default {
       services: null,
       daily_office: [],
       morning_prayer: [],
+      midday_prayer: [],
       evening_prayer: [],
       holy_eucharist: [],
       service: null,
@@ -515,7 +524,7 @@ export default {
         primary_color: chosen.colors?.[0] || this.card.primary_color,
       };
     },
-    // Morning Prayer, Evening Prayer, and Holy Eucharist, as tabs
+    // Morning, Midday and Evening Prayer, and Holy Eucharist, as tabs
     serviceGroups() {
       return SERVICE_GROUPS.filter((group) => this[group.value].length);
     },
@@ -653,6 +662,11 @@ export default {
                   this.morning_prayer[position]
                 ) {
                   this.service = this.morning_prayer[position].name;
+                } else if (
+                  serviceRaw === 'midday_prayer' &&
+                  this.midday_prayer[position]
+                ) {
+                  this.service = this.midday_prayer[position].name;
                 } else if (
                   serviceRaw === 'evening_prayer' &&
                   this.evening_prayer[position]
@@ -959,6 +973,7 @@ export default {
       this.services = data.data.services;
       // iterate through keys and values of this.services
       this.morning_prayer = [];
+      this.midday_prayer = [];
       this.evening_prayer = [];
       this.daily_office = [];
       this.holy_eucharist = [];
@@ -970,6 +985,8 @@ export default {
         }
         if (key.includes('Morning Prayer')) {
           this.morning_prayer.push(value);
+        } else if (key.includes('Midday Prayer')) {
+          this.midday_prayer.push(value);
         } else if (key.includes('Evening Prayer')) {
           this.evening_prayer.push(value);
         }
@@ -985,6 +1002,8 @@ export default {
           const at = (services) => (services[position] || services[0]).name;
           if (service == 'morning_prayer') {
             this.service = at(this.morning_prayer);
+          } else if (service == 'midday_prayer' && this.midday_prayer.length) {
+            this.service = at(this.midday_prayer);
           } else if (service == 'evening_prayer') {
             this.service = at(this.evening_prayer);
           } else if (service == 'daily_office') {
@@ -1054,6 +1073,9 @@ export default {
       if (service.includes('Morning Prayer')) {
         service_name = 'morning_prayer';
         position = this.morning_prayer.findIndex((p) => p.name == service);
+      } else if (service.includes('Midday Prayer')) {
+        service_name = 'midday_prayer';
+        position = this.midday_prayer.findIndex((p) => p.name == service);
       } else if (service.includes('Evening Prayer')) {
         service_name = 'evening_prayer';
         position = this.evening_prayer.findIndex((p) => p.name == service);
@@ -1193,11 +1215,26 @@ export default {
   max-width: 34rem;
 }
 
+.readings-choice .readings-tabs--four {
+  max-width: 42rem;
+}
+
 .readings-tabs__short {
   display: none;
 }
 
-/* Phones: short names, no icons, so all three fit at 320px */
+/* Four full names don't fit a small tablet */
+@media (max-width: 719px) {
+  .readings-tabs--four .readings-tabs__long {
+    display: none;
+  }
+
+  .readings-tabs--four .readings-tabs__short {
+    display: inline;
+  }
+}
+
+/* Phones: short names, no icons, so all four fit at 320px */
 @media (max-width: 479px) {
   .readings-tabs__long,
   .readings-tabs :deep(.ui-segmented__icon) {

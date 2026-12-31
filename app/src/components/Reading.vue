@@ -99,6 +99,7 @@ export default {
     },
     chineseNameMap() {
       return {
+        'The Reading': '經課',
         'The First Lesson': '第一篇經課',
         'The Second Lesson': '第二篇經課',
         'The Third Lesson': '第三篇經課',
@@ -114,6 +115,7 @@ export default {
     },
     spanishNameMap() {
       return {
+        'The Reading': 'La Lectura',
         'The First Lesson': 'La Primera Lectura',
         'The Second Lesson': 'La Segunda Lectura',
         'The Third Lesson': 'La Tercera Lectura',
@@ -194,6 +196,8 @@ export default {
       const reading = abbreviated
         ? this.reading.abbreviated
         : this.reading.full;
+      // The Prayer Book's own wording, in no Bible translation.
+      if (reading.version) return { url: null, label: reading.version };
       if (reading.name.includes('The Psalm')) {
         const psalmsTranslation = this.psalmsTranslation;
         if (psalmsTranslation == 'traditional') {

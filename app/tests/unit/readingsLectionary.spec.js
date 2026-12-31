@@ -34,12 +34,13 @@ function service(name, type, lectionary = null) {
 }
 
 let wrapper;
-async function page(params, settings = ON) {
+async function page(params, settings = ON, more = []) {
   const lectionary = settings === ON ? NAME : null;
   const services = [
     service('Morning Prayer', 'daily_office', lectionary),
     service('Evening Prayer', 'daily_office', lectionary),
     service('Andrew the Apostle', 'mass', lectionary && EUCHARIST),
+    ...more,
   ];
   wrapper = shallowMount(Readings, {
     global: {
@@ -121,7 +122,41 @@ describe('Readings with an alternative lectionary', () => {
   );
 });
 
+describe('Readings at Midday Prayer', () => {
+  const MIDDAY = { ...ON, midday_prayer_lectionary: '1979-supplement' };
+  const midday = service('Midday Prayer', 'daily_office', 'Supplementary');
+  const tabs = () => wrapper.vm.serviceGroups.map(({ short }) => short);
+
+  it('has a tab between Morning and Evening Prayer, if the server sends it', async () => {
+    await page({ service: 'midday_prayer' }, MIDDAY, [midday]);
+    expect(tabs()).toEqual(['Morning', 'Midday', 'Evening', 'Eucharist']);
+    expect(wrapper.vm.currentGroup).toBe('midday_prayer');
+    await vi.waitFor(() => expect(fetchAudioTrack).toHaveBeenCalled());
+    const url = fetchAudioTrack.mock.lastCall[1];
+    expect(url).toContain('/readings_audio/midday_prayer/2026-11-30?');
+    expect(url).toContain('midday_prayer_lectionary=1979-supplement');
+  });
+
+  it('shows Morning Prayer where no Midday lectionary is chosen', async () => {
+    await page({ service: 'midday_prayer' }, {});
+    expect(tabs()).toEqual(['Morning', 'Evening', 'Eucharist']);
+    expect(wrapper.vm.notFound).toBe(false);
+    expect(wrapper.vm.service).toBe('Morning Prayer');
+  });
+});
+
 describe('lectionaryParams', () => {
+  it('names the choices for Midday Prayer', () => {
+    const midday = {
+      alternative_lectionaries: 'on',
+      midday_prayer_lectionary: 'aelfric-week',
+      midday_prayer_psalms: 'aelfric',
+    };
+    expect(
+      lectionaryParams({ ...midday, morning_evening_prayer_lectionary: '2019' })
+    ).toEqual(midday);
+  });
+
   it('names a lectionary only when another than the 2019 is chosen', () => {
     expect(lectionaryParams({ ...ON, psalter: '60' })).toEqual(ON);
     const eucharist = { lectionary: 'mass-readings' };

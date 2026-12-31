@@ -29,7 +29,7 @@ const props = defineProps({
   mode: { type: String, required: true },
   date: { type: Date, required: true },
   /**
-   * The current office, the readings service (morning/evening/eucharist),
+   * The current office, the readings service (morning/midday/evening/eucharist),
    * or 'day' on the Day page.
    */
   office: { type: String, default: '' },
@@ -74,11 +74,17 @@ function isEvening() {
   return EVENING.includes(props.office) || isEveningOffice(props.office);
 }
 
+// The Readings page shows Morning Prayer where no lectionary is chosen for Midday.
+function readingsService() {
+  if (isEvening()) return 'evening_prayer';
+  const office = familyOfficeForHour(props.office) || props.office;
+  return office === 'midday_prayer' ? office : 'morning_prayer';
+}
+
 async function go(target) {
   if (target === props.mode) return;
   if (target === 'readings') {
-    const service = isEvening() ? 'evening_prayer' : 'morning_prayer';
-    router.push(`/readings/${service}/${datePath()}`);
+    router.push(`/readings/${readingsService()}/${datePath()}`);
     return;
   }
   await DynamicStorage.setItem('serviceType', target);

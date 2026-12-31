@@ -450,7 +450,9 @@ class ReadingsAudioHelperTests(TestCase):
         self.assertEqual([reading.id for reading in first_per_reading_number(readings)], [0, 2, 3, 4])
 
     def test_readings_audio_rejects_unknown_services(self):
-        self.assertEqual(KINDS, ("morning_prayer", "evening_prayer", "daily_office", "holy_eucharist"))
+        self.assertEqual(
+            KINDS, ("morning_prayer", "midday_prayer", "evening_prayer", "daily_office", "holy_eucharist")
+        )
         response = self.client.get("/api/v1/readings_audio/vespers/2026-10-13")
         self.assertEqual(response.status_code, 404)
 

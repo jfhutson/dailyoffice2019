@@ -11,6 +11,8 @@ Kinds (matching the Readings page tabs):
 
 * ``morning_prayer`` / ``evening_prayer``: the psalms and lessons of one office.
   Position 1 on a holy day is the sequential (ordinary weekday) table.
+* ``midday_prayer``: Midday Prayer's psalms and reading. The page has a tab for
+  it only when a Midday lectionary is chosen.
 * ``daily_office``: Morning Prayer's then Evening Prayer's readings, the
   readings podcast's daily episode.
 * ``holy_eucharist``: the collect and lessons of one Eucharist on the Readings
@@ -31,6 +33,8 @@ from office.api.line import Line
 from office.api.views import Module
 from office.api.views.index import (
     EPPsalms,
+    MiddayPsalms,
+    MiddayScripture,
     MPPsalms,
     Office,
     OfficeAPIView,
@@ -43,10 +47,11 @@ from office.models import Scripture, StandardOfficeDay
 from office.utils import passage_to_citation
 from psalter.utils import get_psalms
 
-KINDS = ("morning_prayer", "evening_prayer", "daily_office", "holy_eucharist")
+KINDS = ("morning_prayer", "midday_prayer", "evening_prayer", "daily_office", "holy_eucharist")
 PRINCIPAL = "principal"
 SERVICE_NAMES = {
     "morning_prayer": "Morning Prayer",
+    "midday_prayer": "Midday Prayer",
     "evening_prayer": "Evening Prayer",
     "daily_office": "the Daily Office",
     "holy_eucharist": "the Holy Eucharist",
@@ -352,6 +357,8 @@ class ReadingsAudioOffice(Office):
     def get_modules(self):
         if self.kind == "morning_prayer":
             return self.office_modules("mp")
+        if self.kind == "midday_prayer":
+            return [AnnouncedPsalms(self, MiddayPsalms, "The Psalms"), MiddayScripture(self)]
         if self.kind == "evening_prayer":
             return self.office_modules("ep")
         if self.kind == "daily_office":

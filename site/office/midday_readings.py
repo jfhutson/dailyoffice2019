@@ -128,6 +128,13 @@ def supplementary_source(settings, date):
     return f"Supplementary readings for the {lectionary_1979.NAME}, {year}"
 
 
+def short_passage_source(settings):
+    """Where the passage of ``short_passage`` comes from."""
+    if chosen(settings) == PRAYER_BOOK:
+        return reading_sources.MIDDAY
+    return f"{reading_sources.MIDDAY}, by the {reading_sources.CUSTOMARY}"
+
+
 def _feasts(date):
     """The 1979 lectionary's holy days in the church year of ``date`` and the one before (see lectionary_1979.made_up)."""
     year = date.year if date >= advent(date.year) else date.year - 1
@@ -140,16 +147,24 @@ def _feasts(date):
     return feasts
 
 
-def made_up(settings, date):
-    """The displaced 1979 lessons to make up on the day, as [(their note, [passage, ...]), ...], or []."""
+def made_up_lessons(settings, date):
+    """The displaced 1979 lessons to make up on the day, as [(their note, [Lesson, ...]), ...], or []."""
     if chosen(settings) != SUPPLEMENT_1979 or lectionary_1979.midday(date):
         return []
     once = lectionary_1979.chosen(settings, "mp") == lectionary_1979.THREE_READINGS
-    abbreviated = settings.get("reading_length") == "abbreviated"
     feasts = _feasts(date)
     return [
-        (lectionary_1979.made_up_note(day, *feasts[day]), [lesson.passage(abbreviated) for lesson in lessons])
+        (lectionary_1979.made_up_note(day, *feasts[day]), lessons)
         for day, lessons in lectionary_1979.made_up(date, feasts, once)
+    ]
+
+
+def made_up(settings, date):
+    """The passages of ``made_up_lessons``, as [(their note, [passage, ...]), ...], or []."""
+    abbreviated = settings.get("reading_length") == "abbreviated"
+    return [
+        (note, [lesson.passage(abbreviated) for lesson in lessons])
+        for note, lessons in made_up_lessons(settings, date)
     ]
 
 

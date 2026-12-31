@@ -128,10 +128,10 @@ export function readingsUrl({
 }
 
 /*
-  The settings that choose other readings for Morning and Evening Prayer, for
-  readings audio: the same readings as readingsUrl's, which sends every setting.
-  They are the Eucharist's at Morning Prayer, and another lectionary. None by
-  default, so that audio keeps its address.
+  The settings that choose other readings for Morning, Midday and Evening
+  Prayer, for readings audio: the same readings as readingsUrl's, which sends
+  every setting. They are the Eucharist's at Morning Prayer, and another
+  lectionary. None by default, so that audio keeps its address.
 */
 export function lectionaryParams(settings) {
   const eucharist = settings?.lectionary;
@@ -139,13 +139,17 @@ export function lectionaryParams(settings) {
     eucharist && eucharist !== 'daily-office-readings'
       ? { lectionary: eucharist }
       : {};
-  const lectionary = settings?.morning_evening_prayer_lectionary;
   if (settings?.alternative_lectionaries !== 'on') return params;
-  if (!lectionary || lectionary === '2019') return params;
+  const chosen = [
+    'morning_evening_prayer_lectionary',
+    'midday_prayer_lectionary',
+    'midday_prayer_psalms',
+  ].filter((name) => settings[name] && settings[name] !== '2019');
+  if (!chosen.length) return params;
   return {
     ...params,
     alternative_lectionaries: 'on',
-    morning_evening_prayer_lectionary: lectionary,
+    ...Object.fromEntries(chosen.map((name) => [name, settings[name]])),
   };
 }
 

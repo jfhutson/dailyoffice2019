@@ -7,7 +7,7 @@ from unittest.mock import patch
 from django.test import SimpleTestCase, TestCase
 
 from office import historic_lectionaries, lectionary_1979
-from office.api.views.index import MPPsalms, Readings, ReadingsSerializer, reading_format
+from office.api.views.index import MPPsalms, Readings, ReadingsSerializer, midday_service, reading_format
 from office.models import Scripture
 from office.readings_audio import ReadingsAudioOffice
 
@@ -40,12 +40,17 @@ def fake(cls, date, lectionary, primary=FERIA, evening=None, alternatives="on"):
     return obj
 
 
-def services(date, lectionary, psalms="contemporary", translation="esv", holy_day=None, **kwargs):
+def readings_page(date, lectionary, psalms="contemporary", translation="esv", holy_day=None, **kwargs):
     obj = fake(Readings, date, lectionary, **kwargs)
     obj.translation, obj.psalms, obj.style, obj.mass_year = translation, psalms, "whole_verse", "A"
     obj.holy_day_readings = holy_day
     obj.standard_readings = SimpleNamespace(holy_day_name="")
     obj.thirty_day_psalter_day = SimpleNamespace(mp_psalms="120,121", ep_psalms="126")
+    return obj
+
+
+def services(*args, **kwargs):
+    obj = readings_page(*args, **kwargs)
     with patch("office.api.views.index.get_psalms", side_effect=lambda psalms, **kwargs: f"text of {psalms}"):
         return ReadingsSerializer().get_services(obj)
 
@@ -282,7 +287,86 @@ class LesserSaintTests(TestCase):
             self.assertEqual(len(office.office_modules("ep")), 3)
 
 
+def midday(date, lectionary, choice, psalms="contemporary", **settings):
+    obj = readings_page(date, lectionary, psalms)
+    obj.settings.update(midday_prayer_lectionary=choice, **settings)
+    with (
+        patch("office.midday_readings.get_church_year", return_value=CHURCH_YEAR),
+        patch("office.api.views.index.get_psalms", return_value="text"),
+    ):
+        return midday_service(obj)
+
+
+# The one holy day of these tests, on a Monday: the 1979 lessons it displaces are read on the next Sunday.
+CHURCH_YEAR = [SimpleNamespace(date=D(2026, 11, 30), primary=ANDREW, primary_evening=ANDREW)]
+
+
+class MiddayTests(TestCase):
+    def test_only_with_a_midday_lectionary(self):
+        date = D(2026, 12, 22)
+        self.assertIsNone(midday(date, "2019", "2019"))
+        self.assertIsNone(midday(date, "2019", "aelfric-week", alternative_lectionaries="off"))
+        # Each supplement is read only beside its own lectionary.
+        self.assertIsNone(midday(date, "1979-2", "aelfric-supplement"))
+        self.assertIsNone(midday(date, "2019", "1979-supplement"))
+        for lectionary, choice in (
+            ("2019", "aelfric-week"),
+            ("2019", "aelfric-supplement"),
+            ("1979-2", "1979-supplement"),
+        ):
+            self.assertIsNotNone(midday(date, lectionary, choice), choice)
+
+    def test_the_page_has_it_after_the_other_offices(self):
+        obj = readings_page(D(2026, 12, 22), "1979-2")
+        obj.settings["midday_prayer_lectionary"] = "aelfric-week"
+        with patch("office.api.views.index.get_psalms", return_value="text"):
+            page = ReadingsSerializer().get_services(obj)
+        self.assertEqual(list(page), ["Morning Prayer", "Evening Prayer", "Midday Prayer"])
+        self.assertEqual(page["Midday Prayer"]["type"], "daily_office")
+
+    def test_a_supplementary_reading(self):
+        Scripture.objects.create(passage="Sirach 41", esv="<p>O death, how bitter</p>")
+        service = midday(D(2026, 12, 22), "2019", "aelfric-supplement")
+        self.assertEqual(service["lectionary"], "Saint Aelfric Customary, Supplemental Lectionary")
+        self.assertEqual(citations(service), ["Psalms 119:105-112, 121, 124, 126", "Sirach 41"])
+        lesson = service["readings"][1]["full"]
+        self.assertEqual((lesson["name"], lesson["testament"]), ("The Reading", "DC"))
+        self.assertIn("how bitter", lesson["text"])
+
+    def test_the_psalms_chosen_for_midday(self):
+        psalm = midday(D(2026, 12, 22), "2019", "aelfric-week", midday_prayer_psalms="aelfric")["readings"][0]["full"]
+        self.assertEqual(psalm["source"], "Saint Aelfric Customary")
+        self.assertNotIn("119:105", psalm["citation"])
+
+    def test_a_printed_passage_has_the_books_wording(self):
+        monday = D(2026, 12, 21)
+        lesson = midday(monday, "2019", "aelfric-week")["readings"][1]["full"]
+        self.assertEqual((lesson["citation"], lesson["version"]), ("2 Corinthians 5:17-18", "BCP 2019"))
+        self.assertIn("he is a new creation", lesson["text"])
+        traditional = midday(monday, "2019", "aelfric-week", psalms="traditional")["readings"][1]["full"]
+        self.assertIn("he is a new creature", traditional["text"])
+
+    def test_the_lessons_made_up(self):
+        service = midday(D(2026, 12, 6), "1979-2", "1979-supplement")
+        self.assertEqual(service["lectionary"], lectionary_1979.NAME)
+        lessons = [reading["full"] for reading in service["readings"][1:]]
+        self.assertEqual(
+            [lesson["name"] for lesson in lessons], ["The First Lesson", "The Second Lesson", "The Third Lesson"]
+        )
+        for lesson in lessons:
+            self.assertIn("Made up from Monday, November 30", lesson["source"])
+
+
 class ReadingsAudioTests(SimpleTestCase):
+    def test_midday_prayer(self):
+        office = fake(ReadingsAudioOffice, D(2026, 12, 21), "2019")
+        office.kind = "midday_prayer"
+        office.settings["midday_prayer_lectionary"] = "aelfric-week"
+        psalms, reading = office.get_modules()
+        self.assertEqual(psalms.name, "The Psalms")
+        self.assertEqual(reading.get_lines()[2]["content"], "2 CORINTHIANS 5:17-18")
+        self.assertEqual(office.name, "Readings for Midday Prayer")
+
     def test_a_third_lesson_only_with_three_readings(self):
         for lectionary, count in (("1979-3", 4), ("1979-2", 3), ("1945", 3), ("2019", 3)):
             office = fake(ReadingsAudioOffice, D(2026, 11, 30), lectionary)

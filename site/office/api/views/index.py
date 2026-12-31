@@ -3228,11 +3228,8 @@ class MiddayScripture(ReadingModule):
         scripture = self.get_scripture()
         language_style = self.office.settings["language_style"]
         field = "traditional" if language_style == "traditional" else "sentence"
-        source = reading_sources.MIDDAY
-        if midday_readings.chosen(self.office.settings) != midday_readings.PRAYER_BOOK:
-            source += f", by the {reading_sources.CUSTOMARY}"
         return [
-            sourced(Line("The Reading", "heading"), source),
+            sourced(Line("The Reading", "heading"), midday_readings.short_passage_source(self.office.settings)),
             Line(scripture[field], "leader", drop_cap=True),
             Line(scripture["citation"], "citation"),
             Line("The Word of the Lord", "leader_dialogue"),
@@ -5224,6 +5221,83 @@ def alternative_lectionary_service(obj, office):
     }
 
 
+def midday_service(obj):
+    """Midday Prayer's psalms and reading, as the Office has them, when the settings choose a lectionary for it.
+
+    None with the 2019 Prayer Book's own passages, which are no lectionary.
+    """
+    settings, date = obj.settings, obj.date.date
+    if midday_readings.chosen(settings) == midday_readings.PRAYER_BOOK:
+        return None
+
+    psalms = midday_psalms.psalms(settings, obj.date)
+    plural = "s" if "," in psalms else ""
+    aelfric = midday_psalms.chosen(settings) == midday_psalms.AELFRIC
+    psalm = reading_format(
+        name=f"The Psalm{plural}",
+        citation=f"Psalm{plural} {psalms}",
+        text=get_psalms(
+            psalms,
+            simplified_citations=True,
+            language_style=obj.psalms,
+            headings=obj.style,
+            display_language=settings.get("display_language", "english"),
+        ),
+        testament="OT",
+        reading_number=0,
+        source=reading_sources.CUSTOMARY if aelfric else reading_sources.MIDDAY,
+    )
+    readings = [{"full": psalm, "abbreviated": psalm}]
+
+    # Each lesson as (its passages in full, and shortened, source): a supplementary
+    # reading, or the lessons made up on a day without one.
+    passages = midday_readings.supplementary(settings, date)
+    if passages:
+        lectionary = midday_readings.supplementary_source(settings, date)
+        lessons = [(passages, passages, lectionary)]
+    else:
+        lectionary = lectionary_1979.NAME
+        lessons = [
+            ([lesson.passage()], [lesson.passage(True)], f"{lectionary}: {note}")
+            for note, made_up in midday_readings.made_up_lessons(settings, date)
+            for lesson in made_up
+        ]
+
+    if lessons:
+        needed = {passage for full, short, _ in lessons for passage in (*full, *short)}
+        texts = {scripture.passage: scripture for scripture in Scripture.objects.filter(passage__in=needed)}
+        names = ["The Reading"] if len(lessons) == 1 else [f"The {n} Lesson" for n in ("First", "Second", "Third")]
+        for number, (name, (full, short, source)) in enumerate(zip(names, lessons), start=1):
+            readings.append(
+                {
+                    length: reading_format(
+                        name=name,
+                        citation="; ".join(cited).replace(", ", ","),
+                        text="".join(scripture_or_notice(texts.get(passage), obj.translation) for passage in cited),
+                        testament=lectionary_1979.testament(cited[0]),
+                        reading_number=number,
+                        source=source,
+                    )
+                    for length, cited in (("full", full), ("abbreviated", short))
+                }
+            )
+    else:
+        lectionary = midday_readings.short_passage_source(settings)
+        passage = MiddayScripture(obj).get_scripture()
+        lesson = reading_format(
+            name="The Reading",
+            citation=passage["citation"].title(),
+            text=f"<p>{passage['traditional' if obj.psalms == 'traditional' else 'sentence']}</p>",
+            testament="NT" if midday_readings.short_passage(settings, date) != midday_readings.MALACHI else "OT",
+            reading_number=1,
+            source=lectionary,
+        )
+        # The Prayer Book's own wording, whatever the Bible translation.
+        lesson["version"] = "BCP 2019"
+        readings.append({"full": lesson, "abbreviated": lesson})
+    return {"name": "Midday Prayer", "lectionary": lectionary, "readings": readings}
+
+
 def scripture_or_notice(scripture, translation):
     text = scripture_translation(scripture, translation)[0] if scripture else None
     # Without text, it has not been imported yet (see the import_scripture command).
@@ -5521,6 +5595,14 @@ class ReadingsSerializer(serializers.Serializer):
                     if saint and key == saint["name"]
                     else alternative[0]["lectionary"] if alternative else None
                 ),
+            }
+        midday = midday_service(obj)
+        if midday:
+            services[midday["name"]] = {
+                "collects": [],
+                "traditional_collects": [],
+                "type": "daily_office",
+                **midday,
             }
         ferias = {}
         non_ferias = {}

@@ -27,6 +27,7 @@ class AudioWindowTests(SimpleTestCase):
     # The Readings page's audio player and the readings podcasts share the window.
     readings = (
         "readings_audio/morning_prayer",
+        "readings_audio/midday_prayer",
         "readings_audio/evening_prayer",
         "readings_audio/daily_office",
         "readings_audio/holy_eucharist",

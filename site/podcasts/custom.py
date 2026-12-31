@@ -93,6 +93,8 @@ def _services():
         if feed.style == catalog.CONTEMPORARY and feed.service not in services:
             services[feed.service] = (feed.group, feed.title, feed)
     for kind in KINDS:
+        if kind == "midday_prayer":
+            continue  # Its readings are for a Midday lectionary, which a feed can't choose.
         services.setdefault(f"readings/{kind}", ("readings", f"Readings for {SERVICE_NAMES[kind]}", None))
     return services
 
