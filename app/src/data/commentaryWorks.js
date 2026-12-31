@@ -5,7 +5,8 @@ export const WORKS = {
     url: 'https://archive.org/details/thebookofcommonp00churiala',
   },
   references: {
-    name: 'The Book of Common Prayer: with marginal references to texts in the Holy Scriptures, 1839',
+    name: 'Society for Promoting Christian Knowledge, The Book of Common Prayer: with marginal references to texts in the Holy Scriptures, 1839',
+    short: 'SPCK, 1839',
     url: 'https://archive.org/details/thebookofcommonp00churiala',
   },
   wheatly: {
@@ -129,7 +130,23 @@ export const WORKS = {
   },
   hatchett: {
     name: 'Hatchett, Commentary on the American Prayer Book, 1995 edition',
+    short: 'Hatchett',
     url: 'https://archive.org/details/commentaryonamer0000hatc',
+  },
+  bailey1: {
+    name: 'Bailey, The Liturgy Compared with the Bible, vol. 1, 1835',
+    short: 'Bailey, vol. 1',
+    url: 'https://archive.org/details/liturgycomparedw01bailuoft',
+  },
+  bailey2: {
+    name: 'Bailey, The Liturgy Compared with the Bible, vol. 2, 1835',
+    short: 'Bailey, vol. 2',
+    url: 'https://archive.org/details/liturgycomparedw02bailuoft',
+  },
+  blunt1871: {
+    name: 'Blunt, The Annotated Book of Common Prayer, 1871 edition',
+    short: 'Blunt, 1871',
+    url: 'https://archive.org/details/annotatedbookofc1871chur',
   },
   bcp1979book: {
     name: 'The Book of Common Prayer, 1979',
@@ -145,6 +162,7 @@ export const WORKS = {
   },
   shepherd: {
     name: 'Shepherd, The Oxford American Prayer Book Commentary, 1950',
+    short: 'Shepherd',
     url: 'https://archive.org/details/oxfordamericanpr0000unse_s1r8',
     author: 'Shepherd',
   },

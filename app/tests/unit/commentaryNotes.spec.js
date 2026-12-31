@@ -17,7 +17,9 @@ import Collect from '@/components/Collect.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
+import OfficePhraseNote from '@/components/OfficePhraseNote.vue';
 import passages from '@/data/commentaryPassages';
+import { MORE_REFERENCES } from '@/data/commentaryReferences';
 import { PASSAGES, WORKS } from '@/data/commentaryWorks';
 import {
   commentaryNotes,
@@ -288,6 +290,67 @@ describe('commentary notes', () => {
     expect(credit('venite')).toContain('1839');
     expect(credit('god-of-hope')).toContain('1979');
     expect(credit('collect-proper-24')).toContain('Hatchett');
+  });
+
+  it('credits the references beside the phrases to the book of 1839', () => {
+    const lines = [
+      line('Almighty God, give us grace to cast away the works of', 'leader'),
+      line('darkness, and put on the armor of light.', 'leader'),
+    ];
+    const [notes] = notesForModules([module('Collect', ...lines)]);
+    const [phrase] = Object.values(phrasesOf(lines, notes)).flat();
+    expect(phrase.credit).toBe('references');
+    const wrapper = mount(OfficePhraseNote, {
+      props: { phrase, open: true },
+      global: { plugins: [createStore({ state: { settings: {} } })] },
+    });
+    const credit = wrapper.find('.note-work a');
+    expect(credit.text()).toBe('SPCK, 1839');
+    expect(credit.attributes('title')).toContain('marginal references');
+    expect(credit.attributes('href')).toBe(WORKS.references.url);
+  });
+
+  it('gives more references, each with the commentary that has it', () => {
+    const byId = new Map(commentaryNotes.value.map((note) => [note.id, note]));
+    for (const [id, more] of Object.entries(MORE_REFERENCES)) {
+      expect(byId.get(id)?.more, id).toBe(more);
+      for (const { words, verses, credits, unit } of more) {
+        expect(words, id).toMatch(/^\S.*[^\s,;:.]$/);
+        expect(credits.length, id).toBeGreaterThan(0);
+        for (const { work, place } of credits) {
+          expect(WORKS[work]?.short, id).toBeDefined();
+          expect(place, id).toBeTruthy();
+          // Only the marked Prayer Book's own come from elsewhere
+          expect(!unit, id).toBe(work === 'references');
+        }
+        for (const { text, citation } of splitReferences(verses)) {
+          // The sites with the passages lack the Apocrypha
+          if (!/^(Tob|Wisd) /.test(text)) expect(citation, text).toBeTruthy();
+        }
+        // None that the note already has in its texts
+        const known = byId
+          .get(id)
+          .texts.flatMap(({ parts }) => parts.map(([, list]) => list || ''))
+          .flatMap((list) => splitReferences(list))
+          .map(({ citation }) => citation);
+        for (const { citation } of splitReferences(verses)) {
+          if (citation) expect(known, id).not.toContain(citation);
+        }
+      }
+    }
+  });
+
+  it('links more references to their page and to Lex Orandi', () => {
+    const note = commentaryNotes.value.find(({ id }) => id === 'suffrages');
+    const wrapper = mount(OfficeNoteText, {
+      props: { note },
+      global: { plugins: [createStore({ state: { settings: {} } })] },
+    });
+    expect(wrapper.text()).toContain('(Hatchett, p. 124)');
+    const urls = wrapper.findAll('a').map((link) => link.attributes('href'));
+    expect(urls).toContain(
+      'https://lexorandi.net/scripture/US1928?unit=US1928.ep-suffrages'
+    );
   });
 
   it('names the Prayer Books that have the text', () => {
