@@ -47,6 +47,9 @@ const ids = (modules) =>
 const passagesIn = (verses) =>
   splitReferences(verses).map(({ text, citation }) => citation || text);
 
+const showSources = (wrapper) =>
+  wrapper.find('.note-references__sources').trigger('click');
+
 beforeAll(loadCommentaryNotes);
 
 describe('commentary notes', () => {
@@ -313,7 +316,7 @@ describe('commentary notes', () => {
     }
   });
 
-  it('numbers the references for a whole text at its end', () => {
+  it('numbers the references for a whole text at its end', async () => {
     const lines = [
       line('The Kyrie', 'heading'),
       line('Lord, have mercy upon us.'),
@@ -332,6 +335,7 @@ describe('commentary notes', () => {
       global: { plugins: [createStore({ state: { settings: {} } })] },
     });
     expect(wrapper.find('.phrase-note__toggle').exists()).toBe(false);
+    await showSources(wrapper);
     expect(wrapper.text()).toContain('(SPCK, 1839');
   });
 
@@ -347,7 +351,7 @@ describe('commentary notes', () => {
     expect(phrasesOf(lines, notes)).toEqual({});
   });
 
-  it('puts "cf." once before the passages that a text does not quote', () => {
+  it('puts "cf." once before the passages that a text does not quote', async () => {
     const note = {
       texts: [
         {
@@ -365,19 +369,60 @@ describe('commentary notes', () => {
       ],
       quotations: { 1: 'Ps 51:15; Rom 1:1' },
     };
-    const text = (from) =>
+    const list = (from) =>
       mount(OfficeNoteReferences, {
         props: { references: referencesOf(from, from.texts[0], 0) },
         global: { plugins: [createStore({ state: { settings: {} } })] },
-      })
-        .text()
-        .replace(/\s+/g, ' ');
-    expect(text(note)).toBe(
+      });
+    const text = (wrapper) => wrapper.text().replace(/\s+/g, ' ');
+    const wrapper = list(note);
+    expect(text(wrapper)).toBe('Ps 51:15; Rom 1:1; cf. Is 6:5; 7:1; Jer 1:6');
+    expect(text(list({ ...note, quotations: {} }))).toBe(
+      'cf. Is 6:5; 7:1; Ps 51:15; Jer 1:6; Rom 1:1'
+    );
+
+    // The button where nothing can hover
+    const button = wrapper.find('.note-references__sources');
+    await button.trigger('click');
+    expect(text(wrapper)).toBe(
       'Ps 51:15 (SPCK, 1839); Rom 1:1 (Shepherd, p. 1); cf. Is 6:5; 7:1 (SPCK, 1839); Jer 1:6 (SPCK, 1839; Shepherd, p. 1)'
     );
-    expect(text({ ...note, quotations: {} })).toBe(
-      'cf. Is 6:5; 7:1; Ps 51:15 (SPCK, 1839); Jer 1:6 (SPCK, 1839; Shepherd, p. 1); Rom 1:1 (Shepherd, p. 1)'
+    await button.trigger('click');
+    expect(text(wrapper)).not.toContain('SPCK');
+  });
+
+  it('names the sources of a reference in its tooltip', async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(OfficeNoteReferences, {
+      props: {
+        references: [
+          {
+            verses: 'Ps 40:13; 70:1',
+            quoted: true,
+            credits: [{ work: 'references' }],
+          },
+        ],
+      },
+      global: { plugins: [createStore({ state: { settings: {} } })] },
+    });
+    const verse = wrapper.findAll('.note-verse')[1];
+    const tip = () => verse.find('.note-verse__tip');
+    const enter = async (pointerType) => {
+      const event = new Event('pointerenter');
+      verse.element.dispatchEvent(Object.assign(event, { pointerType }));
+      await vi.advanceTimersByTimeAsync(200);
+    };
+    await enter('touch');
+    expect(tip().exists()).toBe(false);
+    await enter('mouse');
+    expect(tip().text()).toBe('SPCK, 1839');
+    expect(tip().find('a').attributes('href')).toBe(WORKS.references.url);
+    expect(verse.find('a').attributes('aria-describedby')).toBe(
+      tip().attributes('id')
     );
+    await verse.trigger('pointerleave');
+    expect(tip().exists()).toBe(false);
+    vi.useRealTimers();
   });
 
   it('has every passage listed as a quotation among the references', () => {
@@ -421,7 +466,7 @@ describe('commentary notes', () => {
     expect(wrapper.text()).toContain('Heb 7:25');
   });
 
-  it('credits the references beside the phrases to the book of 1839', () => {
+  it('credits the references beside the phrases to the book of 1839', async () => {
     const lines = [
       line('Almighty God, give us grace to cast away the works of', 'leader'),
       line('darkness, and put on the armor of light.', 'leader'),
@@ -432,6 +477,7 @@ describe('commentary notes', () => {
       props: { phrase, open: true },
       global: { plugins: [createStore({ state: { settings: {} } })] },
     });
+    await showSources(wrapper);
     const credit = wrapper.find('.note-credits a');
     expect(credit.text()).toBe('SPCK, 1839');
     expect(credit.attributes('title')).toContain('marginal references');
@@ -528,7 +574,7 @@ describe('commentary notes', () => {
     ]);
   });
 
-  it('marks the references of Lex Orandi itself as AI-generated', () => {
+  it('marks the references of Lex Orandi itself as AI-generated', async () => {
     const [[, phrase]] = marked(
       'O God, the Creator of all, whose Son commanded us to love our enemies: Lead them and us from prejudice to truth.'
     );
@@ -536,6 +582,7 @@ describe('commentary notes', () => {
       props: { phrase, open: true },
       global: { plugins: [createStore({ state: { settings: {} } })] },
     });
+    await showSources(wrapper);
     expect(wrapper.text()).toContain(
       'Matt 5:44 (Lex Orandi, AI-generated, editor’s judgment)'
     );
