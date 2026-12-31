@@ -49,6 +49,7 @@ defineProps({
   text: { type: String, required: true },
   // In full; the sites with the passages lack some books
   citation: { type: String, default: null },
+  // None for a passage that AI chose
   credits: { type: Array, required: true },
 });
 

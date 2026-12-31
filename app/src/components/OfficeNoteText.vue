@@ -1,37 +1,35 @@
+<!--
+  A commentary note: the source of the text, commentary on it and, folded, the
+  text of its source and longer commentary. Its Scripture references stand at the
+  numbers in the text.
+-->
 <template>
   <div v-if="!untitled" class="note-title">{{ note.title }}</div>
   <OfficeNoteSource :note="note" />
   <div v-for="quote in note.quotes" :key="quote.text" class="note-quote">
     “{{ quote.text }}”
-    <OfficeNoteWork :work="quote.work" />
+    <OfficeNoteWork :work="quote.work" :leaf="quote.leaf" />
   </div>
-  <details v-if="note.translation" class="note-more" @toggle="$emit('resize')">
-    <summary>The Latin in English</summary>
+  <details
+    v-for="text in note.texts"
+    :key="text.label"
+    class="note-more"
+    @toggle="$emit('resize')"
+  >
+    <summary>{{ text.label }}</summary>
     <div class="note-body" tabindex="0">
       <div class="note-words">
-        {{ note.translation.text }}
-        <OfficeNoteWork
-          :work="note.translation.work"
-          :leaf="note.translation.leaf"
-        />
+        {{ text.text }}
+        <OfficeNoteWork :work="text.work" :leaf="text.leaf" />
       </div>
     </div>
   </details>
-  <template v-for="text in note.texts" :key="text.label">
-    <details class="note-more" @toggle="$emit('resize')">
-      <summary>{{ text.label }}</summary>
-      <div class="note-body" tabindex="0">
-        <div class="note-words">
-          {{ words(text) }}
-          <OfficeNoteWork :work="text.work" :leaf="text.leaf" />
-        </div>
-      </div>
-    </details>
-    <div v-if="text.parts.some(([, verses]) => verses)" class="note-credit">
-      Scripture references beside the text
-      <OfficeNoteWork :work="referencesFrom(text)" />
-    </div>
-  </template>
+  <OfficeNotePassage
+    v-for="passage in note.passages"
+    :key="passage"
+    :passage="passage"
+    @resize="$emit('resize')"
+  />
   <div v-if="units.length" class="note-credit">
     Some references found through Lex Orandi
     <template v-for="{ book, url } in units" :key="url"
@@ -40,12 +38,6 @@
       >)
     </template>
   </div>
-  <OfficeNotePassage
-    v-for="passage in note.passages"
-    :key="passage"
-    :passage="passage"
-    @resize="$emit('resize')"
-  />
 </template>
 
 <script setup>
@@ -53,7 +45,7 @@ import { computed } from 'vue';
 import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
-import { referencesFrom, unitUrl, yearOf } from '@/helpers/commentaryNotes';
+import { unitUrl } from '@/helpers/commentaryNotes';
 
 const props = defineProps({
   // From src/data/commentaryNotes.js
@@ -63,16 +55,12 @@ const props = defineProps({
 });
 defineEmits(['resize']);
 
-const words = ({ parts, lines }) =>
-  parts.map(([phrase]) => phrase).join(lines ? '\n' : ' ');
 // The prayer's pages on Lex Orandi, named as "US1928.collect-advent-1"
 const units = computed(() =>
-  [...new Set(props.note.more?.map(({ unit }) => unit))]
-    .filter(Boolean)
-    .map((unit) => ({
-      book: yearOf(unit),
-      url: unitUrl(unit),
-    }))
+  (props.note.units || []).map((unit) => ({
+    book: unit.split('.')[0].replace('US', ''),
+    url: unitUrl(unit),
+  }))
 );
 </script>
 
@@ -85,8 +73,8 @@ const units = computed(() =>
   letter-spacing: var(--tracking-caps);
 }
 
-.note-quote + .note-quote {
-  margin-top: var(--space-2);
+.note-quote {
+  margin-top: var(--space-1);
 }
 
 .note-credit {

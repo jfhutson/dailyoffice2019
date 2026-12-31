@@ -52,7 +52,6 @@
             :key="phrase.id"
             :phrase="phrase"
             :open="open.has(phrase.id)"
-            @toggle="toggle(phrase.id)"
           />
           <MyIntercessions
             v-for="part in intercessionsAfter(moduleIndex, index)"

@@ -35,7 +35,7 @@ import OfficeNoteVerse from '@/components/OfficeNoteVerse.vue';
 import { listOf } from '@/helpers/commentaryNotes';
 
 const props = defineProps({
-  // From referencesOf in helpers/commentaryNotes.js
+  // From groupsOf in helpers/commentaryNotes.js
   references: { type: Array, required: true },
 });
 const emit = defineEmits(['resize']);

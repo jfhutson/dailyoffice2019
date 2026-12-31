@@ -1,17 +1,14 @@
 /*
   Commentary notes
   ================
-  Quotations from the old commentaries on the Prayer Book, with the text that
-  each prayer comes from and its Scripture references. The notes are in
-  src/data/commentaryNotes.js, commentaryCollects.js, commentaryLitany.js and
-  commentaryPrayers.js, with more references in commentaryReferences.js, and
-  load when the reader turns them on.
+  What the notes are for, and what a note may hold, is in
+  src/data/commentaryNotes.js. They load when the reader turns them on.
 
   A note is found by the opening words of its text, in contemporary or
   traditional language, or by the name of its section where the text changes
   from day to day; an opening sentence, by its citation. It stands before the
-  first line of that text. The phrases of the text have notes of their own,
-  numbered as in the 1839 book, or in the order of an adapted text.
+  first line of that text. The phrases that have Scripture references are
+  numbered in the order of the text.
 */
 import { shallowRef } from 'vue';
 import { splitReferences } from '@/helpers/scriptureLinks';
@@ -28,24 +25,16 @@ export function loadCommentaryNotes() {
     import('@/data/commentaryCollects'),
     import('@/data/commentaryLitany'),
     import('@/data/commentaryPrayers'),
-    import('@/data/commentaryReferences'),
-    import('@/data/commentaryQuotations'),
   ])
-    .then(
-      ([office, collects, litany, prayers, { MORE_REFERENCES }, quoted]) => {
-        commentaryNotes.value = [
-          ...office.COMMENTARY_NOTES,
-          ...collects.COLLECT_NOTES,
-          ...collects.LATER_COLLECT_NOTES,
-          ...litany.LITANY_NOTES,
-          ...prayers.PRAYER_NOTES,
-        ].map((note) => ({
-          ...note,
-          more: MORE_REFERENCES[note.id] || [],
-          quotations: quoted.QUOTATIONS[note.id] || {},
-        }));
-      }
-    )
+    .then(([office, collects, litany, prayers]) => {
+      commentaryNotes.value = [
+        ...office.COMMENTARY_NOTES,
+        ...collects.COLLECT_NOTES,
+        ...collects.LATER_COLLECT_NOTES,
+        ...litany.LITANY_NOTES,
+        ...prayers.PRAYER_NOTES,
+      ];
+    })
     .catch(() => {
       loading = null;
     });
@@ -140,90 +129,6 @@ function endOf(words, content, from) {
 const AFTER = ['heading', 'citation'];
 const GLORIA = /^glory (be )?to the father/;
 
-/**
- * The notes on phrases in a module, given its notes on whole texts:
- * { index of a line: [{ id, number, label, work, words, older, references, at }] },
- * where `at` is the place in the line after which the number goes and
- * `references` are as in referencesOf. References for a whole text have no
- * `words`, and go at its end; so do those for a phrase that this text lacks,
- * which are `older`. The ids are for one showing of the text; `prefix` tells
- * the showings on a page apart.
- */
-export function phrasesOf(lines, notes, prefix = '') {
-  const starts = Object.keys(notes).map(Number);
-  const found = {};
-  for (const start of starts) {
-    const note = notes[start];
-    const { adapted } = note;
-    const end = Math.min(...starts.filter((s) => s > start), lines.length);
-    const search = (where, { index: first, at: after }) => {
-      for (let index = first; index < end; index++) {
-        if (!SPOKEN.includes(lines[index].line_type)) continue;
-        const from = index === first ? after : 0;
-        const at = where
-          .map((text) => endOf(text, lines[index].content, from))
-          .find((position) => position >= 0);
-        if (at !== undefined) return { index, at };
-      }
-      return null;
-    };
-    const beginning = { index: start, at: 0 };
-    const text = mainText(note);
-    const placed = [];
-    if (text && hasPhrases(text)) {
-      let place = beginning;
-      text.parts.forEach(([words, , where], part) => {
-        let next = where ? search(where, place) : null;
-        if (adapted) {
-          next ||= where ? search(where, beginning) : null;
-          if (!next) return;
-        }
-        place = next || place;
-        const references = referencesOf(note, text, part);
-        placed.push({ ...place, text, words, references });
-      });
-    } else if (text) {
-      const references = referencesOf(note, text, 0);
-      placed.push({ ...lastWords(lines, start, end), text, references });
-    }
-    for (const { words, where, text: from, references } of otherReferencesOf(
-      note
-    )) {
-      const place = where && search(where, beginning);
-      const same =
-        place &&
-        placed.find(
-          (other) =>
-            other.words === words &&
-            other.index === place.index &&
-            other.at === place.at
-        );
-      if (same) same.references = [...same.references, ...references];
-      else {
-        placed.push({
-          ...(place || lastWords(lines, start, end)),
-          text: from,
-          words,
-          older: !place && !!words,
-          references,
-        });
-      }
-    }
-    // The parts of a text that is not adapted are in its order already.
-    placed.sort((a, b) => a.index - b.index || a.at - b.at);
-    placed.forEach(({ index, text: from, ...phrase }, position) => {
-      (found[index] ||= []).push({
-        id: `${prefix}note-${note.id}-${position + 1}`,
-        number: position + 1,
-        label: from.label,
-        work: from.work,
-        ...phrase,
-      });
-    });
-  }
-  return found;
-}
-
 /** The end of the text that starts at a line, before its Amen or Gloria. */
 function lastWords(lines, start, end) {
   let last = start;
@@ -245,15 +150,82 @@ function lastWords(lines, start, end) {
   };
 }
 
-/** Whether the phrases of a note's text have notes of their own. */
-export const hasPhrases = ({ parts }) => parts.some(([, , where]) => where);
+/**
+ * The numbers for the phrases in a module that have references, given its notes
+ * on whole texts: { index of a line: [{ id, number, words, references, at }] },
+ * where `at` is the place in the line after which the number goes, `words` the
+ * end of the phrase, and `references` as in groupsOf. References for a whole
+ * text have no `words` and go at its end. A phrase that the office lacks has no
+ * number. The ids are for one showing of the text; `prefix` tells the showings
+ * on a page apart.
+ */
+export function phrasesOf(lines, notes, prefix = '') {
+  const starts = Object.keys(notes).map(Number);
+  const found = {};
+  for (const start of starts) {
+    const { id, title, phrases = [] } = notes[start];
+    const end = Math.min(...starts.filter((s) => s > start), lines.length);
+    const search = (after, { index: first, at: from }) => {
+      for (let index = first; index < end; index++) {
+        if (!SPOKEN.includes(lines[index].line_type)) continue;
+        const at = after
+          .map((words) =>
+            endOf(words, lines[index].content, index === first ? from : 0)
+          )
+          .find((position) => position >= 0);
+        if (at !== undefined) return { index, at };
+      }
+      return null;
+    };
+    const beginning = { index: start, at: 0 };
+    let place = beginning;
+    const placed = [];
+    phrases.forEach(({ after, references }) => {
+      if (!after) {
+        placed.push({ ...lastWords(lines, start, end), references });
+        return;
+      }
+      // In the order of the text, or anywhere in it where that has changed
+      const next = search(after, place) || search(after, beginning);
+      if (!next) return;
+      place = next;
+      const words = lines[next.index].content
+        .slice(0, next.at)
+        .split(/\s+/)
+        .slice(-4)
+        .join(' ');
+      placed.push({ ...next, words, references });
+    });
+    placed
+      .sort((a, b) => a.index - b.index || a.at - b.at)
+      .forEach(({ index, references, ...phrase }, position) => {
+        (found[index] ||= []).push({
+          id: `${prefix}note-${id}-${position + 1}`,
+          number: position + 1,
+          label: title,
+          references: groupsOf(references),
+          ...phrase,
+        });
+      });
+  }
+  return found;
+}
 
 /**
- * The work that a text's references come from, a key of WORKS. The book of
- * 1839 has them for the texts of 1662; others have their own.
+ * The references of a phrase, with the quotations apart from the allusions,
+ * which the data has after "cf.": [{ verses, quoted, credits }].
  */
-export const referencesFrom = ({ label, work, references }) =>
-  references || (label === '1662 text' ? 'references' : work);
+export const groupsOf = (references) =>
+  references.flatMap(({ verses, credits = [] }) => {
+    const [quoted, compared] = verses.split(/(?:^|; )cf\. /);
+    const linked = credits.map(({ unit, ...credit }) =>
+      unit ? { ...credit, url: unitUrl(unit) } : credit
+    );
+    return [
+      { verses: quoted, quoted: true, credits: linked },
+      { verses: compared, quoted: false, credits: linked },
+    ].filter((group) => group.verses);
+  });
 
 /** A list of references, each with the name of its book: ["2 Cor 1:3", …] */
 const inFull = (verses) => {
@@ -276,52 +248,8 @@ const inBrief = (references) =>
     })
     .join('; ');
 
-/** The credits of an entry in commentaryReferences.js, with links to Lex Orandi */
-const creditsOf = ({ credits, unit }) =>
-  credits.map((credit) =>
-    credit.work === 'lexorandi' ? { ...credit, url: unitUrl(unit) } : credit
-  );
-
 /**
- * The references for a part of a note's text, by the works that have them:
- * [{ verses, quoted, credits: [{ work, place, leaf, url }] }]. First come those
- * that are `quoted`, whose words the text has. A passage that more than one work
- * names is there once, with all of them.
- */
-export function referencesOf(note, text, part) {
-  const [, verses] = text.parts[part];
-  const passages = new Map();
-  const add = (list, credits) =>
-    inFull(list).forEach((passage) => {
-      const all = passages.get(passage) || [];
-      const isNew = ({ work }) => !all.some((credit) => credit.work === work);
-      passages.set(passage, [...all, ...credits.filter(isNew)]);
-    });
-  if (verses) add(verses, [{ work: referencesFrom(text) }]);
-  if (text === mainText(note)) {
-    note.more
-      ?.filter(({ phrase }) => phrase === part + 1)
-      .forEach((entry) => add(entry.verses, creditsOf(entry)));
-  }
-  const quotations = text === mainText(note) && note.quotations?.[part + 1];
-  const quoted = new Set(quotations ? inFull(quotations) : []);
-  const groups = new Map();
-  passages.forEach((credits, passage) => {
-    const group = { quoted: quoted.has(passage), credits };
-    const key = JSON.stringify(group);
-    if (!groups.has(key)) groups.set(key, { ...group, passages: [] });
-    groups.get(key).passages.push(passage);
-  });
-  return [...groups.values()]
-    .sort((a, b) => b.quoted - a.quoted)
-    .map(({ passages: list, ...group }) => ({
-      ...group,
-      verses: inBrief(list),
-    }));
-}
-
-/**
- * The passages of `references`, which are as in referencesOf, one by one:
+ * The passages of `references`, which are as in groupsOf, one by one:
  * [{ text, citation, quoted, credits, last }]. The book is in `text` where it
  * changes, and in the first after the quotations; `last` is the end of a group
  * with the same credits.
@@ -346,37 +274,6 @@ export function listOf(references) {
   });
 }
 
-/**
- * The references for phrases that none of a note's texts has a part for:
- * [{ words, where, text, references }], where `text` is the one, of the year
- * of the Prayer Book that they were found under, that has the words.
- */
-const otherReferencesOf = ({ more = [], texts }) =>
-  more
-    .filter(({ phrase }) => !phrase)
-    .map((entry) => ({
-      words: entry.words,
-      where: entry.where,
-      text:
-        texts.find(({ label }) => label === `${yearOf(entry.unit)} text`) ||
-        texts[0],
-      references: [
-        {
-          verses: entry.verses,
-          quoted: Boolean(entry.quoted),
-          credits: creditsOf(entry),
-        },
-      ],
-    }));
-
-/** The text whose parts commentaryReferences.js counts. */
-export const mainText = ({ texts }) =>
-  texts.find(hasPhrases) ||
-  texts.find(({ parts }) => parts.some(([, verses]) => verses));
-
 /** The page of a prayer on Lex Orandi, named as "US1928.collect-advent-1" */
 export const unitUrl = (unit) =>
   `https://lexorandi.net/scripture/${unit.split('.')[0]}?unit=${unit}`;
-
-/** The year of the Prayer Book that it is under there */
-export const yearOf = (unit) => unit?.split('.')[0].replace('US', '');

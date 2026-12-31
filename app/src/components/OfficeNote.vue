@@ -53,7 +53,6 @@
 import { computed, nextTick, ref, useId } from 'vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
-import { hasPhrases } from '@/helpers/commentaryNotes';
 import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 
 const props = defineProps({
@@ -61,7 +60,7 @@ const props = defineProps({
   note: { type: Object, required: true },
 });
 
-const folded = computed(() => props.note.texts.some(hasPhrases));
+const folded = computed(() => Boolean(props.note.phrases));
 const unfolded = ref(false);
 // The source stands under the title, whether the rest is folded or not.
 const toggle = async ({ target }) => {
