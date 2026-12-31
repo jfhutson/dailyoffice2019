@@ -10,7 +10,10 @@
       v-for="(run, index) in piece.runs"
       :key="`${index}-${run.words}`"
       ><VerseText :content="run.words" /></component
-    ><span v-if="piece.phrase" class="phrase-end"
+    ><span
+      v-if="piece.phrase"
+      class="phrase-end"
+      :class="{ 'phrase-end--next': !piece.last.words }"
       ><component :is="piece.last.em ? 'em' : 'span'" :key="piece.last.words"
         ><VerseText :content="piece.last.words" /></component
       ><button
@@ -83,6 +86,11 @@ const pieces = computed(() => {
 <style scoped>
 .phrase-end {
   white-space: nowrap;
+}
+
+/* Numbers in one place, far enough apart to touch each */
+.phrase-end--next {
+  margin-left: 0.6rem;
 }
 
 .phrase-mark {
