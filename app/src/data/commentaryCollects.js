@@ -4092,10 +4092,10 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'New to this edition of the Prayer Book, this collect is based upon the collect for the twentieth Sunday after Pentecost in the Book of Common Worship of the Church of South India',
+        text: 'New to this edition of the Prayer Book, this collect is based upon the collect for the twentieth Sunday after Pentecost in the Book of Common Worship of the Church of South India [1963]',
       },
     ],
-    from: 'the Church of South India',
+    from: 'the Church of South India (1963)',
   },
   {
     id: 'collect-the-third-sunday-of-epiphany',
@@ -4204,11 +4204,11 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
-    from: 'Bright’s Ancient Collects',
+    from: 'Bright’s Ancient Collects (1862)',
     source: [
       {
         work: 'hatchett',
-        text: 'The new collect provided in the present edition is a revised version of one of the original collects in William Bright’s Ancient Collects',
+        text: 'The new collect provided in the present edition is a revised version of one of the original collects in William Bright’s Ancient Collects [1862]',
       },
     ],
   },
@@ -4228,7 +4228,7 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     passages: ['collects', 'three-collects'],
-    from: 'a collect by F. B. McNutt',
+    from: 'The Prayer Manual (1952)',
     source: [
       {
         work: 'hatchett',
@@ -4512,10 +4512,10 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'This is a revision of a collect included in Parish Prayers. The preamble is based on 2 Timothy 1:10',
+        text: 'This is a revision of a collect included in Parish Prayers [1967]. The preamble is based on 2 Timothy 1:10',
       },
     ],
-    from: 'Parish Prayers',
+    from: 'Parish Prayers (1967)',
   },
   {
     id: 'collect-wednesday-of-easter-week',
@@ -4572,7 +4572,7 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'This new collect is a revision of a Mozarabic collect in William Bright’s Ancient Collects (page 58). In the Breviarium Gothicum it is appointed for Vespers on Friday and for Matins and Vespers on Saturday and Sunday in Easter Week.',
+        text: 'This new collect is a revision of a Mozarabic collect in William Bright’s Ancient Collects [1862] (page 58). In the Breviarium Gothicum it is appointed for Vespers on Friday and for Matins and Vespers on Saturday and Sunday in Easter Week.',
       },
     ],
     passages: ['collects', 'three-collects'],
@@ -4601,7 +4601,7 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'It dates to the Gregorian sacramentary (no. 423). The translation is a revision of that by William Bright in Ancient Collects (pp. 56–57).',
+        text: 'It dates to the Gregorian sacramentary (no. 423). The translation is a revision of that by William Bright in Ancient Collects [1862] (pp. 56–57).',
       },
     ],
     passages: ['gregorian', 'collects', 'three-collects'],
@@ -4982,10 +4982,10 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'This feast is new to the American Prayer Book and the collect is a revised form of that provided in the South African Prayer Book',
+        text: 'This feast is new to the American Prayer Book and the collect is a revised form of that provided in the South African Prayer Book [1954]',
       },
     ],
-    from: 'the South African Prayer Book',
+    from: 'the South African Prayer Book (1954)',
   },
   {
     id: 'collect-holy-cross-day',
@@ -5271,7 +5271,7 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'The second collect is based on that for “Doctors of the Church” from the Book of Common Worship of the Church of South India. The added preamble contains an allusion to Ephesians 4:21. The petition has John 17:3 as its source.',
+        text: 'The second collect is based on that for “Doctors of the Church” from the Book of Common Worship of the Church of South India [1963]. The added preamble contains an allusion to Ephesians 4:21. The petition has John 17:3 as its source.',
       },
     ],
   },
@@ -5375,7 +5375,7 @@ export const LATER_COLLECT_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'The third collect is in the Missale Gothicum, a Gallican sacramentary probably from the seventh century (no. 455), for use as the collect at the exchange of the peace at the commemoration of a martyr. William Bright’s translation from Ancient Collects (p. 69) was the first of the two collects provided in the single proper “For a Saint’s Day” in the 1928 Prayer Book.',
+        text: 'The third collect is in the Missale Gothicum, a Gallican sacramentary probably from the seventh century (no. 455), for use as the collect at the exchange of the peace at the commemoration of a martyr. William Bright’s translation from Ancient Collects [1862] (p. 69) was the first of the two collects provided in the single proper “For a Saint’s Day” in the 1928 Prayer Book.',
       },
     ],
     from: 'the Missale Gothicum',

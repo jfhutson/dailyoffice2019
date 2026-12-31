@@ -9,17 +9,17 @@ export const WORKS = {
     url: 'https://archive.org/details/thebookofcommonp00churiala',
   },
   wheatly: {
-    name: 'Wheatly, A Rational Illustration of the Book of Common Prayer',
+    name: 'Wheatly, A Rational Illustration of the Book of Common Prayer, 1867 edition',
     url: 'https://archive.org/details/rationalillustra00whearich',
     author: 'Wheatly',
   },
   blunt: {
-    name: 'Blunt, The Annotated Book of Common Prayer',
+    name: 'Blunt, The Annotated Book of Common Prayer, 1890 edition',
     url: 'https://archive.org/details/annotatedbookofc00blun',
     author: 'Blunt',
   },
   procter: {
-    name: 'Procter and Frere, A New History of the Book of Common Prayer',
+    name: 'Procter and Frere, A New History of the Book of Common Prayer, 1902',
     url: 'https://archive.org/details/newhistoryofbook00proc_0',
     author: 'Procter and Frere',
   },
@@ -44,12 +44,12 @@ export const WORKS = {
     url: 'http://justus.anglican.org/resources/bcp/pray&tnx.pdf',
   },
   brightman1: {
-    name: 'Brightman, The English Rite, vol. 1',
+    name: 'Brightman, The English Rite, vol. 1, 1915',
     url: 'https://archive.org/details/englishritebeing0001brig',
     author: 'Brightman',
   },
   brightman2: {
-    name: 'Brightman, The English Rite, vol. 2',
+    name: 'Brightman, The English Rite, vol. 2, 1915',
     url: 'https://archive.org/details/englishrite0002febr',
     author: 'Brightman',
   },
@@ -74,26 +74,26 @@ export const WORKS = {
     url: 'http://justus.anglican.org/resources/bcp/collect_contemp.pdf',
   },
   sarum: {
-    name: 'The Sarum Missal in English, part 1',
+    name: 'The Sarum Missal in English, part 1, 1913',
     url: 'https://archive.org/details/TheSarumMissalInEnglishIssue11Part1',
   },
   bright: {
-    name: 'Bright, Ancient Collects and Other Prayers',
+    name: 'Bright, Ancient Collects and Other Prayers, 1862',
     url: 'https://archive.org/details/ancientcollects00briggoog',
     author: 'Bright',
   },
   brent: {
-    name: 'Brent, With God in Prayer',
+    name: 'Brent, With God in Prayer, 1907',
     url: 'https://archive.org/details/WithGodInPrayer',
     author: 'Brent',
   },
   chorley6: {
-    name: 'Chorley, The New American Prayer Book',
+    name: 'Chorley, The New American Prayer Book, 1929',
     url: 'https://anglicanhistory.org/bcp/chorley1929/06.html',
     author: 'Chorley',
   },
   chorley8: {
-    name: 'Chorley, The New American Prayer Book',
+    name: 'Chorley, The New American Prayer Book, 1929',
     url: 'https://anglicanhistory.org/bcp/chorley1929/08.html',
     author: 'Chorley',
   },
@@ -102,12 +102,12 @@ export const WORKS = {
     url: 'http://justus.anglican.org/resources/bcp/1928/Burial.htm',
   },
   julian: {
-    name: 'Julian, A Dictionary of Hymnology',
+    name: 'Julian, A Dictionary of Hymnology, 1892',
     url: 'https://archive.org/details/bub_gb_I-0sAAAAYAAJ',
     author: 'Julian',
   },
   daniel: {
-    name: 'Daniel, The Prayer-Book: Its History, Language and Contents',
+    name: 'Daniel, The Prayer-Book: Its History, Language and Contents, about 1885',
     url: 'https://archive.org/details/prayerbookitshis00danirich',
     author: 'Daniel',
   },
@@ -128,7 +128,7 @@ export const WORKS = {
     url: 'https://archive.org/details/SacramentariumLeonianum1896',
   },
   hatchett: {
-    name: 'Hatchett, Commentary on the American Prayer Book',
+    name: 'Hatchett, Commentary on the American Prayer Book, 1995 edition',
     url: 'https://archive.org/details/commentaryonamer0000hatc',
   },
 };

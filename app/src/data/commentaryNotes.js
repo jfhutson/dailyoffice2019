@@ -2895,7 +2895,7 @@ export const COMMENTARY_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'The Rev. Dr. William Reed Huntington called this collect, which first appeared in his Materia Ritualis, a “cento of phrases” from the daily morning prayers of William Bright’s Ancient Collects (pp. 5–8). The collect clearly was inspired by the canticle Benedictus Dominus Deus of the daily office.',
+        text: 'The Rev. Dr. William Reed Huntington called this collect, which first appeared in his Materia Ritualis [1882], a “cento of phrases” from the daily morning prayers of William Bright’s Ancient Collects [1862] (pp. 5–8). The collect clearly was inspired by the canticle Benedictus Dominus Deus of the daily office.',
       },
     ],
   },
@@ -3068,7 +3068,7 @@ export const COMMENTARY_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'In the Canadian Prayer Book of 1922 this is the first of the additional prayers for use at family prayer, under the title “For Remembrance of God’s Presence.” It came into that edition from the collection A Chain of Prayer Across the Ages, where it is designated “From an Ancient Collect.”',
+        text: 'In the Canadian Prayer Book of 1922 this is the first of the additional prayers for use at family prayer, under the title “For Remembrance of God’s Presence.” It came into that edition from the collection A Chain of Prayer Across the Ages [1913], where it is designated “From an Ancient Collect.”',
       },
     ],
   },
@@ -3090,7 +3090,7 @@ export const COMMENTARY_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis (1882) … The 1928 revision adopted it for use as the collect for Monday in Holy Week, which previously had no proper collect. … The preamble is from the exhortation contained in the office for the visitation of the sick in Prayer Books before the 1928 revision. The source of this portion was Hermann’s Consultation.',
+        text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis (1882) … The 1928 revision adopted it for use as the collect for Monday in Holy Week, which previously had no proper collect. … The preamble is from the exhortation contained in the office for the visitation of the sick in Prayer Books before the 1928 revision. The source of this portion was Hermann’s Consultation [1543].',
       },
       {
         work: 'bcp1662',
@@ -3153,10 +3153,10 @@ export const COMMENTARY_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'This collect, new to this revision, is based on Revelation 21. It stresses two themes associated with the Lord’s Day. Sunday is the day of the resurrection, and it is the foretaste or pledge of the eschaton. This is a revised version of one of the original prayers of William Bright printed in the appendix to his Ancient Collects, page 234.',
+        text: 'This collect, new to this revision, is based on Revelation 21. It stresses two themes associated with the Lord’s Day. Sunday is the day of the resurrection, and it is the foretaste or pledge of the eschaton. This is a revised version of one of the original prayers of William Bright printed in the appendix to his Ancient Collects [1862], page 234.',
       },
     ],
-    from: 'Bright’s Ancient Collects',
+    from: 'Bright’s Ancient Collects (1862)',
   },
   {
     id: 'evening-peace',
@@ -3314,10 +3314,10 @@ export const COMMENTARY_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'The 1892 Book adapted this prayer from The Priest’s Prayer Book as one of the three additional prayers printed at the end of the burial rite. … Scriptural allusions include: 1 Cor. 15:54–57; Jn. 14:6; 1 Cor. 15:17–19; 1 Thess. 4:14–15; and Rom. 6:5.',
+        text: 'The 1892 Book adapted this prayer from The Priest’s Prayer Book [seventh edition, 1890] as one of the three additional prayers printed at the end of the burial rite. … Scriptural allusions include: 1 Cor. 15:54–57; Jn. 14:6; 1 Cor. 15:17–19; 1 Thess. 4:14–15; and Rom. 6:5.',
       },
     ],
-    from: 'The Priest’s Prayer Book',
+    from: 'The Priest’s Prayer Book (seventh edition, 1890)',
   },
   {
     id: 'evening-saturdays',
@@ -3338,7 +3338,7 @@ export const COMMENTARY_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'The present edition takes this prayer from A Chain of Prayer Across the Ages which adapted it from the Sarum breviary. This collect is particularly appropriate for the eve of Sunday, the day of light and the foretaste of the eschaton.',
+        text: 'The present edition takes this prayer from A Chain of Prayer Across the Ages [1913] which adapted it from the Sarum breviary. This collect is particularly appropriate for the eve of Sunday, the day of light and the foretaste of the eschaton.',
       },
     ],
     from: 'the Sarum Breviary',
@@ -3372,7 +3372,7 @@ export const COMMENTARY_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis. It first appeared in the 1928 Book, although it was proposed for the 1892 revision. It is a cento of phrases from William Bright’s translations, Ancient Collects (pp. 10–11). The preamble is taken from the Mozarabic breviary and the conclusion of the petition is from the Gelasian sacramentary (no. 1594).',
+        text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis [1882]. It first appeared in the 1928 Book, although it was proposed for the 1892 revision. It is a cento of phrases from William Bright’s translations, Ancient Collects [1862] (pp. 10–11). The preamble is taken from the Mozarabic breviary and the conclusion of the petition is from the Gelasian sacramentary (no. 1594).',
       },
     ],
   },
@@ -3522,7 +3522,7 @@ export const COMMENTARY_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'Charles Henry Brent, bishop of the Philippines (1901–1918) and of Western New York (1918–1929), wrote the third of the prayers for mission. It was published in his work With God in Prayer.',
+        text: 'Charles Henry Brent, bishop of the Philippines (1901–1918) and of Western New York (1918–1929), wrote the third of the prayers for mission. It was published in his work With God in Prayer [1907].',
       },
       {
         work: 'brent',
@@ -3600,7 +3600,7 @@ export const COMMENTARY_NOTES = [
     source: [
       {
         work: 'hatchett',
-        text: 'The third prayer is a revised version of one of William Bright’s translations in Ancient Collects (p. 175). The source is the Gelasian sacramentary, in which it is the second of two prayers for those coming into a house (no. 1555).',
+        text: 'The third prayer is a revised version of one of William Bright’s translations in Ancient Collects [1862] (p. 175). The source is the Gelasian sacramentary, in which it is the second of two prayers for those coming into a house (no. 1555).',
       },
     ],
     from: 'the Gelasian Sacramentary',

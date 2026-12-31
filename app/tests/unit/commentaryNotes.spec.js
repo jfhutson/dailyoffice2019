@@ -263,7 +263,7 @@ describe('commentary notes', () => {
     };
     expect(books('collect-the-second-sunday-in-lent')).toBe('1662 Prayer Book');
     expect(books('collect-the-first-sunday-in-lent')).toBe(
-      '1979 Prayer Book, from Bright’s Ancient Collects'
+      '1979 Prayer Book, from Bright’s Ancient Collects (1862)'
     );
     expect(books('collect-saint-barnabas')).toBe('1979 Prayer Book');
     expect(books('collect-the-first-sunday-of-christmas')).toBe(
