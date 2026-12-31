@@ -13,8 +13,10 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549. It is based on the Epistle read on this day (Romans 13).',
-        credits: [{ work: 'procter', leaf: 552 }],
+        quote:
+          'Those for the first two Sundays in Advent were composed in 1549, and it is noticeable that they were formed from the Epistles of the Sundays',
+        work: 'procter',
+        leaf: 552,
       },
     ],
     phrases: [
@@ -108,8 +110,10 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549. It is based on the Epistle read on this day (Romans 15).',
-        credits: [{ work: 'procter', leaf: 552 }],
+        quote:
+          'Those for the first two Sundays in Advent were composed in 1549, and it is noticeable that they were formed from the Epistles of the Sundays',
+        work: 'procter',
+        leaf: 552,
       },
     ],
     phrases: [
@@ -202,8 +206,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written in 1661, to replace a translation of a very short Latin one.',
-        credits: [{ work: 'procter', leaf: 552 }],
+        ai: 'This collect was written in 1661, to replace a translation of a very short Latin one.',
+        quotes: [
+          {
+            text: 'a new Collect was written in 1661 to supplant the translation of the meagre Latin Collect which had till then occupied the position.',
+            work: 'procter',
+            leaf: 552,
+          },
+        ],
       },
     ],
     phrases: [
@@ -270,8 +280,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is expanded from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 215 }],
+        ai: 'This collect is expanded from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is an expansion of one in the Sacr. of Gelasius',
+            work: 'daniel',
+            leaf: 215,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 457, label: 'Latin text' },
@@ -358,8 +374,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549.',
-        credits: [{ work: 'procter', leaf: 554 }],
+        ai: 'This collect was written for the Prayer Book of 1549.',
+        quotes: [
+          {
+            text: 'thus only the Epistle and Gospel of the High Mass, with a newly composed Collect, which were used at the second or principal Communion, are retained in the present service.',
+            work: 'procter',
+            leaf: 554,
+          },
+        ],
       },
     ],
     phrases: [
@@ -442,10 +464,13 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is expanded from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
-        credits: [
-          { work: 'daniel', leaf: 221 },
-          { work: 'brightman1', leaf: 475 },
+        ai: 'This collect is expanded from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        quotes: [
+          {
+            text: 'The Collect is an expansion of one in the Sacr. of Gregory.',
+            work: 'daniel',
+            leaf: 221,
+          },
         ],
       },
     ],
@@ -497,10 +522,13 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is based on one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [
-          { work: 'daniel', leaf: 222 },
-          { work: 'brightman1', leaf: 479 },
+        ai: 'This collect is based on one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is based on one in the Sacr. of Gregory.',
+            work: 'daniel',
+            leaf: 222,
+          },
         ],
       },
     ],
@@ -586,8 +614,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 225 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is taken from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 225,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 493, label: 'Latin text' },
@@ -662,8 +696,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. It seems to be based on the Gospel read on this day.',
-        credits: [{ work: 'daniel', leaf: 226 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. It seems to be based on the Gospel read on this day.',
+        quotes: [
+          {
+            text: 'The Collect is taken from the Sacramentary of Gregory, and is evidently based on the Gospel.',
+            work: 'daniel',
+            leaf: 226,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 501, label: 'Latin text' },
@@ -719,8 +759,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is expanded from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 227 }],
+        ai: 'This collect is expanded from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is an expansion of one in the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 227,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 509, label: 'Latin text' },
@@ -772,8 +818,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 228 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is taken from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 228,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 515, label: 'Latin text' },
@@ -828,8 +880,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written in 1661. The day had no collect of its own before.',
-        credits: [{ work: 'procter', leaf: 559 }],
+        ai: 'This collect was written in 1661. The day had no collect of its own before.',
+        quotes: [
+          {
+            text: 'Our present Collect, Epistle, and Gospel were appointed in 1661. They do not follow the old lines but are entirely new',
+            work: 'procter',
+            leaf: 559,
+          },
+        ],
       },
     ],
     quotes: [
@@ -923,8 +981,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549. It is based on the Epistle read on this day, Saint Paul’s chapter on love (1 Corinthians 13).',
-        credits: [{ work: 'procter', leaf: 560 }],
+        ai: 'This collect was written for the Prayer Book of 1549. It is based on the Epistle read on this day, Saint Paul’s chapter on love (1 Corinthians 13).',
+        quotes: [
+          {
+            text: 'the collect for Quinquagesima is a new composition based upon the Epistle and dating from 1549.',
+            work: 'procter',
+            leaf: 560,
+          },
+        ],
       },
     ],
     phrases: [
@@ -998,8 +1062,10 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549. It is based in part on the old prayer for blessing the ashes on Ash Wednesday.',
-        credits: [{ work: 'procter', leaf: 560 }],
+        quote:
+          'a new Collect was provided in 1549, based to some extent upon the old prayer for blessing the ashes.',
+        work: 'procter',
+        leaf: 560,
       },
     ],
     phrases: [
@@ -1080,8 +1146,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. The words “in ourselves” and “which may assault and hurt the soul” were added in English.',
-        credits: [{ work: 'daniel', leaf: 237 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. The words “in ourselves” and “which may assault and hurt the soul” were added in English.',
+        quotes: [
+          {
+            text: 'The Collect is taken, with the exception of two clauses (‘in ourselves’ and ‘which may assault and hurt the soul’), from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 237,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 543, label: 'Latin text' },
@@ -1138,8 +1210,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 238 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is found in the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 238,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 551, label: 'Latin text' },
@@ -1181,8 +1259,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 239 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is taken from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 239,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 555, label: 'Latin text' },
@@ -1232,10 +1316,13 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [
-          { work: 'daniel', leaf: 240 },
-          { work: 'brightman1', leaf: 559 },
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is taken from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 240,
+          },
         ],
       },
     ],
@@ -1312,8 +1399,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 245 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'There are three Collects for Good Friday. The first is from the Sacramentary of Gregory',
+            work: 'daniel',
+            leaf: 245,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 613, label: 'Latin text' },
@@ -1375,8 +1468,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 245 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'There are three Collects for Good Friday. The first is from the Sacramentary of Gregory; the second is from that of Gelasius',
+            work: 'daniel',
+            leaf: 245,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 617, label: 'Latin text' },
@@ -1418,8 +1517,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book. It is close to the solemn prayers for all sorts of people that the ancient church said on Good Friday.',
-        credits: [{ work: 'procter', leaf: 564 }],
+        ai: 'This collect was written for the Prayer Book. It is close to the solemn prayers for all sorts of people that the ancient church said on Good Friday.',
+        quotes: [
+          {
+            text: 'The third collect is allied to the following collects with their respective biddings …, which occur among the solemn prayers of the primitive service',
+            work: 'procter',
+            leaf: 564,
+          },
+        ],
       },
     ],
     quotes: [
@@ -1498,8 +1603,10 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect first appeared in the Scottish Prayer Book of 1637. It was much changed before it entered the English one in 1661.',
-        credits: [{ work: 'procter', leaf: 566 }],
+        quote:
+          'The Collect first appeared in the Scottish Book, and after much alteration was inserted here in 1661.',
+        work: 'procter',
+        leaf: 566,
       },
     ],
     quotes: [
@@ -1557,8 +1664,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is expanded from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 253 }],
+        ai: 'This collect is expanded from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is an expansion of one contained in the old Sacramentaries.',
+            work: 'daniel',
+            leaf: 253,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 641, label: 'Latin text' },
@@ -1591,8 +1704,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549.',
-        credits: [{ work: 'procter', leaf: 571 }],
+        ai: 'This collect was written for the Prayer Book of 1549.',
+        quotes: [
+          {
+            text: 'The only deviations from the Latin services are in the Collects of the first and second Sundays, which come from 1549.',
+            work: 'procter',
+            leaf: 571,
+          },
+        ],
       },
     ],
     phrases: [
@@ -1648,8 +1767,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549.',
-        credits: [{ work: 'procter', leaf: 571 }],
+        ai: 'This collect was written for the Prayer Book of 1549.',
+        quotes: [
+          {
+            text: 'The only deviations from the Latin services are in the Collects of the first and second Sundays, which come from 1549.',
+            work: 'procter',
+            leaf: 571,
+          },
+        ],
       },
     ],
     phrases: [
@@ -1709,10 +1834,13 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
-        credits: [
-          { work: 'daniel', leaf: 256 },
-          { work: 'brightman1', leaf: 667 },
+        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 256,
+          },
         ],
       },
     ],
@@ -1765,8 +1893,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 256 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 256,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 671, label: 'Latin text' },
@@ -1823,8 +1957,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 257 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 257,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 675, label: 'Latin text' },
@@ -1884,8 +2024,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 259 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is found in the Sacramentary of Gregory',
+            work: 'daniel',
+            leaf: 259,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 679, label: 'Latin text' },
@@ -1932,8 +2078,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549. It was made from an anthem that had been sung on the evening of Ascension Day.',
-        credits: [{ work: 'procter', leaf: 573 }],
+        ai: 'This collect was written for the Prayer Book of 1549. It was made from an anthem that had been sung on the evening of Ascension Day.',
+        quotes: [
+          {
+            text: 'A new Collect was composed in 1549 for the Sunday after Ascension Day, taken from an Anthem which had been sung at Evensong on Ascension Day',
+            work: 'procter',
+            leaf: 573,
+          },
+        ],
       },
     ],
     phrases: [
@@ -1985,8 +2137,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 263 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gregory',
+            work: 'daniel',
+            leaf: 263,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 687, label: 'Latin text' },
@@ -2054,8 +2212,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 266 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gregory',
+            work: 'daniel',
+            leaf: 266,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 9, label: 'Latin text' },
@@ -2131,8 +2295,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 267 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 267,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 15, label: 'Latin text' },
@@ -2208,8 +2378,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is adapted from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. The present wording replaced a closer translation in 1661.',
-        credits: [{ work: 'daniel', leaf: 268 }],
+        ai: 'This collect is adapted from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. The present wording replaced a closer translation in 1661.',
+        quotes: [
+          {
+            text: 'The Collect is adapted from the Sacramentary of Gelasius, and was substituted for the more literal translation which had preceded it in 1661.',
+            work: 'daniel',
+            leaf: 268,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 19, label: 'Latin text' },
@@ -2270,8 +2446,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is expanded from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 269 }],
+        ai: 'This collect is expanded from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is an expansion of one in the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 269,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 23, label: 'Latin text' },
@@ -2327,8 +2509,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 270 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 270,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 27, label: 'Latin text' },
@@ -2400,8 +2588,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
-        credits: [{ work: 'daniel', leaf: 270 }],
+        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        quotes: [
+          {
+            text: 'The Collect is found in the Sacramentaries of Leo and Gregory.',
+            work: 'daniel',
+            leaf: 270,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 29, label: 'Latin text' },
@@ -2443,8 +2637,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 272 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius',
+            work: 'daniel',
+            leaf: 272,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 37, label: 'Latin text' },
@@ -2564,8 +2764,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 272 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 272,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 41, label: 'Latin text' },
@@ -2617,8 +2823,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
-        credits: [{ work: 'daniel', leaf: 273 }],
+        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Leo.',
+            work: 'daniel',
+            leaf: 273,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 43, label: 'Latin text' },
@@ -2678,10 +2890,13 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [
-          { work: 'daniel', leaf: 274 },
-          { work: 'brightman2', leaf: 47 },
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Leo.',
+            work: 'daniel',
+            leaf: 274,
+          },
         ],
       },
     ],
@@ -2742,8 +2957,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 274 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 274,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 51, label: 'Latin text' },
@@ -2815,10 +3036,13 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [
-          { work: 'daniel', leaf: 275 },
-          { work: 'brightman2', leaf: 55 },
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Leo.',
+            work: 'daniel',
+            leaf: 275,
+          },
         ],
       },
     ],
@@ -2896,8 +3120,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
-        credits: [{ work: 'daniel', leaf: 275 }],
+        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Leo.',
+            work: 'daniel',
+            leaf: 275,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 57, label: 'Latin text' },
@@ -2944,8 +3174,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
-        credits: [{ work: 'daniel', leaf: 277 }],
+        ai: 'This collect is translated from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Leo',
+            work: 'daniel',
+            leaf: 277,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 63, label: 'Latin text' },
@@ -2993,8 +3229,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 278 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 278,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 65, label: 'Latin text' },
@@ -3061,8 +3303,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 278 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 278,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 69, label: 'Latin text' },
@@ -3119,8 +3367,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 279 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 279,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 73, label: 'Latin text' },
@@ -3167,8 +3421,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is adapted from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 279 }],
+        ai: 'This collect is adapted from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is adapted from one in the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 279,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 77, label: 'Latin text' },
@@ -3228,8 +3488,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 280 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 280,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 79, label: 'Latin text' },
@@ -3276,8 +3542,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 283 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 283,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 91, label: 'Latin text' },
@@ -3329,8 +3601,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 284 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 284,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 95, label: 'Latin text' },
@@ -3408,8 +3686,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 285 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 285,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 101, label: 'Latin text' },
@@ -3469,8 +3753,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. It is based on the Epistle read on this day.',
-        credits: [{ work: 'daniel', leaf: 271 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. It is based on the Epistle read on this day.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius, and is based upon the Epistle.',
+            work: 'daniel',
+            leaf: 271,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 33, label: 'Latin text' },
@@ -3552,8 +3842,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is expanded from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 281 }],
+        ai: 'This collect is expanded from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is expanded from one in the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 281,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 83, label: 'Latin text' },
@@ -3609,8 +3905,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'daniel', leaf: 282 }],
+        ai: 'This collect is translated from one in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 282,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 87, label: 'Latin text' },
@@ -3666,8 +3968,10 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1552. The one of 1549 spoke of the pains of Andrew’s death. This one speaks of how readily he answered when Jesus called him.',
-        credits: [{ work: 'procter', leaf: 578 }],
+        quote:
+          'The Collect for S. Andrew’s Day, composed in 1549, referred to the sufferings of his death: this was changed in 1552 for an entirely new Collect, making mention of his ready obedience to the calling of Christ.',
+        work: 'procter',
+        leaf: 578,
       },
     ],
     phrases: [
@@ -3703,8 +4007,9 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549.',
-        credits: [{ work: 'procter', leaf: 578 }],
+        quote: 'The Collect for S. Thomas’ Day dates from 1549',
+        work: 'procter',
+        leaf: 578,
       },
     ],
     phrases: [
@@ -3749,8 +4054,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is expanded from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 291 }],
+        ai: 'This collect is expanded from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is expanded from one in the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 291,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 113, label: 'Latin text' },
@@ -3811,8 +4122,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 291 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 291,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 119, label: 'Latin text' },
@@ -3887,8 +4204,9 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the Prayer Book of 1549.',
-        credits: [{ work: 'procter', leaf: 578 }],
+        quote: 'the Collect of S. Matthias’ Day which was written in 1549',
+        work: 'procter',
+        leaf: 578,
       },
     ],
     phrases: [
@@ -3935,10 +4253,13 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [
-          { work: 'daniel', leaf: 294 },
-          { work: 'brightman2', leaf: 127 },
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius',
+            work: 'daniel',
+            leaf: 294,
+          },
         ],
       },
     ],
@@ -3996,8 +4317,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is drawn from an older Latin one.',
-        credits: [{ work: 'procter', leaf: 578 }],
+        ai: 'This collect is drawn from an older Latin one.',
+        quotes: [
+          {
+            text: 'that of the Conversion of S. Paul is derived from the Latin: and then follow a series with a similar origin comprising those for the Purification, Annunciation, and S. Mark’s Day',
+            work: 'procter',
+            leaf: 578,
+          },
+        ],
       },
     ],
     phrases: [
@@ -4035,8 +4362,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the first English Prayer Books. Many old collects for saints’ days asked for the saint’s prayers, and new ones took their place.',
-        credits: [{ work: 'procter', leaf: 578 }],
+        ai: 'This collect was written for the first English Prayer Books. Many old collects for saints’ days asked for the saint’s prayers, and new ones took their place.',
+        quotes: [
+          {
+            text: 'a series of Reformation Collects for the festivals of SS. Philip and James …, of S. Barnabas …, of S. John Baptist …, of S. Peter and of S. James',
+            work: 'procter',
+            leaf: 578,
+          },
+        ],
       },
     ],
     phrases: [
@@ -4096,8 +4429,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the first English Prayer Books. Many old collects for saints’ days asked for the saint’s prayers, and new ones took their place.',
-        credits: [{ work: 'procter', leaf: 578 }],
+        ai: 'This collect was written for the first English Prayer Books. Many old collects for saints’ days asked for the saint’s prayers, and new ones took their place.',
+        quotes: [
+          {
+            text: 'a series of Reformation Collects for the festivals of SS. Philip and James …, of S. Barnabas …, of S. John Baptist …, of S. Peter and of S. James',
+            work: 'procter',
+            leaf: 578,
+          },
+        ],
       },
     ],
     quotes: [
@@ -4182,8 +4521,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was written for the first English Prayer Books. Many old collects for saints’ days asked for the saint’s prayers, and new ones took their place.',
-        credits: [{ work: 'procter', leaf: 578 }],
+        ai: 'This collect was written for the first English Prayer Books. Many old collects for saints’ days asked for the saint’s prayers, and new ones took their place.',
+        quotes: [
+          {
+            text: 'a series of Reformation Collects for the festivals of SS. Philip and James …, of S. Barnabas …, of S. John Baptist …, of S. Peter and of S. James',
+            work: 'procter',
+            leaf: 578,
+          },
+        ],
       },
     ],
     phrases: [
@@ -4258,10 +4603,13 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is adapted from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
-        credits: [
-          { work: 'daniel', leaf: 301 },
-          { work: 'brightman2', leaf: 167 },
+        ai: 'This collect is adapted from one in the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        quotes: [
+          {
+            text: 'The Collect is adapted from one in the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 301,
+          },
         ],
       },
     ],
@@ -4308,8 +4656,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
-        credits: [{ work: 'procter', leaf: 579 }],
+        ai: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
+        quotes: [
+          {
+            text: 'the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle',
+            work: 'procter',
+            leaf: 579,
+          },
+        ],
       },
     ],
     phrases: [
@@ -4357,8 +4711,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 303 }],
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 303,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 173, label: 'Latin text' },
@@ -4403,8 +4763,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
-        credits: [{ work: 'procter', leaf: 579 }],
+        ai: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
+        quotes: [
+          {
+            text: 'the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle',
+            work: 'procter',
+            leaf: 579,
+          },
+        ],
       },
     ],
     phrases: [
@@ -4437,8 +4803,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
-        credits: [{ work: 'procter', leaf: 579 }],
+        ai: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
+        quotes: [
+          {
+            text: 'the days of S. Matthew, S. Luke and SS. Simon and Jude have a new Collect as well as a new Epistle',
+            work: 'procter',
+            leaf: 579,
+          },
+        ],
       },
     ],
     phrases: [
@@ -4531,8 +4903,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
-        credits: [{ work: 'procter', leaf: 579 }],
+        ai: 'This collect was newly written for the English Prayer Book. It did not come from the Latin services.',
+        quotes: [
+          {
+            text: 'All Saints’ Day has a new Collect.',
+            work: 'procter',
+            leaf: 579,
+          },
+        ],
       },
     ],
     phrases: [
@@ -4592,8 +4970,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This collect is based on the old Latin one for the day, and was made longer in 1661.',
-        credits: [{ work: 'procter', leaf: 555 }],
+        ai: 'This collect is based on the old Latin one for the day, and was made longer in 1661.',
+        quotes: [
+          {
+            text: 'The Collects in each case went through some amplification in the revision of 1661, but they are still based upon the Latin Collects',
+            work: 'procter',
+            leaf: 555,
+          },
+        ],
       },
     ],
     quotes: [
@@ -4660,8 +5044,14 @@ export const COLLECT_NOTES = [
     books: [{ name: '1662', work: 'bcp1662', leaf: 48 }],
     origin: [
       {
-        text: 'This prayer was added in the last revision of the English Prayer Book, in 1661. Ember days are set aside four times a year to pray for those who are to be ordained. The Latin services had no prayer like it.',
-        credits: [{ work: 'procter', leaf: 453 }],
+        ai: 'This prayer was added in the last revision of the English Prayer Book, in 1661. Ember days are set aside four times a year to pray for those who are to be ordained. The Latin services had no prayer like it.',
+        quotes: [
+          {
+            text: 'The Prayers to be said every day in the Ember weeks were added at the last revision. They are peculiar to the English ritual',
+            work: 'procter',
+            leaf: 453,
+          },
+        ],
       },
     ],
     phrases: [
@@ -4761,7 +5151,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1928', work: 'bcp1928propers' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 104 },
@@ -4799,7 +5189,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 66 },
@@ -4822,7 +5212,7 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        text: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        ai: 'This collect is translated from one in the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 67 },
@@ -4842,8 +5232,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect comes from the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s. There it is the collect of the first Mass of Christmas. The Roman Mass also uses it when water is poured into the wine.',
-        credits: [{ work: 'hatchett' }, { work: 'husenbeth', leaf: 37 }],
+        ai: 'This collect comes from the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s. There it is the collect of the first Mass of Christmas. The Roman Mass also uses it when water is poured into the wine.',
+        quotes: [
+          {
+            text: 'It dates to the Leonine sacramentary (no. 1239), the earliest of the sacramentaries, as the collect of the first Christmas Mass.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'leonine', leaf: 182, label: 'Latin text' },
@@ -4863,8 +5258,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is based on one in the Book of Common Worship of the Church of South India (1963).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect is based on one in the Book of Common Worship of the Church of South India (1963).',
+        quotes: [
+          {
+            text: 'New to this edition of the Prayer Book, this collect is based upon the collect for the twentieth Sunday after Pentecost in the Book of Common Worship of the Church of South India [1963]',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -4875,8 +5275,9 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the American Prayer Book of 1979. It echoes the collect for Saint Andrew’s Day.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The Rev. Dr. Massey H. Shepherd, Jr. drafted this collect which recalls phrases from the collect for the feast day of Saint Andrew',
+        work: 'hatchett',
       },
     ],
   },
@@ -4890,8 +5291,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect was written for the American Prayer Book of 1979, as a collect for Pentecost. It is based on one for the same feast in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750, and recalls the day when the Holy Spirit came (Acts 2).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect was written for the American Prayer Book of 1979, as a collect for Pentecost. It is based on one for the same feast in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750, and recalls the day when the Holy Spirit came (Acts 2).',
+        quotes: [
+          {
+            text: 'The first collect of Pentecost, which alludes to the Pentecost event recorded in Acts 2, is new to this revision. It stresses the universality and missionary implications of the Gospel. Basic to the collect is the second of the collects of the Mass for Pentecost in the Gelasian sacramentary (no. 638)',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     texts: [
@@ -4916,8 +5322,9 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect comes from the Prayer Book proposed in England in 1928, where it was for the feast of the Transfiguration.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The English revision of 1928 first included this modern collect for the feast of the Transfiguration',
+        work: 'hatchett',
       },
     ],
   },
@@ -4928,8 +5335,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'William Bright, an English priest and scholar, wrote this collect for his “Ancient Collects” (1862).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'William Bright, an English priest and scholar, wrote this collect for his “Ancient Collects” (1862).',
+        quotes: [
+          {
+            text: 'The new collect provided in the present edition is a revised version of one of the original collects in William Bright’s Ancient Collects [1862]',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     texts: [
@@ -4948,8 +5360,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'F. B. McNutt wrote this collect. It appeared in “The Prayer Manual” (1952).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'F. B. McNutt wrote this collect. It appeared in “The Prayer Manual” (1952).',
+        quotes: [
+          {
+            text: 'It is replaced by a revised version of a collect written by F. B. McNutt.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -4963,8 +5380,9 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        text: 'This collect was new in the American Prayer Book of 1928.',
-        credits: [{ work: 'chorley8' }],
+        quote:
+          'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
+        work: 'chorley8',
       },
     ],
     phrases: [
@@ -5002,8 +5420,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1928', work: 'bcp1928propers' }],
     origin: [
       {
-        text: 'This collect comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. It entered the American Prayer Book in 1928.',
-        credits: [{ work: 'chorley8' }],
+        ai: 'This collect comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. It entered the American Prayer Book in 1928.',
+        quotes: [
+          {
+            text: 'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
+            work: 'chorley8',
+          },
+        ],
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 104 },
@@ -5029,8 +5452,9 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        text: 'This collect was new in the American Prayer Book of 1928.',
-        credits: [{ work: 'chorley8' }],
+        quote:
+          'Entirely new Collects are provided for Monday, Tuesday and Wednesday before Easter—the commemoration of the last week of our Lord’s life before the crucifixion; also for Maundy Thursday',
+        work: 'chorley8',
       },
     ],
     phrases: [
@@ -5059,8 +5483,9 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Otis Charles, an American bishop, wrote this collect for the Prayer Book of 1979. It speaks of the quiet waiting of the Sabbath, when the body of Jesus lay in the tomb.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The new collect, drafted by Bishop Otis Charles, emphasizes the Sabbath theme of expectant waiting.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -5089,8 +5514,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This is a prayer of the Easter Vigil in the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This is a prayer of the Easter Vigil in the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass.',
+        quotes: [
+          {
+            text: 'The second of the collects is from the Eucharist of the Easter Vigil in the Gelasian (no. 454) and Gregorian (no. 377) sacramentaries, the Bobbio missal (no. 258), and the Sarum missal.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 115 },
@@ -5131,8 +5561,13 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        text: 'This collect comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. There it is for Wednesday of Holy Week. In 1549 the Prayer Book used it on Easter morning, before Morning Prayer.',
-        credits: [{ work: 'hatchett' }, { work: 'procter', leaf: 568 }],
+        ai: 'This collect comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. There it is for Wednesday of Holy Week. In 1549 the Prayer Book used it on Easter morning, before Morning Prayer.',
+        quotes: [
+          {
+            text: 'The Gregorian sacramentary is the source for the first collect; it is appointed there as the second collect for the Wednesday of Holy Week (no. 324).',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 104 },
@@ -5158,8 +5593,13 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        text: 'This collect comes from the old service books of Gaul (now France). Another form of it is in the Gregorian Sacramentary, an old Roman book of prayers for the Mass.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect comes from the old service books of Gaul (now France). Another form of it is in the Gregorian Sacramentary, an old Roman book of prayers for the Mass.',
+        quotes: [
+          {
+            text: 'This collect dates to the old Gallican books … A variant version is in the Gregorian sacramentary (no. 429) and in the Sarum missal for the Saturday in Easter Week.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 122 },
@@ -5179,8 +5619,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This is a revision of a prayer in “Parish Prayers” (1967). Its opening is based on 2 Timothy 1:10.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This is a revision of a prayer in “Parish Prayers” (1967). Its opening is based on 2 Timothy 1:10.',
+        quotes: [
+          {
+            text: 'This is a revision of a collect included in Parish Prayers [1967]. The preamble is based on 2 Timothy 1:10',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5201,8 +5646,9 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        text: 'John W. Suter, an American priest, wrote this collect for the Prayer Book of 1928. It recalls how the risen Jesus made himself known to two disciples at Emmaus when he broke the bread.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This is a revised version of the collect for the Monday in Easter Week of the 1928 Book, composed by the Rev. Dr. John W. Suter, Sr. It is associated with the story of our Lord’s appearance to the disciples at Emmaus after the resurrection, when He made Himself known “in the breaking of bread” (Lk. 24:35).',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -5223,8 +5669,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect comes from the old service books of Spain, called Mozarabic. William Bright translated it in 1862.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect comes from the old service books of Spain, called Mozarabic. William Bright translated it in 1862.',
+        quotes: [
+          {
+            text: 'This new collect is a revision of a Mozarabic collect in William Bright’s Ancient Collects [1862] (page 58). In the Breviarium Gothicum it is appointed for Vespers on Friday and for Matins and Vespers on Saturday and Sunday in Easter Week.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     texts: [
@@ -5261,8 +5712,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. The English follows William Bright’s translation of 1862.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s. The English follows William Bright’s translation of 1862.',
+        quotes: [
+          {
+            text: 'It dates to the Gregorian sacramentary (no. 423). The translation is a revision of that by William Bright in Ancient Collects [1862] (pp. 56–57).',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 121 },
@@ -5282,8 +5738,9 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. It follows the readings of the day about the Good Shepherd, above all John 10 and Ezekiel 34.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., draws out several aspects of the theme which runs through many of the lections for this day, especially John 10 and Ezekiel 34.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -5302,8 +5759,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect was written for the American Prayer Book of 1979. It is based on one for the same feast in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750, and recalls the day when the Holy Spirit came (Acts 2).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect was written for the American Prayer Book of 1979. It is based on one for the same feast in the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750, and recalls the day when the Holy Spirit came (Acts 2).',
+        quotes: [
+          {
+            text: 'The first collect of Pentecost, which alludes to the Pentecost event recorded in Acts 2, is new to this revision. It stresses the universality and missionary implications of the Gospel. Basic to the collect is the second of the collects of the Mass for Pentecost in the Gelasian sacramentary (no. 638)',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     texts: [
@@ -5328,8 +5790,9 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This new collect was drafted by the Rev. Dr. Massey H. Shepherd, Jr.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -5358,7 +5821,7 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect comes from the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
+        ai: 'This collect comes from the Leonine Sacramentary, the oldest collection of Roman prayers for the Mass that survives, copied in the 600s.',
         credits: [{ work: 'leonine' }],
       },
     ],
@@ -5391,8 +5854,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This is a free translation of the collect for the feast of Christ the King in the Roman Missal, by Howard Galley. It shows Christ as the king who frees those who are bound and brings together those who are divided.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This is a free translation of the collect for the feast of Christ the King in the Roman Missal, by Howard Galley. It shows Christ as the king who frees those who are bound and brings together those who are divided.',
+        quotes: [
+          {
+            text: 'This is a somewhat free translation by Capt. Howard E. Galley of the collect of the Feast of Christ the King in the Roman Missal. Christ is portrayed as the king who frees those who are bound and unites under His gracious rule all who are divided.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -5406,8 +5874,9 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. It follows the Gospel of the day. The rock on which the church is built is the faith that Peter confessed, not Peter himself.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The Gospel of the day is the obvious inspiration for this new collect. It makes plain that the rock on which the church is built is not Peter himself but the faith which he confessed. The Rev. Dr. Massey H. Shepherd, Jr. drafted the collect.',
+        work: 'hatchett',
       },
     ],
   },
@@ -5418,8 +5887,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. The words about the family of David come from the Canadian Prayer Book.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. The words about the family of David come from the Canadian Prayer Book.',
+        quotes: [
+          {
+            text: 'The reference in the preamble to the “family of thy servant David” is taken from the Canadian Prayer Book. The Rev. Dr. Massey H. Shepherd, Jr. drafted the collect for the present Book.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -5430,8 +5904,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect was new in the American Prayer Book of 1979. It is modeled on one for bishops in the South African Prayer Book of 1954.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect was new in the American Prayer Book of 1979. It is modeled on one for bishops in the South African Prayer Book of 1954.',
+        quotes: [
+          {
+            text: 'A new collect, appropriate for the commemoration of these saints, has been modeled on the second collect of the Common of a Bishop in the South African Prayer Book (1954).',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -5442,8 +5921,9 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. It recalls what the book of Acts tells of Barnabas.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'A new collect with specific reference to events in the life of the apostle was drafted by the Rev. Dr. Massey H. Shepherd, Jr.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -5475,8 +5955,9 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. It remembers that both apostles died for their faith.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., commemorates the martyrdom of both Peter and Paul.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -5497,8 +5978,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is based on one in the Prayer Book proposed in England in 1928.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect is based on one in the Prayer Book proposed in England in 1928.',
+        quotes: [
+          {
+            text: 'The present collect is based on that of the English revision of 1928',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5527,8 +6013,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Charles Guilbert, an American priest, wrote this collect for the Prayer Book of 1979. It recalls two events in the life of James: his request for a place of honor beside Jesus (Matthew 20), and his death under Herod (Acts 12).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'Charles Guilbert, an American priest, wrote this collect for the Prayer Book of 1979. It recalls two events in the life of James: his request for a place of honor beside Jesus (Matthew 20), and his death under Herod (Acts 12).',
+        quotes: [
+          {
+            text: 'The Rev. Dr. Charles M. Guilbert drafted this collect … on two other incidents in his life, narrated in the Epistle and Gospel for the day (Acts 11:27–12:3 and Mt. 20:20–28).',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5556,8 +6047,13 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        text: 'William Reed Huntington, an American priest, wrote this collect. It follows Luke’s account of the Transfiguration. It has been in the American Prayer Book since 1892.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'William Reed Huntington, an American priest, wrote this collect. It follows Luke’s account of the Transfiguration. It has been in the American Prayer Book since 1892.',
+        quotes: [
+          {
+            text: 'This is a slightly revised version of the collect the Rev. Dr. William Reed Huntington wrote for the day, based on the Lukan story of the transfiguration. It was first included in the 1892 Prayer Book.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5607,8 +6103,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is based on one in the South African Prayer Book of 1954.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect is based on one in the South African Prayer Book of 1954.',
+        quotes: [
+          {
+            text: 'This feast is new to the American Prayer Book and the collect is a revised form of that provided in the South African Prayer Book [1954]',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -5619,8 +6120,8 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote: 'The Rev. Dr. Massey H. Shepherd, Jr. drafted this new collect.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -5650,8 +6151,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. James led the church in Jerusalem, and worked to bring Jewish and Gentile Christians together.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. James led the church in Jerusalem, and worked to bring Jewish and Gentile Christians together.',
+        quotes: [
+          {
+            text: 'This feast day, new to this Prayer Book, has a collect drafted by the Rev. Dr. Massey H. Shepherd, Jr. The petition calls to our minds the ministry of reconciliation performed by James in his position as head of the church in Jerusalem as he labored to reconcile Jewish and Gentile Christians in one body.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5683,8 +6189,9 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this collect for the Prayer Book of 1979. Its theme is zeal, because Luke calls Simon “the Zealot.”',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The characteristic of zeal associated with Simon provides the keynote for the collect drafted by the Rev. Dr. Massey H. Shepherd, Jr.',
+        work: 'hatchett',
       },
     ],
   },
@@ -5695,8 +6202,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'H. Boone Porter, an American priest and scholar, wrote this collect for the Prayer Book of 1979. He took the idea from a prayer that Bishop John Cosin published in 1627, which the 1662 Prayer Book has for ember weeks.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'H. Boone Porter, an American priest and scholar, wrote this collect for the Prayer Book of 1979. He took the idea from a prayer that Bishop John Cosin published in 1627, which the 1662 Prayer Book has for ember weeks.',
+        quotes: [
+          {
+            text: 'The second collect, “For the choice of fit persons for the ministry,” drafted by the Rev. Dr. H. Boone Porter, took as its inspiration a prayer from Bishop John Cosin’s Collection of Private Devotions (1627) which had been included in the 1662 Book as one of two prayers to be said daily during the ember weeks',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5725,8 +6237,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is made from one in the American Prayer Book of 1928, with phrases of a prayer by Edward Benson, Archbishop of Canterbury. It may owe something to a prayer that Bishop John Cosin published in 1627.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect is made from one in the American Prayer Book of 1928, with phrases of a prayer by Edward Benson, Archbishop of Canterbury. It may owe something to a prayer that Bishop John Cosin published in 1627.',
+        quotes: [
+          {
+            text: 'The collect “For fruitful seasons” is a revised and amplified version of the collect for the rogation days included in the 1928 revision. It seems to have been influenced by a prayer “For the Fruits of the Earth” written by Bishop John Cosin and first printed in his Collection of Private Devotions (1627). The revision uses phrases from a prayer by E. W. Benson.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -5737,8 +6254,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is modeled on the prayer “For Industry” in the Canadian Prayer Book.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect is modeled on the prayer “For Industry” in the Canadian Prayer Book.',
+        quotes: [
+          {
+            text: 'The second collect, “For commerce and industry,” is modeled after the occasional prayer “For Industry” in the Canadian Prayer Book.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -5752,8 +6274,9 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        text: 'Edward Lambe Parsons, an American bishop, wrote this collect for the Prayer Book of 1928.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This is a revised version of a collect, first included in the Prayer Book of 1928, composed by Bishop Edward Lambe Parsons.',
+        work: 'hatchett',
       },
     ],
   },
@@ -5768,8 +6291,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect was first written for the feast of Saint Polycarp. It is based on 1 Peter 3:15 and 4:16.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect was first written for the feast of Saint Polycarp. It is based on 1 Peter 3:15 and 4:16.',
+        quotes: [
+          {
+            text: 'The first collect was prepared for use on the feast of Saint Polycarp in Prayer Book Studies XII: The Propers for the Minor Holy Days. It is based on 1 Peter 3:15 and 4:16.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5796,8 +6324,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect comes from the Prayer Book proposed in England in 1928, by way of the Indian Prayer Book.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect comes from the Prayer Book proposed in England in 1928, by way of the Indian Prayer Book.',
+        quotes: [
+          {
+            text: 'The first collect is a slightly revised form of one from the Indian Prayer Book supplement; this prayer was new to the English Prayer Book of 1928. Scriptural references are Eph. 3:8 and Col. 2:19.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5818,8 +6351,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This is a revision of the collect for a bishop or archbishop in the Canadian Prayer Book of 1959.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This is a revision of the collect for a bishop or archbishop in the Canadian Prayer Book of 1959.',
+        quotes: [
+          {
+            text: 'The second collect is a revision of the collect “Of a Bishop or Archbishop” in the Canadian Prayer Book (1959). Scriptural allusions include 1 Corinthians 4:1.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5842,8 +6380,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is based on one for the great teachers of the church, in the Book of Common Worship of the Church of South India (1963).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect is based on one for the great teachers of the church, in the Book of Common Worship of the Church of South India (1963).',
+        quotes: [
+          {
+            text: 'The second collect is based on that for “Doctors of the Church” from the Book of Common Worship of the Church of South India [1963]. The added preamble contains an allusion to Ephesians 4:21. The petition has John 17:3 as its source.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5864,8 +6407,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This is a revision of a collect in the Indian Prayer Book.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This is a revision of a collect in the Indian Prayer Book.',
+        quotes: [
+          {
+            text: 'The first collect is a revised version of that “Of a Religious” from the Indian Prayer Book supplement. Scriptural allusions include 2 Corinthians 8:9 and Ephesians 6:5.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5887,8 +6435,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is made from the one for Saint Peter and Saint Paul, which Massey Shepherd, an American priest and scholar, wrote for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect is made from the one for Saint Peter and Saint Paul, which Massey Shepherd, an American priest and scholar, wrote for the Prayer Book of 1979.',
+        quotes: [
+          {
+            text: 'The new collect, drafted by the Rev. Dr. Massey H. Shepherd, Jr., commemorates the martyrdom of both Peter and Paul. … The petition alludes to 1 Cor. 3:11.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5908,8 +6461,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is based on one for an abbot or abbess in the South African Prayer Book of 1954.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect is based on one for an abbot or abbess in the South African Prayer Book of 1954.',
+        quotes: [
+          {
+            text: 'The collect “Of an Abbot or Abbess” in the Prayer Book of the Province of South Africa (1954) is the basis for the second collect. The petition stresses the need for discipline as well as love. Among the scriptural sources is Ephesians 5:8.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5929,8 +6487,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This collect is in the Missale Gothicum, a service book of Gaul (now France) that is probably from the seventh century. It was said at the exchange of the peace on a martyr’s day. William Bright translated it in 1862.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect is in the Missale Gothicum, a service book of Gaul (now France) that is probably from the seventh century. It was said at the exchange of the peace on a martyr’s day. William Bright translated it in 1862.',
+        quotes: [
+          {
+            text: 'The third collect is in the Missale Gothicum, a Gallican sacramentary probably from the seventh century (no. 455), for use as the collect at the exchange of the peace at the commemoration of a martyr. William Bright’s translation from Ancient Collects [1862] (p. 69) was the first of the two collects provided in the single proper “For a Saint’s Day” in the 1928 Prayer Book.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     texts: [
@@ -5955,8 +6518,13 @@ export const LATER_COLLECT_NOTES = [
     ],
     origin: [
       {
-        text: 'This collect was written for the American Prayer Book of 1928. It is based on Hebrews 12:1–2.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This collect was written for the American Prayer Book of 1928. It is based on Hebrews 12:1–2.',
+        quotes: [
+          {
+            text: 'This is a revised version of the second collect provided for “A Saint’s Day” in the 1928 Prayer Book. The commission drafted it, using as a basis Hebrews 12:1–2.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -5978,8 +6546,13 @@ export const LATER_COLLECT_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'Roddey Reid, an American priest, wrote this collect for the Prayer Book of 1979. It reminds us that the saints support us by their example, and also by their love and prayers.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'Roddey Reid, an American priest, wrote this collect for the Prayer Book of 1979. It reminds us that the saints support us by their example, and also by their love and prayers.',
+        quotes: [
+          {
+            text: 'The Rev. Roddey Reid wrote the third collect, a new one reminding us that saints support us in two ways: by their witness or example certainly, but also by surrounding us with their love and their prayers.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },

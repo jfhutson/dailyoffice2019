@@ -14,11 +14,10 @@
         :text="item.text"
         :citation="item.citation"
         :credits="item.credits"
-      /><template v-if="sourcesShown && item.last && item.credits.length"
+      /><template v-if="sourcesShown && item.last"
         >{{ ' ' }}(<OfficeNoteCredits :credits="item.credits" />)</template
       ></template
     ><button
-      v-if="items.some(({ credits }) => credits.length)"
       type="button"
       class="note-references__sources"
       :aria-label="sourcesShown ? 'Hide the sources' : 'Show the sources'"

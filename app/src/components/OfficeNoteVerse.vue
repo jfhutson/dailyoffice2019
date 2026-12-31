@@ -44,12 +44,12 @@ import { useStore } from 'vuex';
 import OfficeNoteCredits from '@/components/OfficeNoteCredits.vue';
 import { passageUrl } from '@/helpers/scriptureLinks';
 
-const props = defineProps({
+defineProps({
   // As the list has it, such as "6:17-18" after another passage of the book
   text: { type: String, required: true },
   // In full; the sites with the passages lack some books
   citation: { type: String, default: null },
-  // None for a passage that is not from one of the works
+  // None for a passage that AI chose
   credits: { type: Array, required: true },
 });
 
@@ -65,7 +65,6 @@ const shown = ref(false);
 const place = reactive({ left: 0, top: 0 });
 
 async function show() {
-  if (!props.credits.length) return;
   shown.value = true;
   await nextTick();
   if (!tip.value) return;

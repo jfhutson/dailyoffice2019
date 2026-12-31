@@ -1,7 +1,8 @@
 <!--
   Where the text of a commentary note comes from: the older Prayer Books that
-  have it, each linked, and in plain words who wrote it or what it was taken
-  from, with a link to the page that has it in its first language.
+  have it, each linked, and quotations that say who wrote it or what it was taken
+  from, or else words marked as AI-generated, with a link to the page that has
+  it in its first language.
 -->
 <template>
   <div class="note-source">
@@ -17,14 +18,19 @@
       >
       {{ note.books.length > 1 ? 'Prayer Books' : 'Prayer Book' }}
     </div>
-    <div v-for="{ text, credits } in note.origin" :key="text">
-      {{ text }}
-      <OfficeNoteWork
-        v-for="({ work, leaf }, index) in credits"
-        :key="index"
-        :work="work"
-        :leaf="leaf"
-      />
+    <div v-for="(part, index) in note.origin" :key="index">
+      <template v-if="part.quote"
+        >“{{ part.quote }}” <OfficeNoteWork :work="part.work" :leaf="part.leaf"
+      /></template>
+      <template v-else>
+        <OfficeNoteAi :text="part.ai" :quotes="part.quotes" />
+        <OfficeNoteWork
+          v-for="({ work, leaf }, credit) in part.credits"
+          :key="credit"
+          :work="work"
+          :leaf="leaf"
+        />
+      </template>
     </div>
     <div v-if="note.original">
       <a
@@ -38,6 +44,7 @@
 </template>
 
 <script setup>
+import OfficeNoteAi from '@/components/OfficeNoteAi.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { workUrl } from '@/data/commentaryWorks';
 

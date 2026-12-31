@@ -4,12 +4,13 @@
   The notes help an ordinary reader, with no training in liturgy, to see where
   the words of the office come from and what they mean. A note may hold only:
 
-  1. The source (`origin`). In plain words of our own: who wrote the text, or
-     which older book, service or passage of Scripture it comes from, as far as
-     we can find out. Short sentences; explain any old book by what it is, not
-     by its name alone. If the source is not known, say so. Each statement
-     credits the work it rests on, and has no credit only if the Prayer Books
-     or this app show it.
+  1. The source (`origin`): who wrote the text, or which older book, service or
+     passage of Scripture it comes from, as far as can be found out. Quote the
+     work that says so, exactly, with "…" where words are left out. Only if its
+     words are not plain English, or mislead out of their place (a book of 1980
+     that calls a prayer "new"), or if no work says it, may a note say it in
+     words of our own. Those are always marked as AI-generated, and the
+     quotation they rest on stands in a tooltip on the mark.
   2. Scripture references (`phrases`). A small raised number stands after
      the words that the passages belong to, or at the end of the text if they
      are for all of it. First come quotations, where
@@ -24,6 +25,7 @@
      service. It is quoted from a named work, exactly.
 
   Leave out:
+  - words of our own where a quotation would do, and any without the mark;
   - the words of older Prayer Books. Name and link the book (`books`) instead;
   - commentary on more than this text or this part of the service, such as a
     history of all collects, of a season or of an old service book;
@@ -38,7 +40,10 @@
   in small letters, the one verse of that section which the note is for.
 
   `books` are the older Prayer Books that have the text: name, work and leaf.
-  `origin` is a list of { text, credits }. `original` links the page that has the
+  `origin` is a list of { quote, work, leaf } for a quotation, and { ai, quotes }
+  for words of our own: `ai` is shown with the mark, and `quotes` is a list of
+  { text, work, leaf } for its tooltip. Without a quotation, `credits` may name
+  the works that show it: { work, leaf }. `original` links the page that has the
   text in its first language, and `texts` are the source itself in English, when
   it is not a Prayer Book: the Latin in translation, or the author's own words.
 
@@ -48,12 +53,13 @@
   has no number. Without `after`, the number goes at the end of the text.
   `references` is a list of { verses, credits }, with verses such
   as "Ps 51:15; cf. Rom 13:12; Eph 5:11": all after "cf." are allusions, and a
-  book is named once in each of the two parts.
+  book is named once in each of the two parts. A reference without credits is
+  AI-generated, and its tooltip says so.
 
   Credits name a key of WORKS (commentaryWorks.js), and the `leaf` of its scan,
   the `place` in the book, or the `unit` on Lex Orandi. SPCK is the book of 1839
   with references in its margins, checked against the scanned pages. The books
-  do not tell quotations from allusions: we marked those by comparing the texts
+  do not tell quotations from allusions: AI marked those by comparing the texts
   with the King James Bible and the Prayer Book psalter. A phrase as common as
   "the Holy Ghost" does not count as a quotation. `units` are the pages
   of Lex Orandi through which references of other works were found.
@@ -73,11 +79,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them.',
-        credits: [{ work: 'procter', leaf: 395 }],
-      },
-      {
-        text: 'This app uses it in Lent, and on the ember and rogation days of prayer and fasting. These were the first words of John the Baptist’s preaching.',
+        ai: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them. This app uses it in Lent, and on the ember and rogation days of prayer and fasting. These were the first words of John the Baptist’s preaching.',
+        quotes: [
+          {
+            text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+            work: 'procter',
+            leaf: 395,
+          },
+        ],
       },
     ],
     passages: ['sentences'],
@@ -90,11 +99,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them.',
-        credits: [{ work: 'procter', leaf: 395 }],
-      },
-      {
-        text: 'This app uses it in Lent, and on the ember and rogation days of prayer and fasting. It comes from the psalm that David is said to have written after his sin with Bathsheba.',
+        ai: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them. This app uses it in Lent, and on the ember and rogation days of prayer and fasting. It comes from the psalm that David is said to have written after his sin with Bathsheba.',
+        quotes: [
+          {
+            text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+            work: 'procter',
+            leaf: 395,
+          },
+        ],
       },
     ],
     passages: ['sentences'],
@@ -107,11 +119,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them.',
-        credits: [{ work: 'procter', leaf: 395 }],
-      },
-      {
-        text: 'This app uses it in Lent, and on the ember and rogation days of prayer and fasting. It comes from the psalm that David is said to have written after his sin with Bathsheba.',
+        ai: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them. This app uses it in Lent, and on the ember and rogation days of prayer and fasting. It comes from the psalm that David is said to have written after his sin with Bathsheba.',
+        quotes: [
+          {
+            text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+            work: 'procter',
+            leaf: 395,
+          },
+        ],
       },
     ],
     passages: ['sentences'],
@@ -124,11 +139,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them.',
-        credits: [{ work: 'procter', leaf: 395 }],
-      },
-      {
-        text: 'This app uses it in Lent, and on the ember and rogation days of prayer and fasting. It comes from Daniel’s prayer for his people in exile.',
+        ai: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them. This app uses it in Lent, and on the ember and rogation days of prayer and fasting. It comes from Daniel’s prayer for his people in exile.',
+        quotes: [
+          {
+            text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+            work: 'procter',
+            leaf: 395,
+          },
+        ],
       },
     ],
     passages: ['sentences'],
@@ -141,11 +159,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them.',
-        credits: [{ work: 'procter', leaf: 395 }],
-      },
-      {
-        text: 'This app uses it in Lent, and on the ember and rogation days of prayer and fasting. It promises that God forgives those who confess.',
+        ai: 'Prayer Book services have opened with sentences of Scripture since 1552. This is one of the first ones, which call people to turn from their sins before they confess them. This app uses it in Lent, and on the ember and rogation days of prayer and fasting. It promises that God forgives those who confess.',
+        quotes: [
+          {
+            text: 'This commencement of our service was prefixed in 1552 to the older formularies. Reference has been made for its supposed original to the forms of worship used by the French and German congregations in England',
+            work: 'procter',
+            leaf: 395,
+          },
+        ],
       },
     ],
     passages: ['sentences'],
@@ -158,11 +179,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1928', work: 'bcp1928' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1928.',
-        credits: [],
-      },
-      {
-        text: 'It is for the morning of Thanksgiving Day, as a call to give God the first share of the harvest.',
+        ai: 'The American Prayer Book added this sentence in 1928. It is for the morning of Thanksgiving Day, as a call to give God the first share of the harvest.',
       },
     ],
   },
@@ -177,11 +194,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the mornings of Holy Week. In the Bible it is the cry of ruined Jerusalem. Christians hear in it the sorrow of Jesus on the cross.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the mornings of Holy Week. In the Bible it is the cry of ruined Jerusalem. Christians hear in it the sorrow of Jesus on the cross.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -193,11 +213,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1979.',
-        credits: [],
-      },
-      {
-        text: 'This app uses it in Lent, and on the ember and rogation days of prayer and fasting. In it Jesus asks his followers to deny themselves.',
+        ai: 'The American Prayer Book added this sentence in 1979. This app uses it in Lent, and on the ember and rogation days of prayer and fasting. In it Jesus asks his followers to deny themselves.',
       },
     ],
   },
@@ -212,11 +228,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the mornings of Advent, when the church prepares for the coming of Christ. The Gospels use these words of John the Baptist.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the mornings of Advent, when the church prepares for the coming of Christ. The Gospels use these words of John the Baptist.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -231,11 +250,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the mornings of Christmas. The angel said these words to the shepherds.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the mornings of Christmas. The angel said these words to the shepherds.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -250,11 +272,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This sentence has opened services in the American Prayer Book since its early years.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the mornings of Epiphany, when Christ was made known to the nations.',
+        ai: 'This sentence has opened services in the American Prayer Book since its early years. It is for the mornings of Epiphany, when Christ was made known to the nations.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -266,11 +291,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1928', work: 'bcp1928' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the mornings of Ascension Day and the days after it. It speaks of Jesus, who has gone into heaven to pray for us.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the mornings of Ascension Day and the days after it. It speaks of Jesus, who has gone into heaven to pray for us.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -285,11 +313,7 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1928.',
-        credits: [],
-      },
-      {
-        text: 'It is for the morning of Pentecost. In it Jesus promises the Holy Spirit.',
+        ai: 'The American Prayer Book added this sentence in 1928. It is for the morning of Pentecost. In it Jesus promises the Holy Spirit.',
       },
     ],
   },
@@ -304,11 +328,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the morning of Trinity Sunday. The threefold “holy” is the song of the creatures around God’s throne.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the morning of Trinity Sunday. The threefold “holy” is the song of the creatures around God’s throne.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -323,11 +350,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the mornings of Easter. It calls those who are raised with Christ to a new life.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the mornings of Easter. It calls those who are raised with Christ to a new life.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -342,11 +372,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'This app uses it on ordinary Sunday mornings. It is Saint Paul’s greeting to the church at Philippi.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. This app uses it on ordinary Sunday mornings. It is Saint Paul’s greeting to the church at Philippi.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -361,11 +394,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'This app uses it on ordinary Monday mornings. Pilgrims sang this psalm on the way up to the temple.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. This app uses it on ordinary Monday mornings. Pilgrims sang this psalm on the way up to the temple.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -380,11 +416,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This sentence has opened services in the American Prayer Book since its early years.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'This app uses it on ordinary Tuesday mornings. It asks God to accept the prayers that follow.',
+        ai: 'This sentence has opened services in the American Prayer Book since its early years. This app uses it on ordinary Tuesday mornings. It asks God to accept the prayers that follow.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -399,11 +438,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This sentence has opened services in the American Prayer Book since its early years.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'This app uses it on ordinary Wednesday mornings. It calls for quiet before God as worship begins.',
+        ai: 'This sentence has opened services in the American Prayer Book since its early years. This app uses it on ordinary Wednesday mornings. It calls for quiet before God as worship begins.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -418,11 +460,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'This app uses it on ordinary Thursday mornings. It asks God to lead us to the place of worship.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. This app uses it on ordinary Thursday mornings. It asks God to lead us to the place of worship.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -437,11 +482,7 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1928.',
-        credits: [],
-      },
-      {
-        text: 'This app uses it on ordinary Friday mornings. It says that the high and holy God also lives with the humble and the sorry.',
+        ai: 'The American Prayer Book added this sentence in 1928. This app uses it on ordinary Friday mornings. It says that the high and holy God also lives with the humble and the sorry.',
       },
     ],
   },
@@ -456,11 +497,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'This app uses it on ordinary Saturday mornings. Jesus said it to the Samaritan woman at the well, when she asked where people should worship.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. This app uses it on ordinary Saturday mornings. Jesus said it to the Samaritan woman at the well, when she asked where people should worship.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -472,11 +516,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1928', work: 'bcp1928' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1928.',
-        credits: [],
-      },
-      {
-        text: 'It is for the evening of Thanksgiving Day. It praises God, whose wisdom made the earth and gives it water.',
+        ai: 'The American Prayer Book added this sentence in 1928. It is for the evening of Thanksgiving Day. It praises God, whose wisdom made the earth and gives it water.',
       },
     ],
   },
@@ -491,11 +531,7 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1928.',
-        credits: [],
-      },
-      {
-        text: 'It is for the evenings of Holy Week. Christians read these words about the suffering servant as a prophecy of the cross.',
+        ai: 'The American Prayer Book added this sentence in 1928. It is for the evenings of Holy Week. Christians read these words about the suffering servant as a prophecy of the cross.',
       },
     ],
   },
@@ -510,11 +546,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the evenings of Advent, when the church watches for the coming of Christ. The words also name the evening.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the evenings of Advent, when the church watches for the coming of Christ. The words also name the evening.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -529,11 +568,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the evenings of Christmas, when the church gives thanks that God came to live with us.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the evenings of Christmas, when the church gives thanks that God came to live with us.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -548,11 +590,7 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1928.',
-        credits: [],
-      },
-      {
-        text: 'It is for the evenings of Epiphany, when wise men from other nations came to Christ’s light.',
+        ai: 'The American Prayer Book added this sentence in 1928. It is for the evenings of Epiphany, when wise men from other nations came to Christ’s light.',
       },
     ],
   },
@@ -564,11 +602,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1928', work: 'bcp1928evening' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the evening of Pentecost, in every other year. In it the Holy Spirit calls all who thirst.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the evening of Pentecost, in every other year. In it the Holy Spirit calls all who thirst.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -580,11 +621,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1928', work: 'bcp1928evening' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the evening of Pentecost, in every other year. Scripture often speaks of the Holy Spirit as water.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the evening of Pentecost, in every other year. Scripture often speaks of the Holy Spirit as water.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -599,11 +643,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the evenings of Ascension Day and the days after it. It speaks of Christ, who has gone into heaven for us.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the evenings of Ascension Day and the days after it. It speaks of Christ, who has gone into heaven for us.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -615,11 +662,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1928', work: 'bcp1928evening' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'It is for the evening of Trinity Sunday. Isaiah heard angels sing this threefold “holy” in the temple.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. It is for the evening of Trinity Sunday. Isaiah heard angels sing this threefold “holy” in the temple.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -634,11 +684,7 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1928.',
-        credits: [],
-      },
-      {
-        text: 'It is for the evenings of Easter. It gives thanks that Christ has overcome death.',
+        ai: 'The American Prayer Book added this sentence in 1928. It is for the evenings of Easter. It gives thanks that Christ has overcome death.',
       },
     ],
   },
@@ -650,11 +696,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1979.',
-        credits: [],
-      },
-      {
-        text: 'This app uses it on ordinary Monday and Saturday evenings. It suits the time when the light fades.',
+        ai: 'The American Prayer Book added this sentence in 1979. This app uses it on ordinary Monday and Saturday evenings. It suits the time when the light fades.',
       },
     ],
   },
@@ -666,11 +708,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1928', work: 'bcp1928evening' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'This app uses it on ordinary Sunday and Tuesday evenings. It speaks of love for the house of God.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. This app uses it on ordinary Sunday and Tuesday evenings. It speaks of love for the house of God.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -685,11 +730,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'This app uses it on ordinary Wednesday evenings. The evening sacrifice was offered in the temple at the end of each day.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. This app uses it on ordinary Wednesday evenings. The evening sacrifice was offered in the temple at the end of each day.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -704,11 +752,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence when it was revised in 1889.',
-        credits: [{ work: 'procter', leaf: 396 }],
-      },
-      {
-        text: 'This app uses it on ordinary Thursday evenings. It calls the whole earth to worship.',
+        ai: 'The American Prayer Book added this sentence when it was revised in 1889. This app uses it on ordinary Thursday evenings. It calls the whole earth to worship.',
+        quotes: [
+          {
+            text: 'In the American Prayer Book three additional Sentences (Hab. ii. 20; Mal. i. 11.; Ps. xix. 14, 15) were appointed in 1792: and in 1889 others were added, differing for Morning and Evening Prayer, and most of them adapted to special seasons of the Christian year.',
+            work: 'procter',
+            leaf: 396,
+          },
+        ],
       },
     ],
   },
@@ -720,11 +771,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'The American Prayer Book added this sentence in 1979.',
-        credits: [],
-      },
-      {
-        text: 'This app uses it on ordinary Friday evenings. It speaks of trust in God through the night.',
+        ai: 'The American Prayer Book added this sentence in 1979. This app uses it on ordinary Friday evenings. It speaks of trust in God through the night.',
       },
     ],
   },
@@ -738,8 +785,10 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This speech to the people was written for the Prayer Book of 1552. No older source for it is known.',
-        credits: [{ work: 'blunt', leaf: 209 }],
+        quote:
+          'it must be concluded that those who revised the Prayer Book in 1552 were entirely responsible for its composition',
+        work: 'blunt',
+        leaf: 209,
       },
     ],
     phrases: [
@@ -892,7 +941,7 @@ export const COMMENTARY_NOTES = [
     opens: ['let us humbly confess our sins'],
     origin: [
       {
-        text: 'This one sentence is a short form of the exhortation. Since 1892 the American Prayer Book has allowed it in place of the longer one.',
+        ai: 'This one sentence is a short form of the exhortation. Since 1892 the American Prayer Book has allowed it in place of the longer one.',
         credits: [{ work: 'bcp1892' }],
       },
     ],
@@ -904,8 +953,10 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This confession was written for the Prayer Book of 1552. No older source for it is known.',
-        credits: [{ work: 'blunt', leaf: 209 }],
+        quote:
+          'As far as present researches shew, the general Confession appears to be an original composition of some of the revisers of 1552',
+        work: 'blunt',
+        leaf: 209,
       },
     ],
     phrases: [
@@ -1137,7 +1188,7 @@ export const COMMENTARY_NOTES = [
   },
   {
     id: 'absolution-lay',
-    title: 'A prayer for forgiveness',
+    title: 'The one and twentieth Sunday after Trinity',
     opens: [
       'grant to your faithful people merciful lord',
       'grant we beseech thee merciful lord to thy faithful people',
@@ -1145,8 +1196,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This prayer for pardon comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. The Prayer Book uses it as the collect of the Twenty-first Sunday after Trinity. Here a deacon or lay person prays it in place of the absolution, which a priest gives.',
-        credits: [{ work: 'daniel', leaf: 282 }],
+        ai: 'This prayer for pardon comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. The Prayer Book uses it as the collect of the Twenty-first Sunday after Trinity. Here a deacon or lay person prays it in place of the absolution, which a priest gives.',
+        quotes: [
+          {
+            text: 'The Collect is from the Sacramentary of Gelasius.',
+            work: 'daniel',
+            leaf: 282,
+          },
+        ],
       },
     ],
     original: { work: 'brightman2', leaf: 87, label: 'Latin text' },
@@ -1206,8 +1263,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This absolution was written for the Prayer Book of 1552. Its writers seem to have had before them the older absolution from Prime and Compline, two of the short daily services of the medieval church.',
-        credits: [{ work: 'blunt', leaf: 210 }],
+        ai: 'This absolution was written for the Prayer Book of 1552. Its writers seem to have had before them the older absolution from Prime and Compline, two of the short daily services of the medieval church.',
+        quotes: [
+          {
+            text: 'The Absolution was composed by the Revisers of 1552, evidently with the old form of Absolution, which was used in the Prime and Compline Services, before them.',
+            work: 'blunt',
+            leaf: 210,
+          },
+        ],
       },
     ],
     phrases: [
@@ -1330,8 +1393,13 @@ export const COMMENTARY_NOTES = [
     opens: ['the almighty and merciful lord grant you absolution'],
     origin: [
       {
-        text: 'The American Prayer Book of 1928 added this as a second, shorter absolution at Evening Prayer.',
-        credits: [{ work: 'chorley8' }],
+        ai: 'The American Prayer Book of 1928 added this as a second, shorter absolution at Evening Prayer.',
+        quotes: [
+          {
+            text: 'A new and shorter alternative Absolution is added to Evening Prayer',
+            work: 'chorley8',
+          },
+        ],
       },
     ],
     original: { work: 'procter', leaf: 294, label: 'Latin text' },
@@ -1343,10 +1411,18 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'These lines have opened the daily services since the sixth century. The first is a verse of Psalm 51, and the second is the opening of Psalm 70.',
-        credits: [
-          { work: 'procter', leaf: 401 },
-          { work: 'procter', leaf: 402 },
+        ai: 'These lines have opened the daily services since the sixth century. The first is a verse of Psalm 51, and the second is the opening of Psalm 70.',
+        quotes: [
+          {
+            text: 'The Versicles have certainly been used since the sixth century. The first is taken from Ps. li. 15',
+            work: 'procter',
+            leaf: 401,
+          },
+          {
+            text: 'the second versicle with its response is drawn from the opening verse of the 70th Psalm',
+            work: 'procter',
+            leaf: 402,
+          },
         ],
       },
     ],
@@ -1429,10 +1505,15 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for Advent.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'It is for Advent.' },
     ],
     phrases: [
       {
@@ -1454,10 +1535,15 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for the Christmas season.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'It is for the Christmas season.' },
     ],
     phrases: [
       { after: ['a child is born'], references: [{ verses: 'Is 9:6' }] },
@@ -1476,10 +1562,15 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for Epiphany and the Transfiguration.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'It is for Epiphany and the Transfiguration.' },
     ],
     phrases: [
       { after: ['forth his glory'], references: [{ verses: 'cf. John 2:11' }] },
@@ -1492,10 +1583,15 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for Lent and Holy Week.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'It is for Lent and Holy Week.' },
     ],
     phrases: [
       { after: ['compassion and mercy'], references: [{ verses: 'Ps 103:8' }] },
@@ -1511,10 +1607,15 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for the Easter season.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'It is for the Easter season.' },
     ],
     phrases: [
       {
@@ -1533,10 +1634,15 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for Ascension Day and the days after it.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'It is for Ascension Day and the days after it.' },
     ],
     phrases: [
       {
@@ -1555,10 +1661,15 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for Pentecost.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'It is for Pentecost.' },
     ],
     phrases: [
       {
@@ -1580,10 +1691,15 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for Trinity Sunday.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'It is for Trinity Sunday.' },
     ],
     phrases: [
       {
@@ -1599,10 +1715,15 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. This app uses it on ordinary Sundays, Mondays and Thursdays.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'This app uses it on ordinary Sundays, Mondays and Thursdays.' },
     ],
     phrases: [
       {
@@ -1618,10 +1739,15 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. This app uses it on ordinary Tuesdays and Fridays.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'This app uses it on ordinary Tuesdays and Fridays.' },
     ],
     phrases: [
       {
@@ -1637,10 +1763,15 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. This app uses it on ordinary Wednesdays and Saturdays.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'This app uses it on ordinary Wednesdays and Saturdays.' },
     ],
     phrases: [
       {
@@ -1659,11 +1790,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
-      },
-      {
-        text: 'It is for the Presentation and the Annunciation, two feasts of the coming of the Son of God in our flesh.',
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for the Presentation and the Annunciation, two feasts of the coming of the Son of God in our flesh.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
     ],
     phrases: [
@@ -1680,10 +1814,15 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This refrain, or antiphon, is said with the psalm that follows. Medieval services repeated it, in whole or in part, after each verse. It is for All Saints’ Day and other saints’ days.',
+        quotes: [
+          {
+            text: 'The Invitatory was a refrain sung before it, and repeated in part, or entirely, after each verse.',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
-      { text: 'It is for All Saints’ Day and other saints’ days.' },
     ],
     phrases: [
       {
@@ -1699,12 +1838,19 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is Psalm 95. The Western church has sung it at the start of its first service of the day from very early times.',
-        credits: [{ work: 'procter', leaf: 403 }],
-      },
-      {
-        text: 'Its call to worship makes it an opening psalm. The Prayer Book has begun the psalms of Morning Prayer with it since 1549.',
-        credits: [{ work: 'procter', leaf: 403 }],
+        ai: 'This is Psalm 95. The Western church has sung it at the start of its first service of the day from very early times. Its call to worship makes it an opening psalm. The Prayer Book has begun the psalms of Morning Prayer with it since 1549.',
+        quotes: [
+          {
+            text: 'The 95th Psalm has been sung in the Western Church from a very remote period, before the Psalms of the first nocturn.',
+            work: 'procter',
+            leaf: 403,
+          },
+          {
+            text: 'the rubric (1549) directed Venite to be ‘said or sung without any Invitatory’',
+            work: 'procter',
+            leaf: 403,
+          },
+        ],
       },
     ],
     passages: ['venite-procter', 'venite'],
@@ -1716,15 +1862,16 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This hymn is now thought to be by Niceta, a missionary bishop in what is now Serbia, at the end of the fourth century.',
-        credits: [{ work: 'procter', leaf: 407 }],
+        quote:
+          'Recent researches have discovered the real author in Niceta, missionary Bishop of Remesiana in Dacia at the end of the fourth century.',
+        work: 'procter',
+        leaf: 407,
       },
       {
-        text: 'It answers the reading from the Old Testament by declaring that God’s ancient promises were kept in Christ. The Prayer Book has used it at Morning Prayer since 1549.',
-        credits: [
-          { work: 'procter', leaf: 411 },
-          { work: 'procter', leaf: 407 },
-        ],
+        quote:
+          'by singing Te Deum after the Lesson from the Old Testament we declare that the ancient promises were fulfilled in the incarnation and atonement of the Saviour, and acknowledge the glory of the eternal Trinity',
+        work: 'procter',
+        leaf: 412,
       },
     ],
     original: { work: 'procter', leaf: 407, label: 'Latin text' },
@@ -1969,12 +2116,26 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is the song of Zechariah, the father of John the Baptist, when his son was circumcised and named.',
-        credits: [{ work: 'wheatly', leaf: 166 }],
+        quote:
+          'the hymn that was composed by good old Zacharias, at the circumcision of his son, St. John the Baptist',
+        work: 'wheatly',
+        leaf: 166,
       },
       {
-        text: 'Medieval services sang it as the high point of Lauds, the service at daybreak, and the Prayer Book has used it at Morning Prayer since 1549. After the reading from the New Testament, it praises God for keeping his promises.',
-        credits: [{ work: 'procter', leaf: 411 }],
+        quote:
+          'after the Lesson from the histories of the New Testament, we praise God for the fulfilment of His promises, in the inspired words of the father of John the Baptist',
+        work: 'procter',
+        leaf: 412,
+      },
+      {
+        ai: 'Medieval services sang it as the high point of Lauds, the service at daybreak. The Prayer Book has used it at Morning Prayer since 1549.',
+        quotes: [
+          {
+            text: 'The assignment of Benedictus to this position as the climax of Lauds is ascribed, but not very confidently, to S. Benet. … In one edition of Edward’s First Prayer Book, the rubric directing its use ‘throughout the whole year’ describes it as a ‘Thanksgiving for the performance of God’s promises.’',
+            work: 'procter',
+            leaf: 412,
+          },
+        ],
       },
     ],
     phrases: [
@@ -2001,12 +2162,16 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is an ancient Jewish hymn. Greek Bibles have it in the third chapter of Daniel, as the song of the three young men in the fiery furnace. Christians have used it in worship from very early times.',
-        credits: [{ work: 'wheatly', leaf: 164 }],
+        quote:
+          'an ancient hymn in the Jewish Church, and adopted into the public devotions of the Christians from the most early times',
+        work: 'wheatly',
+        leaf: 164,
       },
       {
-        text: 'In the Prayer Book of 1549 it took the place of the Te Deum in Lent.',
-        credits: [{ work: 'procter', leaf: 407 }],
+        quote:
+          'In 1549 it was ordered to be used instead of Te Deum during Lent.',
+        work: 'procter',
+        leaf: 411,
       },
     ],
     units: ['US1928.benedicite'],
@@ -2022,8 +2187,10 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is Psalm 100. The Prayer Book of 1552 added it here, as a change from the Benedictus.',
-        credits: [{ work: 'wheatly', leaf: 167 }],
+        quote:
+          'At the revision in 1552 the 100th Psalm was added in this place, to be used instead of Benedictus.',
+        work: 'procter',
+        leaf: 412,
       },
     ],
     passages: ['jubilate'],
@@ -2035,18 +2202,26 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is the song of Mary, when she visited Elizabeth before the birth of Jesus. It is the first hymn in the New Testament. Its Latin name is its first word, “magnifies.”',
-        credits: [{ work: 'wheatly', leaf: 165 }],
+        quote:
+          'the song of the blessed Virgin, called the Magnificat, from its first word in Latin. It is the first hymn recorded in the New Testament',
+        work: 'wheatly',
+        leaf: 165,
       },
       {
-        text: 'It has been sung in the evening since the time of Saint Benedict, in the sixth century, and the Prayer Book has used it at Evening Prayer since 1549.',
-        credits: [{ work: 'procter', leaf: 428 }],
+        ai: 'It has been sung in the evening since the time of Saint Benedict, in the sixth century, and the Prayer Book has used it at Evening Prayer since 1549.',
+        quotes: [
+          {
+            text: 'Magnificat, which has been sung at Vespers since the time of S. Benet, who probably gave it that position. … These two canticles only were appointed in 1549.',
+            work: 'procter',
+            leaf: 429,
+          },
+        ],
       },
     ],
     quotes: [
       {
         work: 'procter',
-        leaf: 428,
+        leaf: 429,
         text: 'After reading the Old Testament, we have the Song of Mary, testifying to the fulfilment of God’s promises of mercy to the fathers',
       },
     ],
@@ -2059,8 +2234,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is Psalm 98. The Prayer Book of 1552 added it here, as a change from the Magnificat.',
-        credits: [{ work: 'wheatly', leaf: 166 }],
+        ai: 'This is Psalm 98. The Prayer Book of 1552 added it here, as a change from the Magnificat.',
+        quotes: [
+          {
+            text: 'This was one of those which, I have already observed, was first added to king Edward’s second Common Prayer.',
+            work: 'wheatly',
+            leaf: 166,
+          },
+        ],
       },
     ],
     passages: ['cantate-domino'],
@@ -2075,18 +2256,25 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is the song of Simeon, the old man who took the infant Jesus in his arms in the temple.',
-        credits: [{ work: 'wheatly', leaf: 167 }],
-      },
-      {
-        text: 'The church has long sung it at the end of the day, at Compline. The Prayer Book has used it at Evening Prayer since 1549, after the reading from the New Testament.',
-        credits: [{ work: 'procter', leaf: 428 }],
+        ai: 'This is the song of Simeon, the old man who took the infant Jesus in his arms in the temple. The church has long sung it at the end of the day, at Compline. The Prayer Book has used it at Evening Prayer since 1549, after the reading from the New Testament.',
+        quotes: [
+          {
+            text: 'The author of it is supposed to have been he whom the Jews call Simeon the Just, son to the famous Rabbi Hillel, a man of eminent integrity',
+            work: 'wheatly',
+            leaf: 167,
+          },
+          {
+            text: 'Our second Lesson occupies the place of the Chapter at Compline, which, after a hymn that is omitted, was followed by ‘The Song of Simeon’ … These two canticles only were appointed in 1549.',
+            work: 'procter',
+            leaf: 429,
+          },
+        ],
       },
     ],
     quotes: [
       {
         work: 'procter',
-        leaf: 428,
+        leaf: 429,
         text: 'after reading the chapter from the New Testament, and there beholding how the promises were fulfilled in the propagation of the Gospel among the Gentiles, we express our readiness to receive that Gospel for ourselves, in the Song of the aged Simeon, and our faith that by so doing we shall have peace in our death, of which every night brings a type in sleep',
       },
     ],
@@ -2102,8 +2290,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is Psalm 67. The Prayer Book of 1552 added it here, as a change from the Nunc dimittis.',
-        credits: [{ work: 'wheatly', leaf: 167 }],
+        ai: 'This is Psalm 67. The Prayer Book of 1552 added it here, as a change from the Nunc dimittis.',
+        quotes: [
+          {
+            text: 'one of those that was introduced in king Edward’s second Liturgy',
+            work: 'wheatly',
+            leaf: 167,
+          },
+        ],
       },
     ],
     passages: ['deus-misereatur'],
@@ -2118,7 +2312,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This is the song of Moses and the people of Israel after God brought them through the Red Sea. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is the song of Moses and the people of Israel after God brought them through the Red Sea. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
   },
@@ -2132,7 +2326,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This is a song of thanksgiving from the prophet Isaiah. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is a song of thanksgiving from the prophet Isaiah. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
     units: ['US1979.rite-two.canticle-ecce-deus'],
@@ -2144,7 +2338,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This is the prophet Isaiah’s call to turn back to God. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is the prophet Isaiah’s call to turn back to God. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
   },
@@ -2159,7 +2353,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This is the prophet Isaiah’s vision of God’s light rising on Jerusalem. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is the prophet Isaiah’s vision of God’s light rising on Jerusalem. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
   },
@@ -2170,7 +2364,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This is from the Prayer of Manasseh, a book of the Apocrypha. It is a prayer of repentance in the name of Manasseh, a wicked king of Judah who turned to God (2 Chronicles 33). The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is from the Prayer of Manasseh, a book of the Apocrypha. It is a prayer of repentance in the name of Manasseh, a wicked king of Judah who turned to God (2 Chronicles 33). The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
     units: ['US1979.rite-two.canticle-kyrie-pantokrator'],
@@ -2185,7 +2379,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'These are songs that Saint John heard around the throne of God, in the book of Revelation. The American Prayer Book of 1979 made them a canticle of the daily office.',
+        ai: 'These are songs that Saint John heard around the throne of God, in the book of Revelation. The American Prayer Book of 1979 made them a canticle of the daily office.',
       },
     ],
   },
@@ -2196,7 +2390,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This is the song of those who have overcome the beast, in the book of Revelation. The American Prayer Book of 1979 made it a canticle of the daily office.',
+        ai: 'This is the song of those who have overcome the beast, in the book of Revelation. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
   },
@@ -2213,8 +2407,14 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This is the first part of the song of the three young men in the fiery furnace, which Greek Bibles have in the third chapter of Daniel. The old Spanish (Mozarabic) church sang it daily in Lent.',
-        credits: [{ work: 'procter', leaf: 407 }],
+        ai: 'This is the first part of the song of the three young men in the fiery furnace, which Greek Bibles have in the third chapter of Daniel. The old Spanish (Mozarabic) church sang it daily in Lent.',
+        quotes: [
+          {
+            text: 'The Benedictus es domine, the Mozarabic form of Benedicite, is sung daily in Lent according to that use.',
+            work: 'procter',
+            leaf: 407,
+          },
+        ],
       },
     ],
     units: ['US1928.benedictus-es'],
@@ -2226,8 +2426,10 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This hymn begins with the song of the angels at the birth of Jesus. Christians used it as a daily morning hymn from very early times, and the Eastern church calls it the Angelical Hymn.',
-        credits: [{ work: 'blunt', leaf: 422 }],
+        quote:
+          'The Gloria in Excelsis,—or, as it is called in the Oriental Church, ‘The Angelical Hymn,’ or ‘Great Doxology,’—is of great antiquity, having been used from very early times as a daily morning hymn',
+        work: 'blunt',
+        leaf: 422,
       },
     ],
     original: { work: 'blunt', leaf: 422, label: 'Greek text' },
@@ -2309,8 +2511,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'These verses of Saint Paul come from a medieval procession before the first service of Easter morning.',
-        credits: [{ work: 'procter', leaf: 567 }],
+        ai: 'These verses of Saint Paul come from a medieval procession before the first service of Easter morning.',
+        quotes: [
+          {
+            text: 'Before Mattins on Easter morning a procession went to the Sepulchre … From this service are derived the present Easter anthems.',
+            work: 'procter',
+            leaf: 567,
+          },
+        ],
       },
     ],
     units: ['US1928.pascha-nostrum'],
@@ -2323,8 +2531,16 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'This is an evening hymn of the Greek church, sung when the lamps were lit. No one knows who wrote it. In the fourth century Saint Basil already quoted it as old.',
-        credits: [{ work: 'julian', leaf: 903 }],
+        quote:
+          'The author of this hymn, which is found in the Service Book of the Greek Church as a Vesper Hymn, is unknown. It was quoted by St. Basil in the 4th century as of unknown authorship and date',
+        work: 'julian',
+        leaf: 903,
+      },
+      {
+        quote:
+          'This hymn was sung in the ancient Church at the Lighting of the Lamps, and hence is known as ‘The Candlelight Hymn.’',
+        work: 'julian',
+        leaf: 903,
       },
     ],
     original: { work: 'julian', leaf: 903, label: 'Greek text' },
@@ -2336,8 +2552,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This grew from the creed that the church of Rome used when it baptized new Christians.',
-        credits: [{ work: 'procter', leaf: 413 }],
+        ai: 'This grew from the creed that the church of Rome used when it baptized new Christians.',
+        quotes: [
+          {
+            text: 'What is called the Apostles’ Creed is the old Roman baptismal creed',
+            work: 'procter',
+            leaf: 413,
+          },
+        ],
       },
     ],
     phrases: [
@@ -2510,8 +2732,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This greeting between minister and people goes back to the earliest days of the church, perhaps to the apostles.',
-        credits: [{ work: 'procter', leaf: 420 }],
+        ai: 'This greeting between minister and people goes back to the earliest days of the church, perhaps to the apostles.',
+        quotes: [
+          {
+            text: 'the mutual salutation of minister and people, which is of primitive if not Apostolic origin',
+            work: 'procter',
+            leaf: 420,
+          },
+        ],
       },
     ],
     phrases: [
@@ -2541,8 +2769,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is the old prayer “Kyrie eleison.” The medieval services kept its Greek words, and usually said each line three times.',
-        credits: [{ work: 'procter', leaf: 421 }],
+        ai: 'This is the old prayer “Kyrie eleison.” The medieval services kept its Greek words, and usually said each line three times.',
+        quotes: [
+          {
+            text: 'In the old Latin Offices the Greek words Kyrie eleison were retained here, as at Mass, and each clause was usually thrice repeated.',
+            work: 'procter',
+            leaf: 421,
+          },
+        ],
       },
     ],
     phrases: [
@@ -2559,8 +2793,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'Jesus taught this prayer to his disciples. Matthew and Luke both record it. The first mention of its use at the start of the daily services is from Benedict of Aniane, in 810.',
-        credits: [{ work: 'procter', leaf: 400 }],
+        ai: 'Jesus taught this prayer to his disciples. Matthew and Luke both record it. The first mention of its use at the start of the daily services is from Benedict of Aniane, in 810.',
+        quotes: [
+          {
+            text: 'The first allusion to its use at the beginning of the Hours comes from S. Benedict of Aniane (810)',
+            work: 'procter',
+            leaf: 400,
+          },
+        ],
       },
     ],
     units: ['US1928.lords-prayer-11', 'US1928.lords-prayer-12'],
@@ -2601,8 +2841,18 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'These short prayers and answers are nearly all verses of the Psalms. The ones chosen here seem to come from the prayers that medieval congregations said together in English, called “bidding the bedes.”',
-        credits: [{ work: 'procter', leaf: 421 }, { work: 'hatchett' }],
+        ai: 'These short prayers and answers are nearly all verses of the Psalms. The ones chosen here seem to come from the prayers that medieval congregations said together in English, called “bidding the bedes.”',
+        quotes: [
+          {
+            text: 'The Versicles seem to have been taken not directly from the suffrages of the Breviary … but rather from the following similar selection which was used in the form of ‘Bidding the Bedes’',
+            work: 'procter',
+            leaf: 421,
+          },
+          {
+            text: 'The ultimate source is Pss. 85:7; 20:9; 132:9; 28:11; 122:7 (as modified in the Primer of Henry VIII); and 51:11a and 12b.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'procter', leaf: 421, label: 'Latin text' },
@@ -2736,8 +2986,14 @@ export const COMMENTARY_NOTES = [
     section: 'Collect(s) of the Day',
     origin: [
       {
-        text: 'A collect is a short prayer that gathers up the prayers of the people. This one is the same as at the day’s Communion, and changes with the Sunday or feast.',
-        credits: [{ work: 'procter', leaf: 423 }],
+        ai: 'A collect is a short prayer that gathers up the prayers of the people. This one is the same as at the day’s Communion, and changes with the Sunday or feast.',
+        quotes: [
+          {
+            text: 'The Collects are not an ancient feature of the Hour Services: in early days each psalm was followed by private prayer, prostration, and a Collect summing up the private petitions: at a later date these disappeared and the element of prayer was represented only by the suffrages appended to the services other than Nocturns: then the Lord’s prayer was added to these and then the Collect was borrowed from the Mass to form their close.',
+            work: 'procter',
+            leaf: 423,
+          },
+        ],
       },
     ],
     passages: ['collects'],
@@ -2749,7 +3005,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer for Sundays was new to the American Prayer Book of 1979.',
+        ai: 'This prayer for Sundays was new to the American Prayer Book of 1979.',
       },
     ],
   },
@@ -2763,8 +3019,13 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'William Reed Huntington, an American priest, put this prayer together in 1882 from phrases of the old morning prayers that William Bright had translated in 1862. It seems to be inspired by the song of Zechariah (the Benedictus).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'William Reed Huntington, an American priest, put this prayer together in 1882 from phrases of the old morning prayers that William Bright had translated in 1862. It seems to be inspired by the song of Zechariah (the Benedictus).',
+        quotes: [
+          {
+            text: 'The Rev. Dr. William Reed Huntington called this collect, which first appeared in his Materia Ritualis [1882], a “cento of phrases” from the daily morning prayers of William Bright’s Ancient Collects [1862] (pp. 5–8). The collect clearly was inspired by the canticle Benedictus Dominus Deus of the daily office.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -2844,8 +3105,18 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This prayer was said at Lauds, an early morning service of the medieval church. It is found in the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass. The words “whose service is perfect freedom” are in the Latin “whom to serve is to reign,” a phrase of Saint Augustine.',
-        credits: [{ work: 'blunt', leaf: 228 }, { work: 'hatchett' }],
+        ai: 'This prayer was said at Lauds, an early morning service of the medieval church. It is found in the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass. The words “whose service is perfect freedom” are in the Latin “whom to serve is to reign,” a phrase of Saint Augustine.',
+        quotes: [
+          {
+            text: 'This beautiful prayer is translated from one which was used at Lauds in the ancient services, and was also the Post-Communion of a special Eucharistic Office on the subject of peace. It appears in the Sacramentaries of Gelasius and Gregory the Great',
+            work: 'blunt',
+            leaf: 228,
+          },
+          {
+            text: 'The close of the preamble, a phrase from a meditation of Saint Augustine of Hippo, might be translated more literally “Whom to know is to live, whom to serve is to reign.” … Scriptural allusions include Jn. 17:3; Jn. 8:31–36; and Ps. 27:1–4.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'blunt', leaf: 228, label: 'Latin text' },
@@ -2967,8 +3238,18 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This prayer grew from one for the early morning, found in the oldest service books of Rome and Gaul (now France).',
-        credits: [{ work: 'blunt', leaf: 228 }, { work: 'hatchett' }],
+        ai: 'This prayer grew from one for the early morning, found in the oldest service books of Rome and Gaul (now France).',
+        quotes: [
+          {
+            text: 'It is found in Menard’s edition of Gregory the Great’s Sacramentary',
+            work: 'blunt',
+            leaf: 228,
+          },
+          {
+            text: 'The Gelasian (no. 1576) and the Gregorian (no. 1491) sacramentaries, and the Gallican Bobbio missal (no. 569) contain among a series of prayers for use at Matins the prayer from which this collect developed',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'blunt', leaf: 228, label: 'Latin text' },
@@ -3086,8 +3367,9 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'This prayer is in “A Chain of Prayer Across the Ages” (1913), which says that it is “from an ancient collect.” The Canadian Prayer Book of 1922 took it from there for prayer at home.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'In the Canadian Prayer Book of 1922 this is the first of the additional prayers for use at family prayer, under the title “For Remembrance of God’s Presence.” It came into that edition from the collection A Chain of Prayer Across the Ages [1913], where it is designated “From an Ancient Collect.”',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -3116,8 +3398,13 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'William Reed Huntington, an American priest, published this prayer in 1882. Its opening words come from an older address to the sick in the Prayer Book, which goes back to a German book of church services of 1543. The American Prayer Book of 1928 used it on Monday in Holy Week.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'William Reed Huntington, an American priest, published this prayer in 1882. Its opening words come from an older address to the sick in the Prayer Book, which goes back to a German book of church services of 1543. The American Prayer Book of 1928 used it on Monday in Holy Week.',
+        quotes: [
+          {
+            text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis (1882) … The 1928 revision adopted it for use as the collect for Monday in Holy Week, which previously had no proper collect. … The preamble is from the exhortation contained in the office for the visitation of the sick in Prayer Books before the 1928 revision. The source of this portion was Hermann’s Consultation [1543].',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -3146,8 +3433,9 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'Edward Benson, Archbishop of Canterbury from 1882 to 1896, wrote this prayer. His version had “Sabbath” where this one has “rest.”',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The author of this new collect was Edward Benson, archbishop of Canterbury (1882–1896). The word “rest” replaces “Sabbath” of the original.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -3178,8 +3466,9 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'William Bright wrote this prayer for his “Ancient Collects” (1862). It follows Revelation 21, the vision of the new Jerusalem. Sunday is the day of the resurrection, and a foretaste of that city.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This collect … is based on Revelation 21. … This is a revised version of one of the original prayers of William Bright printed in the appendix to his Ancient Collects [1862], page 234.',
+        work: 'hatchett',
       },
     ],
     texts: [
@@ -3207,8 +3496,18 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This was the opening prayer of a Mass for peace in the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass.',
-        credits: [{ work: 'procter', leaf: 430 }, { work: 'hatchett' }],
+        ai: 'This was the opening prayer of a Mass for peace in the Gelasian and Gregorian Sacramentaries, two old Roman books of prayers for the Mass.',
+        quotes: [
+          {
+            text: 'The Second Collect, for Peace, is from the old Roman storehouse, and occurs in the Gelasian Sacramentary.',
+            work: 'procter',
+            leaf: 430,
+          },
+          {
+            text: 'In the Gelasian (no. 1472) and Gregorian (no. 1343) sacramentaries and the Sarum missal, this is the initial collect of the Mass for peace.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'blunt', leaf: 241, label: 'Latin text' },
@@ -3317,8 +3616,18 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is an evening prayer from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. The medieval English church said it every night at Compline, the last service of the day.',
-        credits: [{ work: 'procter', leaf: 430 }, { work: 'hatchett' }],
+        ai: 'This is an evening prayer from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. The medieval English church said it every night at Compline, the last service of the day.',
+        quotes: [
+          {
+            text: 'The Third Collect, for Aid against all Perils, which is also in the Gelasian Sacramentary, is the invariable Collect of Compline in the Sarum Breviary.',
+            work: 'procter',
+            leaf: 430,
+          },
+          {
+            text: 'This collect is included among the prayers for Vespers in the Gelasian sacramentary (no. 1589) and the Gallican Bobbio missal (no. 565), and is also among the prayers for the daily office in the Gregorian sacramentary (no. 936), and in the Sarum office of Compline.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     original: { work: 'blunt', leaf: 241, label: 'Latin text' },
@@ -3377,8 +3686,9 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer comes from “The Priest’s Prayer Book” of 1890. The American Prayer Book of 1892 used it at funerals.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The 1892 Book adapted this prayer from The Priest’s Prayer Book [seventh edition, 1890] as one of the three additional prayers printed at the end of the burial rite.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -3418,8 +3728,13 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'This prayer comes from the Sarum Breviary, the daily service book of medieval England, by way of “A Chain of Prayer Across the Ages” (1913). It suits the night before Sunday, the day of light.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer comes from the Sarum Breviary, the daily service book of medieval England, by way of “A Chain of Prayer Across the Ages” (1913). It suits the night before Sunday, the day of light.',
+        quotes: [
+          {
+            text: 'The present edition takes this prayer from A Chain of Prayer Across the Ages [1913] which adapted it from the Sarum breviary. This collect is particularly appropriate for the eve of Sunday, the day of light and the foretaste of the eschaton.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -3433,8 +3748,13 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'William Reed Huntington, an American priest, put this prayer together in 1882 from two old prayers that William Bright had translated. The opening is from the old Spanish (Mozarabic) daily services, and the ending from the Gelasian Sacramentary, an old Roman book of prayers.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'William Reed Huntington, an American priest, put this prayer together in 1882 from two old prayers that William Bright had translated. The opening is from the old Spanish (Mozarabic) daily services, and the ending from the Gelasian Sacramentary, an old Roman book of prayers.',
+        quotes: [
+          {
+            text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis [1882]. It first appeared in the 1928 Book, although it was proposed for the 1892 revision. It is a cento of phrases from William Bright’s translations, Ancient Collects [1862] (pp. 10–11). The preamble is taken from the Mozarabic breviary and the conclusion of the petition is from the Gelasian sacramentary (no. 1594).',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -3445,8 +3765,13 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'This prayer comes from the Roman Catholic daily services as revised under Pope Paul VI. It is based on the story of the two disciples who met the risen Jesus on the road to Emmaus.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer comes from the Roman Catholic daily services as revised under Pope Paul VI. It is based on the story of the two disciples who met the risen Jesus on the road to Emmaus.',
+        quotes: [
+          {
+            text: 'This collect, based upon the story of the appearance to the disciples at Emmaus (Lk. 24:13–35), is from the Roman breviary of Paul VI, where it is appointed for use at Vespers on Monday of Week 4.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -3479,8 +3804,14 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This prayer comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'procter', leaf: 427 }],
+        ai: 'This prayer comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          {
+            text: 'it is found as early as the old Roman Sacramentary called Gelasian.',
+            work: 'procter',
+            leaf: 427,
+          },
+        ],
       },
     ],
     original: { work: 'procter', leaf: 427, label: 'Latin text' },
@@ -3575,8 +3906,13 @@ export const COMMENTARY_NOTES = [
     ],
     origin: [
       {
-        text: 'George Cotton, Bishop of Calcutta from 1850 to 1866, wrote this prayer. It is woven from several verses of Scripture.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'George Cotton, Bishop of Calcutta from 1850 to 1866, wrote this prayer. It is woven from several verses of Scripture.',
+        quotes: [
+          {
+            text: 'The second of the prayers for mission was written by George Edward Lynch Cotton, missionary bishop of Calcutta, India (1850–1866). … It embodies a number of scriptural quotations: Acts 17:26; Eph. 2:17; Is. 57:19; Jl. 2:28; and Acts 2:17.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -3638,8 +3974,9 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979' }],
     origin: [
       {
-        text: 'Charles Henry Brent, a missionary bishop in the Philippines, published this prayer in “With God in Prayer” (1907).',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'Charles Henry Brent, bishop of the Philippines (1901–1918) and of Western New York (1918–1929), wrote the third of the prayers for mission. It was published in his work With God in Prayer [1907].',
+        work: 'hatchett',
       },
     ],
     texts: [
@@ -3658,8 +3995,13 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'Eric Milner-White wrote this prayer. It appeared in “Memorials Upon Several Occasions” (1933), which he published without his name.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'Eric Milner-White wrote this prayer. It appeared in “Memorials Upon Several Occasions” (1933), which he published without his name.',
+        quotes: [
+          {
+            text: 'The first prayer is from Memorials Upon Several Occasions, a volume published anonymously in 1933. … The author was the editor of the volume, Eric Milner-White.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -3688,8 +4030,13 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'This prayer is based on words of Saint Augustine, who died in 430. It is also said at Compline, the last service of the day.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer is based on words of Saint Augustine, who died in 430. It is also said at Compline, the last service of the day.',
+        quotes: [
+          {
+            text: 'Saint Augustine of Hippo is the source for the second prayer which is also the first of the intercessions of Compline',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -3721,8 +4068,13 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'This prayer comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. There it is a prayer for those who come into a house. William Bright translated it in 1862.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750. There it is a prayer for those who come into a house. William Bright translated it in 1862.',
+        quotes: [
+          {
+            text: 'The third prayer is a revised version of one of William Bright’s translations in Ancient Collects [1862] (p. 175). The source is the Gelasian sacramentary, in which it is the second of two prayers for those coming into a house (no. 1555).',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     texts: [
@@ -3741,10 +4093,22 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'Edward Reynolds, Bishop of Norwich, wrote this prayer for the Prayer Book of 1662. The opening seems to be borrowed from a thanksgiving that Queen Elizabeth I wrote.',
-        credits: [
-          { work: 'procter', leaf: 455 },
-          { work: 'blunt', leaf: 266 },
+        ai: 'Edward Reynolds, Bishop of Norwich, wrote this prayer for the Prayer Book of 1662. The opening seems to be borrowed from a thanksgiving that Queen Elizabeth I wrote.',
+        quotes: [
+          {
+            text: 'the Convocation accepted a form of General Thanksgiving, composed by Bishop Reynolds',
+            work: 'procter',
+            leaf: 455,
+          },
+          {
+            text: 'The first portion of it appears to be borrowed from the following opening of a Thanksgiving composed by Queen Elizabeth after one of her progresses',
+            work: 'blunt',
+            leaf: 266,
+          },
+          {
+            text: 'The benefits of His redemption are described as the means of grace and the hope of glory. Scriptural allusions include Col. 1:27, Ps. 51:15, and Lk. 1:75.',
+            work: 'hatchett',
+          },
         ],
       },
     ],
@@ -3873,8 +4237,18 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This prayer comes from the Communion services of the Greek church that are named after Saint Basil and Saint John Chrysostom. It is not in their oldest copies, so Chrysostom probably did not write it himself. It has had his name in the Prayer Book since 1662.',
-        credits: [{ work: 'procter', leaf: 427 }, { work: 'hatchett' }],
+        ai: 'This prayer comes from the Communion services of the Greek church that are named after Saint Basil and Saint John Chrysostom. It is not in their oldest copies, so Chrysostom probably did not write it himself. It has had his name in the Prayer Book since 1662.',
+        quotes: [
+          {
+            text: 'The Prayer of St. Chrysostom is found in the Liturgies of S. Basil and S. Chrysostom',
+            work: 'procter',
+            leaf: 427,
+          },
+          {
+            text: 'This prayer is in the entrance rite of the late medieval manuscripts of the liturgies of Saint John Chrysostom and Saint Basil, but is not in the earliest manuscripts. The title was first given in the Prayer Book of 1662, following the lead of the Scottish Book of 1637.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -3990,8 +4364,13 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'These words have closed services for many centuries. In Gaul (now France) they were probably the usual way to send the people out.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'These words have closed services for many centuries. In Gaul (now France) they were probably the usual way to send the people out.',
+        quotes: [
+          {
+            text: 'The use of Benedicamus Domino, “Let us bless the Lord,” with the response “Thanks be to God,” has been a customary way to conclude services for many centuries. It was probably the common form for dismissal in the Gallican rite, corresponding to “Ite, missa est” in the Roman rite.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -4002,8 +4381,10 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'These are Saint Paul’s last words in his second letter to the Corinthians. They first closed a Prayer Book service in 1559, at the end of the Litany used in Queen Elizabeth’s chapel.',
-        credits: [{ work: 'procter', leaf: 428 }],
+        quote:
+          'the ‘Grace’ was first added as a conclusion to service in ‘The Litany used in the Queen’s chapel’ of 1559: thence it found its way as the fifth of the five prayers into the Elizabethan Prayer Book.',
+        work: 'procter',
+        leaf: 428,
       },
     ],
     units: ['US1928.the-grace-8'],
@@ -4016,7 +4397,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'This is Saint Paul’s prayer for the Christians of Rome. The American Prayer Book of 1979 added it as a closing sentence.',
+        ai: 'This is Saint Paul’s prayer for the Christians of Rome. The American Prayer Book of 1979 added it as a closing sentence.',
       },
     ],
     units: ['US1979.rite-two.do-may-the-god-of-hope'],
@@ -4028,7 +4409,7 @@ export const COMMENTARY_NOTES = [
     books: [{ name: '1979', work: 'bcp1979evening' }],
     origin: [
       {
-        text: 'This is Saint Paul’s song of praise in the middle of his letter to the Ephesians. The American Prayer Book of 1979 added it as a closing sentence.',
+        ai: 'This is Saint Paul’s song of praise in the middle of his letter to the Ephesians. The American Prayer Book of 1979 added it as a closing sentence.',
       },
     ],
     units: ['US1979.rite-two.do-glory-to-god-whose-power'],

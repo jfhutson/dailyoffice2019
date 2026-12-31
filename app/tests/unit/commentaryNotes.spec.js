@@ -128,7 +128,8 @@ describe('commentary notes', () => {
           line(citation, 'citation')
         ),
       ])[0][1];
-    const words = ({ origin }) => origin.map(({ text }) => text).join(' ');
+    const words = ({ origin }) =>
+      origin.map(({ quote, ai }) => quote || ai).join(' ');
 
     const repent = opening('Repent, for the kingdom', 'MATTHEW 3:2');
     expect(words(repent)).toMatch(/since 1552.*Lent.*John the Baptist/);
@@ -217,15 +218,25 @@ describe('commentary notes', () => {
       expect(title, id).toBeTruthy();
       // The source, in whole sentences
       expect(origin.length, id).toBeGreaterThan(0);
-      for (const { text } of origin) {
-        expect(text, id).toMatch(/^[A-Z].*[.”]$/);
+      for (const part of origin) {
+        // Either quoted from a work, or marked as AI-generated
+        expect(Boolean(part.quote), id).toBe(!part.ai);
+        expect(part.text, id).toBeUndefined();
+        if (part.quote) expect(part.quote, id).not.toMatch(/^\s|\s$/);
+        else expect(part.ai, id).toMatch(/^[A-Z“].*[.”]$/);
       }
       const credited = [
         ...books,
         ...texts,
         ...quotes,
         ...(original ? [original] : []),
-        ...origin.flatMap(({ credits = [] }) => credits),
+        ...origin.flatMap(
+          ({ quote, credits = [], quotes: rests = [], ...part }) => [
+            ...(quote ? [part] : []),
+            ...credits,
+            ...rests,
+          ]
+        ),
       ];
       for (const { work } of credited) {
         expect(WORKS[work], `${id}: ${work}`).toBeTruthy();
@@ -243,6 +254,30 @@ describe('commentary notes', () => {
         expect(PASSAGES[key], `${id}: ${key}`).toBeTruthy();
       }
     }
+  });
+
+  it('marks words of our own, with their quotation in a tooltip', async () => {
+    const show = (id) =>
+      mount(OfficeNoteSource, { props: { note: noteOf(id) } });
+    const quoted = show('prayer-67-for-a-birthday');
+    expect(quoted.text()).toMatch(/“This new prayer was written by .*Price\.”/);
+    expect(quoted.text()).not.toContain('AI-generated');
+
+    const wrapper = show('collect-the-first-sunday-after-trinity');
+    const mark = wrapper.get('button');
+    expect(mark.text()).toContain('AI-generated');
+    const quotation = '“The Collect is from the Sacramentary of Gelasius.”';
+    expect(wrapper.text()).not.toContain(quotation);
+    await mark.trigger('click');
+    expect(wrapper.text()).toContain(quotation);
+    expect(wrapper.find('.note-ai__tip a').attributes('href')).toContain(
+      'prayerbookitshis00danirich'
+    );
+    await mark.trigger('click');
+    expect(wrapper.text()).not.toContain(quotation);
+
+    // Marked also where there is no quotation
+    expect(show('sentence-acts-1-8').text()).toContain('AI-generated');
   });
 
   it('copies no older Prayer Book', () => {
@@ -401,10 +436,10 @@ describe('commentary notes', () => {
     await showSources(wrapper);
     expect(text()).not.toContain('SPCK');
 
-    // No sources to show for a reference of our own
+    // One that no work has
     await wrapper.setProps({ references: groupsOf([{ verses: 'cf. Ps 1' }]) });
-    expect(text()).toBe('cf. Ps 1');
-    expect(wrapper.find('button').exists()).toBe(false);
+    await showSources(wrapper);
+    expect(text()).toBe('cf. Ps 1 (AI-generated)');
   });
 
   it('names the sources of a reference in its tooltip', async () => {
@@ -552,7 +587,7 @@ describe('commentary notes', () => {
     );
     expect(translated.length).toBeGreaterThan(30);
     for (const { id, origin, texts } of translated) {
-      expect(origin[0].text, id).toMatch(/Sacramentary, (an old|a|the)/);
+      expect(origin[0].ai, id).toMatch(/Sacramentary, (an old|a|the)/);
       expect(texts[0].label, id).toBe('The Latin in English');
       expect(texts[0].text, id).toMatch(/^[A-Z].*\.$/);
     }
@@ -570,7 +605,7 @@ describe('commentary notes', () => {
       'Almighty God, you have poured upon us the new light of your incarnate Word: Grant that this light'
     );
     expect(christmas.id).toBe('collect-the-first-sunday-of-christmas');
-    expect(christmas.origin[0].text).toContain('Gregory the Great');
+    expect(christmas.origin[0].ai).toContain('Gregory the Great');
     expect(christmas.original.work).toBe('gregorian');
     expect(christmas.texts[0].text).toContain('new light of thy incarnate');
     expect(christmas.books.map(({ name }) => name)).toEqual(['1928', '1979']);
@@ -588,7 +623,7 @@ describe('commentary notes', () => {
     // One whose source is not known
     const general = noteOn('Eternal Father, at the baptism of Jesus');
     expect(general.id).toBe('collect-of-the-day');
-    expect(general.origin[0].text).toMatch(/^A collect is a short prayer/);
+    expect(general.origin[0].ai).toMatch(/^A collect is a short prayer/);
   });
 
   it('has the collects of Evening Prayer, with a note on each phrase', () => {

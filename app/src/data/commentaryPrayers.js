@@ -15,8 +15,13 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'William Laud, Archbishop of Canterbury from 1633 to 1645, wrote this prayer.',
-        credits: [{ work: 'chorley8' }],
+        ai: 'William Laud, Archbishop of Canterbury from 1633 to 1645, wrote this prayer.',
+        quotes: [
+          {
+            text: 'a place has been found for the noble prayer written by Archbishop Laud',
+            work: 'chorley8',
+          },
+        ],
       },
     ],
   },
@@ -27,8 +32,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1928', work: 'bcp1928prayers' }],
     origin: [
       {
-        text: 'Late medieval priests said this prayer quietly at Mass, at the time of the peace.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'Late medieval priests said this prayer quietly at Mass, at the time of the peace.',
+        quotes: [
+          {
+            text: 'The original form of the prayer is in late medieval missals, including some of the books of the Sarum rite, as a private devotion by the priest at the time of the peace.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -42,8 +52,13 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This is one of the prayers added to the American Prayer Book.',
-        credits: [{ work: 'chorley6' }],
+        ai: 'This is one of the prayers added to the American Prayer Book.',
+        quotes: [
+          {
+            text: 'The occasional prayers were enriched by the addition of three new ones: “For Unity”; “For Missions”; and two for “Fruitful Seasons”',
+            work: 'chorley6',
+          },
+        ],
       },
     ],
     phrases: [
@@ -132,8 +147,14 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'William Bright, an English priest and scholar, wrote this prayer for his “Ancient Collects” (1862), in the style of the old Latin collects.',
-        credits: [{ work: 'bright', leaf: 255 }],
+        ai: 'William Bright, an English priest and scholar, wrote this prayer for his “Ancient Collects” (1862), in the style of the old Latin collects.',
+        quotes: [
+          {
+            text: 'I venture to place here, by themselves, a few Collects constructed in imitation of the ancient model.',
+            work: 'bright',
+            leaf: 255,
+          },
+        ],
       },
     ],
     texts: [
@@ -173,8 +194,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer was written for the American Prayer Book of 1979. Some phrases come from “The Prayer Manual.”',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This new prayer was written by the Standing Liturgical Commission. Some phrases were suggested by prayers for the diocese in The Prayer Manual.',
+        work: 'hatchett',
       },
     ],
   },
@@ -188,8 +210,18 @@ export const PRAYER_NOTES = [
     books: [{ name: '1928', work: 'bcp1928prayers' }],
     origin: [
       {
-        text: 'This prayer comes from the end of a sermon for Whitsunday (Pentecost), one of the official sermons read in English churches under Queen Elizabeth I. The American church has used it for its conventions since 1799.',
-        credits: [{ work: 'procter', leaf: 456 }, { work: 'hatchett' }],
+        ai: 'This prayer comes from the end of a sermon for Whitsunday (Pentecost), one of the official sermons read in English churches under Queen Elizabeth I. The American church has used it for its conventions since 1799.',
+        quotes: [
+          {
+            text: 'A Prayer to be used at the Meetings of Convention is taken in great part from a paragraph in the Homily for Whit-Sunday',
+            work: 'procter',
+            leaf: 456,
+          },
+          {
+            text: '“A Prayer to be used at the Meetings of Convention,” based upon the conclusion of the Elizabethan Homily for Whitsunday, which had been adopted by General Convention in 1799 and included in the Prayer Book by action of the convention of 1835.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -233,8 +265,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This prayer uses phrases from the South African, Indian and Canadian Prayer Books.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This collect makes use of phrases from prayers for similar occasions in the South African, Indian, and Canadian Prayer Books.',
+        work: 'hatchett',
       },
     ],
   },
@@ -245,8 +278,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer was written for the American Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This prayer, composed by the Standing Liturgical Commission for the 1979 Book',
+        work: 'hatchett',
       },
     ],
   },
@@ -257,8 +291,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer is based on one in the Prayer Book proposed in England in 1928.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This prayer, new to the 1979 Book, is based upon one in the English revision of 1928.',
+        work: 'hatchett',
       },
     ],
   },
@@ -272,8 +307,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer is based on one in the Scottish Prayer Book of 1929.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The prayer “For the Congregation and District of a Charge” in the Scottish revision of 1929 is the basis for this prayer.',
+        work: 'hatchett',
       },
     ],
   },
@@ -284,8 +320,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This is the prayer of the Royal School of Church Music. The words about other artists were added to it.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This is the prayer of the Royal School of Church Music, revised to include in the petition mention of other artists as well as musicians.',
+        work: 'hatchett',
       },
     ],
   },
@@ -299,8 +336,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Bonnell Spencer, a monk of the Order of the Holy Cross, wrote this prayer for the American Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The Rev. Bonnell Spencer, O.H.C., composed this prayer which is new to the 1979 Book.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -326,8 +364,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'John W. Suter, Jr., an American priest, wrote this prayer. It appeared in “A Book of Collects” (1919) and entered the American Prayer Book in 1928.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This prayer by the Rev. Dr. John W. Suter, Jr., first appeared in A Book of Collects, edited by him and his father in 1919, and was added to the Prayer Book in 1928.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -353,8 +392,13 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer entered the American Prayer Book in 1928. It seems to come from a prayer “for the rich,” proposed in 1889.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer entered the American Prayer Book in 1928. It seems to come from a prayer “for the rich,” proposed in 1889.',
+        quotes: [
+          {
+            text: '“For stewardship of creation” is a new version of a collect first included in the 1928 Book under the caption “For Faithfulness in the Use of this World’s Goods.” The original apparently was a prayer “For the Rich” in the Book of Offices proposed to the General Convention of 1889 (p. 89).',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -401,8 +445,13 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer entered the American Prayer Book as one of its two prayers “For Fruitful Seasons.”',
-        credits: [{ work: 'chorley6' }],
+        ai: 'This prayer entered the American Prayer Book as one of its two prayers “For Fruitful Seasons.”',
+        quotes: [
+          {
+            text: 'The occasional prayers were enriched by the addition of three new ones: “For Unity”; “For Missions”; and two for “Fruitful Seasons”',
+            work: 'chorley6',
+          },
+        ],
       },
     ],
     phrases: [
@@ -459,8 +508,14 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer was written for the Prayer Book of 1549.',
-        credits: [{ work: 'daniel', leaf: 201 }],
+        ai: 'This prayer was written for the Prayer Book of 1549.',
+        quotes: [
+          {
+            text: 'Two occasional prayers, one for Rain, and the other for Fair Weather, were inserted in the Prayer-book of 1549 at the end of the Communion Office.',
+            work: 'daniel',
+            leaf: 201,
+          },
+        ],
       },
     ],
     phrases: [
@@ -506,8 +561,14 @@ export const PRAYER_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This prayer entered the Prayer Book in 1552. It was left out in 1559, and put back with changes in 1661.',
-        credits: [{ work: 'procter', leaf: 453 }],
+        ai: 'This prayer entered the Prayer Book in 1552. It was left out in 1559, and put back with changes in 1661.',
+        quotes: [
+          {
+            text: 'The Prayers In the time of Dearth and Famine were added in 1552; the second form was left out in 1559, and only restored, with alterations, in 1661.',
+            work: 'procter',
+            leaf: 453,
+          },
+        ],
       },
     ],
     phrases: [
@@ -540,8 +601,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer comes from “Occasional Prayers Reconsidered” (1930).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer comes from “Occasional Prayers Reconsidered” (1930).',
+        quotes: [
+          {
+            text: 'This prayer, from Occasional Prayers Reconsidered (S.P.C.K., 1930), is new to this revision.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -570,8 +636,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This is based on a prayer by Francis Paget, Bishop of Oxford from 1902 to 1911.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This collect is based on a prayer by Francis Paget, bishop of Oxford (1902–1911); it is included in the English revision of 1928, the South African, the Indian, and the Canadian Prayer Books.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -603,8 +670,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'George Zabriskie, a layman who worked on the American Prayer Book of 1928, gave this prayer its final form.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This prayer was first included in the 1928 Book. Mr. George Zabriskie was responsible for the final form of the collect, which was the work of the revision commission.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -642,8 +710,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This is a revision of a prayer in the Canadian Prayer Book of 1959.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This is a revision of a prayer in the Canadian Prayer Book of 1959.',
+        quotes: [
+          {
+            text: 'This prayer, new to this Book, is a revised form of a prayer in the Canadian Prayer Book of 1959.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -654,8 +727,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer comes from “Prayers for All Occasions,” edited by Francis J. Moore. It was then printed in the American church’s prayer books for the armed forces.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This new prayer is a slightly revised form of one which had been included in the Armed Forces Prayer Book (pp. 54–55) and in A Prayer Book for the Armed Forces (pp. 102–103). Its source was the Forward Movement publication, Prayers for All Occasions (edited by Francis J. Moore).',
+        work: 'hatchett',
       },
     ],
   },
@@ -666,8 +740,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'A reader sent this prayer to a church magazine, “The Living Church,” in 1968, without giving a name.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This is a revised form of a prayer from an anonymous correspondent, printed in The Living Church (September 8, 1968).',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -696,8 +771,14 @@ export const PRAYER_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This prayer was written for the Prayer Book of 1549. Christians have prayed for their rulers at Communion from very early times, as Saint Paul asks (1 Timothy 2:1–2).',
-        credits: [{ work: 'daniel', leaf: 318 }],
+        ai: 'This prayer was written for the Prayer Book of 1549. Christians have prayed for their rulers at Communion from very early times, as Saint Paul asks (1 Timothy 2:1–2).',
+        quotes: [
+          {
+            text: 'Both these collects were composed in 1549. The practice of praying for the sovereign at Holy Communion is of great antiquity, and is in accordance with the injunction of St. Paul (1 Tim. ii. 1, 2).',
+            work: 'daniel',
+            leaf: 318,
+          },
+        ],
       },
     ],
     phrases: [
@@ -730,8 +811,10 @@ export const PRAYER_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'John Whitgift, Archbishop of Canterbury, wrote this prayer. It entered the Prayer Book in 1604.',
-        credits: [{ work: 'daniel', leaf: 171 }],
+        quote:
+          'This collect, the composition of Archbishop Whitgift, was inserted in the Prayer-book in 1604',
+        work: 'daniel',
+        leaf: 171,
       },
     ],
     phrases: [
@@ -787,8 +870,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer entered the American Prayer Book in 1928. It is thought to be by George Zabriskie, a layman who worked on that book.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'It has been attributed to Mr. George Zabriskie of the revision commission’s Committee on Morning Prayer.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -829,8 +913,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'George Zabriskie, a layman who worked on the American Prayer Book of 1928, is thought to have given this prayer most of its final form.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'Mr. George Zabriskie is considered to have been largely responsible for the final form of this prayer',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -866,8 +951,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'George Lyman Locke, an American priest, wrote this prayer in 1882. Some have said that George Washington wrote it, but he did not.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'Though this prayer has sometimes been attributed to George Washington, it was written in 1882 by the Rev. George Lyman Locke during a visit at the home of William Reed Huntington',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -915,8 +1001,10 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer is probably by Peter Gunning, who was later Bishop of Chichester and then of Ely.',
-        credits: [{ work: 'procter', leaf: 454 }],
+        quote:
+          'The Prayer for all Conditions of Men was probably composed by Dr. Peter Gunning, Master of St. John’s College, Cambridge, and successively Bishop of Chichester and Ely.',
+        work: 'procter',
+        leaf: 454,
       },
     ],
     phrases: [
@@ -1007,8 +1095,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'J. Robert Zimmerman, an American priest, wrote this prayer for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The Rev. J. Robert Zimmerman of the drafting committee on prayers and thanksgivings drafted this new prayer.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1037,8 +1126,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Charles Price, an American priest, wrote this prayer for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This prayer, new to the 1979 Book, was drafted by the Rev. Dr. Charles P. Price, chair of the drafting committee for prayers and thanksgivings.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1070,8 +1160,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'No one is sure who wrote this prayer. Some name James Martineau, an English Unitarian minister, and others Edward Lambe Parsons, an American bishop.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'Some authorities have stated that this was composed by the Rev. James Martineau, the English Unitarian minister and philosopher. Others claim that Bishop Edward Lambe Parsons, a member of the revision commission, was the composer.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1097,8 +1188,8 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer is thought to be by Edward Lambe Parsons, an American bishop, for the Prayer Book of 1928.',
-        credits: [{ work: 'hatchett' }],
+        quote: 'Bishop Edward Lambe Parsons is believed to have written it.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1142,8 +1233,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This is a revision of the prayer of the Industrial Christian Fellowship.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This is a revision of the prayer of the Industrial Christian Fellowship.',
+        work: 'hatchett',
       },
     ],
   },
@@ -1154,8 +1246,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'The first form of this prayer was written in England in 1689, for a revision of the Prayer Book. It was for the Sunday before the rogation days, when the church prays for the crops.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'The first form of this prayer was written in England in 1689, for a revision of the Prayer Book. It was for the Sunday before the rogation days, when the church prays for the crops.',
+        quotes: [
+          {
+            text: 'The original form of this collect was composed by the English revisers of 1689 for the Sunday before the rogation days.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -1166,8 +1263,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1928', work: 'bcp1928prayers' }],
     origin: [
       {
-        text: 'This prayer comes from the Scottish Prayer Book of 1912. No one knows who wrote it.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer comes from the Scottish Prayer Book of 1912. No one knows who wrote it.',
+        quotes: [
+          {
+            text: 'The prayer had been included in the English proposals of 1920; it was a revision of a prayer by an unknown author, from the Scottish Book of 1912.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -1181,8 +1283,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer comes from “The Boys’ Prayer Book” by Eric Milner-White.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The 1979 Book added this prayer, in a slightly revised form, from The Pastor’s Prayer Book, which gives as its source E. Milner-White’s The Boys’ Prayer Book.',
+        work: 'hatchett',
       },
     ],
   },
@@ -1196,8 +1299,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer goes back to “Family Prayers and Bible Readings,” published in London in 1876. Charles Lewis Slattery, an American bishop, printed a revised form in 1922.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This is an emended version of a prayer published by Charles Lewis Slattery, a member of the revision commission, in his Prayers for Private and Family Use (1922). It had been printed in The Churchman, January 19, 1918, as a revised form of a prayer which can be traced to Family Prayers and Bible Readings (1876), published in London.',
+        work: 'hatchett',
       },
     ],
   },
@@ -1208,8 +1312,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This is a revision of a prayer in the Canadian Prayer Book of 1959.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'New to the 1979 Book, this is a slightly revised form of a prayer in the Canadian Prayer Book of 1959.',
+        work: 'hatchett',
       },
     ],
   },
@@ -1223,8 +1328,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer goes back to “An Order of Family Prayer” (1845) by Jonathan Wainwright, later a bishop in New York. It is based on Psalm 139.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This prayer, based upon Psalm 139:6–9, can be traced back to An Order of Family Prayer (1845) which was compiled by Jonathan M. Wainwright, provisional bishop of New York (1852–54).',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1247,8 +1353,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Paul Langpaap, an American priest, wrote this prayer for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This is a new collect drafted by the Rev. Dr. Paul E. Langpaap.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1277,8 +1384,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Charles and Ivy Smith wrote this prayer for the American Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'Charles W. F. Smith and Ivy Watkins Smith composed this new prayer.',
+        work: 'hatchett',
       },
     ],
   },
@@ -1292,8 +1400,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'This is a longer form of a prayer for the sick in the American Prayer Book of 1928.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This is a longer form of a prayer for the sick in the American Prayer Book of 1928.',
+        quotes: [
+          {
+            text: 'The collect is an emended and amplified version of the prayer “For the Recovery of a Sick Person” printed among the additional prayers in the 1928 edition',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -1307,8 +1420,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer has been in the American Prayer Book since the first one, in 1789. It is close to one that Samuel Seabury, the first American bishop, had copied out by hand.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This is one of the occasional prayers introduced in the revision of 1789.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1346,8 +1460,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1928', work: 'bcp1928family' }],
     origin: [
       {
-        text: 'This prayer was first proposed for the American Prayer Book of 1892, and entered it in 1928. It is thought to be by Frederick Dan Huntington or William Reed Huntington.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer was first proposed for the American Prayer Book of 1892, and entered it in 1928. It is thought to be by Frederick Dan Huntington or William Reed Huntington.',
+        quotes: [
+          {
+            text: 'A prayer “For all Poor, Homeless, and Neglected Folk,” first published among the proposals for the revision of 1892 in The Book Annexed, was added to the 1928 Book. Frederick Dan Huntington or William Reed Huntington is thought to be the author.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -1421,8 +1540,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1928', work: 'bcp1928prayers' }],
     origin: [
       {
-        text: 'This prayer comes from the service for visiting prisoners, which was in the American Prayer Book from 1789 to 1928.',
-        credits: [{ work: 'shepherd' }],
+        quote:
+          'The American Prayer Book from 1789 to 1928 had ‘A Form of Prayer for the Visitation of Prisoners,’ from which this prayer derives.',
+        work: 'shepherd',
       },
     ],
     phrases: [
@@ -1451,8 +1571,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Charles W. F. Smith, an American priest, wrote this prayer for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This new prayer was drafted by the Rev. Dr. Charles W. F. Smith.',
+        work: 'hatchett',
       },
     ],
   },
@@ -1469,8 +1590,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'Frederick Dan Huntington, Bishop of Central New York from 1869 to 1904, wrote this prayer. It entered the American Prayer Book in 1928.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'Frederick Dan Huntington, bishop of Central New York (1869–1904), wrote this prayer. Although included in The Book Annexed (1883), it was not added to the 1892 revision.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1562,8 +1684,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'John W. Suter, Jr., an American priest, wrote this for the Prayer Book of 1928, from a much longer prayer by William Austin Smith.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The Rev. Dr. John W. Suter, Jr., wrote the original form of this prayer which first entered the Prayer Book in 1928. It was based upon a much longer prayer written by the Rev. William Austin Smith.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1586,8 +1709,8 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Charles Price, an American priest, wrote this prayer for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote: 'This new prayer was written by the Rev. Dr. Charles P. Price.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1622,8 +1745,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This is a short form of the prayer for the graduates of Groton School, by William Amory Gardner, one of its first three teachers.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This is an abbreviated version of the Groton School Graduates’ Prayer, written by William Amory Gardner, one of the three original members of the faculty.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1649,8 +1773,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'William Temple, Archbishop of Canterbury from 1942 to 1944, wrote this prayer.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'William Temple, Archbishop of Canterbury (1942–1944), wrote this prayer which is new to the 1979 Book.',
+        work: 'hatchett',
       },
     ],
   },
@@ -1668,8 +1793,14 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
-        credits: [{ work: 'daniel', leaf: 346 }],
+        ai: 'This prayer comes from the Gregorian Sacramentary, a Roman book of prayers for the Mass named after Pope Gregory the Great and copied for Charlemagne in the late 700s.',
+        quotes: [
+          {
+            text: 'For God’s continual help. From the Sacramentary of Gregory.',
+            work: 'daniel',
+            leaf: 346,
+          },
+        ],
       },
     ],
     phrases: [
@@ -1730,8 +1861,14 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'William Bright, an English priest and scholar, wrote this prayer for his “Ancient Collects” (1862), in the style of the old Latin collects.',
-        credits: [{ work: 'bright', leaf: 255 }],
+        ai: 'William Bright, an English priest and scholar, wrote this prayer for his “Ancient Collects” (1862), in the style of the old Latin collects.',
+        quotes: [
+          {
+            text: 'I venture to place here, by themselves, a few Collects constructed in imitation of the ancient model.',
+            work: 'bright',
+            leaf: 255,
+          },
+        ],
       },
     ],
     texts: [
@@ -1807,8 +1944,13 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'William Bright, an English priest and scholar, wrote this prayer for his “Ancient Collects” (1862).',
-        credits: [{ work: 'hatchett' }],
+        ai: 'William Bright, an English priest and scholar, wrote this prayer for his “Ancient Collects” (1862).',
+        quotes: [
+          {
+            text: 'This original collect by William Bright is printed in the appendix to his Ancient Collects [1862] (pp. 234–235). … In the preamble are biblical allusions to 1 Timothy 2:1, Philippians 3:8, and 1 Peter 5:7.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     texts: [
@@ -1851,8 +1993,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'John W. Suter, Jr., an American priest, wrote this prayer. It appeared in “A Book of Collects” (1919) and entered the American Prayer Book in 1928. It is built on Isaiah 30:15 and a verse of Psalm 46.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The Rev. Dr. John W. Suter, Jr., composed this prayer which was published in A Book of Collects (1919) and added to the 1928 Prayer Book.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -1884,8 +2027,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1928', work: 'bcp1928family' }],
     origin: [
       {
-        text: 'Rowland Williams, an English scholar who died in 1870, wrote this prayer. It is a longer version of the collect for the Fourth Sunday after Trinity.',
-        credits: [{ work: 'shepherd' }],
+        ai: 'Rowland Williams, an English scholar who died in 1870, wrote this prayer. It is a longer version of the collect for the Fourth Sunday after Trinity.',
+        quotes: [
+          {
+            text: 'The second prayer (slightly revised) is by the Rev. Dr. Rowland Williams (1817–70), a distinguished theologian and Biblical scholar of the Church of England. It appeared in a collection of his devotions published by his widow two years after his death, and entitled Psalms and Litanies, Counsels and Collects, for Devout Persons. This prayer is an expanded paraphrase of the Collect for the Fourth Sunday after Trinity.',
+            work: 'shepherd',
+          },
+        ],
       },
     ],
   },
@@ -1896,8 +2044,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This blessing is adapted from the Jewish daily prayer book.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This blessing is adapted from the Jewish daily prayer book.',
+        quotes: [
+          {
+            text: 'The third of these four forms is adapted from the Jewish Authorized Daily Prayer Book.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -1914,8 +2067,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer is by John Henry Newman, an English priest of the nineteenth century who became a Roman Catholic cardinal.',
-        credits: [{ work: 'chorley8' }],
+        quote:
+          'Cardinal Newman’s beautiful prayer beginning, “O Lord, support us all the day long, until the shadows lengthen and the evening comes,” etc., finds a place',
+        work: 'chorley8',
       },
     ],
   },
@@ -1926,8 +2080,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'No one knows who wrote this prayer. It is not known before the twentieth century.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'No one knows who wrote this prayer. It is not known before the twentieth century.',
+        quotes: [
+          {
+            text: 'This prayer, by an unknown author, cannot be traced back earlier than the present century.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -1942,8 +2101,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer was written for the Prayer Book of 1549.',
-        credits: [{ work: 'daniel', leaf: 347 }],
+        quote: 'For a merciful answer to our prayers. Composed in 1549.',
+        work: 'daniel',
+        leaf: 347,
       },
     ],
     phrases: [
@@ -2003,8 +2163,14 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'William Bright, an English priest and scholar, wrote this prayer for his “Ancient Collects” (1862), in the style of the old Latin collects.',
-        credits: [{ work: 'bright', leaf: 255 }],
+        ai: 'William Bright, an English priest and scholar, wrote this prayer for his “Ancient Collects” (1862), in the style of the old Latin collects.',
+        quotes: [
+          {
+            text: 'I venture to place here, by themselves, a few Collects constructed in imitation of the ancient model.',
+            work: 'bright',
+            leaf: 255,
+          },
+        ],
       },
     ],
     texts: [
@@ -2023,8 +2189,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer comes from the old Spanish (Mozarabic) Communion service. The Church of South India included it in its Book of Common Worship.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer comes from the old Spanish (Mozarabic) Communion service. The Church of South India included it in its Book of Common Worship.',
+        quotes: [
+          {
+            text: 'The Book of Common Worship of the Church of South India included this prayer which comes from the old Mozarabic liturgy.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -2053,8 +2224,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Saint Thomas Aquinas wrote this prayer in the thirteenth century for Corpus Christi, a new feast that gives thanks for the Lord’s Supper.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The collect is a revised version of the one composed by Thomas Aquinas for the new feast of Corpus Christi recently instituted. The Scottish revision of 1929 was the first Anglican Prayer Book to include it, as “An Additional Collect for Maundy Thursday.”',
+        work: 'hatchett',
       },
     ],
   },
@@ -2072,8 +2244,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer was written for the Prayer Book of 1549, to ask a blessing on the Scripture that has been heard.',
-        credits: [{ work: 'daniel', leaf: 346 }],
+        quote: 'For a blessing on what we have heard. Composed in 1549.',
+        work: 'daniel',
+        leaf: 346,
       },
     ],
     phrases: [
@@ -2123,8 +2296,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'Charles Lewis Slattery, an American priest who became a bishop, wrote this in 1917 as a prayer “For Our Warriors.”',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The whole collect is an adaptation of one written by Bishop Charles Lewis Slattery and printed in 1917 in the leaflet of Grace Church, New York, where he was then rector, under the caption “For Our Warriors.”',
+        work: 'hatchett',
       },
     ],
   },
@@ -2135,8 +2309,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979collects' }],
     origin: [
       {
-        text: 'John Wordsworth, Bishop of Salisbury, adapted this from a prayer in “Words to Take with Us” by W. E. Scudamore.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The prayer is a slightly revised form of one adapted by Bishop John Wordsworth of Salisbury from Words to Take with Us by W. E. Scudamore.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -2191,8 +2366,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Massey Shepherd, an American priest and scholar, wrote this litany for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'This new litany, drafted by the Rev. Dr. Massey H. Shepherd, Jr.',
+        work: 'hatchett',
       },
     ],
   },
@@ -2203,8 +2379,8 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Charles Price, an American priest, wrote this prayer for the Prayer Book of 1979.',
-        credits: [{ work: 'hatchett' }],
+        quote: 'This is a new prayer drafted by the Rev. Dr. Charles P. Price.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -2233,8 +2409,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Caroline Rose, who helped choose the prayers of the American Prayer Book of 1979, wrote this one for it.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'Caroline Rose (Mrs. Lawrence) of the drafting committee on prayers and thanksgivings wrote this prayer.',
+        work: 'hatchett',
       },
     ],
     phrases: [
@@ -2281,8 +2458,13 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer comes from the American church’s old service for Thanksgiving Day.',
-        credits: [{ work: 'shepherd' }],
+        ai: 'This prayer comes from the American church’s old service for Thanksgiving Day.',
+        quotes: [
+          {
+            text: 'This prayer comes from ‘A Form of Prayer and Thanksgiving,’ which was printed as a separate Office in the American Book until the 1928 revision. Its content was shortened and revised in 1892.',
+            work: 'shepherd',
+          },
+        ],
       },
     ],
     phrases: [
@@ -2344,8 +2526,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Caroline Rose, who helped choose the prayers of the American Prayer Book of 1979, wrote this one for it.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'A new prayer in the 1979 Book, this was written by Caroline Rose.',
+        work: 'hatchett',
       },
     ],
   },
@@ -2355,10 +2538,7 @@ export const PRAYER_NOTES = [
     opens: ['o god who created all', 'o god who didst create all peoples'],
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
-      {
-        text: 'Caroline Rose, who helped choose the prayers of the American Prayer Book of 1979, wrote this one for it.',
-        credits: [{ work: 'hatchett' }],
-      },
+      { quote: 'Caroline Rose drafted this new prayer.', work: 'hatchett' },
     ],
     phrases: [
       {
@@ -2386,8 +2566,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'Caroline Rose, who helped choose the prayers of the American Prayer Book of 1979, wrote this one for it.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'A new prayer in the 1979 Prayer Book, this was composed by Caroline Rose.',
+        work: 'hatchett',
       },
     ],
   },
@@ -2398,8 +2579,14 @@ export const PRAYER_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This is one of the thanksgivings that were added to the Prayer Book under King James I, after a conference of 1604.',
-        credits: [{ work: 'procter', leaf: 455 }],
+        ai: 'This is one of the thanksgivings that were added to the Prayer Book under King James I, after a conference of 1604.',
+        quotes: [
+          {
+            text: 'some particular thanksgivings were annexed to the Litany, at the revision of the Prayer Book after the Hampton Court Conference, by order of James I. … These were thanksgivings for Rain, for Fair Weather, for Plenty, for Peace and Victory, and for Deliverance from the Plague in two forms.',
+            work: 'procter',
+            leaf: 455,
+          },
+        ],
       },
     ],
     phrases: [
@@ -2468,8 +2655,13 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This is close to the thanksgiving in the service for women after childbirth, in the American Prayer Book of 1789.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This is close to the thanksgiving in the service for women after childbirth, in the American Prayer Book of 1789.',
+        quotes: [
+          {
+            text: 'It was a variant of the thanksgiving in the rite for the Thanksgiving of Women after Child-birth in the 1789 Book',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -2480,8 +2672,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979prayers' }],
     origin: [
       {
-        text: 'This prayer comes from a Communion service of 1968 by several American churches that hoped to unite. It is a revision of one used by the Taizé community in France.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer comes from a Communion service of 1968 by several American churches that hoped to unite. It is a revision of one used by the Taizé community in France.',
+        quotes: [
+          {
+            text: 'The source of this prayer was the 1968 liturgy of the Consultation on Church Union. It is a revised version of the commemoration of saints in the Eucharist of the Taizé community.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -2510,8 +2707,10 @@ export const PRAYER_NOTES = [
     books: [{ name: '1928', work: 'bcp1928prayers' }],
     origin: [
       {
-        text: 'This prayer was written for the first American Prayer Book, in 1789.',
-        credits: [{ work: 'procter', leaf: 456 }],
+        quote:
+          'The Prayer in Time of great Sickness and Mortality, was composed and placed in the Book of 1789',
+        work: 'procter',
+        leaf: 456,
       },
     ],
     phrases: [
@@ -2534,8 +2733,10 @@ export const PRAYER_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This prayer entered the Prayer Book in 1552. It was probably written because of an outbreak at the time.',
-        credits: [{ work: 'procter', leaf: 453 }],
+        quote:
+          'The Prayer In the time of War and Tumults belongs to 1552, and also that In the time of any common Plague or Sickness. It is probable that all these forms had their origin in the necessities of the time.',
+        work: 'procter',
+        leaf: 453,
       },
     ],
     phrases: [
@@ -2591,8 +2792,10 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979book' }],
     origin: [
       {
-        text: 'This prayer comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'chain', leaf: 45 }],
+        ai: 'This prayer comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          { text: 'Gelasian Sacramentary, A.D. 494.', work: 'chain', leaf: 45 },
+        ],
       },
     ],
     texts: [
@@ -2611,8 +2814,9 @@ export const PRAYER_NOTES = [
     books: [{ name: 'Canadian 1918', work: 'canadian', leaf: 119 }],
     origin: [
       {
-        text: 'T. C. S. Macklem, a Canadian priest, wrote this prayer. He took its beginning and end from an American collect, and added thoughts from a form used in the Diocese of Ottawa.',
-        credits: [{ work: 'armitage', leaf: 240 }],
+        quote: 'This prayer was written by Provost Macklem.',
+        work: 'armitage',
+        leaf: 240,
       },
     ],
   },
@@ -2626,8 +2830,14 @@ export const PRAYER_NOTES = [
     books: [{ name: 'English 1928', work: 'english1928', leaf: 137 }],
     origin: [
       {
-        text: 'This prayer was authorized for use in England by 1903, and is in the Prayer Book proposed there in 1928.',
-        credits: [{ work: 'worcester', leaf: 91 }],
+        ai: 'This prayer was authorized for use in England by 1903, and is in the Prayer Book proposed there in 1928.',
+        quotes: [
+          {
+            text: 'The following Collect is authorized by the Upper House of Convocation, and may be used at any time before the Prayer for All Sorts and Conditions of Men.',
+            work: 'worcester',
+            leaf: 91,
+          },
+        ],
       },
     ],
   },
@@ -2638,8 +2848,10 @@ export const PRAYER_NOTES = [
     books: [{ name: 'Canadian 1918', work: 'canadian', leaf: 758 }],
     origin: [
       {
-        text: 'George Thorneloe, a Canadian bishop, adapted this prayer from a missionary service of 1873.',
-        credits: [{ work: 'armitage', leaf: 353 }],
+        quote:
+          'The prayer for the handmaids of the Church, our missionary societies, was adapted by Dr Thorneloe from a Missionary Service authorized by the Bishops of the Ecclesiastical Province of Canada in 1873.',
+        work: 'armitage',
+        leaf: 353,
       },
     ],
   },
@@ -2650,8 +2862,10 @@ export const PRAYER_NOTES = [
     books: [{ name: 'Canadian 1918', work: 'canadian', leaf: 117 }],
     origin: [
       {
-        text: 'John Dowden, Bishop of Edinburgh, wrote this prayer for the Scottish Prayer Book.',
-        credits: [{ work: 'armitage', leaf: 238 }],
+        quote:
+          'The prayer for Missionaries, in what for the need of a better term we call Foreign Missions, is from the Scottish Prayer Book, with the omission of the words “our Saviour” in the address. It was written by Bishop Dowden',
+        work: 'armitage',
+        leaf: 238,
       },
     ],
   },
@@ -2665,8 +2879,9 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer comes from “Prayers New and Old,” edited by Clement Welsh.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The Forward Movement publication, Prayers New and Old (edited by Clement W. Welsh), contributed this new prayer.',
+        work: 'hatchett',
       },
     ],
   },
@@ -2678,8 +2893,10 @@ export const PRAYER_NOTES = [
     books: [{ name: 'Canadian 1918', work: 'canadian', leaf: 83 }],
     origin: [
       {
-        text: 'This prayer was adapted from a manual used in the Diocese of Fredericton, in New Brunswick.',
-        credits: [{ work: 'armitage', leaf: 201 }],
+        quote:
+          'The original was taken from a Manual in use in the Diocese of Fredericton, but it was amended in several particulars by the Committee.',
+        work: 'armitage',
+        leaf: 201,
       },
     ],
   },
@@ -2690,8 +2907,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979book' }],
     origin: [
       {
-        text: 'This prayer is modeled on one “For Industry” in the Canadian Prayer Book.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer is modeled on one “For Industry” in the Canadian Prayer Book.',
+        quotes: [
+          {
+            text: 'The second collect, “For commerce and industry,” is modeled after the occasional prayer “For Industry” in the Canadian Prayer Book.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -2705,8 +2927,14 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This is nearly the same as a prayer for hospitals that John Dowden, Bishop of Edinburgh, wrote for the Scottish Prayer Book.',
-        credits: [{ work: 'armitage', leaf: 249 }],
+        ai: 'This is nearly the same as a prayer for hospitals that John Dowden, Bishop of Edinburgh, wrote for the Scottish Prayer Book.',
+        quotes: [
+          {
+            text: 'There follows a prayer for Hospitals, which, with the change of a single line, is the same as the one in the Scottish Prayer Book, written by Bishop Dowden.',
+            work: 'armitage',
+            leaf: 249,
+          },
+        ],
       },
     ],
   },
@@ -2717,8 +2945,10 @@ export const PRAYER_NOTES = [
     books: [{ name: 'Canadian 1918', work: 'canadian', leaf: 126 }],
     origin: [
       {
-        text: 'John Dowden, Bishop of Edinburgh, wrote this prayer for the Scottish Prayer Book.',
-        credits: [{ work: 'armitage', leaf: 249 }],
+        quote:
+          'The prayer for the recovery of a sick person was written by Bishop Dowden, is taken from the Scottish Prayer Book',
+        work: 'armitage',
+        leaf: 249,
       },
     ],
   },
@@ -2732,8 +2962,13 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer entered the American Prayer Book in 1928. It is based in part on a prayer in the English marriage service.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer entered the American Prayer Book in 1928. It is based in part on a prayer in the English marriage service.',
+        quotes: [
+          {
+            text: 'The second prayer is a slightly revised form of one which was first used in the 1928 Book. It was based in part on a prayer in the English Books which the 1789 American Book had omitted.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -2743,8 +2978,19 @@ export const PRAYER_NOTES = [
     opens: ['gracious god and most merciful'],
     origin: [
       {
-        text: 'This prayer is printed at the front of an English Bible of 1575. No one knows for certain who wrote it. Some have named Theodore Beza, the leader of the church in Geneva after Calvin.',
-        credits: [{ work: 'julian', leaf: 1539 }],
+        ai: 'This prayer is printed at the front of an English Bible of 1575. No one knows for certain who wrote it. Some have named Theodore Beza, the leader of the church in Geneva after Calvin.',
+        quotes: [
+          {
+            text: 'The lines are printed on the page facing the Titlepage of an Edition of the Bible pub. by C. Barker, in London, in 1575',
+            work: 'julian',
+            leaf: 1539,
+          },
+          {
+            text: 'We have seen these lines, including the prayer, attributed to Beza. … Not having any reliable evidence either for Beza or for any other writer, we must therefore give these lines and the prayer as Anon.',
+            work: 'julian',
+            leaf: 1539,
+          },
+        ],
       },
     ],
     texts: [
@@ -2762,8 +3008,10 @@ export const PRAYER_NOTES = [
     opens: ['o god the light of', 'o god who art the light'],
     origin: [
       {
-        text: 'This prayer comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
-        credits: [{ work: 'chain', leaf: 71 }],
+        ai: 'This prayer comes from the Gelasian Sacramentary, an old Roman book of prayers for the Mass that survives in a copy made about 750.',
+        quotes: [
+          { text: 'Gelasian Sacramentary, A.D. 494.', work: 'chain', leaf: 71 },
+        ],
       },
     ],
     texts: [
@@ -2781,7 +3029,7 @@ export const PRAYER_NOTES = [
     opens: ['our god in whom we'],
     origin: [
       {
-        text: 'This comes from “The Imitation of Christ,” a book of devotion by Thomas à Kempis, a monk who died in 1471.',
+        ai: 'This comes from “The Imitation of Christ,” a book of devotion by Thomas à Kempis, a monk who died in 1471.',
         credits: [{ work: 'kempis' }],
       },
     ],
@@ -2801,8 +3049,14 @@ export const PRAYER_NOTES = [
     books: [{ name: 'Canadian 1918', work: 'canadian', leaf: 129 }],
     origin: [
       {
-        text: 'W. B. Parrott, a Canadian priest, proposed this prayer for the Prayer Book of his church.',
-        credits: [{ work: 'armitage', leaf: 255 }],
+        ai: 'W. B. Parrott, a Canadian priest, proposed this prayer for the Prayer Book of his church.',
+        quotes: [
+          {
+            text: 'The Rev. W. B. Parrott, on the floor of General Synod, suggested the following prayer, and offered a resolution for its approval',
+            work: 'armitage',
+            leaf: 255,
+          },
+        ],
       },
     ],
   },
@@ -2812,7 +3066,7 @@ export const PRAYER_NOTES = [
     opens: ['teach me to seek you', 'teach me to seek thee'],
     origin: [
       {
-        text: 'This comes from the prayers of Saint Anselm, Archbishop of Canterbury, who died in 1109.',
+        ai: 'This comes from the prayers of Saint Anselm, Archbishop of Canterbury, who died in 1109.',
         credits: [{ work: 'anselm' }],
       },
     ],
@@ -2831,7 +3085,7 @@ export const PRAYER_NOTES = [
     opens: ['o god of your goodness', 'o god of thy goodness'],
     origin: [
       {
-        text: 'This comes from “Revelations of Divine Love” by Julian of Norwich, an English woman who wrote down her visions of Christ in the late fourteenth century.',
+        ai: 'This comes from “Revelations of Divine Love” by Julian of Norwich, an English woman who wrote down her visions of Christ in the late fourteenth century.',
         credits: [{ work: 'norwich' }],
       },
     ],
@@ -2850,7 +3104,7 @@ export const PRAYER_NOTES = [
     opens: ['i am no longer my'],
     origin: [
       {
-        text: 'This comes from the service in which John Wesley’s Methodists renewed their promises to God. He printed it in 1784.',
+        ai: 'This comes from the service in which John Wesley’s Methodists renewed their promises to God. He printed it in 1784.',
         credits: [{ work: 'wesley' }],
       },
     ],
@@ -2875,8 +3129,14 @@ export const PRAYER_NOTES = [
     opens: ['give me o lord a'],
     origin: [
       {
-        text: 'This prayer is said to be by Saint Thomas Aquinas, a theologian who died in 1274.',
-        credits: [{ work: 'tileston', leaf: 65 }],
+        ai: 'This prayer is said to be by Saint Thomas Aquinas, a theologian who died in 1274.',
+        quotes: [
+          {
+            text: 'St. Thomas Aquinas (1225–1274).',
+            work: 'tileston',
+            leaf: 65,
+          },
+        ],
       },
     ],
     texts: [
@@ -2894,8 +3154,14 @@ export const PRAYER_NOTES = [
     opens: ['soul of christ sanctify me'],
     origin: [
       {
-        text: 'This medieval prayer is known by its first Latin words, “Anima Christi” (“Soul of Christ”). It is at least as old as the fourteenth century. No one knows who wrote it.',
-        credits: [{ work: 'andrewes', leaf: 390 }],
+        ai: 'This medieval prayer is known by its first Latin words, “Anima Christi” (“Soul of Christ”). It is at least as old as the fourteenth century. No one knows who wrote it.',
+        quotes: [
+          {
+            text: 'The Anima Christi is at least of the xivth century. Harl. MS. 1260 f. 158, of about 1370, and later books note that an indulgence was attached to the saying of it at the Elevation, by John XXII who died in 1334.',
+            work: 'andrewes',
+            leaf: 390,
+          },
+        ],
       },
     ],
     texts: [
@@ -2917,8 +3183,9 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979book' }],
     origin: [
       {
-        text: 'This form of the prayer comes from an order of worship of 1968, by several American churches that hoped to unite.',
-        credits: [{ work: 'hatchett' }],
+        quote:
+          'The contemporary adaptation was made for An Order of Worship prepared and recommended for experimental use by the commission on worship and the executive committee of the Consultation on Church Union (1968).',
+        work: 'hatchett',
       },
     ],
   },
@@ -2929,8 +3196,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979book' }],
     origin: [
       {
-        text: 'This prayer comes from the Communion services of the Eastern church that are named after Saint Basil and Saint John Chrysostom. The priest says it after the people’s prayers.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer comes from the Communion services of the Eastern church that are named after Saint Basil and Saint John Chrysostom. The priest says it after the people’s prayers.',
+        quotes: [
+          {
+            text: 'The fifth collect is the prayer of the celebrant associated with the litany form of the prayers of the people in the Eastern Orthodox liturgies of Saint Basil and Saint John Chrysostom.',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -2940,7 +3212,7 @@ export const PRAYER_NOTES = [
     opens: ['dear jesus i believe that'],
     origin: [
       {
-        text: 'This is based on a prayer by Alphonsus Liguori, an Italian bishop of the eighteenth century. It is for those who wish to receive Communion but cannot.',
+        ai: 'This is based on a prayer by Alphonsus Liguori, an Italian bishop of the eighteenth century. It is for those who wish to receive Communion but cannot.',
         credits: [{ work: 'liguori' }],
       },
     ],
@@ -2965,7 +3237,7 @@ export const PRAYER_NOTES = [
     opens: ['finished and perfected is the'],
     origin: [
       {
-        text: 'This comes from the Communion service of the Greek church that is named after Saint Basil. Bishop Lancelot Andrewes, who died in 1626, copied it into his private prayers.',
+        ai: 'This comes from the Communion service of the Greek church that is named after Saint Basil. Bishop Lancelot Andrewes, who died in 1626, copied it into his private prayers.',
         credits: [{ work: 'andrewes' }],
       },
     ],
@@ -2984,7 +3256,7 @@ export const PRAYER_NOTES = [
     opens: ['thou who with thine own'],
     origin: [
       {
-        text: 'This comes from the private prayers of Bishop Lancelot Andrewes, who died in 1626.',
+        ai: 'This comes from the private prayers of Bishop Lancelot Andrewes, who died in 1626.',
         credits: [{ work: 'andrewes' }],
       },
     ],
@@ -3015,7 +3287,7 @@ export const PRAYER_NOTES = [
     opens: ['lord jesus be mindful of', 'o jesus be mindful of'],
     origin: [
       {
-        text: 'This comes from a book of devotion by Miles Coverdale, who made the first complete printed Bible in English (1535).',
+        ai: 'This comes from a book of devotion by Miles Coverdale, who made the first complete printed Bible in English (1535).',
         credits: [{ work: 'coverdale' }],
       },
     ],
@@ -3038,8 +3310,13 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'This prayer comes from the Scottish Prayer Book of 1929.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This prayer comes from the Scottish Prayer Book of 1929.',
+        quotes: [
+          {
+            text: 'The seventh prayer (mid-page 489), new to this revision, was included in the Scottish Book of 1929 as one of a series of “Collects which may be said after the Collect of the Day, or before the Blessing.”',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
     phrases: [
@@ -3074,8 +3351,14 @@ export const PRAYER_NOTES = [
     ],
     origin: [
       {
-        text: 'The opening is based on a prayer for the dead in the services of medieval England.',
-        credits: [{ work: 'daniel', leaf: 428 }],
+        ai: 'The opening is based on a prayer for the dead in the services of medieval England.',
+        quotes: [
+          {
+            text: 'The opening of this prayer is based upon a prayer for the departed in the Sarum office, beginning, “O God, with whom do live the spirits of the dead, and in whom the souls of the elect, after they have laid down the burden of the flesh, rejoice in full felicity,” &c.',
+            work: 'daniel',
+            leaf: 428,
+          },
+        ],
       },
     ],
     phrases: [
@@ -3106,8 +3389,13 @@ export const PRAYER_NOTES = [
     books: [{ name: '1979', work: 'bcp1979book' }],
     origin: [
       {
-        text: 'This is a revision of a collect that ended the people’s prayers in an Indian Communion service of 1960.',
-        credits: [{ work: 'hatchett' }],
+        ai: 'This is a revision of a collect that ended the people’s prayers in an Indian Communion service of 1960.',
+        quotes: [
+          {
+            text: 'The seventh collect is a revised form of a collect printed after the prayers of the people in the Indian Liturgy (1960) and in the liturgy for Africa (1964).',
+            work: 'hatchett',
+          },
+        ],
       },
     ],
   },
@@ -3118,8 +3406,10 @@ export const PRAYER_NOTES = [
     books: [{ name: 'Canadian 1918', work: 'canadian', leaf: 802 }],
     origin: [
       {
-        text: 'This is a shortened form of a thanksgiving from “Family Prayer” by A. F. Thornhill, of Liverpool.',
-        credits: [{ work: 'armitage', leaf: 432 }],
+        quote:
+          'The Thanksgiving is from Family Prayer, by the Rev. A. F. Thornhill of Liverpool. It has been somewhat shortened, as for instance by the deletion of the words “or in art” in the expression “for all that is beautiful in creation, or in art, or in the lives of men.”',
+        work: 'armitage',
+        leaf: 432,
       },
     ],
   },

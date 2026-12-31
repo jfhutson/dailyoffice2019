@@ -12,8 +12,14 @@ export const LITANY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'Thomas Cranmer made this in 1544, as the first service in English that was authorized for public use. He worked from the Latin litany that was used in Lent and in processions, from the litany that Martin Luther published in 1529, and from prayers of the Greek church.',
-        credits: [{ work: 'procter', leaf: 440 }],
+        ai: 'Thomas Cranmer made this in 1544, as the first service in English that was authorized for public use. He worked from the Latin litany that was used in Lent and in processions, from the litany that Martin Luther published in 1529, and from prayers of the Greek church.',
+        quotes: [
+          {
+            text: 'he had before him not merely the current Latin Litany as used through Lent or on the Rogation Days with the different form prescribed for the dying, but also the form of Litany put out by Luther in 1529 … There are also signs that he turned to Eastern sources and used the Deacon’s Litany in the Liturgy of S. Chrysostom.',
+            work: 'procter',
+            leaf: 440,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 419, label: 'Latin and Greek text' },
@@ -433,8 +439,14 @@ export const LITANY_NOTES = [
     books: [{ name: '1662', work: 'bcp1662' }],
     origin: [
       {
-        text: 'This part of the Litany was once a special prayer for times of war.',
-        credits: [{ work: 'procter', leaf: 445 }],
+        ai: 'This part of the Litany was once a special prayer for times of war.',
+        quotes: [
+          {
+            text: 'This new section is one which was a special intercession in time of war.',
+            work: 'procter',
+            leaf: 445,
+          },
+        ],
       },
     ],
     original: { work: 'brightman1', leaf: 427, label: 'Latin text' },

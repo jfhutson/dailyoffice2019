@@ -1,8 +1,10 @@
 <!--
   The works that have a Scripture reference: "SPCK, 1839; Shepherd, p. 91".
+  A reference that no work has was chosen by AI, and is marked so.
 -->
 <template>
-  <span class="note-credits"
+  <span v-if="!credits.length">AI-generated</span>
+  <span v-else class="note-credits"
     ><template
       v-for="({ work, place, leaf, url }, index) in credits"
       :key="index"
