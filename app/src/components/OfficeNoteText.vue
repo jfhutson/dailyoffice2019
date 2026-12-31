@@ -4,8 +4,10 @@
   numbers in the text.
 -->
 <template>
-  <div v-if="!untitled" class="note-title">{{ note.title }}</div>
-  <OfficeNoteSource :note="note" />
+  <template v-if="!headless">
+    <div class="note-title">{{ note.title }}</div>
+    <OfficeNoteSource :note="note" />
+  </template>
   <div v-for="quote in note.quotes" :key="quote.text" class="note-quote">
     “{{ quote.text }}”
     <OfficeNoteWork :work="quote.work" :leaf="quote.leaf" />
@@ -50,8 +52,8 @@ import { unitUrl } from '@/helpers/commentaryNotes';
 const props = defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
-  // When the title stands elsewhere
-  untitled: { type: Boolean, default: false },
+  // When the title and the source stand elsewhere
+  headless: { type: Boolean, default: false },
 });
 defineEmits(['resize']);
 

@@ -16,6 +16,7 @@ import { createStore } from 'vuex';
 import Collect from '@/components/Collect.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import OfficeNoteReferences from '@/components/OfficeNoteReferences.vue';
+import OfficeNote from '@/components/OfficeNote.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
 import OfficePhraseNote from '@/components/OfficePhraseNote.vue';
@@ -830,6 +831,59 @@ describe('notes in the office', () => {
     store.state.settings = { bible_translation: 'esv' };
     await nextTick();
     expect(link.attributes('href')).toMatch(/^https:\/\/www\.esv\.org\/Psalm/);
+  });
+
+  it('folds the commentary in the margin under its own label', async () => {
+    const width = vi
+      .spyOn(document.documentElement, 'clientWidth', 'get')
+      .mockReturnValue(1200);
+    try {
+      wrapper = mountOffice({
+        modules: [
+          module(
+            'Confession',
+            line('Almighty and most merciful Father,'),
+            line('we have erred and strayed from your ways like lost sheep.')
+          ),
+        ],
+        commentary: true,
+      });
+      await flushPromises();
+      const note = wrapper.get('aside');
+      const fold = note.get('details');
+      expect(fold.get('summary').text()).toBe('Commentary');
+      expect(fold.element.open).toBe(false);
+      // The title and the source show without opening it, and only once.
+      expect(note.get('.office-note__title').element.closest('details')).toBe(
+        null
+      );
+      expect(note.findAll('.note-source')).toHaveLength(1);
+      expect(fold.find('.note-source').exists()).toBe(false);
+      expect(fold.text()).toContain('Wheatly, Of the Confession');
+    } finally {
+      width.mockRestore();
+    }
+  });
+
+  it('gives no commentary label to a note without commentary', async () => {
+    const width = vi
+      .spyOn(document.documentElement, 'clientWidth', 'get')
+      .mockReturnValue(1200);
+    try {
+      const note = {
+        id: 'note-x',
+        title: 'A prayer',
+        phrases: [],
+        units: ['US1928.x'],
+      };
+      wrapper = mount(OfficeNote, { props: { note } });
+      await flushPromises();
+      expect(wrapper.get('aside').text()).toContain('A prayer');
+      expect(wrapper.text()).toContain('Lex Orandi');
+      expect(wrapper.text()).not.toContain('Commentary');
+    } finally {
+      width.mockRestore();
+    }
   });
 
   it('shows none in the book view, or when they are off', async () => {
