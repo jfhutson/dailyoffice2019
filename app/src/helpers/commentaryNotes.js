@@ -36,7 +36,7 @@ export function loadCommentaryNotes() {
         ...collects.LATER_COLLECT_NOTES,
         ...litany.LITANY_NOTES,
         ...prayers.PRAYER_NOTES,
-      ].map((note) => ({ ...note, more: MORE_REFERENCES[note.id] }));
+      ].map((note) => ({ ...note, more: MORE_REFERENCES[note.id] || [] }));
     })
     .catch(() => {
       loading = null;
@@ -130,10 +130,10 @@ function endOf(words, content, from) {
 
 /**
  * The notes on phrases in a module, given its notes on whole texts:
- * { index of a line: [{ id, number, label, work, credit, words, verses, at }] },
- * where `at` is the place in the line after which the number goes and `credit`
- * the work that has the references. The ids are for one
- * showing of the text; `prefix` tells the showings on a page apart.
+ * { index of a line: [{ id, number, label, work, words, references, at }] },
+ * where `at` is the place in the line after which the number goes and
+ * `references` are as in referencesOf. The ids are for one showing of the text;
+ * `prefix` tells the showings on a page apart.
  */
 export function phrasesOf(lines, notes, prefix = '') {
   const starts = Object.keys(notes).map(Number);
@@ -158,27 +158,30 @@ export function phrasesOf(lines, notes, prefix = '') {
     const beginning = { index: start, at: 0 };
     let place = beginning;
     let placed = [];
-    parts.forEach(([words, verses, where]) => {
+    parts.forEach(([words, , where], part) => {
       let next = where ? search(where, place) : null;
       if (adapted) {
         next ||= where ? search(where, beginning) : null;
         if (!next) return;
       }
       place = next || place;
-      placed.push({ ...place, words, verses });
+      placed.push({
+        ...place,
+        words,
+        references: referencesOf(note, text, part),
+      });
     });
     if (adapted) {
       placed = placed.sort((a, b) => a.index - b.index || a.at - b.at);
     }
-    placed.forEach(({ index, at, words, verses }, position) => {
+    placed.forEach(({ index, at, words, references }, position) => {
       (found[index] ||= []).push({
         id: `${prefix}note-${note.id}-${position + 1}`,
         number: position + 1,
         label,
         work,
-        credit: referencesFrom(text),
         words,
-        verses,
+        references,
         at,
       });
     });
@@ -195,3 +198,80 @@ export const hasPhrases = ({ parts }) => parts.some(([, , where]) => where);
  */
 export const referencesFrom = ({ label, work, references }) =>
   references || (label === '1662 text' ? 'references' : work);
+
+/** A list of references, each with the name of its book: ["2 Cor 1:3", …] */
+const inFull = (verses) => {
+  let book = '';
+  return verses.split('; ').map((text) => {
+    const [, name, place] = /^((?:[123] )?[A-Z][A-Za-z ]* )?(.*)$/.exec(text);
+    book = name || book;
+    return `${book}${place}`;
+  });
+};
+
+/** The other way about: a list that names each book once. */
+const inBrief = (references) =>
+  references
+    .map((text, index) => {
+      const book = text.match(/^.*[a-z] /)[0];
+      return references[index - 1]?.match(/^.*[a-z] /)[0] === book
+        ? text.slice(book.length)
+        : text;
+    })
+    .join('; ');
+
+/** The credits of an entry in commentaryReferences.js, with links to Lex Orandi */
+const creditsOf = ({ credits, unit }) =>
+  credits.map((credit) =>
+    credit.work === 'lexorandi' ? { ...credit, url: unitUrl(unit) } : credit
+  );
+
+/**
+ * The references for a part of a note's text, by the works that have them:
+ * [{ verses, credits: [{ work, place, leaf, url }] }]. A passage that more than
+ * one work names is there once, with all of them.
+ */
+export function referencesOf(note, text, part) {
+  const [, verses] = text.parts[part];
+  const passages = new Map();
+  const add = (list, credits) =>
+    inFull(list).forEach((passage) => {
+      const all = passages.get(passage) || [];
+      const isNew = ({ work }) => !all.some((credit) => credit.work === work);
+      passages.set(passage, [...all, ...credits.filter(isNew)]);
+    });
+  if (verses) add(verses, [{ work: referencesFrom(text) }]);
+  if (text === mainText(note)) {
+    note.more
+      ?.filter(({ phrase }) => phrase === part + 1)
+      .forEach((entry) => add(entry.verses, creditsOf(entry)));
+  }
+  const groups = new Map();
+  passages.forEach((credits, passage) => {
+    const key = JSON.stringify(credits);
+    if (!groups.has(key)) groups.set(key, { passages: [], credits });
+    groups.get(key).passages.push(passage);
+  });
+  return [...groups.values()].map(({ passages: list, credits }) => ({
+    verses: inBrief(list),
+    credits,
+  }));
+}
+
+/** The references for phrases that none of a note's texts has a part for. */
+export const otherReferencesOf = ({ more = [] }) =>
+  more
+    .filter(({ phrase }) => !phrase)
+    .map((entry) => ({
+      words: entry.words,
+      references: [{ verses: entry.verses, credits: creditsOf(entry) }],
+    }));
+
+/** The text whose parts commentaryReferences.js counts. */
+const mainText = ({ texts }) =>
+  texts.find(hasPhrases) ||
+  texts.find(({ parts }) => parts.some(([, verses]) => verses));
+
+/** The page of a prayer on Lex Orandi, named as "US1928.collect-advent-1" */
+export const unitUrl = (unit) =>
+  `https://lexorandi.net/scripture/${unit.split('.')[0]}?unit=${unit}`;

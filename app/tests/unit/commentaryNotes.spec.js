@@ -26,6 +26,7 @@ import {
   loadCommentaryNotes,
   notesForModules,
   phrasesOf,
+  referencesOf,
 } from '@/helpers/commentaryNotes';
 import { displayState } from '@/helpers/displayPreferences';
 import { noteOffsets, noteWidth } from '@/helpers/noteMargin';
@@ -299,57 +300,113 @@ describe('commentary notes', () => {
     ];
     const [notes] = notesForModules([module('Collect', ...lines)]);
     const [phrase] = Object.values(phrasesOf(lines, notes)).flat();
-    expect(phrase.credit).toBe('references');
     const wrapper = mount(OfficePhraseNote, {
       props: { phrase, open: true },
       global: { plugins: [createStore({ state: { settings: {} } })] },
     });
-    const credit = wrapper.find('.note-work a');
+    const credit = wrapper.find('.note-credits a');
     expect(credit.text()).toBe('SPCK, 1839');
     expect(credit.attributes('title')).toContain('marginal references');
     expect(credit.attributes('href')).toBe(WORKS.references.url);
   });
 
-  it('gives more references, each with the commentary that has it', () => {
+  it('gives more references, each with the work that has it', () => {
     const byId = new Map(commentaryNotes.value.map((note) => [note.id, note]));
     for (const [id, more] of Object.entries(MORE_REFERENCES)) {
-      expect(byId.get(id)?.more, id).toBe(more);
-      for (const { words, verses, credits, unit } of more) {
-        expect(words, id).toMatch(/^\S.*[^\s,;:.]$/);
+      const note = byId.get(id);
+      expect(note?.more, id).toBe(more);
+      for (const { phrase, words, verses, credits, unit } of more) {
+        if (words) expect(words, id).toMatch(/^\S.*[^\s,;:.]$/);
+        // A number that no text has would hide the references
+        if (phrase) {
+          const shown = note.texts.flatMap((text) =>
+            text.parts.flatMap((_, part) => referencesOf(note, text, part))
+          );
+          const works = shown.flatMap((group) => group.credits);
+          for (const { work } of credits) {
+            expect(works, id).toContainEqual(expect.objectContaining({ work }));
+          }
+        }
         expect(credits.length, id).toBeGreaterThan(0);
         for (const { work, place } of credits) {
           expect(WORKS[work]?.short, id).toBeDefined();
           expect(place, id).toBeTruthy();
           // Only the marked Prayer Book's own come from elsewhere
           expect(!unit, id).toBe(work === 'references');
+          if (work === 'lexorandi') expect(place).toContain('AI-generated');
         }
         for (const { text, citation } of splitReferences(verses)) {
           // The sites with the passages lack the Apocrypha
-          if (!/^(Tob|Wisd) /.test(text)) expect(citation, text).toBeTruthy();
-        }
-        // None that the note already has in its texts
-        const known = byId
-          .get(id)
-          .texts.flatMap(({ parts }) => parts.map(([, list]) => list || ''))
-          .flatMap((list) => splitReferences(list))
-          .map(({ citation }) => citation);
-        for (const { citation } of splitReferences(verses)) {
-          if (citation) expect(known, id).not.toContain(citation);
+          if (!/^(Tob|Wisd|Prayer) |^1:/.test(text)) {
+            expect(citation, text).toBeTruthy();
+          }
         }
       }
     }
   });
 
-  it('links more references to their page and to Lex Orandi', () => {
-    const note = commentaryNotes.value.find(({ id }) => id === 'suffrages');
+  it('keeps every reference of a part, each passage once', () => {
+    const passages = (verses) =>
+      splitReferences(verses).map(({ text, citation }) => citation || text);
+    for (const note of commentaryNotes.value) {
+      for (const text of note.texts) {
+        text.parts.forEach(([, verses], part) => {
+          const shown = referencesOf(note, text, part).flatMap((group) =>
+            passages(group.verses)
+          );
+          expect(new Set(shown).size, note.id).toBe(shown.length);
+          if (!verses) return;
+          expect(shown, note.id).toEqual(
+            expect.arrayContaining(passages(verses))
+          );
+        });
+      }
+    }
+  });
+
+  it('credits a passage that two works name to both', () => {
+    const text = {
+      label: '1662 text',
+      work: 'bcp1662',
+      parts: [['words', 'Ps 4:1; 51:15; Rom 13:12', ['words']]],
+    };
+    const unit = 'US1928.a-prayer';
+    const lexorandi = { work: 'lexorandi', place: 'AI-generated' };
+    const shepherd = { work: 'shepherd', place: 'p. 1' };
+    const more = [
+      { phrase: 1, verses: 'Ps 51:15; Eph 6:13', credits: [shepherd], unit },
+      { phrase: 1, verses: 'Luke 1:75', credits: [lexorandi], unit },
+    ];
+    expect(referencesOf({ texts: [text], more }, text, 0)).toEqual([
+      { verses: 'Ps 4:1; Rom 13:12', credits: [{ work: 'references' }] },
+      { verses: 'Ps 51:15', credits: [{ work: 'references' }, shepherd] },
+      { verses: 'Eph 6:13', credits: [shepherd] },
+      {
+        verses: 'Luke 1:75',
+        credits: [
+          {
+            ...lexorandi,
+            url: 'https://lexorandi.net/scripture/US1928?unit=US1928.a-prayer',
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('marks the references of Lex Orandi itself as AI-generated', () => {
+    const note = commentaryNotes.value.find(
+      ({ id }) => id === 'prayer-33-for-our-enemies'
+    );
     const wrapper = mount(OfficeNoteText, {
       props: { note },
       global: { plugins: [createStore({ state: { settings: {} } })] },
     });
-    expect(wrapper.text()).toContain('(Hatchett, p. 124)');
-    const urls = wrapper.findAll('a').map((link) => link.attributes('href'));
-    expect(urls).toContain(
-      'https://lexorandi.net/scripture/US1928?unit=US1928.ep-suffrages'
+    expect(wrapper.text()).toContain(
+      'Matt 5:44 (Lex Orandi, AI-generated, editor’s judgment)'
+    );
+    expect(wrapper.text()).not.toContain('More Scripture references');
+    expect(wrapper.find('.note-credits a').attributes('href')).toMatch(
+      /^https:\/\/lexorandi\.net\/scripture\/US1979\?unit=US1979\./
     );
   });
 

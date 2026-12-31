@@ -37,21 +37,18 @@
           ' '
         }}</span
       >
-      <OfficeNoteVerses
-        v-if="phrase.verses"
+      <OfficeNoteReferences
+        v-if="phrase.references.length"
         class="phrase-note__verses"
-        :references="phrase.verses"
+        :references="phrase.references"
       />
-      <template v-if="phrase.verses">
-        {{ ' ' }}<OfficeNoteWork :work="phrase.credit" short />
-      </template>
     </div>
   </div>
 </template>
 
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue';
-import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
+import OfficeNoteReferences from '@/components/OfficeNoteReferences.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 
