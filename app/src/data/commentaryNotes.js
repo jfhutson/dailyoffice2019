@@ -3129,16 +3129,34 @@ export const COMMENTARY_NOTES = [
     opens: ['lord god whose son our savior jesus christ'],
     texts: [
       {
+        label: 'Bright’s text',
+        work: 'bright',
+        leaf: 256,
+        parts: [
+          [
+            'Sunday Evening. O Lord, Who by triumphing over the powers of darkness, didst prepare our place in the New Jerusalem; grant us, who have this day given thanks for Thy Resurrection, to praise Thee in that City whereof Thou art the Light; where with the Father, &c.',
+          ],
+        ],
+      },
+      {
         label: '1979 text',
         work: 'bcp1979evening',
         parts: [
           [
             'Lord God, whose Son our Savior Jesus Christ triumphed over the powers of death and prepared for us our place in the new Jerusalem: Grant that we, who have this day given thanks for his resurrection, may praise you in that City of which he is the light, and where he lives and reigns for ever and ever. Amen.',
-            '',
+            'Rev 21',
           ],
         ],
+        references: 'hatchett',
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This collect, new to this revision, is based on Revelation 21. It stresses two themes associated with the Lord’s Day. Sunday is the day of the resurrection, and it is the foretaste or pledge of the eschaton. This is a revised version of one of the original prayers of William Bright printed in the appendix to his Ancient Collects, page 234.',
+      },
+    ],
+    from: 'Bright’s Ancient Collects',
   },
   {
     id: 'evening-peace',
@@ -3202,6 +3220,10 @@ export const COMMENTARY_NOTES = [
         leaf: 430,
         text: 'The Second Collect, for Peace, is from the old Roman storehouse, and occurs in the Gelasian Sacramentary.',
       },
+      {
+        work: 'hatchett',
+        text: 'In the Gelasian (no. 1472) and Gregorian (no. 1343) sacramentaries and the Sarum missal, this is the initial collect of the Mass for peace.',
+      },
     ],
     original: {
       work: 'blunt',
@@ -3248,6 +3270,10 @@ export const COMMENTARY_NOTES = [
         leaf: 430,
         text: 'The Third Collect, for Aid against all Perils, which is also in the Gelasian Sacramentary, is the invariable Collect of Compline in the Sarum Breviary.',
       },
+      {
+        work: 'hatchett',
+        text: 'This collect is included among the prayers for Vespers in the Gelasian sacramentary (no. 1589) and the Gallican Bobbio missal (no. 565), and is also among the prayers for the daily office in the Gregorian sacramentary (no. 936), and in the Sarum office of Compline.',
+      },
     ],
     original: {
       work: 'blunt',
@@ -3279,11 +3305,19 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Lord Jesus Christ, by your death you took away the sting of death: Grant to us your servants so to follow in faith where you have led the way, that we may at length fall asleep peacefully in you and wake up in your likeness; for your tender mercies’ sake. Amen.',
-            '',
+            '1 Cor 15:54-57; John 14:6; 1 Cor 15:17-19; 1 Thess 4:14-15; Rom 6:5',
           ],
         ],
+        references: 'hatchett',
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The 1892 Book adapted this prayer from The Priest’s Prayer Book as one of the three additional prayers printed at the end of the burial rite. … Scriptural allusions include: 1 Cor. 15:54–57; Jn. 14:6; 1 Cor. 15:17–19; 1 Thess. 4:14–15; and Rom. 6:5.',
+      },
+    ],
+    from: 'The Priest’s Prayer Book',
   },
   {
     id: 'evening-saturdays',
@@ -3301,6 +3335,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The present edition takes this prayer from A Chain of Prayer Across the Ages which adapted it from the Sarum breviary. This collect is particularly appropriate for the eve of Sunday, the day of light and the foretaste of the eschaton.',
+      },
+    ],
+    from: 'the Sarum Breviary',
   },
   {
     id: 'evening-protection',
@@ -3328,6 +3369,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The Rev. Dr. William Reed Huntington included this prayer in his work Materia Ritualis. It first appeared in the 1928 Book, although it was proposed for the 1892 revision. It is a cento of phrases from William Bright’s translations, Ancient Collects (pp. 10–11). The preamble is taken from the Mozarabic breviary and the conclusion of the petition is from the Gelasian sacramentary (no. 1594).',
+      },
+    ],
   },
   {
     id: 'evening-presence',
@@ -3340,11 +3387,19 @@ export const COMMENTARY_NOTES = [
         parts: [
           [
             'Lord Jesus, stay with us, for evening is at hand and the day is past; be our companion in the way, kindle our hearts, and awaken hope, that we may know you as you are revealed in Scripture and the breaking of bread. Grant this for the sake of your love. Amen.',
-            '',
+            'Luke 24:13-35',
           ],
         ],
+        references: 'hatchett',
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'This collect, based upon the story of the appearance to the disciples at Emmaus (Lk. 24:13–35), is from the Roman breviary of Paul VI, where it is appointed for use at Vespers on Monday of Week 4.',
+      },
+    ],
+    from: 'the Roman Breviary',
   },
   {
     id: 'clergy-and-people',
@@ -3492,6 +3547,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The first prayer is from Memorials Upon Several Occasions, a volume published anonymously in 1933. … The author was the editor of the volume, Eric Milner-White.',
+      },
+    ],
   },
   {
     id: 'mission-watch',
@@ -3509,6 +3570,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'Saint Augustine of Hippo is the source for the second prayer which is also the first of the intercessions of Compline',
+      },
+    ],
+    from: 'St. Augustine of Hippo',
   },
   {
     id: 'mission-signs',
@@ -3529,6 +3597,19 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    source: [
+      {
+        work: 'hatchett',
+        text: 'The third prayer is a revised version of one of William Bright’s translations in Ancient Collects (p. 175). The source is the Gelasian sacramentary, in which it is the second of two prayers for those coming into a house (no. 1555).',
+      },
+    ],
+    from: 'the Gelasian Sacramentary',
+    passages: ['gelasian'],
+    translation: {
+      work: 'bright',
+      leaf: 197,
+      text: 'O God, Who makest manifest to us in Thy servants the signs of Thine own Presence, send forth upon us the Spirit of love; that by the coming of our brethren and fellow-servants, Thy bountiful grace may be increased in ourselves.',
+    },
   },
   {
     id: 'general-thanksgiving',
