@@ -1,7 +1,7 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ref } from 'vue';
 import OfficeHeading from '@/components/OfficeHeading.vue';
-import OfficeLines from '@/components/OfficeLines.vue';
 import { appointed1979 } from '@/helpers/eucharistAtMorningPrayerFallback';
 import {
   appointed as appointedHistoric,
@@ -298,7 +298,7 @@ describe('the head of the Readings page', () => {
     });
   });
 
-  it('explains the lesson of the other year, but not in the book', async () => {
+  it('explains the lesson of the other year', async () => {
     const props = {
       lectionary: NAME,
       others: [
@@ -306,14 +306,11 @@ describe('the head of the Readings page', () => {
         { text: 'The Psalms: Proper Psalms', rule: '' },
       ],
     };
-    const head = mount(ReadingsSource, { props: { ...props, tooltips: true } });
+    const head = mount(ReadingsSource, { props });
     expect(head.findAll('button')).toHaveLength(1);
     await head.get('button').trigger('click');
     expect(head.get('[role=tooltip]').text()).toBe('Because');
     head.unmount();
-    const book = mount(ReadingsSource, { props });
-    expect(book.find('button').exists()).toBe(false);
-    expect(book.text()).toContain('The First Lesson: Year Two');
   });
 
   it('names the 2019 lectionary, and the cycle of psalms shown', () => {
@@ -364,14 +361,21 @@ describe('the tooltip', () => {
     heading.unmount();
   });
 
-  it('is only where it is asked for', () => {
-    const modules = [
-      { name: 'First Reading', lines: [{ ...line, line_type: 'heading' }] },
-    ];
-    const buttons = (props) =>
-      mount(OfficeLines, { props: { modules, ...props } }).findAll('h2 button')
-        .length;
-    expect(buttons({ readingSources: true })).toBe(1);
-    expect(buttons({})).toBe(0);
+  it('stands over the book, not in the heading, until the page turns', async () => {
+    const root = ref(document.body.appendChild(document.createElement('div')));
+    const view = ref(0);
+    const heading = mount(OfficeHeading, {
+      props: { line },
+      global: { provide: { bookReader: { root, moved: () => view.value } } },
+    });
+    const tip = () => root.value.querySelector('[role=tooltip]');
+    await heading.get('button').trigger('click');
+    expect(tip().textContent).toBe('From here');
+    expect(heading.get('h2').element.textContent).toBe('The First Lesson');
+    view.value = 1;
+    await flushPromises();
+    expect(tip()).toBe(null);
+    heading.unmount();
+    root.value.remove();
   });
 });

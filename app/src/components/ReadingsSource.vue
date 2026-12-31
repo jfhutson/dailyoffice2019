@@ -8,7 +8,7 @@
       class="readings-lectionary__other"
     >
       <ReadingSource
-        v-if="tooltips && other.rule"
+        v-if="other.rule"
         :title="other.text"
         :source="other.rule"
       />
@@ -25,10 +25,8 @@ import ReadingSource from '@/components/ReadingSource.vue';
 defineProps({
   lectionary: { type: String, default: '' },
   day: { type: String, default: '' },
+  // A reading of another year explains itself, on hover or a tap.
   others: { type: Array, default: () => [] },
-  // Whether a reading of another year explains itself, on hover or a tap. Not
-  // in the book view, where a tap turns the page.
-  tooltips: { type: Boolean, default: false },
 });
 </script>
 
