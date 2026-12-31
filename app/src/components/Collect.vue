@@ -49,7 +49,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import BookPage from '@/components/BookPage.vue';
-import { occasionalPrayerPage } from '@/helpers/bookPages';
+import { libraryPage } from '@/helpers/bookPages';
 import { DynamicStorage } from '@/helpers/storage';
 import { toast } from '@/ui/feedback';
 import { requestSync } from '@/offline';
@@ -95,10 +95,8 @@ function onToggle(value) {
   emit('update:open', value);
 }
 
-// Where an occasional prayer stands in the printed Prayer Book
-const bookPage = computed(() =>
-  occasionalPrayerPage(props.collect.title, props.collect.text)
-);
+// Where it stands in the printed Prayer Book
+const bookPage = computed(() => libraryPage(props.collect));
 
 const checkList = ref(officesFor(props.extraCollects));
 
