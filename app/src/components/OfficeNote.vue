@@ -56,7 +56,6 @@
 import { computed, ref, useId } from 'vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
-import { hasPhrases } from '@/helpers/commentaryNotes';
 import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 
 const props = defineProps({
@@ -64,7 +63,11 @@ const props = defineProps({
   note: { type: Object, required: true },
 });
 
-const folded = computed(() => props.note.texts.some(hasPhrases));
+// Only a note that has commentary; the rest of a note is short without it.
+const folded = computed(() => {
+  const { phrases, quotes, passages } = props.note;
+  return Boolean(phrases && (quotes?.length || passages?.length));
+});
 const id = useId();
 const open = ref(false);
 const { anchor, place, gap } = useNoteMargin();

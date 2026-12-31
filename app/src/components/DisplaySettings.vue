@@ -108,9 +108,11 @@
       <div class="display-row__copy">
         <h3 class="display-row__label">Commentary notes</h3>
         <p class="display-row__hint">
-          Where the texts of the office come from, with a word from old
-          commentaries on the Prayer Book: in the margin on wide screens,
-          otherwise behind a small button. Being tested on Morning Prayer.
+          Quotations on where the words of the office come from, the Scripture
+          behind them (“cf.” marks an echo rather than a quotation, as judged by
+          AI), and comments on each text: in the margin on wide screens,
+          otherwise behind a small button. Words that are not quoted are marked
+          “AI-generated”. Being tested on Morning Prayer.
         </p>
       </div>
       <UiSwitch

@@ -1,54 +1,98 @@
 <!--
-  Scripture references, each list followed by the works that have it, in
-  parentheses: "Rom 13:12 (SPCK, 1839; Shepherd, p. 91)".
+  Scripture references: "Rom 13:12; cf. Is 9:2". After "cf." come all the
+  passages that the text does not quote. A tooltip on each names the works that
+  have it. Where nothing can hover, a button shows them in the list instead:
+  "Rom 13:12 (SPCK, 1839; Shepherd, p. 91); cf. Is 9:2 (SPCK, 1839)".
 -->
 <template>
   <span class="note-references"
-    ><template v-for="({ verses, credits }, index) in references" :key="index"
-      >{{ index ? '; ' : '' }}<OfficeNoteVerses :references="verses" />{{ ' '
-      }}<span class="note-credits"
-        >(<template
-          v-for="({ work, place, leaf, url }, position) in credits"
-          :key="position"
-          >{{ position ? '; ' : ''
-          }}<a
-            :href="url || workUrl(work, leaf)"
-            target="_blank"
-            rel="noopener noreferrer"
-            :class="{ 'note-credits__short': WORKS[work].short }"
-            :title="WORKS[work].name"
-            >{{ WORKS[work].short || WORKS[work].name }}</a
-          >{{ place ? `, ${place}` : '' }}</template
-        >)</span
+    ><template v-for="(item, index) in items" :key="index"
+      >{{ index ? '; ' : ''
+      }}<template v-if="index === firstCompared"
+        ><abbr title="compare">cf.</abbr>{{ ' ' }}</template
+      ><OfficeNoteVerse
+        :text="item.text"
+        :citation="item.citation"
+        :credits="item.credits"
+      /><template v-if="sourcesShown && item.last"
+        >{{ ' ' }}(<OfficeNoteCredits :credits="item.credits" />)</template
       ></template
-    ></span
-  >
+    ><button
+      type="button"
+      class="note-references__sources"
+      :aria-label="sourcesShown ? 'Hide the sources' : 'Show the sources'"
+      :aria-expanded="sourcesShown ? 'true' : 'false'"
+      @click="toggleSources"
+    >
+      <UiIcon name="info" /></button
+  ></span>
 </template>
 
 <script setup>
-import OfficeNoteVerses from '@/components/OfficeNoteVerses.vue';
-import { WORKS, workUrl } from '@/data/commentaryWorks';
+import { computed, nextTick, ref } from 'vue';
+import OfficeNoteCredits from '@/components/OfficeNoteCredits.vue';
+import OfficeNoteVerse from '@/components/OfficeNoteVerse.vue';
+import { listOf } from '@/helpers/commentaryNotes';
 
-defineProps({
-  // From referencesOf in helpers/commentaryNotes.js
+const props = defineProps({
+  // From groupsOf in helpers/commentaryNotes.js
   references: { type: Array, required: true },
 });
+const emit = defineEmits(['resize']);
+
+const items = computed(() => listOf(props.references));
+const firstCompared = computed(() =>
+  items.value.findIndex(({ quoted }) => !quoted)
+);
+
+const sourcesShown = ref(false);
+async function toggleSources() {
+  sourcesShown.value = !sourcesShown.value;
+  await nextTick();
+  emit('resize');
+}
 </script>
 
 <style scoped>
-.note-credits {
-  font-size: var(--text-xs);
-  font-style: normal;
+abbr {
+  font-style: italic;
+  text-decoration: none;
 }
 
-.note-credits a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+/* Only where the tooltips cannot open */
+.note-references__sources {
+  display: none;
+  position: relative;
+  margin-left: 0.5em;
+  color: var(--ink-soft);
+  font-size: 1em;
+  line-height: 1;
+  vertical-align: -0.1em;
 }
 
-/* A short name stays in one piece at the end of a list. */
-.note-credits .note-credits__short {
-  white-space: nowrap;
+/* A larger target around the small icon */
+.note-references__sources::before {
+  content: '';
+  position: absolute;
+  inset: -0.6rem -0.5rem;
+}
+
+.note-references__sources:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--focus-ring);
+}
+
+@media (hover: none) {
+  .note-references__sources {
+    display: inline-block;
+  }
+}
+
+/* Room for a finger between the lines */
+@media (pointer: coarse) {
+  .note-references {
+    line-height: 2.2;
+  }
 }
 </style>
