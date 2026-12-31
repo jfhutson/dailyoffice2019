@@ -1,18 +1,17 @@
 <template>
-  <div class="officeHTML" v-html="content" />
+  <div class="officeHTML" @error.capture="onError" v-html="content" />
 </template>
 
 <script setup>
 import { computed } from 'vue';
-import { displayState } from '@/helpers/displayPreferences';
-import { markDropCap } from '@/helpers/dropCap';
+import { useReadingInitial } from '@/helpers/readingInitial';
 
 const props = defineProps({
+  // A lesson that opens with a painted scene has its name as `initial`
   line: { type: Object, required: true },
 });
 
 // Readings arrive as HTML lines; open each with a drop cap when chosen.
-const content = computed(() =>
-  displayState.dropCaps ? markDropCap(props.line.content) : props.line.content
-);
+const { mark, onError } = useReadingInitial();
+const content = computed(() => mark(props.line.content, props.line.initial));
 </script>

@@ -1,7 +1,8 @@
 """Find where the text stands beside the painted initials, and under them.
 
-Some of the letters that make-prayer-initials.py and make-psalm-initials.py cut
-have a tail or stem that drops below the rest, such as the A of the confession.
+Some of the letters that make-lesson-initials.py, make-prayer-initials.py and
+make-psalm-initials.py cut have a tail or stem that drops below the rest, such as the A of the
+confession.
 Beside the tail the text need not stay clear of the whole picture's width. This
 finds, from the clear parts of each picture, how far it reaches there.
 
@@ -81,7 +82,7 @@ def shape(path):
 if __name__ == "__main__":
     pictures, output = Path(sys.argv[1]), Path(sys.argv[2])
     lines = []
-    for folder in ("prayers", "psalms"):
+    for folder in ("lessons", "prayers", "psalms"):
         shapes = {path.stem: shape(path) for path in sorted((pictures / folder).glob("*.webp"))}
         entries = [f'    "{name}": {json.dumps(found)}' for name, found in shapes.items() if found]
         lines.append(f'  "{folder}": {{\n' + ",\n".join(entries) + "\n  }")

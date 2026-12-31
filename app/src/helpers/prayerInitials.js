@@ -6,6 +6,7 @@
 */
 import initials from '@/data/prayerInitials.json';
 import { displayState } from '@/helpers/displayPreferences';
+import { markLessonInitials } from '@/helpers/lessonInitials';
 
 // Each picture's name in prayerInitials.json, and how its prayer begins in
 // contemporary and traditional English. A prayer in another language, whose
@@ -40,7 +41,7 @@ export function prayerPicture(text) {
 }
 
 /**
- * Name the picture for each prayer that opens among an office module's lines,
+ * Name the picture for each prayer or lesson that opens among an office module's lines,
  * as `initial`. `dropCaps`, the indexes of the lines that open with an
  * initial, comes back without them, so that a prayer has only the one. In the
  * other styles the module comes back as it was.
@@ -58,5 +59,5 @@ export function markPrayerInitials({ lines, dropCaps, ...module }) {
     others.delete(index);
     return { ...line, initial };
   });
-  return { ...module, lines: marked, dropCaps: others };
+  return { ...module, lines: markLessonInitials(marked), dropCaps: others };
 }

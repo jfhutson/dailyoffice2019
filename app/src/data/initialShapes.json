@@ -1,4 +1,21 @@
 {
+  "lessons": {
+    "1-corinthians": {"edge": 14.1},
+    "2-corinthians": {"edge": 13.3},
+    "betrayal": {"edge": 12.6},
+    "ezra": {"edge": 10.3},
+    "grace-appeared": {"steps": [[55.8, 43.8]]},
+    "james": {"edge": 31.8, "steps": [[91.2, 59.0]]},
+    "john": {"edge": 25.5, "steps": [[90.2, 38.6]]},
+    "jude": {"edge": 29.1, "steps": [[92.5, 83.4]]},
+    "nativity": {"edge": 28.5},
+    "romans": {"edge": 21.7},
+    "ruth": {"steps": [[91.7, 87.2]]},
+    "shepherd": {"edge": 17.0},
+    "temple-water": {"steps": [[24.7, 79.7]]},
+    "the-way": {"edge": 13.6},
+    "titus": {"edge": 14.3}
+  },
   "prayers": {
     "confession": {"edge": 32.7, "steps": [[54.0, 40.6], [67.9, 28.5]]},
     "presence": {"edge": 16.2},

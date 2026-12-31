@@ -22,14 +22,23 @@
   picks the openings among them that take a woodcut. The engraved style
   ('black') has no woodcuts: what has no engraving opens with a Lombardic
   capital.
+
+  In color some lessons open with a painted scene (lessonInitials.js), which
+  markDropCap sets before the paragraph as PrayerInitial.vue does a prayer's.
 */
 import { displayState } from '@/helpers/displayPreferences';
+import { initialFolder, textInitial } from '@/helpers/initialPictures';
+import { initialEdge, initialShape } from '@/helpers/initialShapes';
 import { OPENING_MARKS } from '@/helpers/openingMarks';
 import { GLORIA_PATRI, paintedInitial } from '@/helpers/paintedInitials';
 import { paintedLetter } from '@/helpers/paintedLetters';
 
 const PLAIN = ['drop-cap'];
 const WOODCUT = ['drop-cap', 'drop-cap--woodcut'];
+const PICTURED = ['drop-cap--pictured'];
+
+// About how much text stands beside a square picture: five lines on a wide page.
+const BESIDE_PICTURE = 330;
 
 const NUMBER_CLASSES = [
   'versenum',
@@ -94,7 +103,7 @@ function paintFirstLetter(paragraph, markers) {
 function markParagraph(paragraph, { markers, quotes }, classes) {
   paragraph.classList.add(...classes);
   markers.forEach((marker) => marker.classList.add('drop-cap-number'));
-  paintFirstLetter(paragraph, markers);
+  if (classes !== PICTURED) paintFirstLetter(paragraph, markers);
   if (!quotes.length) return;
   const marks = quotes.map((node) => {
     const [mark] = node.data.match(OPENING_MARKS);
@@ -109,27 +118,88 @@ function markParagraph(paragraph, { markers, quotes }, classes) {
 }
 
 /*
-  Mark the first paragraph in `container` that opens with a word, with the
-  `classes` given. Returns whether one was marked. A reading set as poetry
-  comes as a div.poetry of lines, with no paragraphs: the div stands for
-  one.
+  The first paragraph in `container` that opens with a word, and what stands
+  before that word; or null. A reading set as poetry comes as a div.poetry of
+  lines, with no paragraphs: the div stands for one.
 */
-function markOpening(container, classes = ['drop-cap']) {
+function findOpening(container) {
   for (const paragraph of container.querySelectorAll('p, div.poetry')) {
     if (paragraph.closest('h1, h2, h3, h4, h5, h6')) continue;
     if (paragraph.matches('div') && paragraph.querySelector('p')) continue;
     const before = beforeFirstWord(paragraph);
     if (before === null) {
-      if (paragraph.textContent.trim()) return false;
+      if (paragraph.textContent.trim()) return null;
       continue;
     }
-    markParagraph(paragraph, before, classes);
-    return true;
+    return { paragraph, before };
   }
-  return false;
+  return null;
 }
 
-function markSecondaryParagraphs(container) {
+/*
+  Mark that paragraph with the `classes` given. Returns whether there was one.
+*/
+function markOpening(container, classes = ['drop-cap']) {
+  const opening = findOpening(container);
+  if (opening) markParagraph(opening.paragraph, opening.before, classes);
+  return Boolean(opening);
+}
+
+const parse = (html) =>
+  new window.DOMParser().parseFromString(`<body>${html}</body>`, 'text/html');
+
+/**
+ * The letter that a picture before the reading's first paragraph would stand
+ * for, as a capital. Null for a reading that has no place for one.
+ */
+export function openingLetter(html) {
+  if (!html || typeof window === 'undefined' || !window.DOMParser) return null;
+  const { paragraph, before } = findOpening(parse(html).body) || {};
+  if (!paragraph?.matches('p')) return null;
+  before.markers.forEach((marker) => marker.remove());
+  return paragraph.textContent.match(/\p{L}/u)?.[0].toUpperCase() || null;
+}
+
+/*
+  Set a picture before the paragraph whose first letter it stands for, with the
+  same elements as PrayerInitial.vue (book.css).
+*/
+function setPicture({ paragraph, before }, name) {
+  markParagraph(paragraph, before, PICTURED);
+  const doc = paragraph.ownerDocument;
+  const { file, link, about, size, width, height } = textInitial(name);
+  const folder = initialFolder(name);
+  const shape = initialShape(folder, name);
+  const edge = initialEdge(folder, name, { width, height });
+  const anchor = doc.createElement('a');
+  anchor.className =
+    size > 1.4 ? 'prayer-initial prayer-initial--tall' : 'prayer-initial';
+  anchor.setAttribute(
+    'style',
+    `--size: ${size}; --edge: ${edge}${shape ? `; shape-outside: ${shape}` : ''}`
+  );
+  anchor.href = link;
+  anchor.title = about;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener';
+  const image = doc.createElement('img');
+  image.className = 'prayer-initial__picture';
+  image.setAttribute('src', `${import.meta.env.BASE_URL}${file}`);
+  image.setAttribute('width', width);
+  image.setAttribute('height', height);
+  image.alt = about;
+  anchor.append(image);
+  paragraph.before(anchor);
+  return size * BESIDE_PICTURE;
+}
+
+/*
+  Give the paragraphs after the first a smaller letter. Those that may stand
+  beside a picture, in the first `beside` characters, have none, as it would
+  have to start below the picture.
+*/
+function markSecondaryParagraphs(container, beside = 0) {
+  let text = 0;
   for (const paragraph of container.querySelectorAll('p')) {
     if (
       paragraph.classList.contains('drop-cap') ||
@@ -137,6 +207,9 @@ function markSecondaryParagraphs(container) {
     ) {
       continue;
     }
+    const start = text;
+    text += paragraph.textContent.length;
+    if (start < beside) continue;
     const before = beforeFirstWord(paragraph);
     if (before === null) continue;
     markParagraph(paragraph, before, ['drop-cap', 'drop-cap--lombardic']);
@@ -145,17 +218,16 @@ function markSecondaryParagraphs(container) {
 
 /**
  * The reading's HTML with its opening paragraph marked for a drop cap: a
- * woodcut, but not in the engraved style.
+ * woodcut, but not in the engraved style, or the `picture` of this name
+ * (lessonPicture).
  */
 export function markDropCap(
   html,
-  woodcuts = displayState.initialStyle !== 'black'
+  woodcuts = displayState.initialStyle !== 'black',
+  picture = null
 ) {
   if (!html || typeof window === 'undefined' || !window.DOMParser) return html;
-  const doc = new window.DOMParser().parseFromString(
-    `<body>${html}</body>`,
-    'text/html'
-  );
+  const doc = parse(html);
   const body = doc.body;
   // A short reading can arrive as bare text; set it as a paragraph.
   if (!body.querySelector('p, div, h1, h2, h3, h4, h5, h6, iframe')) {
@@ -171,6 +243,10 @@ export function markDropCap(
     marked =
       Array.from(psalms).filter((psalm) => markOpening(psalm, classes)).length >
       0;
+  } else if (picture) {
+    const opening = findOpening(body);
+    marked = Boolean(opening);
+    if (marked) markSecondaryParagraphs(body, setPicture(opening, picture));
   } else {
     marked = markOpening(body, classes);
     if (marked) markSecondaryParagraphs(body);

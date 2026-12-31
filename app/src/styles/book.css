@@ -450,12 +450,22 @@
    text; ::first-letter would enlarge it with the letter. It is drawn after
    the text, not placed before it, because Safari finds no first letter when
    the words that follow a positioned element are wrapped for the audio
-   player. */
-:is(#main, .book) :is(p, .poetry).drop-cap[data-opening-quote] {
+   player. A lesson's picture stands above the paragraph, to stay a link. */
+:is(#main, .book)
+  :is(p, .poetry):is(.drop-cap, .drop-cap--pictured)[data-opening-quote] {
   position: relative;
 }
 
-:is(#main, .book) :is(p, .poetry).drop-cap[data-opening-quote]::after {
+:is(#main, .book) .prayer-initial:has(+ [data-opening-quote]) {
+  position: relative;
+  z-index: 1;
+}
+
+:is(#main, .book)
+  :is(p, .poetry):is(
+    .drop-cap,
+    .drop-cap--pictured
+  )[data-opening-quote]::after {
   content: attr(data-opening-quote);
   position: absolute;
   top: 0;
@@ -675,6 +685,8 @@
   clear: left;
 }
 
+/* A lesson that is shorter than its letter ends below it. */
+:is(#main, .book) :is(.officeHTML, .readingText):has(.prayer-initial),
 :is(#main, .book) div:has(> div > .prayer-initial),
 :is(#main, .book) div:has(> span > span > .prayer-initial) {
   display: flow-root;
