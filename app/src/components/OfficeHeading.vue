@@ -1,4 +1,9 @@
 <template>
+  <BookPage
+    v-if="line.book_page"
+    :page="line.book_page"
+    :heading="line.content"
+  />
   <PaintedTitle
     v-if="line.picture"
     :picture="line.picture"
@@ -13,12 +18,13 @@
 
 <script>
 // @ is an alias to /src
+import BookPage from '@/components/BookPage.vue';
 import PaintedTitle from '@/components/PaintedTitle.vue';
 import ReadingSource from '@/components/ReadingSource.vue';
 
 export default {
   name: 'Office Heading',
-  components: { PaintedTitle, ReadingSource },
+  components: { BookPage, PaintedTitle, ReadingSource },
   props: ['line'],
 };
 </script>

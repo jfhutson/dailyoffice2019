@@ -71,6 +71,54 @@
   line-height: 1.4;
 }
 
+/* The printed book's page, at the right, taking no room of its own. On a
+   phone it stands in the space above the heading, which needs the width. */
+:is(#main, .book) .book-page {
+  position: relative;
+  top: 0.6em;
+  height: 0;
+  text-align: right;
+  break-after: avoid;
+}
+
+:is(#main, .book) .book-page a {
+  position: relative;
+  font-size: 0.8em;
+  color: var(--ink-faint);
+  text-decoration: none;
+}
+
+/* A larger target for a finger */
+:is(#main, .book) .book-page a::before {
+  content: '';
+  position: absolute;
+  inset: -0.7em -0.4em;
+}
+
+:is(#main, .book) .book-page a:hover,
+:is(#main, .book) .book-page a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Elsewhere it is on the heading's line. The heading keeps clear of it on
+   both sides, and so stays centered. */
+@media (min-width: 640px) {
+  :is(#main, .book) .book-page {
+    top: 2.03em;
+  }
+
+  /* A painted title stands closer to the text above it. */
+  :is(#main, .book) .book-page:has(+ .painted-title) {
+    top: 1.35em;
+  }
+
+  :is(#main, .book) .book-page + h2 {
+    padding-right: 2.6em;
+    padding-left: 2.6em;
+  }
+}
+
 /* Subheadings ("Tuesday", "or this") */
 :is(#main, .book) h4 {
   margin: 0 0 0.6em;

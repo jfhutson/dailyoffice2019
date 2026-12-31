@@ -83,7 +83,7 @@
         <!-- The office text, set like the printed book -->
         <div id="main" class="book">
           <OfficeLines
-            :modules="modules || []"
+            :modules="pagedModules || []"
             :intercessions-date="hasPrayers ? calendarDate : null"
             :hymn-for="hymnFor"
             :intercessions-office="intercessionsOffice"
@@ -116,7 +116,7 @@
     :feast="feastHtml"
   >
     <OfficeLines
-      :modules="modules"
+      :modules="pagedModules"
       :intercessions-date="hasPrayers ? calendarDate : null"
       :hymn-for="hymnFor"
       :intercessions-office="intercessionsOffice"
@@ -197,6 +197,7 @@ import AudioPlayerMessage from '@/components/AudoPlayerMessage.vue';
 import OfficeContinue from '@/components/OfficeContinue.vue';
 import ChantTools from '@/chant/ChantTools.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
+import { withBookPages } from '@/helpers/bookPages';
 import { discoveryState } from '@/helpers/discovery';
 import DisplayDiscoveryCard from '@/components/DisplayDiscoveryCard.vue';
 import OfficeContents from '@/components/OfficeContents.vue';
@@ -320,6 +321,15 @@ export default {
     },
     audioEnabled() {
       return displayState.audioEnabled;
+    },
+    // The text as it is shown, with the book's page beside each heading.
+    pagedModules() {
+      return withBookPages(
+        this.modules,
+        this.serviceType === 'family'
+          ? `family_${this.office}`
+          : sourceOffice(this.office)
+      );
     },
     officeTitle() {
       const daily = {
