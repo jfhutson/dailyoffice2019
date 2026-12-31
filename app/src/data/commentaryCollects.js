@@ -3322,6 +3322,7 @@ export const COLLECT_NOTES = [
     opens: [
       'pour your grace into our',
       'we beseech thee o lord pour thy grace into our hearts that as we have known the incarnation of thy son jesus christ by',
+      'we beseech thee o lord pour thy grace into our hearts that as we have known the incarnation of thy son jesus christ announced by the message',
     ],
     adapted: true,
     passages: ['saints-procter', 'gregorian', 'collects', 'three-collects'],

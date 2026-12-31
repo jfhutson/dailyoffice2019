@@ -34,7 +34,7 @@ const books = computed(() => {
   if (!years.length) return '';
   const name = years.length > 1 ? 'Prayer Books' : 'Prayer Book';
   const from = props.note.from ? `, from ${props.note.from}` : '';
-  return `${years.join(' and ')} ${name}${from}`;
+  return `${years.join(', ').replace(/, (\d+)$/, ' and $1')} ${name}${from}`;
 });
 const href = computed(() => {
   const { work, leaf } = props.note.original;
