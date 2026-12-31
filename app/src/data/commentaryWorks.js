@@ -143,6 +143,11 @@ export const WORKS = {
     name: 'The Book of Common Prayer (Canada), 1918',
     url: 'https://archive.org/details/bookofcommonpray0000vari_p2b8',
   },
+  armitage: {
+    name: 'Armitage, The Story of the Canadian Revision of the Prayer Book, 1922',
+    url: 'https://archive.org/details/canadianrevision00armiuoft',
+    author: 'Armitage',
+  },
   english1928: {
     name: 'The Book of Common Prayer with the Additions and Deviations Proposed in 1928',
     url: 'https://archive.org/details/bookofcommonpray00chur_20',

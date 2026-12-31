@@ -2447,6 +2447,18 @@ export const PRAYER_NOTES = [
     id: 'prayer-11-for-the-local-congregation',
     title: 'For the Local Congregation',
     opens: ['o god the holy spirit', 'o god the holy ghost'],
+    source: [
+      {
+        work: 'armitage',
+        leaf: 240,
+        text: 'This prayer was written by Provost Macklem.',
+      },
+      {
+        work: 'armitage',
+        leaf: 240,
+        text: 'Provost Macklem, who used the beginning and ending of the familiar American collect, and introduced fresh material suggested by a form used in the Diocese of Ottawa, My Private Prayers.',
+      },
+    ],
     texts: [
       {
         label: 'Canadian 1918 text',
@@ -2484,6 +2496,13 @@ export const PRAYER_NOTES = [
     id: 'prayer-18-for-missionary-societies',
     title: 'For Missionary Societies',
     opens: ['lord jesus you commanded us', 'lord jesus who didst command'],
+    source: [
+      {
+        work: 'armitage',
+        leaf: 353,
+        text: 'The prayer for the handmaids of the Church, our missionary societies, was adapted by Dr Thorneloe from a Missionary Service authorized by the Bishops of the Ecclesiastical Province of Canada in 1873.',
+      },
+    ],
     texts: [
       {
         label: 'Canadian 1918 text',
@@ -2501,6 +2520,13 @@ export const PRAYER_NOTES = [
     id: 'prayer-19-for-all-missionaries',
     title: 'For All Missionaries',
     opens: ['o god you desire that', 'o god who desirest that'],
+    source: [
+      {
+        work: 'armitage',
+        leaf: 238,
+        text: 'The prayer for Missionaries, in what for the need of a better term we call Foreign Missions, is from the Scottish Prayer Book, with the omission of the words “our Saviour” in the address. It was written by Bishop Dowden',
+      },
+    ],
     texts: [
       {
         label: 'Canadian 1918 text',
@@ -2552,6 +2578,13 @@ export const PRAYER_NOTES = [
     title:
       'For the Prime Minister of Canada, Lieutenant Governors and the Premiers of the Provinces',
     opens: ['lord of all power and mercy'],
+    source: [
+      {
+        work: 'armitage',
+        leaf: 201,
+        text: 'The original was taken from a Manual in use in the Diocese of Fredericton, but it was amended in several particulars by the Committee.',
+      },
+    ],
     texts: [
       {
         label: 'Canadian 1918 text',
@@ -2592,6 +2625,13 @@ export const PRAYER_NOTES = [
     id: 'prayer-50-for-the-medical-professions',
     title: 'For the Medical Professions',
     opens: ['almighty god whose blessed son jesus'],
+    source: [
+      {
+        work: 'armitage',
+        leaf: 249,
+        text: 'There follows a prayer for Hospitals, which, with the change of a single line, is the same as the one in the Scottish Prayer Book, written by Bishop Dowden.',
+      },
+    ],
     texts: [
       {
         label: 'Canadian 1918 text',
@@ -2619,6 +2659,13 @@ export const PRAYER_NOTES = [
     id: 'prayer-61-for-the-recovery-of-a-sick-person',
     title: 'For the Recovery of a Sick Person',
     opens: ['almighty and immortal god giver', 'almighty and immortal god the'],
+    source: [
+      {
+        work: 'armitage',
+        leaf: 249,
+        text: 'The prayer for the recovery of a sick person was written by Bishop Dowden, is taken from the Scottish Prayer Book',
+      },
+    ],
     texts: [
       {
         label: 'Canadian 1918 text',
@@ -2741,6 +2788,13 @@ export const PRAYER_NOTES = [
     id: 'prayer-81-for-help-to-bear-bereavement',
     title: 'For Help to Bear Bereavement',
     opens: ['heavenly father help us to', 'o heavenly father help us'],
+    source: [
+      {
+        work: 'armitage',
+        leaf: 255,
+        text: 'The Rev. W. B. Parrott, on the floor of General Synod, suggested the following prayer, and offered a resolution for its approval',
+      },
+    ],
     texts: [
       {
         label: 'Canadian 1918 text',
@@ -3110,6 +3164,13 @@ export const PRAYER_NOTES = [
     id: 'collect-thanksgiving-day',
     title: 'Thanksgiving Day',
     opens: ['most merciful father we humbly', 'o most merciful father we'],
+    source: [
+      {
+        work: 'armitage',
+        leaf: 432,
+        text: 'The Thanksgiving is from Family Prayer, by the Rev. A. F. Thornhill of Liverpool. It has been somewhat shortened, as for instance by the deletion of the words “or in art” in the expression “for all that is beautiful in creation, or in art, or in the lives of men.”',
+      },
+    ],
     texts: [
       {
         label: 'Canadian 1918 text',
