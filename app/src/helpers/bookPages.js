@@ -200,8 +200,10 @@ const offices = Object.fromEntries(
 const anyOffice = keyed(ANY_OFFICE);
 const openingSentences = new Map(Object.entries(pages.openingSentences));
 
+// Its words alone, without any HTML
 const words = (text) =>
   ` ${String(text ?? '')
+    .replace(/<[^>]*>/g, ' ')
     .normalize('NFKD')
     .toLowerCase()
     .replace(/['’]|\p{M}/gu, '')
@@ -220,10 +222,9 @@ const occasionalPrayers = new Map(
   ])
 );
 
-// The page of an occasional prayer, from its title and its text (which may be
-// HTML).
-export function occasionalPrayerPage(title, text) {
-  const said = words(String(text ?? '').replace(/<[^>]*>/g, ' '));
+// The page of an occasional prayer, from its title and its text
+function occasionalPrayerPage(title, text) {
+  const said = words(text);
   return occasionalPrayers
     .get(key(title))
     ?.find(([opening]) => said.startsWith(opening))?.[1];
@@ -232,6 +233,15 @@ export function occasionalPrayerPage(title, text) {
 function collectPage(text) {
   const said = words(text);
   return collects.find(([phrase]) => said.includes(phrase))?.[1];
+}
+
+// The page of a prayer on the Collects page: an occasional prayer or a collect
+// of the Christian year. The rest, from other services, have none here.
+export function libraryPage({ title, text, tags }) {
+  return (
+    occasionalPrayerPage(title, text) ??
+    (tags?.some((tag) => tag.key === 'year') ? collectPage(text) : undefined)
+  );
 }
 
 // Last page first

@@ -63,7 +63,7 @@
 import { computed, ref, watch, watchEffect } from 'vue';
 import BookPage from '@/components/BookPage.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
-import { occasionalPrayerPage } from '@/helpers/bookPages';
+import { libraryPage } from '@/helpers/bookPages';
 import {
   loadCommentaryNotes,
   notesForModules,
@@ -140,10 +140,8 @@ const annotated = computed(
     Object.keys(notesForModules(modules.value)[0]).length > 0
 );
 
-// Where an occasional prayer stands in the printed Prayer Book
-const bookPage = computed(() =>
-  occasionalPrayerPage(props.collect.title, props.collect.text)
-);
+// Where it stands in the printed Prayer Book
+const bookPage = computed(() => libraryPage(props.collect));
 
 const checkList = ref(officesFor(props.extraCollects));
 

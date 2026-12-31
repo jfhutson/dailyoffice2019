@@ -5,7 +5,7 @@ import OfficeHeading from '../../src/components/OfficeHeading.vue';
 import OfficeLines from '../../src/components/OfficeLines.vue';
 import {
   bookPageUrl,
-  occasionalPrayerPage,
+  libraryPage,
   withBookPages,
 } from '../../src/helpers/bookPages';
 
@@ -159,8 +159,29 @@ describe('pages of the printed book', () => {
       page('morning_prayer', 'Collect of the Day', line('leader', text))
     ).toBe(598);
     expect(
-      occasionalPrayerPage('Before the Reading of Scripture', `<p>${text}</p>`)
+      libraryPage({
+        title: 'Before the Reading of Scripture',
+        text: `<p>${text}</p>`,
+      })
     ).toBe(676);
+    const sunday = { title: 'The Second Sunday in Advent', text };
+    expect(libraryPage({ ...sunday, tags: [{ key: 'year' }] })).toBe(598);
+    // The same words in another service
+    expect(
+      libraryPage({ ...sunday, tags: [{ key: 'liturgical' }] })
+    ).toBeUndefined();
+  });
+
+  it('tells Proper 1 from the Seventh Sunday of Epiphany', () => {
+    const find = (text) =>
+      libraryPage({ title: '', text, tags: [{ key: 'year' }] });
+    const start = 'O God, the strength of all who put their trust in you: ';
+    expect(
+      find(`${start}grant us the help of your grace to keep your commandments`)
+    ).toBe(615);
+    expect(
+      find(`${start}grant us your grace, that in keeping your commandments`)
+    ).toBe(603);
   });
 
   it('leaves a text that is not in the book without a page', () => {
