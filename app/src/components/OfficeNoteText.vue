@@ -27,46 +27,11 @@
         </div>
       </div>
     </details>
-    <details
-      v-if="references(text).length && !hasPhrases(text)"
-      class="note-more"
-      open
-      @toggle="$emit('resize')"
-    >
-      <summary>Scripture references</summary>
-      <div class="note-body" tabindex="0">
-        <div v-for="[phrase, , part] in references(text)" :key="phrase">
-          <template v-if="text.parts.length > 1">
-            <i>{{ phrase }}</i
-            >{{ ' ' }}</template
-          ><OfficeNoteReferences :references="referencesOf(note, text, part)" />
-        </div>
-      </div>
-    </details>
-    <div v-else-if="references(text).length" class="note-credit">
+    <div v-if="text.parts.some(([, verses]) => verses)" class="note-credit">
       Scripture references beside the text
       <OfficeNoteWork :work="referencesFrom(text)" />
     </div>
   </template>
-  <details
-    v-if="others.length"
-    class="note-more"
-    open
-    @toggle="$emit('resize')"
-  >
-    <summary>Scripture references</summary>
-    <div class="note-body" tabindex="0">
-      <div
-        v-for="({ words: phrase, references: list }, index) in others"
-        :key="index"
-      >
-        <template v-if="phrase">
-          <i>{{ phrase }}</i
-          >{{ ' ' }}</template
-        ><OfficeNoteReferences :references="list" />
-      </div>
-    </div>
-  </details>
   <div v-if="units.length" class="note-credit">
     Some references found through Lex Orandi
     <template v-for="{ book, url } in units" :key="url"
@@ -87,15 +52,8 @@
 import { computed } from 'vue';
 import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
-import OfficeNoteReferences from '@/components/OfficeNoteReferences.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
-import {
-  hasPhrases,
-  otherReferencesOf,
-  referencesFrom,
-  referencesOf,
-  unitUrl,
-} from '@/helpers/commentaryNotes';
+import { referencesFrom, unitUrl, yearOf } from '@/helpers/commentaryNotes';
 
 const props = defineProps({
   // From src/data/commentaryNotes.js
@@ -107,18 +65,12 @@ defineEmits(['resize']);
 
 const words = ({ parts, lines }) =>
   parts.map(([phrase]) => phrase).join(lines ? '\n' : ' ');
-// Those parts of a text that have references: [words, verses, part]
-const references = ({ parts }) =>
-  parts
-    .map(([phrase, verses], part) => [phrase, verses, part])
-    .filter(([, verses]) => verses);
-const others = computed(() => otherReferencesOf(props.note));
 // The prayer's pages on Lex Orandi, named as "US1928.collect-advent-1"
 const units = computed(() =>
   [...new Set(props.note.more?.map(({ unit }) => unit))]
     .filter(Boolean)
     .map((unit) => ({
-      book: unit.split('.')[0].replace('US', ''),
+      book: yearOf(unit),
       url: unitUrl(unit),
     }))
 );
@@ -148,10 +100,6 @@ const units = computed(() =>
 
 .note-words {
   white-space: pre-line;
-}
-
-.note-body > div + div {
-  margin-top: var(--space-1);
 }
 </style>
 

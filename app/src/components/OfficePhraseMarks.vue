@@ -12,7 +12,7 @@
         :id="piece.phrase.id"
         type="button"
         class="phrase-mark"
-        :aria-label="`Note ${piece.phrase.number}: ${piece.phrase.words}`"
+        :aria-label="`Note ${piece.phrase.number}: ${piece.phrase.words || piece.phrase.label}`"
         :aria-expanded="open.has(piece.phrase.id) ? 'true' : 'false'"
         :data-number="piece.phrase.number"
         @click="$emit('toggle', piece.phrase.id)"
