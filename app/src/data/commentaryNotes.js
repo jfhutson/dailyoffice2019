@@ -3287,6 +3287,7 @@ export const COMMENTARY_NOTES = [
     opens: [
       'lord jesus christ by your death you took',
       'lord jesus christ by thy death thou',
+      'o lord jesus christ who by thy death didst take away the sting of death grant unto us',
     ],
     texts: [
       {

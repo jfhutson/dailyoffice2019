@@ -3,8 +3,8 @@
   ================
   Quotations from the old commentaries on the Prayer Book, with the text that
   each prayer comes from and its Scripture references. The notes are in
-  src/data/commentaryNotes.js, commentaryCollects.js and commentaryLitany.js,
-  and load when the reader turns them on.
+  src/data/commentaryNotes.js, commentaryCollects.js, commentaryLitany.js and
+  commentaryPrayers.js, and load when the reader turns them on.
 
   A note is found by the opening words of its text, in contemporary or
   traditional language, or by the name of its section where the text changes
@@ -25,13 +25,15 @@ export function loadCommentaryNotes() {
     import('@/data/commentaryNotes'),
     import('@/data/commentaryCollects'),
     import('@/data/commentaryLitany'),
+    import('@/data/commentaryPrayers'),
   ])
-    .then(([office, collects, litany]) => {
+    .then(([office, collects, litany, prayers]) => {
       commentaryNotes.value = [
         ...office.COMMENTARY_NOTES,
         ...collects.COLLECT_NOTES,
         ...collects.LATER_COLLECT_NOTES,
         ...litany.LITANY_NOTES,
+        ...prayers.PRAYER_NOTES,
       ];
     })
     .catch(() => {

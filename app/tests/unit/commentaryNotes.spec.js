@@ -68,6 +68,21 @@ describe('commentary notes', () => {
     ]);
   });
 
+  it('gives an occasional prayer its own note, in either language', () => {
+    for (const words of [
+      'Almighty God, you have promised to hear the petitions of those who ask in the Name of your Son: Mercifully incline your ear to us as we make our prayers and supplications to you; and grant that what we ask faithfully, according to your will, we may obtain effectually, for the relief of our necessities and the setting forth of your glory; through Jesus Christ our Lord.',
+      'Almighty God, who hast promised to hear the petitions of those who ask in the Name of thy Son: We beseech thee mercifully to incline thine ear to us who have now made our prayers and supplications unto thee; and grant that those things which we have asked faithfully according to thy will, may effectually be obtained, to the relief of our necessity, and to the setting forth of thy glory; through Jesus Christ our Lord.',
+    ]) {
+      const lines = [line(words, 'leader')];
+      const [notes] = notesForModules([module('Collect', ...lines)]);
+      expect(notes[0].id).toBe('prayer-100-for-the-answering-of-prayer');
+      expect(phrasesOf(lines, notes)[0]).toHaveLength(3);
+      expect(
+        mount(OfficeNoteSource, { props: { note: notes[0] } }).text()
+      ).toContain('1662, 1928 and 1979 Prayer Books');
+    }
+  });
+
   it('gives an opening sentence only the source of that sentence', () => {
     const opening = (words, citation) =>
       notesForModules([
