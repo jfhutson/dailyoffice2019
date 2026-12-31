@@ -1,5 +1,5 @@
 /*
-  Links for lists of references such as "2 Cor 1:3; 6:17-18; cf. Ps 32" (the
+  Links for lists of references such as "2 Cor 1:3; 6:17-18; Ps 32" (the
   commentary notes), to the passage in the reader's translation on the same
   sites as the readings (components/Reading.vue).
 */
@@ -71,22 +71,18 @@ export function passageUrl(citation, translation) {
 }
 
 /**
- * The references of a list, each as { text, citation, allusion }: the text as
- * printed, and the whole citation, since a book's name is not repeated. The
- * citation is null for a book that is not in BOOKS. Those after "cf." are
- * allusions; "cf. " itself is not in the text.
+ * The references of a list, each as { text, citation }: the text as printed,
+ * and the whole citation, since a book's name is not repeated. The citation is
+ * null for a book that is not in BOOKS.
  */
 export function splitReferences(references) {
   let book = null;
-  let allusion = false;
-  return references.split('; ').map((item) => {
-    allusion ||= item.startsWith('cf. ');
-    const text = item.replace(/^cf\. /, '');
+  return references.split('; ').map((text) => {
     const [, number, name, place] = /^([123] )?([A-Z][a-z]+ )?(.*)$/.exec(text);
     if (name) {
       const full = BOOKS[name.trim()];
       book = full ? `${number || ''}${full}` : null;
     }
-    return { text, citation: book && `${book} ${place}`, allusion };
+    return { text, citation: book && `${book} ${place}` };
   });
 }

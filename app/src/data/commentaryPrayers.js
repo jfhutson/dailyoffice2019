@@ -362,7 +362,7 @@ export const PRAYER_NOTES = [
         after: ['have entrusted to us'],
         references: [
           {
-            verses: 'cf. Prov 3:9',
+            verses: 'Prov 3:9',
             credits: [
               {
                 work: 'lexorandi',
@@ -838,11 +838,7 @@ export const PRAYER_NOTES = [
         after: ['whose law is truth'],
         references: [
           {
-            verses: 'cf. Ps 19:7-9',
-            credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 35-36' }],
-          },
-          {
-            verses: 'cf. Ps 119:142',
+            verses: 'Ps 119:142',
             credits: [
               {
                 work: 'lexorandi',
@@ -850,6 +846,10 @@ export const PRAYER_NOTES = [
                 unit: 'US1928.pt-state-legislature',
               },
             ],
+          },
+          {
+            verses: 'cf. Ps 19:7-9',
+            credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 35-36' }],
           },
         ],
       },
@@ -890,7 +890,7 @@ export const PRAYER_NOTES = [
         after: ['many kindreds and tongues'],
         references: [
           {
-            verses: 'cf. Rev 7:9',
+            verses: 'Rev 7:9',
             credits: [
               {
                 work: 'lexorandi',
@@ -1756,7 +1756,7 @@ export const PRAYER_NOTES = [
         after: ['darkness for the godly'],
         references: [
           {
-            verses: 'cf. Ps 112:4',
+            verses: 'Ps 112:4',
             credits: [
               {
                 work: 'lexorandi',
@@ -1789,7 +1789,7 @@ export const PRAYER_NOTES = [
         after: ['we may not stumble'],
         references: [
           {
-            verses: 'cf. Jer 31:9',
+            verses: 'Jer 31:9',
             credits: [{ work: 'hatchett', place: 'p. 568' }],
           },
         ],
@@ -1961,6 +1961,11 @@ export const PRAYER_NOTES = [
         after: ['supplications to you', 'supplications unto thee'],
         references: [
           {
+            verses: 'Ps 17:6',
+            credits: [SPCK, { work: 'bailey1', place: 'p. 341', leaf: 378 }],
+          },
+          { verses: 'Ps 88:1-2', credits: [SPCK] },
+          {
             verses: 'cf. 1 Kings 8:59',
             credits: [
               SPCK,
@@ -1969,12 +1974,8 @@ export const PRAYER_NOTES = [
             ],
           },
           {
-            verses: 'cf. Ps 17:6',
-            credits: [SPCK, { work: 'bailey1', place: 'p. 341', leaf: 378 }],
-          },
-          {
             verses:
-              'cf. Ps 34:15, 17; 88:1-2; 116:1-2; Dan 9:19; John 9:31; 2 Kings 19:16; Neh 1:11',
+              'cf. Ps 34:15, 17; 116:1-2; Dan 9:19; John 9:31; 2 Kings 19:16; Neh 1:11',
             credits: [SPCK],
           },
         ],
@@ -1984,7 +1985,7 @@ export const PRAYER_NOTES = [
         references: [
           {
             verses:
-              'cf. Ps 23:1-5; 50:15; 72:18-19; 102:1; 107:6; 115:17-18; 146:9; Prov 10:24; Is 44:23; Matt 21:22; Eph 1:3; James 1:5-6; 5:15-16; 1 John 3:21-22; 5:14-15',
+              '1 John 5:14-15; cf. Ps 23:1-5; 50:15; 72:18-19; 102:1; 107:6; 115:17-18; 146:9; Prov 10:24; Is 44:23; Matt 21:22; Eph 1:3; James 1:5-6; 5:15-16; 1 John 3:21-22',
             credits: [SPCK],
           },
         ],
@@ -2080,7 +2081,8 @@ export const PRAYER_NOTES = [
         after: ['with our ears'],
         references: [
           {
-            verses: 'cf. Ps 44:1; 95:7-8; Ezek 33:31-33; Mark 4:24; 2 Tim 3:16',
+            verses:
+              'Ps 44:1; cf. Ps 95:7-8; Ezek 33:31-33; Mark 4:24; 2 Tim 3:16',
             credits: [SPCK],
           },
         ],
@@ -2100,7 +2102,7 @@ export const PRAYER_NOTES = [
         references: [
           {
             verses:
-              'cf. Luke 8:15, 21; John 15:2, 8; Eph 1:4; 5:9; Phil 1:11, 27; 2:14-16; 4:9; Col 1:5-6, 9-10; Tit 2:13-14; 3:8; Heb 10:24; Ps 19:11',
+              'Luke 8:15, 21; John 15:2, 8; Col 1:5-6, 9-10; cf. Eph 1:4; 5:9; Phil 1:11, 27; 2:14-16; 4:9; Tit 2:13-14; 3:8; Heb 10:24; Ps 19:11',
             credits: [SPCK],
           },
         ],
@@ -2168,7 +2170,7 @@ export const PRAYER_NOTES = [
         after: ['of your unending joy', 'of thine unending joy'],
         references: [
           {
-            verses: 'cf. Matt 25:21',
+            verses: 'Matt 25:21',
             credits: [
               {
                 work: 'lexorandi',
@@ -2300,7 +2302,7 @@ export const PRAYER_NOTES = [
         after: ['seed time and harvest', 'of seedtime and harvest'],
         references: [
           {
-            verses: 'cf. Gen 8:22',
+            verses: 'Gen 8:22',
             credits: [
               { work: 'shepherd', place: 'on Prayer Book p. 50' },
               { work: 'hatchett', place: 'p. 571' },
@@ -2312,7 +2314,7 @@ export const PRAYER_NOTES = [
         after: ['in of its fruits'],
         references: [
           {
-            verses: 'cf. Ex 23:10',
+            verses: 'Ex 23:10',
             credits: [{ work: 'shepherd', place: 'on Prayer Book p. 50' }],
           },
         ],
@@ -2363,7 +2365,7 @@ export const PRAYER_NOTES = [
         after: ['perfect in our love'],
         references: [
           {
-            verses: 'cf. 1 John 4:12',
+            verses: '1 John 4:12',
             credits: [
               {
                 work: 'lexorandi',
@@ -2434,9 +2436,10 @@ export const PRAYER_NOTES = [
       {
         after: ['jesus christ our lord'],
         references: [
+          { verses: 'Is 37:20', credits: [SPCK] },
           {
             verses:
-              'cf. Gen 14:20; Ex 15; Josh 1:5; Jud 5; 2 Sam 22; 1 Kings 8:59; 2 Chron 20; Ps 21; 27:9; 36:10; 54; 64:9; 76; 83; 109:26-27; 144; Is 37:20; 49:26; Lam 3:22-23; Is 46:13',
+              'cf. Gen 14:20; Ex 15; Josh 1:5; Jud 5; 2 Sam 22; 1 Kings 8:59; 2 Chron 20; Ps 21; 27:9; 36:10; 54; 64:9; 76; 83; 109:26-27; 144; Is 49:26; Lam 3:22-23; Is 46:13',
             credits: [SPCK],
           },
           {
@@ -2486,7 +2489,7 @@ export const PRAYER_NOTES = [
         after: ['many from the dead'],
         references: [
           {
-            verses: 'cf. Col 1:18',
+            verses: 'Col 1:18',
             credits: [
               {
                 work: 'lexorandi',
@@ -2996,9 +2999,7 @@ export const PRAYER_NOTES = [
     phrases: [
       {
         after: ['the bridegroom shall come'],
-        references: [
-          { verses: 'cf. Matt 25:6', credits: [{ work: 'andrewes' }] },
-        ],
+        references: [{ verses: 'Matt 25:6', credits: [{ work: 'andrewes' }] }],
       },
       {
         after: ['unprepared to meet him'],

@@ -6,13 +6,16 @@
 <template>
   <template v-for="piece in pieces" :key="piece.phrase?.id || 'end'"
     >{{ piece.words
-    }}<span v-if="piece.phrase" class="phrase-end"
+    }}<span
+      v-if="piece.phrase"
+      class="phrase-end"
+      :class="{ 'phrase-end--next': !piece.last }"
       >{{ piece.last
       }}<button
         :id="piece.phrase.id"
         type="button"
         class="phrase-mark"
-        :aria-label="`Note ${piece.phrase.number}: ${piece.phrase.words}`"
+        :aria-label="`Note ${piece.phrase.number}: ${piece.phrase.words || piece.phrase.label}`"
         :aria-expanded="open.has(piece.phrase.id) ? 'true' : 'false'"
         :data-number="piece.phrase.number"
         @click="$emit('toggle', piece.phrase.id)"
@@ -51,6 +54,11 @@ const pieces = computed(() => {
 <style scoped>
 .phrase-end {
   white-space: nowrap;
+}
+
+/* Numbers in one place, far enough apart to touch each */
+.phrase-end--next {
+  margin-left: 0.6rem;
 }
 
 .phrase-mark {

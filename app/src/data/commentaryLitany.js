@@ -33,7 +33,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'cf. Matt 15:22; Luke 17:13; John 5:23; 20:28; 1 Pet 1:18-19; 1 John 2:2; Job 19:25; Is 41:14; 1 Cor 1:2, 30',
+              'Luke 17:13; cf. Matt 15:22; John 5:23; 20:28; 1 Pet 1:18-19; 1 John 2:2; Job 19:25; Is 41:14; 1 Cor 1:2, 30',
             credits: [SPCK],
           },
         ],
@@ -61,7 +61,7 @@ export const LITANY_NOTES = [
       {
         after: ['preserve us for ever'],
         references: [
-          { verses: 'Ps 85:4-5; 1 Pet 1:18-19', credits: [SPCK] },
+          { verses: 'Ps 79:8; 85:4-5; 1 Pet 1:18-19', credits: [SPCK] },
           {
             verses: 'Joel 2:17',
             credits: [
@@ -72,7 +72,7 @@ export const LITANY_NOTES = [
           },
           {
             verses:
-              'cf. Ex 20:5; 32:11-12; Lev 26:40, 42; Ezra 9:7; Ps 25:7; 39:13; 51:9; 79:8; 106:6; Is 38:17; 64:9; Dan 9:16; Mic 7:18; Mal 3:17; Matt 23:31-32; Acts 20:28; Deut 32:35, 43; Ps 30:5; 99:8; Ezek 18:2',
+              'cf. Ex 20:5; 32:11-12; Lev 26:40, 42; Ezra 9:7; Ps 25:7; 39:13; 51:9; 106:6; Is 38:17; 64:9; Dan 9:16; Mic 7:18; Mal 3:17; Matt 23:31-32; Acts 20:28; Deut 32:35, 43; Ps 30:5; 99:8; Ezek 18:2',
             credits: [SPCK],
           },
           {
@@ -129,7 +129,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'cf. Num 23:10; Deut 32:15; 1 Sam 26:24; 2 Sam 12:7-9; Ps 31:5; 46:1; Prov 30:8-9; Matt 10:32; 11:21-22; John 14:2-3; 16:33; Acts 7:59; Rom 12:12; 2 Cor 1:3-4; 12:7; 2 Tim 1:16, 18; 3:12; 4:18; 1 Sam 10:19; Ps 22:15, 19; 23:4; Jude 24-25',
+              '2 Cor 1:3-4; cf. Num 23:10; Deut 32:15; 1 Sam 26:24; 2 Sam 12:7-9; Ps 31:5; 46:1; Prov 30:8-9; Matt 10:32; 11:21-22; John 14:2-3; 16:33; Acts 7:59; Rom 12:12; 2 Cor 12:7; 2 Tim 1:16, 18; 3:12; 4:18; 1 Sam 10:19; Ps 22:15, 19; 23:4; Jude 24-25',
             credits: [SPCK],
           },
         ],
@@ -139,7 +139,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'cf. 1 Kings 8:36; Ps 4:1; 27:7; 107:7; Is 30:21; 40:11; Dan 9:19; Jonah 1:14; John 10:16; Eph 4:15-16; Col 1:5-6, 18; 2 Chron 30:18; Job 42:4; Ps 80:14; Matt 16:18; Eph 5:25-26',
+              'Ps 107:7; cf. 1 Kings 8:36; Ps 4:1; 27:7; Is 30:21; 40:11; Dan 9:19; Jonah 1:14; John 10:16; Eph 4:15-16; Col 1:5-6, 18; 2 Chron 30:18; Job 42:4; Ps 80:14; Matt 16:18; Eph 5:25-26',
             credits: [SPCK],
           },
         ],
@@ -189,7 +189,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'cf. Ex 22:22; Deut 10:18; 27:19; Ps 10:17-18; 25:16; 68:5; 82:3-4; 119:134; 146:9; Jer 49:11; 1 Tim 5:5; Ps 9:9',
+              'Ps 146:9; Jer 49:11; cf. Ex 22:22; Deut 10:18; 27:19; Ps 10:17-18; 25:16; 68:5; 82:3-4; 119:134; 1 Tim 5:5; Ps 9:9',
             credits: [SPCK],
           },
         ],
@@ -271,7 +271,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'cf. Prov 10:12; 16:18; 1 Cor 13; 16:14; 2 Cor 3:14-15; Gal 5:26; Eph 4:17-18, 31; Col 3:8; 1 Pet 2:1-2; 1 John 2:11; 4:20; Matt 13:14-15; 1 Cor 14:20; Tit 3:3; James 4:5; 1 John 3:15',
+              'Eph 4:17-18, 31; cf. Prov 10:12; 16:18; 1 Cor 13; 16:14; 2 Cor 3:14-15; Gal 5:26; Col 3:8; 1 Pet 2:1-2; 1 John 2:11; 4:20; Matt 13:14-15; 1 Cor 14:20; Tit 3:3; James 4:5; 1 John 3:15',
             credits: [SPCK],
           },
         ],
@@ -310,7 +310,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'Gal 5:22-23; cf. Ps 25:9; Mark 4:18-19; Luke 8:18; John 15:2; 2 Cor 9:8; Eph 5:9; Phil 1:9-11; 3:13-14; Col 1:9-11; 1 Thess 2:13; Heb 4:2; 6:1; James 1:21; 1 Tim 1:5',
+              'Gal 5:22-23; Eph 5:9; cf. Ps 25:9; Mark 4:18-19; Luke 8:18; John 15:2; 2 Cor 9:8; Phil 1:9-11; 3:13-14; Col 1:9-11; 1 Thess 2:13; Heb 4:2; 6:1; James 1:21; 1 Tim 1:5',
             credits: [SPCK],
           },
         ],
@@ -386,7 +386,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'cf. 2 Chron 30:18-20; Ps 19:12; 119:9; Jer 26:13; Luke 11:4; 13:3; John 6:63; 15:5; Acts 3:26; 5:31; Rom 8:1, 13; 2 Cor 7:10; 1 Tim 1:13; James 1:23-25; 1 Pet 1:2, 22-23; 1 John 1:9; Job 34:32; Ps 39:1; 103:2; Luke 12:47-48; Acts 11:18; 2 Tim 3:15-16',
+              'Ps 119:9; Luke 11:4; 1 John 1:9; cf. 2 Chron 30:18-20; Ps 19:12; Jer 26:13; Luke 13:3; John 6:63; 15:5; Acts 3:26; 5:31; Rom 8:1, 13; 2 Cor 7:10; 1 Tim 1:13; James 1:23-25; 1 Pet 1:2, 22-23; Job 34:32; Ps 39:1; 103:2; Luke 12:47-48; Acts 11:18; 2 Tim 3:15-16',
             credits: [SPCK],
           },
         ],
@@ -411,7 +411,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'John 1:29, 36; cf. Luke 17:13; John 14:27; 16:33; Rom 5:1; Phil 4:7; Rev 7:14; Eph 2:14; Rev 13:8',
+              'Luke 17:13; John 1:29, 36; cf. John 14:27; 16:33; Rom 5:1; Phil 4:7; Rev 7:14; Eph 2:14; Rev 13:8',
             credits: [SPCK],
           },
         ],
@@ -444,7 +444,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'cf. Ex 2:24-25; Ps 59:1; Is 63:9; Luke 1:68-75; Deut 26:15; Luke 17:13',
+              'Ps 59:1; cf. Ex 2:24-25; Is 63:9; Luke 1:68-75; Deut 26:15; Luke 17:13',
             credits: [SPCK],
           },
         ],
@@ -484,7 +484,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'cf. Ps 69:14-15; 79:9; 103:13; 106:7-8, 43-45; 119:137; Dan 9:8-9; Heb 8:12; Ezra 9:13',
+              'Ps 79:9; cf. Ps 69:14-15; 103:13; 106:7-8, 43-45; 119:137; Dan 9:8-9; Heb 8:12; Ezra 9:13',
             credits: [SPCK],
           },
         ],
@@ -493,13 +493,13 @@ export const LITANY_NOTES = [
         after: ['purity of life'],
         references: [
           {
+            verses: 'Luke 1:74-75',
+            credits: [SPCK, { work: 'bailey1', place: 'p. 76', leaf: 113 }],
+          },
+          {
             verses:
               'cf. Matt 5:8; Rom 6:16, 22; Eph 4:24; James 3:17; 2 Pet 1:5-7; 1 John 3:3; 2 Cor 6:6',
             credits: [SPCK],
-          },
-          {
-            verses: 'cf. Luke 1:74-75',
-            credits: [SPCK, { work: 'bailey1', place: 'p. 76', leaf: 113 }],
           },
         ],
       },
@@ -518,7 +518,7 @@ export const LITANY_NOTES = [
         references: [
           {
             verses:
-              'Ps 44:26; 79:9; cf. Num 10:35; Ps 106:7-8; Jer 14:7; Ps 12:5; 109:26',
+              'Ps 44:26; 79:9; Jer 14:7; cf. Num 10:35; Ps 106:7-8; 12:5; 109:26',
             credits: [SPCK],
           },
         ],

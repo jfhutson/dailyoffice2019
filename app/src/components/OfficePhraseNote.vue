@@ -1,5 +1,6 @@
 <!--
-  The note on a phrase: its number, and the Scripture references for its words.
+  The note on a phrase, or on a whole text: its number and its Scripture
+  references.
   In the margin it always shows; elsewhere it opens under the line, from the
   number in the text.
 -->
@@ -24,14 +25,17 @@
       "
     >
       <span class="phrase-note__number">{{ phrase.number }}</span
-      >{{ ' ' }}<OfficeNoteReferences :references="phrase.references" />
+      ><OfficeNoteReferences
+        :references="phrase.references"
+        @resize="arrange"
+      />
     </div>
   </div>
 </template>
 
 <script setup>
 import OfficeNoteReferences from '@/components/OfficeNoteReferences.vue';
-import { useNoteMargin } from '@/helpers/noteMargin';
+import { arrange, useNoteMargin } from '@/helpers/noteMargin';
 
 const props = defineProps({
   // From phrasesOf in helpers/commentaryNotes.js
@@ -53,6 +57,8 @@ const { anchor, place, gap } = useNoteMargin({
 }
 
 .phrase-note__body {
+  /* For the tooltips of the references */
+  position: relative;
   color: var(--ink-soft);
   font-family: var(--font-book);
   font-size: var(--text-sm);
@@ -83,6 +89,7 @@ const { anchor, place, gap } = useNoteMargin({
 }
 
 .phrase-note__number {
+  margin-right: 0.35em;
   color: var(--accent);
   font-size: 0.8em;
   line-height: 1;

@@ -1,13 +1,11 @@
 <!--
-  A commentary note: the source of the text, its Scripture, commentary on it,
-  and the text of its source and longer commentary, folded.
+  A commentary note: the source of the text, commentary on it and, folded, the
+  text of its source and longer commentary. Its Scripture references stand at the
+  numbers in the text.
 -->
 <template>
   <div v-if="!untitled" class="note-title">{{ note.title }}</div>
   <OfficeNoteSource :note="note" />
-  <div v-if="note.scripture" class="note-scripture">
-    Scripture: <OfficeNoteReferences :references="note.scripture" />
-  </div>
   <div v-for="quote in note.quotes" :key="quote.text" class="note-quote">
     “{{ quote.text }}”
     <OfficeNoteWork :work="quote.work" :leaf="quote.leaf" />
@@ -45,7 +43,6 @@
 <script setup>
 import { computed } from 'vue';
 import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
-import OfficeNoteReferences from '@/components/OfficeNoteReferences.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { unitUrl } from '@/helpers/commentaryNotes';
@@ -76,7 +73,6 @@ const units = computed(() =>
   letter-spacing: var(--tracking-caps);
 }
 
-.note-scripture,
 .note-quote {
   margin-top: var(--space-1);
 }

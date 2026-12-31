@@ -11,6 +11,7 @@
   numbered in the order of the text.
 */
 import { shallowRef } from 'vue';
+import { splitReferences } from '@/helpers/scriptureLinks';
 
 /** The notes that have loaded, for notesForModules */
 export const commentaryNotes = shallowRef([]);
@@ -124,18 +125,45 @@ function endOf(words, content, from) {
   return match ? from + match.index + match[0].length : -1;
 }
 
+// Where the words of a text end, other than at the next one's note
+const AFTER = ['heading', 'citation'];
+const GLORIA = /^glory (be )?to the father/;
+
+/** The end of the text that starts at a line, before its Amen or Gloria. */
+function lastWords(lines, start, end) {
+  let last = start;
+  for (let index = start; index < end; index++) {
+    const { line_type, content } = lines[index];
+    const words = plain(content);
+    if (
+      index > start &&
+      (AFTER.includes(line_type) || words === 'amen' || GLORIA.test(words))
+    ) {
+      break;
+    }
+    if (SPOKEN.includes(line_type) && words) last = index;
+    if (last === index && words.endsWith(' amen')) break;
+  }
+  return {
+    index: last,
+    at: lines[last].content.replace(/\s*(Amen\.?)?\s*$/, '').length,
+  };
+}
+
 /**
  * The numbers for the phrases in a module that have references, given its notes
  * on whole texts: { index of a line: [{ id, number, words, references, at }] },
- * where `at` is the place in the line after which the number goes, and `words`
- * the end of the phrase. A phrase that the office lacks has none. The ids are
- * for one showing of the text; `prefix` tells the showings on a page apart.
+ * where `at` is the place in the line after which the number goes, `words` the
+ * end of the phrase, and `references` as in groupsOf. References for a whole
+ * text have no `words` and go at its end. A phrase that the office lacks has no
+ * number. The ids are for one showing of the text; `prefix` tells the showings
+ * on a page apart.
  */
 export function phrasesOf(lines, notes, prefix = '') {
   const starts = Object.keys(notes).map(Number);
   const found = {};
   for (const start of starts) {
-    const { id, phrases = [] } = notes[start];
+    const { id, title, phrases = [] } = notes[start];
     const end = Math.min(...starts.filter((s) => s > start), lines.length);
     const search = (after, { index: first, at: from }) => {
       for (let index = first; index < end; index++) {
@@ -153,29 +181,97 @@ export function phrasesOf(lines, notes, prefix = '') {
     let place = beginning;
     const placed = [];
     phrases.forEach(({ after, references }) => {
+      if (!after) {
+        placed.push({ ...lastWords(lines, start, end), references });
+        return;
+      }
       // In the order of the text, or anywhere in it where that has changed
       const next = search(after, place) || search(after, beginning);
       if (!next) return;
       place = next;
-      placed.push({ ...next, references });
+      const words = lines[next.index].content
+        .slice(0, next.at)
+        .split(/\s+/)
+        .slice(-4)
+        .join(' ');
+      placed.push({ ...next, words, references });
     });
     placed
       .sort((a, b) => a.index - b.index || a.at - b.at)
-      .forEach(({ index, at, references }, position) => {
+      .forEach(({ index, references, ...phrase }, position) => {
         (found[index] ||= []).push({
           id: `${prefix}note-${id}-${position + 1}`,
           number: position + 1,
-          words: lines[index].content
-            .slice(0, at)
-            .split(/\s+/)
-            .slice(-4)
-            .join(' '),
-          references,
-          at,
+          label: title,
+          references: groupsOf(references),
+          ...phrase,
         });
       });
   }
   return found;
+}
+
+/**
+ * The references of a phrase, with the quotations apart from the allusions,
+ * which the data has after "cf.": [{ verses, quoted, credits }].
+ */
+export const groupsOf = (references) =>
+  references.flatMap(({ verses, credits = [] }) => {
+    const [quoted, compared] = verses.split(/(?:^|; )cf\. /);
+    const linked = credits.map(({ unit, ...credit }) =>
+      unit ? { ...credit, url: unitUrl(unit) } : credit
+    );
+    return [
+      { verses: quoted, quoted: true, credits: linked },
+      { verses: compared, quoted: false, credits: linked },
+    ].filter((group) => group.verses);
+  });
+
+/** A list of references, each with the name of its book: ["2 Cor 1:3", …] */
+const inFull = (verses) => {
+  let book = '';
+  return verses.split('; ').map((text) => {
+    const [, name, place] = /^((?:[123] )?[A-Z][A-Za-z ]* )?(.*)$/.exec(text);
+    book = name || book;
+    return `${book}${place}`;
+  });
+};
+
+/** The other way about: a list that names each book once. */
+const inBrief = (references) =>
+  references
+    .map((text, index) => {
+      const book = text.match(/^.*[a-z] /)[0];
+      return references[index - 1]?.match(/^.*[a-z] /)[0] === book
+        ? text.slice(book.length)
+        : text;
+    })
+    .join('; ');
+
+/**
+ * The passages of `references`, which are as in groupsOf, one by one:
+ * [{ text, citation, quoted, credits, last }]. The book is in `text` where it
+ * changes, and in the first after the quotations; `last` is the end of a group
+ * with the same credits.
+ */
+export function listOf(references) {
+  const passages = references.flatMap(({ verses, ...group }) =>
+    inFull(verses).map((verse, index, { length }) => ({
+      ...group,
+      verse,
+      last: index === length - 1,
+    }))
+  );
+  return [true, false].flatMap((isQuoted) => {
+    const some = passages.filter(({ quoted }) => quoted === isQuoted);
+    if (!some.length) return [];
+    return splitReferences(inBrief(some.map(({ verse }) => verse))).map(
+      ({ text, citation }, index) => {
+        const { quoted, credits, last } = some[index];
+        return { text, citation, quoted, credits, last };
+      }
+    );
+  });
 }
 
 /** The page of a prayer on Lex Orandi, named as "US1928.collect-advent-1" */

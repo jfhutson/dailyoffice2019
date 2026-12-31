@@ -10,12 +10,13 @@
      by its name alone. If the source is not known, say so. Each statement
      credits the work it rests on, and has no credit only if the Prayer Books
      or this app show it.
-  2. Scripture references (`phrases`, `scripture`). A small raised number stands
-     after the words that the passages belong to. First come quotations, where
+  2. Scripture references (`phrases`). A small raised number stands after
+     the words that the passages belong to, or at the end of the text if they
+     are for all of it. First come quotations, where
      the text repeats the words of the Bible (allowing for translation and small
      changes of grammar), then, after "cf.", allusions: passages with the same
      thought or image in other words. No reference to words that the 2019 text
-     does not have.
+     does not have, and none that only repeats the citation the office prints.
   3. For a text that is itself Scripture (an opening sentence, a canticle, an
      antiphon): why it is said at this point, and how long the Prayer Book has
      used it there (also in `origin`).
@@ -44,16 +45,17 @@
   `phrases` is a list, in the order of the text, of { after, references }.
   `after` has the words of the office that the number follows, spelled as in
   `opens`, one entry for each wording. Where the office lacks them, the phrase
-  has no number. `references` is a list of { verses, credits }, with verses such
+  has no number. Without `after`, the number goes at the end of the text.
+  `references` is a list of { verses, credits }, with verses such
   as "Ps 51:15; cf. Rom 13:12; Eph 5:11": all after "cf." are allusions, and a
-  book is named once in each of the two parts. `scripture` is such a list for a
-  text that is Scripture as a whole, and stands in the note.
+  book is named once in each of the two parts.
 
   Credits name a key of WORKS (commentaryWorks.js), and the `leaf` of its scan,
   the `place` in the book, or the `unit` on Lex Orandi. SPCK is the book of 1839
   with references in its margins, checked against the scanned pages. The books
   do not tell quotations from allusions: we marked those by comparing the texts
-  with the King James Bible and the Prayer Book psalter. `units` are the pages
+  with the King James Bible and the Prayer Book psalter. A phrase as common as
+  "the Holy Ghost" does not count as a quotation. `units` are the pages
   of Lex Orandi through which references of other works were found.
 
   `passages` are keys of PASSAGES (commentaryWorks.js). The notes on the Litany,
@@ -876,7 +878,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Ex 25:21-22; Is 66:1; John 6:37; Heb 4:16; 1 Sam 18:7; 2 Chron 5:13; Ezra 3:11',
+              'Heb 4:16; cf. Ex 25:21-22; Is 66:1; John 6:37; 1 Sam 18:7; 2 Chron 5:13; Ezra 3:11',
             credits: [SPCK],
           },
         ],
@@ -921,12 +923,20 @@ export const COMMENTARY_NOTES = [
         after: ['ways like lost sheep'],
         references: [
           {
+            verses: 'Ps 119:176',
+            credits: [
+              SPCK,
+              { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
+              { work: 'bailey1', place: 'p. 5', leaf: 42 },
+            ],
+          },
+          {
             verses:
               'cf. Deut 5:33; Ps 58:3; Jer 50:6; Rom 3:12; Ex 32:8; Ps 119:3; Prov 14:22; Eccles 7:29; Jer 2:13; Luke 15:6',
             credits: [SPCK],
           },
           {
-            verses: 'cf. Ps 119:176; Is 53:6; 1 Pet 2:25',
+            verses: 'cf. Is 53:6; 1 Pet 2:25',
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
@@ -949,7 +959,7 @@ export const COMMENTARY_NOTES = [
         after: ['holy laws'],
         references: [
           {
-            verses: 'cf. 2 Chron 28:13',
+            verses: '2 Chron 28:13',
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
@@ -967,17 +977,17 @@ export const COMMENTARY_NOTES = [
         after: ['which we ought to have done'],
         references: [
           {
-            verses:
-              'cf. Neh 1:7; Jer 6:19; Josh 5:6; Neh 9:16-17; Gal 3:1; 5:7, 22-23',
-            credits: [SPCK],
-          },
-          {
-            verses: 'cf. Matt 23:23',
+            verses: 'Matt 23:23',
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
               { work: 'bailey1', place: 'p. 6', leaf: 43 },
             ],
+          },
+          {
+            verses:
+              'cf. Neh 1:7; Jer 6:19; Josh 5:6; Neh 9:16-17; Gal 3:1; 5:7, 22-23',
+            credits: [SPCK],
           },
         ],
       },
@@ -1079,17 +1089,18 @@ export const COMMENTARY_NOTES = [
       {
         after: ['godly righteous and sober life'],
         references: [
+          { verses: 'Tit 2:12', credits: [SPCK] },
           {
-            verses:
-              'cf. Deut 6:5; Matt 7:12; John 16:23-24; 1 Cor 9:27; 2 Cor 7:1; Eph 2:10; 4:32; 1 Thess 5:6; Tit 3:8; 1 Pet 1:13; 4:1-3; 5:8; Lev 20:7; Ps 4:3; Prov 14:32; Matt 13:42; John 15:8; Rom 15:6; 1 Cor 6:20; Gal 5:24; 1 Tim 6:11; Tit 2:12',
-            credits: [SPCK],
-          },
-          {
-            verses: 'cf. Tit 2:11-12',
+            verses: 'Tit 2:11-12',
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
             ],
+          },
+          {
+            verses:
+              'cf. Deut 6:5; Matt 7:12; John 16:23-24; 1 Cor 9:27; 2 Cor 7:1; Eph 2:10; 4:32; 1 Thess 5:6; Tit 3:8; 1 Pet 1:13; 4:1-3; 5:8; Lev 20:7; Ps 4:3; Prov 14:32; Matt 13:42; John 15:8; Rom 15:6; 1 Cor 6:20; Gal 5:24; 1 Tim 6:11',
+            credits: [SPCK],
           },
           {
             verses: 'cf. 1 John 2:12',
@@ -1162,12 +1173,12 @@ export const COMMENTARY_NOTES = [
         after: ['all our sins', 'from all their sins'],
         references: [
           {
-            verses: 'cf. Zech 13:1; Heb 9:13-14; 1 Cor 6:11; Rev 7:14',
-            credits: [SPCK],
+            verses: '1 John 1:7',
+            credits: [SPCK, { work: 'bailey1', place: 'p. 219', leaf: 256 }],
           },
           {
-            verses: 'cf. 1 John 1:7',
-            credits: [SPCK, { work: 'bailey1', place: 'p. 219', leaf: 256 }],
+            verses: 'cf. Zech 13:1; Heb 9:13-14; 1 Cor 6:11; Rev 7:14',
+            credits: [SPCK],
           },
         ],
       },
@@ -1205,7 +1216,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Gen 17:1-2; 2 Cor 1:3; Heb 1:5; 1 Pet 1:3; 1 John 4:9; Rev 19:6; Gen 28:3-4; Ex 6:3; John 3:35',
+              '2 Cor 1:3; 1 Pet 1:3; cf. Gen 17:1-2; Heb 1:5; 1 John 4:9; Rev 19:6; Gen 28:3-4; Ex 6:3; John 3:35',
             credits: [SPCK],
           },
         ],
@@ -1214,18 +1225,18 @@ export const COMMENTARY_NOTES = [
         after: ['from their wickedness and live'],
         references: [
           {
-            verses:
-              'cf. Deut 4:29; Ezek 18:23, 31-32; Hos 11:8-9; 1 Tim 2:3-4; 2 Pet 3:9; Deut 5:29; Ps 81:13-16; Is 48:18',
-            credits: [SPCK],
-          },
-          {
-            verses: 'cf. Ezek 33:11',
+            verses: 'Ezek 33:11',
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 6-7' },
               { work: 'blunt1871', place: 'p. 4', leaf: 151 },
               { work: 'hatchett', place: 'p. 222' },
             ],
+          },
+          {
+            verses:
+              'cf. Deut 4:29; Ezek 18:23, 31-32; Hos 11:8-9; 1 Tim 2:3-4; 2 Pet 3:9; Deut 5:29; Ps 81:13-16; Is 48:18',
+            credits: [SPCK],
           },
         ],
       },
@@ -1234,7 +1245,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Matt 16:19; 18:18; 28:20; Mark 16:15, 18; Luke 24:47; John 5:6; 17:22; 20:21, 23; Acts 3:19; 10:43; 2 Cor 2:10; 5:18-20; Gal 6:1; Luke 13:3; Acts 17:30; 1 Cor 4:1',
+              'Luke 24:47; cf. Matt 16:19; 18:18; 28:20; Mark 16:15, 18; John 5:6; 17:22; 20:21, 23; Acts 3:19; 10:43; 2 Cor 2:10; 5:18-20; Gal 6:1; Luke 13:3; Acts 17:30; 1 Cor 4:1',
             credits: [SPCK],
           },
         ],
@@ -1274,7 +1285,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Ps 19:14; 89:7; Eccles 5:1-2; Rom 8:8-9; 12:1; Col 1:10; Heb 11:5-6; 13:20-21; John 8:29; 1 Cor 10:5; Phil 2:13; 1 John 3:22',
+              'John 8:29; cf. Ps 19:14; 89:7; Eccles 5:1-2; Rom 8:8-9; 12:1; Col 1:10; Heb 11:5-6; 13:20-21; 1 Cor 10:5; Phil 2:13; 1 John 3:22',
             credits: [SPCK],
           },
         ],
@@ -1373,7 +1384,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Is 6:3; Matt 6:9; 28:19; Luke 2:14; Rom 16:27; 1 Cor 6:19-20; 2 Pet 3:18; Rev 15:4; Ps 50:23; John 13:32; 17:1; Rom 15:6; Rev 5:13',
+              'Matt 28:19; cf. Is 6:3; Matt 6:9; Luke 2:14; Rom 16:27; 1 Cor 6:19-20; 2 Pet 3:18; Rev 15:4; Ps 50:23; John 13:32; 17:1; Rom 15:6; Rev 5:13',
             credits: [SPCK],
           },
         ],
@@ -1383,7 +1394,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Job 38:7; Ps 104:31; 106:48; 145:4; Is 66:23; Eph 3:21; Matt 16:18; Rev 4:8',
+              'Eph 3:21; cf. Job 38:7; Ps 104:31; 106:48; 145:4; Is 66:23; Matt 16:18; Rev 4:8',
             credits: [SPCK],
           },
         ],
@@ -1696,7 +1707,6 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'procter', leaf: 403 }],
       },
     ],
-    scripture: [{ verses: 'Ps 95:1-11', credits: [SPCK] }],
     passages: ['venite-procter', 'venite'],
   },
   {
@@ -1734,7 +1744,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Gen 21:33; Ps 66:4; 90:2; 96:1; 98:4, 7; 145:4, 10; Is 9:6; 40:28; 63:16; 45:23; Jer 10:10; Phil 2:10; Rev 5:11, 13',
+              'Ps 66:4; cf. Gen 21:33; Ps 90:2; 96:1; 98:4, 7; 145:4, 10; Is 9:6; 40:28; 63:16; 45:23; Jer 10:10; Phil 2:10; Rev 5:11, 13',
             credits: [SPCK],
           },
         ],
@@ -1754,7 +1764,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'Rev 4:8; cf. Ex 15:11; Is 6:2-3; Jer 23:24; James 5:4; Rev 15:3; Num 14:21; 1 Chron 16:27; Neh 9:6-7; Ps 99:1; 104:24; 119:64; Rom 9:29',
+              'Is 6:2-3; Rev 4:8; cf. Ex 15:11; Jer 23:24; James 5:4; Rev 15:3; Num 14:21; 1 Chron 16:27; Neh 9:6-7; Ps 99:1; 104:24; 119:64; Rom 9:29',
             credits: [SPCK],
           },
         ],
@@ -1824,7 +1834,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'Mark 16:19; cf. Ps 110:1; John 17:5; Acts 7:55-56; Heb 8:1; 1 Pet 3:22; Eph 1:20-21; Col 3:1; 1 Pet 1:21',
+              'Ps 110:1; Mark 16:19; Col 3:1; cf. John 17:5; Acts 7:55-56; Heb 8:1; 1 Pet 3:22; Eph 1:20-21; 1 Pet 1:21',
             credits: [SPCK],
           },
         ],
@@ -1844,7 +1854,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Ps 72:15; 79:9; Acts 7:59; Rom 6:16; Eph 1:7; Heb 4:16; 1 Pet 1:18-19; Ps 119:49; Mark 9:24; John 15:5; 1 Cor 7:23',
+              '1 Pet 1:18-19; cf. Ps 72:15; 79:9; Acts 7:59; Rom 6:16; Eph 1:7; Heb 4:16; Ps 119:49; Mark 9:24; John 15:5; 1 Cor 7:23',
             credits: [SPCK],
           },
         ],
@@ -1862,6 +1872,7 @@ export const COMMENTARY_NOTES = [
       {
         after: ['now and always', 'lift them up for ever'],
         references: [
+          { verses: 'Jer 31:7, 33', credits: [SPCK] },
           {
             verses: 'Ps 28:9',
             credits: [
@@ -1871,7 +1882,7 @@ export const COMMENTARY_NOTES = [
           },
           {
             verses:
-              'cf. Ps 3:3; 67:4; 80:19; 115:12-13; Matt 2:6; John 12:32; 1 Sam 2:7; Ps 72:4, 13; 113:7; 145:19; Prov 3:6; Is 61:8; Jer 31:7, 33',
+              'cf. Ps 3:3; 67:4; 80:19; 115:12-13; Matt 2:6; John 12:32; 1 Sam 2:7; Ps 72:4, 13; 113:7; 145:19; Prov 3:6; Is 61:8',
             credits: [SPCK],
           },
         ],
@@ -1912,6 +1923,7 @@ export const COMMENTARY_NOTES = [
       {
         after: ['put our trust in you', 'trust is in thee'],
         references: [
+          { verses: 'Ps 33:18, 22', credits: [SPCK] },
           {
             verses: 'Ps 123:3',
             credits: [
@@ -1921,7 +1933,7 @@ export const COMMENTARY_NOTES = [
           },
           {
             verses:
-              'cf. Ps 4:6; 33:18, 22; 57:1; Matt 9:29; Luke 18:13; 1 Pet 2:6; 2 Sam 22:29; Ps 5:7; 32:10; 69:13, 16',
+              'cf. Ps 4:6; 57:1; Matt 9:29; Luke 18:13; 1 Pet 2:6; 2 Sam 22:29; Ps 5:7; 32:10; 69:13, 16',
             credits: [SPCK],
           },
         ],
@@ -1965,7 +1977,6 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'procter', leaf: 411 }],
       },
     ],
-    scripture: [{ verses: 'Luke 1:68-79', credits: [SPCK] }],
     phrases: [
       {
         after: ['dayspring from on high', 'dawn from on high'],
@@ -1998,18 +2009,6 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'procter', leaf: 407 }],
       },
     ],
-    scripture: [
-      {
-        verses: 'Prayer of Azariah 1:35-65',
-        credits: [
-          {
-            work: 'lexorandi',
-            place: 'AI-generated, matched by wording',
-            unit: 'US1928.benedicite',
-          },
-        ],
-      },
-    ],
     units: ['US1928.benedicite'],
     passages: ['benedicite'],
   },
@@ -2027,7 +2026,6 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'wheatly', leaf: 167 }],
       },
     ],
-    scripture: [{ verses: 'Ps 100', credits: [SPCK] }],
     passages: ['jubilate'],
   },
   {
@@ -2045,7 +2043,6 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'procter', leaf: 428 }],
       },
     ],
-    scripture: [{ verses: 'Luke 1:46-55', credits: [SPCK] }],
     quotes: [
       {
         work: 'procter',
@@ -2066,7 +2063,6 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'wheatly', leaf: 166 }],
       },
     ],
-    scripture: [{ verses: 'Ps 98', credits: [SPCK] }],
     passages: ['cantate-domino'],
   },
   {
@@ -2087,7 +2083,6 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'procter', leaf: 428 }],
       },
     ],
-    scripture: [{ verses: 'Luke 2:29-32', credits: [SPCK] }],
     quotes: [
       {
         work: 'procter',
@@ -2111,7 +2106,6 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'wheatly', leaf: 167 }],
       },
     ],
-    scripture: [{ verses: 'Ps 67', credits: [SPCK] }],
     passages: ['deus-misereatur'],
   },
   {
@@ -2127,9 +2121,6 @@ export const COMMENTARY_NOTES = [
         text: 'This is the song of Moses and the people of Israel after God brought them through the Red Sea. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
-    scripture: [
-      { verses: 'Ex 15:1-6, 11-13, 17-18', credits: [{ work: 'bcp1979' }] },
-    ],
   },
   {
     id: 'ecce-deus',
@@ -2144,19 +2135,6 @@ export const COMMENTARY_NOTES = [
         text: 'This is a song of thanksgiving from the prophet Isaiah. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
-    scripture: [
-      {
-        verses: 'Is 12:2-6',
-        credits: [
-          { work: 'bcp1979' },
-          {
-            work: 'lexorandi',
-            place: 'AI-generated, matched by wording',
-            unit: 'US1979.rite-two.canticle-ecce-deus',
-          },
-        ],
-      },
-    ],
     units: ['US1979.rite-two.canticle-ecce-deus'],
   },
   {
@@ -2169,7 +2147,6 @@ export const COMMENTARY_NOTES = [
         text: 'This is the prophet Isaiah’s call to turn back to God. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
-    scripture: [{ verses: 'Is 55:6-11', credits: [{ work: 'bcp1979' }] }],
   },
   {
     id: 'surge-illuminare',
@@ -2185,9 +2162,6 @@ export const COMMENTARY_NOTES = [
         text: 'This is the prophet Isaiah’s vision of God’s light rising on Jerusalem. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
-    scripture: [
-      { verses: 'Is 60:1-3, 11, 14, 18-19', credits: [{ work: 'bcp1979' }] },
-    ],
   },
   {
     id: 'kyrie-pantokrator',
@@ -2197,18 +2171,6 @@ export const COMMENTARY_NOTES = [
     origin: [
       {
         text: 'This is from the Prayer of Manasseh, a book of the Apocrypha. It is a prayer of repentance in the name of Manasseh, a wicked king of Judah who turned to God (2 Chronicles 33). The American Prayer Book of 1979 made it a canticle of the daily office.',
-      },
-    ],
-    scripture: [
-      {
-        verses: 'Prayer of Manasseh 1:1-2; 1:4; 1:6-7; 1:11-15',
-        credits: [
-          {
-            work: 'lexorandi',
-            place: 'AI-generated, matched by wording',
-            unit: 'US1979.rite-two.canticle-kyrie-pantokrator',
-          },
-        ],
       },
     ],
     units: ['US1979.rite-two.canticle-kyrie-pantokrator'],
@@ -2226,9 +2188,6 @@ export const COMMENTARY_NOTES = [
         text: 'These are songs that Saint John heard around the throne of God, in the book of Revelation. The American Prayer Book of 1979 made them a canticle of the daily office.',
       },
     ],
-    scripture: [
-      { verses: 'Rev 4:11; 5:9-10, 13', credits: [{ work: 'bcp1979' }] },
-    ],
   },
   {
     id: 'magna-et-mirabilia',
@@ -2240,7 +2199,6 @@ export const COMMENTARY_NOTES = [
         text: 'This is the song of those who have overcome the beast, in the book of Revelation. The American Prayer Book of 1979 made it a canticle of the daily office.',
       },
     ],
-    scripture: [{ verses: 'Rev 15:3-4', credits: [{ work: 'bcp1979' }] }],
   },
   {
     id: 'benedictus-es',
@@ -2257,18 +2215,6 @@ export const COMMENTARY_NOTES = [
       {
         text: 'This is the first part of the song of the three young men in the fiery furnace, which Greek Bibles have in the third chapter of Daniel. The old Spanish (Mozarabic) church sang it daily in Lent.',
         credits: [{ work: 'procter', leaf: 407 }],
-      },
-    ],
-    scripture: [
-      {
-        verses: 'Prayer of Azariah 1:29-34',
-        credits: [
-          {
-            work: 'lexorandi',
-            place: 'AI-generated, matched by wording',
-            unit: 'US1928.benedictus-es',
-          },
-        ],
       },
     ],
     units: ['US1928.benedictus-es'],
@@ -2319,7 +2265,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Gen 17:1; Ex 6:3; Ps 41:13; 75:1; 86:9; 104:31; Jer 10:10; Ezek 3:12; Dan 4:37; Matt 5:16; John 15:8; Rev 11:17',
+              'Rev 11:17; cf. Gen 17:1; Ex 6:3; Ps 41:13; 75:1; 86:9; 104:31; Jer 10:10; Ezek 3:12; Dan 4:37; Matt 5:16; John 15:8',
             credits: [SPCK],
           },
         ],
@@ -2332,7 +2278,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'Mark 16:19; John 1:14, 29; cf. Ps 4:1; 143:1; Matt 3:17; Luke 17:13; John 13:13; 14:14; Acts 7:59; 13:38; 1 Cor 1:1-2; 1 John 5:14; 1 Tim 1:15; 1 John 1:7',
+              'Mark 16:19; Luke 17:13; John 1:14, 29; cf. Ps 4:1; 143:1; Matt 3:17; John 13:13; 14:14; Acts 7:59; 13:38; 1 Cor 1:1-2; 1 John 5:14; 1 Tim 1:15; 1 John 1:7',
             credits: [SPCK],
           },
         ],
@@ -2340,14 +2286,14 @@ export const COMMENTARY_NOTES = [
       {
         after: ['in the glory of god the father'],
         references: [
-          { verses: 'Rev 15:3-4', credits: [SPCK] },
+          { verses: 'Ps 92:8; Rev 15:3-4', credits: [SPCK] },
           {
             verses: 'Phil 2:11',
             credits: [{ work: 'shepherd', place: 'on Prayer Book p. 84' }],
           },
           {
             verses:
-              'cf. 1 Sam 2:2; Ps 92:8; 99:9; John 17:5, 11, 21; Rom 9:5; 1 Cor 8:6; Eph 2:18; 1 Tim 6:15',
+              'cf. 1 Sam 2:2; Ps 99:9; John 17:5, 11, 21; Rom 9:5; 1 Cor 8:6; Eph 2:18; 1 Tim 6:15',
             credits: [SPCK],
           },
         ],
@@ -2365,76 +2311,6 @@ export const COMMENTARY_NOTES = [
       {
         text: 'These verses of Saint Paul come from a medieval procession before the first service of Easter morning.',
         credits: [{ work: 'procter', leaf: 567 }],
-      },
-    ],
-    phrases: [
-      {
-        after: ['sincerity and truth'],
-        references: [
-          {
-            verses: '1 Cor 5:7',
-            credits: [
-              SPCK,
-              {
-                work: 'lexorandi',
-                place: 'AI-generated, matched by wording',
-                unit: 'US1928.pascha-nostrum',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        after: ['jesus christ our lord'],
-        references: [
-          {
-            verses: 'Rom 6:9',
-            credits: [
-              SPCK,
-              {
-                work: 'lexorandi',
-                place: 'AI-generated, matched by wording',
-                unit: 'US1928.pascha-nostrum',
-              },
-            ],
-          },
-          {
-            verses: 'Rom 6:10',
-            credits: [
-              {
-                work: 'lexorandi',
-                place: 'AI-generated, matched by wording',
-                unit: 'US1928.pascha-nostrum',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        after: ['shall all be made alive'],
-        references: [
-          {
-            verses: '1 Cor 15:20',
-            credits: [
-              SPCK,
-              {
-                work: 'lexorandi',
-                place: 'AI-generated, matched by wording',
-                unit: 'US1928.pascha-nostrum',
-              },
-            ],
-          },
-          {
-            verses: '1 Cor 15:21',
-            credits: [
-              {
-                work: 'lexorandi',
-                place: 'AI-generated, matched by wording',
-                unit: 'US1928.pascha-nostrum',
-              },
-            ],
-          },
-        ],
       },
     ],
     units: ['US1928.pascha-nostrum'],
@@ -2548,7 +2424,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'Mark 16:19; cf. Luke 24:51; Acts 1:9; 7:56; Eph 4:10; Heb 6:20; 10:12; 1 Pet 3:21-22; Ps 68:18; John 6:62; 20:17',
+              'Mark 16:19; Heb 10:12; 1 Pet 3:21-22; cf. Luke 24:51; Acts 1:9; 7:56; Eph 4:10; Heb 6:20; Ps 68:18; John 6:62; 20:17',
             credits: [SPCK],
           },
         ],
@@ -2558,7 +2434,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              '2 Tim 4:1; cf. Matt 25:31-46; John 5:22, 27; Acts 10:42; 1 Thess 4:16-17; Ps 96:13; 98:9; Matt 24:30-31; Rom 14:9; 1 Cor 15:51; Jude 14-15',
+              'Acts 10:42; 2 Tim 4:1; cf. Matt 25:31-46; John 5:22, 27; 1 Thess 4:16-17; Ps 96:13; 98:9; Matt 24:30-31; Rom 14:9; 1 Cor 15:51; Jude 14-15',
             credits: [SPCK],
           },
         ],
@@ -2618,7 +2494,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Matt 13:43; 25:46; Mark 9:44; John 3:16; Rev 14:11; 22:3, 5; Ps 16:11; Eccles 11:3; John 12:50; 2 Cor 5:10; Gal 6:8; 1 Tim 1:16',
+              'John 12:50; Gal 6:8; 1 Tim 1:16; cf. Matt 13:43; 25:46; Mark 9:44; John 3:16; Rev 14:11; 22:3, 5; Ps 16:11; Eccles 11:3; 2 Cor 5:10',
             credits: [SPCK],
           },
         ],
@@ -2644,7 +2520,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Ruth 2:4; Ps 129:8; Gal 6:18; 2 Thess 3:16; 2 Tim 4:22; Philem 25; 2 John 10',
+              'Ruth 2:4; cf. Ps 129:8; Gal 6:18; 2 Thess 3:16; 2 Tim 4:22; Philem 25; 2 John 10',
             credits: [SPCK],
           },
         ],
@@ -2671,10 +2547,7 @@ export const COMMENTARY_NOTES = [
     ],
     phrases: [
       {
-        after: ['have mercy upon us'],
-        references: [
-          { verses: 'Ps 123:3; cf. Ps 6:2; Luke 17:13', credits: [SPCK] },
-        ],
+        references: [{ verses: 'Ps 6:2; 123:3; Luke 17:13', credits: [SPCK] }],
       },
     ],
     passages: ['kyrie', 'kyrie-procter'],
@@ -2690,29 +2563,33 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'procter', leaf: 400 }],
       },
     ],
-    scripture: [
+    units: ['US1928.lords-prayer-11', 'US1928.lords-prayer-12'],
+    passages: ['lords-prayer', 'lords-prayer-procter'],
+    phrases: [
       {
-        verses: 'Matt 6:9-13',
-        credits: [
-          SPCK,
-          { work: 'shepherd', place: 'on Prayer Book pp. 57-58' },
+        references: [
           {
-            work: 'lexorandi',
-            place: 'AI-generated, matched by wording',
-            unit: 'US1928.lords-prayer-11',
+            verses: 'Matt 6:9-13',
+            credits: [
+              SPCK,
+              { work: 'shepherd', place: 'on Prayer Book pp. 57-58' },
+              {
+                work: 'lexorandi',
+                place: 'AI-generated, matched by wording',
+                unit: 'US1928.lords-prayer-11',
+              },
+            ],
+          },
+          {
+            verses: 'Luke 11:2-4',
+            credits: [
+              SPCK,
+              { work: 'shepherd', place: 'on Prayer Book pp. 57-58' },
+            ],
           },
         ],
       },
-      {
-        verses: 'Luke 11:2-4',
-        credits: [
-          SPCK,
-          { work: 'shepherd', place: 'on Prayer Book pp. 57-58' },
-        ],
-      },
     ],
-    units: ['US1928.lords-prayer-11', 'US1928.lords-prayer-12'],
-    passages: ['lords-prayer', 'lords-prayer-procter'],
   },
   {
     id: 'suffrages',
@@ -2785,6 +2662,7 @@ export const COMMENTARY_NOTES = [
       {
         after: ['bless your inheritance', 'bless thine inheritance'],
         references: [
+          { verses: 'Jer 31:7', credits: [SPCK] },
           {
             verses: 'Ps 28:9',
             credits: [
@@ -2793,8 +2671,7 @@ export const COMMENTARY_NOTES = [
             ],
           },
           {
-            verses:
-              'cf. Deut 26:15; Ps 74:2; Jer 31:7; 2 Sam 22:28; Ps 68:9; Is 19:25',
+            verses: 'cf. Deut 26:15; Ps 74:2; 2 Sam 22:28; Ps 68:9; Is 19:25',
             credits: [SPCK],
           },
         ],
@@ -2993,7 +2870,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Ps 46:9; Ezek 34:25; Luke 2:14; Rom 15:33; 1 Cor 14:33; Is 45:7; Jer 14:13; Hag 2:9; 2 Thess 3:16',
+              '1 Cor 14:33; cf. Ps 46:9; Ezek 34:25; Luke 2:14; Rom 15:33; Is 45:7; Jer 14:13; Hag 2:9; 2 Thess 3:16',
             credits: [SPCK],
           },
         ],
@@ -3276,9 +3153,7 @@ export const COMMENTARY_NOTES = [
     phrases: [
       {
         after: ['rest for all your creatures', 'rest for all thy creatures'],
-        references: [
-          { verses: 'cf. Gen 2:2-3', credits: [{ work: 'hatchett' }] },
-        ],
+        references: [{ verses: 'Gen 2:2-3', credits: [{ work: 'hatchett' }] }],
       },
       {
         after: ['all earthly anxieties'],
@@ -3291,7 +3166,7 @@ export const COMMENTARY_NOTES = [
       },
       {
         after: ['your people in heaven', 'thy people in heaven'],
-        references: [{ verses: 'cf. Heb 4', credits: [{ work: 'hatchett' }] }],
+        references: [{ verses: 'Heb 4', credits: [{ work: 'hatchett' }] }],
       },
     ],
     units: ['US1979.rite-two.do-collect-for-saturdays'],
@@ -3318,7 +3193,7 @@ export const COMMENTARY_NOTES = [
     phrases: [
       {
         after: ['the new jerusalem'],
-        references: [{ verses: 'cf. Rev 21', credits: [{ work: 'hatchett' }] }],
+        references: [{ verses: 'Rev 21', credits: [{ work: 'hatchett' }] }],
       },
     ],
   },
@@ -3510,7 +3385,7 @@ export const COMMENTARY_NOTES = [
       {
         after: ['the sting of death'],
         references: [
-          { verses: 'cf. 1 Cor 15:54-57', credits: [{ work: 'hatchett' }] },
+          { verses: '1 Cor 15:54-57', credits: [{ work: 'hatchett' }] },
         ],
       },
       {
@@ -3621,9 +3496,10 @@ export const COMMENTARY_NOTES = [
       {
         after: ['great marvels'],
         references: [
+          { verses: 'Ps 136:3-4', credits: [SPCK] },
           {
             verses:
-              'cf. Gen 17:1; Ex 15:11; Ps 72:18; 90:2; 136:3-4; Acts 2:1-7, 11; Eph 1:18-19; Job 5:9; Ps 83:18; 135:6; Dan 4:2-3; 6:27; Rev 15:3',
+              'cf. Gen 17:1; Ex 15:11; Ps 72:18; 90:2; Acts 2:1-7, 11; Eph 1:18-19; Job 5:9; Ps 83:18; 135:6; Dan 4:2-3; 6:27; Rev 15:3',
             credits: [SPCK],
           },
           {
@@ -3791,7 +3667,7 @@ export const COMMENTARY_NOTES = [
         after: ['you all tongues confess', 'thee all tongues confess'],
         references: [
           {
-            verses: 'cf. Phil 2:11',
+            verses: 'Phil 2:11',
             credits: [
               {
                 work: 'lexorandi',
@@ -3877,12 +3753,16 @@ export const COMMENTARY_NOTES = [
         after: ['whom you have made', 'to all men'],
         references: [
           {
+            verses: '2 Cor 1:3',
+            credits: [SPCK, { work: 'bailey1', place: 'p. 103', leaf: 140 }],
+          },
+          {
             verses:
               'cf. Gen 32:10; 2 Sam 7:18; 1 Chron 29:10, 13; Ps 63:3; 75:1; 106:2; 139:18; 145:7-20; Is 63:7; Tit 3:5; Ps 57:10; 107:8; 138:2; Luke 17:17-18',
             credits: [SPCK],
           },
           {
-            verses: 'cf. 2 Cor 1:3; 1 Thess 5:18',
+            verses: 'cf. 1 Thess 5:18',
             credits: [SPCK, { work: 'bailey1', place: 'p. 103', leaf: 140 }],
           },
         ],
@@ -4011,12 +3891,19 @@ export const COMMENTARY_NOTES = [
         after: ['supplications to you', 'supplications unto thee'],
         references: [
           {
+            verses: 'Acts 1:14',
+            credits: [
+              SPCK,
+              { work: 'shepherd', place: 'on Prayer Book p. 20' },
+            ],
+          },
+          {
             verses:
               'cf. Ps 10:17; Luke 11:1; Acts 4:24; Eph 6:18; 1 Tim 1:12, 14; Heb 12:28; Ps 62:8; 66:8; Is 8:19; 2 Tim 4:22',
             credits: [SPCK],
           },
           {
-            verses: 'cf. Acts 1:14; 2:1',
+            verses: 'cf. Acts 2:1',
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book p. 20' },
@@ -4048,13 +3935,13 @@ export const COMMENTARY_NOTES = [
         after: ['best for us'],
         references: [
           {
+            verses: 'Ps 145:18-19',
+            credits: [SPCK, { work: 'bailey1', place: 'p. 36', leaf: 73 }],
+          },
+          {
             verses:
               'cf. Ps 20:1, 4-5; 21:2; Jonah 2:7; Luke 22:42; 1 Cor 10:23; Phil 1:22-23; Ps 17:1; 88:2; 1 Cor 6:12; 2 Cor 8:10',
             credits: [SPCK],
-          },
-          {
-            verses: 'cf. Ps 145:18-19',
-            credits: [SPCK, { work: 'bailey1', place: 'p. 36', leaf: 73 }],
           },
         ],
       },
@@ -4063,7 +3950,7 @@ export const COMMENTARY_NOTES = [
         references: [
           {
             verses:
-              'cf. Hab 2:14; Matt 6:33; John 17:3; 1 Tim 2:3-4; 1 John 5:20; Tit 2:12; Heb 13:14; 1 John 2:3',
+              '1 Tim 2:3-4; cf. Hab 2:14; Matt 6:33; John 17:3; 1 John 5:20; Tit 2:12; Heb 13:14; 1 John 2:3',
             credits: [SPCK],
           },
         ],
@@ -4119,20 +4006,6 @@ export const COMMENTARY_NOTES = [
         credits: [{ work: 'procter', leaf: 428 }],
       },
     ],
-    scripture: [
-      {
-        verses: '2 Cor 13:14',
-        credits: [
-          SPCK,
-          { work: 'hatchett', place: 'p. 148' },
-          {
-            work: 'lexorandi',
-            place: 'AI-generated, matched by wording',
-            unit: 'US1928.the-grace-8',
-          },
-        ],
-      },
-    ],
     units: ['US1928.the-grace-8'],
     passages: ['grace', 'grace-procter'],
   },
@@ -4146,15 +4019,6 @@ export const COMMENTARY_NOTES = [
         text: 'This is Saint Paul’s prayer for the Christians of Rome. The American Prayer Book of 1979 added it as a closing sentence.',
       },
     ],
-    scripture: [
-      {
-        verses: 'Rom 15:13',
-        credits: [
-          { work: 'bcp1979evening' },
-          { work: 'hatchett', place: 'p. 132' },
-        ],
-      },
-    ],
     units: ['US1979.rite-two.do-may-the-god-of-hope'],
   },
   {
@@ -4165,15 +4029,6 @@ export const COMMENTARY_NOTES = [
     origin: [
       {
         text: 'This is Saint Paul’s song of praise in the middle of his letter to the Ephesians. The American Prayer Book of 1979 added it as a closing sentence.',
-      },
-    ],
-    scripture: [
-      {
-        verses: 'Eph 3:20-21',
-        credits: [
-          { work: 'bcp1979evening' },
-          { work: 'hatchett', place: 'p. 132' },
-        ],
       },
     ],
     units: ['US1979.rite-two.do-glory-to-god-whose-power'],

@@ -15,12 +15,15 @@ import { createStore } from 'vuex';
 
 import Collect from '@/components/Collect.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
+import OfficeNoteReferences from '@/components/OfficeNoteReferences.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
+import OfficeNoteText from '@/components/OfficeNoteText.vue';
 import OfficePhraseNote from '@/components/OfficePhraseNote.vue';
 import passages from '@/data/commentaryPassages';
 import { PASSAGES, WORKS } from '@/data/commentaryWorks';
 import {
   commentaryNotes,
+  groupsOf,
   loadCommentaryNotes,
   notesForModules,
   phrasesOf,
@@ -43,11 +46,13 @@ const plugins = () => [createStore({ state: { settings: {} } })];
 /** Every list of references: [{ note, verses, credits }] */
 const allReferences = () =>
   commentaryNotes.value.flatMap((note) =>
-    [
-      ...(note.scripture || []),
-      ...(note.phrases || []).flatMap(({ references }) => references),
-    ].map((list) => ({ note, ...list }))
+    (note.phrases || [])
+      .flatMap(({ references }) => references)
+      .map((list) => ({ note, ...list }))
   );
+
+const showSources = (wrapper) =>
+  wrapper.find('.note-references__sources').trigger('click');
 
 beforeAll(loadCommentaryNotes);
 
@@ -226,9 +231,8 @@ describe('commentary notes', () => {
         expect(WORKS[work], `${id}: ${work}`).toBeTruthy();
       }
       for (const { after, references } of phrases) {
-        expect(after.length, id).toBeGreaterThan(0);
         expect(references.length, id).toBeGreaterThan(0);
-        for (const words of after) {
+        for (const words of after || []) {
           expect(words, id).toMatch(/^[a-z]+( [a-z]+)*$/);
         }
       }
@@ -282,19 +286,12 @@ describe('commentary notes', () => {
       expect(verses, note.id).not.toMatch(/cf\. \d+(:|;|$)/);
     }
     // Also where several works are credited
-    for (const { id, phrases = [], scripture = [] } of commentaryNotes.value) {
-      for (const lists of [scripture, ...phrases.map((p) => p.references)]) {
-        const allusions = lists.flatMap(({ verses }) =>
-          splitReferences(verses).map(({ allusion }) => allusion)
-        );
-        expect(allusions, id).toEqual([...allusions].sort());
+    for (const { id, phrases = [] } of commentaryNotes.value) {
+      for (const { references } of phrases) {
+        const quoted = groupsOf(references).map((group) => group.quoted);
+        expect(quoted, id).toEqual([...quoted].sort((a, b) => b - a));
       }
     }
-    expect(splitReferences('Ps 51:15; cf. Rom 13:12; 14:1')).toEqual([
-      { text: 'Ps 51:15', citation: 'Psalm 51:15', allusion: false },
-      { text: 'Rom 13:12', citation: 'Romans 13:12', allusion: true },
-      { text: '14:1', citation: 'Romans 14:1', allusion: true },
-    ]);
   });
 
   it('has every canticle, but not on the appointed psalms', () => {
@@ -315,7 +312,158 @@ describe('commentary notes', () => {
     expect(notesForModules([{ name: 'Psalms', lines }])).toEqual([{}]);
   });
 
-  it('credits the references beside the phrases to the book of 1839', () => {
+  /** The notes on the phrases of a collect, as [words before it, note] */
+  const marked = (content) => {
+    const lines = [line(content, 'leader'), line('Amen.')];
+    const [notes] = notesForModules([module('Collect', ...lines)]);
+    return (phrasesOf(lines, notes)[0] || []).map((phrase) => [
+      content.slice(0, phrase.at).split(' ').slice(-2).join(' '),
+      phrase,
+    ]);
+  };
+
+  it('numbers a reference for a phrase after the words of the prayer', () => {
+    for (const [prayer, words] of [
+      [
+        'Watch over thy child, N., O Lord, as his days increase; bless him and guide him, and keep him unspotted from the world. Strengthen him when he stands; comfort him when discouraged or sorrowful; raise him up if he fall; and in his heart may thy peace which passeth understanding abide all the days of his life; through Jesus Christ our Lord.',
+        'passeth understanding',
+      ],
+      [
+        'Watch over your child, N., O Lord, as his days increase; bless him and guide him, and keep him unspotted from the world. Strengthen him when he stands; comfort him when discouraged or sorrowful; raise him up if he falls; and in his heart may your peace which passes understanding abide all the days of his life; through Jesus Christ our Lord.',
+        'passes understanding',
+      ],
+    ]) {
+      const [[before, phrase], ...more] = marked(prayer);
+      expect(more).toEqual([]);
+      expect(before).toBe(words);
+      expect(phrase.references[0].verses).toBe('Phil 4:7');
+    }
+  });
+
+  it('numbers the references for a whole text at its end', async () => {
+    const lines = [
+      line('The Kyrie', 'heading'),
+      line('Lord, have mercy upon us.'),
+      line('Christ, have mercy upon us.'),
+      line('Lord, have mercy upon us.'),
+    ];
+    const [notes] = notesForModules([module('The Prayers', ...lines)]);
+    const found = phrasesOf(lines, notes);
+    expect(Object.keys(found)).toEqual(['3']);
+    const [phrase] = found[3];
+    expect(phrase.at).toBe(lines[3].content.length);
+    expect(phrase.words).toBeUndefined();
+    expect(phrase.references[0].credits[0].work).toBe('references');
+    const wrapper = mount(OfficePhraseNote, {
+      props: { phrase, open: true },
+      global: { plugins: [createStore({ state: { settings: {} } })] },
+    });
+    await showSources(wrapper);
+    expect(wrapper.text()).toContain('(SPCK, 1839');
+  });
+
+  it('has no number where the office prints the citation', () => {
+    const lines = [
+      line('MAGNIFICAT', 'heading'),
+      line('My soul magnifies the Lord, *'),
+      line('to Abraham and his children for ever.'),
+      line('Luke 1:46-55', 'citation'),
+    ];
+    const [notes] = notesForModules([module('First Canticle', ...lines)]);
+    expect(notes[1].id).toBe('magnificat');
+    expect(phrasesOf(lines, notes)).toEqual({});
+  });
+
+  it('puts "cf." once before the passages that a text does not quote', async () => {
+    const wrapper = mount(OfficeNoteReferences, {
+      props: {
+        references: groupsOf([
+          {
+            verses: 'Ps 51:15; cf. Is 6:5; 7:1',
+            credits: [{ work: 'references' }],
+          },
+          {
+            verses: 'Rom 1:1; cf. Jer 1:6',
+            credits: [{ work: 'shepherd', place: 'p. 1' }],
+          },
+        ]),
+      },
+      global: { plugins: plugins() },
+    });
+    const text = () => wrapper.text().replace(/\s+/g, ' ');
+    expect(text()).toBe('Ps 51:15; Rom 1:1; cf. Is 6:5; 7:1; Jer 1:6');
+
+    // The button where nothing can hover
+    await showSources(wrapper);
+    expect(text()).toBe(
+      'Ps 51:15 (SPCK, 1839); Rom 1:1 (Shepherd, p. 1); cf. Is 6:5; 7:1 (SPCK, 1839); Jer 1:6 (Shepherd, p. 1)'
+    );
+    await showSources(wrapper);
+    expect(text()).not.toContain('SPCK');
+
+    // No sources to show for a reference of our own
+    await wrapper.setProps({ references: groupsOf([{ verses: 'cf. Ps 1' }]) });
+    expect(text()).toBe('cf. Ps 1');
+    expect(wrapper.find('button').exists()).toBe(false);
+  });
+
+  it('names the sources of a reference in its tooltip', async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(OfficeNoteReferences, {
+      props: {
+        references: [
+          {
+            verses: 'Ps 40:13; 70:1',
+            quoted: true,
+            credits: [{ work: 'references' }],
+          },
+        ],
+      },
+      global: { plugins: [createStore({ state: { settings: {} } })] },
+    });
+    const verse = wrapper.findAll('.note-verse')[1];
+    const tip = () => verse.find('.note-verse__tip');
+    const enter = async (pointerType) => {
+      const event = new Event('pointerenter');
+      verse.element.dispatchEvent(Object.assign(event, { pointerType }));
+      await vi.advanceTimersByTimeAsync(200);
+    };
+    await enter('touch');
+    expect(tip().exists()).toBe(false);
+    await enter('mouse');
+    expect(tip().text()).toBe('SPCK, 1839');
+    expect(tip().find('a').attributes('href')).toBe(WORKS.references.url);
+    expect(verse.find('a').attributes('aria-describedby')).toBe(
+      tip().attributes('id')
+    );
+    await verse.trigger('pointerleave');
+    expect(tip().exists()).toBe(false);
+    vi.useRealTimers();
+  });
+
+  it('says beside a text, not in its note, where Scripture is used', () => {
+    const [[, phrase]] = marked(
+      'O God, our times are in your hand: Look with favor, we pray.'
+    );
+    expect(phrase.references[0].verses).toBe('Ps 31:15');
+    const note = commentaryNotes.value.find(
+      ({ id }) => id === 'prayer-67-for-a-birthday'
+    );
+    const wrapper = mount(OfficeNoteText, { props: { note } });
+    expect(wrapper.text()).not.toContain('Ps 31:15');
+    expect(wrapper.text()).toContain('found through Lex Orandi');
+  });
+
+  it('has no number for words that a prayer no longer has', () => {
+    const references = [{ verses: 'cf. Heb 7:25' }];
+    expect(
+      phrasesOf([line('We pray for your Church.')], {
+        0: { id: 'x', phrases: [{ after: ['ever liveth'], references }] },
+      })
+    ).toEqual({});
+  });
+
+  it('credits the references beside the phrases to the book of 1839', async () => {
     const lines = [
       line('Almighty God, give us grace to cast away the works of', 'leader'),
       line('darkness, and put on the armor of light.', 'leader'),
@@ -326,6 +474,7 @@ describe('commentary notes', () => {
       props: { phrase, open: true },
       global: { plugins: [createStore({ state: { settings: {} } })] },
     });
+    await showSources(wrapper);
     const credit = wrapper.find('.note-credits a');
     expect(credit.text()).toBe('SPCK, 1839');
     expect(credit.attributes('title')).toContain('marginal references');
@@ -352,7 +501,7 @@ describe('commentary notes', () => {
   it('names each passage once at a phrase', () => {
     for (const { id, phrases = [] } of commentaryNotes.value) {
       for (const { references } of phrases) {
-        const shown = references.flatMap(({ verses }) =>
+        const shown = groupsOf(references).flatMap(({ verses }) =>
           splitReferences(verses).map(({ text, citation }) => citation || text)
         );
         expect(new Set(shown).size, id).toBe(shown.length);
@@ -360,7 +509,7 @@ describe('commentary notes', () => {
     }
   });
 
-  it('marks the references of Lex Orandi itself as AI-generated', () => {
+  it('marks the references of Lex Orandi itself as AI-generated', async () => {
     const lines = [
       line(
         'O God, the Father of all, whose Son commanded us to love our enemies:',
@@ -374,6 +523,7 @@ describe('commentary notes', () => {
       props: { phrase, open: true },
       global: { plugins: plugins() },
     });
+    await showSources(wrapper);
     expect(wrapper.text()).toContain(
       'Matt 5:44 (Lex Orandi, AI-generated, editor’s judgment)'
     );
@@ -483,7 +633,9 @@ describe('commentary notes', () => {
 
   it('knows the book of every reference', () => {
     for (const { note, verses } of allReferences()) {
-      for (const { text, citation } of splitReferences(verses)) {
+      for (const { text, citation } of splitReferences(
+        verses.replace('cf. ', '')
+      )) {
         // The sites with the passages lack the Apocrypha.
         if (/^(Tob|Wisd|Prayer) |^\d+:\d+(-\d+)?$/.test(text) && !citation)
           continue;
