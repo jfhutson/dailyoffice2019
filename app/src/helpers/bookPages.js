@@ -266,10 +266,12 @@ function headingPage(heading, lines, office) {
   );
 }
 
-// The office's modules, with `book_page` on each heading that has a page.
-// `office` is a key of OFFICES.
+// The office's modules, with `book_page` on each heading that has a page,
+// unless the heading before it already gave the same one. `office` is a key of
+// OFFICES.
 export function withBookPages(modules, office) {
   if (!modules || !offices[office]) return modules;
+  let last = null;
   return modules.map((module) => {
     const lines = module.lines || [];
     return {
@@ -283,7 +285,9 @@ export function withBookPages(modules, office) {
           next < 0 ? rest : rest.slice(0, next),
           office
         );
-        return page ? { ...line, book_page: page } : line;
+        if (!page || page === last) return line;
+        last = page;
+        return { ...line, book_page: page };
       }),
     };
   });

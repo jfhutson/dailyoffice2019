@@ -120,6 +120,25 @@ describe('pages of the printed book', () => {
     ).toBeUndefined();
   });
 
+  it('gives a page once while the headings stay on it', () => {
+    const headings = (...titles) => ({
+      name: titles[0],
+      lines: titles.map((title) => line('heading', title)),
+    });
+    const modules = withBookPages(
+      [
+        headings('The Prayers', 'The Suffrages'),
+        headings('A Collect for Peace', 'Not in the book'),
+        headings('A Collect for Grace'),
+        headings('The Suffrages'),
+      ],
+      'morning_prayer'
+    );
+    expect(
+      modules.flatMap((module) => module.lines.map((l) => l.book_page))
+    ).toEqual([21, undefined, 23, undefined, undefined, 21]);
+  });
+
   it('leaves the modules of the API untouched', () => {
     const modules = [{ name: 'Part', lines: [line('heading', 'Venite')] }];
     withBookPages(modules, 'morning_prayer');
