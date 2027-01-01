@@ -534,8 +534,12 @@ export const LITANY_NOTES = [
         after: ['for your names sake', 'for thy names sake'],
         references: [
           {
+            verses: 'Ps 44:26',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 157' }],
+          },
+          {
             verses:
-              'Ps 44:26; 79:9; Jer 14:7; cf. Num 10:35; Ps 106:7-8; 12:5; 109:26',
+              'Ps 79:9; Jer 14:7; cf. Num 10:35; Ps 106:7-8; 12:5; 109:26',
             credits: [SPCK],
           },
         ],
@@ -554,9 +558,10 @@ export const LITANY_NOTES = [
         after: ['in the time before them', 'in the old time before them'],
         references: [
           {
-            verses: 'Ps 44:1; cf. Ps 78:2-4; Joel 1:2-3; Ps 119:52',
-            credits: [SPCK],
+            verses: 'Ps 44:1',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 157' }],
           },
+          { verses: 'cf. Ps 78:2-4; Joel 1:2-3; Ps 119:52', credits: [SPCK] },
         ],
       },
       {

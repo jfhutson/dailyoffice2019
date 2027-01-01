@@ -975,7 +975,11 @@ export const COLLECT_NOTES = [
         references: [
           {
             verses: '1 John 3:8',
-            credits: [SPCK, { work: 'bailey1', place: 'p. 144', leaf: 181 }],
+            credits: [
+              SPCK,
+              { work: 'bailey1', place: 'p. 144', leaf: 181 },
+              { work: 'hatchett', place: 'p. 195' },
+            ],
           },
           {
             verses:
@@ -1011,7 +1015,11 @@ export const COLLECT_NOTES = [
         references: [
           {
             verses: '1 John 3:3',
-            credits: [SPCK, { work: 'bailey1', place: 'p. 145', leaf: 182 }],
+            credits: [
+              SPCK,
+              { work: 'bailey1', place: 'p. 145', leaf: 182 },
+              { work: 'hatchett', place: 'p. 195' },
+            ],
           },
           {
             verses: 'cf. 2 Cor 7:1; 1 Pet 1:14-16; Matt 5:8; Phil 2:5; Tit 1:2',
@@ -1023,13 +1031,20 @@ export const COLLECT_NOTES = [
         after: ['and glorious kingdom'],
         references: [
           {
-            verses: 'Matt 24:30; 1 John 3:2',
+            verses: '1 John 3:2',
+            credits: [
+              SPCK,
+              { work: 'bailey1', place: 'p. 145', leaf: 182 },
+              { work: 'hatchett', place: 'p. 195' },
+            ],
+          },
+          {
+            verses: 'Matt 24:30',
             credits: [SPCK, { work: 'bailey1', place: 'p. 145', leaf: 182 }],
           },
-          { verses: 'Phil 3:21', credits: [SPCK] },
           {
             verses:
-              'cf. Matt 25:31; 1 Cor 15:49; Col 3:4; Mark 14:16; Phil 2:5-6; 1 Thess 4:16',
+              'Phil 3:21; cf. Matt 25:31; 1 Cor 15:49; Col 3:4; Mark 14:16; Phil 2:5-6; 1 Thess 4:16',
             credits: [SPCK],
           },
         ],
@@ -1068,8 +1083,11 @@ export const COLLECT_NOTES = [
         after: ['are worth nothing', 'are nothing worth'],
         references: [
           {
-            verses:
-              'cf. Matt 22:37-40; 1 Cor 13:1-3, 13; 1 Tim 1:5; 1 John 3:17-18; 4:20; 5:3',
+            verses: 'cf. 1 Cor 13:1-3, 13',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 172' }],
+          },
+          {
+            verses: 'cf. Matt 22:37-40; 1 Tim 1:5; 1 John 3:17-18; 4:20; 5:3',
             credits: [SPCK],
           },
         ],
@@ -1167,7 +1185,10 @@ export const COLLECT_NOTES = [
       {
         after: ['and contrite hearts'],
         references: [
-          { verses: 'Ps 51:10, 17', credits: [SPCK] },
+          {
+            verses: 'Ps 51:10, 17',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 173' }],
+          },
           {
             verses: 'cf. Is 66:2; Luke 18:13; Is 57:15; Eph 2:10; 4:24',
             credits: [SPCK],
@@ -1463,8 +1484,11 @@ export const COLLECT_NOTES = [
         after: ['himself our nature', 'him our nature'],
         references: [
           {
-            verses:
-              'cf. John 1:14; Phil 2:5, 7; 1 Tim 3:16; Heb 2:14, 16; Gal 4:4',
+            verses: 'cf. Phil 2:5, 7',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 176' }],
+          },
+          {
+            verses: 'cf. John 1:14; 1 Tim 3:16; Heb 2:14, 16; Gal 4:4',
             credits: [SPCK],
           },
         ],
@@ -1478,7 +1502,11 @@ export const COLLECT_NOTES = [
           },
           {
             verses: 'cf. Phil 2:8',
-            credits: [SPCK, { work: 'bailey1', place: 'p. 159', leaf: 196 }],
+            credits: [
+              SPCK,
+              { work: 'bailey1', place: 'p. 159', leaf: 196 },
+              { work: 'hatchett', place: 'p. 176' },
+            ],
           },
         ],
       },
@@ -2241,8 +2269,12 @@ export const COLLECT_NOTES = [
         after: ['ever and ever', 'world without end'],
         references: [
           {
+            verses: 'cf. Col 3:1-2',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 183' }],
+          },
+          {
             verses:
-              'cf. Ps 73:24; Matt 6:20-21; John 15:9; 2 Cor 5:6-8; Eph 2:4-6, 19; Phil 1:23; 3:20; Col 3:1-4; 1 Thess 4:16-17; Tit 2:13; Heb 6:19-20; 1 Pet 1:7-9; 1 John 1:3; Rev 7:15',
+              'cf. Ps 73:24; Matt 6:20-21; John 15:9; 2 Cor 5:6-8; Eph 2:4-6, 19; Phil 1:23; 3:20; Col 3:3-4; 1 Thess 4:16-17; Tit 2:13; Heb 6:19-20; 1 Pet 1:7-9; 1 John 1:3; Rev 7:15',
             credits: [SPCK],
           },
         ],
@@ -3132,7 +3164,11 @@ export const COLLECT_NOTES = [
           },
           {
             verses: 'cf. Phil 4:8',
-            credits: [SPCK, { work: 'bailey1', place: 'p. 199', leaf: 236 }],
+            credits: [
+              SPCK,
+              { work: 'bailey1', place: 'p. 199', leaf: 236 },
+              { work: 'hatchett', place: 'p. 190' },
+            ],
           },
         ],
       },
@@ -4472,6 +4508,15 @@ export const COLLECT_NOTES = [
         ],
       },
       {
+        after: ['our lord and our god'],
+        references: [
+          {
+            verses: 'John 20:28',
+            credits: [{ work: 'hatchett', place: 'p. 196' }],
+          },
+        ],
+      },
+      {
         after: ['in your sight', 'in thy sight'],
         references: [
           {
@@ -4649,8 +4694,19 @@ export const COLLECT_NOTES = [
             ],
           },
           {
-            verses:
-              'cf. John 3:1-8; 17:17; Eph 5:25, 27; Col 1:21-22; Heb 2:11-13; Jude 24-25; Rev 1:5-6; 3:5',
+            verses: 'cf. Eph 5:25, 27',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 199' }],
+          },
+          {
+            verses: 'cf. Col 1:21-22',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 199' }],
+          },
+          {
+            verses: 'cf. Jude 24-25',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 199' }],
+          },
+          {
+            verses: 'cf. John 3:1-8; 17:17; Heb 2:11-13; Rev 1:5-6; 3:5',
             credits: [SPCK],
           },
         ],
@@ -5310,7 +5366,11 @@ export const COLLECT_NOTES = [
       {
         after: ['the chief cornerstone'],
         references: [
-          { verses: 'Ps 118:22-23; Eph 2:19-22; 1 Pet 2:6', credits: [SPCK] },
+          {
+            verses: 'Eph 2:20-22',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 188' }],
+          },
+          { verses: 'Ps 118:22-23; Eph 2:19; 1 Pet 2:6', credits: [SPCK] },
           {
             verses: 'Is 28:16',
             credits: [SPCK, { work: 'bailey1', place: 'p. 260', leaf: 297 }],
@@ -5336,7 +5396,11 @@ export const COLLECT_NOTES = [
       {
         after: ['by their doctrine', 'bond of peace'],
         references: [
-          { verses: 'Eph 4:3-6, 13', credits: [SPCK] },
+          {
+            verses: 'Eph 4:3',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 188' }],
+          },
+          { verses: 'Eph 4:4-6, 13', credits: [SPCK] },
           {
             verses: '1 Cor 1:10',
             credits: [
@@ -5939,7 +6003,7 @@ export const LATER_COLLECT_NOTES = [
         after: ['his face from shame'],
         references: [
           {
-            verses: 'Is 50:6',
+            verses: 'Is 50:6; cf. Is 53',
             credits: [{ work: 'hatchett', place: 'p. 177' }],
           },
         ],

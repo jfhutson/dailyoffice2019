@@ -41,6 +41,17 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
+    phrases: [
+      {
+        after: ['own peace i leave with you', 'my peace i give unto you'],
+        references: [
+          {
+            verses: 'John 14:27',
+            credits: [{ work: 'hatchett', place: 'p. 134' }],
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'prayer-4-for-the-unity-of-all-christian-people',
@@ -126,6 +137,7 @@ export const PRAYER_NOTES = [
                 place: 'AI-generated, matched by wording',
                 unit: 'US1928.pt-unity',
               },
+              { work: 'hatchett', place: 'p. 559' },
             ],
           },
         ],
@@ -681,7 +693,10 @@ export const PRAYER_NOTES = [
         references: [
           {
             verses: 'Ps 9:4',
-            credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 35-36' }],
+            credits: [
+              { work: 'shepherd', place: 'on Prayer Book pp. 35-36' },
+              { work: 'hatchett', place: 'p. 561' },
+            ],
           },
         ],
       },
@@ -696,6 +711,7 @@ export const PRAYER_NOTES = [
                 place: 'AI-generated, matched by wording',
                 unit: 'US1928.pt-courts-of-justice',
               },
+              { work: 'hatchett', place: 'p. 561' },
             ],
           },
         ],
@@ -1022,7 +1038,11 @@ export const PRAYER_NOTES = [
         after: ['unto all nations'],
         references: [
           {
-            verses: 'Ps 67:1-2; cf. Ps 25:4; 119:15; Matt 6:10; Luke 2:30-32',
+            verses: 'Ps 67:2',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 556' }],
+          },
+          {
+            verses: 'Ps 67:1; cf. Ps 25:4; 119:15; Matt 6:10; Luke 2:30-32',
             credits: [SPCK],
           },
         ],
@@ -1055,8 +1075,12 @@ export const PRAYER_NOTES = [
         after: ['righteousness of life'],
         references: [
           {
+            verses: 'Eph 4:3',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 556' }],
+          },
+          {
             verses:
-              'Eph 4:1-3; cf. Mic 6:8; 2 Cor 13:11; Phil 3:16; 1 Tim 3:9; 2 Tim 1:13; 2:19; Tit 2:11-12; Heb 13:9; Tit 1:13-16',
+              'Eph 4:1-2; cf. Mic 6:8; 2 Cor 13:11; Phil 3:16; 1 Tim 3:9; 2 Tim 1:13; 2:19; Tit 2:11-12; Heb 13:9; Tit 1:13-16',
             credits: [SPCK],
           },
         ],
