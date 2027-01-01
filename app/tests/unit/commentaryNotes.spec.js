@@ -144,6 +144,26 @@ describe('commentary notes', () => {
     expect(opening('O Lord, open my lips', 'Psalm 51:15')).toBeUndefined();
   });
 
+  it('gives each set of suffrages its own note', () => {
+    for (const [words, id] of [
+      ['O Lord, show your mercy upon us;', 'suffrages'],
+      [
+        'That this evening may be holy, good, and peaceful,',
+        'suffrages-evening',
+      ],
+    ]) {
+      expect(
+        ids([
+          module(
+            'The Suffrages',
+            line('The Suffrages', 'heading'),
+            line(words, 'leader_dialogue')
+          ),
+        ])
+      ).toEqual([{ 1: id }]);
+    }
+  });
+
   it('shows each note once, and none for headings or rubrics', () => {
     const grace = 'The grace of our Lord Jesus Christ, and the love of God';
     expect(

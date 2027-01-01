@@ -3347,6 +3347,31 @@ export const COMMENTARY_NOTES = [
     passages: ['after-lords-prayer'],
   },
   {
+    id: 'suffrages-evening',
+    title: 'The evening suffrages',
+    opens: ['that this evening may be holy good and peaceful'],
+    books: [{ name: '1979', work: 'bcp1979evening' }],
+    origin: [
+      {
+        ai: 'These petitions are based on the litany that closes the evening service of the Eastern churches.',
+        quotes: [
+          {
+            text: 'based on the concluding litany of the evening office in Eastern churches',
+            work: 'hatchett',
+            leaf: 154,
+          },
+        ],
+      },
+    ],
+    texts: [
+      {
+        label: 'The Eastern litany in English',
+        work: 'shann',
+        text: 'That the whole evening may be perfect, holy, peaceful and sinless, let us ask of the Lord. … Vouchsafe, O Lord. … An Angel of peace, a faithful guide, a guardian of our souls and bodies, let us ask of the Lord. Pardon and remission of our sins and of our transgressions, let us ask of the Lord. What is good and profitable for our souls, and peace for the world, let us ask of the Lord. That the remaining time of our life may be spent in peace and repentance, let us ask of the Lord. A Christian end to our life, without pain and shame, peaceful, and a good confession before the terrible judgment-seat of Christ let us ask. Commemorating our most holy, most pure, most blessed glorious Lady, the God-bearing ever-virgin Mary, together with all the Saints, let us commend ourselves and one another, and all our life to Christ our God.',
+      },
+    ],
+  },
+  {
     id: 'collect-of-the-day',
     title: 'The collects',
     section: 'Collect(s) of the Day',

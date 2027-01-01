@@ -241,6 +241,10 @@ export const WORKS = {
     name: 'The Treasury of Devotion, 1901 edition',
     url: 'https://archive.org/details/treasuryofdevoti00hoskuoft',
   },
+  shann: {
+    name: 'Shann, Euchology: A Manual of Prayers of the Holy Orthodox Church, 1891',
+    url: 'https://ccel.org/s/shann/euchology/htm/ii.htm',
+  },
   coverdale: {
     name: 'Coverdale, Fruitful Lessons, in his Writings and Translations, 1844',
     url: 'https://archive.org/details/india.history.resource.52679',
