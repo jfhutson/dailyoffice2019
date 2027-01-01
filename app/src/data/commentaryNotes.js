@@ -1165,6 +1165,7 @@ export const COMMENTARY_NOTES = [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
               { work: 'bailey1', place: 'p. 5', leaf: 42 },
+              { work: 'hatchett', place: 'p. 101' },
             ],
           },
           {
@@ -1173,11 +1174,21 @@ export const COMMENTARY_NOTES = [
             credits: [SPCK],
           },
           {
-            verses: 'cf. Is 53:6; 1 Pet 2:25',
+            verses: 'cf. Is 53:6',
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
               { work: 'bailey1', place: 'p. 5', leaf: 42 },
+              { work: 'hatchett', place: 'p. 101' },
+            ],
+          },
+          {
+            verses: 'cf. 1 Pet 2:25',
+            credits: [
+              SPCK,
+              { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
+              { work: 'bailey1', place: 'p. 5', leaf: 42 },
+              { work: 'hatchett', place: 'p. 101' },
             ],
           },
         ],
@@ -1235,6 +1246,10 @@ export const COMMENTARY_NOTES = [
             verses:
               'cf. 1 Kings 8:46; 2 Kings 21:15; Eccles 7:20; Lam 3:40-42; Rom 3:23; 7:14-15; 1 John 3:4; Gen 3:11-12; Num 5:7; Jud 6:10; Jer 3:13; Dan 9:5-6',
             credits: [SPCK],
+          },
+          {
+            verses: 'cf. Rom 7:8-25',
+            credits: [{ work: 'hatchett', place: 'p. 101' }],
           },
         ],
       },
@@ -1305,6 +1320,7 @@ export const COMMENTARY_NOTES = [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
               { work: 'bailey1', place: 'p. 7', leaf: 44 },
+              { work: 'hatchett', place: 'p. 101' },
             ],
           },
         ],
@@ -1319,7 +1335,10 @@ export const COMMENTARY_NOTES = [
           },
           {
             verses: 'cf. Rom 15:8',
-            credits: [{ work: 'shepherd', place: 'on Prayer Book pp. 5-6' }],
+            credits: [
+              { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
+              { work: 'hatchett', place: 'p. 101' },
+            ],
           },
         ],
       },
@@ -1332,6 +1351,7 @@ export const COMMENTARY_NOTES = [
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
+              { work: 'hatchett', place: 'p. 101' },
             ],
           },
           {
@@ -1344,6 +1364,7 @@ export const COMMENTARY_NOTES = [
             credits: [
               { work: 'shepherd', place: 'on Prayer Book pp. 5-6' },
               { work: 'bailey1', place: 'p. 8', leaf: 45 },
+              { work: 'hatchett', place: 'p. 101' },
             ],
           },
         ],
@@ -1352,8 +1373,12 @@ export const COMMENTARY_NOTES = [
         after: ['holy name'],
         references: [
           {
+            verses: 'cf. John 14:13',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 101' }],
+          },
+          {
             verses:
-              'cf. Ps 99:3; 111:9; Matt 5:16; John 14:13; 15:8; 1 Cor 6:20; 10:31; Eph 3:20-21; Phil 1:11; 1 Pet 4:11',
+              'cf. Ps 99:3; 111:9; Matt 5:16; John 15:8; 1 Cor 6:20; 10:31; Eph 3:20-21; Phil 1:11; 1 Pet 4:11',
             credits: [SPCK],
           },
         ],
@@ -2172,8 +2197,11 @@ export const COMMENTARY_NOTES = [
         after: ['army of martyrs praise you', 'army of martyrs praise thee'],
         references: [
           {
-            verses:
-              'cf. Acts 4:24; 10:43; 16:25; Rev 7:9-15; 20:4; Ps 145:10-11',
+            verses: 'cf. Rev 7:9-15',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 118' }],
+          },
+          {
+            verses: 'cf. Acts 4:24; 10:43; 16:25; Rev 20:4; Ps 145:10-11',
             credits: [SPCK],
           },
         ],
@@ -2428,6 +2456,17 @@ export const COMMENTARY_NOTES = [
     ],
     units: ['US1928.benedicite'],
     passages: ['benedicite'],
+    phrases: [
+      {
+        after: ['all you works of the lord', 'all ye works of the lord'],
+        references: [
+          {
+            verses: 'cf. Ps 148',
+            credits: [{ work: 'hatchett', place: 'p. 113' }],
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'jubilate',
@@ -2478,6 +2517,17 @@ export const COMMENTARY_NOTES = [
       },
     ],
     passages: ['magnificat'],
+    phrases: [
+      {
+        after: ['god my savior'],
+        references: [
+          {
+            verses: 'cf. 1 Sam 2:1-10',
+            credits: [{ work: 'hatchett', place: 'p. 114' }],
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'cantate-domino',
@@ -2748,6 +2798,7 @@ export const COMMENTARY_NOTES = [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book p. 84' },
               { work: 'bailey1', place: 'p. 329', leaf: 366 },
+              { work: 'hatchett', place: 'p. 116' },
             ],
           },
           {
@@ -3196,6 +3247,7 @@ export const COMMENTARY_NOTES = [
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 30-31' },
+              { work: 'hatchett', place: 'p. 124' },
             ],
           },
           {
@@ -3208,8 +3260,12 @@ export const COMMENTARY_NOTES = [
         after: ['sing with joy', 'chosen people joyful'],
         references: [
           {
+            verses: 'Ps 132:9',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 124' }],
+          },
+          {
             verses:
-              'Ps 132:9, 16; cf. 2 Chron 6:41; Is 61:10; Ps 5:11; 72:1; Is 56:7',
+              'Ps 132:16; cf. 2 Chron 6:41; Is 61:10; Ps 5:11; 72:1; Is 56:7',
             credits: [SPCK],
           },
         ],
@@ -3223,6 +3279,7 @@ export const COMMENTARY_NOTES = [
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book pp. 30-31' },
+              { work: 'hatchett', place: 'p. 124' },
             ],
           },
           {
@@ -3275,8 +3332,12 @@ export const COMMENTARY_NOTES = [
         after: ['holy spirit from us'],
         references: [
           {
+            verses: 'Ps 51:10-11',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 124' }],
+          },
+          {
             verses:
-              'Ps 51:10-11; cf. Gen 6:3; Ezek 36:27, 29; Matt 5:8; Zech 13:1; Rom 12:2; Eph 4:23',
+              'cf. Gen 6:3; Ezek 36:27, 29; Matt 5:8; Zech 13:1; Rom 12:2; Eph 4:23',
             credits: [SPCK],
           },
         ],
@@ -3503,8 +3564,12 @@ export const COMMENTARY_NOTES = [
         after: ['perfect freedom'],
         references: [
           {
+            verses: 'cf. John 8:32, 36',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 126' }],
+          },
+          {
             verses:
-              'cf. Matt 11:29-30; John 8:32, 36; Rom 6:20, 22; Gal 5:1; Ps 119:45; Is 61:1; 1 Cor 7:22; James 1:25',
+              'cf. Matt 11:29-30; Rom 6:20, 22; Gal 5:1; Ps 119:45; Is 61:1; 1 Cor 7:22; James 1:25',
             credits: [SPCK],
           },
         ],
@@ -3526,9 +3591,10 @@ export const COMMENTARY_NOTES = [
         after: ['any adversaries'],
         references: [
           {
-            verses: 'cf. Ps 27:1, 3; 28:7; 59:16; Eph 6:11-18',
-            credits: [SPCK],
+            verses: 'cf. Ps 27:1, 3',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 126' }],
           },
+          { verses: 'cf. Ps 28:7; 59:16; Eph 6:11-18', credits: [SPCK] },
           {
             verses: 'cf. Phil 1:28',
             credits: [
@@ -4538,7 +4604,11 @@ export const COMMENTARY_NOTES = [
       {
         after: ['hope of glory'],
         references: [
-          { verses: 'Col 1:3-5, 26-27', credits: [SPCK] },
+          {
+            verses: 'Col 1:27',
+            credits: [SPCK, { work: 'hatchett', place: 'p. 130' }],
+          },
+          { verses: 'Col 1:3-5, 26', credits: [SPCK] },
           {
             verses: 'cf. Rom 5:1-2',
             credits: [SPCK, { work: 'bailey1', place: 'p. 106', leaf: 143 }],
@@ -4651,6 +4721,7 @@ export const COMMENTARY_NOTES = [
             credits: [
               SPCK,
               { work: 'shepherd', place: 'on Prayer Book p. 20' },
+              { work: 'hatchett', place: 'p. 131' },
             ],
           },
           {
