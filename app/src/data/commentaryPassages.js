@@ -699,39 +699,4 @@ export default {
       [15, 'It was one of the Suffrages of Prime and Compline.'],
     ],
   },
-  'advent-1-goulburn': {
-    paragraphs: [
-      'This magnificent Collect was first made in 1549. It came from the pen of Cranmer and those who were engaged under him in revising the old Latin Offices, and adapting them to the use of the Reformed Church …',
-      'It is obviously founded upon a text in the Epistle, the very words of which text it adopts, so that no one can possibly mistake the reference. … “The night is far spent, the day is at hand: let us therefore cast off the works of darkness, and let us put on the armour of light.”<sup>1</sup> And what is the simple, holy, beautiful thought of the Apostle, as it flows on from point to point under the guidance of the Holy Ghost? The day of Christ’s second coming, which shall cheer the drooping hearts of His faithful ones, dispel all shadows, clear up all doubts, and chase away all sorrows, is at hand. What we do when a new day dawns upon us, is to cast away our sleeping apparel, spring up from our beds, and clothe ourselves in the attire of the day. What we have to do, as the Second Advent draws nearer and nearer, shining ever more and more unto the perfect day, is “to awake out of” the “sleep” of spiritual sloth, and cast away that raiment of “works of darkness” in which we have enwrapped ourselves …',
-      'Before leaving the Collect, observe how skilfully the writer has combined in it the two lines of Advent meditation, the retrospect of the first with the anticipation of the second Advent, and how judiciously he has thrown each into high relief by its vivid contrast with the other. “Jesus Christ came to visit us <i>in great humility</i>;” “He shall come again <i>in his glorious Majesty</i> to judge both the quick and dead.” …',
-      'What then shall we learn from the fact that this, the first Collect of the Christian Year, is also the most doctrinal? This lesson, at all events, will not be amiss nor unsuitable to our times, that the whole structure of Christian Prayer is built upon doctrine … Prayer is nothing else than the voice of faith apprehending that truth,—taking that truth to itself.',
-    ],
-    notes: [[1, 'Rom. xiii. 12.']],
-  },
-  'advent-2-goulburn': {
-    paragraphs: [
-      'This Collect, like the preceding one, is due to our Reformers, and first made its appearance in 1549. …',
-      '“Grant that we may in such wise hear them, read, mark, learn, and inwardly digest them.” The different verbs, you observe, are so arranged as to give the idea of a gradual progress from a superficial acquaintance with the Holy Scriptures to the profoundest reception of them in the inner man. … “Hearing” and “reading” are referred to separately, which perhaps we may regard as an historical note, indicating the date of the composition. For, at the time when this Collect was drawn up, the case was a very common one indeed of those who, while they could “hear” the Scriptures read, could not (either from want of education, or from scarcity of Bibles) “read” them for themselves. … The word “mark,” indicates simple attention to what is read; and it is closely connected with the next word “learn,” inasmuch as marking leads on to learning; it is only by marking that we can learn to any purpose. …',
-      'But if we are duly to profit by them, another and more difficult mental effort must follow upon attention; a mental effort for which attention prepares the way and lays the foundation—<i>thought</i>. It is thought by which we compare Scripture with Scripture, raise difficulties and solve them, and answer such questions as these, “How can this passage be of practical service to me? How may it warn me against my dangers, guide me in my perplexities, comfort me in my troubles, strengthen my faith, animate my hope, enlarge my sympathies?” This latter kind of thought stands to the mind in the same relation in which the faculty of digestion does to the body,—it is the means by which nourishment is assimilated and made to recruit the frame. …',
-      'And thus the subject of this Collect, if given in full, is <i>the right use of Holy Scripture, as a means of preparing for the Second Advent</i>.',
-    ],
-  },
-  'advent-3-goulburn': {
-    paragraphs: [
-      'This is the first of four Collects, which were drawn up in connexion with the Savoy Conference in 1661 … the author (probably it was Cosin, Bishop of Durham; at all events his name stood at the head of the Commission appointed to revise the Book of Common Prayer) followed as his model rather the Collects framed at the Reformation in 1549 than those of the early Office books. …',
-      'The idea is that Christian ministers are called to be pioneers of the Second Advent, clearing the way, and preparing the minds of the people for the Lord’s appearing in glorious majesty, as St. John the Baptist cleared the way for His appearing in great humility. … For nothing was St. John the Baptist more remarkable than for putting Christ forward, while he himself retired into the shade. … And such, too, should be the character of Christian ministers; they should fasten the minds and hearts of the people on their Master and not on themselves. …',
-      'Again; “<i>stewards</i> of the mysteries of God.” A steward or housekeeper is only a dispenser of another man’s stores; the stores do not belong to him. Nor do the guests, who are entertained at a banquet, think so much of the skill and thrift of the steward as of the resources and liberality of the host. So Christian ministers are mere stewards, dispensing to Christian people not the inferences and conjectures of their own minds, but the Word and Sacraments of God, with which at their ordination they are solemnly entrusted.',
-    ],
-  },
-  'advent-4-goulburn': {
-    paragraphs: [
-      'In the first two Collects of Advent we have seen the work of the English Reformers; in the third the work of the Revisers of 1662. The Collect for the fourth Sunday is the first in the series which is translated from the old Latin Offices. …',
-      '“Come <i>among us</i>.” It is worthy of note that the “among us” was inserted by our Reformers in 1549 in translating the Collect. It does not occur in the original Latin, which has merely, “O Lord, raise up, we pray thee, thy power and come.” This insertion is a delicate touch enough; but like the delicate touch of a master hand in an etching, it gives great expression. First, it reminds one of the text already quoted, which may be called the text of the First Advent—“The Word was made flesh and dwelt” (tabernacled) “<i>among us</i>.”<sup>1</sup> …',
-      'This last clause, “in running the race that is set before us,” was inserted at the last Review of the Book of Common Prayer in 1662. … The imagery, as is well known, is that of the ancient footrace. Only one can win the prize in such a competition.<sup>2</sup> And no one who carries a weight in his hand, or has any encumbrance from his raiment, can expect to win. Besetting sin is the encumbering weight, the entangling raiment, which clogs our movements in the heavenward race … What we must look to, in order to our being freed from the obstructions of besetting sin, is God’s mercy in Christ delivering us from its guilt, and God’s grace in Christ helping us against its power. And observe how the word “help” implies our own earnest efforts. No one, in propriety of speech, talks of helping an inanimate object.',
-    ],
-    notes: [
-      [1, 'St. John i. 14.'],
-      [2, 'See 1 Cor. ix. 24.'],
-    ],
-  },
 };

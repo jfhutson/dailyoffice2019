@@ -32,6 +32,18 @@
     :passage="passage"
     @resize="$emit('resize')"
   />
+  <div v-if="note.further" class="note-credit note-further">
+    Further reading:
+    <template v-for="({ work, leaf, url }, index) in note.further" :key="work"
+      ><template v-if="index">; </template
+      ><a
+        :href="url || workUrl(work, leaf)"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ WORKS[work].name }}</a
+      ></template
+    >
+  </div>
   <div v-if="units.length" class="note-credit">
     Some references found through Lex Orandi
     <template v-for="{ book, url } in units" :key="url"
@@ -47,6 +59,7 @@ import { computed } from 'vue';
 import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
+import { WORKS, workUrl } from '@/data/commentaryWorks';
 import { unitUrl } from '@/helpers/commentaryNotes';
 
 const props = defineProps({

@@ -236,6 +236,7 @@ describe('commentary notes', () => {
     for (const note of commentaryNotes.value) {
       const { id, title, books = [], origin, original, texts = [] } = note;
       const { quotes = [], phrases = [], passages: sections = [] } = note;
+      const { further = [] } = note;
       expect(title, id).toBeTruthy();
       // The source, in whole sentences
       expect(origin.length, id).toBeGreaterThan(0);
@@ -258,6 +259,7 @@ describe('commentary notes', () => {
         ...books,
         ...texts,
         ...quotes,
+        ...further,
         ...(original ? [original] : []),
         ...origin.flatMap(({ quote, quotes: rests = [], ...part }) => [
           ...(quote ? [part] : []),
@@ -935,6 +937,29 @@ describe('notes in the office', () => {
       expect(wrapper.text()).not.toContain('Commentary');
     } finally {
       width.mockRestore();
+    }
+  });
+
+  it('links the chapters on the text that are too long to quote', () => {
+    const scan = 'https://archive.org/details';
+    const compass = 'https://anglicancompass.com/the-history-of-the';
+    for (const [id, urls] of [
+      [
+        'collect-the-first-sunday-of-advent',
+        [
+          `${scan}/collectsofdayexp01goul/page/n108`,
+          `${scan}/commentuponcolle00jame_1/page/n12`,
+          `${compass}-advent-collects/#h-the-first-sunday-in-advent`,
+        ],
+      ],
+      [
+        'collect-christmas-eve',
+        [`${compass}-christmas-collects/#h-christmas-eve`],
+      ],
+    ]) {
+      wrapper = mount(OfficeNoteText, { props: { note: noteOf(id) } });
+      const links = wrapper.findAll('.note-further a');
+      expect(links.map((link) => link.attributes('href'))).toEqual(urls);
     }
   });
 
