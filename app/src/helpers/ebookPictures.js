@@ -24,14 +24,10 @@ async function decode(blob) {
   }
 }
 
-// The part to keep: `from` and `to`, of the picture's height, and without what
-// is to the left of `left`, of its width
-async function toJpeg(blob, [from, to, left]) {
+async function toJpeg(blob) {
   const image = await decode(blob);
-  const fullWidth = image.width || image.naturalWidth;
-  const width = Math.round(fullWidth * (1 - left));
-  const fullHeight = image.height || image.naturalHeight;
-  const height = Math.round(fullHeight * (to - from));
+  const width = image.width || image.naturalWidth;
+  const height = image.height || image.naturalHeight;
   if (!width || !height) return null;
   const scale = Math.min(1, MAX_SIDE / Math.max(width, height));
   const canvas = document.createElement('canvas');
@@ -42,17 +38,7 @@ async function toJpeg(blob, [from, to, left]) {
   // A transparent picture goes on white, not black.
   context.fillStyle = '#ffffff';
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(
-    image,
-    fullWidth * left,
-    fullHeight * from,
-    width,
-    height,
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
   image.close?.();
   const jpeg = await new Promise((resolve) =>
     canvas.toBlob(resolve, 'image/jpeg', QUALITY)
@@ -63,21 +49,15 @@ async function toJpeg(blob, [from, to, left]) {
 /*
   A loader for one book: load(url) resolves to { href, bytes, mediaType }
   for the book's images/ folder, or null. Each picture is fetched only once.
-  "letter.webp#0.1,0.5,0.2" is the part of that picture from a tenth to half of
-  the way down, without the fifth of it at the left.
 */
 export function pictureLoader({ fetch = window.fetch.bind(window) } = {}) {
   const loaded = new Map();
   let count = 0;
   async function fetchOne(url) {
-    const [address, part = '0,1,0'] = url.split('#');
     try {
-      const response = await fetch(address);
+      const response = await fetch(url);
       if (!response.ok) return null;
-      const bytes = await toJpeg(
-        await response.blob(),
-        part.split(',').map(Number)
-      );
+      const bytes = await toJpeg(await response.blob());
       if (!bytes) return null;
       count += 1;
       return {

@@ -127,7 +127,8 @@ for whoever works on it next.
   without an engraving opens with a Lombardic capital, whatever it is.
 - The painted alphabet has A to Z. A text in another script, or one that opens with an
   accented letter, keeps the woodcut or Lombardic initial.
-- E-books follow the setting too, with the same pictures as the offices' pages.
+- E-books follow the setting too, with the same pictures as the offices' pages. Where a painted
+  letter is too tall for an e-reader, the book has another of the same letter.
 
 ### Pictures and fonts
 
@@ -202,9 +203,10 @@ more is drawn a little smaller). The same goes into `src/data/`:
 - `width`, `height` and, for a psalm, `size`.
 - `top`, for a prayer's or lesson's letter with a stem that rises above it, as for the
   engravings. Beside a psalm's, the title and first verse stand beside the stem.
-- `body`, for a letter much taller than its field: what e-books show, since an e-reader can't
-  set text beside a picture of more than half a page. It is the field's top and bottom, as parts
-  of the height, and where the paint starts there, as a part of the width.
+
+An e-reader can't set text beside a picture of more than half a page. For a letter much taller
+than its field, name another in `src/helpers/ebookInitials.js`: whole, of the same letter,
+with a scene that suits the text.
 
 Then run `scripts/make-initial-shapes.py`, which finds where the text comes in beside the
 stem. On a phone a picture takes up to about half of the width, and in the book view it is never

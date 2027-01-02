@@ -154,15 +154,13 @@ describe.each([
 
 describe('a lesson in an e-book', () => {
   const page = (html) => {
-    const image = { href: 'images/romans.jpg' };
+    const image = { href: 'images/reader.jpg' };
     const { xhtml } = officePage(
       { date: new Date(2026, 11, 1), office: 'office/morning_prayer' },
       {
         modules: modules(lesson('Romans 1', html)),
-        // The letter without its stem, which is too tall for a page
-        initials: new Map([
-          [`painted/lessons/romans.webp#${initials.romans.body}`, image],
-        ]),
+        // The P of Romans is too tall for an e-reader (ebookInitials.js).
+        initials: new Map([['painted/psalms/heth.webp', image]]),
       },
       'en',
       { dropCaps: true }
@@ -176,7 +174,7 @@ describe('a lesson in an e-book', () => {
   it('has its picture, for the letter that the words then lack', () => {
     const doc = page(boxed(ROMANS));
     const img = doc.querySelector('.html .pictured > img');
-    expect(img.getAttribute('src')).toBe('../images/romans.jpg');
+    expect(img.getAttribute('src')).toBe('../images/reader.jpg');
     expect(img.getAttribute('alt')).toBe('P');
     expect(doc.querySelector('.drop-cap--pictured').textContent).toMatch(
       /^\s*aul, a servant/
