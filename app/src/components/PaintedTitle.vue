@@ -12,7 +12,7 @@
     v-if="initial"
     class="painted-title"
     :class="{ 'painted-title--followed': followed }"
-    :style="{ '--size': size }"
+    :style="{ '--size': size, '--aspect': initial.width / initial.height }"
   >
     <a
       class="painted-title__link"
@@ -113,7 +113,13 @@ const address = computed(
 
 <style scoped>
 .painted-title {
-  --initial-height: calc(var(--size) * clamp(6rem, 30vw, 9.25rem));
+  /* In the book view it has to fit on the page (--most, BookReader.vue), and
+     on a phone it leaves the words about half of the screen. */
+  --initial-height: min(
+    var(--size) * clamp(6rem, 30vw, 9.25rem),
+    var(--most, 100rem),
+    52vw / var(--aspect)
+  );
   display: flex;
   align-items: center;
   justify-content: center;

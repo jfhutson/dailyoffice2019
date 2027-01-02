@@ -167,16 +167,20 @@ export function openingLetter(html) {
 function setPicture({ paragraph, before }, name) {
   markParagraph(paragraph, before, PICTURED);
   const doc = paragraph.ownerDocument;
-  const { file, link, about, size, width, height } = textInitial(name);
+  const { file, link, about, size, top, width, height } = textInitial(name);
   const folder = initialFolder(name);
   const shape = initialShape(folder, name);
   const edge = initialEdge(folder, name, { width, height });
   const anchor = doc.createElement('a');
-  anchor.className =
-    size > 1.4 ? 'prayer-initial prayer-initial--tall' : 'prayer-initial';
+  anchor.className = 'prayer-initial';
+  anchor.classList.toggle('prayer-initial--tall', size > 1.4);
+  anchor.classList.toggle('prayer-initial--long', size > 2.7);
+  const measures =
+    `--size: ${size}; --aspect: ${width / height}` +
+    (top ? `; --top: ${top}` : '');
   anchor.setAttribute(
     'style',
-    `--size: ${size}; --edge: ${edge}${shape ? `; shape-outside: ${shape}` : ''}`
+    `${measures}; --edge: ${edge}${shape ? `; shape-outside: ${shape}` : ''}`
   );
   anchor.href = link;
   anchor.title = about;
@@ -190,6 +194,13 @@ function setPicture({ paragraph, before }, name) {
   image.alt = about;
   anchor.append(image);
   paragraph.before(anchor);
+  // Beside a flourish above the letter the text starts lower.
+  if (top) {
+    const drop = doc.createElement('span');
+    drop.className = 'prayer-initial-drop';
+    drop.setAttribute('style', measures);
+    paragraph.before(drop);
+  }
   return size * BESIDE_PICTURE;
 }
 

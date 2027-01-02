@@ -127,7 +127,8 @@ for whoever works on it next.
   without an engraving opens with a Lombardic capital, whatever it is.
 - The painted alphabet has A to Z. A text in another script, or one that opens with an
   accented letter, keeps the woodcut or Lombardic initial.
-- E-books follow the setting too, with the same pictures as the offices' pages.
+- E-books follow the setting too, with the same pictures as the offices' pages. Where a painted
+  letter is too tall for an e-reader, the book has another of the same letter.
 
 ### Pictures and fonts
 
@@ -192,6 +193,24 @@ paint, by an outline in `scripts/prayer-initials.json`. Those of the lessons are
 the same way, with `lesson-initials.json` and `lessonInitials.json`, and
 `src/helpers/lessonInitials.js` lists them by the verse where the lesson starts. The lesson
 in John 20 has the letter of the Collect for Peace.
+
+Cut round the whole letter: its stem, tail, curls and leaves, and not only the square field
+with the scene. Leave out the page's text and its other ornament. A bar that runs on up the
+margin may end at a joint. `size` in the script's JSON file is the height of the whole picture
+beside a square letter's, so a letter with a long stem has a large one (4 at most; a letter that would need
+more is drawn a little smaller). The same goes into `src/data/`:
+
+- `width`, `height` and, for a psalm, `size`.
+- `top`, for a prayer's or lesson's letter with a stem that rises above it, as for the
+  engravings. Beside a psalm's, the title and first verse stand beside the stem.
+
+An e-reader can't set text beside a picture of more than half a page. For a letter much taller
+than its field, name another in `src/helpers/ebookInitials.js`: whole, of the same letter,
+with a scene that suits the text.
+
+Then run `scripts/make-initial-shapes.py`, which finds where the text comes in beside the
+stem. On a phone a picture takes up to about half of the width, and in the book view it is never
+taller than the page leaves room for.
 
 Look at what a letter shows before using it.
 

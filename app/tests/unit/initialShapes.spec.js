@@ -69,7 +69,7 @@ describe('the text beside a painted letter', () => {
     expect(edgeOf(prayer('confession'))).toBe(0);
   });
 
-  it('only moves left going down', () => {
+  it('comes in and goes out again by steps worth taking', () => {
     const known = { lessons, prayers, psalms };
     Object.entries(shapes).forEach(([folder, pictures]) => {
       Object.entries(pictures).forEach(([name, { steps = [] }]) => {
@@ -77,10 +77,11 @@ describe('the text beside a painted letter', () => {
         steps.reduce(
           ([lastY, lastX], [y, x]) => {
             expect(y).toBeGreaterThan(lastY);
-            expect(x).toBeLessThan(lastX);
+            expect(Math.abs(x - lastX)).toBeGreaterThan(11);
+            expect(x).toBeLessThanOrEqual(100);
             return [y, x];
           },
-          [0, 100]
+          [-1, 100]
         );
       });
     });

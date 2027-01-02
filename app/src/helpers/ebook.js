@@ -26,13 +26,8 @@ import {
   officeWoodcutLines,
 } from '@/helpers/dropCap';
 import { markEngravedInitials } from '@/helpers/engravedInitials';
-import { textInitial } from '@/helpers/initialPictures';
-import {
-  initialPlace,
-  initialSize,
-  markPaintedTitles,
-  paintedInitial,
-} from '@/helpers/paintedInitials';
+import { bookInitial, bookTitleInitial } from '@/helpers/ebookInitials';
+import { markPaintedTitles } from '@/helpers/paintedInitials';
 import { bySubcategory } from '@/helpers/prayerSubcategories';
 import { CROSS, lineWithCross, markCrossLines } from '@/helpers/signOfTheCross';
 import {
@@ -840,23 +835,13 @@ function openingLines(lines, module, modules) {
   the text there, or for that of the Latin `title` (markPaintedTitles).
 */
 function linePicture(line, black) {
-  if (line.initial) return textInitial(line.initial, black);
+  if (line.initial) return bookInitial(line.initial, black);
   const { picture, title } = line.section || {
     picture: line.picture,
     title: line.content,
   };
-  const initial = paintedInitial(picture, title);
-  if (!initial) return null;
-  const { letter, width, height, scene, file, about } = initial;
-  return {
-    letter,
-    width,
-    height,
-    title,
-    file: file || `painted/psalms/${picture}.webp`,
-    size: initialSize(initial),
-    about: `${about || scene}. ${initialPlace(initial).source}`,
-  };
+  const initial = bookTitleInitial(picture, title);
+  return initial && { ...initial, title };
 }
 
 // markPaintedTitles, for the pictures that the book has. A title without its

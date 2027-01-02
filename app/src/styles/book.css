@@ -667,7 +667,6 @@
 :is(#main, .book) .prayer-initial {
   float: left;
   --initial-gap: 0.6em;
-  --picture-height: min(var(--size) * min(6.8em, 32vw), var(--most, 100em));
   margin: calc(0.4em - var(--rise)) var(--initial-gap) 0.25em
     calc(-1 * min(var(--edge) * var(--picture-height), var(--hang-room)));
   border-radius: var(--radius-sm);
@@ -676,10 +675,13 @@
 /* The stem of a painted K rises above the rest. Under a heading it rises beside
    that, which is centered, so that the text need not start lower. */
 :is(#main, .book) :is(.prayer-initial, .prayer-initial-drop) {
-  --rise: min(
-    var(--top, 0) * var(--size) * min(6.8em, 32vw),
-    var(--stem-room, 0em)
+  /* One with long curls leaves the words about half of a phone's screen. */
+  --picture-height: min(
+    var(--size) * min(6.8em, 32vw),
+    var(--most, 100em),
+    52vw / var(--aspect, 1)
   );
+  --rise: min(var(--top, 0) * var(--picture-height), var(--stem-room, 0em));
 }
 
 :is(#main, .book)
@@ -687,6 +689,13 @@
   + div
   > :is(.prayer-initial, .prayer-initial-drop) {
   --stem-room: 2.8em;
+}
+
+/* Above a lesson's letter is a line from the left, or the space under it. */
+:is(#main, .book)
+  :is(.officeHTML, .readingText)
+  :is(.prayer-initial, .prayer-initial-drop) {
+  --stem-room: 1em;
 }
 
 /* An engraving starts a little above the first line's capitals: most are faint
@@ -717,7 +726,7 @@
 :is(#main, .book) .prayer-initial__picture {
   display: block;
   width: auto;
-  height: calc(var(--size) * min(6.8em, 32vw));
+  height: var(--picture-height);
 }
 
 /* Not over a sign of the cross that stands before it */
@@ -729,11 +738,11 @@
    the first line's capitals, 0.17em down that line, meets an engraving's. */
 :is(#main, .book) .prayer-initial-drop {
   display: block;
-  height: calc(var(--top) * var(--size) * min(6.8em, 32vw) - var(--rise));
+  height: calc(var(--top) * var(--picture-height) - var(--rise));
 }
 
 :is(#main, .book) .prayer-initial--engraved + .prayer-initial-drop {
-  height: calc(var(--top) * var(--size) * min(6.8em, 32vw) - 0.17em);
+  height: calc(var(--top) * var(--picture-height) - 0.17em);
 }
 
 /* Engravings are ink on clear paper: light ink, on a dark page. */
