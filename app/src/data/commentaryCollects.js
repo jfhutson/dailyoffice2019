@@ -109,6 +109,14 @@ export const COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-advent-collects/#h-the-first-sunday-in-advent',
       },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-first-sunday-of-advent',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2018/12/03/the-advent-collect-a-breakdown/',
+      },
     ],
   },
   {
@@ -212,6 +220,14 @@ export const COLLECT_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-advent-collects/#h-the-second-sunday-in-advent',
+      },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-28-the-sunday-closest-to-november-16',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2018/12/12/the-scripture-collect/',
       },
     ],
   },
@@ -404,6 +420,10 @@ export const COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-advent-collects/#h-the-fourth-sunday-in-advent',
       },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-third-sunday-of-advent-2',
+      },
     ],
   },
   {
@@ -505,6 +525,18 @@ export const COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-christmas-day',
       },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-nativity-of-our-lord-jesus-christ-3',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2018/12/29/christmas-day-versus-sunday/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-nativity-of-our-lord-jesus-christ-an-anglican-perspective/#the-bcp-collect-and-proper-preface',
+      },
     ],
   },
   {
@@ -578,6 +610,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 180 },
       { work: 'james', leaf: 36 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-john-apostle-and-evangelist-an-anglican-perspective/#the-bcp-2019-collect-and-christmas-preface',
+      },
     ],
   },
   {
@@ -685,6 +721,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 188 },
       { work: 'james', leaf: 42 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-holy-innocents-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
+      },
     ],
   },
   {
@@ -778,6 +818,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 205 },
       { work: 'james', leaf: 58 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-epiphany-the-manifestation-of-our-lord-jesus-christ-to-the-gentiles-january-6',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-epiphany-of-our-lord-jesus-christ-an-anglican-perspective/#the-bcp-2019-collect-preface-and-propers',
+      },
     ],
   },
   {
@@ -858,6 +906,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 217 },
       { work: 'james', leaf: 67 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-fourth-sunday-after-the-epiphany',
+      },
     ],
   },
   {
@@ -931,6 +983,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 231 },
       { work: 'james', leaf: 75 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/02/05/pairing-a-collect-a-hymn/',
+      },
     ],
   },
   {
@@ -1004,6 +1060,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 238 },
       { work: 'james', leaf: 78 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/02/13/the-collects-for-epiphany-v/',
+      },
     ],
   },
   {
@@ -1127,6 +1187,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 245 },
       { work: 'james', leaf: 82 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2018/11/15/the-last-epiphany/',
+      },
     ],
   },
   {
@@ -1212,6 +1276,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 267 },
       { work: 'james', leaf: 94 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-seventh-sunday-after-the-epiphany',
+      },
     ],
   },
   {
@@ -1310,6 +1378,14 @@ export const COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-ash-wednesday',
       },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-ash-wednesday',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/ash-wednesday-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -1391,6 +1467,10 @@ export const COLLECT_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-second-sunday-in-lent',
+      },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-third-sunday-in-lent',
       },
     ],
   },
@@ -1635,6 +1715,10 @@ export const COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collect-for-palm-sunday',
       },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/palm-sunday-an-anglican-perspective/#the-bcp-2019-collect-and-proper-preface',
+      },
     ],
   },
   {
@@ -1718,6 +1802,10 @@ export const COLLECT_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/behold-this-thy-family-cranmers-good-friday-collects/#h-the-first-good-friday-collect',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/good-friday-an-anglican-perspective/#the-bcp-2019-collect',
       },
     ],
   },
@@ -2001,6 +2089,14 @@ export const COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collects-for-easter-day',
       },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/meditation-on-the-collect-for-easter-sunday',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/easter-day-an-anglican-perspective/#the-bcp-2019-collects-and-proper-preface',
+      },
     ],
   },
   {
@@ -2140,6 +2236,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 388 },
       { work: 'james', leaf: 190 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-15-the-sunday-closest-to-august-17',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/05/06/the-collect-for-easter-iii/',
+      },
     ],
   },
   {
@@ -2303,6 +2407,10 @@ export const COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-fifth-sunday-in-lent',
       },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-fifth-sunday-in-lent',
+      },
     ],
   },
   {
@@ -2381,6 +2489,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 415 },
       { work: 'james', leaf: 207 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-5-the-sunday-closest-to-june-8',
+      },
     ],
   },
   {
@@ -2456,6 +2568,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 422 },
       { work: 'james', leaf: 212 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/ascension-day-an-anglican-perspective/#the-bcp-2019-collect-and-proper-preface',
+      },
     ],
   },
   {
@@ -2519,6 +2635,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 429 },
       { work: 'james', leaf: 216 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-seventh-sunday-of-easter-the-sunday-after-the-ascension',
+      },
     ],
   },
   {
@@ -2605,6 +2725,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 437 },
       { work: 'james', leaf: 220 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/06/02/the-first-collect-for-pentecost/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-day-of-pentecost-an-anglican-perspective/#the-bcp-2019-collects',
+      },
     ],
   },
   {
@@ -2705,6 +2833,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 12 },
       { work: 'james', leaf: 235 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-first-sunday-after-pentecost-trinity-sunday',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/trinity-sunday-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -2802,6 +2938,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 19 },
       { work: 'james', leaf: 242 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-sixth-sunday-after-the-epiphany',
+      },
     ],
   },
   {
@@ -2884,6 +3024,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 26 },
       { work: 'james', leaf: 246 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-7-the-sunday-closest-to-june-22',
+      },
     ],
   },
   {
@@ -3054,6 +3198,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 40 },
       { work: 'james', leaf: 255 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-12-the-sunday-closest-to-july-27',
+      },
     ],
   },
   {
@@ -3255,6 +3403,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 61 },
       { work: 'james', leaf: 271 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-17-the-sunday-closest-to-august-31',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/06/26/collect-for-proper-7/',
+      },
     ],
   },
   {
@@ -3331,6 +3487,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 68 },
       { work: 'james', leaf: 275 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/07/01/collect-for-proper-8/',
+      },
     ],
   },
   {
@@ -3416,6 +3576,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 75 },
       { work: 'james', leaf: 280 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-14-the-sunday-closest-to-august-10',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/07/02/pairing-a-collect-with-a-hymn/',
+      },
     ],
   },
   {
@@ -3588,6 +3756,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 88 },
       { work: 'james', leaf: 288 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-21-the-sunday-closest-to-september-28',
+      },
     ],
   },
   {
@@ -3690,6 +3862,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 100 },
       { work: 'james', leaf: 292 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-22-the-sunday-closest-to-october-5',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/27/proper-12-a-collect-that-could-be-a-sermon/',
+      },
     ],
   },
   {
@@ -3758,6 +3938,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 107 },
       { work: 'james', leaf: 296 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-26-the-sunday-closest-to-november-2',
+      },
     ],
   },
   {
@@ -3827,6 +4011,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 115 },
       { work: 'james', leaf: 301 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-25-the-sunday-closest-to-october-26',
+      },
     ],
   },
   {
@@ -3993,6 +4181,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 134 },
       { work: 'james', leaf: 309 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-13-the-sunday-closest-to-august-3',
+      },
     ],
   },
   {
@@ -4061,6 +4253,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 141 },
       { work: 'james', leaf: 312 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-23-the-sunday-closest-to-october-12',
+      },
     ],
   },
   {
@@ -4210,6 +4406,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 156 },
       { work: 'james', leaf: 320 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-19-the-sunday-closest-to-september-14',
+      },
     ],
   },
   {
@@ -4283,6 +4483,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 177 },
       { work: 'james', leaf: 329 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-6-the-sunday-closest-to-june-15',
+      },
     ],
   },
   {
@@ -4463,6 +4667,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 198 },
       { work: 'james', leaf: 344 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2018/11/20/stir-up-o-lord/',
+      },
     ],
   },
   {
@@ -4566,6 +4774,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 54 },
       { work: 'james', leaf: 266 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-sixth-sunday-of-easter',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/rogation-sunday-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -4720,6 +4936,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 170 },
       { work: 'james', leaf: 326 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2018/10/02/grant-thy-faithful-people-pardon-and-peace/',
+      },
     ],
   },
   {
@@ -4760,6 +4980,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 212 },
       { work: 'james', leaf: 350 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-andrew-the-apostle-an-anglican-perspective/#grace-to-follow-without-delay',
+      },
     ],
   },
   {
@@ -4823,6 +5047,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 221 },
       { work: 'james', leaf: 357 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2018/12/21/faith-never-found-wanting/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-thomas-the-apostle-an-anglican-perspective/#the-bcp-collect-and-preface',
+      },
     ],
   },
   {
@@ -4905,6 +5137,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 228 },
       { work: 'james', leaf: 364 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/01/25/praying-in-light-of-st-pauls-conversion/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-conversion-of-saint-paul-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
+      },
     ],
   },
   {
@@ -5012,6 +5252,18 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 236 },
       { work: 'james', leaf: 371 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-presentation-of-our-lord-jesus-christ-in-the-temple-february-2',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/02/02/the-presentation-purification-candlemas/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-presentation-of-christ-in-the-temple-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
+      },
     ],
   },
   {
@@ -5061,6 +5313,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 245 },
       { work: 'james', leaf: 377 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-matthias-the-apostle-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
+      },
     ],
   },
   {
@@ -5144,6 +5400,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 253 },
       { work: 'james', leaf: 384 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-annunciation-of-our-lord-jesus-christ-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
+      },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/illumine-the-world-a-commentary-on-the-midday-collects/#h-collect-4-the-incarnation-of-christ',
+      },
     ],
   },
   {
@@ -5193,6 +5457,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 260 },
       { work: 'james', leaf: 389 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-mark-the-evangelist-an-anglican-perspective/#the-bcp-2019-collect-and-proper-preface',
+      },
     ],
   },
   {
@@ -5264,6 +5532,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 267 },
       { work: 'james', leaf: 396 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-fifth-sunday-of-easter',
+      },
     ],
   },
   {
@@ -5360,6 +5632,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 284 },
       { work: 'james', leaf: 406 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/06/24/the-collect-for-st-johns-nativity/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-nativity-of-saint-john-the-baptist-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -5514,6 +5794,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 331 },
       { work: 'james', leaf: 426 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/08/24/generic-or-specific-saints-day-collects/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-bartholomew-the-apostle-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -5573,6 +5861,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 339 },
       { work: 'james', leaf: 432 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-matthew-apostle-and-evangelist-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -5636,6 +5928,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 349 },
       { work: 'james', leaf: 438 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/holy-michael-and-all-angels-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -5683,6 +5979,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 360 },
       { work: 'james', leaf: 446 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-luke-evangelist-and-companion-of-paul-an-anglican-perspective/#wholesome-medicine-for-diseased-souls',
+      },
     ],
   },
   {
@@ -5790,6 +6090,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 368 },
       { work: 'james', leaf: 452 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-8-the-sunday-closest-to-june-29',
+      },
     ],
   },
   {
@@ -5866,6 +6170,14 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn2', leaf: 383 },
       { work: 'james', leaf: 458 },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-all-saints-day-november-1',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/all-saints-day-an-anglican-perspective/#the-collect-and-the-communion-of-saints',
+      },
     ],
   },
   {
@@ -5944,6 +6256,10 @@ export const COLLECT_NOTES = [
     further: [
       { work: 'goulburn1', leaf: 172 },
       { work: 'james', leaf: 32 },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-stephen-deacon-and-martyr-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -6046,6 +6362,12 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.pt-ordination-candidates-alt'],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/ember-days-an-anglican-perspective/#the-first-ember-collect',
+      },
+    ],
   },
 ];
 
@@ -6145,6 +6467,10 @@ export const LATER_COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-christmas-eve',
       },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-nativity-of-our-lord-christmas-day-2-of-3',
+      },
     ],
   },
   {
@@ -6180,6 +6506,14 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-the-first-sunday-of-christmas',
+      },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-first-sunday-after-christmas-day-2',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2018/12/29/christmas-day-versus-sunday/',
       },
     ],
   },
@@ -6227,6 +6561,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-the-second-sunday-of-christmas',
+      },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-second-sunday-after-christmas-day',
       },
     ],
   },
@@ -6319,6 +6657,12 @@ export const LATER_COLLECT_NOTES = [
         references: [{ verses: 'cf. Acts 2', credits: [{ work: 'hatchett' }] }],
       },
     ],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/world-mission-sunday-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
+      },
+    ],
   },
   {
     id: 'collect-the-last-sunday-of-epiphany-transfiguration',
@@ -6336,6 +6680,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'transfiguration',
         url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-last-sunday-after-the-epiphany',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/transfiguration-sunday-an-anglican-perspective/#the-bcp-2019-collect',
       },
     ],
   },
@@ -6368,6 +6716,10 @@ export const LATER_COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-first-sunday-in-lent',
       },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/03/11/know-and-obey/',
+      },
     ],
   },
   {
@@ -6390,6 +6742,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-fourth-sunday-in-lent',
+      },
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-fourth-sunday-in-lent',
       },
     ],
   },
@@ -6521,6 +6877,10 @@ export const LATER_COLLECT_NOTES = [
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collect-for-maundy-thursday',
       },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/maundy-thursday-an-anglican-perspective/#the-bcp-2019-collect-and-proper-preface',
+      },
     ],
   },
   {
@@ -6557,6 +6917,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collects-for-holy-saturday-and-easter-eve',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/holy-saturday-an-anglican-perspective/',
       },
     ],
   },
@@ -6662,6 +7026,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collects-for-easter-day',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/easter-day-an-anglican-perspective/#the-bcp-2019-collects-and-proper-preface',
       },
     ],
   },
@@ -6891,6 +7259,10 @@ export const LATER_COLLECT_NOTES = [
         work: 'transfiguration',
         url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-fourth-sunday-of-easter',
       },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/good-shepherd-sunday-an-anglican-perspective/#the-bcp-2019-collect-and-proper-preface',
+      },
     ],
   },
   {
@@ -6937,6 +7309,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'transfiguration',
         url: 'https://www.transfigurationchurch.org/collects/the-collect-for-whitsunday-the-day-of-pentecost',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-day-of-pentecost-an-anglican-perspective/#the-bcp-2019-collects',
       },
     ],
   },
@@ -7062,6 +7438,10 @@ export const LATER_COLLECT_NOTES = [
         work: 'transfiguration',
         url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-29-the-sunday-closest-to-november-23',
       },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/christ-the-king-sunday-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -7077,6 +7457,12 @@ export const LATER_COLLECT_NOTES = [
         quote:
           'The Gospel of the day is the obvious inspiration for this new collect. It makes plain that the rock on which the church is built is not Peter himself but the faith which he confessed. The Rev. Dr. Massey H. Shepherd, Jr. drafted the collect.',
         work: 'hatchett',
+      },
+    ],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-confession-of-saint-peter-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
       },
     ],
   },
@@ -7101,6 +7487,10 @@ export const LATER_COLLECT_NOTES = [
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2019/03/19/st-joseph-a-new-feast/',
       },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/joseph-husband-of-the-virgin-mary-and-guardian-of-jesus-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
+      },
     ],
   },
   {
@@ -7123,6 +7513,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2019/05/01/simon-james-old-new/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-philip-and-saint-james-an-anglican-perspective/#the-bcp-2019-collect-and-proper-preface',
       },
     ],
   },
@@ -7159,6 +7553,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-two.col-st-barnabas'],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-barnabas-the-apostle-an-anglican-perspective/#the-bcp-2019-collect-and-proper-preface',
+      },
+    ],
   },
   {
     id: 'collect-saint-peter-and-saint-paul',
@@ -7179,6 +7579,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-two.col-st-peter-and-st-paul'],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-peter-and-saint-paul-apostles-an-anglican-perspective/#the-bcp-2019-collect',
+      },
+    ],
   },
   {
     id: 'collect-saint-mary-magdalene',
@@ -7217,6 +7623,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-one.col-st-mary-magdalene'],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-mary-magdalene-an-anglican-perspective/#the-bcp-2019-collect',
+      },
+    ],
   },
   {
     id: 'collect-saint-james',
@@ -7246,6 +7658,12 @@ export const LATER_COLLECT_NOTES = [
         references: [
           { verses: 'cf. Matt 20:20-28', credits: [{ work: 'hatchett' }] },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-james-the-apostle-an-anglican-perspective/#the-bcp-2019-collect',
       },
     ],
   },
@@ -7312,6 +7730,10 @@ export const LATER_COLLECT_NOTES = [
         work: 'transfiguration',
         url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-feast-of-the-transfiguration-august-6',
       },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-transfiguration-an-anglican-perspective/#the-bcp-2019-collect',
+      },
     ],
   },
   {
@@ -7334,6 +7756,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2019/08/02/the-august-major-feasts/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-mary-the-virgin-an-anglican-perspective/#the-bcp-2019-collect',
       },
     ],
   },
@@ -7367,6 +7793,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-two.col-holy-cross'],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/holy-cross-day-an-anglican-perspective/',
+      },
+    ],
   },
   {
     id: 'collect-saint-james-of-jerusalem',
@@ -7410,6 +7842,10 @@ export const LATER_COLLECT_NOTES = [
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2019/10/23/st-james-of-jerusalem-day/',
       },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-james-of-jerusalem-bishop-and-martyr-brother-of-our-lord-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
+      },
     ],
   },
   {
@@ -7422,6 +7858,12 @@ export const LATER_COLLECT_NOTES = [
         quote:
           'The characteristic of zeal associated with Simon provides the keynote for the collect drafted by the Rev. Dr. Massey H. Shepherd, Jr.',
         work: 'hatchett',
+      },
+    ],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/saint-simon-and-saint-jude-apostles-an-anglican-perspective/#the-bcp-2019-collect',
       },
     ],
   },
@@ -7459,6 +7901,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-one.col-vo-ministry-choice'],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/ember-days-an-anglican-perspective/#the-second-ember-collect',
+      },
+    ],
   },
   {
     id: 'collect-rogation-day-i',
@@ -7480,6 +7928,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2019/05/28/the-rogationtide-collects/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/rogation-sunday-an-anglican-perspective/#the-rogation-collects',
       },
     ],
   },
@@ -7504,6 +7956,10 @@ export const LATER_COLLECT_NOTES = [
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2019/05/28/the-rogationtide-collects/',
       },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/rogation-sunday-an-anglican-perspective/#the-rogation-collects',
+      },
     ],
   },
   {
@@ -7525,6 +7981,10 @@ export const LATER_COLLECT_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/independence-day-a-rookie-anglican-guide/#h-the-collect',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/national-days-in-the-united-states-an-anglican-perspective/#independence-day-liberty-under-the-lordship-of-christ',
       },
     ],
   },
@@ -7805,6 +8265,93 @@ export const LATER_COLLECT_NOTES = [
             work: 'hatchett',
           },
         ],
+      },
+    ],
+  },
+  {
+    id: 'collect-the-circumcision-and-holy-name',
+    title: 'The Circumcision and Holy Name',
+    opens: [
+      'almighty god your blessed son fulfilled the covenant',
+      'almighty god whose blessed son didst fulfill the covenant',
+    ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-the-circumcision-and-holy-name-of-our-lord-jesus-christ',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/01/01/the-january-1st-feast/',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-circumcision-and-holy-name-of-our-lord-jesus-christ-an-anglican-perspective/#the-bcp-2019-collect',
+      },
+    ],
+  },
+  {
+    id: 'collect-the-first-sunday-of-epiphany-baptism',
+    title: 'The First Sunday of Epiphany: The Baptism of Our Lord',
+    opens: [
+      'eternal father at the baptism of jesus',
+      'eternal father who at the baptism of jesus',
+    ],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-baptism-of-our-lord-jesus-christ-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
+      },
+    ],
+  },
+  {
+    id: 'collect-the-third-sunday-in-lent-2019',
+    title: 'The Third Sunday in Lent',
+    opens: [
+      'heavenly father you have made us for yourself',
+      'heavenly father who hast made us for thine own self',
+    ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-third-sunday-in-lent',
+      },
+    ],
+  },
+  {
+    id: 'collect-holy-saturday-ii',
+    title: 'Holy Saturday (II)',
+    opens: ['o god of the living on this day'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-two-new-collects-in-the-new-prayer-book',
+      },
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/holy-saturday-an-anglican-perspective/#he-descended-to-the-dead',
+      },
+    ],
+  },
+  {
+    id: 'collect-the-visitation',
+    title: 'The Visitation',
+    opens: ['almighty god by whose grace elizabeth rejoiced'],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/the-visitation-of-the-virgin-mary-to-elizabeth-and-zechariah-an-anglican-perspective/#the-bcp-2019-collect-and-proper-preface',
+      },
+    ],
+  },
+  {
+    id: 'collect-memorial-day',
+    title: 'Memorial Day',
+    opens: ['o king and judge of the nations'],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/national-days-in-the-united-states-an-anglican-perspective/#memorial-day-remembrance-beneath-the-cross',
       },
     ],
   },

@@ -3516,5 +3516,11 @@ export const PRAYER_NOTES = [
         leaf: 432,
       },
     ],
+    further: [
+      {
+        work: 'vensel',
+        url: 'https://www.mountainvicar.com/national-days-in-the-united-states-an-anglican-perspective/#thanksgiving-day-gratitude-and-dependence',
+      },
+    ],
   },
 ];

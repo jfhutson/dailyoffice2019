@@ -234,12 +234,13 @@ describe('commentary notes', () => {
       commentaryNotes.value.length
     );
     for (const note of commentaryNotes.value) {
-      const { id, title, books = [], origin, original, texts = [] } = note;
+      const { id, title, books = [], original, texts = [] } = note;
+      const { origin = [] } = note;
       const { quotes = [], phrases = [], passages: sections = [] } = note;
       const { further = [] } = note;
       expect(title, id).toBeTruthy();
-      // The source, in whole sentences
-      expect(origin.length, id).toBeGreaterThan(0);
+      // The source, in whole sentences, or links to read about it
+      expect(origin.length + further.length, id).toBeGreaterThan(0);
       for (const part of origin) {
         // Either quoted from a work, or marked as AI-generated
         expect(Boolean(part.quote), id).toBe(!part.ai);
@@ -652,8 +653,16 @@ describe('commentary notes', () => {
         'Almighty God, you gave your servants the martyrs of Japan boldness to confess the Name'
       ).id
     ).toBe('collect-of-a-martyr');
-    // One whose source is not known
-    const general = noteOn('Eternal Father, at the baptism of Jesus');
+    // One with no more than links, as no work names its source
+    const circumcision = noteOn(
+      'Almighty God, your blessed Son fulfilled the covenant of circumcision for our sake'
+    );
+    expect(circumcision.id).toBe('collect-the-circumcision-and-holy-name');
+    expect(circumcision.further.length).toBeGreaterThan(0);
+    // One that has nothing of its own
+    const general = noteOn(
+      'Almighty God, whose wisdom and love are over all: Accept the prayers we offer for Canada'
+    );
     expect(general.id).toBe('collect-of-the-day');
     expect(general.origin[0].ai).toMatch(/a collect summed up/);
   });
@@ -950,11 +959,23 @@ describe('notes in the office', () => {
           `${scan}/collectsofdayexp01goul/page/n108`,
           `${scan}/commentuponcolle00jame_1/page/n12`,
           `${compass}-advent-collects/#h-the-first-sunday-in-advent`,
+          'https://www.transfigurationchurch.org/collects/the-collect-for-the-first-sunday-of-advent',
+          'https://saint-aelfric-customary.org/2018/12/03/the-advent-collect-a-breakdown/',
+        ],
+      ],
+      [
+        'midday-cross',
+        [
+          'https://anglicancompass.com/illumine-the-world-a-commentary-on-the-midday-collects/#h-collect-1-christ-on-the-cross',
+          'https://saint-aelfric-customary.org/2020/12/17/the-midday-collects/',
         ],
       ],
       [
         'collect-christmas-eve',
-        [`${compass}-christmas-collects/#h-christmas-eve`],
+        [
+          `${compass}-christmas-collects/#h-christmas-eve`,
+          'https://www.transfigurationchurch.org/collects/the-collect-for-the-nativity-of-our-lord-christmas-day-2-of-3',
+        ],
       ],
     ]) {
       wrapper = mount(OfficeNoteText, { props: { note: noteOf(id) } });

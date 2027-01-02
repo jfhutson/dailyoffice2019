@@ -139,6 +139,10 @@ export const WORKS = {
     name: 'The Saint Aelfric Customary',
     url: 'https://saint-aelfric-customary.org',
   },
+  vensel: {
+    name: 'Vensel, An Anglican Perspective',
+    url: 'https://www.mountainvicar.com',
+  },
   draughting: {
     name: 'Draughting Theology',
     url: 'https://draughtingtheology.wordpress.com',

@@ -69,7 +69,8 @@
   of Lex Orandi through which references of other works were found.
 
   `further` is a list of { work, leaf }, or { work, url } for a web page: links to a
-  chapter on this text that is too long to quote.
+  chapter on this text that is too long to quote. A note may have no more than
+  these links, if no work that we can quote names the source.
 
   `passages` are keys of PASSAGES (commentaryWorks.js). The notes on the Litany,
   the collects of the day and the occasional prayers are in commentaryLitany.js,
@@ -3663,7 +3664,13 @@ export const COMMENTARY_NOTES = [
     ],
     units: ['US1928.mp-collect-for-peace'],
     passages: ['peace-blunt'],
-    further: [{ work: 'goulburn2', leaf: 467 }],
+    further: [
+      { work: 'goulburn2', leaf: 467 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/15/the-collect-for-peace-at-morning-prayer/',
+      },
+    ],
   },
   {
     id: 'collect-grace',
@@ -3795,7 +3802,13 @@ export const COMMENTARY_NOTES = [
     ],
     units: ['US1928.mp-collect-for-grace'],
     passages: ['grace-blunt'],
-    further: [{ work: 'goulburn2', leaf: 474 }],
+    further: [
+      { work: 'goulburn2', leaf: 474 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/16/the-collect-for-grace-morning-prayer/',
+      },
+    ],
   },
   {
     id: 'collect-guidance',
@@ -3875,6 +3888,10 @@ export const COMMENTARY_NOTES = [
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collect-for-holy-monday',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/30/prayers-at-the-end-of-the-week/',
       },
     ],
   },
@@ -4082,7 +4099,13 @@ export const COMMENTARY_NOTES = [
     ],
     units: ['US1928.ep-collect-for-peace'],
     passages: ['evening-peace-blunt'],
-    further: [{ work: 'goulburn2', leaf: 482 }],
+    further: [
+      { work: 'goulburn2', leaf: 482 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/08/an-evening-prayer-for-monday/',
+      },
+    ],
   },
   {
     id: 'evening-perils',
@@ -4152,7 +4175,13 @@ export const COMMENTARY_NOTES = [
       },
     ],
     passages: ['perils-blunt'],
-    further: [{ work: 'goulburn2', leaf: 488 }],
+    further: [
+      { work: 'goulburn2', leaf: 488 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/09/an-evening-prayer-for-tuesday/',
+      },
+    ],
   },
   {
     id: 'evening-fridays',
@@ -4408,6 +4437,12 @@ export const COMMENTARY_NOTES = [
     ],
     units: ['US1928.mp-prayer-for-clergy-and-people'],
     passages: ['clergy-and-people', 'clergy-procter'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/06/26/the-prayers-for-mission-at-morning-prayer/',
+      },
+    ],
   },
   {
     id: 'mission-peoples',
@@ -4479,6 +4514,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.pt-missions'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/06/26/the-prayers-for-mission-at-morning-prayer/',
+      },
+    ],
   },
   {
     id: 'mission-arms',
@@ -4501,6 +4542,12 @@ export const COMMENTARY_NOTES = [
         work: 'brent',
         leaf: 46,
         text: 'Lord Jesus, who didst stretch out Thine arms of love on the hard wood of the Cross that all men might come within the reach of Thy saving embrace, clothe us in Thy Spirit, that we, stretching forth our hands in loving labor for others, may bring those who know Thee not to the knowledge and love of Thee, who with the Father and the Holy Ghost livest and reignest God. Amen.',
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/06/26/the-prayers-for-mission-at-morning-prayer/',
       },
     ],
   },
@@ -4538,6 +4585,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-one.do-o-god-and-father-of-all'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/15/prayers-for-mission-in-the-evening/',
+      },
+    ],
   },
   {
     id: 'mission-watch',
@@ -4573,6 +4626,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-one.compl-prayer-keep-watch'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/15/prayers-for-mission-in-the-evening/',
+      },
+    ],
   },
   {
     id: 'mission-signs',
@@ -4609,6 +4668,12 @@ export const COMMENTARY_NOTES = [
         work: 'bright',
         leaf: 197,
         text: 'O God, Who makest manifest to us in Thy servants the signs of Thine own Presence, send forth upon us the Spirit of love; that by the coming of our brethren and fellow-servants, Thy bountiful grace may be increased in ourselves.',
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/15/prayers-for-mission-in-the-evening/',
       },
     ],
   },
@@ -4952,5 +5017,56 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-two.do-glory-to-god-whose-power'],
+  },
+  {
+    id: 'midday-cross',
+    title: 'A collect at midday',
+    opens: [
+      'blessed savior at this hour you hung',
+      'blessed savior who at this hour didst hang',
+    ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/illumine-the-world-a-commentary-on-the-midday-collects/#h-collect-1-christ-on-the-cross',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/17/the-midday-collects/',
+      },
+    ],
+  },
+  {
+    id: 'midday-paul',
+    title: 'A collect at midday',
+    opens: ['almighty savior who at midday'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/illumine-the-world-a-commentary-on-the-midday-collects/#h-collect-2-the-calling-of-st-peter',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/17/the-midday-collects/',
+      },
+    ],
+  },
+  {
+    id: 'midday-peter',
+    title: 'A collect at midday',
+    opens: [
+      'father of all mercies you revealed your boundless',
+      'father of all mercies thou hast revealed thy boundless',
+    ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/illumine-the-world-a-commentary-on-the-midday-collects/#h-collect-3-the-vision-of-st-paul',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/17/the-midday-collects/',
+      },
+    ],
   },
 ];
