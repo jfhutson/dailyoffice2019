@@ -1,7 +1,7 @@
 <!-- The source of a quotation, in parentheses, with a link to it. -->
 <template>
   <span class="note-work"
-    >(<a :href="url" target="_blank" rel="noopener noreferrer">{{
+    >(<a :href="address" target="_blank" rel="noopener noreferrer">{{
       WORKS[work].name
     }}</a
     >)
@@ -17,8 +17,10 @@ const props = defineProps({
   work: { type: String, required: true },
   // The page of its scan, as the Internet Archive counts them
   leaf: { type: Number, default: null },
+  // Or the address of a web page
+  url: { type: String, default: null },
 });
-const url = computed(() => workUrl(props.work, props.leaf));
+const address = computed(() => props.url || workUrl(props.work, props.leaf));
 </script>
 
 <style scoped>

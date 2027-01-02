@@ -432,6 +432,10 @@ export const LITANY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 184 },
       { work: 'procter', leaf: 440 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-great-litany-a-rookie-anglican-guide/',
+      },
     ],
   },
   {

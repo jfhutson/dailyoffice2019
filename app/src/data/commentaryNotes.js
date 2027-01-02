@@ -75,8 +75,8 @@
   that we can quote names the source.
 
   The notes on the Litany, the collects of the day and the occasional prayers are
-  in commentaryLitany.js, commentaryCollects.js and commentaryPrayers.js, in the
-  same form.
+  in commentaryLitany.js, commentaryCollects.js and commentaryPrayers.js, and those
+  on Compline in commentaryCompline.js, in the same form.
 */
 const SPCK = { work: 'references' };
 
@@ -104,7 +104,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'wheatly', leaf: 133 }],
+    further: [
+      { work: 'wheatly', leaf: 133 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-51-3',
@@ -129,7 +135,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'wheatly', leaf: 133 }],
+    further: [
+      { work: 'wheatly', leaf: 133 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-51-9',
@@ -154,7 +166,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'wheatly', leaf: 133 }],
+    further: [
+      { work: 'wheatly', leaf: 133 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-daniel-9-9',
@@ -179,7 +197,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'wheatly', leaf: 133 }],
+    further: [
+      { work: 'wheatly', leaf: 133 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-1-john-1-8-9',
@@ -204,7 +228,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'wheatly', leaf: 133 }],
+    further: [
+      { work: 'wheatly', leaf: 133 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-proverbs-3-9-10',
@@ -225,6 +255,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1928',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -253,6 +289,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-mark-8-34',
@@ -269,6 +311,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1979',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -297,6 +345,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-luke-2-10-11',
@@ -321,6 +375,12 @@ export const COMMENTARY_NOTES = [
             leaf: 396,
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -349,6 +409,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-hebrews-4-14-16',
@@ -372,6 +438,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-acts-1-8',
@@ -391,6 +463,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1928',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -419,6 +497,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-colossians-3-1',
@@ -443,6 +527,12 @@ export const COMMENTARY_NOTES = [
             leaf: 396,
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -471,6 +561,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-122-1',
@@ -497,6 +593,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-19-14',
@@ -519,6 +621,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-habakkuk-2-20',
@@ -539,6 +647,12 @@ export const COMMENTARY_NOTES = [
             leaf: 396,
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -567,6 +681,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-isaiah-57-15',
@@ -586,6 +706,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1979',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -614,6 +740,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-proverbs-3-19-20',
@@ -636,6 +768,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-isaiah-53-6',
@@ -655,6 +793,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1928evening',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -683,6 +827,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-revelation-21-3',
@@ -709,6 +859,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-isaiah-60-3',
@@ -728,6 +884,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1928evening',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -753,6 +915,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-46-4',
@@ -774,6 +942,12 @@ export const COMMENTARY_NOTES = [
             leaf: 396,
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -802,6 +976,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-isaiah-6-3',
@@ -825,6 +1005,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-1-corinthians-15-57',
@@ -846,6 +1032,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-john-8-12',
@@ -862,6 +1054,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1979evening',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -885,6 +1083,12 @@ export const COMMENTARY_NOTES = [
             leaf: 396,
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -913,6 +1117,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-96-9',
@@ -939,6 +1149,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'sentence-psalm-16-8-9',
@@ -955,6 +1171,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1979evening',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/12/30/a-history-of-the-opening-sentences-in-the-daily-office/',
       },
     ],
   },
@@ -1407,6 +1629,10 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 134 },
       { work: 'procter', leaf: 395 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/like-lost-sheep-reflections-on-the-general-confession/',
+      },
     ],
   },
   {
@@ -1761,6 +1987,12 @@ export const COMMENTARY_NOTES = [
         references: [{ verses: 'cf. Zech 9:9' }],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
+      },
+    ],
   },
   {
     id: 'antiphon-christmas',
@@ -1791,6 +2023,12 @@ export const COMMENTARY_NOTES = [
     ],
     phrases: [
       { after: ['a child is born'], references: [{ verses: 'Is 9:6' }] },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
+      },
     ],
   },
   {
@@ -1823,6 +2061,12 @@ export const COMMENTARY_NOTES = [
     phrases: [
       { after: ['forth his glory'], references: [{ verses: 'cf. John 2:11' }] },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
+      },
+    ],
   },
   {
     id: 'antiphon-lent',
@@ -1847,6 +2091,12 @@ export const COMMENTARY_NOTES = [
     ],
     phrases: [
       { after: ['compassion and mercy'], references: [{ verses: 'Ps 103:8' }] },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
+      },
     ],
   },
   {
@@ -1877,6 +2127,12 @@ export const COMMENTARY_NOTES = [
       {
         after: ['the lord is risen indeed'],
         references: [{ verses: 'Luke 24:34' }],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
       },
     ],
   },
@@ -1910,6 +2166,12 @@ export const COMMENTARY_NOTES = [
         references: [{ verses: 'cf. Luke 24:51; Acts 1:9' }],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
+      },
+    ],
   },
   {
     id: 'antiphon-pentecost',
@@ -1939,6 +2201,12 @@ export const COMMENTARY_NOTES = [
       {
         after: ['the face of the earth'],
         references: [{ verses: 'cf. Ps 104:30' }],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
       },
     ],
   },
@@ -1975,6 +2243,12 @@ export const COMMENTARY_NOTES = [
         references: [{ verses: 'cf. Matt 28:19' }],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
+      },
+    ],
   },
   {
     id: 'antiphon-earth',
@@ -2001,6 +2275,12 @@ export const COMMENTARY_NOTES = [
       {
         after: ['the lords for he made it'],
         references: [{ verses: 'Ps 24:1; 95:5' }],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
       },
     ],
   },
@@ -2031,6 +2311,12 @@ export const COMMENTARY_NOTES = [
         references: [{ verses: 'Ps 96:9' }],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
+      },
+    ],
   },
   {
     id: 'antiphon-mercy',
@@ -2057,6 +2343,12 @@ export const COMMENTARY_NOTES = [
       {
         after: ['the lord is everlasting'],
         references: [{ verses: 'Ps 100:5' }],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
       },
     ],
   },
@@ -2086,6 +2378,12 @@ export const COMMENTARY_NOTES = [
     ],
     phrases: [
       { after: ['dwelt among us'], references: [{ verses: 'John 1:14' }] },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
+      },
     ],
   },
   {
@@ -2118,6 +2416,12 @@ export const COMMENTARY_NOTES = [
         references: [{ verses: 'cf. 2 Thess 1:10' }],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/07/some-history-on-the-invitatory/',
+      },
+    ],
   },
   {
     id: 'venite',
@@ -2144,6 +2448,14 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'procter', leaf: 403 },
       { work: 'wheatly', leaf: 147 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/07/03/an-exegesis-of-the-invitatory/',
+      },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/let-us-sing-unto-the-lord-a-commentary-on-the-venite/',
+      },
     ],
   },
   {
@@ -2401,6 +2713,14 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 164 },
       { work: 'procter', leaf: 407 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/09/08/a-brief-history-of-the-te-deum/',
+      },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/we-praise-you-o-god-a-commentary-on-the-te-deum/',
+      },
     ],
   },
   {
@@ -2447,7 +2767,17 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-one.benedictus'],
-    further: [{ work: 'wheatly', leaf: 165 }],
+    further: [
+      { work: 'wheatly', leaf: 165 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/09/17/a-brief-history-of-the-benedictus/',
+      },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/blessed-be-the-lord-a-commentary-on-the-benedictus/',
+      },
+    ],
   },
   {
     id: 'benedicite',
@@ -2483,7 +2813,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'wheatly', leaf: 164 }],
+    further: [
+      { work: 'wheatly', leaf: 164 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/05/13/on-canticle-10-benedicite-omnia-opera-domini/',
+      },
+    ],
   },
   {
     id: 'jubilate',
@@ -2544,7 +2880,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'wheatly', leaf: 165 }],
+    further: [
+      { work: 'wheatly', leaf: 165 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/my-spirit-rejoices-a-commentary-on-the-magnificat/',
+      },
+    ],
   },
   {
     id: 'cantate-domino',
@@ -2563,7 +2905,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'wheatly', leaf: 166 }],
+    further: [
+      { work: 'wheatly', leaf: 166 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/05/10/on-canticle-7-cantate-domino/',
+      },
+    ],
   },
   {
     id: 'nunc-dimittis',
@@ -2592,7 +2940,13 @@ export const COMMENTARY_NOTES = [
         text: 'after reading the chapter from the New Testament, and there beholding how the promises were fulfilled in the propagation of the Gospel among the Gentiles, we express our readiness to receive that Gospel for ourselves, in the Song of the aged Simeon, and our faith that by so doing we shall have peace in our death, of which every night brings a type in sleep',
       },
     ],
-    further: [{ work: 'wheatly', leaf: 167 }],
+    further: [
+      { work: 'wheatly', leaf: 167 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/vesper-light-a-commentary-on-the-evening-canticles/',
+      },
+    ],
   },
   {
     id: 'deus-misereatur',
@@ -2614,7 +2968,13 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'wheatly', leaf: 167 }],
+    further: [
+      { work: 'wheatly', leaf: 167 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/05/12/on-canticle-9-deus-misereatur/',
+      },
+    ],
   },
   {
     id: 'cantemus-domino',
@@ -2633,6 +2993,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1979',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/05/06/on-canticle-5-cantemus-domino/',
       },
     ],
   },
@@ -2657,6 +3023,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-two.canticle-ecce-deus'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/05/11/on-canticle-8-ecce-deus/',
+      },
+    ],
   },
   {
     id: 'quaerite-dominum',
@@ -2677,6 +3049,12 @@ export const COMMENTARY_NOTES = [
             leaf: 134,
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/05/05/on-canticle-4-quaerite-dominum/',
       },
     ],
   },
@@ -2705,6 +3083,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/05/03/on-canticle-2-surge-illuminare/',
+      },
+    ],
   },
   {
     id: 'kyrie-pantokrator',
@@ -2723,6 +3107,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-two.canticle-kyrie-pantokrator'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/05/04/on-canticle-3-kyrie-pantokrator/',
+      },
+    ],
   },
   {
     id: 'dignus-es',
@@ -2743,6 +3133,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/05/07/on-canticle-6-dignus-es/',
+      },
+    ],
   },
   {
     id: 'magna-et-mirabilia',
@@ -2758,6 +3154,16 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1979',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/04/30/on-canticle-1-magna-et-mirabilia/',
+      },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/o-ruler-of-the-universe-a-reflection-on-magna-et-mirabilia/',
       },
     ],
   },
@@ -2790,6 +3196,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.benedictus-es'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/04/29/on-the-canticle-benedictus-es/',
+      },
+    ],
   },
   {
     id: 'gloria-in-excelsis',
@@ -2898,6 +3310,14 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 249 },
       { work: 'procter', leaf: 567 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/04/23/the-easter-anthems-pascha-nostrum/',
+      },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/let-us-keep-the-feast-a-commentary-on-the-pascha-nostrum/',
+      },
     ],
   },
   {
@@ -2920,6 +3340,16 @@ export const COMMENTARY_NOTES = [
       },
     ],
     original: { work: 'julian', leaf: 903, label: 'Greek text' },
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/01/07/about-the-phos-hilaron/',
+      },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/vesper-light-a-commentary-on-the-evening-canticles/',
+      },
+    ],
   },
   {
     id: 'apostles-creed',
@@ -3102,6 +3532,10 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 167 },
       { work: 'procter', leaf: 413 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/09/24/the-apostles-creed-in-the-prayer-book/',
+      },
     ],
   },
   {
@@ -3142,6 +3576,10 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 172 },
       { work: 'procter', leaf: 420 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/09/28/about-that-salutation/',
+      },
     ],
   },
   {
@@ -3169,6 +3607,10 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 172 },
       { work: 'procter', leaf: 421 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/09/30/the-kyrie-in-the-daily-office/',
+      },
     ],
   },
   {
@@ -3217,6 +3659,14 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 144 },
       { work: 'procter', leaf: 400 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/01/the-lords-prayer-especially-in-the-daily-office/',
+      },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-lords-prayer-a-rookie-anglican-guide/',
+      },
     ],
   },
   {
@@ -3376,7 +3826,13 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.ep-suffrages', 'US1979.rite-two.mp-suffrages'],
-    further: [{ work: 'wheatly', leaf: 175 }],
+    further: [
+      { work: 'wheatly', leaf: 175 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/05/the-suffrages-in-brief/',
+      },
+    ],
   },
   {
     id: 'suffrages-evening',
@@ -4800,6 +5256,10 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 204 },
       { work: 'blunt', leaf: 266 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/humble-thanks-a-reflection-on-the-general-thanksgiving/',
+      },
     ],
   },
   {
@@ -4934,6 +5394,14 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 182 },
       { work: 'procter', leaf: 427 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/11/17/a-de-revision-a-prayer-of-st-john-chrysostom/',
+      },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/where-two-or-three-are-gathered-a-reflection-on-the-prayer-of-st-john-chrysostom/',
+      },
     ],
   },
   {
@@ -4950,6 +5418,12 @@ export const COMMENTARY_NOTES = [
             work: 'hatchett',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/11/18/ending-the-daily-office/',
       },
     ],
   },
@@ -4970,6 +5444,10 @@ export const COMMENTARY_NOTES = [
     further: [
       { work: 'wheatly', leaf: 183 },
       { work: 'procter', leaf: 428 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/11/18/ending-the-daily-office/',
+      },
     ],
   },
   {
@@ -4989,6 +5467,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-two.do-may-the-god-of-hope'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/11/18/ending-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'glory-to-god-whose-power',
@@ -5007,6 +5491,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-two.do-glory-to-god-whose-power'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/11/18/ending-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'midday-cross',
@@ -5056,6 +5546,26 @@ export const COMMENTARY_NOTES = [
       {
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2020/12/17/the-midday-collects/',
+      },
+    ],
+  },
+  {
+    id: 'gloria-patri',
+    title: 'Glory be to the Father',
+    opens: ['glory be to the father and to the son'],
+    origin: [
+      {
+        quote:
+          'the Gloria Patri is not any real addition to the Psalms, but is only used as a necessary expedient to turn the Jewish Psalms into Christian Hymns',
+        work: 'wheatly',
+        leaf: 154,
+      },
+    ],
+    further: [
+      { work: 'wheatly', leaf: 153 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-gloria-patri-a-rookie-anglican-guide/',
       },
     ],
   },

@@ -132,12 +132,12 @@ describe('commentary notes', () => {
 
     const repent = opening('Repent, for the kingdom', 'MATTHEW 3:2');
     expect(words(repent)).toMatch(/Prayer Book of 1552.*confess/);
-    expect(repent.further).toEqual([{ work: 'wheatly', leaf: 133 }]);
+    expect(repent.further[0]).toEqual({ work: 'wheatly', leaf: 133 });
 
     // Not in the book of 1662, so without the commentary on its sentences
     const glad = opening('I was glad when they said', 'PSALM 122:1');
     expect(words(glad)).toMatch(/added this sentence in 1889/);
-    expect(glad.further).toBeUndefined();
+    expect(glad.further.map(({ work }) => work)).not.toContain('wheatly');
 
     expect(opening('O Lord, open my lips', 'Psalm 51:15')).toBeUndefined();
   });
@@ -597,6 +597,36 @@ describe('commentary notes', () => {
       '1928 and 1979 Prayer Books'
     );
     expect(books('collect-of-the-day')).toBe(null);
+  });
+
+  it('has notes through the whole of Compline', () => {
+    const at = (content, line_type = 'leader') => ({ line_type, content });
+    const modules = [
+      ['Opening Sentence', 'The Lord Almighty grant us a peaceful night'],
+      ['Opening Sentence', 'Our help is in the Name of the Lord;'],
+      ['Confession', 'Almighty God and Father, we confess to you,'],
+      ['Confession', 'May almighty God grant us forgiveness of all our sins'],
+      ['Invitatory', 'Glory be to the Father, and to the Son, and to the'],
+      ['Scripture', 'Be sober-minded; be watchful.'],
+      ['Prayers', 'Into your hands, O Lord, I commend my spirit;'],
+      ['Prayers', 'Visit this place, O Lord, and drive far from it'],
+      ['Nunc Dimittis', 'Guide us waking, O Lord, and guard us sleeping;'],
+      ['Nunc Dimittis', 'Lord, now let your servant depart in peace,'],
+      ['Conclusion', 'The almighty and merciful Lord, Father, Son, and'],
+    ].map(([name, content]) => ({ name, lines: [at(content)] }));
+    expect(notesForModules(modules).map((notes) => notes[0]?.id)).toEqual([
+      'compline-opening',
+      'compline-our-help',
+      'compline-confession',
+      'compline-absolution',
+      'gloria-patri',
+      'compline-peter',
+      'compline-responses',
+      'compline-visit',
+      'compline-antiphon',
+      'nunc-dimittis',
+      'compline-blessing',
+    ]);
   });
 
   it('gives the Latin of the collects in English', () => {

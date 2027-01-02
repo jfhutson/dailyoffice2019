@@ -137,6 +137,18 @@ export const WORKS = {
     name: 'Draughting Theology',
     url: 'https://draughtingtheology.wordpress.com',
   },
+  bute: {
+    name: 'The Roman Breviary, translated by John, Marquess of Bute, vol. 1, 1908 edition',
+    url: 'https://archive.org/details/romanbreviaryref01cathuoft',
+  },
+  breviaryoffices: {
+    name: 'Breviary Offices from Lauds to Compline, translated from the Sarum Book, 1880',
+    url: 'https://archive.org/details/breviaryofficesf00cath',
+  },
+  bcp1979compline: {
+    name: 'The Book of Common Prayer, 1979',
+    url: 'https://www.bcponline.org/DailyOffice/compline.html',
+  },
   daniel: {
     name: 'Daniel, The Prayer-Book: Its History, Language and Contents, about 1885',
     url: 'https://archive.org/details/prayerbookitshis00danirich',
