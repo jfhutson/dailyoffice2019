@@ -29,14 +29,10 @@
       'prayer-initial--lines': line.indented,
       'prayer-initial--hanging': line.indented === 'hangingIndent',
       'prayer-initial--tall': initial.size > 1.4,
+      'prayer-initial--long': initial.size > 2.7,
       'prayer-initial--engraved': engraved,
     }"
-    :style="{
-      shapeOutside: shape,
-      '--size': initial.size,
-      '--edge': edge,
-      '--top': drop,
-    }"
+    :style="{ ...measures, shapeOutside: shape, '--edge': edge }"
     :href="initial.link"
     :title="initial.about"
     target="_blank"
@@ -52,7 +48,7 @@
   <span
     v-if="!failed && drop"
     class="prayer-initial-drop"
-    :style="{ '--size': initial.size, '--top': drop }"
+    :style="measures"
   ></span>
 </template>
 
@@ -92,4 +88,9 @@ const picture = computed(
 );
 // How far down the picture the letter starts, as a part of its height
 const drop = computed(() => initial.value.top);
+const measures = computed(() => ({
+  '--size': initial.value.size,
+  '--aspect': initial.value.width / initial.value.height,
+  '--top': drop.value,
+}));
 </script>

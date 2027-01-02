@@ -43,7 +43,7 @@ export const initialFolder = (name) =>
 export function textInitial(name, engraved) {
   const painted = lessonInitials[name] || prayerInitials[name];
   const initial = engraved ? engravedInitials[name] : painted;
-  const { letter, opens, scene, width, height } = initial;
+  const { letter, opens, scene, width, height, body } = initial;
   const { source, link } = placeOf(initial, engraved);
   const what = opens ? `Initial ${letter} of ${opens}` : `Initial ${letter}`;
   return {
@@ -54,6 +54,9 @@ export function textInitial(name, engraved) {
     size: height / SQUARE,
     // How far down the picture its letter starts, as a part of the height
     top: initial.top || 0,
+    // What an e-book shows of a letter with a long stem: from where to where
+    // in its height, and from where in its width, as parts of them
+    body,
     link,
     about: `${what}: ${scene}. ${source}`,
   };

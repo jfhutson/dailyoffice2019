@@ -15,7 +15,7 @@ const ROMANS =
   '<h3 class="passage-heading">Greeting</h3><p><sup class="verse-num">1</sup> ' +
   'Paul, a servant of Christ Jesus, called to be an apostle,</p>' +
   '<p>To all those in Rome.</p>' +
-  `<p>First, ${'I thank my God. '.repeat(30)}</p><p>For I am not ashamed.</p>`;
+  `<p>First, ${'I thank my God. '.repeat(90)}</p><p>For I am not ashamed.</p>`;
 const HEAR = '<p><sup class="verse-num">1</sup> "Hear, O Israel: today</p>';
 const boxed = (html) =>
   `<div class="passage-content"><div class="text-html">${html}</div></div>`;
@@ -122,6 +122,15 @@ describe.each([
     ).toEqual(['For']);
   });
 
+  it('starts lower beside a flourish that rises above the letter', () => {
+    const wrapper = show('John 1', '<p>In the beginning was the Word</p>');
+    const drop = wrapper.get('a.prayer-initial + .prayer-initial-drop + p');
+    expect(drop.text()).toContain('In the beginning');
+    const { top } = initials.john;
+    expect(top).toBeGreaterThan(0.1);
+    expect(wrapper.html()).toContain(`--top: ${top}`);
+  });
+
   it('keeps an opening quotation mark in the margin', () => {
     const wrapper = show('Deuteronomy 9', HEAR);
     expect(
@@ -150,7 +159,10 @@ describe('a lesson in an e-book', () => {
       { date: new Date(2026, 11, 1), office: 'office/morning_prayer' },
       {
         modules: modules(lesson('Romans 1', html)),
-        initials: new Map([['painted/lessons/romans.webp', image]]),
+        // The letter without its stem, which is too tall for a page
+        initials: new Map([
+          [`painted/lessons/romans.webp#${initials.romans.body}`, image],
+        ]),
       },
       'en',
       { dropCaps: true }

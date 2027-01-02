@@ -840,15 +840,15 @@ function openingLines(lines, module, modules) {
   the text there, or for that of the Latin `title` (markPaintedTitles).
 */
 function linePicture(line, black) {
-  if (line.initial) return textInitial(line.initial, black);
+  if (line.initial) return withoutStem(textInitial(line.initial, black));
   const { picture, title } = line.section || {
     picture: line.picture,
     title: line.content,
   };
   const initial = paintedInitial(picture, title);
   if (!initial) return null;
-  const { letter, width, height, scene, file, about } = initial;
-  return {
+  const { letter, width, height, scene, file, about, body } = initial;
+  return withoutStem({
     letter,
     width,
     height,
@@ -856,6 +856,27 @@ function linePicture(line, black) {
     file: file || `painted/psalms/${picture}.webp`,
     size: initialSize(initial),
     about: `${about || scene}. ${initialPlace(initial).source}`,
+    body,
+  });
+}
+
+/*
+  A letter with a stem or flourish that runs far up or down the page, without it.
+  E-readers can't set text beside a picture that tall (TALLEST_EM), so all of it
+  would have to be too small to see. ebookPictures.js cuts the part that the file's
+  address names.
+*/
+function withoutStem(picture) {
+  if (!picture.body) return picture;
+  const [from, to, left] = picture.body;
+  const part = to - from;
+  return {
+    ...picture,
+    file: `${picture.file}#${picture.body}`,
+    width: picture.width * (1 - left),
+    height: picture.height * part,
+    size: picture.size * part,
+    top: 0,
   };
 }
 

@@ -193,6 +193,23 @@ the same way, with `lesson-initials.json` and `lessonInitials.json`, and
 `src/helpers/lessonInitials.js` lists them by the verse where the lesson starts. The lesson
 in John 20 has the letter of the Collect for Peace.
 
+Cut round the whole letter: its stem, tail, curls and leaves, and not only the square field
+with the scene. Leave out the page's text and its other ornament. A bar that runs on up the
+margin may end at a joint. `size` in the script's JSON file is the height of the whole picture
+beside a square letter's, so a letter with a long stem has a large one (4 at most; a letter that would need
+more is drawn a little smaller). The same goes into `src/data/`:
+
+- `width`, `height` and, for a psalm, `size`.
+- `top`, for a prayer's or lesson's letter with a stem that rises above it, as for the
+  engravings. Beside a psalm's, the title and first verse stand beside the stem.
+- `body`, for a letter much taller than its field: what e-books show, since an e-reader can't
+  set text beside a picture of more than half a page. It is the field's top and bottom, as parts
+  of the height, and where the paint starts there, as a part of the width.
+
+Then run `scripts/make-initial-shapes.py`, which finds where the text comes in beside the
+stem. On a phone a picture takes up to about half of the width, and in the book view it is never
+taller than the page leaves room for.
+
 Look at what a letter shows before using it.
 
 **No letter may show God the Father or the Holy Spirit as a man.** The hand of God, the

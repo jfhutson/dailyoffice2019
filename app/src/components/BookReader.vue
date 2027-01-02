@@ -2122,6 +2122,7 @@ html.has-reader body {
   --contain: size;
   --letter: min(10.2em, 48vw);
   --tall-letter: min(18.4em, 87vw);
+  --long-letter: min(26.6em, 125vw);
   --above: 0em;
   /* A letter leaves room on a short page for what stands above it. */
   --most: max(2.8em, var(--page-h) - 11em);
@@ -2132,14 +2133,16 @@ html.has-reader body {
   --hang-room: calc(var(--bleed) - 0.25rem);
 }
 
-.reader__flow .prayer-initial__picture {
-  max-height: var(--most);
-}
-
 .reader__flow div:has(> .prayer-initial--tall),
 .reader__flow div:has(+ div > .prayer-initial--tall),
 .reader__flow div:has(+ div + div > .prayer-initial--tall) {
   --letter: var(--tall-letter);
+}
+
+.reader__flow div:has(> .prayer-initial--long),
+.reader__flow div:has(+ div > .prayer-initial--long),
+.reader__flow div:has(+ div + div > .prayer-initial--long) {
+  --letter: var(--long-letter);
 }
 
 .reader__flow div:has(> .rubric):has(+ div > .prayer-initial) {

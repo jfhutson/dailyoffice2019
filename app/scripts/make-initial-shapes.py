@@ -13,8 +13,8 @@ down as the fullest one. EDGES has those that this gets wrong.
 
 The output has these pictures by their folder and name. "edge" is where the letter
 starts, from the left. In "steps", [y, x] says that from y down the picture is only x
-wide. All are in percent of the picture's size. A picture is never said to widen
-again further down, so the text's left edge doesn't move back and forth.
+wide. All are in percent of the picture's size. It is said to widen again only below a
+long stem, at its foot, or below a flourish that rises above the letter.
 helpers/initialShapes.js reads it.
 
 Usage (needs pip install pillow), after making the pictures:
@@ -29,6 +29,7 @@ from PIL import Image
 
 SQUARE = 320  # pixels; the height of a square letter, beside about five lines
 ROOM = 48  # pixels of height that a step needs, or no line would fit there
+LONG_ROOM = 160  # and between wider parts, where the text comes in and goes out again
 STEP = 12  # percent of the width that a step has to give
 HANG = 10  # percent of the width that has to stand before the letter
 
@@ -42,35 +43,63 @@ def painted(path):
     return Image.open(path).convert("RGBA").getchannel("A").point(lambda value: 255 if value > 96 else 0)
 
 
+def rows(alpha):
+    """How far each row of pixels reaches, in percent of the width."""
+    width, height = alpha.size
+    boxes = (alpha.crop((0, y, width, y + 1)).getbbox() for y in range(height))
+    return [100 * box[2] / width if box else 0 for box in boxes]
+
+
+def letter_rows(reach):
+    """The rows of the letter without its stem: the most that reach far, one after another."""
+    best, start = (0, 0), None
+    for y, right in enumerate([*reach, 0]):
+        if right >= 70:
+            start = y if start is None else start
+        elif start is not None:
+            best, start = max(best, (start, y), key=lambda run: run[1] - run[0]), None
+    return best
+
+
 def edge(path):
     """Where the letter itself starts, or None if nothing much stands before it."""
     if path.stem in EDGES:
         return EDGES[path.stem]
     alpha = painted(path)
     width, height = alpha.size
-    columns = [alpha.crop((x, 0, x + 1, height)).histogram()[255] for x in range(width)]
-    first = next(x for x, count in enumerate(columns) if count >= max(columns) / 2)
-    found = round(100 * first / width, 1)
+
+    def start(top, bottom):
+        columns = [alpha.crop((x, top, x + 1, bottom)).histogram()[255] for x in range(width)]
+        return next(x for x, count in enumerate(columns) if count >= max(columns) / 2)
+
+    # A tail may be longer than the letter is tall, and then be the fullest itself.
+    found = round(100 * max(start(0, height), start(*letter_rows(rows(alpha)))) / width, 1)
     return found if found >= HANG else None
 
 
 def steps(path):
-    """Where the picture gets narrower, going down."""
-    alpha = painted(path)
-    width, height = alpha.size
-    found = []
-    reach = 0  # of this row and all below it
-    rows = []
-    for y in reversed(range(height)):
-        box = alpha.crop((0, y, width, y + 1)).getbbox()
-        reach = max(reach, box[2] if box else 0)
-        rows.insert(0, 100 * reach / width)
-    now, last = 100, 0
-    for y, right in enumerate(rows):
-        if now - right >= STEP and height - y >= ROOM and (not found or y - last >= ROOM):
-            found.append([round(100 * y / height, 1), round(right, 1)])
-            now, last = right, y
-    return found
+    """How far the picture reaches, from each height where that changes."""
+    reach = rows(painted(path))
+    # [first row, row after the last, reach], top to bottom
+    parts = [[y, min(y + 8, len(reach)), max(reach[y : y + 8])] for y in range(0, len(reach), 8)]
+
+    def cost(at):
+        """What it costs the text if a part is as wide as the one after it."""
+        one, two = parts[at], parts[at + 1]
+        return abs(one[2] - two[2]) * (one[1] - one[0] if one[2] < two[2] else two[1] - two[0])
+
+    def needless(at):
+        one, two = parts[at], parts[at + 1]
+        narrow = one if one[2] < two[2] else two
+        last = narrow is two and at + 2 == len(parts)
+        room = ROOM if last or (narrow is two and parts[at + 2][2] < two[2]) else LONG_ROOM
+        return abs(one[2] - two[2]) < STEP or narrow[1] - narrow[0] < room
+
+    while found := [at for at in range(len(parts) - 1) if needless(at)]:
+        at = min(found, key=cost)
+        one, two = parts[at], parts.pop(at + 1)
+        parts[at] = [one[0], two[1], max(one[2], two[2])]
+    return [[round(100 * y / len(reach), 1), round(right, 1)] for y, _, right in parts if y or right < 100 - STEP]
 
 
 def shape(path):

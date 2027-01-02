@@ -189,13 +189,27 @@ describe('PrayerInitial', () => {
     // Only for these does the book view keep that much room.
     const tall = (name) => classes(name).includes('prayer-initial--tall');
     expect(Object.keys(initials).filter(tall).sort()).toEqual([
+      'absolution',
       'at-the-altar',
+      'chrysostom',
+      'compline-confession',
       'creed',
+      'expulsion',
+      'humbled-king',
       'limbo',
       'lion',
+      'perils',
       'risen-christ',
       'teaching',
       'trumpet-angel',
+      'watch',
+    ]);
+    const long = (name) => classes(name).includes('prayer-initial--long');
+    expect(Object.keys(initials).filter(long).sort()).toEqual([
+      'chrysostom',
+      'compline-confession',
+      'expulsion',
+      'humbled-king',
     ]);
   });
 
@@ -223,10 +237,21 @@ describe('PrayerInitial', () => {
 
   it('says where a letter with a tall stem starts, for the text beside it', () => {
     const low = Object.keys(initials).filter((name) => initials[name].top);
-    expect(low.sort()).toEqual(['trumpet-angel', 'watch']);
+    expect(low.sort()).toEqual([
+      'chrysostom',
+      'compline-confession',
+      'expulsion',
+      'humbled-king',
+      'perils',
+      'the-grace',
+      'trumpet-angel',
+      'watch',
+    ]);
     const wrapper = mountInitial('watch');
     const { style } = wrapper.get('.prayer-initial').element;
     expect(style.getPropertyValue('--top')).toBe(String(initials.watch.top));
+    const { width, height } = initials.watch;
+    expect(style.getPropertyValue('--aspect')).toBe(String(width / height));
     expect(wrapper.find('.prayer-initial-drop').exists()).toBe(true);
     expect(mountInitial('pardon').find('.prayer-initial-drop').exists()).toBe(
       false
