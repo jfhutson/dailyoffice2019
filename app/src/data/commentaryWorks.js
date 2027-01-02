@@ -115,6 +115,11 @@ export const WORKS = {
     url: 'https://archive.org/details/bub_gb_I-0sAAAAYAAJ',
     author: 'Julian',
   },
+  goulburn: {
+    name: 'Goulburn, The Collects of the Day, vol. 1, 1891 edition',
+    url: 'https://archive.org/details/collectsofdayexp01goul',
+    author: 'Goulburn',
+  },
   daniel: {
     name: 'Daniel, The Prayer-Book: Its History, Language and Contents, about 1885',
     url: 'https://archive.org/details/prayerbookitshis00danirich',
@@ -381,6 +386,26 @@ export const PASSAGES = {
     work: 'procter',
     title: 'The Supplications in Time of War',
     leaf: 445,
+  },
+  'advent-1-goulburn': {
+    work: 'goulburn',
+    title: 'The First Sunday in Advent',
+    leaf: 108,
+  },
+  'advent-2-goulburn': {
+    work: 'goulburn',
+    title: 'The Second Sunday in Advent',
+    leaf: 133,
+  },
+  'advent-3-goulburn': {
+    work: 'goulburn',
+    title: 'The Third Sunday in Advent',
+    leaf: 144,
+  },
+  'advent-4-goulburn': {
+    work: 'goulburn',
+    title: 'The Fourth Sunday in Advent',
+    leaf: 157,
   },
 };
 
