@@ -233,6 +233,33 @@
   clear: left;
   display: block;
   margin-bottom: 0;
+  --rise: min(var(--top) * var(--initial-height), var(--stem-room, 0rem));
+}
+
+/* A stem that rises above the letter stands beside the heading, which is
+   centered, so that the title is level with the letter itself. For a long stem
+   the heading leaves more room above it. */
+:is(#main, .book) :has(> :is(h2, h3, h4)) + .beside-initial .painted-title {
+  --stem-room: calc(3.2rem + var(--above-heading, 0rem));
+}
+
+:is(#main, .book) :has(> .painted-title--low),
+:is(#main, .book)
+  :has(> :is(h2, h3, h4)):has(+ .beside-initial .painted-title--low) {
+  --above-heading: calc(0.4 * clamp(6rem, 30vw, 9.25rem));
+}
+
+:is(#main, .book) :has(> .painted-title--lowest),
+:is(#main, .book)
+  :has(> :is(h2, h3, h4)):has(+ .beside-initial .painted-title--lowest) {
+  --above-heading: calc(0.9 * clamp(6rem, 30vw, 9.25rem));
+}
+
+:is(#main, .book)
+  :has(> :is(h2, h3, h4)):has(
+    + .beside-initial :is(.painted-title--low, .painted-title--lowest)
+  ) {
+  padding-top: var(--above-heading);
 }
 
 /* Takes up the picture's height and gives it back, in one piece, so that the
@@ -243,7 +270,7 @@
   contain: size;
   break-inside: avoid;
   /* With the margins of the picture's link, below */
-  --room: calc(var(--initial-height) + 0.75rem);
+  --room: calc(var(--initial-height) + 0.75rem - var(--rise));
   height: var(--room);
   margin-bottom: calc(-1 * var(--room));
 }
@@ -251,7 +278,7 @@
 :is(#main, .book) .beside-initial .painted-title__link {
   float: left;
   --initial-gap: calc(var(--space-4) + 1em);
-  margin: 0.35rem var(--initial-gap) 0.4rem
+  margin: calc(0.35rem - var(--rise)) var(--initial-gap) 0.4rem
     calc(-1 * min(var(--edge) * var(--initial-height), var(--hang-room)));
 }
 
@@ -261,6 +288,7 @@
   left: -1em;
   max-width: none;
   margin-right: -1em;
+  padding-top: calc(var(--top) * var(--initial-height) - var(--rise));
   padding-left: 1em;
   text-indent: 0;
 }
@@ -689,6 +717,23 @@
   + div
   > :is(.prayer-initial, .prayer-initial-drop) {
   --stem-room: 2.8em;
+}
+
+/* And beside a rubric under that, which is then centered too. */
+:is(#main, .book)
+  div:has(> :is(h2, h3, h4))
+  + div:has(> .rubric)
+  + div
+  > :is(.prayer-initial--low, .prayer-initial--low + .prayer-initial-drop) {
+  --stem-room: 4.6em;
+}
+
+:is(#main, .book)
+  div:has(> :is(h2, h3, h4))
+  + div:has(+ div > .prayer-initial--low)
+  > .rubric {
+  padding-inline: 4.5em;
+  text-align: center;
 }
 
 /* Above a lesson's letter is a line from the left, or the space under it. */

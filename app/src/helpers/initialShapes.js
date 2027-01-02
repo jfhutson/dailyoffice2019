@@ -32,6 +32,9 @@ export function initialShape(folder, name) {
   return `polygon(0% 0%, ${points.join(', ')}, 0% 100%) border-box`;
 }
 
+/** How far down a psalm's picture its letter starts, as a part of the height. */
+export const initialTop = (name) => (shapes.psalms[name]?.top || 0) / 100;
+
 /**
  * How far into a picture its letter starts, as a part of the picture's height;
  * 0 for a picture with nothing much before the letter. book.css moves the

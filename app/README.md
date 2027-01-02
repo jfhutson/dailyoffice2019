@@ -202,14 +202,15 @@ more is drawn a little smaller). The same goes into `src/data/`:
 
 - `width`, `height` and, for a psalm, `size`.
 - `top`, for a prayer's or lesson's letter with a stem that rises above it, as for the
-  engravings. Beside a psalm's, the title and first verse stand beside the stem.
+  engravings. A psalm's is found by the script below.
 
 An e-reader can't set text beside a picture of more than half a page. For a letter much taller
 than its field, name another in `src/helpers/ebookInitials.js`: whole, of the same letter,
 with a scene that suits the text.
 
 Then run `scripts/make-initial-shapes.py`, which finds where the text comes in beside the
-stem. On a phone a picture takes up to about half of the width, and in the book view it is never
+stem. Its edge moves only once beside a picture, and not for a short curl: text that follows
+every curl looks ragged. On a phone a picture takes up to about half of the width, and in the book view it is never
 taller than the page leaves room for.
 
 Look at what a letter shows before using it.
@@ -339,8 +340,10 @@ that can't be loaded gives way to a letter from the typefaces.
   Where the scene rises above the letter (`top`), the text starts lower instead, level
   with the letter: `PrayerInitial.vue` puts a `.prayer-initial-drop` of that height
   above it. In an e-book `lowerText` does the same.
-  The stem of a painted K rises too (`top`, by eye, in `prayerInitials.json`): beside the
-  heading above, if there is one (`--rise` in `book.css`), or else the text starts lower.
+  The stem of a painted letter may rise too (`top`, by eye, in `prayerInitials.json`, and for
+  the psalms in `initialShapes.json`): beside the heading above, and a prayer's rubric, if
+  there are any (`--rise` in `book.css`), or else the text starts lower. A psalm's heading
+  leaves more room above it for a long stem.
 - **Tails in the margin.** What stands to the left of a painted letter itself, such as
   the tail of the confession's A, hangs in the margin, so that the letter lines up with
   the text. `scripts/make-initial-shapes.py` finds where each letter starts (`edge` in

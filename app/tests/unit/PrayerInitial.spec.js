@@ -195,7 +195,6 @@ describe('PrayerInitial', () => {
       'compline-confession',
       'creed',
       'expulsion',
-      'humbled-king',
       'limbo',
       'lion',
       'perils',
@@ -245,6 +244,7 @@ describe('PrayerInitial', () => {
       'perils',
       'the-grace',
       'trumpet-angel',
+      'two-angels',
       'watch',
     ]);
     const wrapper = mountInitial('watch');

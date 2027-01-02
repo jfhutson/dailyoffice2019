@@ -12,9 +12,9 @@ where the letter starts: at the first column that is painted at least half as fa
 down as the fullest one. EDGES has those that this gets wrong.
 
 The output has these pictures by their folder and name. "edge" is where the letter
-starts, from the left. In "steps", [y, x] says that from y down the picture is only x
-wide. All are in percent of the picture's size. It is said to widen again only below a
-long stem, at its foot, or below a flourish that rises above the letter.
+starts, from the left, and "top" where a psalm's does, from above. In "steps", [y, x] says
+that from y down the text stays clear of only x of the width. All are in percent of the
+picture's size.
 helpers/initialShapes.js reads it.
 
 Usage (needs pip install pillow), after making the pictures:
@@ -29,8 +29,10 @@ from PIL import Image
 
 SQUARE = 320  # pixels; the height of a square letter, beside about five lines
 ROOM = 48  # pixels of height that a step needs, or no line would fit there
-LONG_ROOM = 160  # and between wider parts, where the text comes in and goes out again
+LONG_ROOM = 400  # and if the text doesn't come in as far as the margin, where it would be one more edge
 STEP = 12  # percent of the width that a step has to give
+FOOT = 0.7  # how far down a strip's foot is, as a part of the height
+TOP = 8  # percent of the height that has to stand above the letter
 HANG = 10  # percent of the width that has to stand before the letter
 
 # Where the letter starts, by eye: the A of the confession, which is also Taw's, has
@@ -78,41 +80,43 @@ def edge(path):
 
 
 def steps(path):
-    """How far the picture reaches, from each height where that changes."""
+    """Where the text comes in or goes out beside the picture, which it does only once: it
+    would look ragged if it followed every curl of a stem."""
     reach = rows(painted(path))
-    # [first row, row after the last, reach], top to bottom
-    parts = [[y, min(y + 8, len(reach)), max(reach[y : y + 8])] for y in range(0, len(reach), 8)]
-
-    def cost(at):
-        """What it costs the text if a part is as wide as the one after it."""
-        one, two = parts[at], parts[at + 1]
-        return abs(one[2] - two[2]) * (one[1] - one[0] if one[2] < two[2] else two[1] - two[0])
-
-    def needless(at):
-        one, two = parts[at], parts[at + 1]
-        narrow = one if one[2] < two[2] else two
-        last = narrow is two and at + 2 == len(parts)
-        room = ROOM if last or (narrow is two and parts[at + 2][2] < two[2]) else LONG_ROOM
-        return abs(one[2] - two[2]) < STEP or narrow[1] - narrow[0] < room
-
-    while found := [at for at in range(len(parts) - 1) if needless(at)]:
-        at = min(found, key=cost)
-        one, two = parts[at], parts.pop(at + 1)
-        parts[at] = [one[0], two[1], max(one[2], two[2])]
-    return [[round(100 * y / len(reach), 1), round(right, 1)] for y, _, right in parts if y or right < 100 - STEP]
+    height = len(reach)
+    first, last = letter_rows(reach)
+    above, below = max(reach[:first], default=100), max(reach[last:], default=100)
+    found = []
+    if first > FOOT * height and above <= 100 - STEP:
+        # The strip of an I, with something wider at its foot
+        found = [(0, above), (first, 100)]
+    elif below <= 100 - STEP and height - last >= (ROOM if below < (edge(path) or 0) + STEP else LONG_ROOM):
+        found = [(last, below)]
+    return [[round(100 * y / height, 1), round(right, 1)] for y, right in found]
 
 
-def shape(path):
-    """What there is to say about a picture; often nothing."""
-    found = {"edge": edge(path), "steps": steps(path)}
+def top(path):
+    """How far down a picture its letter starts, under a stem or flourish; None if it starts there.
+    The stem of an L is the letter."""
+    reach = rows(painted(path))
+    found = round(100 * letter_rows(reach)[0] / len(reach), 1)
+    return found if found >= TOP else None
+
+
+def shape(path, letters):
+    """What there is to say about a picture; often nothing. Prayers and lessons have their "top"
+    in their own data."""
+    low = letters.get(path.stem, {"letter": "I"})["letter"] not in "IJL"
+    found = {"edge": edge(path), "top": low and top(path), "steps": steps(path)}
     return {key: value for key, value in found.items() if value}
 
 
 if __name__ == "__main__":
     pictures, output = Path(sys.argv[1]), Path(sys.argv[2])
+    psalms = json.loads((output.parent / "psalmInitials.json").read_text("utf-8"))
     lines = []
     for folder in ("lessons", "prayers", "psalms"):
-        shapes = {path.stem: shape(path) for path in sorted((pictures / folder).glob("*.webp"))}
+        shapes = {path.stem: shape(path, psalms if folder == "psalms" else {}) for path in sorted((pictures / folder).glob("*.webp"))}
         entries = [f'    "{name}": {json.dumps(found)}' for name, found in shapes.items() if found]
         lines.append(f'  "{folder}": {{\n' + ",\n".join(entries) + "\n  }")
     output.write_text("{\n" + ",\n".join(lines) + "\n}\n", "utf-8")
