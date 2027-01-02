@@ -102,6 +102,7 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-advent-1'],
+    passages: ['advent-1-goulburn'],
   },
   {
     id: 'collect-the-second-sunday-in-advent',
@@ -198,6 +199,7 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-advent-2'],
+    passages: ['advent-2-goulburn'],
   },
   {
     id: 'collect-the-third-sunday-in-advent',
@@ -272,6 +274,7 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-advent-3'],
+    passages: ['advent-3-goulburn'],
   },
   {
     id: 'collect-the-fourth-sunday-in-advent',
@@ -373,6 +376,7 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-advent-4'],
+    passages: ['advent-4-goulburn'],
   },
   {
     id: 'collect-the-nativity-of-our-lord',
