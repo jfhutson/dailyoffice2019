@@ -25,14 +25,16 @@ export function loadCommentaryNotes() {
     import('@/data/commentaryCollects'),
     import('@/data/commentaryLitany'),
     import('@/data/commentaryPrayers'),
+    import('@/data/commentaryCompline'),
   ])
-    .then(([office, collects, litany, prayers]) => {
+    .then(([office, collects, litany, prayers, compline]) => {
       commentaryNotes.value = [
         ...office.COMMENTARY_NOTES,
         ...collects.COLLECT_NOTES,
         ...collects.LATER_COLLECT_NOTES,
         ...litany.LITANY_NOTES,
         ...prayers.PRAYER_NOTES,
+        ...compline.COMPLINE_NOTES,
       ];
     })
     .catch(() => {

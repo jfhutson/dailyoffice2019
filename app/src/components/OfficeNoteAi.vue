@@ -25,7 +25,11 @@
       <div class="note-ai__box">
         <div v-for="quote in quotes" :key="quote.text">
           “{{ quote.text }}”
-          <OfficeNoteWork :work="quote.work" :leaf="quote.leaf" />
+          <OfficeNoteWork
+            :work="quote.work"
+            :leaf="quote.leaf"
+            :url="quote.url"
+          />
         </div>
       </div>
     </div>
@@ -38,7 +42,7 @@ import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 
 defineProps({
   text: { type: String, required: true },
-  // [{ text, work, leaf }]
+  // [{ text, work, leaf or url }]
   quotes: { type: Array, required: true },
 });
 

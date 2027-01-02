@@ -1194,6 +1194,12 @@ export const PRAYER_NOTES = [
       },
     ],
     units: ['US1928.pt-social-justice'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/06/08/a-prayer-for-social-justice/',
+      },
+    ],
   },
   {
     id: 'prayer-45-for-those-who-serve-others',
@@ -1332,6 +1338,12 @@ export const PRAYER_NOTES = [
         quote:
           'New to the 1979 Book, this is a slightly revised form of a prayer in the Canadian Prayer Book of 1959.',
         work: 'hatchett',
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/06/29/a-prayer-that-actually-isnt-out-of-date/',
       },
     ],
   },
@@ -2187,7 +2199,13 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'bright', leaf: 255 }],
+    further: [
+      { work: 'bright', leaf: 255 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/02/17/a-different-collect-for-sundays/',
+      },
+    ],
   },
   {
     id: 'prayer-104-before-receiving-communion',
@@ -2651,6 +2669,12 @@ export const PRAYER_NOTES = [
       },
     ],
     units: ['US1928.pt-thanks-peace-and-deliverance'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/04/30/let-us-give-thanks-for-gods-deliverance/',
+      },
+    ],
   },
   {
     id: 'prayer-124-for-the-restoration-of-health',
@@ -3005,6 +3029,10 @@ export const PRAYER_NOTES = [
     ],
     further: [
       { work: 'julian', leaf: 1539, label: 'the prayer in the old Bible' },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/11/12/inner-renewal-through-the-word/',
+      },
     ],
   },
   {
@@ -3075,7 +3103,13 @@ export const PRAYER_NOTES = [
         leaf: 43,
       },
     ],
-    further: [{ work: 'anselm', leaf: 302 }],
+    further: [
+      { work: 'anselm', leaf: 302 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/04/21/a-prayer-for-seeking-god/',
+      },
+    ],
   },
   {
     id: 'prayer-92-for-satisfaction-in-christ',
@@ -3098,7 +3132,13 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    further: [{ work: 'norwich', leaf: 99 }],
+    further: [
+      { work: 'norwich', leaf: 99 },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/05/08/praying-with-st-julian-of-norwich/',
+      },
+    ],
   },
   {
     id: 'prayer-93-a-covenant-prayer',
