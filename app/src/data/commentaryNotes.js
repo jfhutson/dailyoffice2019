@@ -68,6 +68,9 @@
   "the Holy Ghost" does not count as a quotation. `units` are the pages
   of Lex Orandi through which references of other works were found.
 
+  `further` is a list of { work, leaf }, or { work, url } for a web page: links to a
+  chapter on this text that is too long to quote.
+
   `passages` are keys of PASSAGES (commentaryWorks.js). The notes on the Litany,
   the collects of the day and the occasional prayers are in commentaryLitany.js,
   commentaryCollects.js and commentaryPrayers.js, in the same form.
@@ -3388,6 +3391,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     passages: ['collects'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/13/why-the-collect-of-the-day-in-the-daily-office/',
+      },
+    ],
   },
   {
     id: 'collect-sunday',
@@ -3403,6 +3412,12 @@ export const COMMENTARY_NOTES = [
             work: 'bcp1979prayers',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/19/a-collect-for-strength-to-await-christs-return/',
       },
     ],
   },
@@ -3490,6 +3505,12 @@ export const COMMENTARY_NOTES = [
     units: [
       'US1928.fam-morning-king-eternal',
       'US1979.rite-two.fam-morning-king-eternal',
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/27/two-morning-collects-for-the-renewal-of-life-for-guidance/',
+      },
     ],
   },
   {
@@ -3642,6 +3663,7 @@ export const COMMENTARY_NOTES = [
     ],
     units: ['US1928.mp-collect-for-peace'],
     passages: ['peace-blunt'],
+    further: [{ work: 'goulburn2', leaf: 467 }],
   },
   {
     id: 'collect-grace',
@@ -3773,6 +3795,7 @@ export const COMMENTARY_NOTES = [
     ],
     units: ['US1928.mp-collect-for-grace'],
     passages: ['grace-blunt'],
+    further: [{ work: 'goulburn2', leaf: 474 }],
   },
   {
     id: 'collect-guidance',
@@ -3807,6 +3830,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-one.do-collect-for-guidance'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/27/two-morning-collects-for-the-renewal-of-life-for-guidance/',
+      },
+    ],
   },
   {
     id: 'collect-endurance',
@@ -3842,6 +3871,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.collect-monday-before-easter'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collect-for-holy-monday',
+      },
+    ],
   },
   {
     id: 'collect-sabbath',
@@ -3875,6 +3910,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-two.do-collect-for-saturdays'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2020/10/30/prayers-at-the-end-of-the-week/',
+      },
+    ],
   },
   {
     id: 'evening-sundays',
@@ -3900,6 +3941,12 @@ export const COMMENTARY_NOTES = [
       {
         after: ['the new jerusalem'],
         references: [{ verses: 'Rev 21', credits: [{ work: 'hatchett' }] }],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/07/an-evening-prayer-on-sunday/',
       },
     ],
   },
@@ -4035,6 +4082,7 @@ export const COMMENTARY_NOTES = [
     ],
     units: ['US1928.ep-collect-for-peace'],
     passages: ['evening-peace-blunt'],
+    further: [{ work: 'goulburn2', leaf: 482 }],
   },
   {
     id: 'evening-perils',
@@ -4104,6 +4152,7 @@ export const COMMENTARY_NOTES = [
       },
     ],
     passages: ['perils-blunt'],
+    further: [{ work: 'goulburn2', leaf: 488 }],
   },
   {
     id: 'evening-fridays',
@@ -4153,6 +4202,12 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/12/an-evening-prayer-for-friday/',
+      },
+    ],
   },
   {
     id: 'evening-saturdays',
@@ -4168,6 +4223,12 @@ export const COMMENTARY_NOTES = [
             work: 'hatchett',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/13/an-evening-prayer-for-saturday/',
       },
     ],
   },
@@ -4188,6 +4249,12 @@ export const COMMENTARY_NOTES = [
             work: 'hatchett',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/10/an-evening-prayer-for-wednesday/',
       },
     ],
   },
@@ -4226,6 +4293,12 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.do-collect-for-the-presence-of-christ'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2021/02/11/an-evening-prayer-for-thursday/',
+      },
+    ],
   },
   {
     id: 'clergy-and-people',

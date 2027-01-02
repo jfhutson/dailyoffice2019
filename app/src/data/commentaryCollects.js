@@ -102,7 +102,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-advent-1'],
-    passages: ['advent-1-goulburn'],
+    further: [
+      { work: 'goulburn1', leaf: 108 },
+      { work: 'james', leaf: 12 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-advent-collects/#h-the-first-sunday-in-advent',
+      },
+    ],
   },
   {
     id: 'collect-the-second-sunday-in-advent',
@@ -199,7 +206,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-advent-2'],
-    passages: ['advent-2-goulburn'],
+    further: [
+      { work: 'goulburn1', leaf: 133 },
+      { work: 'james', leaf: 17 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-advent-collects/#h-the-second-sunday-in-advent',
+      },
+    ],
   },
   {
     id: 'collect-the-third-sunday-in-advent',
@@ -274,7 +288,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-advent-3'],
-    passages: ['advent-3-goulburn'],
+    further: [
+      { work: 'goulburn1', leaf: 144 },
+      { work: 'james', leaf: 21 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-advent-collects/#h-the-third-sunday-in-advent',
+      },
+    ],
   },
   {
     id: 'collect-the-fourth-sunday-in-advent',
@@ -376,7 +397,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-advent-4'],
-    passages: ['advent-4-goulburn'],
+    further: [
+      { work: 'goulburn1', leaf: 157 },
+      { work: 'james', leaf: 25 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-advent-collects/#h-the-fourth-sunday-in-advent',
+      },
+    ],
   },
   {
     id: 'collect-the-nativity-of-our-lord',
@@ -470,6 +498,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-christmas-1', 'US1928.collect-christmas-day'],
+    further: [
+      { work: 'goulburn1', leaf: 164 },
+      { work: 'james', leaf: 28 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-christmas-day',
+      },
+    ],
   },
   {
     id: 'collect-saint-john-the-evangelists-day',
@@ -538,6 +574,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn1', leaf: 180 },
+      { work: 'james', leaf: 36 },
     ],
   },
   {
@@ -642,6 +682,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-holy-innocents'],
+    further: [
+      { work: 'goulburn1', leaf: 188 },
+      { work: 'james', leaf: 42 },
+    ],
   },
   {
     id: 'collect-the-epiphany',
@@ -731,6 +775,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-epiphany'],
+    further: [
+      { work: 'goulburn1', leaf: 205 },
+      { work: 'james', leaf: 58 },
+    ],
   },
   {
     id: 'collect-the-second-sunday-after-the-epiphany',
@@ -807,6 +855,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-epiphany-2'],
+    further: [
+      { work: 'goulburn1', leaf: 217 },
+      { work: 'james', leaf: 67 },
+    ],
   },
   {
     id: 'collect-the-fourth-sunday-after-the-epiphany',
@@ -876,6 +928,10 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    further: [
+      { work: 'goulburn1', leaf: 231 },
+      { work: 'james', leaf: 75 },
+    ],
   },
   {
     id: 'collect-the-fifth-sunday-after-the-epiphany',
@@ -944,6 +1000,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn1', leaf: 238 },
+      { work: 'james', leaf: 78 },
     ],
   },
   {
@@ -1064,6 +1124,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-epiphany-6'],
+    further: [
+      { work: 'goulburn1', leaf: 245 },
+      { work: 'james', leaf: 82 },
+    ],
   },
   {
     id: 'collect-the-sunday-called-quinquagesima',
@@ -1145,6 +1209,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-quinquagesima'],
+    further: [
+      { work: 'goulburn1', leaf: 267 },
+      { work: 'james', leaf: 94 },
+    ],
   },
   {
     id: 'collect-the-first-day-of-lent',
@@ -1235,6 +1303,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-ash-wednesday'],
+    further: [
+      { work: 'goulburn1', leaf: 275 },
+      { work: 'james', leaf: 99 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-ash-wednesday',
+      },
+    ],
   },
   {
     id: 'collect-the-second-sunday-in-lent',
@@ -1309,6 +1385,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-lent-2'],
+    further: [
+      { work: 'goulburn1', leaf: 293 },
+      { work: 'james', leaf: 108 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-second-sunday-in-lent',
+      },
+    ],
   },
   {
     id: 'collect-the-fourth-sunday-in-lent',
@@ -1367,6 +1451,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn1', leaf: 307 },
+      { work: 'james', leaf: 118 },
     ],
   },
   {
@@ -1432,6 +1520,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-passion-sunday'],
+    further: [
+      { work: 'goulburn1', leaf: 314 },
+      { work: 'james', leaf: 122 },
+    ],
   },
   {
     id: 'collect-the-sunday-next-before-easter',
@@ -1536,6 +1628,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-palm-sunday'],
+    further: [
+      { work: 'goulburn1', leaf: 321 },
+      { work: 'james', leaf: 126 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collect-for-palm-sunday',
+      },
+    ],
   },
   {
     id: 'collect-good-friday',
@@ -1612,6 +1712,14 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    further: [
+      { work: 'goulburn1', leaf: 330 },
+      { work: 'james', leaf: 150 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/behold-this-thy-family-cranmers-good-friday-collects/#h-the-first-good-friday-collect',
+      },
+    ],
   },
   {
     id: 'collect-good-friday-28',
@@ -1672,6 +1780,14 @@ export const COLLECT_NOTES = [
             credits: [SPCK],
           },
         ],
+      },
+    ],
+    further: [
+      { work: 'goulburn1', leaf: 338 },
+      { work: 'james', leaf: 150 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/behold-this-thy-family-cranmers-good-friday-collects/#h-the-second-good-friday-collect',
       },
     ],
   },
@@ -1760,6 +1876,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-good-friday-3'],
+    further: [
+      { work: 'goulburn1', leaf: 345 },
+      { work: 'james', leaf: 157 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/behold-this-thy-family-cranmers-good-friday-collects/#h-the-third-good-friday-collect',
+      },
+    ],
   },
   {
     id: 'collect-easter-even',
@@ -1821,6 +1945,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-easter-even'],
+    further: [
+      { work: 'goulburn1', leaf: 359 },
+      { work: 'james', leaf: 166 },
+    ],
   },
   {
     id: 'collect-easter-day',
@@ -1866,6 +1994,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-easter-day'],
+    further: [
+      { work: 'goulburn1', leaf: 373 },
+      { work: 'james', leaf: 171 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collects-for-easter-day',
+      },
+    ],
   },
   {
     id: 'collect-the-first-sunday-after-easter',
@@ -1926,6 +2062,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-easter-1'],
+    further: [
+      { work: 'goulburn1', leaf: 381 },
+      { work: 'james', leaf: 185 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collect-for-easter-friday',
+      },
+    ],
   },
   {
     id: 'collect-the-second-sunday-after-easter',
@@ -1993,6 +2137,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-easter-2'],
+    further: [
+      { work: 'goulburn1', leaf: 388 },
+      { work: 'james', leaf: 190 },
+    ],
   },
   {
     id: 'collect-the-third-sunday-after-easter',
@@ -2064,6 +2212,14 @@ export const COLLECT_NOTES = [
             credits: [SPCK],
           },
         ],
+      },
+    ],
+    further: [
+      { work: 'goulburn1', leaf: 396 },
+      { work: 'james', leaf: 196 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collect-for-easter-thursday',
       },
     ],
   },
@@ -2140,6 +2296,14 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-easter-4'],
+    further: [
+      { work: 'goulburn1', leaf: 407 },
+      { work: 'james', leaf: 201 },
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-fifth-sunday-in-lent',
+      },
+    ],
   },
   {
     id: 'collect-the-fifth-sunday-after-easter',
@@ -2214,6 +2378,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-rogation-sunday'],
+    further: [
+      { work: 'goulburn1', leaf: 415 },
+      { work: 'james', leaf: 207 },
+    ],
   },
   {
     id: 'collect-the-ascension-day',
@@ -2285,6 +2453,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-ascension-day'],
+    further: [
+      { work: 'goulburn1', leaf: 422 },
+      { work: 'james', leaf: 212 },
+    ],
   },
   {
     id: 'collect-sunday-after-ascension-day',
@@ -2344,6 +2516,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-sunday-after-ascension'],
+    further: [
+      { work: 'goulburn1', leaf: 429 },
+      { work: 'james', leaf: 216 },
+    ],
   },
   {
     id: 'collect-whit-sunday',
@@ -2426,6 +2602,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-whitsunday'],
+    further: [
+      { work: 'goulburn1', leaf: 437 },
+      { work: 'james', leaf: 220 },
+    ],
   },
   {
     id: 'collect-trinity-sunday',
@@ -2522,6 +2702,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-sunday'],
+    further: [
+      { work: 'goulburn2', leaf: 12 },
+      { work: 'james', leaf: 235 },
+    ],
   },
   {
     id: 'collect-the-first-sunday-after-trinity',
@@ -2615,6 +2799,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-1'],
+    further: [
+      { work: 'goulburn2', leaf: 19 },
+      { work: 'james', leaf: 242 },
+    ],
   },
   {
     id: 'collect-the-second-sunday-after-trinity',
@@ -2693,6 +2881,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-2'],
+    further: [
+      { work: 'goulburn2', leaf: 26 },
+      { work: 'james', leaf: 246 },
+    ],
   },
   {
     id: 'collect-the-third-sunday-after-trinity',
@@ -2766,6 +2958,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-3'],
+    further: [
+      { work: 'goulburn2', leaf: 33 },
+      { work: 'james', leaf: 250 },
+    ],
   },
   {
     id: 'collect-the-fourth-sunday-after-trinity',
@@ -2855,6 +3051,10 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    further: [
+      { work: 'goulburn2', leaf: 40 },
+      { work: 'james', leaf: 255 },
+    ],
   },
   {
     id: 'collect-the-fifth-sunday-after-trinity',
@@ -2913,6 +3113,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn2', leaf: 47 },
+      { work: 'james', leaf: 261 },
     ],
   },
   {
@@ -3048,6 +3252,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-7'],
+    further: [
+      { work: 'goulburn2', leaf: 61 },
+      { work: 'james', leaf: 271 },
+    ],
   },
   {
     id: 'collect-the-eighth-sunday-after-trinity',
@@ -3119,6 +3327,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn2', leaf: 68 },
+      { work: 'james', leaf: 275 },
     ],
   },
   {
@@ -3201,6 +3413,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-9'],
+    further: [
+      { work: 'goulburn2', leaf: 75 },
+      { work: 'james', leaf: 280 },
+    ],
   },
   {
     id: 'collect-the-tenth-sunday-after-trinity',
@@ -3279,6 +3495,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-10'],
+    further: [
+      { work: 'goulburn2', leaf: 81 },
+      { work: 'james', leaf: 284 },
+    ],
   },
   {
     id: 'collect-the-eleventh-sunday-after-trinity',
@@ -3365,6 +3585,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-11'],
+    further: [
+      { work: 'goulburn2', leaf: 88 },
+      { work: 'james', leaf: 288 },
+    ],
   },
   {
     id: 'collect-the-twelfth-sunday-after-trinity',
@@ -3463,6 +3687,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-12'],
+    further: [
+      { work: 'goulburn2', leaf: 100 },
+      { work: 'james', leaf: 292 },
+    ],
   },
   {
     id: 'collect-the-thirteenth-sunday-after-trinity',
@@ -3527,6 +3755,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-13'],
+    further: [
+      { work: 'goulburn2', leaf: 107 },
+      { work: 'james', leaf: 296 },
+    ],
   },
   {
     id: 'collect-the-fourteenth-sunday-after-trinity',
@@ -3592,6 +3824,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-14'],
+    further: [
+      { work: 'goulburn2', leaf: 115 },
+      { work: 'james', leaf: 301 },
+    ],
   },
   {
     id: 'collect-the-fifteenth-sunday-after-trinity',
@@ -3676,6 +3912,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-15'],
+    further: [
+      { work: 'goulburn2', leaf: 122 },
+      { work: 'james', leaf: 305 },
+    ],
   },
   {
     id: 'collect-the-sixteenth-sunday-after-trinity',
@@ -3750,6 +3990,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-16'],
+    further: [
+      { work: 'goulburn2', leaf: 134 },
+      { work: 'james', leaf: 309 },
+    ],
   },
   {
     id: 'collect-the-seventeenth-sunday-after-trinity',
@@ -3814,6 +4058,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-17'],
+    further: [
+      { work: 'goulburn2', leaf: 141 },
+      { work: 'james', leaf: 312 },
+    ],
   },
   {
     id: 'collect-the-eighteenth-sunday-after-trinity',
@@ -3891,6 +4139,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-18'],
+    further: [
+      { work: 'goulburn2', leaf: 149 },
+      { work: 'james', leaf: 316 },
+    ],
   },
   {
     id: 'collect-the-nineteenth-sunday-after-trinity',
@@ -3955,6 +4207,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-19'],
+    further: [
+      { work: 'goulburn2', leaf: 156 },
+      { work: 'james', leaf: 320 },
+    ],
   },
   {
     id: 'collect-the-twenty-second-sunday-after-trinity',
@@ -4023,6 +4279,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn2', leaf: 177 },
+      { work: 'james', leaf: 329 },
     ],
   },
   {
@@ -4119,6 +4379,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-23'],
+    further: [
+      { work: 'goulburn2', leaf: 184 },
+      { work: 'james', leaf: 333 },
+    ],
   },
   {
     id: 'collect-the-twenty-fifth-sunday-after-trinity',
@@ -4196,6 +4460,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-sunday-next-before-advent'],
+    further: [
+      { work: 'goulburn2', leaf: 198 },
+      { work: 'james', leaf: 344 },
+    ],
   },
   {
     id: 'collect-the-sixth-sunday-after-trinity',
@@ -4295,6 +4563,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-6'],
+    further: [
+      { work: 'goulburn2', leaf: 54 },
+      { work: 'james', leaf: 266 },
+    ],
   },
   {
     id: 'collect-the-twentieth-sunday-after-trinity',
@@ -4363,6 +4635,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn2', leaf: 163 },
+      { work: 'james', leaf: 323 },
     ],
   },
   {
@@ -4441,6 +4717,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-21'],
+    further: [
+      { work: 'goulburn2', leaf: 170 },
+      { work: 'james', leaf: 326 },
+    ],
   },
   {
     id: 'collect-saint-andrews-day',
@@ -4476,6 +4756,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn2', leaf: 212 },
+      { work: 'james', leaf: 350 },
     ],
   },
   {
@@ -4536,6 +4820,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-st-thomas'],
+    further: [
+      { work: 'goulburn2', leaf: 221 },
+      { work: 'james', leaf: 357 },
+    ],
   },
   {
     id: 'collect-the-conversion-of-saint-paul',
@@ -4614,6 +4902,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-conversion-of-st-paul'],
+    further: [
+      { work: 'goulburn2', leaf: 228 },
+      { work: 'james', leaf: 364 },
+    ],
   },
   {
     id: 'collect-the-presentation-of-christ-in-the-temple',
@@ -4717,6 +5009,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-purification'],
+    further: [
+      { work: 'goulburn2', leaf: 236 },
+      { work: 'james', leaf: 371 },
+    ],
   },
   {
     id: 'collect-saint-matthias-day',
@@ -4761,6 +5057,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn2', leaf: 245 },
+      { work: 'james', leaf: 377 },
     ],
   },
   {
@@ -4841,6 +5141,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-annunciation'],
+    further: [
+      { work: 'goulburn2', leaf: 253 },
+      { work: 'james', leaf: 384 },
+    ],
   },
   {
     id: 'collect-saint-marks-day',
@@ -4886,6 +5190,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-st-mark'],
+    further: [
+      { work: 'goulburn2', leaf: 260 },
+      { work: 'james', leaf: 389 },
+    ],
   },
   {
     id: 'collect-saint-philip-and-saint-jamess-day',
@@ -4953,6 +5261,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-st-philip-and-st-james'],
+    further: [
+      { work: 'goulburn2', leaf: 267 },
+      { work: 'james', leaf: 396 },
+    ],
   },
   {
     id: 'collect-saint-john-baptists-day',
@@ -5045,6 +5357,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-st-john-baptist'],
+    further: [
+      { work: 'goulburn2', leaf: 284 },
+      { work: 'james', leaf: 406 },
+    ],
   },
   {
     id: 'collect-saint-peters-day',
@@ -5124,6 +5440,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-st-peter'],
+    further: [
+      { work: 'goulburn2', leaf: 306 },
+      { work: 'james', leaf: 415 },
+    ],
   },
   {
     id: 'collect-saint-bartholomew-the-apostle',
@@ -5191,6 +5511,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-st-bartholomew'],
+    further: [
+      { work: 'goulburn2', leaf: 331 },
+      { work: 'james', leaf: 426 },
+    ],
   },
   {
     id: 'collect-saint-matthew-the-apostle',
@@ -5246,6 +5570,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-st-matthew'],
+    further: [
+      { work: 'goulburn2', leaf: 339 },
+      { work: 'james', leaf: 432 },
+    ],
   },
   {
     id: 'collect-saint-michael-and-all-angels',
@@ -5305,6 +5633,10 @@ export const COLLECT_NOTES = [
         ],
       },
     ],
+    further: [
+      { work: 'goulburn2', leaf: 349 },
+      { work: 'james', leaf: 438 },
+    ],
   },
   {
     id: 'collect-saint-luke-the-evangelist',
@@ -5347,6 +5679,10 @@ export const COLLECT_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'goulburn2', leaf: 360 },
+      { work: 'james', leaf: 446 },
     ],
   },
   {
@@ -5451,6 +5787,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-st-simon-and-st-jude'],
+    further: [
+      { work: 'goulburn2', leaf: 368 },
+      { work: 'james', leaf: 452 },
+    ],
   },
   {
     id: 'collect-all-saints-day',
@@ -5523,6 +5863,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-all-saints'],
+    further: [
+      { work: 'goulburn2', leaf: 383 },
+      { work: 'james', leaf: 458 },
+    ],
   },
   {
     id: 'collect-saint-stephens-day',
@@ -5597,6 +5941,10 @@ export const COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-st-stephen'],
+    further: [
+      { work: 'goulburn1', leaf: 172 },
+      { work: 'james', leaf: 32 },
+    ],
   },
   {
     id: 'collect-ember-days',
@@ -5754,6 +6102,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-wednesday-before-easter'],
+    further: [
+      {
+        work: 'draughting',
+        url: 'https://draughtingtheology.wordpress.com/2014/04/09/contemplation/',
+      },
+    ],
   },
   {
     id: 'collect-christmas-eve',
@@ -5786,6 +6140,12 @@ export const LATER_COLLECT_NOTES = [
         text: 'O God, who hast caused this most holy night to shine with the illumination of the true light; grant, we beseech thee, that as we have known the mysteries of this light on earth, we may also attain to the full enjoyment of it in heaven.',
       },
     ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-christmas-eve',
+      },
+    ],
   },
   {
     id: 'collect-the-first-sunday-of-christmas',
@@ -5814,6 +6174,12 @@ export const LATER_COLLECT_NOTES = [
         work: 'sarum',
         leaf: 126,
         text: 'Grant, we beseech thee, Almighty God, unto us on whom is largely shed the new light of thy incarnate Word, that as by faith it enlightens the mind, so also it may shine forth in action.',
+      },
+    ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-the-first-sunday-of-christmas',
       },
     ],
   },
@@ -5857,6 +6223,12 @@ export const LATER_COLLECT_NOTES = [
         text: 'O God who didst wonderfully constitute the dignity of human nature, and still more wonderfully reform it: grant that by the mystery of this water and wine we may be partakers of his divinity, who vouchsafed to become a partaker of our human nature, Jesus Christ, thy Son our Lord',
       },
     ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-the-second-sunday-of-christmas',
+      },
+    ],
   },
   {
     id: 'collect-the-second-sunday-of-epiphany',
@@ -5874,6 +6246,12 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-second-sunday-after-the-epiphany',
+      },
+    ],
   },
   {
     id: 'collect-the-third-sunday-of-epiphany',
@@ -5885,6 +6263,16 @@ export const LATER_COLLECT_NOTES = [
         quote:
           'The Rev. Dr. Massey H. Shepherd, Jr. drafted this collect which recalls phrases from the collect for the feast day of Saint Andrew',
         work: 'hatchett',
+      },
+    ],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-third-sunday-after-the-epiphany',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/01/29/the-double-duty-collect/',
       },
     ],
   },
@@ -5944,6 +6332,12 @@ export const LATER_COLLECT_NOTES = [
         work: 'hatchett',
       },
     ],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-last-sunday-after-the-epiphany',
+      },
+    ],
   },
   {
     id: 'collect-the-first-sunday-in-lent',
@@ -5969,6 +6363,12 @@ export const LATER_COLLECT_NOTES = [
         text: 'For the Tempted. Merciful and faithful High Priest, Who didst deign for us to be tempted of Satan; make speed to aid Thy servants who are assaulted by manifold temptations; and as Thou knowest their several infirmities, let each one find Thee mighty to save, Who livest, &c.',
       },
     ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-first-sunday-in-lent',
+      },
+    ],
   },
   {
     id: 'collect-the-fourth-sunday-in-lent-1979',
@@ -5984,6 +6384,12 @@ export const LATER_COLLECT_NOTES = [
             work: 'hatchett',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-fourth-sunday-in-lent',
       },
     ],
   },
@@ -6026,6 +6432,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-tuesday-before-easter'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collect-for-holy-tuesday',
+      },
+    ],
   },
   {
     id: 'collect-wednesday-of-holy-week',
@@ -6059,6 +6471,12 @@ export const LATER_COLLECT_NOTES = [
         work: 'sarum',
         leaf: 257,
         text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us.',
+      },
+    ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collect-for-holy-wednesday',
       },
     ],
   },
@@ -6098,6 +6516,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-maundy-thursday'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collect-for-maundy-thursday',
+      },
+    ],
   },
   {
     id: 'collect-holy-saturday-i',
@@ -6129,6 +6553,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-one.pl-collect-holy-saturday'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collects-for-holy-saturday-and-easter-eve',
+      },
+    ],
   },
   {
     id: 'collect-easter-eve',
@@ -6183,6 +6613,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-one.pl-vigil-collect-most-holy-night'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-two-new-collects-in-the-new-prayer-book',
+      },
+    ],
   },
   {
     id: 'collect-easter-day-ii',
@@ -6220,6 +6656,12 @@ export const LATER_COLLECT_NOTES = [
         work: 'bright',
         leaf: 65,
         text: 'O God, Who for us hast willed Thy Son to endure the gibbet of the Cross, that Thou mightest drive away from us the power of the enemy; grant to us Thy servants to attain the grace of resurrection.',
+      },
+    ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collects-for-easter-day',
       },
     ],
   },
@@ -6264,6 +6706,12 @@ export const LATER_COLLECT_NOTES = [
         text: 'Grant, we beseech thee, almighty God, that we who have celebrated with reverence this Paschal feast, may through it be found worthy to arrive at everlasting joys.',
       },
     ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collect-for-easter-monday',
+      },
+    ],
   },
   {
     id: 'collect-tuesday-of-easter-week',
@@ -6288,6 +6736,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-two.col-easter-week-tuesday'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collect-for-easter-tuesday',
+      },
+    ],
   },
   {
     id: 'collect-wednesday-of-easter-week',
@@ -6311,6 +6765,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-easter-monday'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collect-for-easter-wednesday',
+      },
+    ],
   },
   {
     id: 'collect-saturday-of-easter-week',
@@ -6357,6 +6817,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-one.col-easter-week-saturday'],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collect-for-easter-saturday',
+      },
+    ],
   },
   {
     id: 'collect-the-second-sunday-of-easter',
@@ -6393,6 +6859,12 @@ export const LATER_COLLECT_NOTES = [
         text: 'Almighty and everlasting God, Who hast vouchsafed the Paschal mystery in the covenant of man’s reconciliation; grant unto our souls, that what we celebrate by our profession we may imitate in our practice.',
       },
     ],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-second-sunday-of-easter',
+      },
+    ],
   },
   {
     id: 'collect-the-fourth-sunday-of-easter',
@@ -6412,6 +6884,12 @@ export const LATER_COLLECT_NOTES = [
         references: [
           { verses: 'John 10; cf. Ezek 34', credits: [{ work: 'hatchett' }] },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-fourth-sunday-of-easter',
       },
     ],
   },
@@ -6455,6 +6933,12 @@ export const LATER_COLLECT_NOTES = [
         references: [{ verses: 'cf. Acts 2', credits: [{ work: 'hatchett' }] }],
       },
     ],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-whitsunday-the-day-of-pentecost',
+      },
+    ],
   },
   {
     id: 'collect-proper-24',
@@ -6486,6 +6970,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-two.col-epiphany-5'],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-fifth-sunday-after-the-epiphany',
+      },
+    ],
   },
   {
     id: 'collect-proper-26',
@@ -6540,6 +7030,16 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-two.col-proper-20'],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-20-the-sunday-closest-to-september-21',
+      },
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2018/11/05/the-lost-sunday/',
+      },
+    ],
   },
   {
     id: 'collect-proper-29-christ-the-king',
@@ -6555,6 +7055,12 @@ export const LATER_COLLECT_NOTES = [
             work: 'hatchett',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-29-the-sunday-closest-to-november-23',
       },
     ],
   },
@@ -6590,6 +7096,12 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/03/19/st-joseph-a-new-feast/',
+      },
+    ],
   },
   {
     id: 'collect-saint-philip-and-saint-james',
@@ -6605,6 +7117,12 @@ export const LATER_COLLECT_NOTES = [
             work: 'hatchett',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/05/01/simon-james-old-new/',
       },
     ],
   },
@@ -6789,6 +7307,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1928.collect-transfiguration'],
+    further: [
+      {
+        work: 'transfiguration',
+        url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-feast-of-the-transfiguration-august-6',
+      },
+    ],
   },
   {
     id: 'collect-saint-mary-the-virgin',
@@ -6804,6 +7328,12 @@ export const LATER_COLLECT_NOTES = [
             work: 'hatchett',
           },
         ],
+      },
+    ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/08/02/the-august-major-feasts/',
       },
     ],
   },
@@ -6875,6 +7405,12 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     units: ['US1979.rite-one.col-st-james-of-jerusalem'],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/10/23/st-james-of-jerusalem-day/',
+      },
+    ],
   },
   {
     id: 'collect-saint-simon-and-saint-jude',
@@ -6940,6 +7476,12 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/05/28/the-rogationtide-collects/',
+      },
+    ],
   },
   {
     id: 'collect-rogation-day-ii',
@@ -6957,6 +7499,12 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
+    further: [
+      {
+        work: 'aelfric',
+        url: 'https://saint-aelfric-customary.org/2019/05/28/the-rogationtide-collects/',
+      },
+    ],
   },
   {
     id: 'collect-independence-day',
@@ -6971,6 +7519,12 @@ export const LATER_COLLECT_NOTES = [
         quote:
           'This is a revised version of a collect, first included in the Prayer Book of 1928, composed by Bishop Edward Lambe Parsons.',
         work: 'hatchett',
+      },
+    ],
+    further: [
+      {
+        work: 'compass',
+        url: 'https://anglicancompass.com/independence-day-a-rookie-anglican-guide/#h-the-collect',
       },
     ],
   },

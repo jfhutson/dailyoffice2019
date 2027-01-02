@@ -1884,6 +1884,7 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
+    further: [{ work: 'goulburn2', leaf: 433 }],
   },
   {
     id: 'prayer-77-for-guidance',
