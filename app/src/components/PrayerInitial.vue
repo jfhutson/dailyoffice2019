@@ -9,8 +9,8 @@
   and the audio, and shows it when the picture can't be loaded.
   In some engravings the scene rises above the letter, and so does the stem of a
   painted K. The text then starts lower, so that its first line is level with the
-  top of the letter. A painted letter's stem rises beside a heading, if there is
-  one, and the text starts only as much lower as is left (book.css).
+  top of the letter. A painted letter's stem rises beside a heading and rubric, if
+  there are any, and the text starts only as much lower as is left (book.css).
 -->
 <template>
   <!-- The sign of the cross before the prayer's first word -->
@@ -30,6 +30,7 @@
       'prayer-initial--hanging': line.indented === 'hangingIndent',
       'prayer-initial--tall': initial.size > 1.4,
       'prayer-initial--long': initial.size > 2.7,
+      'prayer-initial--low': !engraved && drop * initial.size > 0.25,
       'prayer-initial--engraved': engraved,
     }"
     :style="{ ...measures, shapeOutside: shape, '--edge': edge }"

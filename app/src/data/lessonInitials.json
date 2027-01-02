@@ -39,7 +39,7 @@
   "isaac": {"letter": "A", "scene": "An angel stays Abraham’s sword", "source": "Walters Art Museum, W.307, fol. 8v (CC BY-SA 3.0)", "link": "https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W307/description.html", "width": 392, "height": 320},
   "rock": {"letter": "A", "scene": "Moses strikes the rock and water comes out", "source": "Bute Psalter, fol. 107", "link": "https://www.getty.edu/art/collection/object/108ES5", "width": 416, "height": 1216, "top": 0.284},
   "moses": {"letter": "H", "scene": "Moses speaks to the people", "source": "Marquette Bible, vol. 1, fol. 44", "link": "https://www.getty.edu/art/collection/object/105TZM", "width": 336, "height": 320},
-  "nativity": {"letter": "B", "scene": "The Nativity", "source": "Bute Psalter, fol. 121", "link": "https://www.getty.edu/art/collection/object/109CVC", "width": 387, "height": 627},
+  "nativity": {"letter": "B", "scene": "The Nativity", "source": "Bute Psalter, fol. 121", "link": "https://www.getty.edu/art/collection/object/109CVC", "width": 387, "height": 627, "top": 0.28},
   "temple-water": {"letter": "T", "scene": "Water flows from beneath an altar", "source": "National Gallery of Art, Washington", "link": "https://www.nga.gov/collection/art-object-page.48371.html", "width": 369, "height": 320},
   "daniel": {"letter": "A", "scene": "Daniel among the lions, an angel above him", "source": "Abbey Bible, fol. 332", "link": "https://www.getty.edu/art/collection/object/109HAQ", "width": 313, "height": 416},
   "messenger": {"letter": "B", "scene": "John the Baptist with the lamb", "source": "Walters Art Museum, W.760, fol. 122v (CC BY-SA 3.0)", "link": "https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W760/description.html", "width": 317, "height": 320},

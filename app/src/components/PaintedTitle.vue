@@ -11,8 +11,16 @@
   <div
     v-if="initial"
     class="painted-title"
-    :class="{ 'painted-title--followed': followed }"
-    :style="{ '--size': size, '--aspect': initial.width / initial.height }"
+    :class="{
+      'painted-title--followed': followed,
+      'painted-title--low': top * size > 0.35 && top * size <= 0.75,
+      'painted-title--lowest': top * size > 0.75,
+    }"
+    :style="{
+      '--size': size,
+      '--aspect': initial.width / initial.height,
+      '--top': top,
+    }"
   >
     <a
       class="painted-title__link"
@@ -53,7 +61,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { displayState } from '@/helpers/displayPreferences';
-import { initialEdge, initialShape } from '@/helpers/initialShapes';
+import { initialEdge, initialShape, initialTop } from '@/helpers/initialShapes';
 import {
   initialPlace,
   initialSize,
@@ -99,6 +107,10 @@ const size = computed(() => initialSize(initial.value));
 // tail. (A letter among flowers has its own file, and is square.)
 const shape = computed(() =>
   initial.value.file ? null : initialShape('psalms', props.picture)
+);
+// The title is level with a letter that has a stem above it.
+const top = computed(() =>
+  initial.value.file ? 0 : initialTop(props.picture)
 );
 // And there, what stands before the letter hangs in the margin.
 const edge = computed(() =>

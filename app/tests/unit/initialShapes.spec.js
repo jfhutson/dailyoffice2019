@@ -34,7 +34,7 @@ describe('the text beside a painted letter', () => {
         `calc(${x}% + var(--initial-gap)) ${y}%`
     );
     expect(shapeOf(prayer('confession'))).toContain('polygon(');
-    expect(shapeOf(title('79', psalms['79'].letter))).toContain('polygon(');
+    expect(shapeOf(title('29', psalms['29'].letter))).toContain('polygon(');
   });
 
   it('keeps clear of a square letter', () => {
@@ -69,20 +69,33 @@ describe('the text beside a painted letter', () => {
     expect(edgeOf(prayer('confession'))).toBe(0);
   });
 
-  it('comes in and goes out again by steps worth taking', () => {
+  it('starts level with a psalm’s letter that has a stem above it', () => {
+    const topOf = (wrapper) =>
+      Number(wrapper.element.style.getPropertyValue('--top'));
+    // The D of "Domine, ne in furore" is the lower half of its picture.
+    const low = title('6', 'Domine, ne in furore');
+    expect(topOf(low)).toBeGreaterThan(0.45);
+    expect(low.classes()).toContain('painted-title--lowest');
+    expect(title('25', 'Ad te').classes()).toContain('painted-title--low');
+    // The stem of an L is the letter. And a letter among flowers is square.
+    for (const [name, words] of [
+      ['121', 'Levavi oculos'],
+      ['23', 'Dominus regit me'],
+      ['6', 'Beatus vir'],
+    ]) {
+      expect(topOf(title(name, words)), name).toBe(0);
+      expect(title(name, words).classes().join()).not.toContain('--low');
+    }
+  });
+
+  it('has a straight edge, which moves only once beside a picture', () => {
     const known = { lessons, prayers, psalms };
     Object.entries(shapes).forEach(([folder, pictures]) => {
       Object.entries(pictures).forEach(([name, { steps = [] }]) => {
         expect(known[folder], `${folder}/${name}`).toHaveProperty(name);
-        steps.reduce(
-          ([lastY, lastX], [y, x]) => {
-            expect(y).toBeGreaterThan(lastY);
-            expect(Math.abs(x - lastX)).toBeGreaterThan(11);
-            expect(x).toBeLessThanOrEqual(100);
-            return [y, x];
-          },
-          [-1, 100]
-        );
+        const moves = steps.filter(([y]) => y > 0);
+        expect(moves.length, `${folder}/${name}`).toBeLessThanOrEqual(1);
+        steps.forEach(([, x]) => expect(x).toBeLessThanOrEqual(100));
       });
     });
   });
