@@ -195,6 +195,7 @@ describe('PrayerInitial', () => {
       'compline-confession',
       'creed',
       'expulsion',
+      'humbled-king',
       'limbo',
       'lion',
       'perils',
@@ -208,7 +209,6 @@ describe('PrayerInitial', () => {
       'chrysostom',
       'compline-confession',
       'expulsion',
-      'humbled-king',
     ]);
   });
 
