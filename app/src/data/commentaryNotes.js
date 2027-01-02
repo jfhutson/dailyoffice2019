@@ -25,8 +25,9 @@
   3. For a text that is itself Scripture (an opening sentence, a canticle, an
      antiphon): why it is said at this point, and how long the Prayer Book has
      used it there, if a work says so (also in `origin`).
-  4. Commentary (`quotes`, `passages`) on this text, or on this part of the
-     service. It is quoted from a named work, exactly.
+  4. Commentary (`quotes`) on this text, or on this part of the service. It is
+     short, and quoted from a named work, exactly. Longer commentary, and the
+     whole text of a source, are not copied but linked (`further`).
 
   Leave out:
   - words of our own where a quotation would do, and any without the mark;
@@ -47,9 +48,8 @@
   `origin` is a list of { quote, work, leaf } for a quotation, and { ai, quotes }
   for words of our own: `ai` is shown with the mark, and `quotes` is a list of
   { text, work, leaf } for its tooltip, never empty. An older Prayer Book may be
-  quoted there, to show in which season or service it has a text. `original` links the page that has the
-  text in its first language, and `texts` are the source itself in English, when
-  it is not a Prayer Book: the Latin in translation, or the author's own words.
+  quoted there, to show in which season or service it has a text. `original` links
+  the page that has the text in its first language.
 
   `phrases` is a list, in the order of the text, of { after, references }.
   `after` has the words of the office that the number follows, spelled as in
@@ -68,13 +68,15 @@
   "the Holy Ghost" does not count as a quotation. `units` are the pages
   of Lex Orandi through which references of other works were found.
 
-  `further` is a list of { work, leaf }, or { work, url } for a web page: links to a
-  chapter on this text that is too long to quote. A note may have no more than
-  these links, if no work that we can quote names the source.
+  `further` is a list of { work, leaf }, or { work, url } for a web page: links to
+  read more. First comes the source itself in English, with a `label` such as "the
+  Latin in English" where the name of the work does not say so, then chapters of
+  commentary on this text. A note may have no more than these links, if no work
+  that we can quote names the source.
 
-  `passages` are keys of PASSAGES (commentaryWorks.js). The notes on the Litany,
-  the collects of the day and the occasional prayers are in commentaryLitany.js,
-  commentaryCollects.js and commentaryPrayers.js, in the same form.
+  The notes on the Litany, the collects of the day and the occasional prayers are
+  in commentaryLitany.js, commentaryCollects.js and commentaryPrayers.js, in the
+  same form.
 */
 const SPCK = { work: 'references' };
 
@@ -102,7 +104,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['sentences'],
+    further: [{ work: 'wheatly', leaf: 133 }],
   },
   {
     id: 'sentence-psalm-51-3',
@@ -127,7 +129,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['sentences'],
+    further: [{ work: 'wheatly', leaf: 133 }],
   },
   {
     id: 'sentence-psalm-51-9',
@@ -152,7 +154,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['sentences'],
+    further: [{ work: 'wheatly', leaf: 133 }],
   },
   {
     id: 'sentence-daniel-9-9',
@@ -177,7 +179,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['sentences'],
+    further: [{ work: 'wheatly', leaf: 133 }],
   },
   {
     id: 'sentence-1-john-1-8-9',
@@ -202,7 +204,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['sentences'],
+    further: [{ work: 'wheatly', leaf: 133 }],
   },
   {
     id: 'sentence-proverbs-3-9-10',
@@ -1114,7 +1116,10 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['exhortation', 'exhortation-procter'],
+    further: [
+      { work: 'wheatly', leaf: 134 },
+      { work: 'procter', leaf: 395 },
+    ],
   },
   {
     id: 'bidding',
@@ -1399,7 +1404,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.mp-general-confession'],
-    passages: ['confession', 'confession-procter'],
+    further: [
+      { work: 'wheatly', leaf: 134 },
+      { work: 'procter', leaf: 395 },
+    ],
   },
   {
     id: 'absolution-lay',
@@ -1432,14 +1440,6 @@ export const COMMENTARY_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 87, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 503,
-        text: 'Be appeased, O Lord, we beseech thee, and grant to thy faithful pardon and peace; that they may both be cleansed from all their offences, and serve thee with secure mind.',
-      },
-    ],
     phrases: [
       {
         after: ['pardon and peace'],
@@ -1476,6 +1476,7 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.collect-trinity-21'],
+    further: [{ work: 'husenbeth', leaf: 503, label: 'the Latin in English' }],
   },
   {
     id: 'absolution-long',
@@ -1610,7 +1611,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.mp-absolution'],
-    passages: ['absolution', 'absolution-procter'],
+    further: [
+      { work: 'wheatly', leaf: 135 },
+      { work: 'procter', leaf: 395 },
+    ],
   },
   {
     id: 'absolution-short',
@@ -1722,7 +1726,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.mp-opening-versicles', 'US1979.do-make-speed-to-save-us'],
-    passages: ['responses', 'preces-procter'],
+    further: [
+      { work: 'wheatly', leaf: 145 },
+      { work: 'procter', leaf: 401 },
+    ],
   },
   {
     id: 'antiphon-advent',
@@ -2134,7 +2141,10 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['venite-procter', 'venite'],
+    further: [
+      { work: 'procter', leaf: 403 },
+      { work: 'wheatly', leaf: 147 },
+    ],
   },
   {
     id: 'te-deum',
@@ -2388,7 +2398,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.te-deum'],
-    passages: ['te-deum', 'te-deum-procter'],
+    further: [
+      { work: 'wheatly', leaf: 164 },
+      { work: 'procter', leaf: 407 },
+    ],
   },
   {
     id: 'benedictus',
@@ -2434,7 +2447,7 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1979.rite-one.benedictus'],
-    passages: ['benedictus'],
+    further: [{ work: 'wheatly', leaf: 165 }],
   },
   {
     id: 'benedicite',
@@ -2459,7 +2472,6 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.benedicite'],
-    passages: ['benedicite'],
     phrases: [
       {
         after: ['all you works of the lord', 'all ye works of the lord'],
@@ -2471,6 +2483,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [{ work: 'wheatly', leaf: 164 }],
   },
   {
     id: 'jubilate',
@@ -2488,7 +2501,7 @@ export const COMMENTARY_NOTES = [
         leaf: 412,
       },
     ],
-    passages: ['jubilate'],
+    further: [{ work: 'wheatly', leaf: 167 }],
   },
   {
     id: 'magnificat',
@@ -2520,7 +2533,6 @@ export const COMMENTARY_NOTES = [
         text: 'After reading the Old Testament, we have the Song of Mary, testifying to the fulfilment of God’s promises of mercy to the fathers',
       },
     ],
-    passages: ['magnificat'],
     phrases: [
       {
         after: ['god my savior'],
@@ -2532,6 +2544,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
+    further: [{ work: 'wheatly', leaf: 165 }],
   },
   {
     id: 'cantate-domino',
@@ -2550,7 +2563,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['cantate-domino'],
+    further: [{ work: 'wheatly', leaf: 166 }],
   },
   {
     id: 'nunc-dimittis',
@@ -2579,7 +2592,7 @@ export const COMMENTARY_NOTES = [
         text: 'after reading the chapter from the New Testament, and there beholding how the promises were fulfilled in the propagation of the Gospel among the Gentiles, we express our readiness to receive that Gospel for ourselves, in the Song of the aged Simeon, and our faith that by so doing we shall have peace in our death, of which every night brings a type in sleep',
       },
     ],
-    passages: ['nunc-dimittis'],
+    further: [{ work: 'wheatly', leaf: 167 }],
   },
   {
     id: 'deus-misereatur',
@@ -2601,7 +2614,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['deus-misereatur'],
+    further: [{ work: 'wheatly', leaf: 167 }],
   },
   {
     id: 'cantemus-domino',
@@ -2862,7 +2875,7 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.gloria-in-excelsis'],
-    passages: ['gloria-in-excelsis'],
+    further: [{ work: 'wheatly', leaf: 331 }],
   },
   {
     id: 'pascha-nostrum',
@@ -2882,7 +2895,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.pascha-nostrum'],
-    passages: ['easter-anthems', 'easter-procter'],
+    further: [
+      { work: 'wheatly', leaf: 249 },
+      { work: 'procter', leaf: 567 },
+    ],
   },
   {
     id: 'phos-hilaron',
@@ -3083,7 +3099,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.apostles-creed-3'],
-    passages: ['creed', 'creed-procter'],
+    further: [
+      { work: 'wheatly', leaf: 167 },
+      { work: 'procter', leaf: 413 },
+    ],
   },
   {
     id: 'salutation',
@@ -3120,7 +3139,10 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['salutation', 'salutation-procter'],
+    further: [
+      { work: 'wheatly', leaf: 172 },
+      { work: 'procter', leaf: 420 },
+    ],
   },
   {
     id: 'kyrie',
@@ -3144,7 +3166,10 @@ export const COMMENTARY_NOTES = [
         references: [{ verses: 'Ps 6:2; 123:3; Luke 17:13', credits: [SPCK] }],
       },
     ],
-    passages: ['kyrie', 'kyrie-procter'],
+    further: [
+      { work: 'wheatly', leaf: 172 },
+      { work: 'procter', leaf: 421 },
+    ],
   },
   {
     id: 'lords-prayer',
@@ -3164,7 +3189,6 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.lords-prayer-11', 'US1928.lords-prayer-12'],
-    passages: ['lords-prayer', 'lords-prayer-procter'],
     phrases: [
       {
         references: [
@@ -3189,6 +3213,10 @@ export const COMMENTARY_NOTES = [
           },
         ],
       },
+    ],
+    further: [
+      { work: 'wheatly', leaf: 144 },
+      { work: 'procter', leaf: 400 },
     ],
   },
   {
@@ -3348,7 +3376,7 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.ep-suffrages', 'US1979.rite-two.mp-suffrages'],
-    passages: ['after-lords-prayer'],
+    further: [{ work: 'wheatly', leaf: 175 }],
   },
   {
     id: 'suffrages-evening',
@@ -3367,13 +3395,7 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The Eastern litany in English',
-        work: 'shann',
-        text: 'That the whole evening may be perfect, holy, peaceful and sinless, let us ask of the Lord. … Vouchsafe, O Lord. … An Angel of peace, a faithful guide, a guardian of our souls and bodies, let us ask of the Lord. Pardon and remission of our sins and of our transgressions, let us ask of the Lord. What is good and profitable for our souls, and peace for the world, let us ask of the Lord. That the remaining time of our life may be spent in peace and repentance, let us ask of the Lord. A Christian end to our life, without pain and shame, peaceful, and a good confession before the terrible judgment-seat of Christ let us ask. Commemorating our most holy, most pure, most blessed glorious Lady, the God-bearing ever-virgin Mary, together with all the Saints, let us commend ourselves and one another, and all our life to Christ our God.',
-      },
-    ],
+    further: [{ work: 'shann', label: 'the Eastern litany in English' }],
   },
   {
     id: 'collect-of-the-day',
@@ -3391,8 +3413,8 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['collects'],
     further: [
+      { work: 'wheatly', leaf: 176 },
       {
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2020/10/13/why-the-collect-of-the-day-in-the-daily-office/',
@@ -3549,14 +3571,6 @@ export const COMMENTARY_NOTES = [
       },
     ],
     original: { work: 'blunt', leaf: 228, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'missal1861',
-        leaf: 727,
-        text: 'O God, the author and lover of peace, whom to know is to live, and whom to serve is to reign; protect thy suppliants from all hostile attempts; and grant that we who put our trust in thy defence may not fear the might of any enemy.',
-      },
-    ],
     quotes: [
       {
         work: 'wheatly',
@@ -3663,8 +3677,9 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.mp-collect-for-peace'],
-    passages: ['peace-blunt'],
     further: [
+      { work: 'missal1861', leaf: 727, label: 'the Latin in English' },
+      { work: 'blunt', leaf: 228 },
       { work: 'goulburn2', leaf: 467 },
       {
         work: 'aelfric',
@@ -3801,8 +3816,8 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.mp-collect-for-grace'],
-    passages: ['grace-blunt'],
     further: [
+      { work: 'blunt', leaf: 228 },
       { work: 'goulburn2', leaf: 474 },
       {
         work: 'aelfric',
@@ -3946,14 +3961,6 @@ export const COMMENTARY_NOTES = [
         work: 'hatchett',
       },
     ],
-    texts: [
-      {
-        label: 'Bright’s text',
-        work: 'bright',
-        leaf: 256,
-        text: 'Sunday Evening. O Lord, Who by triumphing over the powers of darkness, didst prepare our place in the New Jerusalem; grant us, who have this day given thanks for Thy Resurrection, to praise Thee in that City whereof Thou art the Light; where with the Father, &c.',
-      },
-    ],
     phrases: [
       {
         after: ['the new jerusalem'],
@@ -3961,6 +3968,7 @@ export const COMMENTARY_NOTES = [
       },
     ],
     further: [
+      { work: 'bright', leaf: 256 },
       {
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2021/02/07/an-evening-prayer-on-sunday/',
@@ -4002,14 +4010,6 @@ export const COMMENTARY_NOTES = [
       },
     ],
     original: { work: 'blunt', leaf: 241, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 410,
-        text: 'O God, from whom are holy desires, right counsels, and just works, give to thy servants that peace which the world cannot give; that both our hearts may be disposed to keep thy commandments, and, the fear of enemies being removed, the times, by thy protection, may be peaceable.',
-      },
-    ],
     quotes: [
       {
         work: 'wheatly',
@@ -4098,8 +4098,9 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.ep-collect-for-peace'],
-    passages: ['evening-peace-blunt'],
     further: [
+      { work: 'husenbeth', leaf: 410, label: 'the Latin in English' },
+      { work: 'blunt', leaf: 241 },
       { work: 'goulburn2', leaf: 482 },
       {
         work: 'aelfric',
@@ -4174,8 +4175,8 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    passages: ['perils-blunt'],
     further: [
+      { work: 'blunt', leaf: 241 },
       { work: 'goulburn2', leaf: 488 },
       {
         work: 'aelfric',
@@ -4360,14 +4361,6 @@ export const COMMENTARY_NOTES = [
       },
     ],
     original: { work: 'procter', leaf: 427, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 847,
-        text: 'O almighty and everlasting God, who alone dost great wonders; extend to thy servants, and to the congregations committed to them, the spirit of thy grace; and pour forth upon them the perpetual dew of thy benediction, that they may please thee in truth.',
-      },
-    ],
     phrases: [
       {
         after: ['great marvels'],
@@ -4436,8 +4429,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.mp-prayer-for-clergy-and-people'],
-    passages: ['clergy-and-people', 'clergy-procter'],
     further: [
+      { work: 'husenbeth', leaf: 847, label: 'the Latin in English' },
+      { work: 'wheatly', leaf: 181 },
+      { work: 'procter', leaf: 427 },
       {
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2021/06/26/the-prayers-for-mission-at-morning-prayer/',
@@ -4536,15 +4531,8 @@ export const COMMENTARY_NOTES = [
         work: 'hatchett',
       },
     ],
-    texts: [
-      {
-        label: 'Brent’s text',
-        work: 'brent',
-        leaf: 46,
-        text: 'Lord Jesus, who didst stretch out Thine arms of love on the hard wood of the Cross that all men might come within the reach of Thy saving embrace, clothe us in Thy Spirit, that we, stretching forth our hands in loving labor for others, may bring those who know Thee not to the knowledge and love of Thee, who with the Father and the Holy Ghost livest and reignest God. Amen.',
-      },
-    ],
     further: [
+      { work: 'brent', leaf: 46 },
       {
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2021/06/26/the-prayers-for-mission-at-morning-prayer/',
@@ -4662,15 +4650,8 @@ export const COMMENTARY_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'bright',
-        leaf: 197,
-        text: 'O God, Who makest manifest to us in Thy servants the signs of Thine own Presence, send forth upon us the Spirit of love; that by the coming of our brethren and fellow-servants, Thy bountiful grace may be increased in ourselves.',
-      },
-    ],
     further: [
+      { work: 'bright', leaf: 197, label: 'the Latin in English' },
       {
         work: 'aelfric',
         url: 'https://saint-aelfric-customary.org/2021/02/15/prayers-for-mission-in-the-evening/',
@@ -4816,7 +4797,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.mp-general-thanksgiving'],
-    passages: ['thanksgivings', 'thanksgiving-blunt'],
+    further: [
+      { work: 'wheatly', leaf: 204 },
+      { work: 'blunt', leaf: 266 },
+    ],
   },
   {
     id: 'chrysostom',
@@ -4947,7 +4931,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.prayer-of-st-chrysostom'],
-    passages: ['chrysostom', 'chrysostom-procter'],
+    further: [
+      { work: 'wheatly', leaf: 182 },
+      { work: 'procter', leaf: 427 },
+    ],
   },
   {
     id: 'let-us-bless',
@@ -4980,7 +4967,10 @@ export const COMMENTARY_NOTES = [
       },
     ],
     units: ['US1928.the-grace-8'],
-    passages: ['grace', 'grace-procter'],
+    further: [
+      { work: 'wheatly', leaf: 183 },
+      { work: 'procter', leaf: 428 },
+    ],
   },
   {
     id: 'god-of-hope',

@@ -18,16 +18,7 @@
         width: `${place.width}px`,
       }"
     >
-      <!-- Folded where the notes on its phrases need the room -->
-      <template v-if="folded">
-        <div class="office-note__title">{{ note.title }}</div>
-        <OfficeNoteSource :note="note" />
-        <details class="note-more" @toggle="arrange">
-          <summary>Commentary</summary>
-          <OfficeNoteText :note="note" headless @resize="arrange" />
-        </details>
-      </template>
-      <OfficeNoteText v-else :note="note" @resize="arrange" />
+      <OfficeNoteText :note="note" />
     </aside>
     <template v-else>
       <button
@@ -53,20 +44,13 @@
 </template>
 
 <script setup>
-import { computed, ref, useId } from 'vue';
-import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
+import { ref, useId } from 'vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
-import { arrange, useNoteMargin } from '@/helpers/noteMargin';
+import { useNoteMargin } from '@/helpers/noteMargin';
 
-const props = defineProps({
+defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
-});
-
-// Only a note that has commentary; the rest of a note is short without it.
-const folded = computed(() => {
-  const { phrases, quotes, passages } = props.note;
-  return Boolean(phrases && (quotes?.length || passages?.length));
 });
 const id = useId();
 const open = ref(false);
@@ -97,25 +81,6 @@ const { anchor, place, gap } = useNoteMargin();
   position: absolute;
   padding-left: var(--space-3);
   border-left: 1px solid var(--rule-strong);
-}
-
-.office-note__title {
-  color: var(--ink);
-  font-size: var(--text-md);
-  font-variant-caps: all-small-caps;
-  letter-spacing: var(--tracking-caps);
-}
-
-/* A long text or list scrolls, so that the notes below stay by their texts. */
-.office-note--margin :deep(.note-body) {
-  max-height: 16rem;
-  overflow-y: auto;
-  /* A shade at the foot while there is more, covered at the end of the list */
-  background:
-    linear-gradient(transparent, var(--paper) 75%) bottom / 100% 2rem no-repeat
-      local,
-    linear-gradient(transparent, var(--rule-strong)) bottom / 100% 0.75rem
-      no-repeat;
 }
 
 .office-note:not(.office-note--margin) .office-note__body {
@@ -160,5 +125,3 @@ const { anchor, place, gap } = useNoteMargin();
   }
 }
 </style>
-
-<style src="./officeNoteMore.css" scoped></style>
