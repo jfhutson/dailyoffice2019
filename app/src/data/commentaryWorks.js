@@ -12,17 +12,14 @@ export const WORKS = {
   wheatly: {
     name: 'Wheatly, A Rational Illustration of the Book of Common Prayer, 1867 edition',
     url: 'https://archive.org/details/rationalillustra00whearich',
-    author: 'Wheatly',
   },
   blunt: {
     name: 'Blunt, The Annotated Book of Common Prayer, 1890 edition',
     url: 'https://archive.org/details/annotatedbookofc00blun',
-    author: 'Blunt',
   },
   procter: {
     name: 'Procter and Frere, A New History of the Book of Common Prayer, 1902',
     url: 'https://archive.org/details/newhistoryofbook00proc_0',
-    author: 'Procter and Frere',
   },
   bcp1928: {
     name: 'The Book of Common Prayer, 1928',
@@ -47,12 +44,10 @@ export const WORKS = {
   brightman1: {
     name: 'Brightman, The English Rite, vol. 1, 1915',
     url: 'https://archive.org/details/englishritebeing0001brig',
-    author: 'Brightman',
   },
   brightman2: {
     name: 'Brightman, The English Rite, vol. 2, 1915',
     url: 'https://archive.org/details/englishrite0002febr',
-    author: 'Brightman',
   },
   bcp1892: {
     name: 'The Book of Common Prayer, 1892',
@@ -89,22 +84,18 @@ export const WORKS = {
   bright: {
     name: 'Bright, Ancient Collects and Other Prayers, 1862',
     url: 'https://archive.org/details/ancientcollects00briggoog',
-    author: 'Bright',
   },
   brent: {
     name: 'Brent, With God in Prayer, 1907',
     url: 'https://archive.org/details/WithGodInPrayer',
-    author: 'Brent',
   },
   chorley6: {
     name: 'Chorley, The New American Prayer Book, 1929',
     url: 'https://anglicanhistory.org/bcp/chorley1929/06.html',
-    author: 'Chorley',
   },
   chorley8: {
     name: 'Chorley, The New American Prayer Book, 1929',
     url: 'https://anglicanhistory.org/bcp/chorley1929/08.html',
-    author: 'Chorley',
   },
   bcp1928burial: {
     name: 'The Book of Common Prayer, 1928',
@@ -113,7 +104,6 @@ export const WORKS = {
   julian: {
     name: 'Julian, A Dictionary of Hymnology, 1892',
     url: 'https://archive.org/details/bub_gb_I-0sAAAAYAAJ',
-    author: 'Julian',
   },
   goulburn1: {
     name: 'Goulburn, The Collects of the Day, vol. 1, 1891 edition',
@@ -150,7 +140,6 @@ export const WORKS = {
   daniel: {
     name: 'Daniel, The Prayer-Book: Its History, Language and Contents, about 1885',
     url: 'https://archive.org/details/prayerbookitshis00danirich',
-    author: 'Daniel',
   },
   husenbeth: {
     name: 'Husenbeth, The Missal for the Use of the Laity, 1853',
@@ -209,17 +198,14 @@ export const WORKS = {
     name: 'Shepherd, The Oxford American Prayer Book Commentary, 1950',
     short: 'Shepherd',
     url: 'https://archive.org/details/oxfordamericanpr0000unse_s1r8',
-    author: 'Shepherd',
   },
   armitage: {
     name: 'Armitage, The Story of the Canadian Revision of the Prayer Book, 1922',
     url: 'https://archive.org/details/canadianrevision00armiuoft',
-    author: 'Armitage',
   },
   worcester: {
     name: 'Special Forms of Service Sanctioned for Use in the Diocese of Worcester, preface dated 1903',
     url: 'https://archive.org/details/specialformsofse00unknuoft',
-    author: 'Diocese of Worcester',
   },
   english1928: {
     name: 'The Book of Common Prayer with the Additions and Deviations Proposed in 1928',
@@ -280,139 +266,6 @@ export const WORKS = {
   coverdale: {
     name: 'Coverdale, Fruitful Lessons, in his Writings and Translations, 1844',
     url: 'https://archive.org/details/india.history.resource.52679',
-  },
-};
-
-/** The passages of commentary: their headings, and the pages they begin on. The
-    text is in commentaryPassages.js, which loads when a reader opens one. */
-export const PASSAGES = {
-  sentences: { work: 'wheatly', title: 'Of the Sentences', leaf: 133 },
-  exhortation: { work: 'wheatly', title: 'Of the Exhortation', leaf: 134 },
-  confession: { work: 'wheatly', title: 'Of the Confession', leaf: 134 },
-  'exhortation-procter': {
-    work: 'procter',
-    title: 'The Exhortation',
-    leaf: 395,
-  },
-  'confession-procter': {
-    work: 'procter',
-    title: 'The General Confession',
-    leaf: 395,
-  },
-  absolution: { work: 'wheatly', title: 'Of the Absolution', leaf: 135 },
-  'absolution-procter': { work: 'procter', title: 'The Absolution', leaf: 395 },
-  'lords-prayer': { work: 'wheatly', title: 'Of the Lord’s Prayer', leaf: 144 },
-  'lords-prayer-procter': {
-    work: 'procter',
-    title: 'The Doxology of the Lord’s Prayer',
-    leaf: 400,
-  },
-  responses: { work: 'wheatly', title: 'Of the Responses', leaf: 145 },
-  'preces-procter': { work: 'procter', title: 'The Versicles', leaf: 401 },
-  venite: { work: 'wheatly', title: 'Of the Ninety-fifth Psalm', leaf: 147 },
-  'venite-procter': { work: 'procter', title: 'Venite exultemus', leaf: 403 },
-  'te-deum': { work: 'wheatly', title: 'Of the Te Deum', leaf: 164 },
-  'te-deum-procter': { work: 'procter', title: 'Te Deum laudamus', leaf: 407 },
-  benedictus: { work: 'wheatly', title: 'Of the Benedictus', leaf: 165 },
-  benedicite: { work: 'wheatly', title: 'Of the Benedicite', leaf: 164 },
-  jubilate: { work: 'wheatly', title: 'Of the hundredth Psalm', leaf: 167 },
-  magnificat: { work: 'wheatly', title: 'Of the Magnificat', leaf: 165 },
-  'cantate-domino': {
-    work: 'wheatly',
-    title: 'Of the ninety-eighth Psalm',
-    leaf: 166,
-  },
-  'nunc-dimittis': {
-    work: 'wheatly',
-    title: 'Of the Nunc Dimittis',
-    leaf: 167,
-  },
-  'deus-misereatur': {
-    work: 'wheatly',
-    title: 'Of the sixty-seventh Psalm',
-    leaf: 167,
-  },
-  'gloria-in-excelsis': {
-    work: 'wheatly',
-    title: 'Of the Gloria in Excelsis, or the Angelic Hymn',
-    leaf: 331,
-  },
-  'easter-anthems': {
-    work: 'wheatly',
-    title: 'The anthems instead of the Venite Exultemus, why appointed',
-    leaf: 249,
-  },
-  'easter-procter': { work: 'procter', title: 'The Easter Anthems', leaf: 567 },
-  creed: { work: 'wheatly', title: 'Of the Apostles’ Creed', leaf: 167 },
-  'creed-procter': { work: 'procter', title: 'The Creed', leaf: 413 },
-  salutation: { work: 'wheatly', title: 'Of The Lord be with you', leaf: 172 },
-  'salutation-procter': { work: 'procter', title: 'The Salutation', leaf: 420 },
-  kyrie: { work: 'wheatly', title: 'Of Lord have mercy upon us', leaf: 172 },
-  'kyrie-procter': { work: 'procter', title: 'The Lesser Litany', leaf: 421 },
-  'after-lords-prayer': {
-    work: 'wheatly',
-    title: 'Of the Versicles after the Lord’s Prayer',
-    leaf: 175,
-  },
-  collects: { work: 'wheatly', title: 'Of the Collects', leaf: 176 },
-  'peace-blunt': {
-    work: 'blunt',
-    title: 'The Second Collect, for Peace',
-    leaf: 228,
-  },
-  'grace-blunt': {
-    work: 'blunt',
-    title: 'The Third Collect, for Grace',
-    leaf: 228,
-  },
-  'evening-peace-blunt': {
-    work: 'blunt',
-    title: 'The Second Collect at Evening Prayer',
-    leaf: 241,
-  },
-  'perils-blunt': {
-    work: 'blunt',
-    title: 'The Third Collect, for Aid against all Perils',
-    leaf: 241,
-  },
-  'clergy-and-people': {
-    work: 'wheatly',
-    title: 'Of the Prayer for the Clergy and People',
-    leaf: 181,
-  },
-  'clergy-procter': {
-    work: 'procter',
-    title: 'Prayer for the Clergy and People',
-    leaf: 427,
-  },
-  thanksgivings: { work: 'wheatly', title: 'Of the Thanksgivings', leaf: 204 },
-  'thanksgiving-blunt': {
-    work: 'blunt',
-    title: 'The General Thanksgiving',
-    leaf: 266,
-  },
-  chrysostom: {
-    work: 'wheatly',
-    title: 'Of the Prayer of St. Chrysostom',
-    leaf: 182,
-  },
-  'chrysostom-procter': {
-    work: 'procter',
-    title: 'A Prayer of S. Chrysostom',
-    leaf: 427,
-  },
-  grace: { work: 'wheatly', title: 'Of 2 Cor. xiii. 14.', leaf: 183 },
-  'grace-procter': { work: 'procter', title: 'The Grace', leaf: 428 },
-  litany: { work: 'wheatly', title: 'Of the Litany', leaf: 184 },
-  invocation: { work: 'wheatly', title: 'Of the Invocation', leaf: 189 },
-  deprecations: { work: 'wheatly', title: 'Of the Deprecations', leaf: 189 },
-  intercessions: { work: 'wheatly', title: 'Of the Intercessions', leaf: 193 },
-  supplications: { work: 'wheatly', title: 'Of the Supplications', leaf: 197 },
-  'litany-procter': { work: 'procter', title: 'The English Litany', leaf: 440 },
-  'supplication-procter': {
-    work: 'procter',
-    title: 'The Supplications in Time of War',
-    leaf: 445,
   },
 };
 

@@ -169,14 +169,6 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'Bright’s text',
-        work: 'bright',
-        leaf: 255,
-        text: 'For the Spirit of Prayer. O Almighty God, from Whom every good prayer cometh, and Who pourest out on all who desire it the Spirit of grace and supplications; deliver us, when we draw nigh to Thee, from coldness of heart and wanderings of mind; that with stedfast thoughts and kindled affections we may worship Thee in spirit and in truth; through Jesus Christ our Lord.',
-      },
-    ],
     phrases: [
       {
         after: ['grace and of supplication'],
@@ -198,6 +190,7 @@ export const PRAYER_NOTES = [
       },
     ],
     units: ['US1928.fam-spirit-of-prayer'],
+    further: [{ work: 'bright', leaf: 255 }],
   },
   {
     id: 'prayer-6-for-a-province-or-diocese',
@@ -1906,14 +1899,6 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'Bright’s text',
-        work: 'bright',
-        leaf: 256,
-        text: 'For Guidance. O God, by Whom the meek are guided in judgment, and light riseth up in darkness for the godly; grant us, in all our doubts and uncertainties, the grace to ask what Thou wouldest have us to do; that the Spirit of wisdom may save us from all false choices, and that in Thy light we may see light, and in Thy straight path may not stumble; through Jesus Christ our Lord.',
-      },
-    ],
     phrases: [
       {
         after: ['are guided in judgment'],
@@ -1968,6 +1953,7 @@ export const PRAYER_NOTES = [
       },
     ],
     units: ['US1928.fam-guidance'],
+    further: [{ work: 'bright', leaf: 256 }],
   },
   {
     id: 'prayer-80-for-trustfulness-in-times-of-worry-and-anxiety',
@@ -1986,14 +1972,6 @@ export const PRAYER_NOTES = [
             work: 'hatchett',
           },
         ],
-      },
-    ],
-    texts: [
-      {
-        label: 'Bright’s text',
-        work: 'bright',
-        leaf: 256,
-        text: 'For Cheerfulness. O most loving Father, Who willest us to give thanks for all things, to dread nothing but the loss of Thee, and to cast all our care on Thee Who carest for us; preserve us from faithless fears and worldly anxieties, and grant that no clouds of this mortal life may hide from us the light of that Love which is immortal, and which Thou hast manifested unto us in Thy Son, Jesus Christ our Lord.',
       },
     ],
     phrases: [
@@ -2015,6 +1993,7 @@ export const PRAYER_NOTES = [
       },
     ],
     units: ['US1928.fam-trustfulness'],
+    further: [{ work: 'bright', leaf: 256 }],
   },
   {
     id: 'prayer-82-for-quiet-confidence',
@@ -2208,14 +2187,7 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'Bright’s text',
-        work: 'bright',
-        leaf: 255,
-        text: 'Sunday Morning. O God, Who makest us glad with the weekly remembrance of the glorious Resurrection of Thy Son our Lord; vouchsafe us this day such a blessing through Thy worship, that the days which follow it may be spent in Thy favour; through the same Jesus Christ our Lord.',
-      },
-    ],
+    further: [{ work: 'bright', leaf: 255 }],
   },
   {
     id: 'prayer-104-before-receiving-communion',
@@ -2843,14 +2815,7 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'chain',
-        leaf: 45,
-        text: 'O God of unchangeable power and eternal light, look favourably on Thy whole Church, that wonderful and sacred mystery; and by the tranquil operation of Thy perpetual providence, carry out the work of man’s salvation; let the whole world feel and see that things which were cast down are being raised up, that those which had grown old are being made new, and that all things are returning to perfection; through Him from Whom they took their origin, even Jesus Christ Thy Son our Lord. Amen.',
-      },
-    ],
+    further: [{ work: 'chain', leaf: 45, label: 'the Latin in English' }],
   },
   {
     id: 'prayer-11-for-the-local-congregation',
@@ -3038,13 +3003,8 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The prayer in the old Bible',
-        work: 'julian',
-        leaf: 1539,
-        text: 'O Gracious God and most mercifull Father, which hast vouchsafed us the rich and precious jewell of thy holy word, assist us with thy Spirit, that it may be written in our hearts to our everlasting comfort, to reform us, to renew us according to thine owne Image, to build us up, and edifie us into the perfect building of thy Christ, Sanctifying and encreasing in us all heavenly vertues. Graunt this, O heavenly Father, for Jesus Christ’s sake. Amen.',
-      },
+    further: [
+      { work: 'julian', leaf: 1539, label: 'the prayer in the old Bible' },
     ],
   },
   {
@@ -3069,14 +3029,7 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'chain',
-        leaf: 71,
-        text: 'O Thou, Who art the Light of the minds that know Thee, the Life of the souls that love Thee, and the Strength of the thoughts that seek Thee; help us so to know Thee, that we may truly love Thee, so to love Thee that we may fully serve Thee, Whose service is perfect freedom; through Jesus Christ our Lord. Amen.',
-      },
-    ],
+    further: [{ work: 'chain', leaf: 71, label: 'the Latin in English' }],
   },
   {
     id: 'prayer-78-to-please-god-rather-than-men',
@@ -3090,14 +3043,7 @@ export const PRAYER_NOTES = [
         leaf: 215,
       },
     ],
-    texts: [
-      {
-        label: 'Kempis’s text',
-        work: 'kempis',
-        leaf: 124,
-        text: 'Regard not much who is with thee, nor who is against thee, but be this thy greatest study, that God may be with thee. In everything that thou dost have a good conscience, and He shall well defend thee.',
-      },
-    ],
+    further: [{ work: 'kempis', leaf: 124 }],
   },
   {
     id: 'prayer-81-for-help-to-bear-bereavement',
@@ -3129,14 +3075,7 @@ export const PRAYER_NOTES = [
         leaf: 43,
       },
     ],
-    texts: [
-      {
-        label: 'Anselm’s text',
-        work: 'anselm',
-        leaf: 302,
-        text: 'Teach me to seek Thee; and when I seek, show Thyself; for I can neither seek Thee unless Thou teach me, nor find Thee unless Thou show Thyself to me. Let me seek Thee by desiring, and desire Thee in seeking; let me find Thee by loving, and love Thee in finding.',
-      },
-    ],
+    further: [{ work: 'anselm', leaf: 302 }],
   },
   {
     id: 'prayer-92-for-satisfaction-in-christ',
@@ -3159,14 +3098,7 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'Julian’s text',
-        work: 'norwich',
-        leaf: 99,
-        text: 'God, of Thy Goodness, give me Thyself: for Thou art enough to me, and I may nothing ask that is less that may be full worship to Thee; and if I ask anything that is less, ever me wanteth,—but only in Thee I have all.',
-      },
-    ],
+    further: [{ work: 'norwich', leaf: 99 }],
   },
   {
     id: 'prayer-93-a-covenant-prayer',
@@ -3180,19 +3112,9 @@ export const PRAYER_NOTES = [
         leaf: 141,
       },
     ],
-    texts: [
-      {
-        label: 'Wesley’s text',
-        work: 'wesley',
-        leaf: 15,
-        text: 'I put myself wholly into thy hands: put me to what thou wilt, rank me with whom thou wilt; put me to doing, put me to suffering, let me be employed for thee, or laid aside for thee, exalted for thee, or trodden under foot for thee; let me be full, let me be empty, let me have all things, let me have nothing, I freely and heartily resign all to thy pleasure and disposal.',
-      },
-      {
-        label: 'Wesley’s text, at the end',
-        work: 'wesley',
-        leaf: 24,
-        text: 'O dreadful Jehovah, the Lord God Omnipotent, Father, Son, and Holy Ghost, Thou art now become my Covenant-Friend, and I through thy infinite grace, am become thy Covenant-Servant. Amen. So be it. And the Covenant which I have made on earth, let it be ratified in heaven.',
-      },
+    further: [
+      { work: 'wesley', leaf: 15 },
+      { work: 'wesley', leaf: 24, label: 'the end of the service' },
     ],
   },
   {
@@ -3211,14 +3133,7 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The prayer in English',
-        work: 'tileston',
-        leaf: 65,
-        text: 'Give me, O Lord, a steadfast heart, which no unworthy affection may drag downwards; give me an unconquered heart, which no tribulation can wear out; give me an upright heart, which no unworthy purpose may tempt aside. Bestow upon me also, O Lord my God, understanding to know Thee, diligence to seek Thee, wisdom to find Thee, and a faithfulness that may finally embrace Thee.—Amen.',
-      },
-    ],
+    further: [{ work: 'tileston', leaf: 65, label: 'the prayer in English' }],
   },
   {
     id: 'prayer-96-for-union-with-christ-anima-christi',
@@ -3236,14 +3151,7 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'An earlier English text',
-        work: 'treasury',
-        leaf: 21,
-        text: 'Soul of Christ, sanctify me! Body of Christ, save me! Blood of Christ, inebriate me! Water from the Side of Christ, wash me! Passion of Christ, strengthen me! O Good Jesu, hear me! Within Thy Wounds hide me! Suffer me not to be separated from Thee! From the malicious enemy defend me! In the hour of my death, call me, And bid me come to Thee; That with Thy Saints I may praise Thee For ever and ever. Amen.',
-      },
-    ],
+    further: [{ work: 'treasury', leaf: 21, label: 'an earlier English text' }],
   },
   {
     id: 'prayer-98-for-the-acceptance-of-prayer',
@@ -3296,19 +3204,9 @@ export const PRAYER_NOTES = [
         leaf: 33,
       },
     ],
-    texts: [
-      {
-        label: 'Liguori’s text',
-        work: 'liguori',
-        leaf: 34,
-        text: 'My Jesus, I believe that Thou art present in the most holy Sacrament. I love Thee above all things, and I long to possess Thee within my soul. As I cannot now receive Thee sacramentally, come at least in spirit into my heart. I unite myself to Thee, as already there; never let me separate myself from Thee.',
-      },
-      {
-        label: 'The Treasury of Devotion',
-        work: 'treasury',
-        leaf: 119,
-        text: 'In union, O Dear Lord, with the faithful at every Altar of Thy Church, where Thy blessed Body and Blood are being offered to the Father, I desire to offer Thee praise and thanksgiving. I present to Thee my soul and body, with the earnest wish that I may be always united to Thee. And since I cannot now receive Thee sacramentally, I beseech Thee to come spiritually into my heart. I unite myself to Thee, and embrace Thee with all the affections of my soul. O let nothing ever separate Thee from me. Let me live and die in Thy love. Amen.',
-      },
+    further: [
+      { work: 'liguori', leaf: 34 },
+      { work: 'treasury', leaf: 119 },
     ],
   },
   {
@@ -3332,13 +3230,8 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'Andrewes, from the Liturgy of St. Basil',
-        work: 'andrewes',
-        leaf: 183,
-        text: 'Finished and perfected, so far forth as is in our power, O Christ our God, is the mystery of thy dispensation. For we have held the remembrance of thy death, we have seen the figure of thy resurrection, we have been filled with thine unending life, we have had fruition of thine inexhaustible delight: whereof in the world to come withal be Thou pleased that we all be accounted worthy.',
-      },
+    further: [
+      { work: 'andrewes', leaf: 183, label: 'from the Liturgy of St. Basil' },
     ],
   },
   {
@@ -3353,14 +3246,6 @@ export const PRAYER_NOTES = [
         leaf: 12,
       },
     ],
-    texts: [
-      {
-        label: 'Andrewes’s text',
-        work: 'andrewes',
-        leaf: 80,
-        text: 'Thou who with thine own mouth hast avouched that at midnight the Bridegroom shall come: grant that the cry The Bridegroom cometh may sound evermore in our ears, that so we be never unprepared to meet Him, and save us.',
-      },
-    ],
     phrases: [
       {
         after: ['the bridegroom shall come'],
@@ -3373,6 +3258,7 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
+    further: [{ work: 'andrewes', leaf: 80 }],
   },
   {
     id: 'prayer-110-for-joy-at-the-end-of-life',
@@ -3395,14 +3281,7 @@ export const PRAYER_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'Coverdale’s text',
-        work: 'coverdale',
-        leaf: 317,
-        text: 'O Jesu, be mindful of thy promise; think upon us thy servants; and when we shall depart hence, speak unto our soul these loving words: “To day shalt thou be with me in joy.” O Lord Jesu Christ, remember us thy servants that trust in thee, when our tongue cannot speak, when the sight of our eyes faileth, and when our ears are stopped.',
-      },
-    ],
+    further: [{ work: 'coverdale', leaf: 317 }],
   },
   {
     id: 'prayer-112-the-communion-of-saints',

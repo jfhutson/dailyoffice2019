@@ -341,14 +341,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 457, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 84,
-        text: 'Stir up thy might, we beseech thee, O Lord, and come; and succour us with great power; that by the help of thy grace, the indulgence of thy mercy may accelerate what our sins impede.',
-      },
-    ],
     quotes: [
       {
         work: 'procter',
@@ -414,6 +406,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-advent-4'],
     further: [
+      { work: 'husenbeth', leaf: 84, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 157 },
       { work: 'james', leaf: 25 },
       {
@@ -568,14 +561,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 475, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 97,
-        text: 'Mercifully illustrate thy Church, O Lord; that, enlightened by the doctrines of thy blessed Apostle and Evangelist John, she may arrive at gifts everlasting.',
-      },
-    ],
     phrases: [
       {
         after: ['of your light', 'of thy light'],
@@ -608,6 +593,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 97, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 180 },
       { work: 'james', leaf: 36 },
       {
@@ -645,14 +631,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 479, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 99,
-        text: 'O God, whose praise the martyred Innocents confessed on this day not by speaking, but by dying: mortify in us all the evils of vices; that our life also may confess by actions thy faith which our tongue proclaims.',
-      },
-    ],
     phrases: [
       {
         after: ['in our weakness'],
@@ -719,6 +697,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-holy-innocents'],
     further: [
+      { work: 'husenbeth', leaf: 99, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 188 },
       { work: 'james', leaf: 42 },
       {
@@ -755,14 +734,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 493, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 112,
-        text: 'O God, who didst this day reveal thy only-begotten Son to the gentiles by the guidance of a star: grant in thy mercy that we who already know thee by faith, may be brought to contemplate the beauty of thy Majesty.',
-      },
-    ],
     quotes: [
       {
         work: 'procter',
@@ -816,6 +787,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-epiphany'],
     further: [
+      { work: 'husenbeth', leaf: 112, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 205 },
       { work: 'james', leaf: 58 },
       {
@@ -859,14 +831,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 501, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 119,
-        text: 'Almighty and eternal God, who governest all things in heaven and on earth: mercifully hear the supplications of thy people, and grant thy peace in our days.',
-      },
-    ],
     phrases: [
       {
         after: ['and on earth', 'heaven and earth'],
@@ -904,6 +868,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-epiphany-2'],
     further: [
+      { work: 'husenbeth', leaf: 119, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 217 },
       { work: 'james', leaf: 67 },
       {
@@ -940,14 +905,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 509, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 126,
-        text: 'O God, who knowest that amidst so many dangers we cannot subsist, through human frailty: grant us safety of mind and body, that we may surmount those things, by thy grace, which we suffer for our sins.',
-      },
-    ],
     phrases: [
       {
         after: ['many grave dangers', 'and great dangers'],
@@ -981,6 +938,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 126, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 231 },
       { work: 'james', leaf: 75 },
       {
@@ -1017,14 +975,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 515, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 127,
-        text: 'Preserve, we beseech thee, O Lord, thy family, by continued mercy: that relying solely on the hope of heavenly grace, it may be always defended by thy protection.',
-      },
-    ],
     phrases: [
       {
         after: ['your true religion', 'thy true religion'],
@@ -1058,6 +1008,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 127, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 238 },
       { work: 'james', leaf: 78 },
       {
@@ -1416,14 +1367,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 543, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 178,
-        text: 'O God, who beholdest us destitute of every virtue, preserve us interiorly and exteriorly, that we may be defended from all adversities in body, and be purified from all evil thoughts in mind.',
-      },
-    ],
     phrases: [
       {
         after: ['to help ourselves'],
@@ -1462,6 +1405,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-lent-2'],
     further: [
+      { work: 'husenbeth', leaf: 178, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 293 },
       { work: 'james', leaf: 108 },
       {
@@ -1502,14 +1446,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 551, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 222,
-        text: 'Grant, we beseech thee, O Almighty God, that we who are afflicted for our deeds as we deserve, may be relieved by the comfort of thy grace.',
-      },
-    ],
     phrases: [
       {
         after: ['to be punished'],
@@ -1533,6 +1469,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 222, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 307 },
       { work: 'james', leaf: 118 },
     ],
@@ -1565,14 +1502,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 555, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 245,
-        text: 'We beseech thee, Almighty God, mercifully look upon thy family: that by thy bounty, it may be governed in body, and, by thy preservation, be kept in mind.',
-      },
-    ],
     phrases: [
       {
         after: ['upon your people', 'upon thy people'],
@@ -1601,6 +1530,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-passion-sunday'],
     further: [
+      { work: 'husenbeth', leaf: 245, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 314 },
       { work: 'james', leaf: 122 },
     ],
@@ -1637,14 +1567,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 559, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 276,
-        text: 'O Almighty and eternal God, who wouldst have our Saviour take flesh, and undergo the cross, for man to imitate the example of his humility, grant, we beseech thee, that we may both deserve the instruction of his patience, and the fellowship of his resurrection.',
-      },
-    ],
     phrases: [
       {
         after: ['savior jesus christ'],
@@ -1709,6 +1631,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-palm-sunday'],
     further: [
+      { work: 'husenbeth', leaf: 276, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 321 },
       { work: 'james', leaf: 126 },
       {
@@ -1749,14 +1672,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 613, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 306,
-        text: 'Look down, we beseech thee, O Lord, upon this thy family, for which our Lord Jesus Christ did not hesitate to be delivered up to the hands of the wicked, and to undergo the torments of the cross.',
-      },
-    ],
     quotes: [
       {
         work: 'procter',
@@ -1797,6 +1712,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 306, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 330 },
       { work: 'james', leaf: 150 },
       {
@@ -1840,14 +1756,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 617, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 330,
-        text: 'O Almighty and eternal God, by whose Spirit the whole body of the Church is sanctified and governed, graciously hear our supplications for all orders of it; that by the gift of thy grace all degrees may serve thee faithfully.',
-      },
-    ],
     phrases: [
       {
         after: ['governed and sanctified'],
@@ -1871,6 +1779,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 330, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 338 },
       { work: 'james', leaf: 150 },
       {
@@ -2061,14 +1970,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 641, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 373,
-        text: 'O God, who this day didst open to us the approach to eternity by thy only Son victorious over death; prosper our vows by thy grace, which thou dost anticipate by thy inspiration.',
-      },
-    ],
     phrases: [
       {
         after: ['of everlasting life'],
@@ -2083,6 +1984,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-easter-day'],
     further: [
+      { work: 'husenbeth', leaf: 373, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 373 },
       { work: 'james', leaf: 171 },
       {
@@ -2278,14 +2180,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 667, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 396,
-        text: 'O God, who dost shew to those that go astray the light of thy truth, that they may return to the way of justice; grant to all who are numbered in the profession of Christianity, to reject those things which are inimical to this name and to pursue those which are becoming.',
-      },
-    ],
     phrases: [
       {
         after: ['path of righteousness'],
@@ -2319,6 +2213,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 396, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 396 },
       { work: 'james', leaf: 196 },
       {
@@ -2355,14 +2250,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 671, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 398,
-        text: 'O God who makest the minds of the faithful to be of one will, grant to thy people to love what thou commandest, to desire what thou promisest; that among the changes of this world, our hearts may be fixed on that place, where true joys reside.',
-      },
-    ],
     phrases: [
       {
         after: ['affections of sinners', 'of sinful men'],
@@ -2401,6 +2288,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-easter-4'],
     further: [
+      { work: 'husenbeth', leaf: 398, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 407 },
       { work: 'james', leaf: 201 },
       {
@@ -2441,14 +2329,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 675, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 400,
-        text: 'O God from whom all good things proceed, grant to thy supplicants that, by thy inspiration we may think those things that are right, and by thy direction perform them.',
-      },
-    ],
     phrases: [
       {
         after: ['all good proceeds', 'things do come'],
@@ -2487,6 +2367,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-rogation-sunday'],
     further: [
+      { work: 'husenbeth', leaf: 400, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 415 },
       { work: 'james', leaf: 207 },
       {
@@ -2526,14 +2407,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 679, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 416,
-        text: 'Grant, we beseech thee, Almighty God, that we who believe that the only-begotten Son, our Redeemer, ascended this day into heaven, may ourselves also in mind dwell in heavenly things.',
-      },
-    ],
     phrases: [
       {
         after: ['ascended into heaven', 'into the heavens'],
@@ -2566,6 +2439,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-ascension-day'],
     further: [
+      { work: 'husenbeth', leaf: 416, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 422 },
       { work: 'james', leaf: 212 },
       {
@@ -2669,14 +2543,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman1', leaf: 687, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 423,
-        text: 'O God, who on this day didst instruct the hearts of the faithful by the light of the Holy Spirit, grant that we may be truly wise in the same spirit, and ever rejoice in his consolation.',
-      },
-    ],
     phrases: [
       {
         after: ['your holy spirit', 'thy holy spirit'],
@@ -2723,6 +2589,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-whitsunday'],
     further: [
+      { work: 'husenbeth', leaf: 423, label: 'the Latin in English' },
       { work: 'goulburn1', leaf: 437 },
       { work: 'james', leaf: 220 },
       {
@@ -2766,14 +2633,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 9, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 442,
-        text: 'O Almighty and eternal God, who hast granted thy servants to acknowledge the glory of the eternal Trinity in the confession of the true faith, and to adore the unity in the power of thy majesty; we beseech thee, that by firmness in the same faith, we may be ever protected from all adversities.',
-      },
-    ],
     phrases: [
       {
         after: ['world without end'],
@@ -2831,6 +2690,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-sunday'],
     further: [
+      { work: 'husenbeth', leaf: 442, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 12 },
       { work: 'james', leaf: 235 },
       {
@@ -2871,14 +2731,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 15, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 442,
-        text: 'O God, the strength of them that hope in thee, favourably give ear to our supplications, and since without thee mortal infirmity can do nothing, grant the help of thy grace, that in fulfilling thy commandments, we may please thee both in will and action.',
-      },
-    ],
     phrases: [
       {
         after: ['trust in you', 'trust in thee'],
@@ -2936,6 +2788,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-1'],
     further: [
+      { work: 'husenbeth', leaf: 442, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 19 },
       { work: 'james', leaf: 242 },
       {
@@ -2972,14 +2825,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 19, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 449,
-        text: 'Grant, O Lord, that we may have a perpetual fear and love of thy holy name, for thou never ceasest to direct and govern by thy grace, those whom thou instructest in the solidity of thy love.',
-      },
-    ],
     phrases: [
       {
         after: ['love and fear', 'steadfast fear and love'],
@@ -3022,6 +2867,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-2'],
     further: [
+      { work: 'husenbeth', leaf: 449, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 26 },
       { work: 'james', leaf: 246 },
       {
@@ -3058,14 +2904,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 23, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 228,
-        text: 'Mercifully hear our prayer, O Lord, we beseech thee; and to those to whom thou givest a mind to pray, grant the help of thy protection.',
-      },
-    ],
     phrases: [
       {
         after: ['to hear us'],
@@ -3103,6 +2941,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-3'],
     further: [
+      { work: 'husenbeth', leaf: 228, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 33 },
       { work: 'james', leaf: 250 },
     ],
@@ -3135,14 +2974,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 27, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 452,
-        text: 'O God, the protector of those who hope in thee, without whom nothing is valid, nothing is holy, multiply thy mercy upon us, that under thy rule and guidance, we may so pass through the goods of time, as not to forfeit those of eternity.',
-      },
-    ],
     phrases: [
       {
         after: ['trust in you', 'trust in thee'],
@@ -3196,6 +3027,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 452, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 40 },
       { work: 'james', leaf: 255 },
       {
@@ -3232,14 +3064,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 29, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 454,
-        text: 'Grant, we beseech thee, O Lord, that the course of the world by thy direction may in our regard be peaceful; and that thy church may rejoice in tranquil devotion.',
-      },
-    ],
     phrases: [
       {
         after: ['by your providence', 'by thy governance'],
@@ -3263,6 +3087,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 454, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 47 },
       { work: 'james', leaf: 261 },
     ],
@@ -3295,14 +3120,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 37, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 459,
-        text: 'O God of hosts, to whom belongeth all that is best, infuse into our breasts the love of thy name, and grant within us an increase of devotion, that thou mayest nourish what is good, and by the pursuit of piety preserve what thou hast nourished.',
-      },
-    ],
     phrases: [
       {
         after: ['power and might'],
@@ -3401,6 +3218,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-7'],
     further: [
+      { work: 'husenbeth', leaf: 459, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 61 },
       { work: 'james', leaf: 271 },
       {
@@ -3444,14 +3262,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 41, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 461,
-        text: 'O God, whose providence is not deceived in its appointments, we humbly beseech thee to remove from us all that is hurtful, and grant all that will prove profitable.',
-      },
-    ],
     phrases: [
       {
         after: ['and on earth', 'heaven and earth'],
@@ -3485,6 +3295,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 461, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 68 },
       { work: 'james', leaf: 275 },
       {
@@ -3521,14 +3332,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 43, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 463,
-        text: 'Grant us, in thy mercy, we beseech thee, O Lord, at all times the spirit of thinking and doing what is right; that we who cannot exist without thee, may be able to live according to thee.',
-      },
-    ],
     phrases: [
       {
         after: ['that are right'],
@@ -3574,6 +3377,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-9'],
     further: [
+      { work: 'husenbeth', leaf: 463, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 75 },
       { work: 'james', leaf: 280 },
       {
@@ -3615,14 +3419,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 47, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 466,
-        text: 'Let the ears of thy mercy, O Lord, be open to the prayers of thy suppliants; and that thou mayest grant what thy petitioners desire, make them ask those things which are pleasing to thee.',
-      },
-    ],
     phrases: [
       {
         after: ['your humble servants', 'thy humble servants'],
@@ -3664,6 +3460,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-10'],
     further: [
+      { work: 'husenbeth', leaf: 466, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 81 },
       { work: 'james', leaf: 284 },
     ],
@@ -3696,14 +3493,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 51, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 468,
-        text: 'O God, who dost particularly manifest thy omnipotence by sparing and shewing mercy, multiply thy mercy towards us; that running to the possession of what thou hast promised, thou mayest make us partakers of heavenly goods.',
-      },
-    ],
     phrases: [
       {
         after: ['mercy and pity'],
@@ -3754,6 +3543,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-11'],
     further: [
+      { work: 'husenbeth', leaf: 468, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 88 },
       { work: 'james', leaf: 288 },
       {
@@ -3794,14 +3584,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 55, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 470,
-        text: 'O Almighty and everlasting God, who, by the abundance of thy mercy, dost exceed the desires and deserts of thy suppliants; pour forth thy mercy upon us, that thou mayest forgive what our conscience fears, and grant what our prayer does not presume to ask.',
-      },
-    ],
     phrases: [
       {
         after: ['we to pray'],
@@ -3860,6 +3642,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-12'],
     further: [
+      { work: 'husenbeth', leaf: 470, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 100 },
       { work: 'james', leaf: 292 },
       {
@@ -3900,14 +3683,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 57, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 473,
-        text: 'O almighty and merciful God, from whose gift it comes that thou art worthily and laudably served by thy faithful; grant us we beseech thee, to run without offence to the attainment of thy promises.',
-      },
-    ],
     phrases: [
       {
         after: ['and laudable service'],
@@ -3936,6 +3711,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-13'],
     further: [
+      { work: 'husenbeth', leaf: 473, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 107 },
       { work: 'james', leaf: 296 },
       {
@@ -3972,14 +3748,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 63, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 475,
-        text: 'O almighty and eternal God, grant to us an increase of faith, hope, and charity; and that we may deserve to obtain what thou promisest, make us love what thou commandest.',
-      },
-    ],
     phrases: [
       {
         after: ['faith hope and love', 'faith hope and charity'],
@@ -4009,6 +3777,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-14'],
     further: [
+      { work: 'husenbeth', leaf: 475, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 115 },
       { work: 'james', leaf: 301 },
       {
@@ -4045,14 +3814,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 65, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 478,
-        text: 'Preserve thy Church, we beseech thee, O Lord, with perpetual mercy: and since without thee mortal man goes astray, may he be ever withheld by thy grace from what is hurtful, and directed to what is profitable.',
-      },
-    ],
     phrases: [
       {
         after: ['your perpetual mercy', 'thy perpetual mercy'],
@@ -4101,6 +3862,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-15'],
     further: [
+      { work: 'husenbeth', leaf: 478, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 122 },
       { work: 'james', leaf: 305 },
     ],
@@ -4133,14 +3895,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 69, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 480,
-        text: 'May continued mercy purify and defend thy Church, O Lord; and since without thee it cannot remain safe, may it ever be governed by thy bounty.',
-      },
-    ],
     phrases: [
       {
         after: ['defend your church', 'defend thy church'],
@@ -4179,6 +3933,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-16'],
     further: [
+      { work: 'husenbeth', leaf: 480, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 134 },
       { work: 'james', leaf: 309 },
       {
@@ -4215,14 +3970,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 73, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 482,
-        text: 'May thy grace, O Lord, ever precede and follow us; and make us ever intent upon good works.',
-      },
-    ],
     phrases: [
       {
         after: ['follow after us', 'and follow us'],
@@ -4251,6 +3998,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-17'],
     further: [
+      { work: 'husenbeth', leaf: 482, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 141 },
       { work: 'james', leaf: 312 },
       {
@@ -4287,14 +4035,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 77, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 485,
-        text: 'Grant to thy people, we beseech thee, O Lord, to avoid the contagion of the devil, and with a pure mind to seek thee, the only God.',
-      },
-    ],
     phrases: [
       {
         after: ['and the devil'],
@@ -4336,6 +4076,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-18'],
     further: [
+      { work: 'husenbeth', leaf: 485, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 149 },
       { work: 'james', leaf: 316 },
     ],
@@ -4368,14 +4109,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 79, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 499,
-        text: 'We beseech thee, O Lord, that the work of thy mercy may direct our hearts; for, without thy grace, we cannot be pleasing to thee.',
-      },
-    ],
     phrases: [
       {
         after: ['to please you', 'to please thee'],
@@ -4404,6 +4137,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-19'],
     further: [
+      { work: 'husenbeth', leaf: 499, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 156 },
       { work: 'james', leaf: 320 },
       {
@@ -4440,14 +4174,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 91, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 505,
-        text: 'Preserve, we beseech thee, O Lord, thy family, by continued mercy; that by thy protection they may be free from all adversity, and in good works devoted to thy name.',
-      },
-    ],
     phrases: [
       {
         after: ['in continual godliness'],
@@ -4481,6 +4207,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 505, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 177 },
       { work: 'james', leaf: 329 },
       {
@@ -4517,14 +4244,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 95, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 508,
-        text: 'O God, our refuge and strength: thou who art the author of mercy, attend to the pious prayers of thy Church, and grant that what we ask in faith we may effectually obtain.',
-      },
-    ],
     phrases: [
       {
         after: ['refuge and strength'],
@@ -4584,6 +4303,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-23'],
     further: [
+      { work: 'husenbeth', leaf: 508, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 184 },
       { work: 'james', leaf: 333 },
     ],
@@ -4616,14 +4336,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 101, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 513,
-        text: 'Stir up the wills of thy faithful, O Lord, we beseech thee; that more earnestly seeking after the fruit of good works, they may receive more abundant helps from thy mercy.',
-      },
-    ],
     phrases: [
       {
         after: ['your faithful people', 'thy faithful people'],
@@ -4665,6 +4377,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-sunday-next-before-advent'],
     further: [
+      { work: 'husenbeth', leaf: 513, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 198 },
       { work: 'james', leaf: 344 },
       {
@@ -4701,14 +4414,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 33, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 456,
-        text: 'O God, who hast prepared invisible goods for them that love thee, infuse into our hearts the affection of thy love, that loving thee in all things, and above all, we may obtain thy promises, which surpass every desire.',
-      },
-    ],
     phrases: [
       {
         after: ['surpass our understanding', 'pass mans understanding'],
@@ -4772,6 +4477,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-6'],
     further: [
+      { work: 'husenbeth', leaf: 456, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 54 },
       { work: 'james', leaf: 266 },
       {
@@ -4812,14 +4518,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 83, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 501,
-        text: 'O almighty and merciful God, graciously defend us from all that is hurtful, that free in mind and body, we may with ready minds perform all that belongs to thy service.',
-      },
-    ],
     phrases: [
       {
         after: ['may hurt us'],
@@ -4853,6 +4551,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 501, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 163 },
       { work: 'james', leaf: 323 },
     ],
@@ -4889,14 +4588,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 87, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 503,
-        text: 'Be appeased, O Lord, we beseech thee, and grant to thy faithful pardon and peace; that they may both be cleansed from all their offences, and serve thee with secure mind.',
-      },
-    ],
     phrases: [
       {
         after: ['pardon and peace'],
@@ -4934,6 +4625,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-trinity-21'],
     further: [
+      { work: 'husenbeth', leaf: 503, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 170 },
       { work: 'james', leaf: 326 },
       {
@@ -5085,14 +4777,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 113, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 550,
-        text: 'O God, who didst teach the whole world by the preaching of blessed Paul the apostle; grant us, we beseech thee, that we who this day celebrate his conversion, may advance towards thee by his example.',
-      },
-    ],
     phrases: [
       {
         after: ['throughout the world'],
@@ -5135,6 +4819,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-conversion-of-st-paul'],
     further: [
+      { work: 'husenbeth', leaf: 550, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 228 },
       { work: 'james', leaf: 364 },
       {
@@ -5175,14 +4860,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 119, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 566,
-        text: 'O Almighty and everlasting God, we suppliantly beseech thy Majesty; that as thy only-begotten Son was this day presented in the temple in the substance of our flesh, so thou wouldst grant us to be presented to thee with purified souls.',
-      },
-    ],
     phrases: [
       {
         after: ['of our flesh'],
@@ -5250,6 +4927,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-purification'],
     further: [
+      { work: 'husenbeth', leaf: 566, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 236 },
       { work: 'james', leaf: 371 },
       {
@@ -5352,14 +5030,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 127, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 67,
-        text: 'Pour forth, we beseech thee, O Lord, thy grace into our hearts; that we, to whom the incarnation of Christ thy Son was made known by the message of an angel, may, by his passion and cross, be brought to the glory of his resurrection.',
-      },
-    ],
     phrases: [
       {
         after: ['hearts o lord', 'into our hearts'],
@@ -5398,6 +5068,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-annunciation'],
     further: [
+      { work: 'husenbeth', leaf: 67, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 253 },
       { work: 'james', leaf: 384 },
       {
@@ -5757,14 +5428,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 167, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 705,
-        text: 'Almighty, everlasting God, who hast granted us a venerable and holy joy on this day in the festival of thy blessed apostle Bartholomew; grant to thy Church, we beseech thee, both to love what he believed, and to preach what he taught.',
-      },
-    ],
     phrases: [
       {
         after: ['preach your word', 'preach thy word'],
@@ -5792,6 +5455,7 @@ export const COLLECT_NOTES = [
     ],
     units: ['US1928.collect-st-bartholomew'],
     further: [
+      { work: 'husenbeth', leaf: 705, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 331 },
       { work: 'james', leaf: 426 },
       {
@@ -5895,14 +5559,6 @@ export const COLLECT_NOTES = [
       },
     ],
     original: { work: 'brightman2', leaf: 173, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 607,
-        text: 'O God, who with wonderful order dost direct the ministry of angels and men, mercifully grant that our life on earth may be protected by those who ever minister before thee in heaven.',
-      },
-    ],
     phrases: [
       {
         after: ['angels and mortals', 'a wonderful order'],
@@ -5926,6 +5582,7 @@ export const COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'husenbeth', leaf: 607, label: 'the Latin in English' },
       { work: 'goulburn2', leaf: 349 },
       { work: 'james', leaf: 438 },
       {
@@ -6398,14 +6055,6 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 104 },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'sarum',
-        leaf: 257,
-        text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us.',
-      },
-    ],
     phrases: [
       {
         after: ['us life and immortality'],
@@ -6425,6 +6074,7 @@ export const LATER_COLLECT_NOTES = [
     ],
     units: ['US1928.collect-wednesday-before-easter'],
     further: [
+      { work: 'sarum', leaf: 257, label: 'the Latin in English' },
       {
         work: 'draughting',
         url: 'https://draughtingtheology.wordpress.com/2014/04/09/contemplation/',
@@ -6454,15 +6104,8 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 66 },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'sarum',
-        leaf: 122,
-        text: 'O God, who hast caused this most holy night to shine with the illumination of the true light; grant, we beseech thee, that as we have known the mysteries of this light on earth, we may also attain to the full enjoyment of it in heaven.',
-      },
-    ],
     further: [
+      { work: 'sarum', leaf: 122, label: 'the Latin in English' },
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-christmas-eve',
@@ -6494,15 +6137,8 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 67 },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'sarum',
-        leaf: 126,
-        text: 'Grant, we beseech thee, Almighty God, unto us on whom is largely shed the new light of thy incarnate Word, that as by faith it enlightens the mind, so also it may shine forth in action.',
-      },
-    ],
     further: [
+      { work: 'sarum', leaf: 126, label: 'the Latin in English' },
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-the-first-sunday-of-christmas',
@@ -6549,15 +6185,8 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'leonine', leaf: 182, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'husenbeth',
-        leaf: 37,
-        text: 'O God who didst wonderfully constitute the dignity of human nature, and still more wonderfully reform it: grant that by the mystery of this water and wine we may be partakers of his divinity, who vouchsafed to become a partaker of our human nature, Jesus Christ, thy Son our Lord',
-      },
-    ],
     further: [
+      { work: 'husenbeth', leaf: 37, label: 'the Latin in English' },
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-christmas-collects/#h-the-second-sunday-of-christmas',
@@ -6643,14 +6272,6 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'bright',
-        leaf: 84,
-        text: 'O God, Who by the mystery of this day’s festival dost sanctify Thy universal Church in every race and nation, shed abroad throughout the whole world the gift of the Holy Spirit; that the work wrought by Divine goodness at the first preaching of the Gospel may now also be extended among believing hearts.',
-      },
-    ],
     phrases: [
       {
         after: ['the holy spirit', 'the holy ghost'],
@@ -6658,6 +6279,7 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'bright', leaf: 84, label: 'the Latin in English' },
       {
         work: 'vensel',
         url: 'https://www.mountainvicar.com/world-mission-sunday-an-anglican-perspective/#the-bcp-2019-collect-and-preface',
@@ -6703,15 +6325,8 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'Bright’s text',
-        work: 'bright',
-        leaf: 259,
-        text: 'For the Tempted. Merciful and faithful High Priest, Who didst deign for us to be tempted of Satan; make speed to aid Thy servants who are assaulted by manifold temptations; and as Thou knowest their several infirmities, let each one find Thee mighty to save, Who livest, &c.',
-      },
-    ],
     further: [
+      { work: 'bright', leaf: 259 },
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-lent-collects/#h-the-first-sunday-in-lent',
@@ -6821,15 +6436,8 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 104 },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'sarum',
-        leaf: 257,
-        text: 'Help us, O God of our salvation, and grant that we may come with joy to the commemoration of those benefits by which thou hast deigned to restore us.',
-      },
-    ],
     further: [
+      { work: 'sarum', leaf: 257, label: 'the Latin in English' },
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-collect-for-holy-wednesday',
@@ -6951,14 +6559,6 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 115 },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'sarum',
-        leaf: 312,
-        text: 'O God, who dost enlighten this most holy night with the glory of the Lord’s resurrection, preserve in the children of thy new family the spirit of adoption which thou hast given, that being renewed both in body and mind they may offer unto thee a pure service.',
-      },
-    ],
     phrases: [
       {
         after: ['that spirit of adoption'],
@@ -6978,6 +6578,7 @@ export const LATER_COLLECT_NOTES = [
     ],
     units: ['US1979.rite-one.pl-vigil-collect-most-holy-night'],
     further: [
+      { work: 'sarum', leaf: 312, label: 'the Latin in English' },
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-holy-week-collects/#h-two-new-collects-in-the-new-prayer-book',
@@ -7014,15 +6615,8 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 104 },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'bright',
-        leaf: 65,
-        text: 'O God, Who for us hast willed Thy Son to endure the gibbet of the Cross, that Thou mightest drive away from us the power of the enemy; grant to us Thy servants to attain the grace of resurrection.',
-      },
-    ],
     further: [
+      { work: 'bright', leaf: 65, label: 'the Latin in English' },
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collects-for-easter-day',
@@ -7066,15 +6660,8 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 122 },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'sarum',
-        leaf: 335,
-        text: 'Grant, we beseech thee, almighty God, that we who have celebrated with reverence this Paschal feast, may through it be found worthy to arrive at everlasting joys.',
-      },
-    ],
     further: [
+      { work: 'sarum', leaf: 335, label: 'the Latin in English' },
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collect-for-easter-monday',
@@ -7159,14 +6746,6 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'bright',
-        leaf: 80,
-        text: 'We give Thee thanks, O God the Father, Who hast delivered us from the power of darkness, and translated us into the kingdom of Thy Son; grant therefore, we pray Thee, that as by His death He has recalled us to life, He may raise us up in His love to joys eternal.',
-      },
-    ],
     phrases: [
       {
         after: ['of your beloved son', 'kingdom of thy son'],
@@ -7186,6 +6765,7 @@ export const LATER_COLLECT_NOTES = [
     ],
     units: ['US1979.rite-one.col-easter-week-saturday'],
     further: [
+      { work: 'bright', leaf: 80, label: 'the Latin in English' },
       {
         work: 'compass',
         url: 'https://anglicancompass.com/the-history-of-the-easter-week-collects/#h-collect-for-easter-saturday',
@@ -7219,15 +6799,8 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'gregorian', label: 'Latin text', leaf: 121 },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'bright',
-        leaf: 78,
-        text: 'Almighty and everlasting God, Who hast vouchsafed the Paschal mystery in the covenant of man’s reconciliation; grant unto our souls, that what we celebrate by our profession we may imitate in our practice.',
-      },
-    ],
     further: [
+      { work: 'bright', leaf: 78, label: 'the Latin in English' },
       {
         work: 'transfiguration',
         url: 'https://www.transfigurationchurch.org/collects/the-collect-for-the-second-sunday-of-easter',
@@ -7291,14 +6864,6 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'bright',
-        leaf: 84,
-        text: 'O God, Who by the mystery of this day’s festival dost sanctify Thy universal Church in every race and nation, shed abroad throughout the whole world the gift of the Holy Spirit; that the work wrought by Divine goodness at the first preaching of the Gospel may now also be extended among believing hearts.',
-      },
-    ],
     phrases: [
       {
         after: ['the holy spirit', 'thy holy spirit'],
@@ -7306,6 +6871,7 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     further: [
+      { work: 'bright', leaf: 84, label: 'the Latin in English' },
       {
         work: 'transfiguration',
         url: 'https://www.transfigurationchurch.org/collects/the-collect-for-whitsunday-the-day-of-pentecost',
@@ -7386,14 +6952,6 @@ export const LATER_COLLECT_NOTES = [
       },
     ],
     original: { work: 'leonine', leaf: 43, label: 'Latin text' },
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'bright',
-        leaf: 101,
-        text: 'Grant us, O Lord, not to mind earthly things, but to love things heavenly; and even now, while we are placed among things that are passing away, to cleave to those that shall abide.',
-      },
-    ],
     phrases: [
       {
         after: ['to love things heavenly'],
@@ -7407,6 +6965,7 @@ export const LATER_COLLECT_NOTES = [
     ],
     units: ['US1979.rite-two.col-proper-20'],
     further: [
+      { work: 'bright', leaf: 101, label: 'the Latin in English' },
       {
         work: 'transfiguration',
         url: 'https://www.transfigurationchurch.org/collects/the-collect-for-proper-20-the-sunday-closest-to-september-21',
@@ -8208,14 +7767,7 @@ export const LATER_COLLECT_NOTES = [
         ],
       },
     ],
-    texts: [
-      {
-        label: 'The Latin in English',
-        work: 'bright',
-        leaf: 91,
-        text: 'Almighty and everlasting God, Who dost enkindle the flame of Thy love in the hearts of the Saints, grant to our minds the same faith and power of love; that as we rejoice in their triumphs, we may profit by their examples.',
-      },
-    ],
+    further: [{ work: 'bright', leaf: 91, label: 'the Latin in English' }],
   },
   {
     id: 'collect-of-any-commemoration-i',

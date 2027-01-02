@@ -429,12 +429,9 @@ export const LITANY_NOTES = [
       },
     ],
     units: ['US1928.litany'],
-    passages: [
-      'litany',
-      'litany-procter',
-      'invocation',
-      'deprecations',
-      'intercessions',
+    further: [
+      { work: 'wheatly', leaf: 184 },
+      { work: 'procter', leaf: 440 },
     ],
   },
   {
@@ -589,6 +586,9 @@ export const LITANY_NOTES = [
       'US1928.litany-we-humbly-beseech-thee',
       'US1979.litany-let-thy-mercy',
     ],
-    passages: ['supplications', 'supplication-procter'],
+    further: [
+      { work: 'wheatly', leaf: 197 },
+      { work: 'procter', leaf: 445 },
+    ],
   },
 ];

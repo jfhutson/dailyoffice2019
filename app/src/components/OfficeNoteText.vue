@@ -1,47 +1,26 @@
 <!--
-  A commentary note: the source of the text, commentary on it and, folded, the
-  text of its source and longer commentary. Its Scripture references stand at the
-  numbers in the text.
+  A commentary note: the source of the text, short commentary on it, and links to
+  read more. Its Scripture references stand at the numbers in the text.
 -->
 <template>
-  <template v-if="!headless">
-    <div class="note-title">{{ note.title }}</div>
-    <OfficeNoteSource :note="note" />
-  </template>
+  <div class="note-title">{{ note.title }}</div>
+  <OfficeNoteSource :note="note" />
   <div v-for="quote in note.quotes" :key="quote.text" class="note-quote">
     “{{ quote.text }}”
     <OfficeNoteWork :work="quote.work" :leaf="quote.leaf" />
   </div>
-  <details
-    v-for="text in note.texts"
-    :key="text.label"
-    class="note-more"
-    @toggle="$emit('resize')"
-  >
-    <summary>{{ text.label }}</summary>
-    <div class="note-body" tabindex="0">
-      <div class="note-words">
-        {{ text.text }}
-        <OfficeNoteWork :work="text.work" :leaf="text.leaf" />
-      </div>
-    </div>
-  </details>
-  <OfficeNotePassage
-    v-for="passage in note.passages"
-    :key="passage"
-    :passage="passage"
-    @resize="$emit('resize')"
-  />
   <div v-if="note.further" class="note-credit note-further">
     Further reading:
-    <template v-for="({ work, leaf, url }, index) in note.further" :key="work"
+    <template
+      v-for="({ work, leaf, url, label }, index) in note.further"
+      :key="index"
       ><template v-if="index">; </template
       ><a
         :href="url || workUrl(work, leaf)"
         target="_blank"
         rel="noopener noreferrer"
         >{{ WORKS[work].name }}</a
-      ></template
+      ><template v-if="label"> ({{ label }})</template></template
     >
   </div>
   <div v-if="units.length" class="note-credit">
@@ -56,7 +35,6 @@
 
 <script setup>
 import { computed } from 'vue';
-import OfficeNotePassage from '@/components/OfficeNotePassage.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteWork from '@/components/OfficeNoteWork.vue';
 import { WORKS, workUrl } from '@/data/commentaryWorks';
@@ -65,10 +43,7 @@ import { unitUrl } from '@/helpers/commentaryNotes';
 const props = defineProps({
   // From src/data/commentaryNotes.js
   note: { type: Object, required: true },
-  // When the title and the source stand elsewhere
-  headless: { type: Boolean, default: false },
 });
-defineEmits(['resize']);
 
 // The prayer's pages on Lex Orandi, named as "US1928.collect-advent-1"
 const units = computed(() =>
@@ -100,10 +75,4 @@ const units = computed(() =>
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-
-.note-words {
-  white-space: pre-line;
-}
 </style>
-
-<style src="./officeNoteMore.css" scoped></style>

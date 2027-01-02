@@ -16,12 +16,10 @@ import { createStore } from 'vuex';
 import Collect from '@/components/Collect.vue';
 import OfficeLines from '@/components/OfficeLines.vue';
 import OfficeNoteReferences from '@/components/OfficeNoteReferences.vue';
-import OfficeNote from '@/components/OfficeNote.vue';
 import OfficeNoteSource from '@/components/OfficeNoteSource.vue';
 import OfficeNoteText from '@/components/OfficeNoteText.vue';
 import OfficePhraseNote from '@/components/OfficePhraseNote.vue';
-import passages from '@/data/commentaryPassages';
-import { PASSAGES, WORKS } from '@/data/commentaryWorks';
+import { WORKS } from '@/data/commentaryWorks';
 import {
   commentaryNotes,
   groupsOf,
@@ -134,12 +132,12 @@ describe('commentary notes', () => {
 
     const repent = opening('Repent, for the kingdom', 'MATTHEW 3:2');
     expect(words(repent)).toMatch(/Prayer Book of 1552.*confess/);
-    expect(repent.passages).toEqual(['sentences']);
+    expect(repent.further).toEqual([{ work: 'wheatly', leaf: 133 }]);
 
     // Not in the book of 1662, so without the commentary on its sentences
     const glad = opening('I was glad when they said', 'PSALM 122:1');
     expect(words(glad)).toMatch(/added this sentence in 1889/);
-    expect(glad.passages).toBeUndefined();
+    expect(glad.further).toBeUndefined();
 
     expect(opening('O Lord, open my lips', 'Psalm 51:15')).toBeUndefined();
   });
@@ -234,9 +232,9 @@ describe('commentary notes', () => {
       commentaryNotes.value.length
     );
     for (const note of commentaryNotes.value) {
-      const { id, title, books = [], original, texts = [] } = note;
+      const { id, title, books = [], original } = note;
       const { origin = [] } = note;
-      const { quotes = [], phrases = [], passages: sections = [] } = note;
+      const { quotes = [], phrases = [] } = note;
       const { further = [] } = note;
       expect(title, id).toBeTruthy();
       // The source, in whole sentences, or links to read about it
@@ -258,7 +256,6 @@ describe('commentary notes', () => {
       }
       const credited = [
         ...books,
-        ...texts,
         ...quotes,
         ...further,
         ...(original ? [original] : []),
@@ -279,9 +276,11 @@ describe('commentary notes', () => {
       for (const words of note.opens || []) {
         expect(words).toMatch(/^[a-z ]+( … [a-z ]+)?$/);
       }
-      for (const key of sections) {
-        expect(PASSAGES[key], `${id}: ${key}`).toBeTruthy();
-      }
+      // Long texts are linked, not copied
+      expect(note.texts || note.passages, id).toBeUndefined();
+      for (const { text } of quotes) expect(text.length).toBeLessThan(400);
+      const links = further.map(({ work, leaf, url }) => url || work + leaf);
+      expect(new Set(links).size, id).toBe(links.length);
     }
   });
 
@@ -312,32 +311,21 @@ describe('commentary notes', () => {
   });
 
   it('copies no older Prayer Book', () => {
-    for (const {
-      id,
-      books = [],
-      texts = [],
-      quotes = [],
-    } of commentaryNotes.value) {
+    for (const { id, books = [], quotes = [] } of commentaryNotes.value) {
       for (const { name } of books) {
         expect(name, id).toMatch(/^((Canadian|English) )?\d{4}$/);
       }
-      for (const { work } of [...texts, ...quotes]) {
+      for (const { work } of quotes) {
         expect(WORKS[work].name, id).not.toMatch(/^The Book of Common Prayer/);
       }
     }
   });
 
-  it('has commentary only on the text or its part of the service', () => {
-    // Each passage is for one text; the first sentences share theirs.
-    const users = {};
-    for (const { id, passages: sections = [] } of commentaryNotes.value) {
-      for (const key of sections) (users[key] ||= []).push(id);
-    }
-    expect(Object.keys(users).sort()).toEqual(Object.keys(PASSAGES).sort());
-    for (const [key, ids_] of Object.entries(users)) {
-      if (key === 'sentences') expect(ids_).toHaveLength(5);
-      else expect(ids_, key).toHaveLength(1);
-    }
+  it('links commentary on the sentences only from those of 1662', () => {
+    const users = commentaryNotes.value.filter(({ further = [] }) =>
+      further.some(({ work, leaf }) => work === 'wheatly' && leaf === 133)
+    );
+    expect(users).toHaveLength(5);
   });
 
   it('puts quotations first, then allusions after "cf."', () => {
@@ -617,12 +605,11 @@ describe('commentary notes', () => {
         original && books?.[0].name === '1662' && id.startsWith('collect-the-')
     );
     expect(translated.length).toBeGreaterThan(30);
-    for (const { id, origin, texts } of translated) {
+    for (const { id, origin, further } of translated) {
       expect(origin[0].ai, id).toMatch(
         /Sacramentar(y|ies), .*priest’s prayers/
       );
-      expect(texts[0].label, id).toBe('The Latin in English');
-      expect(texts[0].text, id).toMatch(/^[A-Z].*\.$/);
+      expect(further[0].label, id).toBe('the Latin in English');
     }
   });
 
@@ -640,7 +627,7 @@ describe('commentary notes', () => {
     expect(christmas.id).toBe('collect-the-first-sunday-of-christmas');
     expect(christmas.origin[0].ai).toContain('Sarum Missal');
     expect(christmas.original.work).toBe('gregorian');
-    expect(christmas.texts[0].text).toContain('new light of thy incarnate');
+    expect(christmas.further[0].label).toBe('the Latin in English');
     expect(christmas.books.map(({ name }) => name)).toEqual(['1928', '1979']);
     // The collects of saints who have none of their own, with a name in them
     expect(
@@ -736,23 +723,6 @@ describe('commentary notes', () => {
       'https://www.biblegateway.com/passage/?search=1%20John%201%3A8-9&version=NRSVCE'
     );
   });
-
-  it('has the passages of commentary, with their footnotes', () => {
-    expect(Object.keys(passages)).toEqual(Object.keys(PASSAGES));
-    for (const [key, { paragraphs, notes = [] }] of Object.entries(passages)) {
-      expect(WORKS[PASSAGES[key].work].author, key).toBeTruthy();
-      const text = paragraphs.join('\n');
-      const numbers = [...text.matchAll(/<sup>(\d+)<\/sup>/g)];
-      expect(
-        [...new Set(numbers.map(([, number]) => Number(number)))],
-        key
-      ).toEqual(notes.map(([number]) => number));
-      const markup = [...paragraphs, ...notes.map(([, words]) => words)]
-        .join('')
-        .replace(/<(b|i|sup)>[^<]*<\/\1>|<br>|&amp;/g, '');
-      expect(markup, key).not.toMatch(/[<>&]/);
-    }
-  });
 });
 
 describe('the place of a note', () => {
@@ -813,22 +783,14 @@ describe('notes in the office', () => {
     expect(wrapper.find('aside').exists()).toBe(false);
   });
 
-  it('loads a passage of commentary when it is opened', async () => {
+  it('shows the whole note at once, with links to read more', async () => {
     wrapper = mountOffice({ modules, commentary: true });
     await nextTick();
     await wrapper.get('button').trigger('click');
-    const passage = wrapper
-      .findAll('aside details')
-      .find((d) => d.text().startsWith('Wheatly, Of the Responses'));
-    expect(passage.text()).toBe('Wheatly, Of the Responses');
-    passage.element.open = true;
-    await passage.trigger('toggle');
-    await vi.waitFor(() =>
-      expect(passage.find('.note-body').exists()).toBe(true)
+    expect(wrapper.find('aside details').exists()).toBe(false);
+    expect(wrapper.get('.note-further').text()).toMatch(
+      /^Further reading:\s*Wheatly, A Rational Illustration.*; Procter/
     );
-    await flushPromises();
-    expect(passage.text()).toMatch(/\(Wheatly, A Rational Illustration/);
-    expect(passage.text()).toContain('29 Psalm li. 15.');
   });
 
   it('opens the note on a phrase from its number', async () => {
@@ -864,7 +826,7 @@ describe('notes in the office', () => {
     expect(link.attributes('href')).toMatch(/^https:\/\/www\.esv\.org\/Psalm/);
   });
 
-  it('folds the commentary in the margin under its own label', async () => {
+  it('shows the whole note in the margin too', async () => {
     const width = vi
       .spyOn(document.documentElement, 'clientWidth', 'get')
       .mockReturnValue(1200);
@@ -881,40 +843,21 @@ describe('notes in the office', () => {
       });
       await flushPromises();
       const note = wrapper.get('aside');
-      const fold = note.get('details');
-      expect(fold.get('summary').text()).toBe('Commentary');
-      expect(fold.element.open).toBe(false);
-      // The title and the source show without opening it, and only once.
-      expect(note.get('.office-note__title').element.closest('details')).toBe(
-        null
-      );
+      expect(note.find('details').exists()).toBe(false);
       expect(note.findAll('.note-source')).toHaveLength(1);
-      expect(fold.find('.note-source').exists()).toBe(false);
-      expect(fold.text()).toContain('Wheatly, Of the Confession');
+      expect(note.get('.note-further').text()).toContain('Wheatly');
     } finally {
       width.mockRestore();
     }
   });
 
-  it('gives no commentary label to a note without commentary', async () => {
-    const width = vi
-      .spyOn(document.documentElement, 'clientWidth', 'get')
-      .mockReturnValue(1200);
-    try {
-      const note = {
-        id: 'note-x',
-        title: 'A prayer',
-        phrases: [],
-        units: ['US1928.x'],
-      };
-      wrapper = mount(OfficeNote, { props: { note } });
-      await flushPromises();
-      expect(wrapper.get('aside').text()).toContain('A prayer');
-      expect(wrapper.text()).toContain('Lex Orandi');
-      expect(wrapper.text()).not.toContain('Commentary');
-    } finally {
-      width.mockRestore();
-    }
+  it('says what a link has, where the name of the work does not', () => {
+    wrapper = mount(OfficeNoteText, {
+      props: { note: noteOf('collect-the-second-sunday-in-lent') },
+    });
+    expect(wrapper.get('.note-further').text()).toMatch(
+      /^Further reading:\s*Husenbeth, .*1853 \(the Latin in English\); Goulburn/
+    );
   });
 
   it('links the chapters on the text that are too long to quote', () => {
@@ -941,6 +884,7 @@ describe('notes in the office', () => {
       [
         'collect-christmas-eve',
         [
+          `${scan}/TheSarumMissalInEnglishIssue11Part1/page/n122`,
           `${compass}-christmas-collects/#h-christmas-eve`,
           'https://www.transfigurationchurch.org/collects/the-collect-for-the-nativity-of-our-lord-christmas-day-2-of-3',
         ],
